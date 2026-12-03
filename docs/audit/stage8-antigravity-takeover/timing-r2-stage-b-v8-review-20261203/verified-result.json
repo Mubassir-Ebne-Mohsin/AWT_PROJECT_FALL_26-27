@@ -1,0 +1,260 @@
+{
+  "format": "stressforge-stage-b-v8-native-result-verification-v1",
+  "verifiedAtUtc": "2026-12-03T11:10:32.105Z",
+  "milestone": "S8-M2",
+  "independentEvidenceReviewRequiredBeforeClosingM2": true,
+  "stageCAuthorized": false,
+  "stage8Complete": false,
+  "classification": "STAGE_B_NATIVE_VALIDATION_PASSED_SUFFICIENT_MARGIN",
+  "passed": true,
+  "nativeValidationElapsedMs": 51460.91,
+  "totalBudgetMs": 180000,
+  "totalWatchdogExceeded": false,
+  "unexpectedPhaseError": null,
+  "r2LedgerAbsentVerified": true,
+  "runArtifacts": [
+    {
+      "name": "broker-v5-build-provenance.json",
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v8-run-20261203/broker-v5-build-provenance.json",
+      "bytes": 1519,
+      "sha256": "6c897341da2936ed6ee0667d91093bb20ff060fc045160d667ad25fd4f132621"
+    },
+    {
+      "name": "broker-v5-verify-diagnostics.json",
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v8-run-20261203/broker-v5-verify-diagnostics.json",
+      "bytes": 179,
+      "sha256": "454db49ff284ae2629d6f73919c3cae572b0f3606ede638418c5b3e2b1b8f5cd"
+    },
+    {
+      "name": "helper-v2-build-provenance.json",
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v8-run-20261203/helper-v2-build-provenance.json",
+      "bytes": 1539,
+      "sha256": "5d67521179c1ac94c81a3b032f68225b90ad259b29f97a823d7f244018bed1a7"
+    },
+    {
+      "name": "phase1-sequential-real-helper.json",
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v8-run-20261203/phase1-sequential-real-helper.json",
+      "bytes": 35696,
+      "sha256": "3fd9a3e26c8adf5b6fe730938b5852406fd7dfe0eba6eb0546fb8fb5aee04a50"
+    },
+    {
+      "name": "phase2-dual-sampler-real-helper.json",
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v8-run-20261203/phase2-dual-sampler-real-helper.json",
+      "bytes": 32987,
+      "sha256": "bd4fe29ce5d739352b2634a6752077a4bec8125469c0af25748d8535612c5312"
+    },
+    {
+      "name": "phase3-controlled-fixtures-and-containment.json",
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v8-run-20261203/phase3-controlled-fixtures-and-containment.json",
+      "bytes": 13637,
+      "sha256": "1803d69f659ec30c99ad89cfdd0edc64845227e8d9dbb265af2c797d9a9c6a3d"
+    },
+    {
+      "name": "stage-b-validation-summary.json",
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v8-run-20261203/stage-b-validation-summary.json",
+      "bytes": 90769,
+      "sha256": "04d6205afeaf53d6e131601614eda536caf47c63aa80535a57bef84249afc64d"
+    }
+  ],
+  "newlyFrozenV8Binaries": {
+    "helperV2": {
+      "file": "calibration/region-lab/native/timing-r2-win32-power-status-v2.exe",
+      "bytes": 5120,
+      "sha256": "78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a91",
+      "machineHex": "0x8664",
+      "isX64": true,
+      "optMagicHex": "0x20b",
+      "subsystem": 2,
+      "subsystemName": "IMAGE_SUBSYSTEM_WINDOWS_GUI"
+    },
+    "brokerV5": {
+      "file": "calibration/region-lab/native/timing-r2-win32-job-broker-v5.exe",
+      "bytes": 51200,
+      "sha256": "4f472660be7d958311c9505dba64322efe50c424c6a35c58813ab9ea1599bf83",
+      "machineHex": "0x8664",
+      "isX64": true,
+      "optMagicHex": "0x20b",
+      "subsystem": 3,
+      "subsystemName": "IMAGE_SUBSYSTEM_WINDOWS_CUI"
+    }
+  },
+  "phase1Verified": {
+    "completedCount": 30,
+    "validCount": 30,
+    "overlaps": 0,
+    "operationalFailures": 0,
+    "unresolvedContainers": 0,
+    "brokerExitCode": 0,
+    "brokerAllVerifiedEmpty": true,
+    "firstSample0Ms": 91.88,
+    "warmMinMs": 26.39,
+    "warmP50Ms": 29.33,
+    "warmP90Ms": 31.63,
+    "warmP95Ms": 32.38,
+    "warmMaxMs": 32.43,
+    "ramMinMiB": 3173.12,
+    "ramMaxMiB": 3237.31,
+    "acOnlineCount": 30
+  },
+  "phase2Verified": {
+    "completedCount": 30,
+    "validCount": 30,
+    "overlaps": 0,
+    "operationalFailures": 0,
+    "unresolvedContainers": 0,
+    "samplerCounts": {
+      "unknown": 30
+    },
+    "minMs": 30.72,
+    "p50Ms": 33.39,
+    "p90Ms": 35.25,
+    "p95Ms": 50.54,
+    "maxMs": 51.52,
+    "ramMinMiB": 3218.75,
+    "ramMaxMiB": 3230.87,
+    "acOnlineCount": 30
+  },
+  "phase3Verified": {
+    "executedCount": 10,
+    "passedCount": 10,
+    "totalActualChildLaunches": 13,
+    "totalActualPreLaunchRejectedRpcs": 6,
+    "unresolvedContainers": 0,
+    "checks": [
+      {
+        "order": 1,
+        "id": "mode_isolation_production_rejects_test_profiles_and_hooks",
+        "passed": true,
+        "observedReason": "PRODUCTION_MODE_ISOLATION_VERIFIED",
+        "actualChildLaunches": 0,
+        "actualPreLaunchRejectedRpcs": 5,
+        "unresolvedContainers": 0
+      },
+      {
+        "order": 2,
+        "id": "helper_sha256_mismatch_fails_closed",
+        "passed": true,
+        "observedReason": "HELPER_BINARY_SHA256_MISMATCH",
+        "actualChildLaunches": 0,
+        "actualPreLaunchRejectedRpcs": 1,
+        "unresolvedContainers": 0
+      },
+      {
+        "order": 3,
+        "id": "helper_unexpected_args_exit2",
+        "passed": true,
+        "observedReason": "HELPER_UNEXPECTED_ARGS_EXIT2_VERIFIED",
+        "actualChildLaunches": 1,
+        "actualPreLaunchRejectedRpcs": 0,
+        "unresolvedContainers": 0
+      },
+      {
+        "order": 4,
+        "id": "fixture_malformed_output_and_stderr",
+        "passed": true,
+        "observedReason": "MALFORMED_AND_STDERR_REJECTED",
+        "actualChildLaunches": 1,
+        "actualPreLaunchRejectedRpcs": 0,
+        "unresolvedContainers": 0
+      },
+      {
+        "order": 5,
+        "id": "fixture_oversize_output_1024b_cap",
+        "passed": true,
+        "observedReason": "QUERY_OUTPUT_BUDGET",
+        "actualChildLaunches": 1,
+        "actualPreLaunchRejectedRpcs": 0,
+        "unresolvedContainers": 0
+      },
+      {
+        "order": 6,
+        "id": "fixture_offline_and_unknown_tokens",
+        "passed": true,
+        "observedReason": "OFFLINE_AND_UNKNOWN_GATES_VERIFIED",
+        "actualChildLaunches": 2,
+        "actualPreLaunchRejectedRpcs": 0,
+        "unresolvedContainers": 0
+      },
+      {
+        "order": 7,
+        "id": "containment_pre_resume_and_assign_rollback",
+        "passed": true,
+        "observedReason": "PRE_RESUME_AND_ASSIGN_ROLLBACK_VERIFIED",
+        "actualChildLaunches": 2,
+        "actualPreLaunchRejectedRpcs": 0,
+        "unresolvedContainers": 0
+      },
+      {
+        "order": 8,
+        "id": "containment_grandchild_and_no_breakaway",
+        "passed": true,
+        "observedReason": "GRANDCHILD_AND_NO_BREAKAWAY_VERIFIED",
+        "actualChildLaunches": 2,
+        "actualPreLaunchRejectedRpcs": 0,
+        "unresolvedContainers": 0
+      },
+      {
+        "order": 9,
+        "id": "containment_near_cutoff_multijob_clamping",
+        "passed": true,
+        "observedReason": "MULTIJOB_CLEANUP_CUTOFF_CLAMPING_VERIFIED",
+        "actualChildLaunches": 2,
+        "actualPreLaunchRejectedRpcs": 0,
+        "unresolvedContainers": 0
+      },
+      {
+        "order": 10,
+        "id": "containment_4096b_framing_and_stdin_eof",
+        "passed": true,
+        "observedReason": "FRAMING_4096B_AND_STDIN_EOF_VERIFIED",
+        "actualChildLaunches": 2,
+        "actualPreLaunchRejectedRpcs": 0,
+        "unresolvedContainers": 0
+      }
+    ]
+  },
+  "marginChecks": {
+    "phase1FirstSample0": {
+      "actualMs": 91.88,
+      "limitMs": 600,
+      "headroomFactor": 6.53,
+      "passed": true
+    },
+    "phase1WarmP95": {
+      "actualMs": 32.38,
+      "limitMs": 250,
+      "headroomFactor": 7.72,
+      "passed": true
+    },
+    "phase1WarmMax": {
+      "actualMs": 32.43,
+      "limitMs": 400,
+      "headroomFactor": 12.34,
+      "passed": true
+    },
+    "phase2DualSamplerMax": {
+      "actualMs": 51.52,
+      "limitMs": 500,
+      "headroomFactor": 9.7,
+      "passed": true
+    }
+  },
+  "verifyDiagnostics": {
+    "count": 0,
+    "failedInitialVerifiesObserved": 0
+  },
+  "preservationVerified": {
+    "v8SourceClosurePinsVerified": 40,
+    "lp1V7FrozenSourcePinsVerified": 49,
+    "priorFrozenBinariesVerified": 4,
+    "priorBinaryHashes": {
+      "brokerV2Binary": "3981d195e3ed88c73f900cfab19536951a8c390ea6a48b751d62d1e97b7e256f",
+      "brokerV1Binary": "04bee4e0a56baeceb0769cc6f46795d227350fbcbd6d278b8dffae4da0524871",
+      "v7PowerHelperBinary": "f515a59e89febb1f1b77d66579a52bd26ce1be597cbee2331bed9d59606deb94",
+      "v7BrokerV4Binary": "2ccd7299a94bcba022c9eecbaeddb7ee2c22311cdaa8416195fea6e0339f0207"
+    },
+    "lp1EvidenceTotalFilesIncludingManifest": 5,
+    "preservedV7ReceiptSha256": "eecf342e3ed029306394613aba7c38395dc0752ec3a94410931e4de9f3821b15",
+    "activatedV8ReceiptSha256": "d5a52ab06af9007f68be52278919cca80bf86c6bf5d21b65d38c85e35f7f3c18"
+  }
+}
