@@ -1,0 +1,64 @@
+{
+  "decision": "ACCEPTED",
+  "dateLocal": "2026-12-03",
+  "reviewer": {
+    "kind": "owner-authorized-isolated-read-only-subagent",
+    "role": "Independent LP1 Packet Reviewer",
+    "type": "research",
+    "conversationId": "7662e92a-f991-409d-9e10-cd709bd230bc",
+    "notCodexReview": true,
+    "reasonForDelegation": "Codex usage quota exhausted; owner explicitly authorized isolated read-only subagent review on 2026-12-03"
+  },
+  "packetFile": "calibration/region-lab/lp1-native-observation-1.proposed.json",
+  "packetSha256": "2f82d2b647bc2b304b00d0325c908af1b7a6617cd9c70483789bfb010734428e",
+  "sourceInventorySha256": "aec963b1c87d6c02e6c4e8422b208b2de7ade85d63a4db06d25b5eec08ea07b2",
+  "engineeringFreezeManifestFile": "calibration/region-lab/lp1-native-engineering.v3.proposed.json",
+  "engineeringFreezeManifestSha256": "a3342ac33c013ce86487193ff4fdfb5e86b93b557a79d5621ad64d0a7a1be168",
+  "guideFile": "docs/REGION-LAB-LP1-NATIVE-OBSERVATION-1-PACKET-2026-12-03.md",
+  "guideSha256": "139629f46f8f91cd3cf7f0ec7685b43d12c383cafb594413572571c6101ae305",
+  "verificationHelperFile": "docs/audit/stage8-antigravity-takeover/lp1-native-observation-1-packet-20261203/verify-lp1-packet.mjs",
+  "verificationHelperSha256": "28460a5150c12cb45810941d5fc5eb79b7ae1e26e8fd7a7bc8f78205b42cd058",
+  "verificationAuditFile": "docs/audit/stage8-antigravity-takeover/lp1-native-observation-1-packet-20261203/lp1-packet-verification.json",
+  "verificationAuditSha256": "c0b2365114008bba8107b4a0b747512a097aa612ebbbb32bbef92def1586dd5b",
+  "findingsSummary": {
+    "p1": 0,
+    "p2": 0,
+    "p3": 3
+  },
+  "findings": [
+    {
+      "id": "PR-1",
+      "priority": "P3",
+      "blocking": false,
+      "file": "docs/audit/stage8-antigravity-takeover/lp1-native-observation-1-packet-20261203/verify-lp1-packet.mjs",
+      "finding": "Extra self-documenting packet metadata blocks (engineeringFreezeManifest, baselineReferences, artifactAllowlistBytes, physicalEnvelope) are verified on disk against script constants rather than cross-asserted directly against packet JSON fields; reviewer independently verified all values match disk and contracts."
+    },
+    {
+      "id": "PR-2",
+      "priority": "P3",
+      "blocking": false,
+      "file": "docs/audit/stage8-antigravity-takeover/lp1-native-observation-1-packet-20261203/verify-lp1-packet.mjs",
+      "finding": "Secondary branches LP1_BASE_SOURCE_CHANGED, JSON key-order permutation of same(), and runtime.arch !== x64 are not separately isolated beyond the 30 negative cases NM01-NM30; all primary binding gates are individually tested."
+    },
+    {
+      "id": "PR-3",
+      "priority": "P3",
+      "blocking": false,
+      "file": "docs/audit/stage8-antigravity-takeover/lp1-native-observation-1-packet-20261203/verify-lp1-packet.mjs",
+      "finding": "Unused imports (crypto, BOUNDS, RUN) in verification helper script; cosmetic only."
+    }
+  ],
+  "independentlyVerified": {
+    "staticFileAudit": "All 13 core files plus 8 supporting LP1 modules/tests/handoff docs",
+    "onDiskHashChecks": "15/15 guide SHA-256 hashes, 49/49 sourcePins, 17/17 preservedHistoryPins, 2 frozen binaries + sources + build provenance",
+    "bindingVerificationReadOnly": "createLP1ProductionEngine().verify({ requireReceipt: false }) PASS (verified=true, nativeExecuted=false, sourceCount=49); verify({ requireReceipt: true }) throws LP1_REGISTRATION_PENDING",
+    "keyOrderAndRuntime": "Exact JSON.stringify key order for bounds/namespace/binaries/runtime and live win32/x64/v24.14.1/OS 10.0.26300 verified",
+    "absentReservedPaths": "receipt, output directory, and execution-started.json confirmed absent; pending registration unchanged (a8fe7dbc...)"
+  },
+  "limitations": "Read-only subagent did not re-execute verify-lp1-packet.mjs (which writes wx audit and temp fixtures), CLI --verify-engineering, or the 41 existing node --test LP1 tests, and did not invoke --run or any native binary.",
+  "registrationActivated": false,
+  "receiptActivated": false,
+  "nativeExecuted": false,
+  "physicalExecutionAuthorized": false,
+  "stage8Accepted": false
+}

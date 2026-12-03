@@ -1,0 +1,52 @@
+{
+  "format": "stressforge-lp1-activation-verification-v1",
+  "dateLocal": "2026-12-03",
+  "verifiedAtUtc": "2026-12-03T09:58:43.370Z",
+  "runId": "lp1-native-observation-1",
+  "nativeExecuted": false,
+  "attemptConsumed": false,
+  "attemptStatus": "AUTHORIZED_AND_ACTIVATED_UNUSED",
+  "stage8Complete": false,
+  "latestFullSimulatorAccuracy": "29 passed, 9 failed, 4 inconclusive of 42",
+  "activatedArtifacts": {
+    "packetFile": "calibration/region-lab/lp1-native-observation-1.proposed.json",
+    "packetSha256": "2f82d2b647bc2b304b00d0325c908af1b7a6617cd9c70483789bfb010734428e",
+    "sourceInventorySha256": "aec963b1c87d6c02e6c4e8422b208b2de7ade85d63a4db06d25b5eec08ea07b2",
+    "registrationFile": "calibration/region-lab/lp1-native-registration.pending.json",
+    "registrationSha256": "00a71a00a77309c91b781c4670b2c16606ae2a792390fbb773f3150f86c00b78",
+    "archivedPendingRegistrationFile": "docs/audit/stage8-antigravity-takeover/lp1-native-observation-1-activation-20261203/baseline/lp1-native-registration.pending.json",
+    "archivedPendingRegistrationSha256": "a8fe7dbc743acdc7b56b291cfe4d9e5ff8c6c426e5e71f17c9bff20f3dfb611c",
+    "receiptFile": "calibration/region-lab/approval.lp1-native-observation-1.json",
+    "receiptSha256": "ee3d712378ac27860cc11b6bf801c5939e05ae7b8c5cdd687963f9502bd1fe8b",
+    "ownerAuthorizationFile": "docs/audit/stage8-antigravity-takeover/lp1-native-observation-1-activation-20261203/owner-authorization-20261203.json",
+    "ownerAuthorizationSha256": "7b3990203bd9896f8b0a53b219157037e6bcf18b035c22769e14e939bb0f8665",
+    "reviewDecisionFile": "docs/audit/stage8-antigravity-takeover/lp1-native-observation-1-packet-20261203/independent-packet-review-decision.json",
+    "reviewDecisionSha256": "19ad4958509205450b9abd1b0875f2b4c7ef394ec31abec72fcb6196f3a79a3b"
+  },
+  "checks": {
+    "productionBindingRequireReceiptTrue": {
+      "verified": true,
+      "nativeExecuted": false,
+      "claimLP1BrokerStartCalled": false,
+      "sourceCount": 49
+    },
+    "powershellVerifyEngineering": {
+      "exitCode": 0,
+      "verified": true,
+      "sourceCount": 49,
+      "nativeExecuted": false
+    },
+    "frozenSourcesVerified": 49
+  },
+  "reservedStateAfterVerification": {
+    "outputExists": false,
+    "markerExists": false,
+    "receiptExists": true
+  },
+  "currentHostObserved": {
+    "availableMiB": 785.29,
+    "totalMiB": 7916.05,
+    "logicalCpus": 12,
+    "note": "Read-only observation at activation time with apps open; owner should close heavy apps on AC power to satisfy >=2048 MiB before running standalone PowerShell."
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "format": "stressforge-lp1-physical-result-verification-v1",
+  "dateLocal": "2026-12-03",
+  "reviewedAtUtc": "2026-12-03T10:11:00Z",
+  "runId": "lp1-native-observation-1",
+  "attemptConsumed": true,
+  "offlineVerifier": {
+    "command": "node --max-old-space-size=192 calibration/region-lab/timing-feasibility-r2-lp1-native.mjs --verify docs/audit/region-lab-calibration-2026-11-28/lp1-native-observation-1",
+    "exitCode": 0,
+    "verified": true,
+    "files": 5,
+    "totalBytes": 153288,
+    "nativeExecuted": false
+  },
+  "outcome": "H2_NON_ROOT_PROCESS_OBSERVED",
+  "abortedReason": "SAMPLE_INVALID:OWNED_QUERY_TERMINATED",
+  "stageBPassed": false,
+  "stage8Accepted": false,
+  "originalFailureResolved": false,
+  "latestFullSimulatorAccuracy": "29 passed, 9 failed, 4 inconclusive of 42",
+  "artifacts": {
+    "directory": "docs/audit/region-lab-calibration-2026-11-28/lp1-native-observation-1",
+    "manifestSha256": "ed54f416e7523195ed1379ba4fea4e6ea6d59a5dfe7fa12a6a5254844d76bea3",
+    "files": {
+      "phase.json": {
+        "bytes": 106733,
+        "sha256": "df0d451cd3bd42fe4b7b1c2cb3caee2b49ac58267d8521e766bac1cc82b70162"
+      },
+      "capture.json": {
+        "bytes": 44680,
+        "sha256": "498ef52f30c11bda2ed1a3f7bdf330b29f7ea364e508a85258c3e2b22dd7de5e"
+      },
+      "summary.json": {
+        "bytes": 487,
+        "sha256": "ce1b6e9fd6baef004b01d476a7d3de3088ff43e2e005b72054bb40065d98da3d"
+      },
+      "execution-started.json": {
+        "bytes": 765,
+        "sha256": "ffc2bd0dbfd7d9f4bf9b46d49f9334fa0d2075db64b3fc17c611dd30cc8975a9"
+      }
+    }
+  },
+  "hostAndCapture": {
+    "startedAtUtc": "2026-12-03T10:07:15.608Z",
+    "preflightAvailableMiB": 2930.85546875,
+    "duringMinAvailableMiB": 2969.16,
+    "duringMaxAvailableMiB": 3081.96,
+    "logicalCpus": 12,
+    "completedCount": 20,
+    "validCount": 19,
+    "invalidCount": 1,
+    "allAcOnline": true,
+    "overlaps": 0,
+    "capturedWireEntries": 150,
+    "capturedBytes": 17223,
+    "droppedBytes": 0,
+    "fault": null
+  },
+  "reproducedFailure": {
+    "sampleIndex": 19,
+    "scopeId": "stageb-p1-seq-q20",
+    "jobId": "job-20",
+    "rootPid": 12756,
+    "remainingPids": [
+      16588
+    ],
+    "remainingPidEqualsRootPid": false,
+    "remainingPidWasAnyPriorRootPid": false,
+    "initialVerifyReqId": 61,
+    "initialVerifyRaw": {
+      "reqId": 61,
+      "ok": true,
+      "jobId": "job-20",
+      "exited": false,
+      "verified": true,
+      "descendantsChecked": true,
+      "rootExited": true,
+      "assignedCount": 1,
+      "remainingPids": [
+        16588
+      ],
+      "reason": "OWNED_TREE_REMAINS"
+    },
+    "terminateReqId": 62,
+    "postTerminateVerifyReqId": 63,
+    "cleanupProof": {
+      "cleanupComplete": true,
+      "timedOut": false,
+      "unresolvedContainers": 0,
+      "brokerExitCode": 0,
+      "brokerAllVerifiedEmpty": true
+    }
+  },
+  "epistemicBoundaries": {
+    "h1RootOnlyRundownRefutedForThisEvent": true,
+    "h3JobQueryFailedRefutedForThisEvent": true,
+    "h2NonRootProcessConfirmed": true,
+    "remainingProcessImageNameCapturedOnFrozenWire": false,
+    "leadingMechanisticHypothesis": "Headless conhost.exe spawned inside Win32 Job Object by CREATE_NO_WINDOW on /target:exe (CUI) helper timing-r2-win32-power-status.exe"
+  },
+  "preserved49FrozenSourceMismatches": 0
+}
