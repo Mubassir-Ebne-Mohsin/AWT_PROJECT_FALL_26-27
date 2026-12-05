@@ -1,0 +1,16 @@
+{
+  "reviewer": "Carver",
+  "agentId": "01a24054-6993-7c10-bc12-97edaa9f8635",
+  "verdict": "CHANGES_REQUIRED",
+  "p1": 0,
+  "p2": 2,
+  "independentInitialTests": 9,
+  "findings": [
+    "Hung thread.terminate promise prevented later PostgreSQL/broker cleanup.",
+    "Postmaster PID file replacement was not checked before pg_ctl stop."
+  ],
+  "corrections": [
+    "Start independently deadline-bounded cleanup tiers together after RPC drain; keep source pending records and do not renew global cutoff.",
+    "Compare current PID file with registered postmaster identity before any stop command."
+  ]
+}

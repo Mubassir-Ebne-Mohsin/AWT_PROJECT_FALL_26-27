@@ -1,0 +1,80 @@
+{
+  "kind": "timing-r1-win32-containment-proposal-v2-checks",
+  "generatedAt": "2026-11-29T19:39:19.199Z",
+  "parentPacketSha256": "d8f0cd263d6790a2b78642bd617dabaa3f752fefb2510a8427cf175a40088d0a",
+  "proposal": {
+    "file": "calibration/region-lab/timing-feasibility-r1-win32-containment-v2.proposed.json",
+    "sha256": "8da2c6c92d9ab318eb062d2f5416f61524589474b8ec24963be3e0de2b2b337b",
+    "status": "proposed-not-approved-not-executable",
+    "supersedesSha256": "7126a0ada0e10421a71fb79f0f721dc0aea59d7ce4d76f39c3c86adea0a9b739"
+  },
+  "compilerProbe": {
+    "executable": "C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe",
+    "compilerSha256": "46809206887326d2d24db1eff1f3064de972c3451abe766b49111450a5e08e00",
+    "supportedFlags": [
+      "/nologo",
+      "/target:exe",
+      "/platform:x64",
+      "/optimize+",
+      "/warnaserror+",
+      "/debug-"
+    ],
+    "supportedFlagsProbeOutput": "warning CS2008: No source files specified\r\nerror CS1562: Outputs without source must have the /out option specified",
+    "negativeDeterministicProbeOutput": "fatal error CS2007: Unrecognized option: '/deterministic'",
+    "sourceFilesSupplied": false,
+    "binaryOutputRequested": false,
+    "compilationPerformed": false,
+    "brokerCompiled": false,
+    "brokerExecuted": false
+  },
+  "contractCheckPassed": true,
+  "faultyProposalVariantsRejected": [
+    {
+      "name": "re-adds unsupported /deterministic flag",
+      "caught": true,
+      "message": "Framework csc.exe must NOT include /deterministic\n\ntrue !== false\n"
+    },
+    {
+      "name": "wrong compiler SHA-256",
+      "caught": true,
+      "message": "selected compiler SHA-256 mismatch\n+ actual - expected\n\n+ '0000000000000000000000000000000000000000000000000000000000000000'\n- '46809206887326d2d24db1eff1f3064de972c3451abe766b49111450a5e08e00'\n"
+    },
+    {
+      "name": "falsely promises deterministic binary rebuilds on Framework csc.exe",
+      "caught": true,
+      "message": "Framework csc.exe cannot promise deterministic binary rebuilds\n\ntrue !== false\n"
+    },
+    {
+      "name": "enables arbitrary command escape hatch",
+      "caught": true,
+      "message": "Expected values to be strictly equal:\n\ntrue !== false\n"
+    },
+    {
+      "name": "relaxes maxSendLatenessP99Ms or ownedCleanupMs",
+      "caught": true,
+      "message": "maxSendLatenessP99Ms\n\n15 !== 5\n"
+    }
+  ],
+  "preservation": {
+    "registeredDiagnosticSourcesVerified": 10,
+    "savedMeasuredArtifactsVerified": 22,
+    "priorCandidateFilesVerified": 19,
+    "v1CandidateFilesVerified": 9,
+    "v2CandidateFilesVerified": 9,
+    "v3CandidateFilesVerified": 10,
+    "originalProposalSha256Preserved": "7126a0ada0e10421a71fb79f0f721dc0aea59d7ce4d76f39c3c86adea0a9b739"
+  },
+  "submittedHashes": {
+    "calibration/region-lab/timing-feasibility-r1-win32-containment-v2.proposed.json": "8da2c6c92d9ab318eb062d2f5416f61524589474b8ec24963be3e0de2b2b337b",
+    "docs/REGION-LAB-TIMING-R1-WIN32-CONTAINMENT-PROPOSAL-V2.md": "3d24385018e4817eddbcf6b45ba4a7024b4527bce84b3da6ed9b7b7f673785eb",
+    "docs/audit/stage8-antigravity-takeover/timing-r1-containment-proposal-v2/run-containment-proposal-v2-checks.cjs": "8bddc5ae687acc24df346bf72a8af95e72f51cca479224bc5f7df1763260ddd4"
+  },
+  "authorization": {
+    "engineering": true,
+    "measurementExecution": "deferred_pending_separate_authorization",
+    "attemptsAuthorized": 0,
+    "attemptConsumed": false
+  },
+  "physicalProbeExecuted": false,
+  "stage8Complete": false
+}

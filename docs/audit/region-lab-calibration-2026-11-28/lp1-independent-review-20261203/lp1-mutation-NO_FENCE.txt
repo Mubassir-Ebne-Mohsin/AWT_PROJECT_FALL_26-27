@@ -1,0 +1,36 @@
+✖ LP14 guard sensitivity: no interpretation before forwarding and irreversible stop fence (2.0629ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 153.058
+
+✖ failing tests:
+
+test at calibration\region-lab\test\timing-r2-low-perturbation-diag.test.mjs:404:1
+✖ LP14 guard sensitivity: no interpretation before forwarding and irreversible stop fence (2.0629ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /LP1_TEST_STOP/. Input:
+  
+  'Error: TIMING_R2_HELLO_REQUIRED'
+  
+      at async TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r2-low-perturbation-diag.test.mjs:405:121)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: TIMING_R2_HELLO_REQUIRED
+        at ensureR2 (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/timing-r2-core.mjs:12:18)
+        at LowPerturbationBrokerClientR2.launchContainedQuery (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/timing-r2-win32-broker-client-v3.mjs:574:5)
+        at LowPerturbationBrokerClientR2.launchContainedQuery (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/timing-r2-low-perturbation-observer.mjs:42:18)
+        at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r2-low-perturbation-diag.test.mjs:405:145)
+        at Test.runInAsyncScope (node:async_hooks:228:14)
+        at Test.run (node:internal/test_runner/test:1118:25)
+        at Test.start (node:internal/test_runner/test:1015:17)
+        at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17),
+    expected: /LP1_TEST_STOP/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

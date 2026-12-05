@@ -1,0 +1,40 @@
+✖ registered resolution metadata is pinned and unknown resolutions are rejected before lookup (782.4626ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1199.3106
+
+✖ failing tests:
+
+test at ..\..\..\..\.codex\visualizations\2026\10\22\01a16359-aa40-7850-81b4-7b0b3f49cda9\pgcpu1-private-capture-20261205\mutation-cases\unknown-resolution\test\pgcpu1-private-capture-v1.test.mjs:112:1
+✖ registered resolution metadata is pinned and unknown resolutions are rejected before lookup (782.4626ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /UNREGISTERED_RESOLUTION/. Input:
+  
+  'Error: PGCPU1_MODULE_OBSERVER_RESOLUTION_BINDING'
+  
+      at TestContext.<anonymous> (file:///C:/Users/mubas/.codex/visualizations/2026/10/22/01a16359-aa40-7850-81b4-7b0b3f49cda9/pgcpu1-private-capture-20261205/mutation-cases/unknown-resolution/test/pgcpu1-private-capture-v1.test.mjs:112:547)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: PGCPU1_MODULE_OBSERVER_RESOLUTION_BINDING
+        at check (file:///C:/Users/mubas/.codex/visualizations/2026/10/22/01a16359-aa40-7850-81b4-7b0b3f49cda9/pgcpu1-private-capture-20261205/mutation-cases/unknown-resolution/lib/pgcpu1-early-observer-v1.mjs:7:33)
+        at packagePinsFor (file:///C:/Users/mubas/.codex/visualizations/2026/10/22/01a16359-aa40-7850-81b4-7b0b3f49cda9/pgcpu1-private-capture-20261205/mutation-cases/unknown-resolution/lib/pgcpu1-early-observer-v1.mjs:12:257)
+        at Object.resolve (file:///C:/Users/mubas/.codex/visualizations/2026/10/22/01a16359-aa40-7850-81b4-7b0b3f49cda9/pgcpu1-private-capture-20261205/mutation-cases/unknown-resolution/lib/pgcpu1-early-observer-v1.mjs:20:495)
+        at file:///C:/Users/mubas/.codex/visualizations/2026/10/22/01a16359-aa40-7850-81b4-7b0b3f49cda9/pgcpu1-private-capture-20261205/mutation-cases/unknown-resolution/test/pgcpu1-private-capture-v1.test.mjs:112:566
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at TestContext.<anonymous> (file:///C:/Users/mubas/.codex/visualizations/2026/10/22/01a16359-aa40-7850-81b4-7b0b3f49cda9/pgcpu1-private-capture-20261205/mutation-cases/unknown-resolution/test/pgcpu1-private-capture-v1.test.mjs:112:547)
+        at Test.runInAsyncScope (node:async_hooks:228:14)
+        at Test.run (node:internal/test_runner/test:1118:25)
+        at Test.start (node:internal/test_runner/test:1015:17),
+    expected: /UNREGISTERED_RESOLUTION/,
+    operator: 'throws',
+    diff: 'simple'
+  }

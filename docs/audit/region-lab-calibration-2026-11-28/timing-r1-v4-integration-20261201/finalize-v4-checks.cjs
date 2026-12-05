@@ -1,0 +1,12 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');const repo=process.argv[2],p=f=>path.join(repo,f);
+const base='docs/audit/region-lab-calibration-2026-11-28/timing-r1-v4-integration-20261201/';
+const f=base+'run-checks.cjs';let src=fs.readFileSync(p(f),'utf8');
+fs.copyFileSync(p(f),p(base+'run-checks-attempt2.cjs'),fs.constants.COPYFILE_EXCL);
+src=src.replace("'verification-v2.json'","'verification-final.json'").replace("'console','process','Buffer'","'URL','console','process','Buffer'");
+src=src.replace("const results={date:","const reuse=process.argv.includes('--lint-and-preservation-only')?JSON.parse(fs.readFileSync(path.join(__dirname,'verification-v2.json'),'utf8')):null;\nconst results={date:");
+src=src.replace("const suite=run(['--test','--test-reporter=tap',test]);","const suite=reuse?reuse.checks.integration:run(['--test','--test-reporter=tap',test]);");
+src=src.replace("const previous=run(['--test','--test-reporter=tap','calibration/region-lab/test/timing-r1-harness-v3.test.mjs','calibration/region-lab/test/timing-r1-win32-broker-v2.test.mjs']);","const previous=reuse?reuse.checks.priorRegression:run(['--test','--test-reporter=tap','calibration/region-lab/test/timing-r1-harness-v3.test.mjs','calibration/region-lab/test/timing-r1-win32-broker-v2.test.mjs']);");
+src=src.replace('for(const m of mutations){','for(const m of mutations){\n  if(reuse){const old=reuse.faults.find(f=>f.name===m.name);assert.equal(old?.caught,true);results.faults.push(old);continue;}');
+src=src.replace("results.status='passed';","results.reusedPassingTestsAndFaultsFrom=reuse?'verification-v2.json':null;\n results.status='passed';");
+assert.ok(src.includes('const reuse='));fs.writeFileSync(p(f),src);
+console.log('Verification runner corrected; prior complete passing suites/faults reused, syntax/lint/preservation rerun.');

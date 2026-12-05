@@ -1,0 +1,224 @@
+{
+  "nativeExecutions": 0,
+  "allAssertionsPassed": true,
+  "cases": [
+    {
+      "name": "online-control",
+      "completed": 30,
+      "launches": 30,
+      "power": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "classification": "INCONCLUSIVE_NO_RECURRENCE_IN_30_SAMPLES",
+      "diagnosticStop": null,
+      "budgetFault": null,
+      "cleanupProof": {
+        "cleanupComplete": true,
+        "timedOut": false,
+        "cleanupDeadlineAt": 34727.9,
+        "cleanupCompletedAt": 29729.100000000002,
+        "unresolvedContainers": 0,
+        "reason": null
+      },
+      "brokerExitCode": 0
+    },
+    {
+      "name": "unknown-first",
+      "completed": 1,
+      "launches": 1,
+      "power": [
+        null
+      ],
+      "classification": "HOST_POWER_OVERLAP_OR_WATCHDOG_STOP",
+      "diagnosticStop": {
+        "reason": "DIAGNOSTIC_POWER_UNKNOWN",
+        "triggerKind": "power",
+        "atMs": 783.8000000000001,
+        "scopeId": "stageb-p1-seq-q1",
+        "jobId": "job-1",
+        "observedAcPower": null,
+        "signaled": true,
+        "rejectedPostStopLaunches": 0
+      },
+      "budgetFault": null,
+      "cleanupProof": {
+        "cleanupComplete": true,
+        "timedOut": false,
+        "cleanupDeadlineAt": 5784.6,
+        "cleanupCompletedAt": 785.8000000000001,
+        "unresolvedContainers": 0,
+        "reason": null
+      },
+      "brokerExitCode": 0
+    },
+    {
+      "name": "offline-first",
+      "completed": 1,
+      "launches": 1,
+      "power": [
+        false
+      ],
+      "classification": "HOST_POWER_OVERLAP_OR_WATCHDOG_STOP",
+      "diagnosticStop": {
+        "reason": "DIAGNOSTIC_POWER_OFFLINE",
+        "triggerKind": "power",
+        "atMs": 783.8000000000001,
+        "scopeId": "stageb-p1-seq-q1",
+        "jobId": "job-1",
+        "observedAcPower": false,
+        "signaled": true,
+        "rejectedPostStopLaunches": 0
+      },
+      "budgetFault": null,
+      "cleanupProof": {
+        "cleanupComplete": true,
+        "timedOut": false,
+        "cleanupDeadlineAt": 5784.6,
+        "cleanupCompletedAt": 785.8000000000001,
+        "unresolvedContainers": 0,
+        "reason": null
+      },
+      "brokerExitCode": 0
+    },
+    {
+      "name": "online-to-unknown-at-index-7",
+      "completed": 8,
+      "launches": 8,
+      "power": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        null
+      ],
+      "classification": "HOST_POWER_OVERLAP_OR_WATCHDOG_STOP",
+      "diagnosticStop": {
+        "reason": "DIAGNOSTIC_POWER_UNKNOWN",
+        "triggerKind": "power",
+        "atMs": 7727.099999999999,
+        "scopeId": "stageb-p1-seq-q8",
+        "jobId": "job-8",
+        "observedAcPower": null,
+        "signaled": true,
+        "rejectedPostStopLaunches": 0
+      },
+      "budgetFault": null,
+      "cleanupProof": {
+        "cleanupComplete": true,
+        "timedOut": false,
+        "cleanupDeadlineAt": 12727.9,
+        "cleanupCompletedAt": 7729.099999999999,
+        "unresolvedContainers": 0,
+        "reason": null
+      },
+      "brokerExitCode": 0
+    },
+    {
+      "name": "budget-only",
+      "completed": 1,
+      "launches": 1,
+      "power": [
+        true
+      ],
+      "classification": "INVALID_OR_INCOMPLETE_DIAGNOSTIC",
+      "diagnosticStop": {
+        "reason": "DIAGNOSTIC_WIRE_LOG_BUDGET_EXCEEDED",
+        "triggerKind": "budget",
+        "atMs": 783.8000000000001,
+        "scopeId": "stageb-p1-seq-q1",
+        "jobId": null,
+        "observedAcPower": null,
+        "signaled": true,
+        "rejectedPostStopLaunches": 0
+      },
+      "budgetFault": {
+        "reason": "DIAGNOSTIC_WIRE_LOG_BUDGET_EXCEEDED",
+        "budgetLimitBytes": 900,
+        "capturedBytesBeforeFault": 800,
+        "attemptedTotalBytes": 968,
+        "firstExceededAtMs": 783.8000000000001,
+        "firstExceededScopeId": "stageb-p1-seq-q1",
+        "firstExceededEventType": "job-exited"
+      },
+      "cleanupProof": {
+        "cleanupComplete": true,
+        "timedOut": false,
+        "cleanupDeadlineAt": 5784.6,
+        "cleanupCompletedAt": 785.8000000000001,
+        "unresolvedContainers": 0,
+        "reason": null
+      },
+      "brokerExitCode": 0
+    },
+    {
+      "name": "budget-direct-fence",
+      "completed": 2,
+      "launches": 1,
+      "power": [
+        true,
+        null
+      ],
+      "classification": "INVALID_OR_INCOMPLETE_DIAGNOSTIC",
+      "diagnosticStop": {
+        "reason": "DIAGNOSTIC_WIRE_LOG_BUDGET_EXCEEDED",
+        "triggerKind": "budget",
+        "atMs": 783.8000000000001,
+        "scopeId": "stageb-p1-seq-q1",
+        "jobId": null,
+        "observedAcPower": null,
+        "signaled": true,
+        "rejectedPostStopLaunches": 1
+      },
+      "budgetFault": {
+        "reason": "DIAGNOSTIC_WIRE_LOG_BUDGET_EXCEEDED",
+        "budgetLimitBytes": 900,
+        "capturedBytesBeforeFault": 800,
+        "attemptedTotalBytes": 968,
+        "firstExceededAtMs": 783.8000000000001,
+        "firstExceededScopeId": "stageb-p1-seq-q1",
+        "firstExceededEventType": "job-exited"
+      },
+      "cleanupProof": {
+        "cleanupComplete": true,
+        "timedOut": false,
+        "cleanupDeadlineAt": 6689,
+        "cleanupCompletedAt": 1690.2,
+        "unresolvedContainers": 0,
+        "reason": null
+      },
+      "brokerExitCode": 0
+    }
+  ]
+}

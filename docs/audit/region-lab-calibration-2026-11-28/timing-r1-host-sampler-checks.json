@@ -1,0 +1,78 @@
+{
+  "kind": "synthetic-owned-host-sampler-engineering",
+  "suite": {
+    "tests": 34,
+    "passed": 34,
+    "previousCoreTests": 16,
+    "newSamplerTests": 18,
+    "output": "✔ frozen nine paired plans match approved preview counts and remain independently owned (25.8959ms)\n✔ engineering receipt authorizes no physical attempt and never consumes itself (0.6026ms)\n✔ memory CPU and readable AC gates preserve exact limits and unknown status (1.9085ms)\n✔ nearest rank retains signed early values, exact boundaries and nonfinite refusal (0.3183ms)\n✔ dispatch timing uses both full and observation cohorts and inclusive five ms boundary (55.5241ms)\n✔ maximum over fifty, missing/early sends and lineage errors cannot pass (134.5136ms)\n✔ late success, timeout, missing echo and changed local completion are invalid (135.2175ms)\n✔ dispatch-only pass cannot become full-cell screen without explicit lifecycle/resource/source evidence (261.1296ms)\n✔ trace ledger snapshots observations, accounts exact serialized bytes and refuses larger limits (5.4375ms)\n✔ fractional exact deadline records actual arms and callback entry without extra delay (1.9557ms)\n✔ multi-early callbacks never dispatch before fixed deadline and preserve every rearm (3.5405ms)\n✔ rearm cap stops nonadvancing injected clock at128 rearms without spinning (20.8264ms)\n✔ settled client cancellation clears even a zero-valued timer handle (1.0158ms)\n✔ early end and expiry callbacks recheck their exact monotonic deadline (8.6729ms)\n✔ backwards and nonfinite clocks fail closed; duplicate chains and closed timers refused (2.1786ms)\n✔ trace overflow and late cancelled callbacks invalidate rather than silently disappear (1.4605ms)\n✔ engineering receipt and physical/default modes reject before memory process or timer effects (4.5687ms)\n✔ fixed command matches existing helper workload and is hidden bounded and shell-free (1.2257ms)\n✔ valid sample captures RAM before async power return and verifies owned exit (6.5506ms)\n✔ sample over two seconds old is invalid even with successful power completion (2.8091ms)\n✔ readable AC loss invalidates unknown power while initially unknown is retained honestly (10.0441ms)\n✔ offline power invalidates and low RAM or CPU prevents creating a power child (6.159ms)\n✔ overlapping tick is retained as fault and cannot be silently made up (4.4448ms)\n✔ query timeout terminates only its returned owned tree and records invalidity (2.6016ms)\n✔ output overflow and synchronous completion race never pass or store excess bytes (9.1335ms)\n✔ unexpected stream and nonzero exit are failures, never unknown-power successes (3.689ms)\n✔ descendant remaining after root exit is terminated through the owned scope only (4.4043ms)\n✔ unkillable owned tree and hanging exit proof remain incomplete within five second cleanup bound (6.5798ms)\n✔ close during active sampling cancels only owned work and forbids new ticks (3.6889ms)\n✔ invalid ownership or throwing factory is quarantined, never used to kill an arbitrary PID (6.9889ms)\n✔ late output after terminal is retained as a lifecycle fault without rewriting saved outcome (2.2825ms)\n✔ non-Windows sampling records unknown power and never creates a Windows query (1.0486ms)\n✔ freshness accepts exactly two seconds and rejects later completion (1.8822ms)\n✔ late exit proof cannot trigger a new termination after cleanup deadline (2.9773ms)\nℹ tests 34\nℹ suites 0\nℹ pass 34\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 959.17\n"
+  },
+  "faults": [
+    {
+      "name": "stale memory accepted",
+      "status": 1,
+      "caught": true,
+      "output": "✖ sample over two seconds old is invalid even with successful power completion (11.2424ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 106.7595\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-host-sampler.test.mjs:25:1\n✖ sample over two seconds old is invalid even with successful power completion (11.2424ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  true !== false\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-host-sampler.test.mjs:25:169)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: true,\n    expected: false,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "overlap accepted",
+      "status": 1,
+      "caught": true,
+      "output": "✖ overlapping tick is retained as fault and cannot be silently made up (12.7576ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 124.0131\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-host-sampler.test.mjs:28:1\n✖ overlapping tick is retained as fault and cannot be silently made up (12.7576ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception.\n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-host-sampler.test.mjs:28:207)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: /SAMPLER_OVERLAP/,\n    operator: 'throws',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "omit owned timeout termination",
+      "status": 1,
+      "caught": true,
+      "output": "✖ query timeout terminates only its returned owned tree and records invalidity (10.3948ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 156.4956\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-host-sampler.test.mjs:29:1\n✖ query timeout terminates only its returned owned tree and records invalidity (10.3948ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n  + actual - expected\n  \n  + []\n  - [\n  -   7001\n  - ]\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-host-sampler.test.mjs:29:305)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: [],\n    expected: [ 7001 ],\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "output cap omitted",
+      "status": 1,
+      "caught": true,
+      "output": "✖ output overflow and synchronous completion race never pass or store excess bytes (17.1281ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 167.0396\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-host-sampler.test.mjs:30:1\n✖ output overflow and synchronous completion race never pass or store excess bytes (17.1281ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  true !== false\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-host-sampler.test.mjs:30:239)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: true,\n    expected: false,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "late cleanup continuation allowed",
+      "status": 1,
+      "caught": true,
+      "output": "✖ late exit proof cannot trigger a new termination after cleanup deadline (7.7191ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 115.0227\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-host-sampler.test.mjs:39:1\n✖ late exit proof cannot trigger a new termination after cleanup deadline (7.7191ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  1 !== 0\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-host-sampler.test.mjs:39:344)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 1,\n    expected: 0,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "physical guard removed",
+      "status": 1,
+      "caught": true,
+      "output": "✖ engineering receipt and physical/default modes reject before memory process or timer effects (2.3937ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 92.7673\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-host-sampler.test.mjs:22:1\n✖ engineering receipt and physical/default modes reject before memory process or timer effects (2.3937ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception.\n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-host-sampler.test.mjs:22:308)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.start (node:internal/test_runner/test:1015:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: /SAMPLER_SYNTHETIC_ONLY/,\n    operator: 'throws',\n    diff: 'simple'\n  }\n"
+    }
+  ],
+  "checks": [
+    {
+      "file": "calibration/region-lab/lib/timing-r1-host-sampler.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    },
+    {
+      "file": "calibration/region-lab/test/timing-r1-host-sampler.test.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    }
+  ],
+  "candidateHashes": {
+    "calibration/region-lab/lib/timing-r1-host-sampler.mjs": "dda55aec4c32cdb83d66cfef4cf1dbc3ed36c2c9e6fd0f27ee2f4a39bd9a9a67",
+    "calibration/region-lab/test/timing-r1-host-sampler.test.mjs": "257a83ab2af08b14193cbcf6d3203641c290e21d709552688618ae0775eeebda"
+  },
+  "protectedSourcesVerified": 10,
+  "measuredArtifactHashesVerified": 22,
+  "priorCandidatesAndCorePreserved": true,
+  "oldPowerWorkloadCommandMatched": true,
+  "initialFailures": [
+    "Added late-exit-proof test reproduced an extra termination after the cleanup deadline (1 != 0); added continuation guards, same assertion now passes.",
+    "First PowerShell inline replacement had a parser error before edits; reapplied using a literal JavaScript helper.",
+    "New audit runner initially used the reserved CommonJS module identifier; a broad rename also changed the lint sourceType string. Corrected both runner-only errors before final verification."
+  ],
+  "nativeProcessStarted": false,
+  "hostMeasurementPerformed": false,
+  "physicalAdapterIntegrated": false,
+  "stage8Complete": false,
+  "remaining": "Native owned-tree containment backend and resource/echo worker/RPC integration, then complete cell/resource lifecycle validation and guarded campaign."
+}

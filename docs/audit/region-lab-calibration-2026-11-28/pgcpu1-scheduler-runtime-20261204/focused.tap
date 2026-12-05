@@ -1,0 +1,28 @@
+✔ absolute arrivals retain all 50000 roots with at most one pending arrival timer (117.0292ms)
+✔ tied arrivals yield after bounded batches without changing order or origin (4.3377ms)
+✔ late scheduling never rebases the registered schedule (0.4122ms)
+✔ max and p99 lateness remain separate unchanged refusal gates (0.7393ms)
+✔ stop cancels pending arrivals and start is once-only (0.2008ms)
+✔ offer failure stops all further delivery with evidence retained (0.1948ms)
+✔ scheduler replay rejects reordered, missing and rebased proof rows (0.3039ms)
+✔ scheduled coordinator retains fixed windows, measured cohorts and cleanup (62.4063ms)
+✔ external coordinator stop cancels the independent arrival cursor (12.0243ms)
+✔ runtime replay keeps fake consistency separate from physical qualification (1.4531ms)
+✔ runtime replay rejects missing role/stage and incomplete coverage (0.7452ms)
+✔ runtime replay rejects PID/thread/creation/nonce and package replay (1.146ms)
+✔ unknown, missing, alias and drifted loaded modules refuse closure (2.5326ms)
+✔ emergency-control success cannot be inferred from a normal shutdown (1.0789ms)
+✔ runtime gate requires every independently registered helper image, not a representative helper (0.4831ms)
+✔ parent clock binding is private, monotonic and refuses mixed tuples (0.2915ms)
+✔ native clock cannot be constructed with serialized or absent execution authority (0.1036ms)
+✔ exact review proves a blocked packet and never grants activation (342.4219ms)
+✔ review refuses removing blockers, enabling attempts or changed input bytes (981.05ms)
+✔ emergency completion cannot predate its observed image lifetime (0.9679ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1691.5187

@@ -1,0 +1,296 @@
+{
+  "cases": [
+    {
+      "kind": "delayed-positive",
+      "atExpiry": {
+        "returned": false,
+        "saved": false,
+        "started": true,
+        "finished": false,
+        "activeTimerCount": 2
+      },
+      "callbackReturned": {
+        "cleanupComplete": true,
+        "unresolvedContainers": 0
+      },
+      "final": {
+        "elapsed": 182000,
+        "phase3CleanupProof": {
+          "cleanupComplete": true,
+          "verifiedNoOwnedResources": false,
+          "timedOut": false,
+          "cleanupDeadlineAt": 185000,
+          "cleanupCompletedAt": 182000,
+          "unresolvedContainers": 0,
+          "unresolvedIds": [],
+          "reason": null,
+          "hookOutcomes": {
+            "checkOnAbort": {
+              "hookName": "checkOnAbort",
+              "valid": true,
+              "affirmative": true,
+              "cleanupComplete": true,
+              "noOwnedResources": false,
+              "unresolvedContainers": 0,
+              "unresolvedIds": [],
+              "reason": null,
+              "rawOutcome": {
+                "cleanupComplete": true,
+                "unresolvedContainers": 0
+              },
+              "rawType": "object"
+            },
+            "globalOnAbortCleanup": null
+          }
+        },
+        "cleanupCoordination": {
+          "sharedCleanupDeadlineAt": 185000,
+          "cleanupComplete": true,
+          "unresolvedContainers": 0,
+          "anyPhaseJoinTimedOut": false,
+          "cleanupReasons": [],
+          "phaseCleanupProofs": {
+            "phase1": null,
+            "phase2": null,
+            "phase3": {
+              "cleanupComplete": true,
+              "verifiedNoOwnedResources": false,
+              "timedOut": false,
+              "cleanupDeadlineAt": 185000,
+              "cleanupCompletedAt": 182000,
+              "unresolvedContainers": 0,
+              "unresolvedIds": [],
+              "reason": null,
+              "hookOutcomes": {
+                "checkOnAbort": {
+                  "hookName": "checkOnAbort",
+                  "valid": true,
+                  "affirmative": true,
+                  "cleanupComplete": true,
+                  "noOwnedResources": false,
+                  "unresolvedContainers": 0,
+                  "unresolvedIds": [],
+                  "reason": null,
+                  "rawOutcome": {
+                    "cleanupComplete": true,
+                    "unresolvedContainers": 0
+                  },
+                  "rawType": "object"
+                },
+                "globalOnAbortCleanup": null
+              }
+            }
+          }
+        },
+        "decision": {
+          "classification": "FAILED_NO_GO",
+          "passed": false,
+          "reasons": [
+            "STAGE_B_TOTAL_WATCHDOG_EXCEEDED"
+          ],
+          "checks": {}
+        },
+        "activeTimerCount": 0
+      }
+    },
+    {
+      "kind": "negative-check",
+      "atExpiry": {
+        "returned": true,
+        "saved": true,
+        "started": false,
+        "finished": false,
+        "activeTimerCount": 0
+      },
+      "callbackReturned": {
+        "cleanupComplete": false,
+        "unresolvedContainers": 3,
+        "reason": "OWNED_CHILDREN_STILL_ALIVE"
+      },
+      "final": {
+        "elapsed": 180000,
+        "phase3CleanupProof": {
+          "cleanupComplete": false,
+          "verifiedNoOwnedResources": false,
+          "timedOut": false,
+          "cleanupDeadlineAt": 185000,
+          "cleanupCompletedAt": 180000,
+          "unresolvedContainers": 3,
+          "unresolvedIds": [],
+          "reason": "OWNED_CHILDREN_STILL_ALIVE",
+          "hookOutcomes": {
+            "checkOnAbort": {
+              "hookName": "checkOnAbort",
+              "valid": true,
+              "affirmative": false,
+              "cleanupComplete": false,
+              "noOwnedResources": false,
+              "unresolvedContainers": 3,
+              "unresolvedIds": [],
+              "reason": "OWNED_CHILDREN_STILL_ALIVE",
+              "rawOutcome": {
+                "cleanupComplete": false,
+                "unresolvedContainers": 3,
+                "reason": "OWNED_CHILDREN_STILL_ALIVE"
+              },
+              "rawType": "object"
+            },
+            "globalOnAbortCleanup": null
+          }
+        },
+        "cleanupCoordination": {
+          "sharedCleanupDeadlineAt": 185000,
+          "cleanupComplete": false,
+          "unresolvedContainers": 3,
+          "anyPhaseJoinTimedOut": false,
+          "cleanupReasons": [
+            "OWNED_CHILDREN_STILL_ALIVE"
+          ],
+          "phaseCleanupProofs": {
+            "phase1": null,
+            "phase2": null,
+            "phase3": {
+              "cleanupComplete": false,
+              "verifiedNoOwnedResources": false,
+              "timedOut": false,
+              "cleanupDeadlineAt": 185000,
+              "cleanupCompletedAt": 180000,
+              "unresolvedContainers": 3,
+              "unresolvedIds": [],
+              "reason": "OWNED_CHILDREN_STILL_ALIVE",
+              "hookOutcomes": {
+                "checkOnAbort": {
+                  "hookName": "checkOnAbort",
+                  "valid": true,
+                  "affirmative": false,
+                  "cleanupComplete": false,
+                  "noOwnedResources": false,
+                  "unresolvedContainers": 3,
+                  "unresolvedIds": [],
+                  "reason": "OWNED_CHILDREN_STILL_ALIVE",
+                  "rawOutcome": {
+                    "cleanupComplete": false,
+                    "unresolvedContainers": 3,
+                    "reason": "OWNED_CHILDREN_STILL_ALIVE"
+                  },
+                  "rawType": "object"
+                },
+                "globalOnAbortCleanup": null
+              }
+            }
+          }
+        },
+        "decision": {
+          "classification": "FAILED_NO_GO",
+          "passed": false,
+          "reasons": [
+            "STAGE_B_TOTAL_WATCHDOG_EXCEEDED",
+            "UNRESOLVED_CLEANUP_DEBT:3"
+          ],
+          "checks": {}
+        },
+        "activeTimerCount": 0
+      }
+    },
+    {
+      "kind": "negative-global",
+      "atExpiry": {
+        "returned": true,
+        "saved": true,
+        "started": false,
+        "finished": false,
+        "activeTimerCount": 0
+      },
+      "callbackReturned": {
+        "cleanupComplete": false,
+        "unresolvedContainers": 3,
+        "reason": "OWNED_CHILDREN_STILL_ALIVE"
+      },
+      "final": {
+        "elapsed": 180000,
+        "phase3CleanupProof": {
+          "cleanupComplete": false,
+          "verifiedNoOwnedResources": false,
+          "timedOut": false,
+          "cleanupDeadlineAt": 185000,
+          "cleanupCompletedAt": 180000,
+          "unresolvedContainers": 3,
+          "unresolvedIds": [],
+          "reason": "OWNED_CHILDREN_STILL_ALIVE",
+          "hookOutcomes": {
+            "checkOnAbort": null,
+            "globalOnAbortCleanup": {
+              "hookName": "globalOnAbortCleanup",
+              "valid": true,
+              "affirmative": false,
+              "cleanupComplete": false,
+              "noOwnedResources": false,
+              "unresolvedContainers": 3,
+              "unresolvedIds": [],
+              "reason": "OWNED_CHILDREN_STILL_ALIVE",
+              "rawOutcome": {
+                "cleanupComplete": false,
+                "unresolvedContainers": 3,
+                "reason": "OWNED_CHILDREN_STILL_ALIVE"
+              },
+              "rawType": "object"
+            }
+          }
+        },
+        "cleanupCoordination": {
+          "sharedCleanupDeadlineAt": 185000,
+          "cleanupComplete": false,
+          "unresolvedContainers": 3,
+          "anyPhaseJoinTimedOut": false,
+          "cleanupReasons": [
+            "OWNED_CHILDREN_STILL_ALIVE"
+          ],
+          "phaseCleanupProofs": {
+            "phase1": null,
+            "phase2": null,
+            "phase3": {
+              "cleanupComplete": false,
+              "verifiedNoOwnedResources": false,
+              "timedOut": false,
+              "cleanupDeadlineAt": 185000,
+              "cleanupCompletedAt": 180000,
+              "unresolvedContainers": 3,
+              "unresolvedIds": [],
+              "reason": "OWNED_CHILDREN_STILL_ALIVE",
+              "hookOutcomes": {
+                "checkOnAbort": null,
+                "globalOnAbortCleanup": {
+                  "hookName": "globalOnAbortCleanup",
+                  "valid": true,
+                  "affirmative": false,
+                  "cleanupComplete": false,
+                  "noOwnedResources": false,
+                  "unresolvedContainers": 3,
+                  "unresolvedIds": [],
+                  "reason": "OWNED_CHILDREN_STILL_ALIVE",
+                  "rawOutcome": {
+                    "cleanupComplete": false,
+                    "unresolvedContainers": 3,
+                    "reason": "OWNED_CHILDREN_STILL_ALIVE"
+                  },
+                  "rawType": "object"
+                }
+              }
+            }
+          }
+        },
+        "decision": {
+          "classification": "FAILED_NO_GO",
+          "passed": false,
+          "reasons": [
+            "STAGE_B_TOTAL_WATCHDOG_EXCEEDED",
+            "UNRESOLVED_CLEANUP_DEBT:3"
+          ],
+          "checks": {}
+        },
+        "activeTimerCount": 0
+      }
+    }
+  ],
+  "nativeExecutions": 0
+}

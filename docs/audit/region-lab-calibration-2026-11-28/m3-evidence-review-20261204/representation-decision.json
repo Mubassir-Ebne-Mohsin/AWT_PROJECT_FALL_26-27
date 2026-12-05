@@ -1,0 +1,46 @@
+{
+  "format": "stressforge-pg-representability-decision-v1",
+  "dateLocal": "2026-12-04",
+  "status": "UNSUPPORTED_STATIONARY_MAPPING_REFUSE_FITTING",
+  "scope": "Controlled two-client reused-connection sleep/control fixture at offered40/80/220RPS acrossseeds6011/6029/6047 onthishost.",
+  "evidence": {
+    "runId": "pg-stability-r3-20261204-timestamp1",
+    "manifestSha256": "02e0b1acf6e962f26144c4c2b89ce9ba1df02ff6542a90717656055b79fb65e1",
+    "packageSha256": "58dbc4cad5a9373a7c9c2e26ba914e3981b26a361ba1319b98d95978e4af57cb",
+    "classification": "stationary_distribution_not_supported",
+    "validCells": 18,
+    "failedContrasts": 26,
+    "totalContrasts": 72,
+    "dependenceFlags": 24,
+    "dependenceFlaggedCells": 10
+  },
+  "decision": {
+    "singleConstantOrPooledIIDDistributionPermitted": false,
+    "perLoadMeansSelectedFromDiagnosticPermitted": false,
+    "subtractControlTimingFromSleepAsServerDemandPermitted": false,
+    "promoteOrderedDiagnosticTraceAsFitPermitted": false,
+    "interpolateOrExtrapolateFromTheseThreeLoadsPermitted": false,
+    "diagnosticToAcceptancePromotionPermitted": false,
+    "newModelOrFixtureAutomaticallySelected": false,
+    "currentNumericalBehaviorChanged": false
+  },
+  "spanRules": {
+    "checkout": "acquireEnd-acquireBegin is checkout/handoff wait, not PostgreSQL query service",
+    "query": "queryEnd-queryBegin is client SQL roundtrip, not pure server CPU",
+    "ownership": "poolAcquireEvent to releaseBegin/releaseEnd are lower/upper ownership bounds; release-call overlap alone is not exclusive overlap",
+    "workerRoundtrip": "doneParent-sentParent includes checkout/query/release/messaging; never fit as database demand",
+    "doubleCounting": "Do not add checkout or an ownership bound on top of query service as if independent extra service."
+  },
+  "futureMethodRequirements": [
+    "Before fresh fitting specify method/fixture and representability domain; material changes require exact versioned proposal and owner approval.",
+    "If proposing load-conditioned mapping, define resource-local load, conditioning and unsupported regions prospectively; these data do not authorize interpolation.",
+    "If proposing correlated service, specify order/jointconnection-dependence and time/phase lineage; independent resampling must not erase dependence silently.",
+    "Alternative fixture/query selection must be prospective and approved, not chosen automatically from this diagnostic.",
+    "Fresh fitting and untouched held-out identities, all-case gates and repetitions must be fixed before collection; do not reuse this diagnostic as untouched validation."
+  ],
+  "interpretation": "Descriptive pre-registered screening is negative evidence for one unqualified stationary IID mapping, not a causal attribution or universal PostgreSQL law.",
+  "m4Started": false,
+  "nativeExecuted": false,
+  "newMeasurementAuthorized": false,
+  "stage8Complete": false
+}

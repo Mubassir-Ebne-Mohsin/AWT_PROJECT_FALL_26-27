@@ -1,0 +1,58 @@
+{
+  "format": "stressforge-m3-v3-screen-evidence-review-decision-v1",
+  "reviewedAtUtc": "2026-12-03T16:19:08Z",
+  "reviewerType": "isolated-read-only-subagent",
+  "reviewerConversationId": "a362b6d7-a82a-438b-bc39-f2b8cbfc83a4",
+  "notCodexReview": true,
+  "verdict": "ACCEPTED",
+  "acceptedScope": "9-cell V3 physical timing-feasibility screen item under S8-M3 (timing_screen_passed_on_this_host_once); S8-M3 remains ACTIVE for bounded 18-cell resource/PostgreSQL diagnostic; S8-M4 WAITING; Stage 8 INCOMPLETE.",
+  "initialPass": {
+    "verdict": "CHANGES_REQUIRED",
+    "p1Count": 0,
+    "p2Count": 1,
+    "p3Count": 2,
+    "summary": [
+      "Physical run evidence and verified-result.json passed 100% with 0 integrity or gate defects.",
+      "P2 (doc-only): 8 of 9 V2 obs p99 comparison values in REGION-LAB-M3-V3-TIMING-SCREEN-RESULT-2026-12-03.md disagreed with preserved V2 Screen 1 summaries.json.",
+      "P3 (doc-only): Clarify 1,030 rearms across 1,000 roots in V2 and direct 2-decimal rounding (3,603.30 MiB) on Pos 1 Min RAM."
+    ]
+  },
+  "narrowReCheck": {
+    "verdict": "ACCEPTED",
+    "p1Count": 0,
+    "p2Count": 0,
+    "p3Count": 0,
+    "correctedReportSha256": "da29a6f02500d6f70962d10edd7e1482dc01d73111438e269ca67203b2288d32"
+  },
+  "verifiedArtifacts": {
+    "runId": "timing-r2-m3-20261203-v3-pacer-screen1",
+    "classification": "timing_screen_passed_on_this_host_once",
+    "manifestSha256": "77864e10f5313cbecc057dc72f4fdca378587abc6753ba79913c7fe1361d7eb4",
+    "manifestFiles": 23,
+    "pacerBinaryFile": "calibration/region-lab/native/timing-r2-win32-highres-pacer-v1.exe",
+    "pacerBinarySha256": "c6919ec72e0d9d98b3edda9773c42f7e349e91bcf3c8a8cd8056be292faa8a93",
+    "pacerPeMachine": 34404,
+    "pacerPeSubsystem": 2,
+    "v3LedgerSha256": "bfb4e9b1c6a51ae7f217f91ff7ddb0f22e7528d8fcbf9a26d8a84b5fb1378727",
+    "v3ReceiptSha256": "fe4e6fcf6ee3ed2c96a6c7888d8102d175ce916f4394b48ee99b9e36f80d2961",
+    "v3RegistrationSha256": "5d058f8dedfa399f59e5e9f01db52bcaabe8f4a03fc984472957fe039074f2cd",
+    "forensicAuditSha256": "dcaf54169155a2095d91adb08780ffc3c21e6e733e8331c777c70b4cfa40e797",
+    "resultReportSha256": "da29a6f02500d6f70962d10edd7e1482dc01d73111438e269ca67203b2288d32",
+    "preservedPinsIntact": 11
+  },
+  "metrics": {
+    "operationalValidCells": 9,
+    "timingPassCells": 9,
+    "obsP99RangeMs": [2.791, 3.019],
+    "fullMaxRangeMs": [3.28, 6.075],
+    "totalDispatchRearms": 0,
+    "allGlobalTimerResUnchanged": true,
+    "preflightRamMiB": 3629.16,
+    "minDuringRunRamMiB": 3603.305,
+    "maxCleanupMs": 25.915,
+    "lingeringProcesses": 0
+  },
+  "acceptance": false,
+  "productionCalibrated": false,
+  "stage8Complete": false
+}

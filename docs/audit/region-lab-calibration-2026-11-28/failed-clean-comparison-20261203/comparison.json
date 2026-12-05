@@ -1,0 +1,765 @@
+{
+  "dateLocal": "2026-12-03",
+  "kind": "source-and-saved-evidence-comparison",
+  "reports": {
+    "original": {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-run-20261202/phase1-sequential-real-helper.json",
+      "sha256": "a4aac1787dc6f6a262ed96f8ba5e61933814719ddf27a7e018dd693bef46a517",
+      "records": 5,
+      "launched": 5,
+      "valid": 4,
+      "abortedReason": "SAMPLE_INVALID:OWNED_QUERY_TERMINATED",
+      "overlaps": 0,
+      "invalid": [
+        {
+          "index": 4,
+          "reasons": [
+            "OWNED_QUERY_TERMINATED"
+          ],
+          "availableMiB": 2070.48046875
+        }
+      ],
+      "lifecycleMs": {
+        "count": 5,
+        "min": 37.63839999999982,
+        "median": 40.010299999999916,
+        "max": 101.7722,
+        "sum": 260.18089999999904
+      },
+      "warmLifecycleMs": {
+        "count": 4,
+        "min": 37.63839999999982,
+        "median": 39.74279999999999,
+        "max": 41.01719999999932,
+        "sum": 158.40869999999904
+      },
+      "cleanupMs": {
+        "count": 5,
+        "min": 0.7924999999995634,
+        "median": 1.5076000000001386,
+        "max": 3.6333000000000766,
+        "sum": 9.230400000000714
+      },
+      "minimumLaunchedRam": 2070.48046875,
+      "shutdownReqId": 20,
+      "eventReceiveToInitialVerifySendMs": null,
+      "initialVerifyRttMs": null,
+      "completedToInitialVerifyCallMs": null,
+      "sampleRecordedPreSendMs": null,
+      "sampleRecordedPostRecvMs": null,
+      "sessionOverheadCounters": null,
+      "initialProofs": [],
+      "cleanup": {
+        "cleanupComplete": true,
+        "timedOut": false,
+        "cleanupDeadlineAt": 9734.5604,
+        "cleanupCompletedAt": 4746.3589,
+        "unresolvedContainers": 0,
+        "reason": null
+      }
+    },
+    "first": {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-diag-part-a-run-20261202/phase1-diag-part-a-telemetry.json",
+      "sha256": "717d571c50e44a63b04382db1e0f0f6c879d8048ce2dbb8b5e6317ed69bb59e3",
+      "records": 29,
+      "launched": 28,
+      "valid": 28,
+      "abortedReason": "HOST_OR_POWER_GATE_FAILED:memory,power",
+      "overlaps": 0,
+      "invalid": [
+        {
+          "index": 28,
+          "reasons": [
+            "memory",
+            "power"
+          ],
+          "availableMiB": 1459.19921875
+        }
+      ],
+      "lifecycleMs": {
+        "count": 28,
+        "min": 37.64890000000014,
+        "median": 39.51199999999881,
+        "max": 104.28299999999996,
+        "sum": 1195.724699999997
+      },
+      "warmLifecycleMs": {
+        "count": 27,
+        "min": 37.64890000000014,
+        "median": 39.51199999999881,
+        "max": 48.47650000000067,
+        "sum": 1091.4416999999971
+      },
+      "cleanupMs": {
+        "count": 28,
+        "min": 1.2368999999998778,
+        "median": 1.43329999999969,
+        "max": 4.704000000000065,
+        "sum": 44.47600000000318
+      },
+      "minimumLaunchedRam": 1536.625,
+      "shutdownReqId": 87,
+      "eventReceiveToInitialVerifySendMs": {
+        "count": 28,
+        "min": 0.9762000000009721,
+        "median": 1.090599999999995,
+        "max": 1.9800000000000182,
+        "sum": 32.45660000000157
+      },
+      "initialVerifyRttMs": {
+        "count": 28,
+        "min": 0.28319999999985157,
+        "median": 0.3554999999996653,
+        "max": 2.6259000000000015,
+        "sum": 12.512699999994084
+      },
+      "completedToInitialVerifyCallMs": {
+        "count": 28,
+        "min": 0.8531999999977415,
+        "median": 0.9279999999998836,
+        "max": 1.4332000000000562,
+        "sum": 27.79600000000744
+      },
+      "sampleRecordedPreSendMs": {
+        "count": 28,
+        "min": 0.10099999999874854,
+        "median": 0.11610000000018772,
+        "max": 0.4677000000010594,
+        "sum": 3.971799999995426
+      },
+      "sampleRecordedPostRecvMs": {
+        "count": 28,
+        "min": 0.03990000000339933,
+        "median": 0.050599999998667045,
+        "max": 0.22800000000006548,
+        "sum": 1.8177000000102908
+      },
+      "sessionOverheadCounters": {
+        "capturePreSendTotalMs": 6.096200000009674,
+        "capturePostRecvTotalMs": 6.597100000008993
+      },
+      "initialProofs": [
+        {
+          "index": 0,
+          "reqId": 4,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 1,
+          "reqId": 7,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 2,
+          "reqId": 10,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 3,
+          "reqId": 13,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 4,
+          "reqId": 16,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 5,
+          "reqId": 19,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 6,
+          "reqId": 22,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 7,
+          "reqId": 25,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 8,
+          "reqId": 28,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 9,
+          "reqId": 31,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 10,
+          "reqId": 34,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 11,
+          "reqId": 37,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 12,
+          "reqId": 40,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 13,
+          "reqId": 43,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 14,
+          "reqId": 46,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 15,
+          "reqId": 49,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 16,
+          "reqId": 52,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 17,
+          "reqId": 55,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 18,
+          "reqId": 58,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 19,
+          "reqId": 61,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 20,
+          "reqId": 64,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 21,
+          "reqId": 67,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 22,
+          "reqId": 70,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 23,
+          "reqId": 73,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 24,
+          "reqId": 76,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 25,
+          "reqId": 79,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 26,
+          "reqId": 82,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 27,
+          "reqId": 85,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        }
+      ],
+      "cleanup": {
+        "cleanupComplete": true,
+        "timedOut": false,
+        "cleanupDeadlineAt": 33424.6287,
+        "cleanupCompletedAt": 28447.4157,
+        "unresolvedContainers": 0,
+        "reason": null
+      }
+    },
+    "run2": {
+      "file": "docs/audit/region-lab-calibration-2026-11-28/part-a-v3-run2-physical-20261203/phase1-diag-part-a-telemetry.json",
+      "sha256": "0af7d5e36e9d440762182fdcd1ecab0fcbfb32945524c3485c448376ce766745",
+      "records": 30,
+      "launched": 30,
+      "valid": 30,
+      "abortedReason": null,
+      "overlaps": 0,
+      "invalid": [],
+      "lifecycleMs": {
+        "count": 30,
+        "min": 37.46620000000257,
+        "median": 39.66809999999987,
+        "max": 108.71709999999996,
+        "sum": 1269.5150000000021
+      },
+      "warmLifecycleMs": {
+        "count": 29,
+        "min": 37.46620000000257,
+        "median": 39.66809999999987,
+        "max": 48.41440000000148,
+        "sum": 1160.7979000000023
+      },
+      "cleanupMs": {
+        "count": 30,
+        "min": 1.3126000000011118,
+        "median": 1.399600000000646,
+        "max": 4.566200000000094,
+        "sum": 45.75989999999604
+      },
+      "minimumLaunchedRam": 2334.2265625,
+      "shutdownReqId": 93,
+      "eventReceiveToInitialVerifySendMs": {
+        "count": 30,
+        "min": 0.9813000000031025,
+        "median": 1.0573000000003958,
+        "max": 1.949799999999982,
+        "sum": 33.14010000000292
+      },
+      "initialVerifyRttMs": {
+        "count": 30,
+        "min": 0.3110999999989872,
+        "median": 0.35319999999956053,
+        "max": 2.5311000000000377,
+        "sum": 13.067899999995802
+      },
+      "completedToInitialVerifyCallMs": {
+        "count": 30,
+        "min": 0.8266999999998461,
+        "median": 0.9315999999998894,
+        "max": 1.3876999999999953,
+        "sum": 28.58340000000453
+      },
+      "sampleRecordedPreSendMs": {
+        "count": 30,
+        "min": 0.09789999999975407,
+        "median": 0.11050000000068394,
+        "max": 0.3319000000001324,
+        "sum": 3.8496999999944137
+      },
+      "sampleRecordedPostRecvMs": {
+        "count": 30,
+        "min": 0.03950000000259024,
+        "median": 0.04649999999674037,
+        "max": 0.24230000000000018,
+        "sum": 1.7693999999859216
+      },
+      "sessionOverheadCounters": {
+        "capturePreSendTotalMs": 5.816600000002268,
+        "capturePostRecvTotalMs": 6.37499999998613
+      },
+      "initialProofs": [
+        {
+          "index": 0,
+          "reqId": 4,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 1,
+          "reqId": 7,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 2,
+          "reqId": 10,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 3,
+          "reqId": 13,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 4,
+          "reqId": 16,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 5,
+          "reqId": 19,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 6,
+          "reqId": 22,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 7,
+          "reqId": 25,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 8,
+          "reqId": 28,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 9,
+          "reqId": 31,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 10,
+          "reqId": 34,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 11,
+          "reqId": 37,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 12,
+          "reqId": 40,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 13,
+          "reqId": 43,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 14,
+          "reqId": 46,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 15,
+          "reqId": 49,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 16,
+          "reqId": 52,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 17,
+          "reqId": 55,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 18,
+          "reqId": 58,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 19,
+          "reqId": 61,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 20,
+          "reqId": 64,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 21,
+          "reqId": 67,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 22,
+          "reqId": 70,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 23,
+          "reqId": 73,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 24,
+          "reqId": 76,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 25,
+          "reqId": 79,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 26,
+          "reqId": 82,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 27,
+          "reqId": 85,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 28,
+          "reqId": 88,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        },
+        {
+          "index": 29,
+          "reqId": 91,
+          "rootExited": true,
+          "assignedCount": 0,
+          "remainingPids": [],
+          "reason": null,
+          "verified": true
+        }
+      ],
+      "cleanup": {
+        "cleanupComplete": true,
+        "timedOut": false,
+        "cleanupDeadlineAt": 34670.9697,
+        "cleanupCompletedAt": 29686.5085,
+        "unresolvedContainers": 0,
+        "reason": null
+      }
+    }
+  },
+  "diagnosticLaunchedCleanTotal": 58,
+  "physicalRunsStartedByAnalysis": 0,
+  "limitations": [
+    "Independent runs, not randomized paired controls",
+    "Original failing raw initial verification is absent",
+    "Observer overhead counters are not full causal perturbation measurements",
+    "No failure mechanism is uniquely established"
+  ]
+}

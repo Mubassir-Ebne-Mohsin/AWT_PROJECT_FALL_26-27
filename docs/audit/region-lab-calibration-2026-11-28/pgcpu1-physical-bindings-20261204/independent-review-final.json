@@ -1,0 +1,81 @@
+{
+  "dateLocal": "2026-12-04",
+  "reviewer": "Carver",
+  "agentId": "01a24054-6993-7c10-bc12-97edaa9f8635",
+  "verdict": "ACCEPTED_SOURCE_ONLY",
+  "remainingP1": 0,
+  "remainingP2": 0,
+  "independentFocusedTests": 19,
+  "mainCombinedTests": 197,
+  "mainActualSourceFaultChecks": 31,
+  "sourceHashes": [
+    {
+      "file": "calibration/region-lab/lib/pgcpu1-typed-ownership-v1.mjs",
+      "sha256": "06cf62b4eac35fb90891547ea10d72dac18fd06117e8ad44f305a2a7de3369cc",
+      "exitCode": 0
+    },
+    {
+      "file": "calibration/region-lab/lib/pgcpu1-message-transport-v1.mjs",
+      "sha256": "2c2606709cc2c1a02c99433695d9d5a4a3c432578f3853020ebd62e6cdc3813d",
+      "exitCode": 0
+    },
+    {
+      "file": "calibration/region-lab/lib/pgcpu1-power-port-v1.mjs",
+      "sha256": "36e7570c42a2073a3e17c6c15d274c49c0c2637e58c1d71b258d4aa1502351bd",
+      "exitCode": 0
+    },
+    {
+      "file": "calibration/region-lab/lib/pgcpu1-thread-runtime-v1.mjs",
+      "sha256": "ca6d7c52ac979beec6bb9288a93fc1a56f244e0951a021d0178901a92e8743f0",
+      "exitCode": 0
+    },
+    {
+      "file": "calibration/region-lab/lib/pgcpu1-thread-entry-v1.mjs",
+      "sha256": "a963d4c085f1898fc27dc797e8ca7d416b5e11120204144b7171bac6043532f6",
+      "exitCode": 0
+    },
+    {
+      "file": "calibration/region-lab/lib/pgcpu1-launch-bindings-v1.mjs",
+      "sha256": "32ffeaa09dd232f3767b33553158bc0b17232d1373cdf93151ec273071d95f8a",
+      "exitCode": 0
+    },
+    {
+      "file": "calibration/region-lab/lib/pgcpu1-managed-cluster-v1.mjs",
+      "sha256": "74d24980ca98771172a4f699febf9ade2b64b8fe1229f8c0ea6fea4ad4fdeba7",
+      "exitCode": 0
+    },
+    {
+      "file": "calibration/region-lab/lib/pgcpu1-typed-qualification-map-v1.mjs",
+      "sha256": "f5b85d3595b35d27c7187f783adae625505b70810d0a32bbedbfdfe2a624e438",
+      "exitCode": 0
+    },
+    {
+      "file": "calibration/region-lab/lib/pgcpu1-typed-coordinator-v2.mjs",
+      "sha256": "368406e9fab2b4d9ffeb4a3dacce2832dbcd1b36da88369f29528fb447b0de30",
+      "exitCode": 0
+    },
+    {
+      "file": "calibration/region-lab/pgcpu1-discover-dependencies.mjs",
+      "sha256": "4f5fd40ef94bad4c0ea2cee8e880fb62707ed58e7f3e57210b40f31f43d04c7c",
+      "exitCode": 0
+    },
+    {
+      "file": "calibration/region-lab/test/pgcpu1-physical-bindings-v1.test.mjs",
+      "sha256": "e6bbb60ba035b80e2cff6d89a27595be97d2b54d75d028e8bd3b4cffd023cbfd",
+      "exitCode": 0
+    }
+  ],
+  "closedFindings": [
+    "Hung termination no longer skips later cleanup tiers",
+    "Changed PostgreSQL PID refused before stop",
+    "Unmatched raw query refused by complete coverage check"
+  ],
+  "discoveryReview": {
+    "files": 80,
+    "nativeRuntimeFiles": 9,
+    "unresolved": 0,
+    "parser": "TypeScript5.9.3",
+    "scope": "Independent offline rerun and saved hash verification; static current graph only, not observed runtime or physical authorization"
+  },
+  "physicalExecution": false
+}

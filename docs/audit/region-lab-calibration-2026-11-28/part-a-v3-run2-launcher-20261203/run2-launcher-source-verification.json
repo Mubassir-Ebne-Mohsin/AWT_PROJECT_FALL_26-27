@@ -1,0 +1,48 @@
+{
+  "dateLocal": "2026-12-03",
+  "syntaxPassed": true,
+  "readonlyPositive": {
+    "status": "RUN2_PINS_VERIFIED",
+    "sourcePins": 36,
+    "frozenBinaries": 2,
+    "priorEvidencePins": 8,
+    "activeReceipt": false,
+    "attemptConsumed": false,
+    "nativeExecuted": false
+  },
+  "missingAuthorizationGuard": {
+    "status": "RUN2_OWNER_AUTHORIZATION_REQUIRED",
+    "attemptConsumed": false,
+    "nativeExecuted": false
+  },
+  "negativeInputChecks": [
+    {
+      "input": "prior",
+      "exitCode": 1,
+      "rejected": true,
+      "timedOut": false
+    },
+    {
+      "input": "source",
+      "exitCode": 1,
+      "rejected": true,
+      "timedOut": false
+    },
+    {
+      "input": "used-output",
+      "exitCode": 1,
+      "rejected": true,
+      "timedOut": false
+    },
+    {
+      "input": "wrong-receipt",
+      "exitCode": 1,
+      "rejected": true,
+      "timedOut": false
+    }
+  ],
+  "physicalExecuted": false,
+  "activeReceiptWritten": false,
+  "actualSourceFilesMutated": false,
+  "note": "Four changed-input probes use in-memory source injections in isolated Node children; no on-disk runtime source, receipt, marker or evidence modified."
+}

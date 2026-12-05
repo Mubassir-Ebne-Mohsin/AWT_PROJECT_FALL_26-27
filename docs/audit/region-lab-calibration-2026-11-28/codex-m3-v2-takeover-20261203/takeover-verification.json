@@ -1,0 +1,38 @@
+{
+  "status": "BOUNDED_HANDOFF_CHECK_CONFIRMED",
+  "checkedPins": {
+    "calibration/region-lab/timing-r2-m3-engineering.v2.proposed.json": "5eb7ba611787f4a3b631eed4f64557885cc7f99766a2e77d87a4ee9b7216f401",
+    "calibration/region-lab/timing-r2-m3-measurement.v2.proposed.json": "0e9ed1c8cfefca6472d92187bdb031d84cb81e94d74f1892182b7fe1333aef4c",
+    "docs/audit/region-lab-calibration-2026-11-28/m3-cleanup-v2-20261203/activation-plan.NOT-ACTIVE.json": "f35040684347a477da9e6f09e81fa1ecbe3a092b0f8b7e52b7d46f2a15870d70",
+    "docs/audit/region-lab-calibration-2026-11-28/m3-cleanup-v2-20261203/independent-review-decision.json": "48d1589458ba6755438be551de0dc86ef52a73828c9cd881187336369a8116ee",
+    "calibration/region-lab/timing-r2-m3-engineering.v1.proposed.json": "55b98148e9aeb6d68a7929ac896903534e71afbbf4753a613d89978c77a368fc",
+    "calibration/region-lab/timing-r2-m3-measurement.proposed.json": "93f1231f0d706c18e4e41b1ba4ef858e1e7d05d6258e8ba7bdd55b50f0d61a92"
+  },
+  "v2PinsVerified": 60,
+  "v1PinsPreserved": 59,
+  "testsRerunPassed": 32,
+  "priorMutationEvidence": {
+    "caught": 26,
+    "rerunByCodex": false,
+    "file": "docs/audit/region-lab-calibration-2026-11-28/m3-cleanup-v2-20261203/mutation-results.json",
+    "sha256": "8eee2d3e26647460d0aa65f53d1450eec4d681adbda6db334431e1f369a1f3c4"
+  },
+  "priorOfflineBindingEvidence": {
+    "positive": 2,
+    "negative": 21,
+    "rerunByCodex": false,
+    "file": "docs/audit/region-lab-calibration-2026-11-28/m3-cleanup-v2-20261203/offline-verification.json",
+    "sha256": "db3fccd9f5e956c18406e35d80d588e2977075aca695759ae61a721b4e02a939"
+  },
+  "independentReviewer": "Antigravity isolated read-only subagent; not retrospectively Codex review",
+  "retainedP3Observations": [
+    "P3-1: timing-r2-m3-cleanup-proof-v2.mjs:54-63 checks sampler timedOut===true / expiredBeforeReceipt===true (compatible with baseline synthetic parentClose fallback) and does not compare sampler.cleanupDeadlineEpochMs to cutoff; non-blocking because real OwnedHostSamplerR2.close() emits booleans and sets cleanupComplete:false on timeout/expiry, and shared cutoff is strictly enforced across raw.cleanup, containment, and broker.cutoffEpoch.",
+    "P3-2: timing-r2-m3-verifier-v2.mjs:34 verifies receipt.m3Integration===true without repeating receipt.m3CleanupProofV2===true (which binding-v2.mjs:46 enforces pre-execution); non-blocking because verifier-v2 binds exact V2 receipt/packet/inventory/registration format and runs validateTimingCellV3CleanupV2 on every cell.",
+    "P3-3: timing-r2-m3-verifier-v2.mjs:38 checks preflight.json hash and preflight.{valid,cleanupComplete,acPower} without re-checking preflight.broker subfields (checked live by preflightM3 in runtime-v2.mjs:14); non-blocking and outside the V1 P2 cell-validator scope."
+  ],
+  "scope": "Hash preservation, current packet/engineering validation, validator wiring and focused test rerun; not a fresh exhaustive audit or physical acceptance",
+  "nativeExecuted": false,
+  "receiptActivated": false,
+  "realLedgerExists": false,
+  "stage8Complete": false
+}

@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-30",
+  "kind": "codex-win32-broker-review",
+  "submittedAuditSha256": "6d4e1eed0c576e2a882905a61e07bb4386264ef72d1d5011631964117c1e004d",
+  "submittedFileHashesVerified": 8,
+  "preservation": {
+    "frozenDiagnosticSources": 10,
+    "savedPgArtifacts": 22
+  },
+  "independentSyntheticCounterexamples": {
+    "parentRegistrationAfterBrokerLaunch": {
+      "order": [
+        "broker-launch-reply-received",
+        "parent-onPreResume"
+      ],
+      "sourceResumeLine": 1251,
+      "sourceSuccessReplyLine": 1273
+    },
+    "rollbackClaimDespiteFailedTerminationAndProof": {
+      "scopeId": "review-rollback",
+      "containerId": "job-review",
+      "pid": 12345,
+      "rolledBack": true,
+      "reason": "REGISTRATION_REFUSED"
+    },
+    "unboundedControlResponse": {
+      "retainedUnterminatedBytes": 8192,
+      "acceptedOversizedFrameBytes": 8226,
+      "declaredLimitBytes": 4096
+    }
+  },
+  "sourceOnlyDeadlineFinding": {
+    "terminateWaitMs": 2000,
+    "shutdownChecksExpiryOnceBeforeLoop": true,
+    "remainingBudgetNotPassedToWait": true
+  },
+  "nativeTests": "submitted 8/8, not independently replayed in this review",
+  "brokerCompiledOrExecutedByReviewer": false,
+  "physicalCampaignExecuted": false,
+  "acceptance": false,
+  "stage8Complete": false
+}

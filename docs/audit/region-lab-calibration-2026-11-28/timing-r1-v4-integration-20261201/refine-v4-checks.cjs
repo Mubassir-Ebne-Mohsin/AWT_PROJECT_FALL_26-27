@@ -1,0 +1,16 @@
+const fs=require('node:fs'),path=require('node:path');const repo=process.argv[2],p=f=>path.join(repo,f);
+const base='docs/audit/region-lab-calibration-2026-11-28/timing-r1-v4-integration-20261201/';
+const runner=base+'run-checks.cjs';
+fs.copyFileSync(p(runner),p(base+'run-checks-attempt1.cjs'),fs.constants.COPYFILE_EXCL);
+let s=fs.readFileSync(p(runner),'utf8');
+s=s.replace("'verification.json'","'verification-v2.json'").replace("['--import',loader,","['--import',pathToFileURL(loader).href,").replace("'process','Buffer','setTimeout'","'console','process','Buffer','setTimeout'");
+fs.writeFileSync(p(runner),s);
+const integration='calibration/region-lab/lib/timing-r1-integration-v4.mjs';s=fs.readFileSync(p(integration),'utf8');
+s=s.replace("ensure(!brokerFactory||kind==='synthetic','PHYSICAL_BROKER_FACTORY_FORBIDDEN');","ensure(!brokerFactory||kind==='synthetic','PHYSICAL_BROKER_FACTORY_FORBIDDEN');\n  ensure(kind!=='synthetic'||typeof brokerFactory==='function','SYNTHETIC_BROKER_FACTORY_REQUIRED');");
+fs.writeFileSync(p(integration),s);
+const test='calibration/region-lab/test/timing-r1-integration-v4.test.mjs';s=fs.readFileSync(p(test),'utf8');
+s=s.replace("assert.throws(()=>new TimingBrokerSessionV4({receipt,containmentReceipt,generation:'denied'}),/PHYSICAL_NOT_AUTHORIZED/);","assert.throws(()=>new TimingBrokerSessionV4({receipt,containmentReceipt,generation:'denied'}),/PHYSICAL_NOT_AUTHORIZED/);\n assert.throws(()=>new TimingBrokerSessionV4({receipt,containmentReceipt,kind:'synthetic',generation:'no-factory'}),/SYNTHETIC_BROKER_FACTORY_REQUIRED/);");
+fs.writeFileSync(p(test),s);
+const cli='calibration/region-lab/timing-feasibility-v4.mjs';s=fs.readFileSync(p(cli),'utf8');
+s=s.replace("else if(args.length===1&&args[0]==='--preflight')console.log(JSON.stringify(await physicalPreflightV4(receipt(),{containmentReceipt:containmentReceipt()})));","else if(args.length===1&&args[0]==='--preflight'){const sample=await physicalPreflightV4(receipt(),{containmentReceipt:containmentReceipt()});console.log(JSON.stringify(sample));if(sample.valid!==true||sample.cleanupComplete!==true)process.exitCode=2;}");
+fs.writeFileSync(p(cli),s);

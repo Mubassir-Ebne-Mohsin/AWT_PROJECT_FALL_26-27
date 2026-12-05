@@ -1,0 +1,18 @@
+/** Process-envelope decoder. No PID lookup, timestamp substitution or claim of TDH/OS origin. */
+import {inspectAcquisitionPlan,encodeAcquisitionDto as enc,decodeAcquisitionDto as dec,acquisitionHash as sha,fields,demand,validateIdentity,validateContext,sameContext,qpc,pathKey} from './pgcpu1-acquisition-plan-v1.mjs';
+const decoders=new WeakMap(),same=(a,b)=>enc(a).equals(enc(b)),key=i=>i.pid+':'+i.creationFileTime;
+export function createAcquisitionProcessDecoder(plan){const p=inspectAcquisitionPlan(plan),records=[],raw=[],roots=new Map();let invalid=false,reason=null,bytes=0;
+ const api=Object.freeze({registerRoot(launchKey,identity){demand(!invalid&&roots.size<1024&&!roots.has(launchKey),'DECODER_ROOT_ONCE');validateIdentity(identity);demand(![...roots.values()].some(x=>key(x)===key(identity)),'DECODER_ROOT_DUPLICATE');roots.set(launchKey,structuredClone(identity));},
+  feed(b){demand(!invalid,'DECODER_CLOSED');try{demand(Buffer.isBuffer(b)&&bytes+b.length<=8388608&&records.length<8192,'DECODER_CAP');const e=dec(b);fields(e,['format','context','planSha256','schemaSha256','sequence','kind','identity','parent','qpc','uncertaintyQpc','osThreadId','imagePath']);validateContext(e.context);validateIdentity(e.identity);demand(e.format==='pgcpu1-acquisition-process-event-v1'&&sameContext(e.context,p.context)&&e.planSha256===p.planSha256&&e.schemaSha256===p.schemaSha256,'DECODER_SCOPE');demand(e.sequence===records.length+1&&['start','exit','module','unload'].includes(e.kind)&&Number.isSafeInteger(e.osThreadId)&&e.osThreadId>=0,'DECODER_EVENT');const t=qpc(e.qpc),u=qpc(e.uncertaintyQpc);demand(t>=u,'DECODER_TIME');
+   if(e.kind==='start'){validateIdentity(e.parent);demand(typeof e.imagePath==='string'&&e.imagePath.length>0&&e.imagePath.length<=2048,'DECODER_IMAGE');}else demand(e.parent===null,'DECODER_PARENT');
+   if(['module','unload'].includes(e.kind))demand(typeof e.imagePath==='string'&&e.imagePath.length>0&&e.imagePath.length<=2048&&!/[\0\r\n]/.test(e.imagePath),'DECODER_MODULE');
+   if(e.kind==='exit')demand(e.imagePath===null,'DECODER_EXIT_PATH');
+   if(['start','exit'].includes(e.kind))demand(true,'DECODER_DUPLICATE');
+   bytes+=b.length;raw.push(Buffer.from(b));records.push(e);return {recorded:true,complete:false,nativePending:true};
+  }catch(e){invalid=true;reason=String(e.message);if(Buffer.isBuffer(b)&&b.length<=16384&&bytes+b.length<=8388608){bytes+=b.length;raw.push(Buffer.from(b));}throw e;}},
+  lookupExit(identity,resumeQpc){demand(!invalid,'DECODER_INVALID');validateIdentity(identity);demand([...roots.values()].some(x=>same(x,identity)),'DECODER_FOREIGN_ROOT');const match=records.filter(x=>key(x.identity)===key(identity));demand(match.every(x=>same(x.identity,identity)),'DECODER_BIRTH_IDENTITY');const start=match.find(x=>x.kind==='start'),exit=match.find(x=>x.kind==='exit');if(!start||!exit)return null;
+   const profile=p.profiles.find(x=>x.sha256===identity.imageSha256&&x.imageFileId===identity.imageFileId);demand(profile&&pathKey(start.imagePath)===pathKey(profile.path)&&same(start.parent,p.broker),'DECODER_ROOT_IMAGE');
+   demand(qpc(exit.qpc)-qpc(exit.uncertaintyQpc)>=qpc(resumeQpc)&&qpc(start.qpc)+qpc(start.uncertaintyQpc)<=qpc(exit.qpc)-qpc(exit.uncertaintyQpc),'DECODER_EXIT_ORDER');return Object.freeze({exitQpc:exit.qpc,uncertaintyQpc:exit.uncertaintyQpc,complete:false,nativePending:true});},
+  snapshot(){return {invalid,reason,bytes,events:structuredClone(records),roots:roots.size,rawSha256:sha(Buffer.concat(raw)),complete:false,nativePending:true};},raw(){return raw.map(b=>Buffer.from(b));}
+ });decoders.set(api,plan);return api;}
+export function assertAcquisitionProcessDecoder(decoder,plan){demand(decoders.get(decoder)===plan,'PRIVATE_PROCESS_DECODER');return decoder;}

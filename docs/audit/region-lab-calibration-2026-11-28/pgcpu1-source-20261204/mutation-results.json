@@ -1,0 +1,147 @@
+{
+  "scope": "Actual-source synthetic allocator/spec/guard faults; isolated temporary copies; no live SQL/native/physical execution",
+  "tests": 27,
+  "mutationsCaught": 17,
+  "sourceHashes": {
+    "spec": "1a4c61c9bcdab883f75052af0473f3e572823753ddc7d73446b0016e18a1ee5a",
+    "allocator": "b8722052ab8df36dcdfec8a7b259923f8d55506b776711417eb9dea6fab01a8e",
+    "test": "e6a02e22b118e80f1168569a44d594a85d8e8de6f8e31d17b85711eb761a1747"
+  },
+  "results": [
+    {
+      "name": "baseline",
+      "target": null,
+      "tests": 27,
+      "failedAssertions": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "ignore-proposal-pin",
+      "target": "spec",
+      "tests": 27,
+      "failedAssertions": 1,
+      "exitCode": 1
+    },
+    {
+      "name": "change-query-parameter",
+      "target": "spec",
+      "tests": 27,
+      "failedAssertions": 2,
+      "exitCode": 1
+    },
+    {
+      "name": "ignore-effective-jit",
+      "target": "spec",
+      "tests": 27,
+      "failedAssertions": 1,
+      "exitCode": 1
+    },
+    {
+      "name": "accept-sparse-setup",
+      "target": "spec",
+      "tests": 27,
+      "failedAssertions": 1,
+      "exitCode": 1
+    },
+    {
+      "name": "lifo-instead-fifo",
+      "target": "allocator",
+      "tests": 27,
+      "failedAssertions": 1,
+      "exitCode": 1
+    },
+    {
+      "name": "disable-ready-client-rotation",
+      "target": "allocator",
+      "tests": 27,
+      "failedAssertions": 2,
+      "exitCode": 1
+    },
+    {
+      "name": "over-admit-queue",
+      "target": "allocator",
+      "tests": 27,
+      "failedAssertions": 1,
+      "exitCode": 1
+    },
+    {
+      "name": "accept-checksum-error",
+      "target": "allocator",
+      "tests": 27,
+      "failedAssertions": 2,
+      "exitCode": 1
+    },
+    {
+      "name": "discard-client-deadlines",
+      "target": "allocator",
+      "tests": 27,
+      "failedAssertions": 2,
+      "exitCode": 1
+    },
+    {
+      "name": "relabel-late-response",
+      "target": "allocator",
+      "tests": 27,
+      "failedAssertions": 2,
+      "exitCode": 1
+    },
+    {
+      "name": "weaken-reservation-bracket",
+      "target": "allocator",
+      "tests": 27,
+      "failedAssertions": 1,
+      "exitCode": 1
+    },
+    {
+      "name": "ignore-saved-checksum",
+      "target": "allocator",
+      "tests": 27,
+      "failedAssertions": 1,
+      "exitCode": 1
+    },
+    {
+      "name": "ignore-saved-clock",
+      "target": "allocator",
+      "tests": 27,
+      "failedAssertions": 1,
+      "exitCode": 1
+    },
+    {
+      "name": "trust-cleared-expired-issues",
+      "target": "allocator",
+      "tests": 27,
+      "failedAssertions": 1,
+      "exitCode": 1
+    },
+    {
+      "name": "allow-physical-mode",
+      "target": "allocator",
+      "tests": 27,
+      "failedAssertions": 1,
+      "exitCode": 1
+    },
+    {
+      "name": "authorize-profile-activation",
+      "target": "allocator",
+      "tests": 27,
+      "failedAssertions": 1,
+      "exitCode": 1
+    },
+    {
+      "name": "leak-snapshot-reference",
+      "target": "allocator",
+      "tests": 27,
+      "failedAssertions": 1,
+      "exitCode": 1
+    },
+    {
+      "name": "restored",
+      "target": null,
+      "tests": 27,
+      "failedAssertions": 0,
+      "exitCode": 0
+    }
+  ],
+  "liveSqlExecuted": false,
+  "stage8Complete": false
+}

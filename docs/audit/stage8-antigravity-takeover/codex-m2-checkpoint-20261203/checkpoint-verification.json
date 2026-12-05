@@ -1,0 +1,42 @@
+{
+  "decision": "SAVED_EVIDENCE_CHECKPOINT_CONFIRMED",
+  "scope": "Hash/raw-count/math/cleanup/provenance sanity review;not a fresh native run or exhaustive source audit",
+  "dateLocal": "2026-12-03",
+  "v8SourcePins": 40,
+  "lp1SourcePins": 49,
+  "runArtifactHashes": 7,
+  "peBinaries": 2,
+  "phase1": {
+    "valid": 30,
+    "firstMs": 91.87520000000006,
+    "warmP95Ms": 32.3752999999997,
+    "warmMaxMs": 32.42749999999796
+  },
+  "phase2": {
+    "valid": 30,
+    "roles": {
+      "common": 15,
+      "parent": 15
+    },
+    "overlappingPairs": 15,
+    "maxMs": 51.52149999999892
+  },
+  "phase3": {
+    "passed": 10,
+    "launches": 13,
+    "rejected": 6
+  },
+  "lp1Observed": "H2_NON_ROOT_PROCESS_OBSERVED",
+  "remainingProcessImage": "Not identified on frozen LP1 wire;conhost remains inferred",
+  "nativeExecuted": false,
+  "stageCAuthorized": false,
+  "m3Started": false,
+  "stage8Complete": false,
+  "independentPriorReviewSha256": "2fd638b834fba38487a73b4d229d0d6a676e3c2b205fd72f529c01e491383082",
+  "diagnostics": {
+    "kind": "timing-r2-stage-b-v8-verify-diagnostics",
+    "stageBPacketSha256": "035a4fae09ca9ec0c46b9fd296c5d9a1400c6f0334b80cde2a2d02c47aaf360f",
+    "count": 0,
+    "entries": []
+  }
+}

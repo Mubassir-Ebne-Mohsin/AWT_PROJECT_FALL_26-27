@@ -1,0 +1,134 @@
+{
+  "kind": "timing-r1-win32-broker-v2-corrective-synthetic-checks",
+  "generatedAt": "2026-11-29T20:24:53.653Z",
+  "prospectiveProposalV4Sha256": "4f616fd84766adb18c6b7aae824532f2430fe5c84d1249e279b082641a011bf3",
+  "parentPacketSha256": "d8f0cd263d6790a2b78642bd617dabaa3f752fefb2510a8427cf175a40088d0a",
+  "authorization": {
+    "v4ProtocolDeltaApproved": false,
+    "brokerV2Compiled": false,
+    "brokerV2NativeExecuted": false,
+    "physicalTimingCampaignAuthorized": false,
+    "timingAttemptsAuthorized": 0,
+    "timingAttemptConsumed": false
+  },
+  "syntheticSuite": {
+    "file": "calibration/region-lab/test/timing-r1-win32-broker-v2.test.mjs",
+    "exitCode": 0,
+    "expectedTotal": 16,
+    "tests": 16,
+    "pass": 16,
+    "fail": 0
+  },
+  "adapterFaults": [
+    {
+      "name": "Finding 1 fault: remove state!==suspended gate before onPreResume",
+      "pattern": "4. Finding 1: non-suspended broker launch reply",
+      "status": 1,
+      "caught": true,
+      "assertionError": true
+    },
+    {
+      "name": "Finding 2 fault: fabricate rolledBack:true on unverified rollback",
+      "pattern": "7. Finding 2: negative/missing exit proof",
+      "status": 1,
+      "caught": true,
+      "assertionError": true
+    },
+    {
+      "name": "Finding 3 fault: ignore post-receipt cutoff expiry on verify",
+      "pattern": "10. Finding 3: near-cutoff terminate/verify",
+      "status": 1,
+      "caught": true,
+      "assertionError": true
+    },
+    {
+      "name": "Finding 3 fault: shutdown uses fresh timeoutMs for exit wait instead of sharedEnd",
+      "pattern": "12. Finding 3: slow-exit shutdown shares ONE deadline",
+      "status": 1,
+      "caught": true,
+      "assertionError": true
+    },
+    {
+      "name": "Finding 4 fault: disable 4096-byte unterminated receive frame cap",
+      "pattern": "14. Finding 4: 8192-byte unterminated stream",
+      "status": 1,
+      "caught": true,
+      "assertionError": true
+    },
+    {
+      "name": "Auth fault: allow V3 approval receipt on V2/V4 adapter",
+      "pattern": "1. V4 proposal contract",
+      "status": 1,
+      "caught": true,
+      "assertionError": true
+    }
+  ],
+  "proposalFaults": [
+    {
+      "name": "V4 proposal removes resume command",
+      "caught": true,
+      "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'hello',\n    'set-cleanup-cutoff',\n    'launch',\n-   'resume',\n    'terminate',\n    'verify',\n    'shutdown'\n  ]\n"
+    },
+    {
+      "name": "V4 proposal allows launch to return running",
+      "caught": true,
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'running'\n- 'suspended'\n"
+    },
+    {
+      "name": "V4 proposal disables rollback verified exit proof",
+      "caught": true,
+      "message": "Expected values to be strictly equal:\n\nfalse !== true\n"
+    },
+    {
+      "name": "V4 proposal disables immediate oversize rejection",
+      "caught": true,
+      "message": "Expected values to be strictly equal:\n\nfalse !== true\n"
+    },
+    {
+      "name": "V4 proposal authorizes physical timing campaign",
+      "caught": true,
+      "message": "Expected values to be strictly equal:\n\ntrue !== false\n"
+    },
+    {
+      "name": "V4 proposal re-enables unsupported /deterministic flag",
+      "caught": true,
+      "message": "Expected values to be strictly equal:\n\ntrue !== false\n"
+    }
+  ],
+  "syntaxAndLint": [
+    {
+      "file": "calibration/region-lab/lib/timing-r1-win32-broker-adapter-v2.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    },
+    {
+      "file": "calibration/region-lab/test/timing-r1-win32-broker-v2.test.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    }
+  ],
+  "preservation": {
+    "registeredDiagnosticSourcesVerified": 10,
+    "savedMeasuredArtifactsVerified": 22,
+    "priorCandidateFilesVerified": 19,
+    "v1CandidateFilesVerified": 9,
+    "v2CandidateFilesVerified": 9,
+    "v3CandidateFilesVerified": 10,
+    "proposalV2FilesVerified": 3,
+    "proposalV3FilesVerified": 3,
+    "frozenV3BrokerFilesVerified": 10
+  },
+  "submittedHashes": {
+    "calibration/region-lab/timing-feasibility-r1-win32-containment-v4.proposed.json": "4f616fd84766adb18c6b7aae824532f2430fe5c84d1249e279b082641a011bf3",
+    "docs/REGION-LAB-TIMING-R1-WIN32-CONTAINMENT-PROPOSAL-V4.md": "86f7269b3b3e15c8d52695cef6d432fcaee38b2a5997c30524b6e2365336f087",
+    "calibration/region-lab/native/timing-r1-win32-job-broker-v2.cs": "145b476fb0c23937d1e40a15ccd79b8eff34e4276781bdfb5c327f6b4b30e7e8",
+    "calibration/region-lab/lib/timing-r1-win32-broker-adapter-v2.mjs": "2b9b2bc96fa63a40c120de86d6f6261ff7fa78402321d6f24f567c45ce442a1d",
+    "calibration/region-lab/test/timing-r1-win32-broker-v2.test.mjs": "d43a83cf722c459acd409ae34c461fdcd828971dc6b3d9bd8b915e1f5ea51659",
+    "docs/audit/stage8-antigravity-takeover/timing-r1-win32-broker-v2/run-win32-broker-v2-checks.cjs": "4665e56d486b64a85f77f4ad0909a96db72df00a945a166b9f454049cef8da3e"
+  },
+  "nativeV2ContainmentPhysicallyVerified": false,
+  "physicalNineCellTimingCampaignExecuted": false,
+  "acceptance": false,
+  "productionCalibrated": false,
+  "stage8Complete": false
+}

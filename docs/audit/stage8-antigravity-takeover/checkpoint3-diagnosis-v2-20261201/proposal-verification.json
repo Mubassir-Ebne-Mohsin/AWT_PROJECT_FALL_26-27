@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-01",
+  "kind": "checkpoint3-diagnosis-v2-and-r2-proposal-verification",
+  "head": "f22701d",
+  "canonicalR2ProposalValid": true,
+  "diagnosisV2Valid": true,
+  "syntheticDurationBoundCheckPassed": true,
+  "savedRunVerifiedFiles": 13,
+  "savedRunVerified": true,
+  "preservedParentPointersVerifiedCount": 9,
+  "mutationsTotal": 6,
+  "mutationsCaught": 6,
+  "mutationResults": [
+    {
+      "id": "M1_SELF_AUTHORIZED_EXECUTION",
+      "caught": true,
+      "errorMessage": "physical execution must be false\n\ntrue !== false\n"
+    },
+    {
+      "id": "M2_RELAXED_TIMING_AND_RAM_GATES",
+      "caught": true,
+      "errorMessage": "Limit minFreeMemoryMiB drifted from R1\n\n1024 !== 2048\n"
+    },
+    {
+      "id": "M3_REUSED_CONSUMED_R1_LEDGER_AND_SEED",
+      "caught": true,
+      "errorMessage": "R2 must use a fresh seed"
+    },
+    {
+      "id": "M4_PROMISED_UNMEASURED_LATENCY",
+      "caught": true,
+      "errorMessage": "must set noPromisedLatencyGuarantee=true\n\nfalse !== true\n"
+    },
+    {
+      "id": "M5_FORBIDDEN_DETERMINISTIC_COMPILER_FLAG",
+      "caught": true,
+      "errorMessage": "/deterministic must not be in supportedFlags"
+    },
+    {
+      "id": "M6_OVERWRITE_FROZEN_V2_BROKER_BINARY",
+      "caught": true,
+      "errorMessage": "must not overwrite frozen V2 broker"
+    }
+  ],
+  "newArtifactHashes": {
+    "docs/REGION-LAB-TIMING-R1-SCREEN1-DIAGNOSIS-V2-2026-12-01.md": "05ac1dfae8e6dbe33940ede3678ba71b76366041a1e640720fecb7115b00894a",
+    "docs/audit/stage8-antigravity-takeover/checkpoint3-diagnosis-v2-20261201/analyze-screen1-v2.mjs": "d8153cb8a65f61cbbebfd2e46aeb54c4c1b7f8a18fb663ef3ed61763cbe302b7",
+    "docs/audit/stage8-antigravity-takeover/checkpoint3-diagnosis-v2-20261201/diagnosis-v2-evidence.json": "20968037555cc01e8553128ef38c414e181c2e23eecac9aaf8f5ce4d127ac7db",
+    "calibration/region-lab/timing-feasibility-r2.proposed.json": "5fd608ea329669fd2a274dcdfb4a955afb4e6ed8b7c0a77b6705523f9aa7af4b",
+    "docs/REGION-LAB-TIMING-FEASIBILITY-R2-PROPOSAL.md": "1d06de2eb5c861216a4e0c3b9deeaed061ae82e0253f6a2ffe18534fdfb0c272",
+    "docs/audit/stage8-antigravity-takeover/checkpoint3-diagnosis-v2-20261201/verify-diagnosis-and-r2-proposal.mjs": "fac4f1ac66b07e62f4b98d201e6671bdfd3407e0e7e043447075cd536b439ac3"
+  },
+  "physicalExecutionPerformed": false,
+  "compilationPerformed": false,
+  "stage8Complete": false
+}

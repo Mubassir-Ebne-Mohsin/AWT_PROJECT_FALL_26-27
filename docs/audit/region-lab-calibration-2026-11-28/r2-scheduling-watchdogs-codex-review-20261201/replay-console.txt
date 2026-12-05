@@ -1,0 +1,97 @@
+{
+  "overallPass": true,
+  "r2Tests": {
+    "tests": 42,
+    "pass": 42,
+    "fail": 0,
+    "skipped": 0
+  },
+  "frozenR1Tests": {
+    "tests": 53,
+    "pass": 53,
+    "fail": 0,
+    "skipped": 0
+  },
+  "totalTests": {
+    "tests": 95,
+    "pass": 95,
+    "fail": 0
+  },
+  "mutationsCaught": "7/7",
+  "mutationsDetail": [
+    {
+      "id": "R2M1_SKIP_NEXT_TICK_PRE_ARM",
+      "caught": true,
+      "exitStatus": 1,
+      "timedOut": false,
+      "fail": 3,
+      "hasAssertionError": true,
+      "hasUnsettledEventLoop": false
+    },
+    {
+      "id": "R2M2_DISABLE_LIVE_INFLIGHT_OVERLAP_CHECK",
+      "caught": true,
+      "exitStatus": 1,
+      "timedOut": false,
+      "fail": 2,
+      "hasAssertionError": true,
+      "hasUnsettledEventLoop": false
+    },
+    {
+      "id": "R2M3_DISABLE_BOUNDARY_OVERRUN_CHECK",
+      "caught": true,
+      "exitStatus": 1,
+      "timedOut": false,
+      "fail": 1,
+      "hasAssertionError": true,
+      "hasUnsettledEventLoop": false
+    },
+    {
+      "id": "R2M4_DISABLE_WATCHDOG_TIMER_ARM",
+      "caught": true,
+      "exitStatus": 1,
+      "timedOut": false,
+      "fail": 2,
+      "hasAssertionError": true,
+      "hasUnsettledEventLoop": false
+    },
+    {
+      "id": "R2M5_DISABLE_WATCHDOG_POST_RECEIPT_CHECK",
+      "caught": true,
+      "exitStatus": 1,
+      "timedOut": false,
+      "fail": 1,
+      "hasAssertionError": true,
+      "hasUnsettledEventLoop": false
+    },
+    {
+      "id": "R2M6_DISABLE_POST_FINAL_PHASE_TOTAL_CHECK",
+      "caught": true,
+      "exitStatus": 1,
+      "timedOut": false,
+      "fail": 1,
+      "hasAssertionError": true,
+      "hasUnsettledEventLoop": false
+    },
+    {
+      "id": "R2M7_DISABLE_BOUNDED_CLEANUP_WATCHDOG",
+      "caught": true,
+      "exitStatus": 1,
+      "timedOut": false,
+      "fail": 1,
+      "hasAssertionError": true,
+      "hasUnsettledEventLoop": false
+    }
+  ],
+  "preservedMatched": "18/18",
+  "frozenV4Pins": "44/44 (true)",
+  "screen1Files": "13 (verified=true)",
+  "allForbiddenAbsent": true,
+  "syntaxFileHashes": {
+    "calibration/region-lab/lib/timing-r2-stage-b-runner.mjs": "7d67b3c3cc6bdafcc08153ed31e26dc1484ee4c1893c3b56f1138e5996ebcc89",
+    "calibration/region-lab/test/timing-r2-stage-b-runner.test.mjs": "da0d7d1ecf21fdec0e3126689bdba08fadf5975241631985a3fc140af6f5e713",
+    "calibration/region-lab/test/timing-r2-stage-b-scheduling-watchdogs.test.mjs": "022f5ff29f26b4ec554ca33485f1e5609de5466f3fe05a23a7255fd6985ed777"
+  },
+  "reportPath": "../../../Users/mubas/.codex/visualizations/2026/10/22/01a16359-aa40-7850-81b4-7b0b3f49cda9/codex-r2-scheduling-replay.json",
+  "reportSha256": "a2ff5e9c0add64033f436d6284f9418d1fe2b48d1ec522458b4670a4f9811e60"
+}

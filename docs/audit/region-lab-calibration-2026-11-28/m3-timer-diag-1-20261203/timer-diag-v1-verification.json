@@ -1,0 +1,123 @@
+{
+  "format": "stressforge-m3-timer-diag-v1-verification",
+  "verifiedAtUtc": "2026-12-03T14:58:52.226Z",
+  "compiledBinaries": false,
+  "nativeExecuted": false,
+  "receiptActivated": false,
+  "packetFile": "calibration/region-lab/m3-timer-diag-1.proposed.json",
+  "packetSha256": "478a45070a8eb08a926484f79de680f7460123aef9d0da1e110d0d641a8c6cb0",
+  "sourceInventorySha256": "aa36710a9ab29321bd5604a14cba13a83485b1d48c0f168ff9eefd8ae6cd192d",
+  "sourceCount": 5,
+  "sourcePins": {
+    "calibration/region-lab/lib/timing-r2-m3-timer-diag-v1.mjs": "b5ad643581b2bc0b5c4e24cc3592d3cfda803d9d9019828959bfe1628324c2ba",
+    "calibration/region-lab/native/timing-r2-win32-timer-diag-v1.cs": "a27d4d545d7cc46005ac5f28eadbf2d32ca2c4dd6002489ebc30681923eb1fc2",
+    "calibration/region-lab/run-authorized-m3-timer-diag-v1.ps1": "f9a7418119b1dc704b532d5dfa3cc3050f8ce6da0cb815b695ce9c53baaca8dc",
+    "calibration/region-lab/test/timing-r2-m3-timer-diag-v1.test.mjs": "af8234b0656189fa73f1c9d2bfcf9241313d2a25ab9702e9f0cfa14f450d8c35",
+    "calibration/region-lab/timing-feasibility-r2-m3-timer-diag-v1.mjs": "c4e93dae017e351261bbb6c600a8d4e4268e766184c7e480223a35830f02ffbf"
+  },
+  "scheduleSha256": "e6b8b4f00497971c1db8dc2b79caa47d3056105080bf917818ca2ffe3b995115",
+  "scheduleTotalSpanMs": 2221.305,
+  "syntaxChecks": {
+    "esmPassed": 3,
+    "psParseOk": true
+  },
+  "directVerify": {
+    "verified": true,
+    "nativeExecuted": false,
+    "packetSha256": "478a45070a8eb08a926484f79de680f7460123aef9d0da1e110d0d641a8c6cb0",
+    "sourceInventorySha256": "aa36710a9ab29321bd5604a14cba13a83485b1d48c0f168ff9eefd8ae6cd192d",
+    "sourceCount": 5,
+    "scheduleSha256": "e6b8b4f00497971c1db8dc2b79caa47d3056105080bf917818ca2ffe3b995115",
+    "receiptVerified": false
+  },
+  "psVerifyJson": {
+    "exitCode": 0,
+    "verified": true,
+    "nativeExecuted": false,
+    "packetSha256": "478a45070a8eb08a926484f79de680f7460123aef9d0da1e110d0d641a8c6cb0",
+    "sourceInventorySha256": "aa36710a9ab29321bd5604a14cba13a83485b1d48c0f168ff9eefd8ae6cd192d",
+    "sourceCount": 5,
+    "scheduleSha256": "e6b8b4f00497971c1db8dc2b79caa47d3056105080bf917818ca2ffe3b995115",
+    "receiptVerified": false
+  },
+  "syntheticTests": {
+    "exitCode": 0,
+    "summaryLines": [
+      "# tests 7",
+      "# pass 7",
+      "# fail 0"
+    ]
+  },
+  "mutationChecks": {
+    "total": 6,
+    "caught": 6,
+    "restoredExactBytes": true,
+    "results": [
+      {
+        "id": "TDM1_SKIP_FORBIDDEN_API_CHECK",
+        "caught": true,
+        "exitCode": 1
+      },
+      {
+        "id": "TDM2_ALLOW_DETERMINISTIC_FLAG",
+        "caught": true,
+        "exitCode": 1
+      },
+      {
+        "id": "TDM3_SKIP_PRESERVED_DRIFT",
+        "caught": true,
+        "exitCode": 1
+      },
+      {
+        "id": "TDM4_ALLOW_TWO_ATTEMPTS",
+        "caught": true,
+        "exitCode": 1
+      },
+      {
+        "id": "TDM5_SKIP_GLOBAL_UNCHANGED_CLASSIFY",
+        "caught": true,
+        "exitCode": 1
+      },
+      {
+        "id": "TDM6_RELAX_PIPE_P99_LIMIT",
+        "caught": true,
+        "exitCode": 1
+      }
+    ]
+  },
+  "absentCheck": {
+    "calibration/region-lab/approval.m3-timer-diag-1.json": "ABSENT",
+    "calibration/region-lab/native/timing-r2-win32-timer-diag-v1.exe": "ABSENT",
+    "docs/audit/region-lab-calibration-2026-11-28/m3-timer-diag-1": "ABSENT"
+  },
+  "preservedPinsVerified": {
+    "v2EngineeringManifest": {
+      "file": "calibration/region-lab/timing-r2-m3-engineering.v2.proposed.json",
+      "sha256": "5eb7ba611787f4a3b631eed4f64557885cc7f99766a2e77d87a4ee9b7216f401"
+    },
+    "v2PhysicalPacket": {
+      "file": "calibration/region-lab/timing-r2-m3-measurement.v2.proposed.json",
+      "sha256": "0e9ed1c8cfefca6472d92187bdb031d84cb81e94d74f1892182b7fe1333aef4c"
+    },
+    "frozenHelperV2": {
+      "file": "calibration/region-lab/native/timing-r2-win32-power-status-v2.exe",
+      "sha256": "78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a91"
+    },
+    "frozenBrokerV5": {
+      "file": "calibration/region-lab/native/timing-r2-win32-job-broker-v5.exe",
+      "sha256": "4f472660be7d958311c9505dba64322efe50c424c6a35c58813ab9ea1599bf83"
+    },
+    "screen1Manifest": {
+      "file": "calibration/region-lab/timing-feasibility-runs/timing-r2-m3-20261203-cleanup2-screen1/manifest.json",
+      "sha256": "1a5222885af046efe4b521af32ab54476343495c29193ab7290ea8ab6f5fc1ab"
+    },
+    "consumedR2Ledger": {
+      "file": "calibration/region-lab/timing-feasibility-runs/timing-feasibility-r2-attempt-consumed.json",
+      "sha256": "163682f68c363d6afb01d83bcb8d14e7877958f87411ab1c20ed7ac9e24994ee"
+    },
+    "activatedV2Receipt": {
+      "file": "calibration/region-lab/approval.timing-r2-m3-v2.json",
+      "sha256": "4b6d6f9af05398754f6242c040eee71f4ae7016c436f7f30eb957dad194631a1"
+    }
+  }
+}

@@ -1,0 +1,348 @@
+{
+  "checkpoint": "timing-r2-stage-b-r2-scheduling-watchdogs-20261201",
+  "scope": "R2_ANCHORED_SCHEDULING_AND_WATCHDOGS_ONLY",
+  "generatedAtUtc": "2026-12-01T16:14:59.778Z",
+  "reviewReference": "docs/CODEX-R2-STAGE-B-V2-REVIEW-2026-12-01.md",
+  "remainingStageBFindingsDeferredToNextCheckpoints": [
+    "R3: real Stage B CLI & Phase 3 fixture wiring + partial evidence persistence",
+    "R4: Phase 3 invocation-count accounting, stop-on-first-failure, and repinned Stage B V3 packet"
+  ],
+  "initialFailureAndFixRecord": [
+    {
+      "test": "R2-5 Case C (exact 180000ms boundary vs 179999ms)",
+      "initialFailure": "Initial runStageBValidationR2 post-receipt check used > totalBudgetMs while DeadlineTimers expiry timer fired at >= totalBudgetMs (180000ms), causing Case C at exact 180000ms to fail.",
+      "fix": "Unified runStageBValidationR2 post-receipt and final checks to consistent fail-closed >= totalBudgetMs (matching DeadlineTimers, isCleanupCutoffExpiredR2, and pre-phase checks); updated R2-5 Case C to verify 179999ms passes while 180000ms and 180001ms both fail closed.",
+      "retestResult": "PASS (42/42 R2 synthetic tests, 95/95 combined tests)"
+    }
+  ],
+  "syntaxChecks": [
+    {
+      "file": "calibration/region-lab/lib/timing-r2-stage-b-runner.mjs",
+      "ok": true,
+      "status": 0,
+      "sha256": "7d67b3c3cc6bdafcc08153ed31e26dc1484ee4c1893c3b56f1138e5996ebcc89"
+    },
+    {
+      "file": "calibration/region-lab/test/timing-r2-stage-b-runner.test.mjs",
+      "ok": true,
+      "status": 0,
+      "sha256": "da0d7d1ecf21fdec0e3126689bdba08fadf5975241631985a3fc140af6f5e713"
+    },
+    {
+      "file": "calibration/region-lab/test/timing-r2-stage-b-scheduling-watchdogs.test.mjs",
+      "ok": true,
+      "status": 0,
+      "sha256": "9633170086fd7cb0f7a71d9258961e48056839278ac8fd17497e2eb73d3da6cc"
+    }
+  ],
+  "r2SyntheticSuites": {
+    "suites": [
+      "calibration/region-lab/test/timing-r2-core-and-parser.test.mjs",
+      "calibration/region-lab/test/timing-r2-host-sampler.test.mjs",
+      "calibration/region-lab/test/timing-r2-ownership-deadlines.test.mjs",
+      "calibration/region-lab/test/timing-r2-package-binding.test.mjs",
+      "calibration/region-lab/test/timing-r2-csharp-contract.test.mjs",
+      "calibration/region-lab/test/timing-r2-stage-b-runner.test.mjs",
+      "calibration/region-lab/test/timing-r2-broker-v3-wire-protocol.test.mjs",
+      "calibration/region-lab/test/timing-r2-stage-b-scheduling-watchdogs.test.mjs"
+    ],
+    "exitStatus": 0,
+    "counts": {
+      "tests": 42,
+      "pass": 42,
+      "fail": 0,
+      "skipped": 0
+    },
+    "ok": true
+  },
+  "frozenR1CompatibleSuites": {
+    "suites": [
+      "calibration/region-lab/test/timing-r1-host-sampler.test.mjs",
+      "calibration/region-lab/test/timing-r1-win32-broker-v2.test.mjs",
+      "calibration/region-lab/test/timing-r1-integration-v4-correction.test.mjs",
+      "calibration/region-lab/test/timing-r1-integration-v4-r1-fix.test.mjs"
+    ],
+    "exitStatus": 0,
+    "counts": {
+      "tests": 53,
+      "pass": 53,
+      "fail": 0,
+      "skipped": 0
+    },
+    "ok": true
+  },
+  "totalCombinedTests": {
+    "tests": 95,
+    "pass": 95,
+    "fail": 0
+  },
+  "runtimeMutations": {
+    "total": 7,
+    "caught": 4,
+    "allCaught": false,
+    "results": [
+      {
+        "id": "R2M1_SKIP_NEXT_TICK_PRE_ARM",
+        "description": "Remove pre-arming of next anchored tick before previous sample finishes",
+        "targetSuite": "calibration/region-lab/test/timing-r2-stage-b-scheduling-watchdogs.test.mjs",
+        "caught": true,
+        "exitStatus": 1,
+        "timedOut": false,
+        "hasAssertionError": true,
+        "hasUnsettledEventLoop": false,
+        "counts": {
+          "tests": 5,
+          "pass": 2,
+          "fail": 3,
+          "skipped": 0
+        },
+        "targetMissing": false
+      },
+      {
+        "id": "R2M2_DISABLE_LIVE_INFLIGHT_OVERLAP_CHECK",
+        "description": "Disable live inFlightCount / isOverlap check on anchored tick dispatch",
+        "targetSuite": "calibration/region-lab/test/timing-r2-stage-b-scheduling-watchdogs.test.mjs",
+        "caught": true,
+        "exitStatus": 1,
+        "timedOut": false,
+        "hasAssertionError": true,
+        "hasUnsettledEventLoop": false,
+        "counts": {
+          "tests": 5,
+          "pass": 3,
+          "fail": 2,
+          "skipped": 0
+        },
+        "targetMissing": false
+      },
+      {
+        "id": "R2M3_DISABLE_BOUNDARY_OVERRUN_CHECK",
+        "description": "Disable fixed-schedule boundary overrun check for synchronous-advance slow samples",
+        "targetSuite": "calibration/region-lab/test/timing-r2-stage-b-scheduling-watchdogs.test.mjs",
+        "caught": true,
+        "exitStatus": 1,
+        "timedOut": false,
+        "hasAssertionError": true,
+        "hasUnsettledEventLoop": false,
+        "counts": {
+          "tests": 5,
+          "pass": 4,
+          "fail": 1,
+          "skipped": 0
+        },
+        "targetMissing": false
+      },
+      {
+        "id": "R2M4_DISABLE_WATCHDOG_TIMER_ARM",
+        "description": "Skip arming cancellable DeadlineTimers watchdog expiry timer",
+        "targetSuite": "calibration/region-lab/test/timing-r2-stage-b-scheduling-watchdogs.test.mjs",
+        "caught": false,
+        "exitStatus": null,
+        "timedOut": true,
+        "hasAssertionError": false,
+        "hasUnsettledEventLoop": false,
+        "counts": {
+          "tests": null,
+          "pass": null,
+          "fail": null,
+          "skipped": null
+        },
+        "targetMissing": false
+      },
+      {
+        "id": "R2M5_DISABLE_WATCHDOG_POST_RECEIPT_CHECK",
+        "description": "Disable post-receipt deadline check after awaited operation resolves",
+        "targetSuite": "calibration/region-lab/test/timing-r2-stage-b-scheduling-watchdogs.test.mjs",
+        "caught": false,
+        "exitStatus": 0,
+        "timedOut": false,
+        "hasAssertionError": false,
+        "hasUnsettledEventLoop": false,
+        "counts": {
+          "tests": 5,
+          "pass": 5,
+          "fail": 0,
+          "skipped": 0
+        },
+        "targetMissing": false
+      },
+      {
+        "id": "R2M6_DISABLE_POST_FINAL_PHASE_TOTAL_CHECK",
+        "description": "Disable post-final-phase 180000ms total watchdog enforcement in runStageBValidationR2",
+        "targetSuite": "calibration/region-lab/test/timing-r2-stage-b-scheduling-watchdogs.test.mjs",
+        "caught": true,
+        "exitStatus": 1,
+        "timedOut": false,
+        "hasAssertionError": true,
+        "hasUnsettledEventLoop": false,
+        "counts": {
+          "tests": 5,
+          "pass": 4,
+          "fail": 1,
+          "skipped": 0
+        },
+        "targetMissing": false
+      },
+      {
+        "id": "R2M7_DISABLE_BOUNDED_CLEANUP_WATCHDOG",
+        "description": "Disable bounded DeadlineTimers cleanup watchdog around sampler.close / broker.shutdown",
+        "targetSuite": "calibration/region-lab/test/timing-r2-stage-b-scheduling-watchdogs.test.mjs",
+        "caught": false,
+        "exitStatus": 0,
+        "timedOut": false,
+        "hasAssertionError": false,
+        "hasUnsettledEventLoop": false,
+        "counts": {
+          "tests": 5,
+          "pass": 5,
+          "fail": 0,
+          "skipped": 0
+        },
+        "targetMissing": false
+      }
+    ]
+  },
+  "deferredCliChecks": {
+    "stageBCli": {
+      "exitStatus": 2,
+      "hasExpectedReason": true
+    },
+    "stageCCli": {
+      "exitStatus": 2,
+      "hasExpectedReason": true
+    }
+  },
+  "forbiddenAbsentFiles": [
+    {
+      "file": "calibration/region-lab/native/timing-r2-win32-power-status.exe",
+      "exists": false
+    },
+    {
+      "file": "calibration/region-lab/native/timing-r2-win32-job-broker-v3.exe",
+      "exists": false
+    },
+    {
+      "file": "calibration/region-lab/timing-feasibility-runs/timing-feasibility-r2-attempt-consumed.json",
+      "exists": false
+    }
+  ],
+  "allForbiddenAbsent": true,
+  "preservedChecks": [
+    {
+      "file": "calibration/region-lab/lib/timing-r2-win32-broker-client-v3.mjs",
+      "expected": "1a6974e5b6cc189b79f35e003385f53c564c50de626bc94da8afe777fa83c8f0",
+      "actual": "1a6974e5b6cc189b79f35e003385f53c564c50de626bc94da8afe777fa83c8f0",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/test/timing-r2-broker-v3-wire-protocol.test.mjs",
+      "expected": "8e2d8bc2cb7491261c5ac55d2d8468d22c339a05794766f5c363afcfb576f68d",
+      "actual": "8e2d8bc2cb7491261c5ac55d2d8468d22c339a05794766f5c363afcfb576f68d",
+      "match": true
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-r1a-schema-fix-20261201/r1a-schema-verification.json",
+      "expected": "a5a2e8bf9ac94a47fb274962d78aa39c5694dc94cdc3c4d4244d202b9c3c5e77",
+      "actual": "a5a2e8bf9ac94a47fb274962d78aa39c5694dc94cdc3c4d4244d202b9c3c5e77",
+      "match": true
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-r2-scheduling-watchdogs-20261201/baseline/timing-r2-stage-b-runner.mjs",
+      "expected": "efea7bf48111fede970a3a9238b2c212c060ba9ce2deb99c008d31f70df91870",
+      "actual": "efea7bf48111fede970a3a9238b2c212c060ba9ce2deb99c008d31f70df91870",
+      "match": true
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-r2-scheduling-watchdogs-20261201/baseline/timing-r2-stage-b-runner.test.mjs",
+      "expected": "ee44f613a7b1554af70f7177d9cd2c80eb7411453e74a535f91ea71c04a1b693",
+      "actual": "ee44f613a7b1554af70f7177d9cd2c80eb7411453e74a535f91ea71c04a1b693",
+      "match": true
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-r1-transport-fix-20261201/r1-transport-verification-v2.json",
+      "expected": "d7931e626a93e52aa5b563acd3466f2775c7b7d2ad6578f212c6cd622cda4325",
+      "actual": "d7931e626a93e52aa5b563acd3466f2775c7b7d2ad6578f212c6cd622cda4325",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/native/timing-r2-win32-job-broker-v3.cs",
+      "expected": "cfbade5b7d7448ecf7436a15b14c0b33654dece0bbd840c9249ffedefc7f4723",
+      "actual": "cfbade5b7d7448ecf7436a15b14c0b33654dece0bbd840c9249ffedefc7f4723",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/native/timing-r2-win32-power-status.cs",
+      "expected": "c1dc900fefabe45f104e11a83f80bf118e0173e6d3d6ede9ad8159731ad91d36",
+      "actual": "c1dc900fefabe45f104e11a83f80bf118e0173e6d3d6ede9ad8159731ad91d36",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/approval.timing-feasibility-r2.json",
+      "expected": "9debada6a56be5e2da523d8c4c5785a6efb5a0440426358344513d49c9a24a37",
+      "actual": "9debada6a56be5e2da523d8c4c5785a6efb5a0440426358344513d49c9a24a37",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/timing-feasibility-r2.proposed.json",
+      "expected": "5fd608ea329669fd2a274dcdfb4a955afb4e6ed8b7c0a77b6705523f9aa7af4b",
+      "actual": "5fd608ea329669fd2a274dcdfb4a955afb4e6ed8b7c0a77b6705523f9aa7af4b",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/timing-feasibility-r2-stage-b.proposed.json",
+      "expected": "67f42749540d6f1e7f4524229e1e81f7b909a1727996461ba49f07e9307e7c74",
+      "actual": "67f42749540d6f1e7f4524229e1e81f7b909a1727996461ba49f07e9307e7c74",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/timing-feasibility-r2-stage-b-v2.proposed.json",
+      "expected": "4965b6139d245270912bb60db6b1541d189fa248363aa7c25d09cba422b35d6d",
+      "actual": "4965b6139d245270912bb60db6b1541d189fa248363aa7c25d09cba422b35d6d",
+      "match": true
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v2-20261201/stage-b-v2-verification.json",
+      "expected": "068bfd39d07a05fde85a4b847631762137750f309fd7c4b08ba9e919e7e1e537",
+      "actual": "068bfd39d07a05fde85a4b847631762137750f309fd7c4b08ba9e919e7e1e537",
+      "match": true
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-a-v3-20261201/stage-a-v3-verification.json",
+      "expected": "e055e127284d4af53785aec01525f03c0d62e9d07122bb62c7c92030bf1bf31c",
+      "actual": "e055e127284d4af53785aec01525f03c0d62e9d07122bb62c7c92030bf1bf31c",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/timing-feasibility-runs/timing-feasibility-r1-attempt-consumed.json",
+      "expected": "09f2c813a29aaf1f6bbc7146ad66877e55b65d729f96ade73665538782adfe13",
+      "actual": "09f2c813a29aaf1f6bbc7146ad66877e55b65d729f96ade73665538782adfe13",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/native/timing-r1-win32-job-broker-v2.exe",
+      "expected": "3981d195e3ed88c73f900cfab19536951a8c390ea6a48b751d62d1e97b7e256f",
+      "actual": "3981d195e3ed88c73f900cfab19536951a8c390ea6a48b751d62d1e97b7e256f",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/native/timing-r1-win32-job-broker.exe",
+      "expected": "04bee4e0a56baeceb0769cc6f46795d227350fbcbd6d278b8dffae4da0524871",
+      "actual": "04bee4e0a56baeceb0769cc6f46795d227350fbcbd6d278b8dffae4da0524871",
+      "match": true
+    }
+  ],
+  "allPreservedMatched": true,
+  "frozenV4Inventory": {
+    "expectedSourceInventorySha256": "c857ca480852f9d2852d57e82792db9c163f9f17e6fcd707921dfd4743182c75",
+    "actualSourceInventorySha256": "c857ca480852f9d2852d57e82792db9c163f9f17e6fcd707921dfd4743182c75",
+    "pinCount": 44,
+    "matched": true
+  },
+  "screen1Verification": {
+    "verified": true,
+    "fileCount": 13
+  },
+  "stage8Status": "INCOMPLETE",
+  "latestFullReportedAccuracyResult": "29 passed, 9 failed, 4 inconclusive of 42",
+  "overallPass": false
+}

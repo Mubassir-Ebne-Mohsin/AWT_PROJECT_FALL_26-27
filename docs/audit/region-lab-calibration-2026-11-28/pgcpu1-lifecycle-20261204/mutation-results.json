@@ -1,0 +1,172 @@
+{
+  "scope": "Actual-source lifecycle faults using trusted injected fakes and virtual clock; no live SQL, OS timers or physical operations",
+  "tests": 21,
+  "mutationsCaught": 21,
+  "sourceSha256": "91ea9109d63d6527ec2b7bd80380f43f5da08b874c0cddfd4bc53c74f401f4c2",
+  "testSha256": "600b428b755d3f8000e4246b7f6742233083a939edb64efa1155aedd8ee193f2",
+  "results": [
+    {
+      "name": "baseline",
+      "tests": 21,
+      "failedAssertions": 0,
+      "cancelled": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "accept-physical-mode",
+      "tests": 21,
+      "failedAssertions": 1,
+      "cancelled": 0,
+      "exitCode": 1
+    },
+    {
+      "name": "weaken-start-budget",
+      "tests": 21,
+      "failedAssertions": 1,
+      "cancelled": 0,
+      "exitCode": 1
+    },
+    {
+      "name": "weaken-query-budget",
+      "tests": 21,
+      "failedAssertions": 1,
+      "cancelled": 0,
+      "exitCode": 1
+    },
+    {
+      "name": "reset-cleanup-budget",
+      "tests": 21,
+      "failedAssertions": 1,
+      "cancelled": 0,
+      "exitCode": 1
+    },
+    {
+      "name": "extend-drain-to-cleanup-limit",
+      "tests": 21,
+      "failedAssertions": 2,
+      "cancelled": 0,
+      "exitCode": 1
+    },
+    {
+      "name": "forget-pending-source-on-timeout",
+      "tests": 21,
+      "failedAssertions": 4,
+      "cancelled": 0,
+      "exitCode": 1
+    },
+    {
+      "name": "release-busy-client-on-timeout",
+      "tests": 21,
+      "failedAssertions": 2,
+      "cancelled": 0,
+      "exitCode": 1
+    },
+    {
+      "name": "allow-post-stop-stage",
+      "tests": 21,
+      "failedAssertions": 1,
+      "cancelled": 0,
+      "exitCode": 1
+    },
+    {
+      "name": "skip-effective-jit-guard",
+      "tests": 21,
+      "failedAssertions": 1,
+      "cancelled": 0,
+      "exitCode": 1
+    },
+    {
+      "name": "reread-mutable-query-result",
+      "tests": 21,
+      "failedAssertions": 1,
+      "cancelled": 0,
+      "exitCode": 1
+    },
+    {
+      "name": "ignore-unknown-client",
+      "tests": 21,
+      "failedAssertions": 1,
+      "cancelled": 0,
+      "exitCode": 1
+    },
+    {
+      "name": "forget-thrown-clock-failure",
+      "tests": 21,
+      "failedAssertions": 1,
+      "cancelled": 0,
+      "exitCode": 1
+    },
+    {
+      "name": "drop-handle-on-clock-failure",
+      "tests": 21,
+      "failedAssertions": 1,
+      "cancelled": 0,
+      "exitCode": 1
+    },
+    {
+      "name": "force-clean-proof",
+      "tests": 21,
+      "failedAssertions": 10,
+      "cancelled": 0,
+      "exitCode": 1
+    },
+    {
+      "name": "return-mutable-cached-proof",
+      "tests": 21,
+      "failedAssertions": 1,
+      "cancelled": 0,
+      "exitCode": 1
+    },
+    {
+      "name": "freeze-only-top-level",
+      "tests": 21,
+      "failedAssertions": 1,
+      "cancelled": 0,
+      "exitCode": 1
+    },
+    {
+      "name": "ignore-listener-proof",
+      "tests": 21,
+      "failedAssertions": 2,
+      "cancelled": 0,
+      "exitCode": 1
+    },
+    {
+      "name": "ignore-pending-cleanup-sources",
+      "tests": 21,
+      "failedAssertions": 2,
+      "cancelled": 0,
+      "exitCode": 1
+    },
+    {
+      "name": "ignore-unclosed-clients",
+      "tests": 21,
+      "failedAssertions": 1,
+      "cancelled": 0,
+      "exitCode": 1
+    },
+    {
+      "name": "weaken-early-rearm-cap",
+      "tests": 21,
+      "failedAssertions": 1,
+      "cancelled": 0,
+      "exitCode": 1
+    },
+    {
+      "name": "duplicate-cleanup-attempt",
+      "tests": 21,
+      "failedAssertions": 2,
+      "cancelled": 0,
+      "exitCode": 1
+    },
+    {
+      "name": "restored",
+      "tests": 21,
+      "failedAssertions": 0,
+      "cancelled": 0,
+      "exitCode": 0
+    }
+  ],
+  "physicalExecution": false,
+  "stage8Complete": false
+}

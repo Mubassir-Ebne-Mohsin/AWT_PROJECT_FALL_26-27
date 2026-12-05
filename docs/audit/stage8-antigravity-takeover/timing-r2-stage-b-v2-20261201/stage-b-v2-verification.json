@@ -1,0 +1,189 @@
+{
+  "date": "2026-12-01",
+  "kind": "timing-r2-stage-b-v2-source-only-verification",
+  "head": "f22701d",
+  "addressesCodexReview": "docs/CODEX-R2-STAGE-B-PACKET-REVIEW-2026-12-01.md",
+  "stageBV2PacketFile": "calibration/region-lab/timing-feasibility-r2-stage-b-v2.proposed.json",
+  "stageBV2PacketSha256": "4965b6139d245270912bb60db6b1541d189fa248363aa7c25d09cba422b35d6d",
+  "stageBV2GuideSha256": "f3deb4abd7d6000fe008dd640201cdc6d676c34d4b8225c88e687b7a8a80d14e",
+  "stageBSourceClosurePinCount": 26,
+  "stageBSourceClosureInventorySha256": "9ac17fe4360854cbb4878705abe3ce585cb1506d3d223c5ea9913107a4d30a71",
+  "localImportClosureVerified": {
+    "verified": true,
+    "closureCount": 22,
+    "closure": [
+      "calibration/region-lab/lib/collector.mjs",
+      "calibration/region-lab/lib/empirical-fit.mjs",
+      "calibration/region-lab/lib/protocol.mjs",
+      "calibration/region-lab/lib/timing-r1-core.mjs",
+      "calibration/region-lab/lib/timing-r1-host-sampler.mjs",
+      "calibration/region-lab/lib/timing-r1-native-v3.mjs",
+      "calibration/region-lab/lib/timing-r1-timers.mjs",
+      "calibration/region-lab/lib/timing-r2-core.mjs",
+      "calibration/region-lab/lib/timing-r2-harness.mjs",
+      "calibration/region-lab/lib/timing-r2-host-sampler.mjs",
+      "calibration/region-lab/lib/timing-r2-package-binding.mjs",
+      "calibration/region-lab/lib/timing-r2-stage-b-runner.mjs",
+      "calibration/region-lab/lib/timing-r2-win32-broker-client-v3.mjs",
+      "calibration/region-lab/lib/v3-method.mjs",
+      "calibration/region-lab/test/timing-r2-core-and-parser.test.mjs",
+      "calibration/region-lab/test/timing-r2-csharp-contract.test.mjs",
+      "calibration/region-lab/test/timing-r2-host-sampler.test.mjs",
+      "calibration/region-lab/test/timing-r2-ownership-deadlines.test.mjs",
+      "calibration/region-lab/test/timing-r2-package-binding.test.mjs",
+      "calibration/region-lab/test/timing-r2-stage-b-runner.test.mjs",
+      "calibration/region-lab/timing-feasibility-r2-stage-b.mjs",
+      "calibration/region-lab/timing-feasibility-r2.mjs"
+    ],
+    "missing": []
+  },
+  "esmSyntaxChecksPassed": 14,
+  "newR2SyntheticTests": {
+    "suites": 6,
+    "passed": 30,
+    "failed": 0
+  },
+  "compatibleFrozenR1V4Tests": {
+    "suites": 4,
+    "passed": 53,
+    "failed": 0
+  },
+  "liveDeferredCliChecks": {
+    "stageBCli": {
+      "allowed": false,
+      "error": "TIMING_R2_STAGE_B_NOT_AUTHORIZED",
+      "binariesExist": false,
+      "r2LedgerExists": false
+    },
+    "stageBCliExitCode": 2,
+    "r2CliChecks": [
+      {
+        "args": [
+          "--preflight"
+        ],
+        "exitCode": 2,
+        "error": "TIMING_R2_PHYSICAL_NOT_AUTHORIZED"
+      },
+      {
+        "args": [
+          "--measure",
+          "timing-r2-20261201-screen1"
+        ],
+        "exitCode": 2,
+        "error": "TIMING_R2_PHYSICAL_NOT_AUTHORIZED"
+      }
+    ]
+  },
+  "stageBRuntimeMutations": {
+    "total": 8,
+    "caught": 8,
+    "results": [
+      {
+        "id": "SB1_BROKER_CLIENT_SKIPS_PRE_RESUME_ROLLBACK",
+        "caught": true,
+        "exitCode": 1,
+        "failedTests": 1
+      },
+      {
+        "id": "SB2_BROKER_CLIENT_DISABLES_4096B_FRAMING_CAP",
+        "caught": true,
+        "exitCode": 1,
+        "failedTests": 1
+      },
+      {
+        "id": "SB3_BUILD_ALLOWS_OVERWRITING_EXISTING_BINARY",
+        "caught": true,
+        "exitCode": 1,
+        "failedTests": 1
+      },
+      {
+        "id": "SB4_BUILD_BYPASSES_STAGE_B_AUTH",
+        "caught": true,
+        "exitCode": 1,
+        "failedTests": 1
+      },
+      {
+        "id": "SB5_ALLOW_STAGE_B_SCHEDULE_IN_PHYSICAL",
+        "caught": true,
+        "exitCode": 1,
+        "failedTests": 1
+      },
+      {
+        "id": "SB6_COMPARATOR_LOOSENS_LE_TO_ALWAYS_TRUE",
+        "caught": true,
+        "exitCode": 1,
+        "failedTests": 1
+      },
+      {
+        "id": "SB7_ORCHESTRATOR_IGNORES_POST_BUILD_BUDGET_START",
+        "caught": true,
+        "exitCode": 1,
+        "failedTests": 1
+      },
+      {
+        "id": "SB8_PHASE3_COUNTS_UNRESOLVED_CONTAINER_AS_PASS",
+        "caught": true,
+        "exitCode": 1,
+        "failedTests": 1
+      }
+    ]
+  },
+  "stageBV2PacketMutations": {
+    "total": 7,
+    "caught": 7,
+    "results": [
+      {
+        "id": "PM1_SELF_AUTH",
+        "caught": true
+      },
+      {
+        "id": "PM2_DETERMINISTIC",
+        "caught": true
+      },
+      {
+        "id": "PM3_OVERWRITE_V2",
+        "caught": true
+      },
+      {
+        "id": "PM4_INVENTORY_DRIFT",
+        "caught": true
+      },
+      {
+        "id": "PM5_PHASE3_COUNT_MISMATCH",
+        "caught": true
+      },
+      {
+        "id": "PM6_MISSING_COMPARATOR",
+        "caught": true
+      },
+      {
+        "id": "PM7_RELAX_RAM_GATE",
+        "caught": true
+      }
+    ]
+  },
+  "preservationVerified": {
+    "consumedScreen1VerifiedFiles": 13,
+    "frozenV4InventoryPinCount": 44,
+    "pinnedPreservedCount": 11,
+    "preserved": {
+      "calibration/region-lab/timing-feasibility-r2-stage-b.proposed.json": "67f42749540d6f1e7f4524229e1e81f7b909a1727996461ba49f07e9307e7c74",
+      "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-packet-20261201/stage-b-packet-verification.json": "fe0d87c8369979a2df968df02f764ae9ec7f7479d37ba8d57e6567c886568528",
+      "docs/audit/stage8-antigravity-takeover/timing-r2-stage-a-v3-20261201/stage-a-v3-verification.json": "e055e127284d4af53785aec01525f03c0d62e9d07122bb62c7c92030bf1bf31c",
+      "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v2-20261201/baseline/timing-r2-host-sampler.mjs": "849478b8fc5a812ba301cab3820045f535452ad0ccfe96bf1b1a721753d9422e",
+      "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v2-20261201/baseline/timing-r2-harness.mjs": "4fba4794d8bd113b586c1ce342dd36f6476a9d704c57ec9f3a5782efa0927237",
+      "calibration/region-lab/approval.timing-feasibility-r2.json": "9debada6a56be5e2da523d8c4c5785a6efb5a0440426358344513d49c9a24a37",
+      "calibration/region-lab/native/timing-r2-win32-power-status.cs": "c1dc900fefabe45f104e11a83f80bf118e0173e6d3d6ede9ad8159731ad91d36",
+      "calibration/region-lab/native/timing-r2-win32-job-broker-v3.cs": "cfbade5b7d7448ecf7436a15b14c0b33654dece0bbd840c9249ffedefc7f4723",
+      "calibration/region-lab/native/timing-r1-win32-job-broker-v2.exe": "3981d195e3ed88c73f900cfab19536951a8c390ea6a48b751d62d1e97b7e256f",
+      "calibration/region-lab/native/timing-r1-win32-job-broker.exe": "04bee4e0a56baeceb0769cc6f46795d227350fbcbd6d278b8dffae4da0524871",
+      "calibration/region-lab/timing-feasibility-runs/timing-feasibility-r1-attempt-consumed.json": "09f2c813a29aaf1f6bbc7146ad66877e55b65d729f96ade73665538782adfe13"
+    }
+  },
+  "stageBBinariesExist": false,
+  "r2LedgerExists": false,
+  "compilationPerformed": false,
+  "nativeExecutionPerformed": false,
+  "physicalExecutionPerformed": false,
+  "stage8Complete": false
+}

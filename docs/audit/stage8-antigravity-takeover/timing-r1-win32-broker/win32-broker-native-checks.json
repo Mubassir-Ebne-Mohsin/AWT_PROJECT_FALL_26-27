@@ -1,0 +1,108 @@
+{
+  "kind": "timing-r1-win32-broker-isolated-native-containment-checks",
+  "generatedAt": "2026-11-29T20:03:11.644Z",
+  "containmentProposalSha256": "8eac28cce4f9d980f0ef9f68fa323a813c470b4642be56de9237c2897ae45be3",
+  "parentPacketSha256": "d8f0cd263d6790a2b78642bd617dabaa3f752fefb2510a8427cf175a40088d0a",
+  "authorization": {
+    "brokerEngineeringApproved": true,
+    "isolatedControlledNativeContainmentTestsApproved": true,
+    "physicalTimingCampaignAuthorized": false,
+    "timingAttemptsAuthorized": 0,
+    "timingAttemptConsumed": false
+  },
+  "buildProvenance": {
+    "file": "docs/audit/stage8-antigravity-takeover/timing-r1-win32-broker/broker-build-provenance.json",
+    "sha256": "5fe83fa7ece4f0b0b21bda511589236d71fa866860da3424b4c9c6cf16509dec",
+    "compilerSha256": "46809206887326d2d24db1eff1f3064de972c3451abe766b49111450a5e08e00",
+    "sourceSha256": "5e3a98fd518ef21a3537329c9e302bd83aa12428da789bddd4891c85e42bbe1c",
+    "frozenBinarySha256": "04bee4e0a56baeceb0769cc6f46795d227350fbcbd6d278b8dffae4da0524871",
+    "frozenBinaryBytes": 39424
+  },
+  "nativeSuite": {
+    "file": "calibration/region-lab/test/timing-r1-win32-broker-native.test.mjs",
+    "exitCode": 0,
+    "expectedTotal": 8,
+    "tests": 8,
+    "pass": 8,
+    "fail": 0
+  },
+  "faults": [
+    {
+      "name": "frozen binary hash verification removed",
+      "file": "calibration/region-lab/lib/timing-r1-win32-broker-adapter.mjs",
+      "pattern": "1. provenance freeze",
+      "status": 1,
+      "caught": true,
+      "output": "✖ 1. provenance freeze, receipt guard, and binary hash tamper refusal (4.0104ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 121.172\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-win32-broker-native.test.mjs:46:1\n✖ 1. provenance freeze, receipt guard, and binary hash tamper refusal (4.0104ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception.\n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-win32-broker-native.test.mjs:58:9)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.start (node:internal/test_runner/test:1015:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: /TIMING_R1_FROZEN_BROKER_BINARY_HASH_MISMATCH/,\n    operator: 'throws',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "containment approval receipt check removed",
+      "file": "calibration/region-lab/lib/timing-r1-win32-broker-adapter.mjs",
+      "pattern": "1. provenance freeze",
+      "status": 1,
+      "caught": true,
+      "output": "✖ 1. provenance freeze, receipt guard, and binary hash tamper refusal (5.8471ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 112.9397\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-win32-broker-native.test.mjs:46:1\n✖ 1. provenance freeze, receipt guard, and binary hash tamper refusal (5.8471ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception.\n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-win32-broker-native.test.mjs:54:9)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.start (node:internal/test_runner/test:1015:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: /TIMING_R1_BROKER_ENGINEERING_NOT_APPROVED/,\n    operator: 'throws',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "verify fakes exited:true when broker exited",
+      "file": "calibration/region-lab/lib/timing-r1-win32-broker-adapter.mjs",
+      "pattern": "8. real compiled broker enforces immutable absolute monotonic deadline",
+      "status": 1,
+      "caught": true,
+      "output": "✖ 8. real compiled broker enforces immutable absolute monotonic deadline, rejects bad/replayed/expired locks, and reports missing proof invalid (748.3642ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 4877.7075\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-win32-broker-native.test.mjs:355:1\n✖ 8. real compiled broker enforces immutable absolute monotonic deadline, rejects bad/replayed/expired locks, and reports missing proof invalid (748.3642ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  true !== false\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-win32-broker-native.test.mjs:429:9)\n      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: true,\n    expected: false,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "setCleanupCutoff injects forbidden remainingMsFromCutoffLock",
+      "file": "calibration/region-lab/lib/timing-r1-win32-broker-adapter.mjs",
+      "pattern": "8. real compiled broker enforces immutable absolute monotonic deadline",
+      "status": 1,
+      "caught": true,
+      "output": "✖ 8. real compiled broker enforces immutable absolute monotonic deadline, rejects bad/replayed/expired locks, and reports missing proof invalid (279.0897ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 4409.6504\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-win32-broker-native.test.mjs:355:1\n✖ 8. real compiled broker enforces immutable absolute monotonic deadline, rejects bad/replayed/expired locks, and reports missing proof invalid (279.0897ms)\n  AssertionError [ERR_ASSERTION]: {\"reqId\":11,\"ok\":false,\"reason\":\"RELATIVE_REMAINING_FORBIDDEN\"}\n  \n  false !== true\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-win32-broker-native.test.mjs:399:10)\n      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "frozen source hash verification removed",
+      "file": "calibration/region-lab/lib/timing-r1-win32-broker-adapter.mjs",
+      "pattern": "1. provenance freeze",
+      "status": 1,
+      "caught": true,
+      "output": "✖ 1. provenance freeze, receipt guard, and binary hash tamper refusal (7.0734ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 119.8177\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-win32-broker-native.test.mjs:46:1\n✖ 1. provenance freeze, receipt guard, and binary hash tamper refusal (7.0734ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception.\n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-win32-broker-native.test.mjs:59:9)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.start (node:internal/test_runner/test:1015:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: /TIMING_R1_FROZEN_BROKER_SOURCE_HASH_MISMATCH/,\n    operator: 'throws',\n    diff: 'simple'\n  }\n"
+    }
+  ],
+  "checks": [
+    {
+      "file": "calibration/region-lab/lib/timing-r1-win32-broker-adapter.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    },
+    {
+      "file": "calibration/region-lab/test/timing-r1-win32-broker-native.test.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    }
+  ],
+  "preservation": {
+    "registeredDiagnosticSourcesVerified": 10,
+    "savedMeasuredArtifactsVerified": 22,
+    "priorCandidateFilesVerified": 19,
+    "v1CandidateFilesVerified": 9,
+    "v2CandidateFilesVerified": 9,
+    "v3CandidateFilesVerified": 10,
+    "proposalV2FilesVerified": 3,
+    "proposalV3FilesVerified": 3
+  },
+  "submittedHashes": {
+    "calibration/region-lab/approval.timing-feasibility-r1-win32-containment-v3.json": "8c605b4eba484e826a1a75ccd34110f871789316d72184aefd81c559e32384b2",
+    "calibration/region-lab/native/timing-r1-win32-job-broker.cs": "5e3a98fd518ef21a3537329c9e302bd83aa12428da789bddd4891c85e42bbe1c",
+    "calibration/region-lab/native/timing-r1-win32-job-broker.exe": "04bee4e0a56baeceb0769cc6f46795d227350fbcbd6d278b8dffae4da0524871",
+    "docs/audit/stage8-antigravity-takeover/timing-r1-win32-broker/broker-build-provenance.json": "5fe83fa7ece4f0b0b21bda511589236d71fa866860da3424b4c9c6cf16509dec",
+    "docs/audit/stage8-antigravity-takeover/timing-r1-win32-broker/build-win32-broker.cjs": "7d9a996b45fde28743180b886a36373b1da62510bcf651b9676fc4d3de303b3d",
+    "calibration/region-lab/lib/timing-r1-win32-broker-adapter.mjs": "0afc5b7272d845dd0a85083aa7463cbad9120173fa4f9a2b2a72c89149d2dc79",
+    "calibration/region-lab/test/timing-r1-win32-broker-native.test.mjs": "f5a23da2bf34daf8ffd26084cdfc2c14f5001920709ac528f4b8879f23661bc8",
+    "docs/audit/stage8-antigravity-takeover/timing-r1-win32-broker/run-win32-broker-native-checks.cjs": "f64cd1e04567ab7d126a4ce815fd53df5639c35914cd64348fd6a9acdbc2d07d"
+  },
+  "nativeOsContainmentPhysicallyVerifiedInIsolatedTests": true,
+  "physicalNineCellTimingCampaignExecuted": false,
+  "acceptance": false,
+  "productionCalibrated": false,
+  "stage8Complete": false
+}

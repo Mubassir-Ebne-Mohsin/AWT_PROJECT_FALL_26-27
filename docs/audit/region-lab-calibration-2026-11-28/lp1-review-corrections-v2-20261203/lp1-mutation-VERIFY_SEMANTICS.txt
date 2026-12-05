@@ -1,0 +1,31 @@
+✖ LP16 regression: contradictory verify semantics invalidate H3 and complete-exit evidence (53.8773ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 180.1413
+
+✖ failing tests:
+
+test at calibration\region-lab\test\timing-r2-low-perturbation-diag.test.mjs:415:1
+✖ LP16 regression: contradictory verify semantics invalidate H3 and complete-exit evidence (53.8773ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'LP1_RAW_BASE_PROOF_DISAGREEMENT'
+  - 'LP1_VERIFY_SEMANTICS'
+         ^
+  
+      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r2-low-perturbation-diag.test.mjs:419:90)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'LP1_RAW_BASE_PROOF_DISAGREEMENT',
+    expected: 'LP1_VERIFY_SEMANTICS',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

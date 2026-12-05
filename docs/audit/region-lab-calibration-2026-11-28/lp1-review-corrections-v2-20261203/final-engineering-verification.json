@@ -1,0 +1,229 @@
+{
+  "old14AssertionBodiesUnchanged": true,
+  "archivedReviewedSnapshotPinsMatched": 5,
+  "sourceCorrections": [
+    "LP1-R1",
+    "LP1-R2",
+    "LP1-R3",
+    "LP1-R4"
+  ],
+  "activeQueryCancellationCovered": true,
+  "dateLocal": "2026-12-03",
+  "kind": "LP1-v2-review-corrections-verification",
+  "manifest": "calibration/region-lab/lp1-engineering-source.v2.proposed.json",
+  "manifestSha256": "cb0a202ec8277d920924ce4fd353b0ba6a81e994023bea9c9b23426ba46dd09d",
+  "sourceInventorySha256": "1a60f13625f4db334d101197a429c4416eeaeb870b5cca0fd49a9ead22c5ddae",
+  "pinnedSources": 40,
+  "frozenBaselineSourcePinsPreserved": 36,
+  "preservedHistoryFiles": 17,
+  "frozenBinariesMatched": 2,
+  "localImportClosure": {
+    "verified": true,
+    "closureCount": 35,
+    "closure": [
+      "calibration/region-lab/lib/collector.mjs",
+      "calibration/region-lab/lib/empirical-fit.mjs",
+      "calibration/region-lab/lib/protocol.mjs",
+      "calibration/region-lab/lib/timing-r1-core.mjs",
+      "calibration/region-lab/lib/timing-r1-host-sampler.mjs",
+      "calibration/region-lab/lib/timing-r1-native-v3.mjs",
+      "calibration/region-lab/lib/timing-r1-timers.mjs",
+      "calibration/region-lab/lib/timing-r2-core.mjs",
+      "calibration/region-lab/lib/timing-r2-diag-part-a-observer.mjs",
+      "calibration/region-lab/lib/timing-r2-harness.mjs",
+      "calibration/region-lab/lib/timing-r2-host-sampler.mjs",
+      "calibration/region-lab/lib/timing-r2-low-perturbation-observer.mjs",
+      "calibration/region-lab/lib/timing-r2-low-perturbation-phase1.mjs",
+      "calibration/region-lab/lib/timing-r2-package-binding.mjs",
+      "calibration/region-lab/lib/timing-r2-stage-b-fixtures.mjs",
+      "calibration/region-lab/lib/timing-r2-stage-b-runner.mjs",
+      "calibration/region-lab/lib/timing-r2-win32-broker-client-v3.mjs",
+      "calibration/region-lab/lib/timing-r2-win32-broker-client-v4.mjs",
+      "calibration/region-lab/lib/v3-method.mjs",
+      "calibration/region-lab/test/timing-r2-broker-v3-wire-protocol.test.mjs",
+      "calibration/region-lab/test/timing-r2-broker-v4-emergency-proof.test.mjs",
+      "calibration/region-lab/test/timing-r2-core-and-parser.test.mjs",
+      "calibration/region-lab/test/timing-r2-csharp-contract.test.mjs",
+      "calibration/region-lab/test/timing-r2-diag-part-a.test.mjs",
+      "calibration/region-lab/test/timing-r2-host-sampler.test.mjs",
+      "calibration/region-lab/test/timing-r2-low-perturbation-diag.test.mjs",
+      "calibration/region-lab/test/timing-r2-ownership-deadlines.test.mjs",
+      "calibration/region-lab/test/timing-r2-package-binding.test.mjs",
+      "calibration/region-lab/test/timing-r2-stage-b-integration.test.mjs",
+      "calibration/region-lab/test/timing-r2-stage-b-runner.test.mjs",
+      "calibration/region-lab/test/timing-r2-stage-b-scheduling-watchdogs.test.mjs",
+      "calibration/region-lab/timing-feasibility-r2-low-perturbation-diag.mjs",
+      "calibration/region-lab/timing-feasibility-r2-stage-b-v7-diag-part-a.mjs",
+      "calibration/region-lab/timing-feasibility-r2-stage-b.mjs",
+      "calibration/region-lab/timing-feasibility-r2.mjs"
+    ],
+    "missing": []
+  },
+  "copiedPrivateHelpersNormalizedByteEqual": true,
+  "syntaxChecks": 4,
+  "lpTestGroupsPassed": 19,
+  "lpTestGroupsFailed": 0,
+  "mutationChecks": [
+    {
+      "id": "EXTRA_PARSE",
+      "pattern": "LP02",
+      "status": 1,
+      "timedOut": false,
+      "caughtByAssertion": true,
+      "targetMissing": false
+    },
+    {
+      "id": "NO_FENCE",
+      "pattern": "LP14",
+      "status": 1,
+      "timedOut": false,
+      "caughtByAssertion": true,
+      "targetMissing": false
+    },
+    {
+      "id": "ALLOW_UNKNOWN",
+      "pattern": "LP05",
+      "status": 1,
+      "timedOut": false,
+      "caughtByAssertion": true,
+      "targetMissing": false
+    },
+    {
+      "id": "EXTEND_CLEANUP",
+      "pattern": "LP09",
+      "status": 1,
+      "timedOut": false,
+      "caughtByAssertion": true,
+      "targetMissing": false
+    },
+    {
+      "id": "HIDE_IDENTITY",
+      "pattern": "LP07",
+      "status": 1,
+      "timedOut": false,
+      "caughtByAssertion": true,
+      "targetMissing": false
+    },
+    {
+      "id": "WRONG_BYTES",
+      "pattern": "LP03",
+      "status": 1,
+      "timedOut": false,
+      "caughtByAssertion": true,
+      "targetMissing": false
+    },
+    {
+      "id": "FALSE_PASS",
+      "pattern": "LP11",
+      "status": 1,
+      "timedOut": false,
+      "caughtByAssertion": true,
+      "targetMissing": false
+    },
+    {
+      "id": "UNBOUNDED_METADATA",
+      "pattern": "LP04",
+      "status": 1,
+      "timedOut": false,
+      "caughtByAssertion": true,
+      "targetMissing": false
+    },
+    {
+      "id": "SKIP_LATE_BOUNDARY",
+      "pattern": "LP10",
+      "status": 1,
+      "timedOut": false,
+      "caughtByAssertion": true,
+      "targetMissing": false
+    },
+    {
+      "id": "BACKDATE_OBSERVATION",
+      "pattern": "LP06",
+      "status": 1,
+      "timedOut": false,
+      "caughtByAssertion": true,
+      "targetMissing": false
+    },
+    {
+      "id": "RESUME_PID",
+      "pattern": "LP15",
+      "status": 1,
+      "timedOut": false,
+      "caughtByAssertion": true,
+      "targetMissing": false
+    },
+    {
+      "id": "VERIFY_SEMANTICS",
+      "pattern": "LP16",
+      "status": 1,
+      "timedOut": false,
+      "caughtByAssertion": true,
+      "targetMissing": false
+    },
+    {
+      "id": "NORMALIZED_MATCH",
+      "pattern": "LP17",
+      "status": 1,
+      "timedOut": false,
+      "caughtByAssertion": true,
+      "targetMissing": false
+    },
+    {
+      "id": "BOUNDED_FALLBACK",
+      "pattern": "LP18",
+      "status": 1,
+      "timedOut": false,
+      "caughtByAssertion": true,
+      "targetMissing": false
+    },
+    {
+      "id": "ACTIVE_CUTOFF",
+      "pattern": "LP19",
+      "status": 1,
+      "timedOut": false,
+      "caughtByAssertion": true,
+      "targetMissing": false
+    }
+  ],
+  "commands": [
+    {
+      "label": "syntax-0",
+      "exitCode": 0
+    },
+    {
+      "label": "syntax-1",
+      "exitCode": 0
+    },
+    {
+      "label": "syntax-2",
+      "exitCode": 0
+    },
+    {
+      "label": "syntax-3",
+      "exitCode": 0
+    },
+    {
+      "label": "final-lp1-suite",
+      "exitCode": 0
+    },
+    {
+      "label": "engineering-cli-verify",
+      "exitCode": 0
+    },
+    {
+      "label": "engineering-cli-native-denial",
+      "exitCode": 2
+    }
+  ],
+  "initialFailuresRetained": true,
+  "initialFailureNotes": [
+    "New LP15-LP18 first failed by assertion against archived v1;LP19 active cancellation already passed with frozen-equivalent teardown",
+    "One initial active cutoff +1000ms mutation survived because existing min-deadline clamp made it operationally equivalent;trial retained and replaced with effective -1000ms cutoff mutation"
+  ],
+  "independentImplementationReview": "pending",
+  "existingReportedFullR2Suite": "58/60 historical live-receipt state;not rerun or claimed green",
+  "newNativeExecution": false,
+  "newBuild": false,
+  "receiptActivation": false,
+  "stage8Complete": false
+}

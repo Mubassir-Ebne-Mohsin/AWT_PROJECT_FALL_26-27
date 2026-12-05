@@ -1,0 +1,551 @@
+{
+  "date": "2026-11-29",
+  "runId": "stage8-v4-20261129-125605",
+  "status": "fail",
+  "acceptance": false,
+  "productionCalibrated": false,
+  "authorizedAttemptConsumed": true,
+  "registeredAt": "2026-11-29T06:56:24.122Z",
+  "artifacts": {
+    "raw": 112,
+    "predictions": 96,
+    "plans": 112,
+    "fittingProfiles": 8,
+    "streamedHashVerificationCount": 323,
+    "allVerified": true
+  },
+  "collectionValidity": {
+    "valid": 112,
+    "invalid": 0
+  },
+  "heldout": {
+    "pass": 29,
+    "inconclusive": 4,
+    "fail": 9
+  },
+  "saturationGateEntries": {
+    "inconclusive": 8,
+    "pass": 10
+  },
+  "outagePhaseGateEntries": {
+    "pass": 6
+  },
+  "failures": [
+    {
+      "caseId": "replicas-heldout-2",
+      "repetition": 1103,
+      "scored": true,
+      "status": "fail",
+      "checks": [
+        {
+          "name": "completionWindowRps",
+          "status": "fail",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 0.1,
+          "predicted": 0,
+          "difference": 0.1,
+          "tolerance": 0.010000000000000002
+        },
+        {
+          "name": "p50Ms",
+          "status": "inconclusive",
+          "reason": "missing or insufficient samples"
+        },
+        {
+          "name": "p95Ms",
+          "status": "inconclusive",
+          "reason": "missing or insufficient samples"
+        },
+        {
+          "name": "errorRatio",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 0.9995444191343964,
+          "predicted": 1,
+          "difference": 0.0004555808656035998,
+          "tolerance": 0.1999088838268793
+        }
+      ]
+    },
+    {
+      "caseId": "replicas-heldout-2",
+      "repetition": 3301,
+      "scored": true,
+      "status": "fail",
+      "checks": [
+        {
+          "name": "completionWindowRps",
+          "status": "fail",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 0.3333333333333333,
+          "predicted": 5.133333333333334,
+          "difference": 4.800000000000001,
+          "tolerance": 0.03333333333333333
+        },
+        {
+          "name": "p50Ms",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 987.9271127683642,
+          "predicted": 869.3774800319807,
+          "difference": 118.5496327363835,
+          "tolerance": 148.1890669152546
+        },
+        {
+          "name": "p95Ms",
+          "status": "inconclusive",
+          "reason": "missing or insufficient samples"
+        },
+        {
+          "name": "errorRatio",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 0.9985130111524163,
+          "predicted": 0.9771003717472119,
+          "difference": 0.021412639405204437,
+          "tolerance": 0.19970260223048328
+        }
+      ]
+    },
+    {
+      "caseId": "pool-heldout-1",
+      "repetition": 1103,
+      "scored": true,
+      "status": "fail",
+      "checks": [
+        {
+          "name": "completionWindowRps",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 79.36666666666666,
+          "predicted": 79.36666666666666,
+          "difference": 0,
+          "tolerance": 7.9366666666666665
+        },
+        {
+          "name": "p50Ms",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 22.384504878407824,
+          "predicted": 23.758121032657073,
+          "difference": 1.3736161542492482,
+          "tolerance": 3.3576757317611734
+        },
+        {
+          "name": "p95Ms",
+          "status": "fail",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 40.53286185651086,
+          "predicted": 51.054985148159176,
+          "difference": 10.522123291648313,
+          "tolerance": 8.106572371302173
+        },
+        {
+          "name": "errorRatio",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 0,
+          "predicted": 0,
+          "difference": 0,
+          "tolerance": 0.01
+        }
+      ]
+    },
+    {
+      "caseId": "pool-heldout-1",
+      "repetition": 2207,
+      "scored": true,
+      "status": "fail",
+      "checks": [
+        {
+          "name": "completionWindowRps",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 81.23333333333333,
+          "predicted": 81.23333333333333,
+          "difference": 0,
+          "tolerance": 8.123333333333333
+        },
+        {
+          "name": "p50Ms",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 23.178999224874133,
+          "predicted": 25.393362913979217,
+          "difference": 2.2143636891050846,
+          "tolerance": 3.47684988373112
+        },
+        {
+          "name": "p95Ms",
+          "status": "fail",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 44.4797774914332,
+          "predicted": 61.97152285773336,
+          "difference": 17.491745366300165,
+          "tolerance": 8.89595549828664
+        },
+        {
+          "name": "errorRatio",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 0,
+          "predicted": 0,
+          "difference": 0,
+          "tolerance": 0.01
+        }
+      ]
+    },
+    {
+      "caseId": "pool-heldout-1",
+      "repetition": 3301,
+      "scored": true,
+      "status": "fail",
+      "checks": [
+        {
+          "name": "completionWindowRps",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 81.66666666666667,
+          "predicted": 81.7,
+          "difference": 0.03333333333333144,
+          "tolerance": 8.166666666666668
+        },
+        {
+          "name": "p50Ms",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 23.36609031136686,
+          "predicted": 25.189662527405744,
+          "difference": 1.8235722160388832,
+          "tolerance": 3.504913546705029
+        },
+        {
+          "name": "p95Ms",
+          "status": "fail",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 44.05175758439873,
+          "predicted": 65.10308557905228,
+          "difference": 21.051327994653548,
+          "tolerance": 8.810351516879747
+        },
+        {
+          "name": "errorRatio",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 0,
+          "predicted": 0,
+          "difference": 0,
+          "tolerance": 0.01
+        }
+      ]
+    },
+    {
+      "caseId": "pool-heldout-2",
+      "repetition": 1103,
+      "scored": true,
+      "status": "fail",
+      "checks": [
+        {
+          "name": "completionWindowRps",
+          "status": "fail",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 1.4333333333333333,
+          "predicted": 0,
+          "difference": 1.4333333333333333,
+          "tolerance": 0.14333333333333334
+        },
+        {
+          "name": "p50Ms",
+          "status": "inconclusive",
+          "reason": "missing or insufficient samples"
+        },
+        {
+          "name": "p95Ms",
+          "status": "inconclusive",
+          "reason": "missing or insufficient samples"
+        },
+        {
+          "name": "errorRatio",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 0.9934700075930144,
+          "predicted": 1,
+          "difference": 0.006529992406985596,
+          "tolerance": 0.1986940015186029
+        }
+      ]
+    },
+    {
+      "caseId": "pool-heldout-2",
+      "repetition": 2207,
+      "scored": true,
+      "status": "fail",
+      "checks": [
+        {
+          "name": "completionWindowRps",
+          "status": "fail",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 0.7,
+          "predicted": 0,
+          "difference": 0.7,
+          "tolerance": 0.06999999999999999
+        },
+        {
+          "name": "p50Ms",
+          "status": "inconclusive",
+          "reason": "missing or insufficient samples"
+        },
+        {
+          "name": "p95Ms",
+          "status": "inconclusive",
+          "reason": "missing or insufficient samples"
+        },
+        {
+          "name": "errorRatio",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 0.9968953282081608,
+          "predicted": 1,
+          "difference": 0.003104671791839153,
+          "tolerance": 0.19937906564163219
+        }
+      ]
+    },
+    {
+      "caseId": "pool-heldout-2",
+      "repetition": 3301,
+      "scored": true,
+      "status": "fail",
+      "checks": [
+        {
+          "name": "completionWindowRps",
+          "status": "fail",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 0.7666666666666667,
+          "predicted": 0,
+          "difference": 0.7666666666666667,
+          "tolerance": 0.07666666666666667
+        },
+        {
+          "name": "p50Ms",
+          "status": "inconclusive",
+          "reason": "missing or insufficient samples"
+        },
+        {
+          "name": "p95Ms",
+          "status": "inconclusive",
+          "reason": "missing or insufficient samples"
+        },
+        {
+          "name": "errorRatio",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 0.9965799256505576,
+          "predicted": 1,
+          "difference": 0.003420074349442359,
+          "tolerance": 0.19931598513011153
+        }
+      ]
+    },
+    {
+      "caseId": "cache-heldout-2",
+      "repetition": 1103,
+      "scored": true,
+      "status": "fail",
+      "checks": [
+        {
+          "name": "completionWindowRps",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 447.96666666666664,
+          "predicted": 474.3,
+          "difference": 26.33333333333337,
+          "tolerance": 44.79666666666667
+        },
+        {
+          "name": "p50Ms",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 0.2216014377772808,
+          "predicted": 0.3399763510296907,
+          "difference": 0.1183749132524099,
+          "tolerance": 1
+        },
+        {
+          "name": "p95Ms",
+          "status": "fail",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 0.33218033046796336,
+          "predicted": 613.7257992557952,
+          "difference": 613.3936189253272,
+          "tolerance": 2
+        },
+        {
+          "name": "errorRatio",
+          "status": "fail",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 0.1977195391319921,
+          "predicted": 0.1505581756313056,
+          "difference": 0.047161363500686504,
+          "tolerance": 0.039543907826398425
+        }
+      ]
+    }
+  ],
+  "inconclusive": [
+    {
+      "caseId": "single-heldout-2",
+      "repetition": 1103,
+      "scored": true,
+      "status": "inconclusive",
+      "checks": [
+        {
+          "name": "completionWindowRps",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 0,
+          "predicted": 0,
+          "difference": 0,
+          "tolerance": 0
+        },
+        {
+          "name": "p50Ms",
+          "status": "inconclusive",
+          "reason": "missing or insufficient samples"
+        },
+        {
+          "name": "p95Ms",
+          "status": "inconclusive",
+          "reason": "missing or insufficient samples"
+        },
+        {
+          "name": "errorRatio",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 1,
+          "predicted": 1,
+          "difference": 0,
+          "tolerance": 0.2
+        }
+      ]
+    },
+    {
+      "caseId": "single-heldout-2",
+      "repetition": 2207,
+      "scored": true,
+      "status": "inconclusive",
+      "checks": [
+        {
+          "name": "completionWindowRps",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 0,
+          "predicted": 0,
+          "difference": 0,
+          "tolerance": 0
+        },
+        {
+          "name": "p50Ms",
+          "status": "inconclusive",
+          "reason": "missing or insufficient samples"
+        },
+        {
+          "name": "p95Ms",
+          "status": "inconclusive",
+          "reason": "missing or insufficient samples"
+        },
+        {
+          "name": "errorRatio",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 1,
+          "predicted": 1,
+          "difference": 0,
+          "tolerance": 0.2
+        }
+      ]
+    },
+    {
+      "caseId": "single-heldout-2",
+      "repetition": 3301,
+      "scored": true,
+      "status": "inconclusive",
+      "checks": [
+        {
+          "name": "completionWindowRps",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 0,
+          "predicted": 0,
+          "difference": 0,
+          "tolerance": 0
+        },
+        {
+          "name": "p50Ms",
+          "status": "inconclusive",
+          "reason": "missing or insufficient samples"
+        },
+        {
+          "name": "p95Ms",
+          "status": "inconclusive",
+          "reason": "missing or insufficient samples"
+        },
+        {
+          "name": "errorRatio",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 1,
+          "predicted": 1,
+          "difference": 0,
+          "tolerance": 0.2
+        }
+      ]
+    },
+    {
+      "caseId": "replicas-heldout-2",
+      "repetition": 2207,
+      "scored": true,
+      "status": "inconclusive",
+      "checks": [
+        {
+          "name": "completionWindowRps",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 0,
+          "predicted": 0,
+          "difference": 0,
+          "tolerance": 0
+        },
+        {
+          "name": "p50Ms",
+          "status": "inconclusive",
+          "reason": "missing or insufficient samples"
+        },
+        {
+          "name": "p95Ms",
+          "status": "inconclusive",
+          "reason": "missing or insufficient samples"
+        },
+        {
+          "name": "errorRatio",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 1,
+          "predicted": 1,
+          "difference": 0,
+          "tolerance": 0.2
+        }
+      ]
+    }
+  ],
+  "cleanupComplete": true,
+  "stopReason": null,
+  "ownedPostgres": "Clean shutdown logged13:57:40 local; zero55469 listeners observed",
+  "frozenSourceAndRuntime": "verified unchanged",
+  "registeredReceipt": "verified unchanged",
+  "retryExecuted": false,
+  "codeOrProtocolChanged": false,
+  "reportSha256": "ab32128b3640f7c6de77991a152ca6e981886b0d2029679af4bc9b5825f7bdbe",
+  "measurementsSha256": "387caef08b34c9a8878f5d98f75cdbf5c15355c6e8a9eb6c13f1e8feb2bd8de3",
+  "next": "Read-only diagnosis of valid accuracy failures and insufficient sample/saturation evidence; preserve all gates and evidence. No new attempt without separate authorization."
+}

@@ -1,0 +1,21 @@
+# Region Lab v3 pilot failure diagnosis — 2026-11-29
+
+**Transport repair update — 2026-11-29:** Idle keep-alive mismatch repaired and207 tooling tests pass. No measured repeat ran. Deadline-aborted socket churn remains a readiness risk; do not use the consumed authorization for another campaign. See [transport repair and candidate source version](REGION-LAB-TRANSPORT-REPAIR.md).
+
+Run stage8-v3-20261129-121105 is inconclusive, acceptance=false and productionCalibrated=false. This consumed the one authorized attempt. Do not rerun automatically. Preserve its registration, protocol, sources and raw artifacts. Current approval.v3.json remains unchanged because saved analysis binds its exact content; consumption is recorded here and in the audit review, not by rewriting a registered receipt.
+
+The first replicas220rps/seed202 pilot was operationally valid, even though overload produced many client timeouts. A pilot checks collection integrity, not SLO success. Seed303 failed collection integrity:1851 of6618 measured arrivals were not sent, each with terminalSource=request_error, errorCode=EADDRINUSE, syscall=connect and reason=transport_before_write. First omission occurred around session31.483s. Both raw byte hashes match the report.
+
+RAM was adequate: initial2764MiB, minimum2485MiB/2446MiB across the two pilots. Max pending238/227 stayed below the1000 cap. Do not interpret the generic omission message as proof of generator-capacity or memory exhaustion. Windows logged Tcpip event4227 at12:13:19 local time, reporting inability to reuse recently used local endpoints under connection churn. Dynamic TCP range is49152..65535 (16384 ports). The observed transport error and matching OS event identify TCP endpoint exhaustion/reuse failure, rather than a listening-port collision at the user application.
+
+Every connected request used a fresh socket:8851 in pilot1 and6885 in pilot2, with zero reused connections. The collector does pass a keep-alive HTTP agent. The fixture advertises keepAliveTimeout=1000ms; installed Node24.14.1 defaults agentKeepAliveTimeoutBuffer=1000ms. Node subtracts this buffer from the advertised hint, leaving no positive reusable lifetime. Deadline-driven socket destruction adds connection churn under overload.
+
+A disposable correctness diagnostic sent five sequential requests per variant, with no project edits:1000ms server timeout created five connections and reused none;5000ms timeout created one connection and reused it four times. This is diagnostic smoke, not calibration fitting or acceptance. It demonstrates the keep-alive mismatch independently of load timing; it does not certify that a later full campaign will pass.
+
+Sources: [Node HTTP agent options](https://nodejs.org/download/release/latest-v24.x/docs/api/http.html) documents the default1000ms subtraction; [Microsoft TCP port-exhaustion troubleshooting](https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/tcp-ip-port-exhaustion-troubleshooting) describes4227/4231 and the limits of inferring exhaustion from socket counts alone. Here the matching4227 event was observed, not merely assumed from TIME_WAIT.
+
+The harness correctly stopped before cooldown, fitting and all validation. Owned PostgreSQL reports a clean shutdown at12:13:33 local time; no55469 listener was observed afterward. The launcher prints the campaign result and then independently analyzes the saved artifacts, explaining duplicate JSON output. It did not execute a second measured campaign.
+
+Next work is a separately reviewable transport repair: establish a compatible server/agent idle timeout, add connection-reuse and timeout/cleanup regression tests, retain deadline semantics and numerical gates, and check whether the source/method registration needs an updated packet. No global Windows port range, registry or TCP timeout was modified. No numerical engine or fixture source was changed during diagnosis. A newly authorized fresh campaign is required after repair; the old inconclusive evidence cannot be converted into a pass.
+
+Machine-readable review: docs/audit/region-lab-calibration-2026-11-28/stage8-v3-20261129-121105-review.json. No commit/push or deployment was performed.

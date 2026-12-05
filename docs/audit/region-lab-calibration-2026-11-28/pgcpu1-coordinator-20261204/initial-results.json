@@ -1,0 +1,10 @@
+{
+  "tests": 14,
+  "passed": 10,
+  "failed": 4,
+  "findings": [
+    "Virtual clock advanced before the long setup microtask chain drained; fixture now yields a real event-loop turn before advancing only virtual time.",
+    "Cleanup must require successful post-cleanup scope and source verification, not just affirmative partial proof fields."
+  ],
+  "corrections": "No expected success/timeout/cleanup assertion weakened; corrected fixture scheduling and added explicit verified latch to source."
+}

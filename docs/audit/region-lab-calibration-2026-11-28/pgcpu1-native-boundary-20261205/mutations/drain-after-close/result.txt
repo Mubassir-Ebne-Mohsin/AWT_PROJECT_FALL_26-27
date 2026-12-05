@@ -1,0 +1,35 @@
+✔ a flushed-but-unproven live source cannot pass the current watermark gate (1.9453ms)
+✔ after-birth attach is refused for a persistent child despite before-phase readiness (0.26ms)
+✔ a parent baseline provides continuity but never claims the pre-existing birth (0.27ms)
+✔ Node worker identity cannot silently be replaced with the native OS event thread ID (0.4307ms)
+✖ events delivered during source close are rejected rather than certified as a sealed trace (1.1655ms)
+✔ an exit-only ephemeral trace is not accepted as a full lifetime (0.2866ms)
+✔ a complete synthetic ephemeral lifetime retains every module event (0.9732ms)
+✔ loss stays disqualifying even when the live source asserts a complete barrier (0.2547ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 88.2912
+
+✖ failing tests:
+
+test at ..\..\..\..\.codex\visualizations\2026\10\22\01a16359-aa40-7850-81b4-7b0b3f49cda9\pgcpu1-native-boundary-20261205\mutations\drain-after-close\test\boundary.test.mjs:63:1
+✖ events delivered during source close are rejected rather than certified as a sealed trace (1.1655ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///C:/Users/mubas/.codex/visualizations/2026/10/22/01a16359-aa40-7850-81b4-7b0b3f49cda9/pgcpu1-native-boundary-20261205/mutations/drain-after-close/test/boundary.test.mjs:68:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

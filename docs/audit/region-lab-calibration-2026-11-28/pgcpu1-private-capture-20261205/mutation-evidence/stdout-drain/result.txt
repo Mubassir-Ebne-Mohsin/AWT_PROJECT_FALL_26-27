@@ -1,0 +1,28 @@
+✖ process exit before stdout drains does not discard the final native evidence (767.0691ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1116.9339
+
+✖ failing tests:
+
+test at ..\..\..\..\.codex\visualizations\2026\10\22\01a16359-aa40-7850-81b4-7b0b3f49cda9\pgcpu1-private-capture-20261205\mutation-cases\stdout-drain\test\pgcpu1-private-capture-v1.test.mjs:100:1
+✖ process exit before stdout drains does not discard the final native evidence (767.0691ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///C:/Users/mubas/.codex/visualizations/2026/10/22/01a16359-aa40-7850-81b4-7b0b3f49cda9/pgcpu1-private-capture-20261205/mutation-cases/stdout-drain/test/pgcpu1-private-capture-v1.test.mjs:100:218)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

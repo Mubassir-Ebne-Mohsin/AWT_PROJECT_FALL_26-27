@@ -1,0 +1,73 @@
+{
+  "runId": "stage8-v2-20261129-001847",
+  "status": "fail",
+  "acceptance": false,
+  "protocolSha256": "9167c08da87b48d4d87a223476c579de7ddafaaafa233fe632ca6117124db221",
+  "totalCells": 104,
+  "fittingProfiles": 8,
+  "heldoutCells": 42,
+  "saturationCells": 54,
+  "invalidCells": 30,
+  "heldoutComparisons": {
+    "pass": 16,
+    "fail": 17,
+    "inconclusive": 9
+  },
+  "familySummary": {
+    "single": {
+      "pass": 3,
+      "fail": 3
+    },
+    "replicas": {
+      "pass": 3,
+      "fail": 1,
+      "inconclusive": 2
+    },
+    "pool": {
+      "pass": 2,
+      "fail": 2,
+      "inconclusive": 2
+    },
+    "cache": {
+      "fail": 1,
+      "inconclusive": 5
+    },
+    "queue": {
+      "fail": 3,
+      "pass": 3
+    },
+    "external": {
+      "fail": 3,
+      "pass": 3
+    },
+    "failover": {
+      "fail": 4,
+      "pass": 2
+    }
+  },
+  "failedMetricCounts": {
+    "completionWindowRps": 5,
+    "errorRatio": 6,
+    "p50Ms": 9,
+    "p95Ms": 2
+  },
+  "invalidReasonCounts": {
+    "Scheduled-send p99 lateness exceeds bound or is unavailable": 16,
+    "Unsent scheduled requests or generator capacity exhausted": 29,
+    "Scheduled-send maximum lateness exceeds bound": 1
+  },
+  "rawHashesVerified": 104,
+  "predictionHashesVerified": 96,
+  "postgres": "clean shutdown recorded; no55469 listener observed",
+  "productionCalibrated": false,
+  "retryStarted": false,
+  "failureDiagnosis": "docs/REGION-LAB-V2-FAILURE-ANALYSIS.md",
+  "currentSourceMatchesRegistration": true,
+  "recordedUnsentReasons": {
+    "transport_before_write": 87092
+  },
+  "exactTransportErrorCause": "not recorded; unresolved",
+  "failoverPhaseChecks": {
+    "pass": 18
+  }
+}

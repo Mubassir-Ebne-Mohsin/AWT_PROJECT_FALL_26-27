@@ -1,0 +1,16 @@
+{
+  "reviewer": "Lagrange",
+  "agentId": "01a24028-27e8-7732-8724-c4d76419b409",
+  "verdict": "CHANGES_REQUIRED",
+  "p1": 0,
+  "p2": 2,
+  "findings": [
+    "Native sampler failed to match registry scope/generation to request context.",
+    "Post-query clock failure lost partial executed job trace."
+  ],
+  "corrections": [
+    "Match registry scope and generation before sampler evidence conversion.",
+    "Retain trace before query, mark querySettled before completion-clock reads, retain null unresolved stamps and clockCaptureComplete:false."
+  ],
+  "independentInitialTests": 16
+}

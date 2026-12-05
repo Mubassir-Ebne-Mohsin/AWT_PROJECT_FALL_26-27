@@ -1,0 +1,73 @@
+{
+  "falseEmergencyCleanupProof": {
+    "passed": false,
+    "cleanupComplete": false,
+    "unresolvedContainers": 2,
+    "knownActiveJobs": [
+      [
+        "unverified-job-0"
+      ],
+      [
+        "unverified-job-1"
+      ]
+    ],
+    "evidence": {
+      "clientOversizeRejected": true,
+      "framingFatalReason": "CONTROL_LINE_TOO_LARGE",
+      "exitA": {
+        "exited": true,
+        "exitCode": 1,
+        "timedOut": false,
+        "aborted": false
+      },
+      "emergencyExitProofA": {
+        "ok": false,
+        "verified": false,
+        "containerId": null,
+        "reason": "EMERGENCY_CLEANUP_OWNED_TREE_PROOF_UNAVAILABLE",
+        "proof": null
+      },
+      "exitB": {
+        "exited": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "aborted": false
+      },
+      "emergencyExitProofB": {
+        "ok": false,
+        "verified": false,
+        "containerId": null,
+        "reason": "EMERGENCY_CLEANUP_OWNED_TREE_PROOF_UNAVAILABLE",
+        "proof": null
+      },
+      "cleanup": {
+        "cleanupComplete": false,
+        "noOwnedResources": false,
+        "unresolvedContainers": 2,
+        "unresolvedIds": [
+          "unverified-job-0",
+          "unverified-job-1"
+        ],
+        "reason": "EMERGENCY_CLEANUP_OWNED_TREE_PROOF_UNAVAILABLE"
+      }
+    }
+  },
+  "continuedAfterAbort": {
+    "brokersAtAbort": 1,
+    "brokersAfterLateLaunch": 1,
+    "abortProof": {
+      "cleanupComplete": false,
+      "noOwnedResources": false,
+      "unresolvedContainers": 2,
+      "unresolvedIds": [],
+      "reason": "BROKER_SHUTDOWN_INCOMPLETE;INFLIGHT_OPERATION_PENDING_AT_CLEANUP:1"
+    },
+    "lateResultPassed": false,
+    "knownActiveJobs": [
+      [
+        "unverified-job-0"
+      ]
+    ]
+  },
+  "nativeExecutions": 0
+}

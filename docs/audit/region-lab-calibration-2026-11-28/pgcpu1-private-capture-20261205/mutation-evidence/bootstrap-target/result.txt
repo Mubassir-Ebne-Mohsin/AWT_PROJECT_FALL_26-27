@@ -1,0 +1,30 @@
+✖ new launch routes both fake workers through the pinned bootstrap and private observation ports (2549.5597ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3028.9591
+
+✖ failing tests:
+
+test at ..\..\..\..\.codex\visualizations\2026\10\22\01a16359-aa40-7850-81b4-7b0b3f49cda9\pgcpu1-private-capture-20261205\mutation-cases\bootstrap-target\test\pgcpu1-private-capture-v1.test.mjs:92:1
+✖ new launch routes both fake workers through the pinned bootstrap and private observation ports (2549.5597ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'C:\\pgcpu1-test\\calibration\\region-lab\\lib\\pgcpu1-authorized-thread-entry-v1.mjs'
+  - 'C:\\pgcpu1-test\\fixture\\bootstrap.mjs'
+  
+      at TestContext.<anonymous> (file:///C:/Users/mubas/.codex/visualizations/2026/10/22/01a16359-aa40-7850-81b4-7b0b3f49cda9/pgcpu1-private-capture-20261205/mutation-cases/bootstrap-target/test/pgcpu1-private-capture-v1.test.mjs:95:285)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'C:\\pgcpu1-test\\calibration\\region-lab\\lib\\pgcpu1-authorized-thread-entry-v1.mjs',
+    expected: 'C:\\pgcpu1-test\\fixture\\bootstrap.mjs',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

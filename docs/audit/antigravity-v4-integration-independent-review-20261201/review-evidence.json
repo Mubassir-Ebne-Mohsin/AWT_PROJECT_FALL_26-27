@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-01",
+  "kind": "antigravity-v4-integration-independent-review",
+  "head": "f22701d",
+  "nativeWorkloadsExecuted": false,
+  "physicalPreflightOrCampaignExecuted": false,
+  "stage8Complete": false,
+  "verifiedHashes": {
+    "verificationFinal": {
+      "file": "docs/audit/region-lab-calibration-2026-11-28/timing-r1-v4-integration-20261201/verification-final.json",
+      "sha256": "f5ad15178480d0a39224740db38159f622616c0bcb5d36c827a4615010e92183"
+    },
+    "candidateFiles": {
+      "calibration/region-lab/lib/timing-r1-integration-v4.mjs": "51c6de6866e5a59f47087fe9b7245012e6594f814837ad70911d494fc3a68c74",
+      "calibration/region-lab/lib/timing-r1-harness-v4.mjs": "ee351abf47691fb9ac0d23f31030efdf5866abe4baa8d09fa1971c38cc7663f2",
+      "calibration/region-lab/lib/timing-r1-resource-worker-v4.mjs": "00632dbeaf71211d86f18a38ac4013a0c834f91f62c879ef72c286757a060eae",
+      "calibration/region-lab/timing-feasibility-v4.mjs": "809095c9a7fe58b38334953d347bec898a6dac675c40e4e7e94a90a26b3ce778",
+      "calibration/region-lab/test/timing-r1-integration-v4.test.mjs": "d3f0d8e1a517ce6d92002173f2509d44ef0e9b86dad4841fd2a7c4fbcdece685",
+      "docs/audit/region-lab-calibration-2026-11-28/timing-r1-v4-integration-20261201/run-checks.cjs": "ccaf7c31aa4b3f23025b0b0a9d686b76af3679081bf8abb589d383e3a225c324"
+    },
+    "pinnedKeyArtifacts": {
+      "calibration/region-lab/timing-feasibility-r1-win32-containment-v4.proposed.json": "4f616fd84766adb18c6b7aae824532f2430fe5c84d1249e279b082641a011bf3",
+      "calibration/region-lab/approval.timing-feasibility-r1-win32-containment-v4.json": "c5a8cb1605a04fa6f682b17c99e9d21f32b66776caeb29ae6111f7cebaf24777",
+      "calibration/region-lab/native/timing-r1-win32-job-broker-v2.cs": "145b476fb0c23937d1e40a15ccd79b8eff34e4276781bdfb5c327f6b4b30e7e8",
+      "calibration/region-lab/native/timing-r1-win32-job-broker-v2.exe": "3981d195e3ed88c73f900cfab19536951a8c390ea6a48b751d62d1e97b7e256f",
+      "docs/audit/stage8-antigravity-takeover/timing-r1-win32-broker-v2/broker-v2-build-provenance.json": "ae5ab963ab49461b35532913b132df9cf7899208ed1a7fde44e242b38b0f91c0",
+      "calibration/region-lab/lib/timing-r1-win32-broker-adapter-v2.mjs": "324ac41dc1625bc7546b327e0e64213020b6b521fbe684ec3353acc7a5fbe233"
+    },
+    "frozenDiagnosticSourcesVerified": 10,
+    "savedPgArtifactsVerified": 22,
+    "timingReceiptDeferred": {
+      "measurementExecution": "deferred_pending_separate_authorization",
+      "attemptsAuthorized": 0,
+      "attemptConsumed": false
+    }
+  },
+  "independentReplay": {
+    "file": "calibration/region-lab/test/timing-r1-integration-v4.test.mjs",
+    "status": 0,
+    "tests": 14,
+    "pass": 14,
+    "fail": 0
+  },
+  "reproductions": {
+    "repro1_workerCloseBypassOnBeginCleanupFailure": {
+      "reproduced": true,
+      "resourceCloseCalls": 0,
+      "echoCloseCalls": 0,
+      "parentCloseCalls": 0,
+      "resourceExited": false,
+      "echoExited": false,
+      "resourceFailure": "TIMING_R1_BROKER_CUTOFF_REFUSED",
+      "echoFailure": "TIMING_R1_BROKER_CUTOFF_REFUSED",
+      "parentFailure": "TIMING_R1_BROKER_CUTOFF_REFUSED",
+      "brokerCleanupComplete": false
+    },
+    "repro2_inFlightPermanentDeadlockAfterRolledBackLaunch": {
+      "reproduced": true,
+      "firstLaunchError": "ASSIGN_TO_JOB_FAILED_ROLLED_BACK",
+      "secondLaunchError": "TIMING_R1_RESOURCE_LAUNCH_CLOSED_OR_BUSY",
+      "brokerLaunchAttempts": 1,
+      "coordinatorUnresolved": 0,
+      "backendUnresolvedRollbacks": 0
+    },
+    "repro3_crossOriginResourceRequestDeadlineRejection": {
+      "reproduced": true,
+      "workerOriginOffsetMs": 2,
+      "sampleValid": false,
+      "sampleCleanupComplete": false,
+      "sampleReasons": [
+        "TIMING_R1_RESOURCE_REQUEST_DEADLINE",
+        "CLEANUP_INCOMPLETE"
+      ],
+      "coordinatorUnresolvedAfterFailedVerify": 1
+    },
+    "repro4_ghostCoordinatorEntryOnResumeRollback": {
+      "reproduced": true,
+      "launchError": "RESUME_REJECTED",
+      "quarantineRolledBack": true,
+      "unresolvedAfterVerifiedRollback": 1,
+      "backendUnresolvedRollbacks": 0,
+      "sessionCloseCleanupComplete": false,
+      "sessionCloseUnresolvedContainers": 1
+    },
+    "repro5_truncatedOutputBudgetExceededAccepted": {
+      "reproduced": true,
+      "sampleValid": true,
+      "sampleAcPower": true,
+      "sampleReasons": [],
+      "brokerReportedOutputBudgetExceeded": true,
+      "brokerReportedOutputBytes": 1024
+    }
+  },
+  "evidenceAndAllowlistChecks": {
+    "allowlistCount": 29,
+    "omittedTestAndRunnerDeps": [
+      "calibration/region-lab/test/timing-r1-win32-broker-v2.test.mjs",
+      "calibration/region-lab/test/timing-r1-win32-broker-v2-native.test.mjs",
+      "calibration/region-lab/test/timing-r1-win32-positive-budget.test.mjs",
+      "docs/audit/region-lab-calibration-2026-11-28/timing-r1-v4-integration-20261201/mutant-loader.mjs"
+    ],
+    "fault2Name": "resource ownership check removed",
+    "fault2CaughtViaTypeErrorNotCrossContainerLeak": true,
+    "verificationFinalReusedPriorRun": "verification-v2.json"
+  }
+}

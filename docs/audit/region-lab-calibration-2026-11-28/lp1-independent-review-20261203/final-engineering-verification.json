@@ -1,0 +1,183 @@
+{
+  "dateLocal": "2026-12-03",
+  "kind": "LP1-engineering-verification",
+  "manifest": "calibration/region-lab/lp1-engineering-source.proposed.json",
+  "manifestSha256": "850211877cb43712b9fce2b9f4b582efee1978a7cbaa7c4e75a83f4011da4761",
+  "sourceInventorySha256": "d529a23f6b726a356fdbfd064433d8b475af0446c47fba81336e7cdae2289dbf",
+  "pinnedSources": 40,
+  "frozenBaselineSourcePinsPreserved": 36,
+  "preservedHistoryFiles": 17,
+  "frozenBinariesMatched": 2,
+  "localImportClosure": {
+    "verified": true,
+    "closureCount": 35,
+    "closure": [
+      "calibration/region-lab/lib/collector.mjs",
+      "calibration/region-lab/lib/empirical-fit.mjs",
+      "calibration/region-lab/lib/protocol.mjs",
+      "calibration/region-lab/lib/timing-r1-core.mjs",
+      "calibration/region-lab/lib/timing-r1-host-sampler.mjs",
+      "calibration/region-lab/lib/timing-r1-native-v3.mjs",
+      "calibration/region-lab/lib/timing-r1-timers.mjs",
+      "calibration/region-lab/lib/timing-r2-core.mjs",
+      "calibration/region-lab/lib/timing-r2-diag-part-a-observer.mjs",
+      "calibration/region-lab/lib/timing-r2-harness.mjs",
+      "calibration/region-lab/lib/timing-r2-host-sampler.mjs",
+      "calibration/region-lab/lib/timing-r2-low-perturbation-observer.mjs",
+      "calibration/region-lab/lib/timing-r2-low-perturbation-phase1.mjs",
+      "calibration/region-lab/lib/timing-r2-package-binding.mjs",
+      "calibration/region-lab/lib/timing-r2-stage-b-fixtures.mjs",
+      "calibration/region-lab/lib/timing-r2-stage-b-runner.mjs",
+      "calibration/region-lab/lib/timing-r2-win32-broker-client-v3.mjs",
+      "calibration/region-lab/lib/timing-r2-win32-broker-client-v4.mjs",
+      "calibration/region-lab/lib/v3-method.mjs",
+      "calibration/region-lab/test/timing-r2-broker-v3-wire-protocol.test.mjs",
+      "calibration/region-lab/test/timing-r2-broker-v4-emergency-proof.test.mjs",
+      "calibration/region-lab/test/timing-r2-core-and-parser.test.mjs",
+      "calibration/region-lab/test/timing-r2-csharp-contract.test.mjs",
+      "calibration/region-lab/test/timing-r2-diag-part-a.test.mjs",
+      "calibration/region-lab/test/timing-r2-host-sampler.test.mjs",
+      "calibration/region-lab/test/timing-r2-low-perturbation-diag.test.mjs",
+      "calibration/region-lab/test/timing-r2-ownership-deadlines.test.mjs",
+      "calibration/region-lab/test/timing-r2-package-binding.test.mjs",
+      "calibration/region-lab/test/timing-r2-stage-b-integration.test.mjs",
+      "calibration/region-lab/test/timing-r2-stage-b-runner.test.mjs",
+      "calibration/region-lab/test/timing-r2-stage-b-scheduling-watchdogs.test.mjs",
+      "calibration/region-lab/timing-feasibility-r2-low-perturbation-diag.mjs",
+      "calibration/region-lab/timing-feasibility-r2-stage-b-v7-diag-part-a.mjs",
+      "calibration/region-lab/timing-feasibility-r2-stage-b.mjs",
+      "calibration/region-lab/timing-feasibility-r2.mjs"
+    ],
+    "missing": []
+  },
+  "copiedPrivateHelpersNormalizedByteEqual": true,
+  "syntaxChecks": 4,
+  "lpTestGroupsPassed": 14,
+  "lpTestGroupsFailed": 0,
+  "mutationChecks": [
+    {
+      "id": "EXTRA_PARSE",
+      "pattern": "LP02",
+      "status": 1,
+      "timedOut": false,
+      "caughtByAssertion": true,
+      "targetMissing": false
+    },
+    {
+      "id": "NO_FENCE",
+      "pattern": "LP14",
+      "status": 1,
+      "timedOut": false,
+      "caughtByAssertion": true,
+      "targetMissing": false
+    },
+    {
+      "id": "ALLOW_UNKNOWN",
+      "pattern": "LP05",
+      "status": 1,
+      "timedOut": false,
+      "caughtByAssertion": true,
+      "targetMissing": false
+    },
+    {
+      "id": "EXTEND_CLEANUP",
+      "pattern": "LP09",
+      "status": 1,
+      "timedOut": false,
+      "caughtByAssertion": true,
+      "targetMissing": false
+    },
+    {
+      "id": "HIDE_IDENTITY",
+      "pattern": "LP07",
+      "status": 1,
+      "timedOut": false,
+      "caughtByAssertion": true,
+      "targetMissing": false
+    },
+    {
+      "id": "WRONG_BYTES",
+      "pattern": "LP03",
+      "status": 1,
+      "timedOut": false,
+      "caughtByAssertion": true,
+      "targetMissing": false
+    },
+    {
+      "id": "FALSE_PASS",
+      "pattern": "LP11",
+      "status": 1,
+      "timedOut": false,
+      "caughtByAssertion": true,
+      "targetMissing": false
+    },
+    {
+      "id": "UNBOUNDED_METADATA",
+      "pattern": "LP04",
+      "status": 1,
+      "timedOut": false,
+      "caughtByAssertion": true,
+      "targetMissing": false
+    },
+    {
+      "id": "SKIP_LATE_BOUNDARY",
+      "pattern": "LP10",
+      "status": 1,
+      "timedOut": false,
+      "caughtByAssertion": true,
+      "targetMissing": false
+    },
+    {
+      "id": "BACKDATE_OBSERVATION",
+      "pattern": "LP06",
+      "status": 1,
+      "timedOut": false,
+      "caughtByAssertion": true,
+      "targetMissing": false
+    }
+  ],
+  "commands": [
+    {
+      "label": "syntax-0",
+      "exitCode": 0
+    },
+    {
+      "label": "syntax-1",
+      "exitCode": 0
+    },
+    {
+      "label": "syntax-2",
+      "exitCode": 0
+    },
+    {
+      "label": "syntax-3",
+      "exitCode": 0
+    },
+    {
+      "label": "final-lp1-suite",
+      "exitCode": 0
+    },
+    {
+      "label": "engineering-cli-verify",
+      "exitCode": 0
+    },
+    {
+      "label": "engineering-cli-native-denial",
+      "exitCode": 2
+    }
+  ],
+  "initialFailuresRetained": true,
+  "initialFailureNotes": [
+    "First pass8/14: direct new fixtures omitted required synthetic transport factory",
+    "Second pass13/14: copied padding fixture changed colons inside identity strings; fixed new fixture to preserve JSON string contents",
+    "Expanded edge cases initially12/14: foreign-reply fixture prematurely removed its Job and suspended fixture let cutoff expire; corrected fixtures to exercise verified-cleanup identity rejection and immediate suspended-resume denial without weakening assertions",
+    "Late-frame gap found during new edge-case work: safe post-cleanup pre-launch interpretation fence added and regression-tested",
+    "Missing post-terminate wire proof now invalidates diagnostic even when baseline ownership cleanup completed"
+  ],
+  "independentImplementationReview": "pending",
+  "existingReportedFullR2Suite": "58/60 historical live-receipt state;not rerun or claimed green",
+  "newNativeExecution": false,
+  "newBuild": false,
+  "receiptActivation": false,
+  "stage8Complete": false
+}

@@ -1,0 +1,7 @@
+{
+  "tests": 21,
+  "passed": 20,
+  "failed": 1,
+  "initialFailure": "New overlap test fixture set reservation before enqueue, so RESERVATION_INTERVAL correctly rejected it before the intended LEASE_OVERLAP guard.",
+  "correction": "Make the two leases genuinely concurrent first, then relabel the second client; preserve the LEASE_OVERLAP assertion and duplicate admission check."
+}

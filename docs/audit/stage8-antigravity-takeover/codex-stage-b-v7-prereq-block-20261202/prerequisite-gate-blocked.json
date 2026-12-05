@@ -1,0 +1,88 @@
+{
+  "kind": "codex-authorized-stage-b-v7-prerequisite-block",
+  "generatedAt": "2026-12-02T15:01:34.204Z",
+  "ownerInstruction": "fresh authorization for the exact V7 build-and-freeze cycle and isolated native validation, with sufficient RAM and AC power.- codex perform it",
+  "classification": "PREREQUISITE_GATE_BLOCKED_MEMORY_BEFORE_RECEIPT_ACTIVATION",
+  "packetFile": "calibration/region-lab/timing-feasibility-r2-stage-b-v7.proposed.json",
+  "packetSha256": "e0818ca60e7b415c9e7b75f38178bb26c4280d7b5e0216fbed4136627ce2661b",
+  "sourceInventorySha256": "65c1d1f32c837788f102d6c67513a11e2af61c18134cb1640a241e5fc4e47509",
+  "pinCount": 33,
+  "closure": {
+    "verified": true,
+    "closureCount": 28,
+    "closure": [
+      "calibration/region-lab/lib/collector.mjs",
+      "calibration/region-lab/lib/empirical-fit.mjs",
+      "calibration/region-lab/lib/protocol.mjs",
+      "calibration/region-lab/lib/timing-r1-core.mjs",
+      "calibration/region-lab/lib/timing-r1-host-sampler.mjs",
+      "calibration/region-lab/lib/timing-r1-native-v3.mjs",
+      "calibration/region-lab/lib/timing-r1-timers.mjs",
+      "calibration/region-lab/lib/timing-r2-core.mjs",
+      "calibration/region-lab/lib/timing-r2-harness.mjs",
+      "calibration/region-lab/lib/timing-r2-host-sampler.mjs",
+      "calibration/region-lab/lib/timing-r2-package-binding.mjs",
+      "calibration/region-lab/lib/timing-r2-stage-b-fixtures.mjs",
+      "calibration/region-lab/lib/timing-r2-stage-b-runner.mjs",
+      "calibration/region-lab/lib/timing-r2-win32-broker-client-v3.mjs",
+      "calibration/region-lab/lib/timing-r2-win32-broker-client-v4.mjs",
+      "calibration/region-lab/lib/v3-method.mjs",
+      "calibration/region-lab/test/timing-r2-broker-v3-wire-protocol.test.mjs",
+      "calibration/region-lab/test/timing-r2-broker-v4-emergency-proof.test.mjs",
+      "calibration/region-lab/test/timing-r2-core-and-parser.test.mjs",
+      "calibration/region-lab/test/timing-r2-csharp-contract.test.mjs",
+      "calibration/region-lab/test/timing-r2-host-sampler.test.mjs",
+      "calibration/region-lab/test/timing-r2-ownership-deadlines.test.mjs",
+      "calibration/region-lab/test/timing-r2-package-binding.test.mjs",
+      "calibration/region-lab/test/timing-r2-stage-b-integration.test.mjs",
+      "calibration/region-lab/test/timing-r2-stage-b-runner.test.mjs",
+      "calibration/region-lab/test/timing-r2-stage-b-scheduling-watchdogs.test.mjs",
+      "calibration/region-lab/timing-feasibility-r2-stage-b.mjs",
+      "calibration/region-lab/timing-feasibility-r2.mjs"
+    ],
+    "missing": []
+  },
+  "compilerSha256": "eca02e6b15cde93009a59a3d129d5a77fb5008f2e1cf62cf573b6737c747ecc3",
+  "compilerPinMatched": true,
+  "host": {
+    "observedAtUtc": "2026-12-02T15:01:02.9750636Z",
+    "availableMiB": 976.65234375,
+    "totalMiB": 7916.0546875,
+    "logicalCpus": 12,
+    "acPower": "Online",
+    "batteryLifePercent": 0.79
+  },
+  "hostGates": {
+    "requiredBeforeMiB": 2048,
+    "memoryPassed": false,
+    "requiredLogicalCpus": 4,
+    "cpuPassed": true,
+    "acOnline": true
+  },
+  "receiptSha256": "9debada6a56be5e2da523d8c4c5785a6efb5a0440426358344513d49c9a24a37",
+  "receiptActivated": false,
+  "compilationRuns": 0,
+  "nativeValidationRuns": 0,
+  "automaticRetries": 0,
+  "attemptConsumed": false,
+  "stage8Complete": false,
+  "absent": [
+    {
+      "file": "calibration/region-lab/native/timing-r2-win32-power-status.exe",
+      "absent": true
+    },
+    {
+      "file": "calibration/region-lab/native/timing-r2-win32-job-broker-v4.exe",
+      "absent": true
+    },
+    {
+      "file": "calibration/region-lab/timing-feasibility-runs/timing-feasibility-r2-attempt-consumed.json",
+      "absent": true
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-run-20261202",
+      "absent": true
+    }
+  ],
+  "unresolvedCleanupDebt": 0
+}

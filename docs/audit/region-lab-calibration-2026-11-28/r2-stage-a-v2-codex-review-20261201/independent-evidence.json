@@ -1,0 +1,25 @@
+{
+  "nativeWorkloads": false,
+  "identityOmissionCounterexample": {
+    "missingFields": [
+      "role",
+      "generation",
+      "containerId",
+      "identityToken"
+    ],
+    "sampleValid": true,
+    "sampleCleanupComplete": true,
+    "closeCleanupComplete": true,
+    "quarantinedScopes": 0
+  },
+  "sourceClosureCheck": {
+    "allowlistCount": 19,
+    "localMjsCount": 18,
+    "missingLocalImports": [
+      "calibration/region-lab/lib/collector.mjs",
+      "calibration/region-lab/lib/v3-method.mjs",
+      "calibration/region-lab/lib/empirical-fit.mjs"
+    ]
+  },
+  "scope": "Synthetic unbound handle and static local-import closure only; no compiler/preflight/measurement."
+}

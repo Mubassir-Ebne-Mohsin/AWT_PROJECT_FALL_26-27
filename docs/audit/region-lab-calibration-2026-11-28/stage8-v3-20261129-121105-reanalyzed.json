@@ -1,0 +1,31 @@
+{
+  "status": "inconclusive",
+  "acceptance": false,
+  "productionCalibrated": false,
+  "reason": "Required pilot missing or operationally invalid",
+  "artifacts": [
+    {
+      "cellId": "replicas-pilot-220-seed202",
+      "arrivalPlanSha256": "5fd1d2a6bbede0139fc9470d6749587de2cffaa3804e346512e2216770934ba5",
+      "file": "raw/replicas-pilot-220-seed202.json",
+      "sha256": "4cd20ce7eb5c3f10a8f8e322d947ca1ab2b163523ae112ed5a0c2d22f9f30713",
+      "validity": {
+        "valid": true,
+        "reasons": []
+      }
+    },
+    {
+      "cellId": "replicas-pilot-220-seed303",
+      "arrivalPlanSha256": "b2a354303222c89527031c8c8e9d53725f6d75426df7ac50212743714098a3a3",
+      "file": "raw/replicas-pilot-220-seed303.json",
+      "sha256": "2131968057fa1fd531471a1a92f74a60f5cf4459a2a34efbb7d053ad849f9d85",
+      "validity": {
+        "valid": false,
+        "reasons": [
+          "Unsent scheduled requests or generator capacity exhausted",
+          "Original physical collection or cleanup invalid"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "packageSha256": "983cc55063e5276371d0f450783d4de8a30ed11c5dee59322d4abc72842c2502",
+  "sourceCount": 39,
+  "baselineTestsPassed": 6,
+  "counterexamples": [
+    {
+      "id": "contradictory-preflight-accepted",
+      "verified": true,
+      "classification": "synthetic_stationary_candidate_only",
+      "scope": "Fully synthetic saved run rehashed with false preflight; not a forged physical authorization chain"
+    },
+    {
+      "id": "executed-raw-lost-on-lineage-error",
+      "collectCalls": 1,
+      "reportedNotExecuted": 18,
+      "rawFiles": 0,
+      "reason": "PG_STABILITY_R2_RAW_LINEAGE"
+    },
+    {
+      "id": "watchdog-aborts-without-bounding-await",
+      "watchdogFired": true,
+      "preflightSignalAborted": true,
+      "runSettled": false,
+      "abortCleanupCalls": 0
+    }
+  ],
+  "sourceBytesUnchanged": true,
+  "nativeExecuted": false,
+  "postgresStarted": false,
+  "realReceiptOrLedgerCreated": false
+}

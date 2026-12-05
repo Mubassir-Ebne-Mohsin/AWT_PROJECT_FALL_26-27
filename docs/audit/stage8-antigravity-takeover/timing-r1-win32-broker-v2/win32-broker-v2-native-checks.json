@@ -1,0 +1,140 @@
+{
+  "kind": "timing-r1-win32-broker-v2-isolated-native-containment-checks",
+  "generatedAt": "2026-11-29T20:44:32.648Z",
+  "containmentProposalV4Sha256": "4f616fd84766adb18c6b7aae824532f2430fe5c84d1249e279b082641a011bf3",
+  "parentPacketSha256": "d8f0cd263d6790a2b78642bd617dabaa3f752fefb2510a8427cf175a40088d0a",
+  "authorization": {
+    "v4CompilationAndFreezeApproved": true,
+    "isolatedControlledNativeContainmentTestsApproved": true,
+    "physicalTimingCampaignAuthorized": false,
+    "timingAttemptsAuthorized": 0,
+    "timingAttemptConsumed": false
+  },
+  "buildProvenance": {
+    "file": "docs/audit/stage8-antigravity-takeover/timing-r1-win32-broker-v2/broker-v2-build-provenance.json",
+    "sha256": "ae5ab963ab49461b35532913b132df9cf7899208ed1a7fde44e242b38b0f91c0",
+    "compilerSha256": "46809206887326d2d24db1eff1f3064de972c3451abe766b49111450a5e08e00",
+    "sourceSha256": "145b476fb0c23937d1e40a15ccd79b8eff34e4276781bdfb5c327f6b4b30e7e8",
+    "frozenBinarySha256": "3981d195e3ed88c73f900cfab19536951a8c390ea6a48b751d62d1e97b7e256f",
+    "frozenBinaryBytes": 42496
+  },
+  "syntheticSuite": {
+    "file": "calibration/region-lab/test/timing-r1-win32-broker-v2.test.mjs",
+    "exitCode": 0,
+    "expectedTotal": 18,
+    "tests": 18,
+    "pass": 18,
+    "fail": 0
+  },
+  "nativeSuite": {
+    "file": "calibration/region-lab/test/timing-r1-win32-broker-v2-native.test.mjs",
+    "exitCode": 0,
+    "expectedTotal": 8,
+    "tests": 8,
+    "pass": 8,
+    "fail": 0
+  },
+  "faults": [
+    {
+      "name": "frozen V2 binary hash verification removed",
+      "testFile": "calibration/region-lab/test/timing-r1-win32-broker-v2-native.test.mjs",
+      "pattern": "1. V4 provenance freeze",
+      "status": 1,
+      "caught": true,
+      "assertionError": true
+    },
+    {
+      "name": "frozen V2 source hash verification removed",
+      "testFile": "calibration/region-lab/test/timing-r1-win32-broker-v2-native.test.mjs",
+      "pattern": "1. V4 provenance freeze",
+      "status": 1,
+      "caught": true,
+      "assertionError": true
+    },
+    {
+      "name": "V4 approval receipt proposalSha256 check removed",
+      "testFile": "calibration/region-lab/test/timing-r1-win32-broker-v2-native.test.mjs",
+      "pattern": "1. V4 provenance freeze",
+      "status": 1,
+      "caught": true,
+      "assertionError": true
+    },
+    {
+      "name": "Finding 1 fault: suspended launch gate removed",
+      "testFile": "calibration/region-lab/test/timing-r1-win32-broker-v2.test.mjs",
+      "pattern": "4. Finding 1: non-suspended broker launch reply",
+      "status": 1,
+      "caught": true,
+      "assertionError": true
+    },
+    {
+      "name": "Finding 2 fault: fabricate rolledBack:true on unverified rollback",
+      "testFile": "calibration/region-lab/test/timing-r1-win32-broker-v2.test.mjs",
+      "pattern": "7. Finding 2: negative/missing exit proof",
+      "status": 1,
+      "caught": true,
+      "assertionError": true
+    },
+    {
+      "name": "Shutdown early-return fault: fabricate inBudgetVerified:!this.protocolFault on already-exited broker",
+      "testFile": "calibration/region-lab/test/timing-r1-win32-broker-v2.test.mjs",
+      "pattern": "17. Shutdown early-return fail-closed",
+      "status": 1,
+      "caught": true,
+      "assertionError": true
+    },
+    {
+      "name": "Finding 4 fault: disable 4096-byte unterminated receive frame cap",
+      "testFile": "calibration/region-lab/test/timing-r1-win32-broker-v2.test.mjs",
+      "pattern": "14. Finding 4: 8192-byte unterminated stream",
+      "status": 1,
+      "caught": true,
+      "assertionError": true
+    }
+  ],
+  "syntaxAndLint": [
+    {
+      "file": "calibration/region-lab/lib/timing-r1-win32-broker-adapter-v2.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    },
+    {
+      "file": "calibration/region-lab/test/timing-r1-win32-broker-v2.test.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    },
+    {
+      "file": "calibration/region-lab/test/timing-r1-win32-broker-v2-native.test.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    }
+  ],
+  "preservation": {
+    "registeredDiagnosticSourcesVerified": 10,
+    "savedMeasuredArtifactsVerified": 22,
+    "priorCandidateFilesVerified": 19,
+    "v1CandidateFilesVerified": 9,
+    "v2CandidateFilesVerified": 9,
+    "v3CandidateFilesVerified": 10,
+    "proposalV2FilesVerified": 3,
+    "proposalV3FilesVerified": 3,
+    "frozenV3BrokerFilesVerified": 10,
+    "unchangedV4AndPriorAuditsVerified": 5
+  },
+  "submittedHashes": {
+    "calibration/region-lab/approval.timing-feasibility-r1-win32-containment-v4.json": "c5a8cb1605a04fa6f682b17c99e9d21f32b66776caeb29ae6111f7cebaf24777",
+    "calibration/region-lab/native/timing-r1-win32-job-broker-v2.cs": "145b476fb0c23937d1e40a15ccd79b8eff34e4276781bdfb5c327f6b4b30e7e8",
+    "calibration/region-lab/native/timing-r1-win32-job-broker-v2.exe": "3981d195e3ed88c73f900cfab19536951a8c390ea6a48b751d62d1e97b7e256f",
+    "docs/audit/stage8-antigravity-takeover/timing-r1-win32-broker-v2/broker-v2-build-provenance.json": "ae5ab963ab49461b35532913b132df9cf7899208ed1a7fde44e242b38b0f91c0",
+    "docs/audit/stage8-antigravity-takeover/timing-r1-win32-broker-v2/build-win32-broker-v2.cjs": "a96c2d89faf9ac581fc55d5104618791b920c622da5d28b1f61d11bd4c6c2c0a",
+    "calibration/region-lab/lib/timing-r1-win32-broker-adapter-v2.mjs": "324ac41dc1625bc7546b327e0e64213020b6b521fbe684ec3353acc7a5fbe233",
+    "calibration/region-lab/test/timing-r1-win32-broker-v2.test.mjs": "18d19e58dedf27de27eb7295c009341e8d6a7211f8471ee7656087ee49f22ac5",
+    "calibration/region-lab/test/timing-r1-win32-broker-v2-native.test.mjs": "c95afff2518f21296eb40d6f09e651b0d6ad33590215f1e0dbc8448e787caf2e",
+    "docs/audit/stage8-antigravity-takeover/timing-r1-win32-broker-v2/run-win32-broker-v2-native-checks.cjs": "e6c470d256b448960e667760107e1c0ba059d35040254f4abb72daa9c61d5c05"
+  },
+  "nativeV2OsContainmentPhysicallyVerifiedInIsolatedTests": true,
+  "physicalNineCellTimingCampaignExecuted": false,
+  "acceptance": false,
+  "productionCalibrated": false,
+  "stage8Complete": false
+}

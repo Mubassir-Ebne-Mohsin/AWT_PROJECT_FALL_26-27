@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-01",
+  "kind": "antigravity-v4-correction-rereview",
+  "head": "f22701d",
+  "nativeWorkloadsExecuted": false,
+  "physicalPreflightOrCampaignExecuted": false,
+  "stage8Complete": false,
+  "verifiedAudit": {
+    "verificationV3File": "docs/audit/region-lab-calibration-2026-11-28/v4-integration-correction-20261201/verification-v3.json",
+    "verificationV3Sha256": "ca8b6fd29265f7037a18c754879cc14c6fb3f43ccfe65302a554a49151101cd8",
+    "sourcePinsVerified": 36,
+    "priorPreservationHashesVerified": 64,
+    "archivedReviewedBaselinesVerified": 6,
+    "archivedChanges": {
+      "calibration/region-lab/lib/timing-r1-integration-v4.mjs": {
+        "baselineSha256": "51c6de6866e5a59f47087fe9b7245012e6594f814837ad70911d494fc3a68c74",
+        "currentSha256": "f74fe593d6e25dbe1f21455384801d3f492c5f03c1f2aef1019694be86b5edeb",
+        "changed": true
+      },
+      "calibration/region-lab/lib/timing-r1-harness-v4.mjs": {
+        "baselineSha256": "ee351abf47691fb9ac0d23f31030efdf5866abe4baa8d09fa1971c38cc7663f2",
+        "currentSha256": "47d128b07cde0f64059ac991e23e7172bcbb424bd80927858820d8a928b38f1e",
+        "changed": true
+      },
+      "calibration/region-lab/lib/timing-r1-resource-worker-v4.mjs": {
+        "baselineSha256": "00632dbeaf71211d86f18a38ac4013a0c834f91f62c879ef72c286757a060eae",
+        "currentSha256": "00632dbeaf71211d86f18a38ac4013a0c834f91f62c879ef72c286757a060eae",
+        "changed": false
+      },
+      "calibration/region-lab/timing-feasibility-v4.mjs": {
+        "baselineSha256": "809095c9a7fe58b38334953d347bec898a6dac675c40e4e7e94a90a26b3ce778",
+        "currentSha256": "809095c9a7fe58b38334953d347bec898a6dac675c40e4e7e94a90a26b3ce778",
+        "changed": false
+      },
+      "calibration/region-lab/test/timing-r1-integration-v4.test.mjs": {
+        "baselineSha256": "d3f0d8e1a517ce6d92002173f2509d44ef0e9b86dad4841fd2a7c4fbcdece685",
+        "currentSha256": "d3f0d8e1a517ce6d92002173f2509d44ef0e9b86dad4841fd2a7c4fbcdece685",
+        "changed": false
+      },
+      "docs/audit/region-lab-calibration-2026-11-28/timing-r1-v4-integration-20261201/run-checks.cjs": {
+        "baselineSha256": "ccaf7c31aa4b3f23025b0b0a9d686b76af3679081bf8abb589d383e3a225c324",
+        "currentSha256": "ccaf7c31aa4b3f23025b0b0a9d686b76af3679081bf8abb589d383e3a225c324",
+        "changed": false
+      }
+    },
+    "priorReviewReportSha256": "d337a065a3aff6c65318ebe4259e92de118dedd909239097380f2bf2213afeb0",
+    "priorReviewEvidenceSha256": "b0ce0d816f335e05b1dd63f87598952e4c62a66bebf308135dfeea443a4e1e08",
+    "timingReceiptDeferred": {
+      "measurementExecution": "deferred_pending_separate_authorization",
+      "attemptsAuthorized": 0,
+      "attemptConsumed": false
+    }
+  },
+  "independentReplay": {
+    "suites": [
+      "calibration/region-lab/test/timing-r1-core.test.mjs",
+      "calibration/region-lab/test/timing-r1-host-sampler.test.mjs",
+      "calibration/region-lab/test/timing-r1-harness-v3.test.mjs",
+      "calibration/region-lab/test/timing-r1-win32-broker-v2.test.mjs",
+      "calibration/region-lab/test/timing-r1-integration-v4.test.mjs",
+      "calibration/region-lab/test/timing-r1-integration-v4-correction.test.mjs"
+    ],
+    "status": 0,
+    "counts": {
+      "tests": 102,
+      "pass": 102,
+      "fail": 0
+    }
+  },
+  "priorFindingsRecheck": {
+    "finding1_lockRefusalCleanup": {
+      "fixed": true,
+      "closedEndpoints": [
+        "echo",
+        "parent",
+        "resource"
+      ],
+      "rawCleanupComplete": false,
+      "brokerCleanupComplete": false
+    },
+    "finding2_cleanRollbackBusySlot": {
+      "fixed": true,
+      "secondSucceeded": true,
+      "sessionCleanupComplete": true
+    },
+    "finding3_deadlineCaps": {
+      "fixed": true,
+      "capped": 15100,
+      "delayed": 15000,
+      "cellWins": 10300,
+      "expiredCutoffWins": 10050,
+      "expiredRejected": true,
+      "nonFiniteRejected": true
+    },
+    "finding4_ownResumeRollback": {
+      "fixedForOwnScope": true,
+      "worker": {
+        "unresolved": 0,
+        "cleanupComplete": true
+      },
+      "parent": {
+        "unresolved": 0,
+        "cleanupComplete": true
+      }
+    },
+    "finding5_truncatedOutput": {
+      "fixed": true,
+      "worker": {
+        "valid": false,
+        "reasons": [
+          "TIMING_R1_QUERY_OUTPUT_BUDGET",
+          "OWNED_QUERY_TERMINATED"
+        ],
+        "unresolved": 0
+      },
+      "parent": {
+        "valid": false,
+        "reasons": [
+          "TIMING_R1_QUERY_OUTPUT_BUDGET",
+          "OWNED_QUERY_TERMINATED"
+        ],
+        "unresolved": 0
+      }
+    }
+  },
+  "newReproductions": {
+    "reproA_workerDuplicateScopeDeletesLiveParentContainer": {
+      "reproduced": true,
+      "liveParentContainerId": "job-1",
+      "liveParentPid": 12001,
+      "workerLaunchError": "TIMING_R1_PARENT_REGISTRATION_REFUSED",
+      "unresolvedBefore": 1,
+      "unresolvedAfterCollision": 0,
+      "parentEntryAfterCollision": null,
+      "job1TerminatedOrVerified": false,
+      "brokerCalls": [
+        "launch:parent-q1:job-1",
+        "resume:job-1",
+        "launch:parent-q1:job-2",
+        "terminate:job-2",
+        "verify:job-2",
+        "launch:common-after:job-3",
+        "resume:job-3",
+        "verify:job-3"
+      ],
+      "sessionCloseCleanupComplete": true,
+      "sessionCloseUnresolvedContainers": 0
+    },
+    "reproB_parentDuplicateScopeDeletesLiveParentContainer": {
+      "reproduced": true,
+      "duplicateError": "TIMING_R1_CONTAINED_LAUNCH_ROLLBACK:TIMING_R1_PARENT_REGISTRATION_REFUSED_INVALID_OR_DUPLICATE_CONTAINER",
+      "unresolvedBefore": 1,
+      "unresolvedAfter": 0,
+      "job1TerminatedOrVerified": false,
+      "brokerCalls": [
+        "launch:parent-q1:job-1",
+        "resume:job-1",
+        "launch:parent-q1:job-2",
+        "terminate:job-2",
+        "verify:job-2"
+      ],
+      "sessionCloseCleanupComplete": true,
+      "sessionCloseUnresolvedContainers": 0
+    },
+    "reproC_proxyDropsNonFiniteDeadlineToNull": {
+      "reproduced": true,
+      "returnedVerified": true
+    }
+  }
+}

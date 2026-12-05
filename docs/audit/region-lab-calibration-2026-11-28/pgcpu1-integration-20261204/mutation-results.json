@@ -1,0 +1,151 @@
+{
+  "scope": "Source-only fake-artifact interval/provenance/qualification fault checks; no measured evidence or physical start",
+  "tests": 18,
+  "mutationsCaught": 17,
+  "sourceHashes": {
+    "pgcpu1-spec-v1.mjs": "1a4c61c9bcdab883f75052af0473f3e572823753ddc7d73446b0016e18a1ee5a",
+    "pgcpu1-allocator-v1.mjs": "15e667f35bf2597872a08c27137a3d3d05d87db581a51f46993308e5a1e50353",
+    "pgcpu1-clock-v1.mjs": "66e32d9d14f3b9936887fb03672686bf70e714fb753a4029eee581ff47e80ba2",
+    "pgcpu1-provenance-v1.mjs": "7d2afca88f48e80dd33ad37b6643d75aeafcc3d813166275c435dba292eafca8",
+    "pgcpu1-qualification-v1.mjs": "1b05ff2cdd9afca483715a9fd8e142cc2e361845f72ec74f7bad859cd0d756ad",
+    "analysis.mjs": "a4b1637373358b0d5c05a932c9bc54564790aa85529a43c38b6b95336bf1ccb5"
+  },
+  "testSha256": "10da5d5f8a7b92fffca264aa7e008902e1b5758d31188cc493d5d242407601fc",
+  "results": [
+    {
+      "name": "baseline",
+      "target": null,
+      "tests": 18,
+      "failedAssertions": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "erase-clock-coverage",
+      "target": "pgcpu1-clock-v1.mjs",
+      "tests": 18,
+      "failedAssertions": 1,
+      "exitCode": 1
+    },
+    {
+      "name": "ignore-clock-gaps",
+      "target": "pgcpu1-clock-v1.mjs",
+      "tests": 18,
+      "failedAssertions": 2,
+      "exitCode": 1
+    },
+    {
+      "name": "allow-wide-clock-uncertainty",
+      "target": "pgcpu1-clock-v1.mjs",
+      "tests": 18,
+      "failedAssertions": 1,
+      "exitCode": 1
+    },
+    {
+      "name": "skip-artifact-byte-hash",
+      "target": "pgcpu1-provenance-v1.mjs",
+      "tests": 18,
+      "failedAssertions": 1,
+      "exitCode": 1
+    },
+    {
+      "name": "ignore-registered-root-plan",
+      "target": "pgcpu1-provenance-v1.mjs",
+      "tests": 18,
+      "failedAssertions": 1,
+      "exitCode": 1
+    },
+    {
+      "name": "allow-phase-laundering",
+      "target": "pgcpu1-provenance-v1.mjs",
+      "tests": 18,
+      "failedAssertions": 1,
+      "exitCode": 1
+    },
+    {
+      "name": "allow-physical-start",
+      "target": "pgcpu1-provenance-v1.mjs",
+      "tests": 18,
+      "failedAssertions": 1,
+      "exitCode": 1
+    },
+    {
+      "name": "ignore-translated-host-end",
+      "target": "pgcpu1-qualification-v1.mjs",
+      "tests": 18,
+      "failedAssertions": 2,
+      "exitCode": 1
+    },
+    {
+      "name": "ignore-during-memory",
+      "target": "pgcpu1-qualification-v1.mjs",
+      "tests": 18,
+      "failedAssertions": 1,
+      "exitCode": 1
+    },
+    {
+      "name": "weaken-cleanup-time",
+      "target": "pgcpu1-qualification-v1.mjs",
+      "tests": 18,
+      "failedAssertions": 1,
+      "exitCode": 1
+    },
+    {
+      "name": "ignore-listener-cleanup",
+      "target": "pgcpu1-qualification-v1.mjs",
+      "tests": 18,
+      "failedAssertions": 1,
+      "exitCode": 1
+    },
+    {
+      "name": "ignore-dependence-flags",
+      "target": "pgcpu1-qualification-v1.mjs",
+      "tests": 18,
+      "failedAssertions": 1,
+      "exitCode": 1
+    },
+    {
+      "name": "hide-stability-failures",
+      "target": "pgcpu1-qualification-v1.mjs",
+      "tests": 18,
+      "failedAssertions": 2,
+      "exitCode": 1
+    },
+    {
+      "name": "weaken-resource-sample-coverage",
+      "target": "pgcpu1-qualification-v1.mjs",
+      "tests": 18,
+      "failedAssertions": 1,
+      "exitCode": 1
+    },
+    {
+      "name": "weaken-lagged-pair-minimum",
+      "target": "pgcpu1-qualification-v1.mjs",
+      "tests": 18,
+      "failedAssertions": 4,
+      "exitCode": 1
+    },
+    {
+      "name": "ignore-inconclusive-precedence",
+      "target": "pgcpu1-qualification-v1.mjs",
+      "tests": 18,
+      "failedAssertions": 6,
+      "exitCode": 1
+    },
+    {
+      "name": "promote-synthetic-fitting",
+      "target": "pgcpu1-qualification-v1.mjs",
+      "tests": 18,
+      "failedAssertions": 2,
+      "exitCode": 1
+    },
+    {
+      "name": "restored",
+      "target": null,
+      "tests": 18,
+      "failedAssertions": 0,
+      "exitCode": 0
+    }
+  ],
+  "liveSqlExecuted": false,
+  "stage8Complete": false
+}

@@ -1,0 +1,18 @@
+{
+  "sourceOnly": true,
+  "physicalExecuted": false,
+  "closed": [
+    {
+      "id": "PREARM_AFTER_ORDINARY_COMMANDS",
+      "fix": "Allow prior ordinary commands; preserve no-prior-emergency and once-only rules; fixture now emits actual prepare event sequence"
+    },
+    {
+      "id": "JOIN_CAN_PREVENT_OBSERVER_CLOSE",
+      "fix": "Bound command join and reserve time for finally-closing observer sessions under original cutoff"
+    },
+    {
+      "id": "REFUSED_ARM_HANDLE_OWNERSHIP",
+      "fix": "Adopt refused session handle with armed:false so cleanup can still close it"
+    }
+  ]
+}

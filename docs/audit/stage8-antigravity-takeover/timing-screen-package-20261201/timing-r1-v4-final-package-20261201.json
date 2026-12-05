@@ -1,0 +1,342 @@
+{
+  "format": "stressforge-timing-r1-v4-final-measurement-package",
+  "packageVersion": "2026-12-01-checkpoint2",
+  "date": "2026-12-01",
+  "repositoryHead": "f22701d",
+  "workingTreeState": "uncommitted_local_stage8_engineering",
+  "status": "proposed_for_codex_review_and_separate_owner_approval_not_executable",
+  "executable": false,
+  "isApprovalReceipt": false,
+  "authorizesPhysicalPreflight": false,
+  "authorizesMeasurement": false,
+  "attemptsAuthorized": 0,
+  "proposedRunId": "timing-r1-20261201-screen1",
+  "proposedRunDirectory": "calibration/region-lab/timing-feasibility-runs/timing-r1-20261201-screen1",
+  "proposedLedgerPath": "calibration/region-lab/timing-feasibility-runs/timing-feasibility-r1-attempt-consumed.json",
+  "supersedesHistoricalDraft": {
+    "guide": "docs/REGION-LAB-TIMING-R1-MEASUREMENT-DRAFT-2026-12-01.md",
+    "guideSha256": "db5a3c3d7c9a7aa5a6009bbb1a0a0cd955f201aad163908418b05d4f812fd958",
+    "json": "docs/audit/region-lab-calibration-2026-11-28/timing-r1-v4-measurement-draft-20261201.json",
+    "jsonSha256": "020c8430d6af2fa58d2e10de8e46e9d2654e4c372f17627a2c4d0f0ee582b298",
+    "historicalDraftPreservedUnchanged": true
+  },
+  "protocolAndContainmentPins": {
+    "timingProtocol": {
+      "file": "calibration/region-lab/timing-feasibility-r1.proposed.json",
+      "sha256": "d8f0cd263d6790a2b78642bd617dabaa3f752fefb2510a8427cf175a40088d0a",
+      "matchesCoreConstant": "d8f0cd263d6790a2b78642bd617dabaa3f752fefb2510a8427cf175a40088d0a"
+    },
+    "containmentAddendumV4": {
+      "file": "calibration/region-lab/timing-feasibility-r1-win32-containment-v4.proposed.json",
+      "sha256": "4f616fd84766adb18c6b7aae824532f2430fe5c84d1249e279b082641a011bf3"
+    },
+    "containmentV4ApprovalReceipt": {
+      "file": "calibration/region-lab/approval.timing-feasibility-r1-win32-containment-v4.json",
+      "sha256": "c5a8cb1605a04fa6f682b17c99e9d21f32b66776caeb29ae6111f7cebaf24777",
+      "proposalSha256": "4f616fd84766adb18c6b7aae824532f2430fe5c84d1249e279b082641a011bf3",
+      "scope": "win32-broker-v2-compilation-freeze-and-isolated-native-tests"
+    }
+  },
+  "frozenBrokerAndRuntimeProvenance": {
+    "brokerSource": {
+      "file": "calibration/region-lab/native/timing-r1-win32-job-broker-v2.cs",
+      "sha256": "145b476fb0c23937d1e40a15ccd79b8eff34e4276781bdfb5c327f6b4b30e7e8"
+    },
+    "brokerBinary": {
+      "file": "calibration/region-lab/native/timing-r1-win32-job-broker-v2.exe",
+      "sha256": "3981d195e3ed88c73f900cfab19536951a8c390ea6a48b751d62d1e97b7e256f",
+      "bytes": 42496,
+      "runtimeMode": "--mode=power-query"
+    },
+    "buildProvenance": {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r1-win32-broker-v2/broker-v2-build-provenance.json",
+      "sha256": "ae5ab963ab49461b35532913b132df9cf7899208ed1a7fde44e242b38b0f91c0",
+      "compilerSha256": "46809206887326d2d24db1eff1f3064de972c3451abe766b49111450a5e08e00",
+      "compilerVersion": "Microsoft (R) Visual C# Compiler version 4.8.9221.0 for C# 5"
+    },
+    "brokerAdapter": {
+      "file": "calibration/region-lab/lib/timing-r1-win32-broker-adapter-v2.mjs",
+      "sha256": "324ac41dc1625bc7546b327e0e64213020b6b521fbe684ec3353acc7a5fbe233"
+    },
+    "nodeRuntimeSnapshot": {
+      "node": "v24.14.1",
+      "nodeBinarySha256": "58e74bf02fc5bbacc41dcb8bef089961cd5bddd37830b87784e4fc624d145d1f",
+      "platform": "win32",
+      "osRelease": "10.0.26200",
+      "logicalCpus": 12
+    }
+  },
+  "finalSourcePinCount": 39,
+  "finalSourceInventorySha256": "8af8ee92bafda94cb7ef09f1967db5aab26c71085a6a29ecb1c66d08a9c43a0b",
+  "finalSourcePins": {
+    "calibration/region-lab/timing-feasibility-r1.proposed.json": "d8f0cd263d6790a2b78642bd617dabaa3f752fefb2510a8427cf175a40088d0a",
+    "calibration/region-lab/timing-feasibility-v3.mjs": "14b731f36f042930fb70634d25b68e2660654e070c1f8e78ab4d5436144917b9",
+    "calibration/region-lab/lib/protocol.mjs": "d452e2ad865b7146d396dd8471bfcf9bd103359efbec8ddf517e5d0bde8c24d9",
+    "calibration/region-lab/lib/pg-stability-native.mjs": "3e2cfb1b65e0adaf4025e66ecfa490c0e154ea6b16bfb8031f480bc3e0ec07ae",
+    "calibration/region-lab/lib/timing-r1-core.mjs": "bf8123265fed98badeda6ac627f76406f2dbba65688b63b5301ef48983614d0e",
+    "calibration/region-lab/lib/timing-r1-timers.mjs": "53ed824f06bf13e24db2bae3b8dcb785e8872ea15065204b5df20bf64b57094a",
+    "calibration/region-lab/lib/timing-r1-host-sampler.mjs": "dda55aec4c32cdb83d66cfef4cf1dbc3ed36c2c9e6fd0f27ee2f4a39bd9a9a67",
+    "calibration/region-lab/lib/timing-r1-native-v3.mjs": "3747023c659f5b2255afc434aee19fd6be93c156f34d9383ace79213cf1c6c1a",
+    "calibration/region-lab/lib/timing-r1-workers-v3.mjs": "a2d7729385e217c1566195ede9de8117f2cbec952ec656896146a7fc6a7a2429",
+    "calibration/region-lab/lib/timing-r1-resource-worker-v3.mjs": "035c8b2bad8d1d6b1adcceb492f97295b830831413060ec1f08d13fb487721d5",
+    "calibration/region-lab/lib/timing-r1-echo-worker-v3.mjs": "bb3dfce920d779c08509c91ab2bd53d661505149cab77e97fe43cd74510dc48c",
+    "calibration/region-lab/lib/timing-r1-collector-v3.mjs": "a9937a6046a3949cd2317470ec46a03b6d0fbfa50afd38371b87bf9ced275ff4",
+    "calibration/region-lab/lib/timing-r1-campaign-v3.mjs": "6b64488bd3a9b3198f757cf30e5525a34906c36f890c9f2f0ab991ae26d656e2",
+    "calibration/region-lab/test/timing-r1-core.test.mjs": "709b23e428d52de8b5c1fab0c27586dd3d671e8063a7c0f9b5cd684cb8e5cdbc",
+    "calibration/region-lab/test/timing-r1-host-sampler.test.mjs": "257a83ab2af08b14193cbcf6d3203641c290e21d709552688618ae0775eeebda",
+    "calibration/region-lab/test/timing-r1-harness-v3.test.mjs": "64dc1c2ade4fbbbee47e322e50622b4aa0326c2c1b6f5cd13e88e5909e5fd61c",
+    "docs/audit/stage8-antigravity-takeover/timing-r1-harness-v3/run-timing-r1-harness-v3-checks.cjs": "3fc97949e16dcd81aacf1e57c37df9c40178400bed90f33a2a991b1e16d8cd23",
+    "calibration/region-lab/timing-feasibility-v4.mjs": "809095c9a7fe58b38334953d347bec898a6dac675c40e4e7e94a90a26b3ce778",
+    "calibration/region-lab/lib/timing-r1-integration-v4.mjs": "2644c7f7c9036999764e06693cc5a5db1b22ed2313d14b098af4dc7b4696231b",
+    "calibration/region-lab/lib/timing-r1-harness-v4.mjs": "0d23c3087ee2402f0fa5198f6c8ac17f99271d70fb1c43fceb5864e55947735d",
+    "calibration/region-lab/lib/timing-r1-resource-worker-v4.mjs": "00632dbeaf71211d86f18a38ac4013a0c834f91f62c879ef72c286757a060eae",
+    "calibration/region-lab/lib/timing-r1-win32-broker-adapter-v2.mjs": "324ac41dc1625bc7546b327e0e64213020b6b521fbe684ec3353acc7a5fbe233",
+    "calibration/region-lab/native/timing-r1-win32-job-broker-v2.cs": "145b476fb0c23937d1e40a15ccd79b8eff34e4276781bdfb5c327f6b4b30e7e8",
+    "calibration/region-lab/native/timing-r1-win32-job-broker-v2.exe": "3981d195e3ed88c73f900cfab19536951a8c390ea6a48b751d62d1e97b7e256f",
+    "calibration/region-lab/timing-feasibility-r1-win32-containment-v4.proposed.json": "4f616fd84766adb18c6b7aae824532f2430fe5c84d1249e279b082641a011bf3",
+    "calibration/region-lab/approval.timing-feasibility-r1-win32-containment-v4.json": "c5a8cb1605a04fa6f682b17c99e9d21f32b66776caeb29ae6111f7cebaf24777",
+    "docs/audit/stage8-antigravity-takeover/timing-r1-win32-broker-v2/broker-v2-build-provenance.json": "ae5ab963ab49461b35532913b132df9cf7899208ed1a7fde44e242b38b0f91c0",
+    "calibration/region-lab/test/timing-r1-integration-v4.test.mjs": "d3f0d8e1a517ce6d92002173f2509d44ef0e9b86dad4841fd2a7c4fbcdece685",
+    "calibration/region-lab/test/timing-r1-integration-v4-correction.test.mjs": "525e43548122e813160e95f9cab22d0d758313346962d398c4b69997fd001b1d",
+    "calibration/region-lab/test/timing-r1-integration-v4-r1-fix.test.mjs": "9fd019fa89ba1504d9f69bf19ccae9e70296b6f817b768ffbbbae603d195c400",
+    "calibration/region-lab/test/timing-r1-win32-broker-v2.test.mjs": "18d19e58dedf27de27eb7295c009341e8d6a7211f8471ee7656087ee49f22ac5",
+    "calibration/region-lab/test/timing-r1-win32-broker-v2-native.test.mjs": "c95afff2518f21296eb40d6f09e651b0d6ad33590215f1e0dbc8448e787caf2e",
+    "calibration/region-lab/test/timing-r1-win32-positive-budget.test.mjs": "aaf2caaa270179f4a346a9b1bad3409ddebf5f564f90d911415058cd1da0b959",
+    "docs/audit/region-lab-calibration-2026-11-28/timing-r1-v4-integration-20261201/mutant-loader.mjs": "5f16bcb76f01e061c4580c59c8fe282b7577a6c725dad6ae2342066f0baf3895",
+    "docs/audit/region-lab-calibration-2026-11-28/v4-integration-correction-20261201/run-checks.cjs": "3a8d697bca5c536ddc259a32835920bca524bbc300269f99dfcc25b396f80e77",
+    "docs/audit/region-lab-calibration-2026-11-28/v4-integration-correction-20261201/mutant-loader.mjs": "5f16bcb76f01e061c4580c59c8fe282b7577a6c725dad6ae2342066f0baf3895",
+    "docs/audit/region-lab-calibration-2026-11-28/timing-r1-v4-integration-20261201/run-checks.cjs": "ccaf7c31aa4b3f23025b0b0a9d686b76af3679081bf8abb589d383e3a225c324",
+    "docs/audit/stage8-antigravity-takeover/v4-integration-r1-fix-20261201/run-r1-fix-checks.cjs": "3f6eef4535599eda25461f5fa6e924b75e1eb44f826f43f7fe5ae709b70c8624",
+    "docs/audit/stage8-antigravity-takeover/v4-integration-r1-fix-20261201/mutant-loader.mjs": "f553d56310ec623888053efafb4df395dbb4325dfd78f023dd24d18d3ef8b956"
+  },
+  "verificationAndReviewChain": {
+    "nativeBrokerV2IsolatedTests": {
+      "audit": "docs/audit/stage8-antigravity-takeover/timing-r1-win32-broker-v2/win32-broker-v2-native-checks.json",
+      "sha256": "f650c91951fc9f3e927fc7da1babeb2488d06004618d153a34d2a789f111cc97",
+      "scope": "OS containment and frozen binary verification only (18 synthetic + 8 isolated native + 7 faults)"
+    },
+    "positiveBudgetNativeShutdown": {
+      "audit": "docs/audit/region-lab-calibration-2026-11-28/positive-budget-native-20261130/verification.json",
+      "sha256": "7dfcd49834387f39106712a2a596e645cfa64685b5d11b82de8f21c2ffd922fe",
+      "evidence": "docs/audit/region-lab-calibration-2026-11-28/positive-budget-native-20261130/native-evidence.json",
+      "evidenceSha256": "7f85c20d3b4753beb921b97dd8a42212b89c828019723bf048587e1babb87943"
+    },
+    "antigravityV4IndependentReview": {
+      "report": "docs/ANTIGRAVITY-V4-INTEGRATION-INDEPENDENT-REVIEW.md",
+      "sha256": "d337a065a3aff6c65318ebe4259e92de118dedd909239097380f2bf2213afeb0",
+      "evidence": "docs/audit/antigravity-v4-integration-independent-review-20261201/review-evidence.json",
+      "evidenceSha256": "b0ce0d816f335e05b1dd63f87598952e4c62a66bebf308135dfeea443a4e1e08"
+    },
+    "codexV4CorrectionPass": {
+      "audit": "docs/audit/region-lab-calibration-2026-11-28/v4-integration-correction-20261201/verification-v3.json",
+      "sha256": "ca8b6fd29265f7037a18c754879cc14c6fb3f43ccfe65302a554a49151101cd8"
+    },
+    "antigravityV4CorrectionReReview": {
+      "report": "docs/ANTIGRAVITY-V4-CORRECTION-REREVIEW.md",
+      "sha256": "5ce4d1908ac711eee66240c6a017a59d34a39542a0141a775a4c278513335b7a",
+      "evidence": "docs/audit/antigravity-v4-correction-rereview-20261201/rereview-evidence.json",
+      "evidenceSha256": "3257587c0ecc8a60b81ea9f6af5732341ec7fae677c2af6ca01beb6fbb2721a8"
+    },
+    "checkpoint1R1FixAudit": {
+      "handoff": "docs/audit/stage8-antigravity-takeover/v4-integration-r1-fix-20261201/HANDOFF.md",
+      "handoffSha256": "1e28db01fdabfdec349e1c6dad2395bd55e24ad3bf7826901060633f2f271da5",
+      "audit": "docs/audit/stage8-antigravity-takeover/v4-integration-r1-fix-20261201/verification-v2.json",
+      "sha256": "f04751aff0dee2919e81b8b768da0290143952e5e221e9e862ed1344eb536468",
+      "syntheticTestsPassed": 107,
+      "deliberateFaultsCaught": 9
+    },
+    "codexCheckpoint1AcceptanceReview": {
+      "report": "docs/CODEX-STAGE8-CHECKPOINT1-REVIEW-2026-12-01.md",
+      "sha256": "28d1e93e7ea24ade22050b91b6c061e0c98031a8cec4fe932b1f7cd6a5baa87a",
+      "audit": "docs/audit/region-lab-calibration-2026-11-28/checkpoint1-codex-review-20261201/review.json",
+      "auditSha256": "143e49b05cd08eacc70c25853bb887bc0ba48964fd84f18e105911a5479a344f",
+      "verdict": "ACCEPTED_NARROW_R1_SYNTHETIC_CORRECTION_ONLY"
+    }
+  },
+  "integratedMethodSummary": {
+    "processTopology": "Exactly one parent-owned frozen Win32 Job Object broker (timing-r1-win32-job-broker-v2.exe --mode=power-query) per preflight or cell; zero worker-owned brokers.",
+    "workerTransport": "Resource worker (timing-r1-resource-worker-v4.mjs) requests fixed POWER_COMMAND queries via real MessageChannel -> parent TimingBrokerSessionV4; echo worker (timing-r1-echo-worker-v3.mjs) unchanged.",
+    "containmentAndIdentity": "Two-phase CREATE_SUSPENDED launch -> parent onPreResume registration -> explicit resume; identity-bound rollback unregistration matching existing & registered containerId/pid/identityToken + verified exit proof; pre-launch worker duplicate coordinator scope rejection.",
+    "deadlineAndCleanupAccounting": "Per-query conservative deadline capping (boundedResourceDeadlineV4) separated from immutable single cell cleanup cutoff (5000 ms); broker exit verified inside the same 5000 ms window; lock refusal still closes/terminates workers & parent sampler while marking cell invalid; outputBudgetExceeded invalidates host samples.",
+    "protocolThresholdsUnchanged": true,
+    "disclosedNonBlockingP3Notes": [
+      "ResourceBrokerProxyV4.terminateContainer/verifyContainerExited filter NaN deadline inputs to null (normal GuardedHostSamplerV3 callers pass finite numbers or null).",
+      "coordinator.closePorts() remains a no-op because TimingBrokerSessionV4 stores worker ports in session.ports and closes them in session.close()."
+    ]
+  },
+  "unchangedSchedule": {
+    "seed": 9103,
+    "warmupMs": 3000,
+    "observationMs": 10000,
+    "drainMs": 2000,
+    "cooldownMs": 2000,
+    "scheduledTotalMs": 151000,
+    "plans": [
+      {
+        "position": 1,
+        "cellId": "timer-r1-baseline-40-seed9103",
+        "mode": "baseline",
+        "rps": 40,
+        "seed": 9103,
+        "planSha256": "f7e09ac05e414e8906e2baae75a86aa4364791a8530080b5de56b4915cf04ea3",
+        "scheduledRoots": 519
+      },
+      {
+        "position": 2,
+        "cellId": "timer-r1-monitoring-80-seed9103",
+        "mode": "monitoring",
+        "rps": 80,
+        "seed": 9103,
+        "planSha256": "975f249024e132d827d90990cd59f83a65a5732ea9dd294b185b79421b12e39b",
+        "scheduledRoots": 1063
+      },
+      {
+        "position": 3,
+        "cellId": "timer-r1-messaging-220-seed9103",
+        "mode": "messaging",
+        "rps": 220,
+        "seed": 9103,
+        "planSha256": "2ed7b784cadfe57ad773fe812402fd31307630a858a7c00ced7ac9bfcb14a8b6",
+        "scheduledRoots": 2819
+      },
+      {
+        "position": 4,
+        "cellId": "timer-r1-baseline-80-seed9103",
+        "mode": "baseline",
+        "rps": 80,
+        "seed": 9103,
+        "planSha256": "b06faae2369c807aa5eec9a418fe117b175c9cd6d852d1ee769774215f914326",
+        "scheduledRoots": 1063
+      },
+      {
+        "position": 5,
+        "cellId": "timer-r1-monitoring-220-seed9103",
+        "mode": "monitoring",
+        "rps": 220,
+        "seed": 9103,
+        "planSha256": "9c5986be16d63d90606e498440cc97dcf5a408e8723c9e2f33b4ac1174d7f103",
+        "scheduledRoots": 2819
+      },
+      {
+        "position": 6,
+        "cellId": "timer-r1-messaging-40-seed9103",
+        "mode": "messaging",
+        "rps": 40,
+        "seed": 9103,
+        "planSha256": "2655a070bcd7b7771e5a8f022a75ee22a375fa8adb16633ca7344c10542853b6",
+        "scheduledRoots": 519
+      },
+      {
+        "position": 7,
+        "cellId": "timer-r1-baseline-220-seed9103",
+        "mode": "baseline",
+        "rps": 220,
+        "seed": 9103,
+        "planSha256": "df75a999993b7212ba177c1d15964029eccb6ad4ce40825b650c999b1753bb08",
+        "scheduledRoots": 2819
+      },
+      {
+        "position": 8,
+        "cellId": "timer-r1-monitoring-40-seed9103",
+        "mode": "monitoring",
+        "rps": 40,
+        "seed": 9103,
+        "planSha256": "d881036ddbf04843fa48d870f4ee841980fc3b7d56368ab09420869cc706a5a2",
+        "scheduledRoots": 519
+      },
+      {
+        "position": 9,
+        "cellId": "timer-r1-messaging-80-seed9103",
+        "mode": "messaging",
+        "rps": 80,
+        "seed": 9103,
+        "planSha256": "6f37b006ad5e27e891893cddbb0407966492b1c45d54b890e8dc708e6945c6b2",
+        "scheduledRoots": 1063
+      }
+    ]
+  },
+  "unchangedLimits": {
+    "minFreeMemoryMiB": 2048,
+    "minAvailableDuringRunMiB": 1536,
+    "minLogicalCpus": 4,
+    "maxSendLatenessP99Ms": 5,
+    "maxSendLatenessMs": 50,
+    "maxBeginHandshakeMs": 10,
+    "maxOutstandingRequests": 1000,
+    "maxRootsPerCell": 50000,
+    "maxRecordsPerCell": 400000,
+    "maxRawBytesPerCell": 67108864,
+    "maxSummaryBytes": 2097152,
+    "maxNodeOldSpaceMiB": 192,
+    "workerOldSpaceMiB": 192,
+    "workerYoungSpaceMiB": 16,
+    "workerStackMiB": 1,
+    "maxPowerQueriesInFlightPerSampler": 1,
+    "powerQueryTimeoutMs": 5000,
+    "powerQueryOutputBytes": 1024,
+    "cellWatchdogMs": 60000,
+    "campaignWatchdogMs": 300000,
+    "ownedCleanupMs": 5000,
+    "hostCallDeadlineMs": 5000
+  },
+  "unchangedAnalysis": {
+    "minimumObservationRoots": 200,
+    "percentiles": "Nearest rank ceil(p*n), using all scheduled roots whose offsets are [3000,13000), never successful-client-only. Missing send invalidates distribution; it is not omitted. Report signed lateness, early count, p50/p75/p90/p95/p99/max and separate warmup/full-cell distributions.",
+    "operationalValidity": "All planned roots accounted; no early/expired/unsent send, lineage/clock/byte/cap/resource/monitoring/cleanup failure; no unknown client outcome. At least200 observation roots. Missing echoes/deadlines invalidate cell, retained as failures, never successes.",
+    "timingGate": "Both observation-cohort and full-arrival-cohort dispatch p99<=5ms; maximum<=50ms over every dispatched root. No early sends in warmup or observation. Report warmup p99 separately; no offset rounding, trimming or tolerance changes.",
+    "classification": "Any operationally invalid or unexecuted cell => inconclusive. Otherwise any cell failing timing => timing_not_demonstrated; all9 pass => timing_screen_passed_on_this_host_once. Never acceptance/productionCalibrated/stage8Complete true. No significance/causal claim from paired one-repetition fixed order.",
+    "failPolicy": "Operational failure stops later cells; list every remaining cell notExecuted. Timing-only failure (p99>5ms but max<=50ms) remains recorded and continues fixed matrix for diagnosis. Single dispatch lateness>50ms aborts immediately as existing collector safeguard. No best-of or automatic rerun."
+  },
+  "attemptAndReceiptContract": {
+    "currentReceiptFile": "calibration/region-lab/approval.timing-feasibility-r1.json",
+    "currentReceiptSha256": "c43189f532c8d8d50891c1f12052f392989befbf7faca1800985f5f80e64d635",
+    "currentReceipt": {
+      "proposalSha256": "d8f0cd263d6790a2b78642bd617dabaa3f752fefb2510a8427cf175a40088d0a",
+      "authorization": "Owner approved the exact timing-feasibility-r1 packet for engineering only on 2026-11-29",
+      "engineering": true,
+      "measurementExecution": "deferred_pending_separate_authorization",
+      "attemptsAuthorized": 0,
+      "attemptConsumed": false
+    },
+    "authoritativeLedgerState": {
+      "ledgerExists": false,
+      "ledgerRunId": null,
+      "started": false,
+      "attemptConsumed": false,
+      "priorAttemptConsumed": false,
+      "runDirectory": null,
+      "registrationExists": false,
+      "reportExists": false,
+      "manifestExists": false,
+      "partialEvidencePreserved": false
+    },
+    "requiredActivationSequenceAfterSeparateOwnerApproval": [
+      "1. Codex completes Checkpoint 2 review of this package and finds zero blocking discrepancies.",
+      "2. Owner explicitly authorizes physical host preflight and exactly ONE nine-cell timing-feasibility-r1 campaign pinned to this exact package SHA-256 and 39-file source inventory.",
+      "3. Archive the current deferred approval.timing-feasibility-r1.json (c43189f5...) before writing the owner-authorized receipt with measurementExecution=\"explicitly_authorized\", attemptsAuthorized=1, attemptConsumed=false, and exact package/source inventory SHA-256 references.",
+      "4. Run standalone preflight: node --max-old-space-size=192 calibration/region-lab/timing-feasibility-v4.mjs --preflight (stop immediately if unchanged >=2048 MiB RAM / >=4 CPUs / AC power / cleanup gates fail; preflight failure consumes 0 attempts).",
+      "5. If preflight passes, execute once: node --max-old-space-size=192 calibration/region-lab/timing-feasibility-v4.mjs --measure timing-r1-20261201-screen1 (attempt is consumed via exclusive ledger after preflight + registration, before cell 1).",
+      "6. Verify saved artifact byte hashes: node --max-old-space-size=192 calibration/region-lab/timing-feasibility-v4.mjs --verify calibration/region-lab/timing-feasibility-runs/timing-r1-20261201-screen1.",
+      "7. Preserve all executed, failed, partial, and unexecuted cells verbatim; return Checkpoint 3 results to Codex for review without resetting the ledger or retrying automatically."
+    ],
+    "noAutomaticRetries": true,
+    "noLedgerResetOrReuse": true,
+    "preserveAllFailedAndPartialEvidence": true
+  },
+  "stopConditions": [
+    "Codex Checkpoint 2 review not accepted or any blocking finding unresolved",
+    "Missing explicit separate owner authorization for physical timing preflight and one 9-cell screen",
+    "Any source/binary/proposal/plan/provenance hash drift across the 39 pinned files or 9 deterministic plans",
+    "Existing, unreadable, or conflicting authoritative attempt ledger or existing run directory",
+    "Preflight or per-cell resource/power gate failure (<2048 MiB pre-cell, <1536 MiB during, <4 CPUs, battery/AC loss, or incomplete preflight cleanup)",
+    "Operational, identity, clock, bounds, watchdog, cleanup, or single-root >50 ms dispatch lateness failure per unchanged timing-feasibility-r1 protocol"
+  ],
+  "remainingUnverified": [
+    "Integrated physical resource-worker, MessageChannel, and frozen Win32 broker execution during a live cell",
+    "Current host physical RAM, CPU, and AC power eligibility",
+    "Physical dispatch timing precision (<=5 ms p99 full & observation, <=50 ms max) on this host",
+    "Corrected PostgreSQL diagnostic, model corrections, and Stage 8 final acceptance (latest full reported accuracy remains 29 passed, 9 failed, 4 inconclusive of 42)"
+  ],
+  "physicalExecutionPerformed": false,
+  "stage8Complete": false
+}

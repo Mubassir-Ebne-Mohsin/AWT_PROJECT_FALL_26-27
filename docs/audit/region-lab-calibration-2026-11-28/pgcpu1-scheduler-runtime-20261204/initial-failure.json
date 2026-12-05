@@ -1,0 +1,6 @@
+{
+  "test": "absolute arrivals retain all 50000 roots with at most one pending arrival timer",
+  "reason": "Replay used (observed-origin)-scheduled instead of observed-(origin+scheduled), producing distinct floating-point subtraction results.",
+  "fix": "Use identical arithmetic; no tolerance or gate change.",
+  "physicalExecuted": false
+}

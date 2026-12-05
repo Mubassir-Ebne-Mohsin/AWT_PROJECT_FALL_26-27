@@ -1,0 +1,81 @@
+{
+  "format": "stressforge-pg-stability-r2-mutation-audit-v1",
+  "generatedAtUtc": "2026-12-03T17:00:17.719Z",
+  "total": 8,
+  "caught": 8,
+  "allRestoredExactBytes": true,
+  "results": [
+    {
+      "id": "PGR2-M1",
+      "file": "calibration/region-lab/lib/pg-stability-r2-runtime.mjs",
+      "description": "Disable non-early rearm guard in PgR2NonEarlyTimerAdapter",
+      "testPattern": "PGR2-01",
+      "caught": true,
+      "exitCode": 1,
+      "restoredExactBytes": true
+    },
+    {
+      "id": "PGR2-M2",
+      "file": "calibration/region-lab/lib/pg-stability-r2-runtime.mjs",
+      "description": "Break power status parsing in PgR2BrokerHostSampler",
+      "testPattern": "PGR2-02",
+      "caught": true,
+      "exitCode": 1,
+      "restoredExactBytes": true
+    },
+    {
+      "id": "PGR2-M3",
+      "file": "calibration/region-lab/lib/pg-stability-r2-runtime.mjs",
+      "description": "Break cleanupComplete evaluation in PgR2BrokerHostSampler",
+      "testPattern": "PGR2-02",
+      "caught": true,
+      "exitCode": 1,
+      "restoredExactBytes": true
+    },
+    {
+      "id": "PGR2-M4",
+      "file": "calibration/region-lab/lib/pg-stability-r2-runtime.mjs",
+      "description": "Ignore globalTimerResUnchanged in pgR2RuntimeProofReasons",
+      "testPattern": "PGR2-03",
+      "caught": true,
+      "exitCode": 1,
+      "restoredExactBytes": true
+    },
+    {
+      "id": "PGR2-M5",
+      "file": "calibration/region-lab/lib/pg-stability-r2-runtime.mjs",
+      "description": "Ignore hostBroker unresolvedContainers in pgR2RuntimeProofReasons",
+      "testPattern": "PGR2-03",
+      "caught": true,
+      "exitCode": 1,
+      "restoredExactBytes": true
+    },
+    {
+      "id": "PGR2-M6",
+      "file": "calibration/region-lab/lib/pg-stability-r2-campaign.mjs",
+      "description": "Skip pre-consumption portFree() check in runPgDiagnosticR2",
+      "testPattern": "PGR2-04",
+      "caught": true,
+      "exitCode": 1,
+      "restoredExactBytes": true
+    },
+    {
+      "id": "PGR2-M7",
+      "file": "calibration/region-lab/lib/pg-stability-r2-verifier.mjs",
+      "description": "Disable manifest artifact hash check in verifyPgSavedRunR2",
+      "testPattern": "PGR2-05",
+      "caught": true,
+      "exitCode": 1,
+      "restoredExactBytes": true
+    },
+    {
+      "id": "PGR2-M8",
+      "file": "calibration/region-lab/lib/pg-stability-r2-binding.mjs",
+      "description": "Bypass pending registration check in preparePgR2PhysicalBinding",
+      "testPattern": "PGR2-06",
+      "caught": true,
+      "exitCode": 1,
+      "restoredExactBytes": true
+    }
+  ]
+}

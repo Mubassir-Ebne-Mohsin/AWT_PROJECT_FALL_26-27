@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-29",
+  "status": "v4-engineering-verified-measurements-deferred",
+  "protocolSha256": "7b2a97f7cac4e3ec62cd6eb24cee2a4037825e99d0b4218c7235d333659f3694",
+  "approvalSha256": "7b86d7984248bdf44d9842e1d0203fd07a76a36ced328f26d60a1763af735aca",
+  "sourcesSha256": "6ad030cb6bab36b479f18d89e4bc214bd1546260dda65bcfbad04e8c98beb583",
+  "tooling": {
+    "passed": 244,
+    "failed": 0
+  },
+  "priorNumericalEvidence": {
+    "tests": 135,
+    "rerun": false,
+    "sourceAndCompiledFilesVerifiedUnchanged": 38
+  },
+  "backendBuild": "not repeated; numerical/backend sources unchanged",
+  "measurementExecution": "deferred_by_owner",
+  "registeredV4Runs": 0,
+  "measuredV4Cells": 0,
+  "productionCalibrated": false,
+  "priorV3RawAndReceipt": "hash verified unchanged",
+  "review": {
+    "collectorChronologyP1": "resolved; admission/write/cutoff forgery probes now rejected; callbacks enforce cutoff despite delayed timer",
+    "campaignAdapter": "read-only cross-review no remaining actionable finding"
+  },
+  "faults": [
+    "old abort-at-deadline detected; full restored244 checks pass",
+    "wrong v4 provenance, lifecycle bypass and prediction downgrade detected by adapter agent",
+    "cached lifecycle bypass detected by campaign agent"
+  ],
+  "limitations": [
+    "Correctness smokes and synthetic orchestration do not establish operational readiness or measured accuracy",
+    "Additional transport cap can invalidate a real campaign; no omissions are hidden",
+    "A separately authorized fresh v4 registration is still required"
+  ],
+  "logs": {
+    "v4-collector-initial.log": "1882370d403628272e1d85c46628c20151c8d203c42b322b545fc5ca7287b85d",
+    "v4-collector-corrected.log": "8046ee3fc23dc6567de9e307c8b07cfae1ca7311a4318302c644c013b4448e3d",
+    "v4-boundary-checks.log": "e93c3d722f4258ec49369dded6487f49fffc56068fdf811ba607e2ed0eb2f00b",
+    "v4-boundary-restored.log": "00e435d7d5c7dc6c6d7af12b8dc26081ed3e09404dd65dcb9afa59d8181a0381",
+    "v4-chronology-restored.log": "368ddce8376e7fe36fc5a69b005c9ce2a5d0014793143c3fb2b03c8825606435",
+    "v4-cutoff-ordering.log": "2054f603501c107888b62cc5eeecebb1f7af469b59870d3e5b167fd14f55b469",
+    "v4-cutoff-ordering-restored.log": "7a485826739f1b12e351f37fdc0ac438526fdd2c0c6eb8156472efd3a397571a",
+    "v4-abort-fault.log": "099ea6fc793c989598fa2c2804c262f58facee6155515ac2da4b02ad187eef6c",
+    "v4-full-tooling.log": "a897f1b6e71c42f4b5b219e3ce6d6d6585797291c84ff8fbdd8d35c798ea160b",
+    "v4-launcher-preflight.log": "c00aadf1ffbe0656630d04db9b85c7b2ebc27cee3d7964a418f7d24adfb536be"
+  },
+  "uncommitted": true,
+  "pushed": false
+}

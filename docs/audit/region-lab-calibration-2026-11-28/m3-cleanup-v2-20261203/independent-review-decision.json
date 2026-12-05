@@ -1,0 +1,71 @@
+{
+  "format": "stressforge-m3-v2-independent-packet-review-decision-v1",
+  "dateLocal": "2026-12-03",
+  "recordedAtUtc": "2026-12-03T14:14:00Z",
+  "milestone": "S8-M3",
+  "verdict": "ACCEPTED",
+  "physicalApprovalReady": true,
+  "reviewerType": "isolated-fresh-context-read-only-subagent",
+  "reviewerRole": "Independent M3 Cleanup Reviewer",
+  "reviewerConversationId": "cf0fc7e1-933f-4066-866e-c0c3e067f7ad",
+  "notCodexReview": true,
+  "priorBlockerClosed": {
+    "priorPacketSha256": "93f1231f0d706c18e4e41b1ba4ef858e1e7d05d6258e8ba7bdd55b50f0d61a92",
+    "priorFinding": "P2: Saved verification trusts aggregate cleanup success without reconciling detailed worker/sampler/containment/broker proofs",
+    "closedByV2": true
+  },
+  "findingsSummary": {
+    "p1": 0,
+    "p2": 0,
+    "p3": 3
+  },
+  "p3Observations": [
+    "P3-1: timing-r2-m3-cleanup-proof-v2.mjs:54-63 checks sampler timedOut===true / expiredBeforeReceipt===true (compatible with baseline synthetic parentClose fallback) and does not compare sampler.cleanupDeadlineEpochMs to cutoff; non-blocking because real OwnedHostSamplerR2.close() emits booleans and sets cleanupComplete:false on timeout/expiry, and shared cutoff is strictly enforced across raw.cleanup, containment, and broker.cutoffEpoch.",
+    "P3-2: timing-r2-m3-verifier-v2.mjs:34 verifies receipt.m3Integration===true without repeating receipt.m3CleanupProofV2===true (which binding-v2.mjs:46 enforces pre-execution); non-blocking because verifier-v2 binds exact V2 receipt/packet/inventory/registration format and runs validateTimingCellV3CleanupV2 on every cell.",
+    "P3-3: timing-r2-m3-verifier-v2.mjs:38 checks preflight.json hash and preflight.{valid,cleanupComplete,acPower} without re-checking preflight.broker subfields (checked live by preflightM3 in runtime-v2.mjs:14); non-blocking and outside the V1 P2 cell-validator scope."
+  ],
+  "verifiedIdentities": {
+    "engineeringManifestFile": "calibration/region-lab/timing-r2-m3-engineering.v2.proposed.json",
+    "engineeringManifestSha256": "5eb7ba611787f4a3b631eed4f64557885cc7f99766a2e77d87a4ee9b7216f401",
+    "packageFile": "calibration/region-lab/timing-r2-m3-measurement.v2.proposed.json",
+    "packageSha256": "0e9ed1c8cfefca6472d92187bdb031d84cb81e94d74f1892182b7fe1333aef4c",
+    "runId": "timing-r2-m3-20261203-cleanup2-screen1",
+    "sourceInventorySha256": "26f29d2427297a377fee60796837ca4182ecd637f15b4e7e975fc8c121ea4858",
+    "sourceCount": 60,
+    "transitiveRuntimeImportsPinned": 30,
+    "unpinnedRuntimeImports": 0,
+    "registrationPendingFile": "calibration/region-lab/timing-r2-m3-registration.v2.pending.json",
+    "registrationPendingSha256": "ce6c0bf2b1902e8a31ccaa77571fb60006a6ec04fdf87a7bb016c8253fcafa47",
+    "activationPlanFile": "docs/audit/region-lab-calibration-2026-11-28/m3-cleanup-v2-20261203/activation-plan.NOT-ACTIVE.json",
+    "activationPlanSha256": "f35040684347a477da9e6f09e81fa1ecbe3a092b0f8b7e52b7d46f2a15870d70",
+    "cleanupValidatorFile": "calibration/region-lab/lib/timing-r2-m3-cleanup-proof-v2.mjs",
+    "cleanupValidatorSha256": "e58950424aacbf14c2db91a286151320fc9ed531e2dbef1f6feffecf206323c4",
+    "frozenHelperV2Sha256": "78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a91",
+    "frozenBrokerV5Sha256": "4f472660be7d958311c9505dba64322efe50c424c6a35c58813ab9ea1599bf83",
+    "runtime": {
+      "platform": "win32",
+      "arch": "x64",
+      "node": "v24.14.1",
+      "nodeExecutableSha256": "58e74bf02fc5bbacc41dcb8bef089961cd5bddd37830b87784e4fc624d145d1f",
+      "osRelease": "10.0.26300"
+    }
+  },
+  "independentlyVerifiedChecks": {
+    "v2TestSuitePassed": "32/32",
+    "v2MutationSuiteCaught": "26/26",
+    "offlinePacketBindingChecks": "2 positive / 21 negative",
+    "adversarialInMemoryProbesPassed": 20,
+    "verifyPacketCliExit0": true,
+    "verifyEngineeringCliExit0": true,
+    "measureCliFailClosedExit2": true,
+    "frozenV1PreservedAll59Pins": true,
+    "liveReceiptsAbsent": true,
+    "realR2LedgerAbsent": true,
+    "v2RunDirectoryAbsent": true
+  },
+  "nativeExecuted": false,
+  "receiptActivated": false,
+  "ledgerCreated": false,
+  "stageCAuthorized": false,
+  "stage8Complete": false
+}

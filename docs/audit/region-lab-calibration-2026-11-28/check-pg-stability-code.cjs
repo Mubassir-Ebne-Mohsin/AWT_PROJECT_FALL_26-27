@@ -1,0 +1,7 @@
+const fs=require('fs'),path=require('path'),cp=require('child_process');
+const repo='C:/ADVANCED WEB TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE',backend=repo+'/nest-boilerplate/nest-boilerplate';
+const {Linter}=require(backend+'/node_modules/eslint');const linter=new Linter();
+const files=[...fs.readdirSync(repo+'/calibration/region-lab/lib').filter(f=>f.startsWith('pg-stability-')&&f.endsWith('.mjs')).map(f=>'calibration/region-lab/lib/'+f),...['pg-stability.test.mjs','pg-stability-campaign.test.mjs','pg-stability.synthetic.mjs'].map(f=>'calibration/region-lab/test/'+f),'calibration/region-lab/postgres-stability.mjs'];
+let errors=[];
+for(const file of files){const result=cp.spawnSync(process.execPath,['--check',repo+'/'+file],{encoding:'utf8'});if(result.status!==0)errors.push({file,syntax:result.stderr});const messages=linter.verify(fs.readFileSync(repo+'/'+file,'utf8'),[{files:['**/*.mjs'],languageOptions:{ecmaVersion:'latest',sourceType:'module',globals:Object.fromEntries(['Buffer','process','URL','AbortController','setTimeout','clearTimeout','setImmediate','console','structuredClone'].map(k=>[k,'readonly']))},rules:{'no-unused-vars':['error',{argsIgnorePattern:'^_',caughtErrors:'none'}],'no-undef':'error','no-unreachable':'error','no-dupe-keys':'error','no-constant-condition':'error'}}],{filename:file});if(messages.length)errors.push({file,messages});}
+console.log(JSON.stringify({checked:files.length,errors},null,2));if(errors.length)process.exitCode=1;

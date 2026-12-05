@@ -1,0 +1,9 @@
+# Corrected V4 integration: author self-review
+
+2026-12-01. This is NOT independent review: Codex implemented the corrections and performed these checks. User explicitly requested review by Codex. Antigravity's separate re-review remains active and is neither replaced nor represented as completed.
+
+Verified all36 READY source pins and64 frozen/prior hashes. Freshly replayed12 focused correction regressions:12 passed,zero failed. Added two separate synthetic probes: a nominally successful verification response delivered after its absolute query cutoff is rejected and leaves coordinator ownership unresolved; a synchronous port-write failure clears its pending RPC/timer rather than leaving it hanging. Both pass. No native broker/worker workload, physical preflight or measurement executed; canonical code/tests and external review outputs unchanged.
+
+Source inspection covered cleanup after refused lock/collection exception, clean versus unverified rollback, parent/common output markers, exact per-query/cell deadline separation, valid foreign-container rejection and callback ordering. No additional blocker found in this bounded self-review. This conclusion is limited to reviewed source and synthetic behaviors; it does not establish integrated physical timing, OS lifecycle under load or simulator accuracy. Previously documented102-test/six-fault verification remains its own evidence, not claimed as a fresh102-test replay here.
+
+Evidence: docs/audit/region-lab-calibration-2026-11-28/v4-correction-self-review-20261201.json. Next: receive and assess Antigravity's narrow independent report before final source registration/measurement authorization. Existing draft remains non-executable. All self-review artifacts local/uncommitted; no receipt, threshold, frozen source or measured evidence changes. Stage8 incomplete; self-review claim released.

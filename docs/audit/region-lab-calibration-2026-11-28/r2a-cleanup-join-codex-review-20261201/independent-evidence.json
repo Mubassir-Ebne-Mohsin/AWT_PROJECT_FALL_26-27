@@ -1,0 +1,163 @@
+{
+  "cases": [
+    {
+      "kind": "delayed-positive",
+      "atExpiry": {
+        "returned": false,
+        "saved": false,
+        "started": true,
+        "finished": false,
+        "activeTimerCount": 2
+      },
+      "callbackReturned": {
+        "cleanupComplete": true,
+        "unresolvedContainers": 0
+      },
+      "final": {
+        "elapsed": 182000,
+        "phase3CleanupProof": {
+          "cleanupComplete": true,
+          "timedOut": false,
+          "cleanupDeadlineAt": 185000,
+          "cleanupCompletedAt": 182000,
+          "unresolvedContainers": 0,
+          "reason": null
+        },
+        "cleanupCoordination": {
+          "sharedCleanupDeadlineAt": 185000,
+          "cleanupComplete": true,
+          "unresolvedContainers": 0,
+          "anyPhaseJoinTimedOut": false,
+          "phaseCleanupProofs": {
+            "phase1": null,
+            "phase2": null,
+            "phase3": {
+              "cleanupComplete": true,
+              "timedOut": false,
+              "cleanupDeadlineAt": 185000,
+              "cleanupCompletedAt": 182000,
+              "unresolvedContainers": 0,
+              "reason": null
+            }
+          }
+        },
+        "decision": {
+          "classification": "FAILED_NO_GO",
+          "passed": false,
+          "reasons": [
+            "STAGE_B_TOTAL_WATCHDOG_EXCEEDED"
+          ],
+          "checks": {}
+        },
+        "activeTimerCount": 0
+      }
+    },
+    {
+      "kind": "negative-check",
+      "atExpiry": {
+        "returned": true,
+        "saved": true,
+        "started": false,
+        "finished": false,
+        "activeTimerCount": 0
+      },
+      "callbackReturned": {
+        "cleanupComplete": false,
+        "unresolvedContainers": 3,
+        "reason": "OWNED_CHILDREN_STILL_ALIVE"
+      },
+      "final": {
+        "elapsed": 180000,
+        "phase3CleanupProof": {
+          "cleanupComplete": true,
+          "timedOut": false,
+          "cleanupDeadlineAt": 185000,
+          "cleanupCompletedAt": 180000,
+          "unresolvedContainers": 0,
+          "reason": null
+        },
+        "cleanupCoordination": {
+          "sharedCleanupDeadlineAt": 185000,
+          "cleanupComplete": true,
+          "unresolvedContainers": 0,
+          "anyPhaseJoinTimedOut": false,
+          "phaseCleanupProofs": {
+            "phase1": null,
+            "phase2": null,
+            "phase3": {
+              "cleanupComplete": true,
+              "timedOut": false,
+              "cleanupDeadlineAt": 185000,
+              "cleanupCompletedAt": 180000,
+              "unresolvedContainers": 0,
+              "reason": null
+            }
+          }
+        },
+        "decision": {
+          "classification": "FAILED_NO_GO",
+          "passed": false,
+          "reasons": [
+            "STAGE_B_TOTAL_WATCHDOG_EXCEEDED"
+          ],
+          "checks": {}
+        },
+        "activeTimerCount": 0
+      }
+    },
+    {
+      "kind": "negative-global",
+      "atExpiry": {
+        "returned": true,
+        "saved": true,
+        "started": false,
+        "finished": false,
+        "activeTimerCount": 0
+      },
+      "callbackReturned": {
+        "cleanupComplete": false,
+        "unresolvedContainers": 3,
+        "reason": "OWNED_CHILDREN_STILL_ALIVE"
+      },
+      "final": {
+        "elapsed": 180000,
+        "phase3CleanupProof": {
+          "cleanupComplete": true,
+          "timedOut": false,
+          "cleanupDeadlineAt": 185000,
+          "cleanupCompletedAt": 180000,
+          "unresolvedContainers": 0,
+          "reason": null
+        },
+        "cleanupCoordination": {
+          "sharedCleanupDeadlineAt": 185000,
+          "cleanupComplete": true,
+          "unresolvedContainers": 0,
+          "anyPhaseJoinTimedOut": false,
+          "phaseCleanupProofs": {
+            "phase1": null,
+            "phase2": null,
+            "phase3": {
+              "cleanupComplete": true,
+              "timedOut": false,
+              "cleanupDeadlineAt": 185000,
+              "cleanupCompletedAt": 180000,
+              "unresolvedContainers": 0,
+              "reason": null
+            }
+          }
+        },
+        "decision": {
+          "classification": "FAILED_NO_GO",
+          "passed": false,
+          "reasons": [
+            "STAGE_B_TOTAL_WATCHDOG_EXCEEDED"
+          ],
+          "checks": {}
+        },
+        "activeTimerCount": 0
+      }
+    }
+  ],
+  "nativeExecutions": 0
+}

@@ -1,0 +1,68 @@
+{
+  "format": "stressforge-m3-v3-independent-review-decision-v1",
+  "reviewedAtUtc": "2026-12-03T15:40:45Z",
+  "reviewerType": "isolated-read-only-subagent",
+  "reviewerConversationId": "0c1ce704-7ffc-4f47-9a7b-6b56f34df184",
+  "notCodexReview": true,
+  "verdict": "ACCEPTED",
+  "initialPass": {
+    "verdict": "CHANGES_REQUIRED",
+    "p1Count": 1,
+    "p2Count": 3,
+    "p3Count": 5,
+    "summary": [
+      "P1: prospectiveReceiptBody in activation-plan.NOT-ACTIVE.json omitted measurementExecution and attemptConsumed required by authorizationR2(stageC).",
+      "P2: HighResPipeTimerV3 lacked error listeners on child.stdin/stdout/stderr (EPIPE crash risk).",
+      "P2: Mid-cell pacer death did not abort collectTimingCellV3 promptly past 60s CELL_WATCHDOG.",
+      "P2: Pre-start abort registered never-spawned pacer and post-spawn start() timeout did not kill child before rethrowing.",
+      "P3: Unconditional helperActiveRemaining===0, parallel abortM3ResourcesV3 teardown, physical provenance build/flags/stdout/stderr checks, shell:false and timer/handler hygiene."
+    ]
+  },
+  "narrowReReview": {
+    "verdict": "ACCEPTED",
+    "p1Count": 0,
+    "p2Count": 0,
+    "newP3Count": 0,
+    "testsRun": "node --test calibration/region-lab/test/timing-r2-m3-v3.test.mjs (12/12 pass)",
+    "cliAndPsVerified": [
+      "--verify-engineering (exit 0, 69 pins, nativeExecuted: false)",
+      "--verify-packet (exit 0, 69 pins, stageCAuthorized: false, nativeExecuted: false)",
+      "run-authorized-m3-v3.ps1 -VerifyEngineering (exit 0)",
+      "run-authorized-m3-v3.ps1 -VerifyPacket (exit 0)",
+      "activation-plan.NOT-ACTIVE.json prospectiveReceiptBody verified against authorizationR2(stageC), authorization(physical), and prepareM3PhysicalBindingV3 predicates"
+    ]
+  },
+  "acceptedArtifacts": {
+    "engineeringManifest": {
+      "file": "calibration/region-lab/timing-r2-m3-engineering.v3.proposed.json",
+      "sha256": "b0f99f07095303536a3c86d227575cc5fe1faf5992d5905b53a6abd74ff0a28b"
+    },
+    "physicalPacket": {
+      "file": "calibration/region-lab/timing-r2-m3-measurement.v3.proposed.json",
+      "sha256": "386041fff98b434b62751f4aabba359b46932dc3979776a57b3d3d8e19b98cbc",
+      "runId": "timing-r2-m3-20261203-v3-pacer-screen1"
+    },
+    "sourceInventorySha256": "617e5cd01ffcb8b96bddb82d80fe3d514d8ee64db468d51cc543706ebe461028",
+    "sourceCount": 69,
+    "activationPlanDraft": {
+      "file": "docs/audit/region-lab-calibration-2026-11-28/m3-v3-pacer-20261203/activation-plan.NOT-ACTIVE.json",
+      "sha256": "5c64022662904f849171b7de95ad7b8c43e2d163997f50b2287fe79b8752f776",
+      "active": false
+    },
+    "pacerCSharpSource": {
+      "file": "calibration/region-lab/native/timing-r2-win32-highres-pacer-v1.cs",
+      "sha256": "22187ace09303cb5fb0b6ad95432fefdf4f77318d5b2d3afc98efca1ae6e0353"
+    }
+  },
+  "preservedPinsIntact": 11,
+  "forbiddenLiveArtifactsAbsent": [
+    "calibration/region-lab/approval.timing-r2-m3-v3.json",
+    "calibration/region-lab/native/timing-r2-win32-highres-pacer-v1.exe",
+    "calibration/region-lab/timing-feasibility-runs/timing-feasibility-r2-v3-attempt-consumed.json",
+    "calibration/region-lab/timing-feasibility-runs/timing-r2-m3-20261203-v3-pacer-screen1"
+  ],
+  "compiledBinaries": false,
+  "nativeExecuted": false,
+  "receiptActivated": false,
+  "stage8Complete": false
+}

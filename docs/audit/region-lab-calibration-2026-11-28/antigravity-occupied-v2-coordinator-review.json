@@ -1,0 +1,72 @@
+{
+  "kind": "codex-independent-antigravity-v2-review",
+  "date": "2026-11-30",
+  "submittedAuditSha256": "075ced9a0071a508100e3c466b515a0950c2dac971824a970e0cc78de10c4e3b",
+  "baselineFilesVerified": 6,
+  "createdFileHashesVerified": 8,
+  "independentCandidateReplay": {
+    "exitCode": 0,
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "testNames": [
+      {
+        "name": "drain cutoff accounts only currently owned slots for app and blocking db, reproducing original failure",
+        "status": "passed"
+      },
+      {
+        "name": "queue worker slow-ACK cutoff preserves exact worker utilization across background deadlines and drain",
+        "status": "passed"
+      },
+      {
+        "name": "outage after CPU release while calls await children does not double release",
+        "status": "passed"
+      },
+      {
+        "name": "child queue-full and child unavailable after early release record exact outcomes and occupancy",
+        "status": "passed"
+      },
+      {
+        "name": "mid-simulation cancellation after live work exists throws CANCELLED",
+        "status": "passed"
+      },
+      {
+        "name": "deadline expiring during client observation delay records timeout and retains physical/return diagnostics",
+        "status": "passed"
+      },
+      {
+        "name": "replicas release both occupied bindings before slow downstream work with exact per-node occupancy",
+        "status": "passed"
+      },
+      {
+        "name": "external quota rejects excess requests without occupying external slots; admitted requests use occupied demand",
+        "status": "passed"
+      },
+      {
+        "name": "failover binds primary and fallback with outage reroute and separate proxy/observation delays without double counting",
+        "status": "passed"
+      },
+      {
+        "name": "candidate preserves private input refusal and synthetic-only provenance rules",
+        "status": "passed"
+      }
+    ]
+  },
+  "submittedEvidence": {
+    "existingEngine": 11,
+    "existingTrace": 9,
+    "newTests": 10,
+    "faults": 4,
+    "typecheckExit": 0,
+    "lintExit": 0,
+    "reexecutedHere": "candidate10 only; original full runner intentionally not rerun because it overwrites evidence"
+  },
+  "sourceDiff": "Only version/export/import/doc labels plus end-of-drain c.slotOwned guard. No physical/mapper/public wiring.",
+  "frozenDiagnosticSourcesVerified": 10,
+  "frozenArtifactsVerified": 22,
+  "ownTimerCandidatesUnchanged": true,
+  "nonBlockingFollowup": "Original run-verification.cjs overwrites verification-results.json; use exclusive or caller-supplied output and explicit test-count assertions for later evidence generations.",
+  "decision": "Accept as private synthetic runtime correction only; physical calibration and Stage8 remain incomplete",
+  "codeEdited": false,
+  "physicalMeasurementsExecuted": false
+}

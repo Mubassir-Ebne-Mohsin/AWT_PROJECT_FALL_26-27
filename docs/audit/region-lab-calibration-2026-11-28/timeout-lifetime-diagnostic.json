@@ -1,0 +1,141 @@
+{
+  "kind": "bounded-transport-diagnostic-not-calibration",
+  "results": [
+    {
+      "diagnosticOnly": true,
+      "abortAtDeadline": true,
+      "offsets": [
+        0,
+        40,
+        80,
+        120,
+        160
+      ],
+      "deadlineMs": 10,
+      "serviceMs": 120,
+      "transportCap": 4,
+      "peakTransport": 1,
+      "connections": 5,
+      "reused": 0,
+      "clientTimeouts": 5,
+      "clientSuccesses": 0,
+      "completedServerWork": 5,
+      "remainingTransport": 0,
+      "records": [
+        {
+          "id": 0,
+          "scheduledMs": 0,
+          "sentMs": 8.730699999999999,
+          "outcome": "timeout",
+          "clientEndedMs": 14.2209,
+          "transportEndedMs": 21.355000000000004,
+          "reused": false
+        },
+        {
+          "id": 1,
+          "scheduledMs": 40,
+          "sentMs": 39.103899999999996,
+          "outcome": "timeout",
+          "clientEndedMs": 49.02420000000001,
+          "transportEndedMs": 49.583200000000005,
+          "reused": false
+        },
+        {
+          "id": 2,
+          "scheduledMs": 80,
+          "sentMs": 79.42689999999999,
+          "outcome": "timeout",
+          "clientEndedMs": 98.70160000000001,
+          "transportEndedMs": 99.481,
+          "reused": false
+        },
+        {
+          "id": 3,
+          "scheduledMs": 120,
+          "sentMs": 128.6633,
+          "outcome": "timeout",
+          "clientEndedMs": 138.6538,
+          "transportEndedMs": 139.3735,
+          "reused": false
+        },
+        {
+          "id": 4,
+          "scheduledMs": 160,
+          "sentMs": 168.7199,
+          "outcome": "timeout",
+          "clientEndedMs": 169.9943,
+          "transportEndedMs": 170.2953,
+          "reused": false
+        }
+      ]
+    },
+    {
+      "diagnosticOnly": true,
+      "abortAtDeadline": false,
+      "offsets": [
+        0,
+        40,
+        80,
+        120,
+        160
+      ],
+      "deadlineMs": 10,
+      "serviceMs": 120,
+      "transportCap": 4,
+      "peakTransport": 4,
+      "connections": 4,
+      "reused": 1,
+      "clientTimeouts": 5,
+      "clientSuccesses": 0,
+      "completedServerWork": 5,
+      "remainingTransport": 0,
+      "records": [
+        {
+          "id": 0,
+          "scheduledMs": 0,
+          "sentMs": 7.495600000000081,
+          "outcome": "timeout",
+          "clientEndedMs": 17.46950000000004,
+          "transportEndedMs": 140.46630000000005,
+          "reused": false
+        },
+        {
+          "id": 1,
+          "scheduledMs": 40,
+          "sentMs": 47.891500000000065,
+          "outcome": "timeout",
+          "clientEndedMs": 49.04280000000006,
+          "transportEndedMs": 177.58080000000007,
+          "reused": false
+        },
+        {
+          "id": 2,
+          "scheduledMs": 80,
+          "sentMs": 87.64100000000008,
+          "outcome": "timeout",
+          "clientEndedMs": 89.1015000000001,
+          "transportEndedMs": 218.0421,
+          "reused": false
+        },
+        {
+          "id": 3,
+          "scheduledMs": 120,
+          "sentMs": 123.0748000000001,
+          "outcome": "timeout",
+          "clientEndedMs": 139.80020000000002,
+          "transportEndedMs": 249.67830000000004,
+          "reused": false
+        },
+        {
+          "id": 4,
+          "scheduledMs": 160,
+          "sentMs": 167.57630000000006,
+          "outcome": "timeout",
+          "clientEndedMs": 177.44760000000008,
+          "transportEndedMs": 296.0127000000001,
+          "reused": true
+        }
+      ]
+    }
+  ]
+}

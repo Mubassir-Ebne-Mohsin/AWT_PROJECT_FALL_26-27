@@ -1,0 +1,3 @@
+const fs=require('node:fs'),p=require('node:path'),{registerHooks}=require('node:module'),{pathToFileURL}=require('node:url'),assert=require('node:assert/strict');
+const root='C:/ADVANCED WEB TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE',file=p.join(root,'docs/audit/region-lab-calibration-2026-11-28/lp1-engineering-20261203/verify-final.mjs'),url=pathToFileURL(file).href;
+registerHooks({load(u,c,next){if(u!==url)return next(u,c);const before=fs.readFileSync(file,'utf8'),needle="const here=path.dirname(fileURLToPath(import.meta.url)),root=path.resolve(here,'../../../..'),hash=";assert(before.includes(needle));return{format:'module',source:before.replace(needle,`const here=${JSON.stringify(__dirname)},root=${JSON.stringify(root)},hash=`),shortCircuit:true};}});import(url);

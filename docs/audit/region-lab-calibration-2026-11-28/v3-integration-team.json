@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-29",
+  "parent": {
+    "state": "reviewed",
+    "scope": "engine,adapter,CLI,v3driver,receipts,shared docs",
+    "evidence": "204 final tooling checks;135 unchanged numerical tests; build/types/lint; final adapter/orchestrator review; docs closure"
+  },
+  "Dirac": {
+    "id": "01a225c7-1530-7de1-92ac-5d6003d6a84d",
+    "state": "reviewed",
+    "scope": "fixture/collector verified; v3-campaign.mjs and tests under integration review",
+    "evidence": "Physical smoke and staged synthetic orchestration verified; parent reviewed integration"
+  },
+  "Ptolemy": {
+    "id": "01a225c7-1668-72d2-86ba-903c8449de92",
+    "state": "reviewed",
+    "scope": "method helpers verified; model-adapter-v3.mjs and tests under integration review",
+    "evidence": "Methods/adapter verified; private-engine review completed; parent completed final campaign review after service usage error"
+  },
+  "mergeGate": "focused tests, independent diff review, complete regression/build verification; no measured campaign",
+  "protocolSha256": "a6faddb9cf4fce7962e6952b64d53091d5f26221b000ed3d7d54db8cc8902eb9",
+  "measurementExecution": "explicitly_authorized",
+  "claimsReleased": true,
+  "stateMeaning": "Integrated locally and reviewed; not committed, not measured, not accepted",
+  "measuredAttempt": "not started; preflight memory gate refused; authorization unused",
+  "transportRepair": {
+    "state": "reviewed-candidate",
+    "revision": "v3-transport-r1",
+    "toolingPassed": 207,
+    "proposalSha256": "f8047aaa586941bead81b7d73e49302c82914b5354f5a212a56ae1e1e315229c",
+    "measurementAuthorized": false,
+    "remainingRisk": "deadline-aborted socket churn under sustained overload"
+  }
+}

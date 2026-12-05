@@ -1,0 +1,114 @@
+{
+  "sourceOnly": true,
+  "nativeCodeExecuted": false,
+  "results": [
+    {
+      "name": "mutable-grant",
+      "module": "pgcpu1-observation-authority-v1.mjs",
+      "pattern": "observation grants are private",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true,
+      "timedOut": false
+    },
+    {
+      "name": "scope-opt-in",
+      "module": "pgcpu1-private-native-transport-v1.mjs",
+      "pattern": "system scope is opt-in",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true,
+      "timedOut": false
+    },
+    {
+      "name": "private-nonce",
+      "module": "pgcpu1-private-native-transport-v1.mjs",
+      "pattern": "system scope is opt-in",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true,
+      "timedOut": false
+    },
+    {
+      "name": "transcript",
+      "module": "pgcpu1-private-native-transport-v1.mjs",
+      "pattern": "source loss, missing EOF",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true,
+      "timedOut": false
+    },
+    {
+      "name": "native-eof",
+      "module": "pgcpu1-private-native-transport-v1.mjs",
+      "pattern": "source loss, missing EOF",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true,
+      "timedOut": false
+    },
+    {
+      "name": "sticky-expiry",
+      "module": "pgcpu1-private-native-transport-v1.mjs",
+      "pattern": "late fulfilled native RPC",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true,
+      "timedOut": false
+    },
+    {
+      "name": "stdout-drain",
+      "module": "pgcpu1-private-native-transport-v1.mjs",
+      "pattern": "process exit before stdout drains",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true,
+      "timedOut": false
+    },
+    {
+      "name": "module-bytes",
+      "module": "pgcpu1-early-observer-v1.mjs",
+      "pattern": "transformed module bytes",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true,
+      "timedOut": false
+    },
+    {
+      "name": "unknown-resolution",
+      "module": "pgcpu1-early-observer-v1.mjs",
+      "pattern": "registered resolution metadata",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true,
+      "timedOut": false
+    },
+    {
+      "name": "port-nonce",
+      "module": "pgcpu1-observation-port-v1.mjs",
+      "pattern": "observation request timeout is bounded",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true,
+      "timedOut": false
+    },
+    {
+      "name": "bootstrap-target",
+      "module": "pgcpu1-early-observed-launch-v2.mjs",
+      "pattern": "new launch routes both fake workers",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true,
+      "timedOut": false
+    },
+    {
+      "name": "eager-prefix",
+      "module": "pgcpu1-observation-authority-v1.mjs",
+      "pattern": "bootstrap prefix must close",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true,
+      "timedOut": false
+    }
+  ]
+}

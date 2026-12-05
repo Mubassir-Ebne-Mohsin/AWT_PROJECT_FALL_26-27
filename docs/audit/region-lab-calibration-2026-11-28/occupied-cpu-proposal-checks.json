@@ -1,0 +1,28 @@
+{
+  "proposalId": "region-lab-occupied-cpu-r1",
+  "proposalSha256": "a33bf3eeed8ed9135931a665f5c53d4cab291fd4992c9bb3074d7a98ca6ee9b3",
+  "checksPassed": 14,
+  "checks": [
+    "proposal_only_no_measurement_or_old_data_execution",
+    "versioned_private_boundary_and_unchanged_rules",
+    "affected_cpu_coverage_excludes_postgres",
+    "single_empirical_demand_and_unchanged_budgets",
+    "analytical_span_order_and_partition",
+    "malformed_span_counterexamples_rejected",
+    "one_job_timing_reference",
+    "fifo_and_two_slot_analytical_reference",
+    "release_before_children_reference",
+    "client_complement_excludes_server_internal_ipc",
+    "seven_named_engineering_faults_and_eleven_future_suites",
+    "deliberate_processing_only_reference_fault_detected",
+    "all_94_registered_source_bytes_unchanged",
+    "parent_protocol_and_failed_report_unchanged"
+  ],
+  "qualification": "Proposal invariants and synthetic arithmetic only; proposed engine behavior has not been implemented or verified.",
+  "physicalMeasurements": false,
+  "modelReplay": false,
+  "profileRefit": false,
+  "sourceChanges": false,
+  "approvalCreated": false,
+  "stage8Complete": false
+}

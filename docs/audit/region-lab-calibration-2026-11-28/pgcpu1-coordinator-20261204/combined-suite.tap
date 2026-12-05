@@ -1,0 +1,1078 @@
+TAP version 13
+# Subtest: complete pinned corpus validates resource accounting and nested residual once
+ok 1 - complete pinned corpus validates resource accounting and nested residual once
+  ---
+  duration_ms: 11.0636
+  type: 'test'
+  ...
+# Subtest: exact external byte hashes are checked before parsing, including whitespace
+ok 2 - exact external byte hashes are checked before parsing, including whitespace
+  ---
+  duration_ms: 6.2588
+  type: 'test'
+  ...
+# Subtest: known exposed run, seed or artifact digest cannot be declared fresh
+ok 3 - known exposed run, seed or artifact digest cannot be declared fresh
+  ---
+  duration_ms: 2.1629
+  type: 'test'
+  ...
+# Subtest: diagnostic, held-out and non-synthetic registrations are refused
+ok 4 - diagnostic, held-out and non-synthetic registrations are refused
+  ---
+  duration_ms: 5.4909
+  type: 'test'
+  ...
+# Subtest: every artifact binds run/cell/seed/protocol/source/clock and fitting role
+ok 5 - every artifact binds run/cell/seed/protocol/source/clock and fitting role
+  ---
+  duration_ms: 23.807
+  type: 'test'
+  ...
+# Subtest: unknown or cross-thread span clocks never receive inferred translation
+ok 6 - unknown or cross-thread span clocks never receive inferred translation
+  ---
+  duration_ms: 3.9278
+  type: 'test'
+  ...
+# Subtest: missing, duplicate, reordered, foreign or altered scheduled roots rejected
+ok 7 - missing, duplicate, reordered, foreign or altered scheduled roots rejected
+  ---
+  duration_ms: 7.7329
+  type: 'test'
+  ...
+# Subtest: root plan duplicates, decreasing order, nonfinite or out-of-window schedules rejected
+ok 8 - root plan duplicates, decreasing order, nonfinite or out-of-window schedules rejected
+  ---
+  duration_ms: 3.3687
+  type: 'test'
+  ...
+# Subtest: each admitted job requires exactly one complete identically bound span
+ok 9 - each admitted job requires exactly one complete identically bound span
+  ---
+  duration_ms: 10.1458
+  type: 'test'
+  ...
+# Subtest: admission lineage cannot reference duplicate jobs, unknown roots/resources or slots
+ok 10 - admission lineage cannot reference duplicate jobs, unknown roots/resources or slots
+  ---
+  duration_ms: 9.6356
+  type: 'test'
+  ...
+# Subtest: missing, inverted, nonfinite or unbounded resource spans fail closed
+ok 11 - missing, inverted, nonfinite or unbounded resource spans fail closed
+  ---
+  duration_ms: 8.2023
+  type: 'test'
+  ...
+# Subtest: foreground span cannot extend outside complete server envelope
+ok 12 - foreground span cannot extend outside complete server envelope
+  ---
+  duration_ms: 2.4433
+  type: 'test'
+  ...
+# Subtest: background ACK jobs may outlive foreground without being subtracted from residual
+ok 13 - background ACK jobs may outlive foreground without being subtracted from residual
+  ---
+  duration_ms: 3.196
+  type: 'test'
+  ...
+# Subtest: same-slot background overlaps rejected; independent slots do not overlap
+ok 14 - same-slot background overlaps rejected; independent slots do not overlap
+  ---
+  duration_ms: 5.576
+  type: 'test'
+  ...
+# Subtest: timeout work remains recorded but residual channel refuses favorable survivors
+ok 15 - timeout work remains recorded but residual channel refuses favorable survivors
+  ---
+  duration_ms: 2.8817
+  type: 'test'
+  ...
+# Subtest: dropping timed-out work span is rejected even with all client records retained
+ok 16 - dropping timed-out work span is rejected even with all client records retained
+  ---
+  duration_ms: 2.326
+  type: 'test'
+  ...
+# Subtest: observed errors and not-sent roots remain visible and ineligible, never silently filtered
+ok 17 - observed errors and not-sent roots remain visible and ineligible, never silently filtered
+  ---
+  duration_ms: 4.1974
+  type: 'test'
+  ...
+# Subtest: warmup excluded only by registered scheduled-time window; all spans retained
+ok 18 - warmup excluded only by registered scheduled-time window; all spans retained
+  ---
+  duration_ms: 1.8167
+  type: 'test'
+  ...
+# Subtest: insufficient successful residuals and wholly-zero channels refuse eligibility
+ok 19 - insufficient successful residuals and wholly-zero channels refuse eligibility
+  ---
+  duration_ms: 4.4402
+  type: 'test'
+  ...
+# Subtest: invalid server chronology and negative residual are rejected without flooring
+ok 20 - invalid server chronology and negative residual are rejected without flooring
+  ---
+  duration_ms: 4.2687
+  type: 'test'
+  ...
+# Subtest: late success, changed timeout instant, sent-after-deadline and false HTTP success rejected
+ok 21 - late success, changed timeout instant, sent-after-deadline and false HTTP success rejected
+  ---
+  duration_ms: 5.2563
+  type: 'test'
+  ...
+# Subtest: undeclared residual/IPC adjustments and demand claims cannot add overhead twice
+ok 22 - undeclared residual/IPC adjustments and demand claims cannot add overhead twice
+  ---
+  duration_ms: 5.5906
+  type: 'test'
+  ...
+# Subtest: PostgreSQL or unknown resource types cannot use this worker validator as a fit
+ok 23 - PostgreSQL or unknown resource types cannot use this worker validator as a fit
+  ---
+  duration_ms: 0.6862
+  type: 'test'
+  ...
+# Subtest: JSON/schema/hash/budgets and exposure-registry malformed inputs fail closed
+ok 24 - JSON/schema/hash/budgets and exposure-registry malformed inputs fail closed
+  ---
+  duration_ms: 7.7255
+  type: 'test'
+  ...
+# Subtest: output is deterministic, preserves source order and cannot mutate input bytes
+ok 25 - output is deterministic, preserves source order and cannot mutate input bytes
+  ---
+  duration_ms: 5.894
+  type: 'test'
+  ...
+# Subtest: one job partitions dispatch/processing/completion/release exactly once
+ok 26 - one job partitions dispatch/processing/completion/release exactly once
+  ---
+  duration_ms: 3.959
+  type: 'test'
+  ...
+# Subtest: one-slot backlog includes dispatch/completion occupancy without counting queue as demand
+ok 27 - one-slot backlog includes dispatch/completion occupancy without counting queue as demand
+  ---
+  duration_ms: 0.6044
+  type: 'test'
+  ...
+# Subtest: two slots use shared FIFO without serializing independent lifetimes
+ok 28 - two slots use shared FIFO without serializing independent lifetimes
+  ---
+  duration_ms: 0.4733
+  type: 'test'
+  ...
+# Subtest: stable simultaneous FIFO, earliest release, and idle lowest-index selection
+ok 29 - stable simultaneous FIFO, earliest release, and idle lowest-index selection
+  ---
+  duration_ms: 0.5213
+  type: 'test'
+  ...
+# Subtest: response-only delay leaves slot available before response
+ok 30 - response-only delay leaves slot available before response
+  ---
+  duration_ms: 0.3262
+  type: 'test'
+  ...
+# Subtest: release-before-call downstream does not hold slot
+ok 31 - release-before-call downstream does not hold slot
+  ---
+  duration_ms: 0.247
+  type: 'test'
+  ...
+# Subtest: hold-through-call downstream occupies slot exactly once
+ok 32 - hold-through-call downstream occupies slot exactly once
+  ---
+  duration_ms: 0.3064
+  type: 'test'
+  ...
+# Subtest: deadline in service retains late resource completion and blocks following job
+ok 33 - deadline in service retains late resource completion and blocks following job
+  ---
+  duration_ms: 0.2679
+  type: 'test'
+  ...
+# Subtest: deadline during queue wait does not discard already-admitted work
+ok 34 - deadline during queue wait does not discard already-admitted work
+  ---
+  duration_ms: 0.3074
+  type: 'test'
+  ...
+# Subtest: return-only timeout cannot relabel later successful work as client success
+ok 35 - return-only timeout cannot relabel later successful work as client success
+  ---
+  duration_ms: 0.3321
+  type: 'test'
+  ...
+# Subtest: deadline tie is timeout; strictly earlier response succeeds
+ok 36 - deadline tie is timeout; strictly earlier response succeeds
+  ---
+  duration_ms: 0.24
+  type: 'test'
+  ...
+# Subtest: failed jobs keep full occupancy and skip downstream work
+ok 37 - failed jobs keep full occupancy and skip downstream work
+  ---
+  duration_ms: 0.2731
+  type: 'test'
+  ...
+# Subtest: non-comparable clocks, incomplete/inverted spans and nonfinite times refused
+ok 38 - non-comparable clocks, incomplete/inverted spans and nonfinite times refused
+  ---
+  duration_ms: 2.1983
+  type: 'test'
+  ...
+# Subtest: same-slot overlaps and duplicate jobs rejected; independent slots allowed
+ok 39 - same-slot overlaps and duplicate jobs rejected; independent slots allowed
+  ---
+  duration_ms: 0.6782
+  type: 'test'
+  ...
+# Subtest: half-open equal release/reservation and zero-width work are legal
+ok 40 - half-open equal release/reservation and zero-width work are legal
+  ---
+  duration_ms: 0.2857
+  type: 'test'
+  ...
+# Subtest: invalid budgets, identities, arrival ordering, policies and phases fail closed
+ok 41 - invalid budgets, identities, arrival ordering, policies and phases fail closed
+  ---
+  duration_ms: 0.8671
+  type: 'test'
+  ...
+# Subtest: empty pool and zero-phase work; no input mutation or nondeterminism
+ok 42 - empty pool and zero-phase work; no input mutation or nondeterminism
+  ---
+  duration_ms: 0.5441
+  type: 'test'
+  ...
+# Subtest: local duration refuses cross-domain subtraction; causal interval does not estimate offset
+ok 43 - local duration refuses cross-domain subtraction; causal interval does not estimate offset
+  ---
+  duration_ms: 4.0412
+  type: 'test'
+  ...
+# Subtest: monitoring uses worst-case causal gaps and complete pre/post coverage
+ok 44 - monitoring uses worst-case causal gaps and complete pre/post coverage
+  ---
+  duration_ms: 0.5536
+  type: 'test'
+  ...
+# Subtest: wire request/reply binds scope/generation/IDs/role/binary and sequence
+ok 45 - wire request/reply binds scope/generation/IDs/role/binary and sequence
+  ---
+  duration_ms: 3.2985
+  type: 'test'
+  ...
+# Subtest: parent clock failures retain ownership capture and unresolved request evidence
+ok 46 - parent clock failures retain ownership capture and unresolved request evidence
+  ---
+  duration_ms: 0.4967
+  type: 'test'
+  ...
+# Subtest: late source reply is retained but cannot pass a tightened cleanup cutoff
+ok 47 - late source reply is retained but cannot pass a tightened cleanup cutoff
+  ---
+  duration_ms: 0.89
+  type: 'test'
+  ...
+# Subtest: worker clients enforce fixed setup and query allowlists
+ok 48 - worker clients enforce fixed setup and query allowlists
+  ---
+  duration_ms: 2.7725
+  type: 'test'
+  ...
+# Subtest: worker setup acknowledgement and real effective settings cannot be invented
+ok 49 - worker setup acknowledgement and real effective settings cannot be invented
+  ---
+  duration_ms: 1.2811
+  type: 'test'
+  ...
+# Subtest: root/job registration, stable backend PID and trace lineage are enforced
+ok 50 - root/job registration, stable backend PID and trace lineage are enforced
+  ---
+  duration_ms: 4.5512
+  type: 'test'
+  ...
+# Subtest: unregistered/replayed roots and duplicate backend connections are refused
+ok 51 - unregistered/replayed roots and duplicate backend connections are refused
+  ---
+  duration_ms: 1.1523
+  type: 'test'
+  ...
+# Subtest: sampler requires query ownership/helper identity, capture causality and resource gates
+ok 52 - sampler requires query ownership/helper identity, capture causality and resource gates
+  ---
+  duration_ms: 2.1491
+  type: 'test'
+  ...
+# Subtest: containment requires exact registered PID/creation-token membership and scoped cutoff
+ok 53 - containment requires exact registered PID/creation-token membership and scoped cutoff
+  ---
+  duration_ms: 0.7257
+  type: 'test'
+  ...
+# Subtest: owned transport joins one stop/verify and refuses unknown work or unclosed clients
+ok 54 - owned transport joins one stop/verify and refuses unknown work or unclosed clients
+  ---
+  duration_ms: 1.2525
+  type: 'test'
+  ...
+# Subtest: reviewed lifecycle composes with injected worker and containment bridges
+ok 55 - reviewed lifecycle composes with injected worker and containment bridges
+  ---
+  duration_ms: 5.1416
+  type: 'test'
+  ...
+# Subtest: BigInt conversion subtracts the local origin before numeric conversion
+ok 56 - BigInt conversion subtracts the local origin before numeric conversion
+  ---
+  duration_ms: 1.2273
+  type: 'test'
+  ...
+# Subtest: bridge rejects concurrent per-client query commands and unarmed close
+ok 57 - bridge rejects concurrent per-client query commands and unarmed close
+  ---
+  duration_ms: 0.4604
+  type: 'test'
+  ...
+# Subtest: a clean containment reply cannot hide unclosed worker clients
+ok 58 - a clean containment reply cannot hide unclosed worker clients
+  ---
+  duration_ms: 0.8501
+  type: 'test'
+  ...
+# Subtest: automatic startup failure arms cleanup once before any worker close
+ok 59 - automatic startup failure arms cleanup once before any worker close
+  ---
+  duration_ms: 1.897
+  type: 'test'
+  ...
+# Subtest: unresolved sampler ownership prevents a clean transport proof
+ok 60 - unresolved sampler ownership prevents a clean transport proof
+  ---
+  duration_ms: 0.5056
+  type: 'test'
+  ...
+# Subtest: invalid power ownership remains unresolved even after a source reply
+ok 61 - invalid power ownership remains unresolved even after a source reply
+  ---
+  duration_ms: 0.4061
+  type: 'test'
+  ...
+# Subtest: a locally ordered query trace must finish before its source reply
+ok 62 - a locally ordered query trace must finish before its source reply
+  ---
+  duration_ms: 1.058
+  type: 'test'
+  ...
+# Subtest: monitoring never invents a shared domain for unlabelled captures
+ok 63 - monitoring never invents a shared domain for unlabelled captures
+  ---
+  duration_ms: 0.1206
+  type: 'test'
+  ...
+# Subtest: setup evidence must match the connected persistent backend for each operation
+ok 64 - setup evidence must match the connected persistent backend for each operation
+  ---
+  duration_ms: 2.5718
+  type: 'test'
+  ...
+# Subtest: rejected sampler helper identity cannot be hidden by clean containment
+ok 65 - rejected sampler helper identity cannot be hidden by clean containment
+  ---
+  duration_ms: 1.1316
+  type: 'test'
+  ...
+# Subtest: causal capture rejects an event before remote receipt independently of sampler guards
+ok 66 - causal capture rejects an event before remote receipt independently of sampler guards
+  ---
+  duration_ms: 0.1872
+  type: 'test'
+  ...
+# Subtest: parent coordinator wires launch, native SQL endpoint, samples and shared cleanup
+ok 67 - parent coordinator wires launch, native SQL endpoint, samples and shared cleanup
+  ---
+  duration_ms: 26.1577
+  type: 'test'
+  ...
+# Subtest: client timeout preserves later database completion and job identity
+ok 68 - client timeout preserves later database completion and job identity
+  ---
+  duration_ms: 7.5237
+  type: 'test'
+  ...
+# Subtest: scheduled roots and round-robin admissions retained without dropping outcomes
+ok 69 - scheduled roots and round-robin admissions retained without dropping outcomes
+  ---
+  duration_ms: 11.7618
+  type: 'test'
+  ...
+# Subtest: unresolved helper cannot be hidden by affirmative containment
+ok 70 - unresolved helper cannot be hidden by affirmative containment
+  ---
+  duration_ms: 7.45
+  type: 'test'
+  ...
+# Subtest: source drift and listener leak remain invalid despite otherwise clean work
+ok 71 - source drift and listener leak remain invalid despite otherwise clean work
+  ---
+  duration_ms: 14.3602
+  type: 'test'
+  ...
+# Subtest: missing persistent launch identity fails before client setup
+ok 72 - missing persistent launch identity fails before client setup
+  ---
+  duration_ms: 2.1599
+  type: 'test'
+  ...
+# Subtest: never-settled launch consumes bounded engineering watchdog and retains pending source
+ok 73 - never-settled launch consumes bounded engineering watchdog and retains pending source
+  ---
+  duration_ms: 0.9722
+  type: 'test'
+  ...
+# Subtest: invalid resource sample cannot expose planned requests
+ok 74 - invalid resource sample cannot expose planned requests
+  ---
+  duration_ms: 5.5507
+  type: 'test'
+  ...
+# Subtest: stop is joined and never resets the shared cutoff
+ok 75 - stop is joined and never resets the shared cutoff
+  ---
+  duration_ms: 3.6445
+  type: 'test'
+  ...
+# Subtest: ledger rotates more than eight completed helper scopes and retains proofs
+ok 76 - ledger rotates more than eight completed helper scopes and retains proofs
+  ---
+  duration_ms: 0.7642
+  type: 'test'
+  ...
+# Subtest: helper identity, pre-resume state, duplicates and cleanup fence enforced
+ok 77 - helper identity, pre-resume state, duplicates and cleanup fence enforced
+  ---
+  duration_ms: 0.7953
+  type: 'test'
+  ...
+# Subtest: source closure rejects omitted dependencies, byte drift, runtime drift and unreachable files
+ok 78 - source closure rejects omitted dependencies, byte drift, runtime drift and unreachable files
+  ---
+  duration_ms: 1.512
+  type: 'test'
+  ...
+# Subtest: coordinator refuses unbound closure and physical mode
+ok 79 - coordinator refuses unbound closure and physical mode
+  ---
+  duration_ms: 0.5758
+  type: 'test'
+  ...
+# Subtest: same-parent V5 cutoff uses one conservative immutable native budget
+ok 80 - same-parent V5 cutoff uses one conservative immutable native budget
+  ---
+  duration_ms: 0.3907
+  type: 'test'
+  ...
+# Subtest: collector retains over eight real-shaped helper completions across periodic monitoring
+ok 81 - collector retains over eight real-shaped helper completions across periodic monitoring
+  ---
+  duration_ms: 6.6248
+  type: 'test'
+  ...
+# Subtest: burst admissions retain rejected and queued timeouts without post-stop dispatch
+ok 82 - burst admissions retain rejected and queued timeouts without post-stop dispatch
+  ---
+  duration_ms: 12.6954
+  type: 'test'
+  ...
+# Subtest: failed cutoff acknowledgement still attempts scoped force cleanup under the original deadline
+ok 83 - failed cutoff acknowledgement still attempts scoped force cleanup under the original deadline
+  ---
+  duration_ms: 2.8715
+  type: 'test'
+  ...
+# Subtest: an immediate stop fences launch before the asynchronous source check completes
+ok 84 - an immediate stop fences launch before the asynchronous source check completes
+  ---
+  duration_ms: 1.1023
+  type: 'test'
+  ...
+# Subtest: ownership registration refuses running handles, duplicate PID and replayed proof
+ok 85 - ownership registration refuses running handles, duplicate PID and replayed proof
+  ---
+  duration_ms: 0.331
+  type: 'test'
+  ...
+# Subtest: source closure honors external byte pins and full reachable dependency coverage
+ok 86 - source closure honors external byte pins and full reachable dependency coverage
+  ---
+  duration_ms: 0.5199
+  type: 'test'
+  ...
+# Subtest: helper closure proof arriving after frozen parent cutoff stays unresolved
+ok 87 - helper closure proof arriving after frozen parent cutoff stays unresolved
+  ---
+  duration_ms: 0.141
+  type: 'test'
+  ...
+# Subtest: scope proof for a different ownership namespace cannot complete cleanup
+ok 88 - scope proof for a different ownership namespace cannot complete cleanup
+  ---
+  duration_ms: 4.6369
+  type: 'test'
+  ...
+# Subtest: clock bounds are intervals and never assert a verified physical clock
+ok 89 - clock bounds are intervals and never assert a verified physical clock
+  ---
+  duration_ms: 1.9225
+  type: 'test'
+  ...
+# Subtest: bad probe order, missing coverage, gaps and inconsistent offsets rejected
+ok 90 - bad probe order, missing coverage, gaps and inconsistent offsets rejected
+  ---
+  duration_ms: 0.5157
+  type: 'test'
+  ...
+# Subtest: provenance binds every registered cell, exact byte digest, length and root plan
+ok 91 - provenance binds every registered cell, exact byte digest, length and root plan
+  ---
+  duration_ms: 36.5617
+  type: 'test'
+  ...
+# Subtest: registration/manifest changes and exposed identities/hashes fail closed
+ok 92 - registration/manifest changes and exposed identities/hashes fail closed
+  ---
+  duration_ms: 158.1657
+  type: 'test'
+  ...
+# Subtest: missing cells, unknown artifact paths, swapped cell context and plan mismatches rejected
+ok 93 - missing cells, unknown artifact paths, swapped cell context and plan mismatches rejected
+  ---
+  duration_ms: 99.8574
+  type: 'test'
+  ...
+# Subtest: all nine synthetic cells yield108 mandatory contrasts and54 dependence checks
+ok 94 - all nine synthetic cells yield108 mandatory contrasts and54 dependence checks
+  ---
+  duration_ms: 52.7362
+  type: 'test'
+  ...
+# Subtest: load variation fails all applicable metrics without averaging cases away
+ok 95 - load variation fails all applicable metrics without averaging cases away
+  ---
+  duration_ms: 53.0465
+  type: 'test'
+  ...
+# Subtest: inconclusive precedence retains numerical failures in other valid cells
+ok 96 - inconclusive precedence retains numerical failures in other valid cells
+  ---
+  duration_ms: 49.7373
+  type: 'test'
+  ...
+# Subtest: insufficient per-client/global/paired support stays inconclusive
+ok 97 - insufficient per-client/global/paired support stays inconclusive
+  ---
+  duration_ms: 53.3551
+  type: 'test'
+  ...
+# Subtest: host RAM/CPU/AC/monitoring coverage and gaps cannot be bypassed
+ok 98 - host RAM/CPU/AC/monitoring coverage and gaps cannot be bypassed
+  ---
+  duration_ms: 263.6062
+  type: 'test'
+  ...
+# Subtest: cleanup, setup and clock-domain failures remain inconclusive
+ok 99 - cleanup, setup and clock-domain failures remain inconclusive
+  ---
+  duration_ms: 206.0447
+  type: 'test'
+  ...
+# Subtest: Pearson handles unavailable, constant and strongly dependent sequences
+ok 100 - Pearson handles unavailable, constant and strongly dependent sequences
+  ---
+  duration_ms: 0.2545
+  type: 'test'
+  ...
+# Subtest: chronological trends and cross-client dependence trigger refusal
+ok 101 - chronological trends and cross-client dependence trigger refusal
+  ---
+  duration_ms: 58.8222
+  type: 'test'
+  ...
+# Subtest: physical start is unavailable and synthetic results never promote fitting
+ok 102 - physical start is unavailable and synthetic results never promote fitting
+  ---
+  duration_ms: 45.1264
+  type: 'test'
+  ...
+# Subtest: host monitoring must cover the complete translated worker interval, not just nominal parent end
+ok 103 - host monitoring must cover the complete translated worker interval, not just nominal parent end
+  ---
+  duration_ms: 46.1164
+  type: 'test'
+  ...
+# Subtest: wide or inconsistent clock-offset brackets never collapse to an assumed point
+ok 104 - wide or inconsistent clock-offset brackets never collapse to an assumed point
+  ---
+  duration_ms: 0.3726
+  type: 'test'
+  ...
+# Subtest: 400 resource rows can still lack the200 lagged cross-client pairs required by the method
+ok 105 - 400 resource rows can still lack the200 lagged cross-client pairs required by the method
+  ---
+  duration_ms: 51.1836
+  type: 'test'
+  ...
+# Subtest: self-consistently rehashed held-out registration/manifest cannot masquerade as qualification
+ok 106 - self-consistently rehashed held-out registration/manifest cannot masquerade as qualification
+  ---
+  duration_ms: 22.541
+  type: 'test'
+  ...
+# Subtest: completed resource work from a timed-out client remains in qualification statistics
+ok 107 - completed resource work from a timed-out client remains in qualification statistics
+  ---
+  duration_ms: 46.5599
+  type: 'test'
+  ...
+# Subtest: startup creates two clients, verifies settings before oracle, and has no physical capability
+ok 108 - startup creates two clients, verifies settings before oracle, and has no physical capability
+  ---
+  duration_ms: 9.0004
+  type: 'test'
+  ...
+# Subtest: wrong effective settings block oracle and clean up known clients
+ok 109 - wrong effective settings block oracle and clean up known clients
+  ---
+  duration_ms: 2.4937
+  type: 'test'
+  ...
+# Subtest: factory, connect, SET and oracle failures are sanitized, not retried
+ok 110 - factory, connect, SET and oracle failures are sanitized, not retried
+  ---
+  duration_ms: 4.3517
+  type: 'test'
+  ...
+# Subtest: same-client concurrency and duplicate job identity are refused
+ok 111 - same-client concurrency and duplicate job identity are refused
+  ---
+  duration_ms: 2.6405
+  type: 'test'
+  ...
+# Subtest: bad query result and rejection stop admission but known completed jobs release ownership
+ok 112 - bad query result and rejection stop admission but known completed jobs release ownership
+  ---
+  duration_ms: 4.4096
+  type: 'test'
+  ...
+# Subtest: query timeout retains unresolved source until late completion; no new query or retry
+ok 113 - query timeout retains unresolved source until late completion; no new query or retry
+  ---
+  duration_ms: 5.9344
+  type: 'test'
+  ...
+# Subtest: stop joins one cleanup attempt and drains pending work before closing
+ok 114 - stop joins one cleanup attempt and drains pending work before closing
+  ---
+  duration_ms: 3.6554
+  type: 'test'
+  ...
+# Subtest: never-settling query remains uncertain even when fake containment reports empty
+ok 115 - never-settling query remains uncertain even when fake containment reports empty
+  ---
+  duration_ms: 6.0516
+  type: 'test'
+  ...
+# Subtest: end/containment/verification cannot reset the shared5000ms cleanup deadline
+ok 116 - end/containment/verification cannot reset the shared5000ms cleanup deadline
+  ---
+  duration_ms: 13.4636
+  type: 'test'
+  ...
+# Subtest: late factory completion cannot connect or upgrade an uncertain cleanup
+ok 117 - late factory completion cannot connect or upgrade an uncertain cleanup
+  ---
+  duration_ms: 4.6195
+  type: 'test'
+  ...
+# Subtest: stop during startup prevents later stage work and joins shared cleanup
+ok 118 - stop during startup prevents later stage work and joins shared cleanup
+  ---
+  duration_ms: 1.1601
+  type: 'test'
+  ...
+# Subtest: invalid client interface remains uncertain; close failure and wrong proof never claim clean
+ok 119 - invalid client interface remains uncertain; close failure and wrong proof never claim clean
+  ---
+  duration_ms: 2.8793
+  type: 'test'
+  ...
+# Subtest: clock failure fails closed; physical/default transport rejected
+ok 120 - clock failure fails closed; physical/default transport rejected
+  ---
+  duration_ms: 2.8966
+  type: 'test'
+  ...
+# Subtest: snapshots are detached; stopped adapter cannot execute or restart
+ok 121 - snapshots are detached; stopped adapter cannot execute or restart
+  ---
+  duration_ms: 0.8815
+  type: 'test'
+  ...
+# Subtest: early-fire timer exhaustion stops deterministically instead of rearming forever
+ok 122 - early-fire timer exhaustion stops deterministically instead of rearming forever
+  ---
+  duration_ms: 1.5587
+  type: 'test'
+  ...
+# Subtest: broken timer infrastructure cannot certify cleanup
+ok 123 - broken timer infrastructure cannot certify cleanup
+  ---
+  duration_ms: 0.5333
+  type: 'test'
+  ...
+# Subtest: query verdict is pinned once at source settlement, not re-read from mutable raw results
+ok 124 - query verdict is pinned once at source settlement, not re-read from mutable raw results
+  ---
+  duration_ms: 1.4081
+  type: 'test'
+  ...
+# Subtest: failure while rearming an early timer rejects boundedly instead of escaping callback
+ok 125 - failure while rearming an early timer rejects boundedly instead of escaping callback
+  ---
+  duration_ms: 6.1401
+  type: 'test'
+  ...
+# Subtest: physical mode is rejected even with otherwise complete injected interfaces
+ok 126 - physical mode is rejected even with otherwise complete injected interfaces
+  ---
+  duration_ms: 0.3122
+  type: 'test'
+  ...
+# Subtest: throwing settlement clock retains late factory handle and forbids false clean
+ok 127 - throwing settlement clock retains late factory handle and forbids false clean
+  ---
+  duration_ms: 0.8407
+  type: 'test'
+  ...
+# Subtest: shared stop result and nested arrays cannot be mutated into a clean proof
+ok 128 - shared stop result and nested arrays cannot be mutated into a clean proof
+  ---
+  duration_ms: 0.7539
+  type: 'test'
+  ...
+# Subtest: actual driver API emitter composes through endpoint, wire and worker bridge
+ok 129 - actual driver API emitter composes through endpoint, wire and worker bridge
+  ---
+  duration_ms: 8.9944
+  type: 'test'
+  ...
+# Subtest: persistent driver PIDs are read, distinct and retained
+ok 130 - persistent driver PIDs are read, distinct and retained
+  ---
+  duration_ms: 4.9694
+  type: 'test'
+  ...
+# Subtest: effective settings come from the driver, not requested SET names
+ok 131 - effective settings come from the driver, not requested SET names
+  ---
+  duration_ms: 1.942
+  type: 'test'
+  ...
+# Subtest: oracle fails on driver checksum mismatch
+ok 132 - oracle fails on driver checksum mismatch
+  ---
+  duration_ms: 1.1866
+  type: 'test'
+  ...
+# Subtest: driver exceptions retain executed query trace as errors
+ok 133 - driver exceptions retain executed query trace as errors
+  ---
+  duration_ms: 1.9355
+  type: 'test'
+  ...
+# Subtest: endpoint rejects replay, foreign context and clock rollback with unresolved work
+ok 134 - endpoint rejects replay, foreign context and clock rollback with unresolved work
+  ---
+  duration_ms: 1.3168
+  type: 'test'
+  ...
+# Subtest: endpoint cleanup cutoff is opaque and immutable, fences normal work
+ok 135 - endpoint cleanup cutoff is opaque and immutable, fences normal work
+  ---
+  duration_ms: 0.8655
+  type: 'test'
+  ...
+# Subtest: endpoint cannot accept physical mode or over-budget raw replies
+ok 136 - endpoint cannot accept physical mode or over-budget raw replies
+  ---
+  duration_ms: 2.2964
+  type: 'test'
+  ...
+# Subtest: inventory verifies external bytes and each actual disk-byte reader result
+ok 137 - inventory verifies external bytes and each actual disk-byte reader result
+  ---
+  duration_ms: 0.8629
+  type: 'test'
+  ...
+# Subtest: inventory refuses changed packet bytes, duplicate role and secret paths
+ok 138 - inventory refuses changed packet bytes, duplicate role and secret paths
+  ---
+  duration_ms: 0.5647
+  type: 'test'
+  ...
+# Subtest: native sampler maps exact V5 handle/exit proof and preserves raw evidence
+ok 139 - native sampler maps exact V5 handle/exit proof and preserves raw evidence
+  ---
+  duration_ms: 0.879
+  type: 'test'
+  ...
+# Subtest: native sample rejects stale request, PID/token, weak exit proof and output
+ok 140 - native sample rejects stale request, PID/token, weak exit proof and output
+  ---
+  duration_ms: 0.9006
+  type: 'test'
+  ...
+# Subtest: launch registry requires suspended pre-resume capture and immutable unique membership
+ok 141 - launch registry requires suspended pre-resume capture and immutable unique membership
+  ---
+  duration_ms: 0.1948
+  type: 'test'
+  ...
+# Subtest: native containment maps sealed exact launch set and complete shutdown proof
+ok 142 - native containment maps sealed exact launch set and complete shutdown proof
+  ---
+  duration_ms: 0.5538
+  type: 'test'
+  ...
+# Subtest: native containment rejects incomplete, duplicate or drifted raw evidence
+ok 143 - native containment rejects incomplete, duplicate or drifted raw evidence
+  ---
+  duration_ms: 0.4934
+  type: 'test'
+  ...
+# Subtest: endpoint binary identity must bind to externally pinned inventory bytes
+ok 144 - endpoint binary identity must bind to externally pinned inventory bytes
+  ---
+  duration_ms: 0.7052
+  type: 'test'
+  ...
+# Subtest: endpoint replay is rejected independently of driver semantics
+ok 145 - endpoint replay is rejected independently of driver semantics
+  ---
+  duration_ms: 0.4467
+  type: 'test'
+  ...
+# Subtest: unregistered roots cannot reach the driver through the emitter directly
+ok 146 - unregistered roots cannot reach the driver through the emitter directly
+  ---
+  duration_ms: 1.2475
+  type: 'test'
+  ...
+# Subtest: SQL state reservation and release transitions lie inside emitted brackets
+ok 147 - SQL state reservation and release transitions lie inside emitted brackets
+  ---
+  duration_ms: 2.0507
+  type: 'test'
+  ...
+# Subtest: a failed connect retains its driver handle for explicit cleanup
+ok 148 - a failed connect retains its driver handle for explicit cleanup
+  ---
+  duration_ms: 0.3724
+  type: 'test'
+  ...
+# Subtest: native sampler rejects a registry from another scope or generation
+ok 149 - native sampler rejects a registry from another scope or generation
+  ---
+  duration_ms: 0.2221
+  type: 'test'
+  ...
+# Subtest: post-query clock failure retains partial executed job trace and unresolved markers
+ok 150 - post-query clock failure retains partial executed job trace and unresolved markers
+  ---
+  duration_ms: 2.8791
+  type: 'test'
+  ...
+# Subtest: pinned query specification descriptions have no execution capability
+ok 151 - pinned query specification descriptions have no execution capability
+  ---
+  duration_ms: 5.0723
+  type: 'test'
+  ...
+# Subtest: two-client setup guards verify exact effective settings and checksum
+ok 152 - two-client setup guards verify exact effective settings and checksum
+  ---
+  duration_ms: 0.5476
+  type: 'test'
+  ...
+# Subtest: normalized query results reject errors, extra/missing fields, wrong rows/checksum
+ok 153 - normalized query results reject errors, extra/missing fields, wrong rows/checksum
+  ---
+  duration_ms: 0.2144
+  type: 'test'
+  ...
+# Subtest: FIFO two-client dispatch and round-robin selection
+ok 154 - FIFO two-client dispatch and round-robin selection
+  ---
+  duration_ms: 2.3576
+  type: 'test'
+  ...
+# Subtest: idle client choices rotate instead of starving one connection at low load
+ok 155 - idle client choices rotate instead of starving one connection at low load
+  ---
+  duration_ms: 0.4246
+  type: 'test'
+  ...
+# Subtest: bounded queue admits two active plus128waiting; next root rejected and retained
+ok 156 - bounded queue admits two active plus128waiting; next root rejected and retained
+  ---
+  duration_ms: 2.283
+  type: 'test'
+  ...
+# Subtest: busy lease includes reservation/query/completion/release, excludes queued wait
+ok 157 - busy lease includes reservation/query/completion/release, excludes queued wait
+  ---
+  duration_ms: 0.7357
+  type: 'test'
+  ...
+# Subtest: timeouts remain immutable and do not release active or queued admitted work
+ok 158 - timeouts remain immutable and do not release active or queued admitted work
+  ---
+  duration_ms: 0.6635
+  type: 'test'
+  ...
+# Subtest: return-only response delay cannot hold a freed client
+ok 159 - return-only response delay cannot hold a freed client
+  ---
+  duration_ms: 0.4935
+  type: 'test'
+  ...
+# Subtest: client deadline equality wins; SQL errors are distinct and cannot retry
+ok 160 - client deadline equality wins; SQL errors are distinct and cannot retry
+  ---
+  duration_ms: 0.7015
+  type: 'test'
+  ...
+# Subtest: checksum failure closes admission but already admitted queue still drains
+ok 161 - checksum failure closes admission but already admitted queue still drains
+  ---
+  duration_ms: 0.5391
+  type: 'test'
+  ...
+# Subtest: transition widths over.25ms make evidence invalid, never silently tightened
+ok 162 - transition widths over.25ms make evidence invalid, never silently tightened
+  ---
+  duration_ms: 0.5874
+  type: 'test'
+  ...
+# Subtest: clock regression/nonfinite, physical mode and invalid plans refused
+ok 163 - clock regression/nonfinite, physical mode and invalid plans refused
+  ---
+  duration_ms: 0.5735
+  type: 'test'
+  ...
+# Subtest: offered plan identities/order and scheduled time cannot be forged
+ok 164 - offered plan identities/order and scheduled time cannot be forged
+  ---
+  duration_ms: 0.341
+  type: 'test'
+  ...
+# Subtest: expired scheduled root is retained as not_sent and invalidates collection
+ok 165 - expired scheduled root is retained as not_sent and invalidates collection
+  ---
+  duration_ms: 0.227
+  type: 'test'
+  ...
+# Subtest: response before query completion and duplicate observations rejected
+ok 166 - response before query completion and duplicate observations rejected
+  ---
+  duration_ms: 0.2877
+  type: 'test'
+  ...
+# Subtest: incomplete collection/drain cannot be verified valid
+ok 167 - incomplete collection/drain cannot be verified valid
+  ---
+  duration_ms: 0.2552
+  type: 'test'
+  ...
+# Subtest: missing/duplicate/relabelled lease and acquisition/client/clock drift rejected
+ok 168 - missing/duplicate/relabelled lease and acquisition/client/clock drift rejected
+  ---
+  duration_ms: 1.397
+  type: 'test'
+  ...
+# Subtest: forged client success, terminal chronology, timeout and active counters rejected
+ok 169 - forged client success, terminal chronology, timeout and active counters rejected
+  ---
+  duration_ms: 0.8993
+  type: 'test'
+  ...
+# Subtest: evidence does not allow overlapping same-client intervals or duplicate admission
+ok 170 - evidence does not allow overlapping same-client intervals or duplicate admission
+  ---
+  duration_ms: 0.5127
+  type: 'test'
+  ...
+# Subtest: outputs are detached, deterministic and never authorize fitting or physical work
+ok 171 - outputs are detached, deterministic and never authorize fitting or physical work
+  ---
+  duration_ms: 0.5508
+  type: 'test'
+  ...
+# Subtest: sparse setup cannot masquerade as two configured clients
+ok 172 - sparse setup cannot masquerade as two configured clients
+  ---
+  duration_ms: 0.1968
+  type: 'test'
+  ...
+# Subtest: saved evidence recomputes expired-schedule invalidity even if declared issues are removed
+ok 173 - saved evidence recomputes expired-schedule invalidity even if declared issues are removed
+  ---
+  duration_ms: 0.2041
+  type: 'test'
+  ...
+# Subtest: transition replay rejects wrong first-client and reversed FIFO evidence
+ok 174 - transition replay rejects wrong first-client and reversed FIFO evidence
+  ---
+  duration_ms: 0.58
+  type: 'test'
+  ...
+# Subtest: a fabricated rejection without saturation cannot verify valid
+ok 175 - a fabricated rejection without saturation cannot verify valid
+  ---
+  duration_ms: 0.6335
+  type: 'test'
+  ...
+# Subtest: missing/duplicate transition ordinals rejected
+ok 176 - missing/duplicate transition ordinals rejected
+  ---
+  duration_ms: 1.4652
+  type: 'test'
+  ...
+# Subtest: zero-width timestamp ties retain correct logical event order
+ok 177 - zero-width timestamp ties retain correct logical event order
+  ---
+  duration_ms: 0.2967
+  type: 'test'
+  ...
+# Subtest: replay refuses deferred dispatch past another client release
+ok 178 - replay refuses deferred dispatch past another client release
+  ---
+  duration_ms: 0.4351
+  type: 'test'
+  ...
+1..178
+# tests 178
+# suites 0
+# pass 178
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1524.5898

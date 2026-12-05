@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-28",
+  "runId": "stage8-20261128-232226",
+  "status": "inconclusive",
+  "acceptance": false,
+  "registrationAvailableMiB": 2193.94921875,
+  "headroomAbovePreCellMinimumMiB": 145.94921875,
+  "firstCell": {
+    "cellId": "single-fit",
+    "validity": {
+      "valid": false,
+      "reasons": [
+        "At least 2048 MiB available memory required"
+      ]
+    },
+    "notExecuted": true
+  },
+  "fittingProfiles": 0,
+  "heldoutCells": 0,
+  "saturationCells": 0,
+  "postgres": "startup and clean shutdown confirmed from owned server.log; no listener on55469 observed",
+  "protocolChanged": false,
+  "retryStarted": false,
+  "productionCalibrated": false,
+  "explanation": "Initial registration passed2048MiB; post-PostgreSQL pre-cell check failed2048MiB before any fitting requests.1536MiB applies during measurement, not before cell startup. Actual failing pre-cell free RAM not saved, so its exact value cannot be reconstructed."
+}

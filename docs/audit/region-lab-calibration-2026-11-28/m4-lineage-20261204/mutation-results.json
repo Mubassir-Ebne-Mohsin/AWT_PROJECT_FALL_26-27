@@ -1,0 +1,151 @@
+{
+  "scope": "Source-only synthetic byte-lineage and residual validator; not fitting or empirical evidence",
+  "tests": 25,
+  "actualSourceMutationsCaught": 18,
+  "sourceSha256": "6a6ca519105a99c9251308d6b28f7550793913bbe18fbf9d2bd2950931d0298a",
+  "testSha256": "d49a75a26313b50e3a790c30b3a90e3b4884b3326063dd8fe091a581e4b7f6fe",
+  "results": [
+    {
+      "name": "baseline",
+      "sourceSha256": "6a6ca519105a99c9251308d6b28f7550793913bbe18fbf9d2bd2950931d0298a",
+      "exitCode": 0,
+      "tests": 25,
+      "failedAssertions": 0
+    },
+    {
+      "name": "skip-byte-hash",
+      "sourceSha256": "315806d892d0887343713e7cc517a84e7d138ab20a1372cdc49c0f7fc1ae6cac",
+      "exitCode": 1,
+      "tests": 25,
+      "failedAssertions": 1
+    },
+    {
+      "name": "allow-exposed-identities",
+      "sourceSha256": "c3ad2c68283295b9e6c7c54c3b6cb743b4ec51791ebb5a8626024ff3fab0ee9e",
+      "exitCode": 1,
+      "tests": 25,
+      "failedAssertions": 1
+    },
+    {
+      "name": "allow-exposed-artifacts",
+      "sourceSha256": "dec234ccdcd58cfb50e2834a409a008592a2ec5ffb7f73b717b2b36b70c12138",
+      "exitCode": 1,
+      "tests": 25,
+      "failedAssertions": 1
+    },
+    {
+      "name": "allow-diagnostic-registration",
+      "sourceSha256": "3d8ca56450c908e81b1957f004f83816d21726bc4f4e648601e5560de1cc9ce8",
+      "exitCode": 1,
+      "tests": 25,
+      "failedAssertions": 1
+    },
+    {
+      "name": "ignore-artifact-context",
+      "sourceSha256": "924bd0b73a146d4698ccb8f6e5e909aaef4e2c129ba077773f695592f34453f5",
+      "exitCode": 1,
+      "tests": 25,
+      "failedAssertions": 1
+    },
+    {
+      "name": "ignore-root-identity",
+      "sourceSha256": "d3b78e07ed22f25e1b6c77a4ce35919b065ba2e7847b291b6feab4648da0b204",
+      "exitCode": 1,
+      "tests": 25,
+      "failedAssertions": 1
+    },
+    {
+      "name": "allow-foreign-clocks",
+      "sourceSha256": "fbc7aa6d8ddc0fac3e95ee2cfdf490075ffcd0d2c3f0d3b7dcb4138afb84ecf7",
+      "exitCode": 1,
+      "tests": 25,
+      "failedAssertions": 1
+    },
+    {
+      "name": "allow-span-root-relabel",
+      "sourceSha256": "af835020a392c23303b8bd453b0aea767885470085c6c8d188f131f2a9fab38f",
+      "exitCode": 1,
+      "tests": 25,
+      "failedAssertions": 1
+    },
+    {
+      "name": "subtract-processing-not-server",
+      "sourceSha256": "9b69d69d444ffa8b40f7fe3c6657589e9296d736f04c18925459ee6e040be37e",
+      "exitCode": 1,
+      "tests": 25,
+      "failedAssertions": 3
+    },
+    {
+      "name": "add-overhead-again",
+      "sourceSha256": "5fc7bb9294f45b49e837a23ac2c8224021450dae755a8bad127073db3094560a",
+      "exitCode": 1,
+      "tests": 25,
+      "failedAssertions": 4
+    },
+    {
+      "name": "drop-timeout-spans",
+      "sourceSha256": "4381dc5b6173f8f67d2e3664206217c91fe73aefaaa18eaa585668011a469480",
+      "exitCode": 1,
+      "tests": 25,
+      "failedAssertions": 1
+    },
+    {
+      "name": "expose-favorable-survivors",
+      "sourceSha256": "343e9bf9ec2fc8e3a56e2b49bde341ec53b56637aaca0a471e4eaa17ba290b19",
+      "exitCode": 1,
+      "tests": 25,
+      "failedAssertions": 1
+    },
+    {
+      "name": "allow-foreground-tail",
+      "sourceSha256": "2c0815f4720b3f31c6a9ebc3c74d375fab203fc06300036e20eff0c51ec49d62",
+      "exitCode": 1,
+      "tests": 25,
+      "failedAssertions": 1
+    },
+    {
+      "name": "accept-overlapping-slots",
+      "sourceSha256": "3fd8a6135255d15ea403db8360e0257c01b10a93e2a64a502f8c31e628b496cf",
+      "exitCode": 1,
+      "tests": 25,
+      "failedAssertions": 1
+    },
+    {
+      "name": "skip-sample-coverage",
+      "sourceSha256": "b077f99d45adfc1237595e567b871a6b2295b8a60f38a1598b48b736063d0f17",
+      "exitCode": 1,
+      "tests": 25,
+      "failedAssertions": 1
+    },
+    {
+      "name": "allow-zero-unresolved-channel",
+      "sourceSha256": "5702470a78620ede084670f7e444fc01ba2714d2b187352a31d922869ec9d81a",
+      "exitCode": 1,
+      "tests": 25,
+      "failedAssertions": 1
+    },
+    {
+      "name": "activate-unapproved-fitting",
+      "sourceSha256": "9b8235c4fc0d23af6944e7c0affb7bc4e0b814fa3c5f54a68b5e145ee5e2970a",
+      "exitCode": 1,
+      "tests": 25,
+      "failedAssertions": 1
+    },
+    {
+      "name": "allow-postgres-worker-substitution",
+      "sourceSha256": "075b11fc5d6c80f8f4a2afcdf9681139ebd628567a23d7e2efc87c2c958bd6c8",
+      "exitCode": 1,
+      "tests": 25,
+      "failedAssertions": 1
+    },
+    {
+      "name": "restored",
+      "sourceSha256": "6a6ca519105a99c9251308d6b28f7550793913bbe18fbf9d2bd2950931d0298a",
+      "exitCode": 0,
+      "tests": 25,
+      "failedAssertions": 0
+    }
+  ],
+  "nativeExecuted": false,
+  "stage8Complete": false
+}

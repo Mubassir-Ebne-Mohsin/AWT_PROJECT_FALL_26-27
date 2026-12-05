@@ -1,0 +1,75 @@
+{
+  "kind": "timing-r2-stage-b-v7-diag-part-a-contract-verification",
+  "generatedAt": "2026-12-02T15:45:27.581Z",
+  "scope": "Source-only verification of Part A telemetry-only bounded Phase-1 diagnostic contract, schema, non-speculative outcome taxonomy, proposed non-executable packet, and full V7 preservation. Zero Part B 50ms drain, zero pinned edits, zero rebuild, zero native execution, zero receipt activation/reset.",
+  "partBDrainIncluded": false,
+  "rebuildExecuted": false,
+  "nativeCodeExecuted": false,
+  "stage8Complete": false,
+  "latestFullReportedSimulatorAccuracy": "29 passed, 9 failed, 4 inconclusive of 42",
+  "scriptFile": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-diag-part-a-contract-20261202/verify-diag-part-a-contract.mjs",
+  "scriptSha256": "8d4822ae7c400e9bd5db27bc22399374b50c3954d062bd1e6222cfa7b98b5010",
+  "contractAudit": {
+    "packetFile": "calibration/region-lab/timing-feasibility-r2-stage-b-v7-diag-part-a.proposed.json",
+    "packetSha256": "848a5f1f2e3b34492c38aa79a23c88fb4df1c5ff67a5f598300f833c7d1c9a2b",
+    "contractChecksPassed": true,
+    "outcomeTaxonomyProbesPassed": "8/8",
+    "inventedWin32ErrorZeroRejected": true,
+    "distinctDiagnosticReceiptAbsent": true,
+    "exclusiveDiagnosticRunDirAbsent": true,
+    "probeResults": [
+      {
+        "expected": "H1_COMPATIBLE_ROOT_ONLY_SNAPSHOT",
+        "actual": "H1_COMPATIBLE_ROOT_ONLY_SNAPSHOT",
+        "passed": true
+      },
+      {
+        "expected": "H2_NON_ROOT_PROCESS_OBSERVED",
+        "actual": "H2_NON_ROOT_PROCESS_OBSERVED",
+        "passed": true
+      },
+      {
+        "expected": "H3_JOB_QUERY_FAILED_OBSERVED",
+        "actual": "H3_JOB_QUERY_FAILED_OBSERVED",
+        "passed": true
+      },
+      {
+        "expected": "OTHER_NON_AFFIRMATIVE_INITIAL_VERIFY",
+        "actual": "OTHER_NON_AFFIRMATIVE_INITIAL_VERIFY",
+        "passed": true
+      },
+      {
+        "expected": "PRE_CLEANUP_OR_INVALID_SAMPLE_BEFORE_VERIFY",
+        "actual": "PRE_CLEANUP_OR_INVALID_SAMPLE_BEFORE_VERIFY",
+        "passed": true
+      },
+      {
+        "expected": "HOST_POWER_OVERLAP_OR_WATCHDOG_STOP",
+        "actual": "HOST_POWER_OVERLAP_OR_WATCHDOG_STOP",
+        "passed": true
+      },
+      {
+        "expected": "INVALID_OR_INCOMPLETE_DIAGNOSTIC",
+        "actual": "INVALID_OR_INCOMPLETE_DIAGNOSTIC",
+        "passed": true
+      },
+      {
+        "expected": "INCONCLUSIVE_NO_RECURRENCE_IN_30_SAMPLES",
+        "actual": "INCONCLUSIVE_NO_RECURRENCE_IN_30_SAMPLES",
+        "passed": true
+      }
+    ]
+  },
+  "preservationAudit": {
+    "v7SourcePinsMatched": "33/33",
+    "v7LocalImportClosureCount": 28,
+    "v7MissingLocalImports": 0,
+    "reusedFrozenV7BinariesIntact": "2/2",
+    "savedV7RunAndLauncherFilesIntact": "13/13",
+    "v7ActivatedReceiptIntact": true,
+    "r2ConsumptionLedgerAbsent": true,
+    "consumedScreen1ManifestIntact": "13/13",
+    "frozenV4PinsIntact": "44/44"
+  },
+  "overallVerificationPassed": true
+}

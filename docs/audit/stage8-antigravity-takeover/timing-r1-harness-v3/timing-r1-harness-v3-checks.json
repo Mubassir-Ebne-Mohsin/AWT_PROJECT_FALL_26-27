@@ -1,0 +1,203 @@
+{
+  "kind": "timing-r1-full-harness-v3-synthetic-engineering",
+  "generatedAt": "2026-11-29T19:24:20.814Z",
+  "proposalSha256": "d8f0cd263d6790a2b78642bd617dabaa3f752fefb2510a8427cf175a40088d0a",
+  "containmentProposal": {
+    "file": "calibration/region-lab/timing-feasibility-r1-win32-containment.proposed.json",
+    "sha256": "7126a0ada0e10421a71fb79f0f721dc0aea59d7ce4d76f39c3c86adea0a9b739",
+    "status": "proposed-not-approved-not-executable"
+  },
+  "authorization": {
+    "engineering": true,
+    "measurementExecution": "deferred_pending_separate_authorization",
+    "attemptsAuthorized": 0,
+    "attemptConsumed": false
+  },
+  "suite": {
+    "files": [
+      "calibration/region-lab/test/timing-r1-core.test.mjs",
+      "calibration/region-lab/test/timing-r1-host-sampler.test.mjs",
+      "calibration/region-lab/test/timing-r1-harness.test.mjs",
+      "calibration/region-lab/test/timing-r1-harness-v2.test.mjs",
+      "calibration/region-lab/test/timing-r1-harness-v3.test.mjs"
+    ],
+    "exitCode": 0,
+    "expectedTotal": 96,
+    "tests": 96,
+    "pass": 96,
+    "fail": 0,
+    "breakdown": {
+      "core": 16,
+      "sampler": 18,
+      "v1Preserved": 18,
+      "v2Preserved": 20,
+      "v3New": 24
+    }
+  },
+  "faults": [
+    {
+      "name": "worker cleanup deadline reset-at-receipt fault",
+      "file": "calibration/region-lab/lib/timing-r1-workers-v3.mjs",
+      "pattern": "2. Codex V2 counterexample rejection",
+      "status": 1,
+      "caught": true,
+      "output": "✖ 2. Codex V2 counterexample rejection: delayed close RPC preserves exact immutable cutoff 5000 (not 5500) (3.4594ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 122.1617\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-harness-v3.test.mjs:466:1\n✖ 2. Codex V2 counterexample rejection: delayed close RPC preserves exact immutable cutoff 5000 (not 5500) (3.4594ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  5500 !== 5000\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-harness-v3.test.mjs:492:9)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 5500,\n    expected: 5000,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "after-cutoff close RPC still invokes sampler.close",
+      "file": "calibration/region-lab/lib/timing-r1-workers-v3.mjs",
+      "pattern": "3. after-cutoff close RPC delivery",
+      "status": 1,
+      "caught": true,
+      "output": "✖ 3. after-cutoff close RPC delivery rejects BEFORE calling sampler.close or any kill/verify action (3.2821ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 114.6948\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-harness-v3.test.mjs:498:1\n✖ 3. after-cutoff close RPC delivery rejects BEFORE calling sampler.close or any kill/verify action (3.2821ms)\n  AssertionError [ERR_ASSERTION]: sampler.close must NOT run at deliveryAt=5000\n  \n  true !== false\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-harness-v3.test.mjs:524:10)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: true,\n    expected: false,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "changed-origin far-future cutoff cap removed",
+      "file": "calibration/region-lab/lib/timing-r1-workers-v3.mjs",
+      "pattern": "4. changed-origin close RPC",
+      "status": 1,
+      "caught": true,
+      "output": "✖ 4. changed-origin close RPC translates absolute cutoff accurately and caps far-future corruption (5.0479ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 112.0918\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-harness-v3.test.mjs:535:1\n✖ 4. changed-origin close RPC translates absolute cutoff accurately and caps far-future corruption (5.0479ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  61000 !== 6000\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-harness-v3.test.mjs:580:9)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 61000,\n    expected: 6000,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "post-spawn-only containment backend accepted instead of requiring preExecutionBound",
+      "file": "calibration/region-lab/lib/timing-r1-native-v3.mjs",
+      "pattern": "6. atomic pre-execution containment",
+      "status": 1,
+      "caught": true,
+      "output": "✖ 6. atomic pre-execution containment rejects post-spawn-only providers and rolls back launch/assign failures with zero leak (4.3137ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 108.0268\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-harness-v3.test.mjs:607:1\n✖ 6. atomic pre-execution containment rejects post-spawn-only providers and rolls back launch/assign failures with zero leak (4.3137ms)\n  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /TIMING_R1_PRE_EXECUTION_CONTAINMENT_REQUIRED/. Input:\n  \n  'Error: TIMING_R1_CONTAINED_LAUNCH_ROLLBACK:should never run'\n  \n      at async TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-harness-v3.test.mjs:618:2)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: Error: TIMING_R1_CONTAINED_LAUNCH_ROLLBACK:should never run\n        at createOwnedChildScopeV3 (<in-memory-mutant>:522:10)\n        at async waitForActual (node:assert:646:5)\n        at async strict.rejects (node:assert:769:25)\n        at async TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-harness-v3.test.mjs:618:2)\n        at async Test.run (node:internal/test_runner/test:1125:7)\n        at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3),\n    expected: /TIMING_R1_PRE_EXECUTION_CONTAINMENT_REQUIRED/,\n    operator: 'rejects',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "parent coordinator ignores closing flag and allows late container registration",
+      "file": "calibration/region-lab/lib/timing-r1-native-v3.mjs",
+      "pattern": "7. real MessageChannel ParentContainmentCoordinatorV3",
+      "status": 1,
+      "caught": true,
+      "output": "✖ 7. real MessageChannel ParentContainmentCoordinatorV3 <-> WorkerContainmentBridgeV3 survives forced worker termination and obeys shared cutoff (8.8248ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 115.1547\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-harness-v3.test.mjs:647:1\n✖ 7. real MessageChannel ParentContainmentCoordinatorV3 <-> WorkerContainmentBridgeV3 survives forced worker termination and obeys shared cutoff (8.8248ms)\n  AssertionError [ERR_ASSERTION]: Missing expected rejection.\n      at async TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-harness-v3.test.mjs:704:3)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: /TIMING_R1_CONTAINED_LAUNCH_ROLLBACK/,\n    operator: 'rejects',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "parent coordinator executes kill/verify after expired cutoff",
+      "file": "calibration/region-lab/lib/timing-r1-native-v3.mjs",
+      "pattern": "7. real MessageChannel ParentContainmentCoordinatorV3",
+      "status": 1,
+      "caught": true,
+      "output": "✖ 7. real MessageChannel ParentContainmentCoordinatorV3 <-> WorkerContainmentBridgeV3 survives forced worker termination and obeys shared cutoff (10.7042ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 124.9046\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-harness-v3.test.mjs:647:1\n✖ 7. real MessageChannel ParentContainmentCoordinatorV3 <-> WorkerContainmentBridgeV3 survives forced worker termination and obeys shared cutoff (10.7042ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-harness-v3.test.mjs:728:10)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "default proof manufactures exited:true without containment",
+      "file": "calibration/region-lab/lib/timing-r1-native-v3.mjs",
+      "pattern": "8. counterexample 1 rejection",
+      "status": 1,
+      "caught": true,
+      "output": "✖ 8. counterexample 1 rejection: default native proof path fails closed when root closes with live descendant (4.9584ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 115.3788\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-harness-v3.test.mjs:735:1\n✖ 8. counterexample 1 rejection: default native proof path fails closed when root closes with live descendant (4.9584ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  true !== false\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-harness-v3.test.mjs:754:9)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: true,\n    expected: false,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "error event falsely marks rootClosed and rootExited",
+      "file": "calibration/region-lab/lib/timing-r1-native-v3.mjs",
+      "pattern": "9. counterexample 2 rejection",
+      "status": 1,
+      "caught": true,
+      "output": "✖ 9. counterexample 2 rejection: error event alone never infers root exit (4.2106ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 112.9088\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-harness-v3.test.mjs:761:1\n✖ 9. counterexample 2 rejection: error event alone never infers root exit (4.2106ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  true !== false\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-harness-v3.test.mjs:779:9)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: true,\n    expected: false,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "resource worker omits periodic worker-owned tick arming",
+      "file": "calibration/region-lab/lib/timing-r1-workers-v3.mjs",
+      "pattern": "11. worker-owned common monitoring",
+      "status": 1,
+      "caught": true,
+      "output": "✖ 11. worker-owned common monitoring runs across baseline/monitoring/messaging with zero parent sample RPCs (98.1274ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 209.475\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-harness-v3.test.mjs:828:1\n✖ 11. worker-owned common monitoring runs across baseline/monitoring/messaging with zero parent sample RPCs (98.1274ms)\n  AssertionError [ERR_ASSERTION]: baseline: [\"common: missing planned tick\",\"common: final delivery freshness gap\",\"common: final capture freshness gap\"]\n  \n  false !== true\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-harness-v3.test.mjs:852:10)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "validator omits delivery capture-age freshness check",
+      "file": "calibration/region-lab/lib/timing-r1-collector-v3.mjs",
+      "pattern": "12. counterexample 3 rejection",
+      "status": 1,
+      "caught": true,
+      "output": "✖ 12. counterexample 3 rejection: stale/delayed resource delivery with equal origins fails validation (172.8879ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 282.5755\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-harness-v3.test.mjs:867:1\n✖ 12. counterexample 3 rejection: stale/delayed resource delivery with equal origins fails validation (172.8879ms)\n  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n  \n    assert.ok(staleRes.resourceReasons.includes('common: stale memory at delivery'))\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-harness-v3.test.mjs:896:9)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: '==',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "validator omits timer-chain arm/callback validation",
+      "file": "calibration/region-lab/lib/timing-r1-collector-v3.mjs",
+      "pattern": "15. counterexample 4 rejection",
+      "status": 1,
+      "caught": true,
+      "output": "✖ 15. counterexample 4 rejection & complete timer-chain lineage + whole-record budget validation (422.3171ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 530.7745\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-harness-v3.test.mjs:966:1\n✖ 15. counterexample 4 rejection & complete timer-chain lineage + whole-record budget validation (422.3171ms)\n  AssertionError [ERR_ASSERTION]: [\"expiry trace: missing timer arm\",\"timer ledger count mismatch\"]\n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-harness-v3.test.mjs:994:9)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: '==',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "campaign drops authoritativeState on post-ledger exception",
+      "file": "calibration/region-lab/lib/timing-r1-campaign-v3.mjs",
+      "pattern": "24. authoritative post-ledger exception state",
+      "status": 1,
+      "caught": true,
+      "output": "✖ 24. authoritative post-ledger exception state preserves partial evidence and reports started/attemptConsumed (73.0504ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 176.6338\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-harness-v3.test.mjs:1317:1\n✖ 24. authoritative post-ledger exception state preserves partial evidence and reports started/attemptConsumed (73.0504ms)\n  AssertionError [ERR_ASSERTION]: expected authoritativeState on post-ledger error\n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-harness-v3.test.mjs:1348:10)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: true,\n    operator: '==',\n    diff: 'simple'\n  }\n"
+    }
+  ],
+  "checks": [
+    {
+      "file": "calibration/region-lab/lib/timing-r1-native-v3.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    },
+    {
+      "file": "calibration/region-lab/lib/timing-r1-workers-v3.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    },
+    {
+      "file": "calibration/region-lab/lib/timing-r1-resource-worker-v3.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    },
+    {
+      "file": "calibration/region-lab/lib/timing-r1-echo-worker-v3.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    },
+    {
+      "file": "calibration/region-lab/lib/timing-r1-collector-v3.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    },
+    {
+      "file": "calibration/region-lab/lib/timing-r1-campaign-v3.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    },
+    {
+      "file": "calibration/region-lab/timing-feasibility-v3.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    },
+    {
+      "file": "calibration/region-lab/test/timing-r1-harness-v3.test.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    }
+  ],
+  "preservation": {
+    "registeredDiagnosticSourcesVerified": 10,
+    "savedMeasuredArtifactsVerified": 22,
+    "priorCandidateFilesVerified": 19,
+    "v1CandidateFilesVerified": 9,
+    "v1AuditSha256Verified": "91decaaeff3531d8696ce867019931aef7ff9bbbd68e6a48c314f30b4a25b7aa",
+    "v2CandidateFilesVerified": 9,
+    "v2AuditSha256Verified": "bffb545e063d6c1ef48272bc4241e2e744ba468ab293de8d2960f7f86ecaff19"
+  },
+  "candidateHashes": {
+    "calibration/region-lab/lib/timing-r1-native-v3.mjs": "3747023c659f5b2255afc434aee19fd6be93c156f34d9383ace79213cf1c6c1a",
+    "calibration/region-lab/lib/timing-r1-workers-v3.mjs": "a2d7729385e217c1566195ede9de8117f2cbec952ec656896146a7fc6a7a2429",
+    "calibration/region-lab/lib/timing-r1-resource-worker-v3.mjs": "035c8b2bad8d1d6b1adcceb492f97295b830831413060ec1f08d13fb487721d5",
+    "calibration/region-lab/lib/timing-r1-echo-worker-v3.mjs": "bb3dfce920d779c08509c91ab2bd53d661505149cab77e97fe43cd74510dc48c",
+    "calibration/region-lab/lib/timing-r1-collector-v3.mjs": "a9937a6046a3949cd2317470ec46a03b6d0fbfa50afd38371b87bf9ced275ff4",
+    "calibration/region-lab/lib/timing-r1-campaign-v3.mjs": "6b64488bd3a9b3198f757cf30e5525a34906c36f890c9f2f0ab991ae26d656e2",
+    "calibration/region-lab/timing-feasibility-v3.mjs": "14b731f36f042930fb70634d25b68e2660654e070c1f8e78ab4d5436144917b9",
+    "calibration/region-lab/test/timing-r1-harness-v3.test.mjs": "64dc1c2ade4fbbbee47e322e50622b4aa0326c2c1b6f5cd13e88e5909e5fd61c",
+    "docs/audit/stage8-antigravity-takeover/timing-r1-harness-v3/run-timing-r1-harness-v3-checks.cjs": "3fc97949e16dcd81aacf1e57c37df9c40178400bed90f33a2a991b1e16d8cd23",
+    "calibration/region-lab/timing-feasibility-r1-win32-containment.proposed.json": "7126a0ada0e10421a71fb79f0f721dc0aea59d7ce4d76f39c3c86adea0a9b739"
+  },
+  "nativeOsContainmentPhysicallyTested": false,
+  "physicalProbeExecuted": false,
+  "acceptance": false,
+  "productionCalibrated": false,
+  "stage8Complete": false
+}

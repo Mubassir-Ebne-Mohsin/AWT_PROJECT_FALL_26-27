@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-01",
+  "kind": "saved-evidence-only-postgres-diagnostic-audit",
+  "status": "prospective_scope_draft_not_approved_not_executable",
+  "executable": false,
+  "authorizesEngineeringChanges": false,
+  "authorizesMeasurement": false,
+  "savedRun": "pg-stability-20261129-ready",
+  "manifestFilesVerified": 22,
+  "registeredSourcesVerified": 10,
+  "recomputed": {
+    "scheduledClients": 605,
+    "queries": 605,
+    "successfulClients": 605,
+    "earlySends": 49,
+    "actuallyUnsent": 0,
+    "dispatchP99Ms": 14.786728581842908,
+    "dispatchMaxMs": 15.453041835022304,
+    "acquisitionTimestampMismatches": 605,
+    "missingOrDuplicateAcquireJoins": 0,
+    "distinctCompletionObservations": 605
+  },
+  "consumedAttempt": {
+    "authoritativeLedger": {
+      "runId": "pg-stability-20261129-ready",
+      "proposalSha256": "1cec056df593e8dbd200391251bb274abb4e9f195ea59055ba815c1c0496974d",
+      "registrationSha256": "aac46a070c3975373cd6ef1e7be0924fa05a8e757590e93526fd79c9616be9ad"
+    },
+    "receiptStillSaysAttemptConsumed": false,
+    "receiptIsNotFreshAuthorization": true
+  },
+  "inspectedHashes": {
+    "calibration/region-lab/lib/collector.mjs": "b04b38ed9542daf4f3fff7e9e53dc3cfc937bc9a71002b7cdc67e627f6379d82",
+    "calibration/region-lab/lib/pg-stability-campaign.mjs": "36378fe63500a2eed961299baf415ecc6af8ccc69a944bb6a157ad1cc2ea5038",
+    "calibration/region-lab/lib/pg-stability-collector.mjs": "bf7e81396f46d16db208877832904a0245e830b02a9782d5880aed21d363408e",
+    "calibration/region-lab/lib/pg-stability-core.mjs": "ac7cf038047a38bfd577bfbd2cca3efeef814defb40b83dff39e553d2334921d",
+    "calibration/region-lab/lib/pg-stability-native.mjs": "3e2cfb1b65e0adaf4025e66ecfa490c0e154ea6b16bfb8031f480bc3e0ec07ae",
+    "calibration/region-lab/lib/pg-stability-pool.mjs": "7329a812534999e361a6e5e87d7651f389ce5f54e13393b9989120de085cb528",
+    "calibration/region-lab/lib/pg-stability-worker.mjs": "abcf7a55822c464b5845aa74303f2f465c2097b58e99b0386a9aba9e5ff69490",
+    "calibration/region-lab/lib/protocol.mjs": "d452e2ad865b7146d396dd8471bfcf9bd103359efbec8ddf517e5d0bde8c24d9",
+    "calibration/region-lab/postgres-stability-r1.proposed.json": "1cec056df593e8dbd200391251bb274abb4e9f195ea59055ba815c1c0496974d",
+    "calibration/region-lab/postgres-stability.mjs": "6d1cd042af1d5587b1dd5678c24c0ba2cedcf375225910c56a07838652a156e4",
+    "calibration/region-lab/lib/pg-stability-correction-v2-collector.mjs": "bc47525408f6e2d8a89aae4ae6840b0c0a9c9b697f54383721439d94cbe1b795",
+    "calibration/region-lab/lib/pg-stability-correction-pool.mjs": "f9ab762b3cf10177e69909265674cbf12f7de7108cebf68ff45d1d6b137a3a76",
+    "calibration/region-lab/test/pg-stability-correction-v2.test.mjs": "598688156c4c4b2eb130cc32513377d4ab5712bd1a3a5bd818e5291104757b31",
+    "docs/audit/region-lab-calibration-2026-11-28/pg-stability-correction-v2-checks.json": "1baf3e33ea252f94cb00223738c7c0bcf3257d45bcebd40b58b22152a37caed0",
+    "calibration/region-lab/pg-stability-runs/postgres-stability-r1-attempt-consumed.json": "702ac0f06932726801c440bcb937de83aa3f35d672f358d7e3ff5e0c2bef9a1c",
+    "calibration/region-lab/approval.postgres-stability-r1.json": "880b73031e2c9e824c65ab762082e98480da16efc601941bdfd88a92d021951e"
+  },
+  "originalMatrix": {
+    "cells": 18,
+    "rps": [
+      40,
+      80,
+      220
+    ],
+    "seeds": [
+      6011,
+      6029,
+      6047
+    ],
+    "warmupMs": 5000,
+    "durationMs": 10000,
+    "drainMs": 3000,
+    "betweenCellsCooldownMs": 5000,
+    "estimatedScheduledMs": 409000
+  },
+  "candidateState": {
+    "collectorPhysicalExecutionRefused": true,
+    "physicalWorkerStillImportsOriginalPool": true,
+    "syntheticEvidenceDoesNotProveHostTiming": true
+  },
+  "prospectiveScope": {
+    "newVersionRequired": true,
+    "freshSeedsAndExactOrder": "Must be declared prospectively in a new packet; not selected or authorized here",
+    "unchangedMatrixShape": "2 fixed queries x3 rates x3 repetitions =18 cells",
+    "unchangedDiagnosticAndAcceptanceGates": true,
+    "oldDataRefit": false,
+    "separation": {
+      "diagnostic": "Exploratory timing representability only; no automatic fitting/profile promotion",
+      "fitting": "Separately approved future dataset/method after diagnostic review",
+      "heldout": "Fresh disjoint data, unseen during fitting/tuning and collected after model freeze under its own approved acceptance protocol"
+    }
+  },
+  "checklist": [
+    "Pass reviewed timing-r1 nine-cell screen before database measurements",
+    "New prospective corrected PG packet and authoritative fresh-attempt semantics",
+    "Single-observation acquisition/completion lineage; bounded timer rearming/settlement cancellation",
+    "Keep per-clock intervals separate; explicit valid mapping required for any cross-clock subtraction",
+    "Bound worker/pool/owned-cluster teardown by one immutable deadline; no unbounded terminate await",
+    "Wire corrected instrumentation into a new worker/campaign candidate; prewarm two distinct clients",
+    "Verify chronological query cohorts, connection handoff bounds, dependence/contrast statistics and minimum sample requirements",
+    "Run meaningful synthetic faults and scoped validation; freeze source/runtime/provenance",
+    "Obtain separate exact measurement approval before fresh eighteen-cell diagnostic"
+  ],
+  "limits": {
+    "noPostgresStarted": true,
+    "noSqlExecuted": true,
+    "noNativePreflightOrCampaign": true,
+    "noImplementationEdits": true,
+    "stage8Complete": false
+  }
+}

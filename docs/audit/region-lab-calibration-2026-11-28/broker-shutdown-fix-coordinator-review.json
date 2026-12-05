@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-30",
+  "kind": "codex-final-narrow-broker-shutdown-review",
+  "packet": "calibration/region-lab/timing-feasibility-r1-win32-containment-v4.proposed.json",
+  "packetSha256": "4f616fd84766adb18c6b7aae824532f2430fe5c84d1249e279b082641a011bf3",
+  "decision": "recommend_exact_owner_approval_for_v4_compilation_and_isolated_native_tests_only",
+  "approvalGranted": false,
+  "submittedHashesVerified": 3,
+  "independentSyntheticReplay": {
+    "status": 0,
+    "tests": 18,
+    "pass": 18,
+    "fail": 0,
+    "output": "TAP version 13\n# Subtest: 1. V4 proposal contract, V3 receipt rejection, and uncompiled binary fail-closed guard\nok 1 - 1. V4 proposal contract, V3 receipt rejection, and uncompiled binary fail-closed guard\n  ---\n  duration_ms: 5.3244\n  type: 'test'\n  ...\n# Subtest: 2. Finding 1: delayed onPreResume executes strictly before resume; zero child code runs prior to resume\nok 2 - 2. Finding 1: delayed onPreResume executes strictly before resume; zero child code runs prior to resume\n  ---\n  duration_ms: 39.4286\n  type: 'test'\n  ...\n# Subtest: 3. Finding 1: rejected onPreResume rolls back suspended child with zero resume calls and zero child execution\nok 3 - 3. Finding 1: rejected onPreResume rolls back suspended child with zero resume calls and zero child execution\n  ---\n  duration_ms: 2.5375\n  type: 'test'\n  ...\n# Subtest: 4. Finding 1: non-suspended broker launch reply fails closed before onPreResume and never calls resume\nok 4 - 4. Finding 1: non-suspended broker launch reply fails closed before onPreResume and never calls resume\n  ---\n  duration_ms: 1.249\n  type: 'test'\n  ...\n# Subtest: 5. Finding 1: cutoff expiring during delayed onPreResume aborts before resume and preserves unresolved ownership\nok 5 - 5. Finding 1: cutoff expiring during delayed onPreResume aborts before resume and preserves unresolved ownership\n  ---\n  duration_ms: 2.4613\n  type: 'test'\n  ...\n# Subtest: 6. Finding 2: failed terminate NEVER reports rolledBack:true and preserves unresolved ownership\nok 6 - 6. Finding 2: failed terminate NEVER reports rolledBack:true and preserves unresolved ownership\n  ---\n  duration_ms: 1.7611\n  type: 'test'\n  ...\n# Subtest: 7. Finding 2: negative/missing exit proof variants NEVER report rolledBack:true (Codex Counterexample \\#2)\nok 7 - 7. Finding 2: negative/missing exit proof variants NEVER report rolledBack:true (Codex Counterexample \\#2)\n  ---\n  duration_ms: 2.6755\n  type: 'test'\n  ...\n# Subtest: 8. Finding 2: thrown terminate RPC and thrown verify RPC independently report rolledBack:false and preserve unresolved ownership\nok 8 - 8. Finding 2: thrown terminate RPC and thrown verify RPC independently report rolledBack:false and preserve unresolved ownership\n  ---\n  duration_ms: 2.1846\n  type: 'test'\n  ...\n# Subtest: 9. Finding 2: failed launch only reports rolledBack:true when broker proves verified exit with empty remainingPids\nok 9 - 9. Finding 2: failed launch only reports rolledBack:true when broker proves verified exit with empty remainingPids\n  ---\n  duration_ms: 0.9833\n  type: 'test'\n  ...\n# Subtest: 10. Finding 3: near-cutoff terminate/verify clamp RPC timeout to remaining budget and reject late proof as invalid\nok 10 - 10. Finding 3: near-cutoff terminate/verify clamp RPC timeout to remaining budget and reject late proof as invalid\n  ---\n  duration_ms: 0.9789\n  type: 'test'\n  ...\n# Subtest: 11. Finding 3: multi-job cleanup under shared deadline refuses subsequent job with zero RPCs once budget expires\nok 11 - 11. Finding 3: multi-job cleanup under shared deadline refuses subsequent job with zero RPCs once budget expires\n  ---\n  duration_ms: 0.7998\n  type: 'test'\n  ...\n# Subtest: 12. Finding 3: slow-exit shutdown shares ONE deadline across RPC and exit wait (never 2x timeoutMs)\nok 12 - 12. Finding 3: slow-exit shutdown shares ONE deadline across RPC and exit wait (never 2x timeoutMs)\n  ---\n  duration_ms: 6.0515\n  type: 'test'\n  ...\n# Subtest: 13. Finding 4: fragmented chunks, split multibyte UTF-8, exact 4096B pass, and 4097B UTF-8 reject\nok 13 - 13. Finding 4: fragmented chunks, split multibyte UTF-8, exact 4096B pass, and 4097B UTF-8 reject\n  ---\n  duration_ms: 1.6657\n  type: 'test'\n  ...\n# Subtest: 14. Finding 4: 8192-byte unterminated stream fails closed immediately with 0 retained bytes and cleanup (Codex Counterexample \\#3A)\nok 14 - 14. Finding 4: 8192-byte unterminated stream fails closed immediately with 0 retained bytes and cleanup (Codex Counterexample \\#3A)\n  ---\n  duration_ms: 0.598\n  type: 'test'\n  ...\n# Subtest: 15. Finding 4: 8226-byte complete frame (Codex Counterexample \\#3B), invalid UTF-8, and malformed JSON fail closed with 0 retained bytes\nok 15 - 15. Finding 4: 8226-byte complete frame (Codex Counterexample \\#3B), invalid UTF-8, and malformed JSON fail closed with 0 retained bytes\n  ---\n  duration_ms: 1.493\n  type: 'test'\n  ...\n# Subtest: 16. Native C\\# 5 corrective source contract check (uncompiled pending V4 owner approval)\nok 16 - 16. Native C\\# 5 corrective source contract check (uncompiled pending V4 owner approval)\n  ---\n  duration_ms: 2.1089\n  type: 'test'\n  ...\n# Subtest: 17. Shutdown early-return fail-closed: crashed broker (Codex counterexample), unverified exitCode 0, and never-started client never claim inBudgetVerified\nok 17 - 17. Shutdown early-return fail-closed: crashed broker (Codex counterexample), unverified exitCode 0, and never-started client never claim inBudgetVerified\n  ---\n  duration_ms: 0.5978\n  type: 'test'\n  ...\n# Subtest: 18. Repeated shutdown caches immutable historical proof ONLY after verified in-budget clean shutdown, never after late/unresolved/abnormal shutdown\nok 18 - 18. Repeated shutdown caches immutable historical proof ONLY after verified in-budget clean shutdown, never after late/unresolved/abnormal shutdown\n  ---\n  duration_ms: 1.1094\n  type: 'test'\n  ...\n1..18\n# tests 18\n# suites 0\n# pass 18\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 251.5728\n",
+    "stderr": ""
+  },
+  "exactPriorCounterexample": {
+    "verify": {
+      "ok": false,
+      "exited": false,
+      "verified": false,
+      "descendantsChecked": false,
+      "rootExited": false,
+      "remainingPids": [],
+      "reason": "BROKER_EXITED_PROOF_UNAVAILABLE"
+    },
+    "shutdown": {
+      "ok": false,
+      "neverStarted": false,
+      "alreadyExited": true,
+      "exited": true,
+      "exitCode": 1,
+      "signal": null,
+      "inBudgetVerified": false,
+      "freshVerification": false,
+      "historicalInBudgetVerified": false,
+      "historicalShutdownProof": null,
+      "expiredBeforeShutdown": true,
+      "reply": null,
+      "reason": "BROKER_EXITED_PROOF_UNAVAILABLE_AFTER_CUTOFF"
+    }
+  },
+  "priorBrokerHashesVerified": 8,
+  "frozenDiagnosticSourcesVerified": 10,
+  "pgArtifactsVerified": 22,
+  "v4PacketAndCSharpSourceUnchanged": true,
+  "brokerCompiled": false,
+  "brokerExecuted": false,
+  "physicalCampaignExecuted": false,
+  "stage8Complete": false
+}

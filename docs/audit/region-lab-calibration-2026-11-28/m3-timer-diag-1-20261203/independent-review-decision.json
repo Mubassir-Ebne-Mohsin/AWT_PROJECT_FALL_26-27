@@ -1,0 +1,34 @@
+{
+  "format": "stressforge-m3-timer-diag-v1-independent-review-decision",
+  "dateLocal": "2026-12-03",
+  "recordedAtUtc": "2026-12-03T15:01:00Z",
+  "milestone": "S8-M3",
+  "runId": "m3-timer-diag-1",
+  "verdict": "ACCEPTED",
+  "reviewerType": "isolated-fresh-context-read-only-subagent",
+  "reviewerRole": "Independent Timer-Diag V1 Reviewer",
+  "reviewerConversationId": "4b50303f-7b85-44a4-a5ae-5f23467d8019",
+  "notCodexReview": true,
+  "initialFindingsResolvedBeforeAcceptance": {
+    "p1": 0,
+    "p2Resolved": 2,
+    "p3Hardened": [
+      "ExactSpelling=true on CreateWaitableTimerExW",
+      "NaN/Infinity & explicit sawGo guards in RunPipeTicks",
+      "Removed unused SHA64, verified .exe/.cs build args, added nodeAnchor!==null & stdin error handler"
+    ]
+  },
+  "finalIdentitiesVerified": {
+    "packetFile": "calibration/region-lab/m3-timer-diag-1.proposed.json",
+    "packetSha256": "478a45070a8eb08a926484f79de680f7460123aef9d0da1e110d0d641a8c6cb0",
+    "sourceInventorySha256": "aa36710a9ab29321bd5604a14cba13a83485b1d48c0f168ff9eefd8ae6cd192d",
+    "verificationAuditSha256": "bb6892992a2f313af59d5a21e2865d950372d026f0c01b2b58188126e24d8dda",
+    "testsPassed": "7/7",
+    "mutationsCaught": "6/6",
+    "preservedPinsVerified": 7
+  },
+  "compiledBinaries": false,
+  "nativeExecuted": false,
+  "receiptActivated": false,
+  "stage8Complete": false
+}

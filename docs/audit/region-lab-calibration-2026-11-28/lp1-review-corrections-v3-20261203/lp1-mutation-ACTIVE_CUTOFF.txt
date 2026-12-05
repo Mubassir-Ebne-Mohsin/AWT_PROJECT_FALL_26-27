@@ -1,0 +1,45 @@
+✖ LP19 regression: cancellation during running/suspended query matches frozen teardown/cutoff (54.2825ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 194.3059
+
+✖ failing tests:
+
+test at calibration\region-lab\test\timing-r2-low-perturbation-diag.test.mjs:435:1
+✖ LP19 regression: cancellation during running/suspended query matches frozen teardown/cutoff (54.2825ms)
+  AssertionError [ERR_ASSERTION]: running
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      {
+        reqId: 1,
+        sessionId: 'stageb-p1-session',
+        type: 'hello'
+  ...
+        brokerTickFrequency: 10000000,
+  +     cleanupDeadlineParentMs: 4739,
+  +     cutoffDeltaFromHelloRecvMs: 4050,
+  -     cleanupDeadlineParentMs: 5739,
+  -     cutoffDeltaFromHelloRecvMs: 5050,
+        helloRecvParentMs: 689,
+        helloSentParentMs: 688.6,
+        reqId: 8,
+        sessionId: 'stageb-p1-session',
+        type: 'set-cleanup-cutoff'
+  
+      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r2-low-perturbation-diag.test.mjs:437:158)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { reqId: 1, type: 'hello', sessionId: 'stageb-p1-session' }, { reqId: 2, type: 'launch', scopeId: 'stageb-p1-seq-q1', profile: 'power_status_v2_exact' }, { reqId: 3, type: 'resume', jobId: 'job-1' }, { reqId: 4, type: 'terminate', jobId: 'job-1' }, { reqId: 5, type: 'verify', jobId: 'job-1' }, { reqId: 6, type: 'terminate', jobId: 'job-1' }, { reqId: 7, type: 'verify', jobId: 'job-1' }, { reqId: 8, type: 'set-cleanup-cutoff', sessionId: 'stageb-p1-session', brokerHelloTick: 100000, brokerTickFrequency: 10000000, helloSentParentMs: 688.6, helloRecvParentMs: 689, cleanupDeadlineParentMs: 4739, cutoffDeltaFromHelloRecvMs: 4050 }, { reqId: 9, type: 'shutdown' } ],
+    expected: [ { reqId: 1, type: 'hello', sessionId: 'stageb-p1-session' }, { reqId: 2, type: 'launch', scopeId: 'stageb-p1-seq-q1', profile: 'power_status_v2_exact' }, { reqId: 3, type: 'resume', jobId: 'job-1' }, { reqId: 4, type: 'terminate', jobId: 'job-1' }, { reqId: 5, type: 'verify', jobId: 'job-1' }, { reqId: 6, type: 'terminate', jobId: 'job-1' }, { reqId: 7, type: 'verify', jobId: 'job-1' }, { reqId: 8, type: 'set-cleanup-cutoff', sessionId: 'stageb-p1-session', brokerHelloTick: 100000, brokerTickFrequency: 10000000, helloSentParentMs: 688.6, helloRecvParentMs: 689, cleanupDeadlineParentMs: 5739, cutoffDeltaFromHelloRecvMs: 5050 }, { reqId: 9, type: 'shutdown' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

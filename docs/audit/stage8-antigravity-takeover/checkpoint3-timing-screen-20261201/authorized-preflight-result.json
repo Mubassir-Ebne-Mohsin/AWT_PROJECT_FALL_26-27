@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-01",
+  "kind": "checkpoint3-authorized-physical-preflight",
+  "head": "f22701d",
+  "executionClass": "physical_host_preflight_only",
+  "measurementCampaignExecuted": false,
+  "command": "node --max-old-space-size=192 calibration/region-lab/timing-feasibility-v4.mjs --preflight",
+  "observedExitCode": 1,
+  "packageFile": "docs/audit/stage8-antigravity-takeover/timing-screen-package-20261201-v2/timing-r1-v4-final-package-20261201-v2.json",
+  "packageSha256": "d2593b14c725e3d8fc1cd803bcc056d27504728bfb72bb382a3d12024b388d29",
+  "finalSourceInventorySha256": "c857ca480852f9d2852d57e82792db9c163f9f17e6fcd707921dfd4743182c75",
+  "brokerBinarySha256": "3981d195e3ed88c73f900cfab19536951a8c390ea6a48b751d62d1e97b7e256f",
+  "approvedRunId": "timing-r1-20261201-screen1",
+  "archivedDeferredReceiptFile": "docs/audit/stage8-antigravity-takeover/checkpoint3-timing-screen-20261201/archived-deferred-approval.timing-feasibility-r1.json",
+  "archivedDeferredReceiptSha256": "c43189f532c8d8d50891c1f12052f392989befbf7faca1800985f5f80e64d635",
+  "activatedReceiptFile": "calibration/region-lab/approval.timing-feasibility-r1.json",
+  "activatedReceiptSha256": "a430977032867693a63649f6c778bdc9b2b336ed74bf2dbee58ed140500f454d",
+  "preflightOutput": {
+    "role": "parent",
+    "generation": "preflight-v4",
+    "tickOffsetMs": 0,
+    "preflight": true,
+    "callStart": 546.807,
+    "callEnd": 547.4965,
+    "memoryCapturedAt": 546.82,
+    "availableMiB": 1500.55859375,
+    "logicalCpus": 12,
+    "acPower": null,
+    "valid": false,
+    "reasons": [
+      "memory"
+    ],
+    "cleanupComplete": true,
+    "scopeId": null,
+    "pid": null,
+    "powerUnverified": true,
+    "broker": {
+      "cleanupComplete": true,
+      "cutoffEpoch": 1796111020881.3833,
+      "lockError": null,
+      "shutdown": {
+        "ok": true,
+        "reply": {
+          "reqId": 3,
+          "ok": true,
+          "shutdown": true,
+          "expiredBeforeOrDuringShutdown": false,
+          "inBudgetVerified": true,
+          "allVerifiedEmpty": true,
+          "unresolvedCount": 0
+        },
+        "exited": true,
+        "exitCode": 0,
+        "signal": null,
+        "inBudgetVerified": true,
+        "freshVerification": true,
+        "historicalInBudgetVerified": false,
+        "historicalShutdownProof": {
+          "verifiedWithinOriginalDeadline": true,
+          "completedAtMs": 557.9713,
+          "sharedDeadlineAtMs": 5547.96240234375,
+          "exitCode": 0,
+          "reply": {
+            "reqId": 3,
+            "ok": true,
+            "shutdown": true,
+            "expiredBeforeOrDuringShutdown": false,
+            "inBudgetVerified": true,
+            "allVerifiedEmpty": true,
+            "unresolvedCount": 0
+          }
+        },
+        "expiredBeforeShutdown": false,
+        "expiredDuringShutdown": false
+      },
+      "pendingRequests": 0,
+      "unresolvedContainers": 0,
+      "unresolvedRollbacks": [],
+      "faults": [],
+      "processInventory": {
+        "parentOwnedBrokerCount": 1,
+        "brokerPid": 2300,
+        "resourceWorkerBrokerCount": 0
+      },
+      "finishedParent": 558.0734
+    }
+  },
+  "gateComparison": {
+    "requiredMinFreeMemoryMiB": 2048,
+    "observedAvailableMiB": 1500.55859375,
+    "memoryGatePassed": false,
+    "requiredMinLogicalCpus": 4,
+    "observedLogicalCpus": 12,
+    "cpuGatePassed": true,
+    "powerChildSpawned": false,
+    "brokerCleanupComplete": true,
+    "lingeringBrokerProcesses": 0
+  },
+  "authoritativeRunState": {
+    "ledgerExists": false,
+    "ledgerRunId": null,
+    "started": false,
+    "attemptConsumed": false,
+    "priorAttemptConsumed": false,
+    "runDirectory": null,
+    "registrationExists": false,
+    "reportExists": false,
+    "manifestExists": false,
+    "partialEvidencePreserved": false
+  },
+  "noAutomaticRetry": true,
+  "stage8Complete": false
+}

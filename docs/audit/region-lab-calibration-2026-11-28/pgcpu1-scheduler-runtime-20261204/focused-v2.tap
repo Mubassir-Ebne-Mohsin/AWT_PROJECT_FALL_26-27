@@ -1,0 +1,31 @@
+✔ absolute arrivals retain all 50000 roots with at most one pending arrival timer (116.4606ms)
+✔ tied arrivals yield after bounded batches without changing order or origin (2.0666ms)
+✔ late scheduling never rebases the registered schedule (0.3659ms)
+✔ max and p99 lateness remain separate unchanged refusal gates (0.716ms)
+✔ stop cancels pending arrivals and start is once-only (0.1873ms)
+✔ offer failure stops all further delivery with evidence retained (0.1851ms)
+✔ scheduler replay rejects reordered, missing and rebased proof rows (0.2829ms)
+✔ scheduled coordinator retains fixed windows, measured cohorts and cleanup (58.4425ms)
+✔ external coordinator stop cancels the independent arrival cursor (11.224ms)
+✔ runtime replay keeps fake consistency separate from physical qualification (1.434ms)
+✔ runtime replay rejects missing role/stage and incomplete coverage (0.7214ms)
+✔ runtime replay rejects PID/thread/creation/nonce and package replay (0.8824ms)
+✔ unknown, missing, alias and drifted loaded modules refuse closure (0.9387ms)
+✔ emergency-control success cannot be inferred from a normal shutdown (1.1073ms)
+✔ runtime gate requires every independently registered helper image, not a representative helper (0.7687ms)
+✔ parent clock binding is private, monotonic and refuses mixed tuples (0.4793ms)
+✔ native clock cannot be constructed with serialized or absent execution authority (0.333ms)
+✔ exact review proves a blocked packet and never grants activation (345.313ms)
+✔ review refuses removing blockers, enabling attempts or changed input bytes (1021.9636ms)
+✔ emergency completion cannot predate its observed image lifetime (1.1878ms)
+✔ scheduler replay rejects relabelled identities without changing timestamps (0.3108ms)
+✔ runtime module bytes are hash checked even when their length is unchanged (0.3382ms)
+✔ review rejects empty, dangling and missing-root dependency graphs (916.3636ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2647.887

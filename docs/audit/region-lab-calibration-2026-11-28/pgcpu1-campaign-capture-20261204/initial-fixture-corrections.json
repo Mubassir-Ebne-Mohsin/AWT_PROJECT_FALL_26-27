@@ -1,0 +1,18 @@
+{
+  "origin": "source-engineering",
+  "failures": [
+    {
+      "reason": "Authorized launch rejected the placeholder native-inventory bytes",
+      "correction": "Bind exact inventory and broker/helper bytes in the new fixture"
+    },
+    {
+      "reason": "Virtual driver advanced watchdog time while MessagePort traffic remained active",
+      "correction": "Wait for observed port activity to settle before virtual time advance"
+    },
+    {
+      "reason": "Virtual fractional timers could remain below a representable nanosecond counter tick and exhaust early-timer retries",
+      "correction": "Round only injected timer delivery upward to nanosecond ticks, with production code/gates unchanged"
+    }
+  ],
+  "physicalExecuted": false
+}
