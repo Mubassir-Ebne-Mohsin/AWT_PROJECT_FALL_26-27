@@ -1,0 +1,11 @@
+import {parentPort,workerData} from 'node:worker_threads';
+import os from 'node:os';import {performance} from 'node:perf_hooks';
+import {authorization} from './timing-r2-m3-core.mjs';
+import {OwnedHostSamplerR2} from './timing-r2-host-sampler.mjs';
+import {M3ResourceProxy} from './timing-r2-m3-proxy.mjs';
+import {createResourceWorkerHandlerV3} from './timing-r2-m3-workers.mjs';
+authorization(workerData?.receipt,{physical:true});
+const proxy=new M3ResourceProxy({port:workerData.containmentPort,generation:workerData.generation});
+const sampler=new OwnedHostSamplerR2({kind:'physical',receipt:workerData.receipt,helperBinarySha256:workerData.receipt.powerHelperV2Sha256,role:'common',generation:workerData.generation,now:()=>performance.now(),timeOrigin:performance.timeOrigin,setTimer:setTimeout,clearTimer:clearTimeout,dependencies:{readMemory:()=>({availableMiB:os.freemem()/1048576,logicalCpus:os.availableParallelism()}),startOwnedQuery:(...args)=>proxy.startOwnedQuery(...args)}});
+const handle=createResourceWorkerHandlerV3({generation:workerData.generation,sampler,now:()=>performance.now(),timeOrigin:performance.timeOrigin,setTimer:setTimeout,clearTimer:clearTimeout,send:m=>parentPort.postMessage(m),onClose:()=>proxy.close()});
+parentPort.on('message',m=>{void handle(m);});

@@ -39,7 +39,7 @@ export class FoundationError extends Error {
 }
 export interface FoundationOptions {
   onSamples?: (scope: string, samples: readonly number[]) => void;
-  onRootEvent?: (event: {kind: string; arrivedMs: number; latencyMs?: number; error?: string | null}) => void;
+  onRootEvent?: (event: {kind: string; rootId?: number; arrivedMs: number; latencyMs?: number; error?: string | null}) => void;
   limits?: Partial<Record<keyof Limits, number>>;
   signal?: AbortSignal;
   clock?: () => number;

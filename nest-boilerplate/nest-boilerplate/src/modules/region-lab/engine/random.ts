@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import type { EmpiricalDemand } from "@/modules/region-lab/engine/empirical-calibration";
 import type { Distribution } from "@/modules/region-lab/engine/input";
 
 /** Portable, stateless keyed stream: SHA256(UTF8(JSON.stringify([seed,...keys]))), first BE uint32. */
@@ -10,10 +11,16 @@ export function uniform(seed: number, ...keys: (string | number)[]): number {
 }
 
 export function sample(
-  distribution: Distribution,
+  distribution: Distribution | EmpiricalDemand,
   seed: number,
   ...keys: (string | number)[]
 ): number {
+  if (distribution.kind === "empirical") {
+    const u = uniform(seed, ...keys, "empirical-v2");
+    return distribution.samplesMs[
+      Math.floor(u * distribution.samplesMs.length)
+    ];
+  }
   if (distribution.kind === "constant") return distribution.valueMs;
   const u = uniform(seed, ...keys, "u");
   if (distribution.kind === "exponential")

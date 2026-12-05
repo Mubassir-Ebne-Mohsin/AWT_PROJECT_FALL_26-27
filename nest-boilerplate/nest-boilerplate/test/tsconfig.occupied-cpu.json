@@ -1,0 +1,17 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "incremental": false,
+    "noEmit": true
+  },
+  "include": [
+    "../src/modules/region-lab/engine/occupied-cpu-input.ts",
+    "../src/modules/region-lab/engine/occupied-cpu-component-engine.ts",
+    "../src/modules/region-lab/engine/occupied-cpu-engine.ts",
+    "../src/modules/region-lab/engine/occupied-cpu.spec.ts"
+  ],
+  "exclude": [
+    "../node_modules",
+    "../dist"
+  ]
+}

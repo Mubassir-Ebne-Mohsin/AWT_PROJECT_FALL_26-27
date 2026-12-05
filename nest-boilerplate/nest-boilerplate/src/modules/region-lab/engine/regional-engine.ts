@@ -10,6 +10,10 @@ import {
   FOUNDATION_LIMITS,
   type FoundationOptions,
 } from "@/modules/region-lab/engine/engine";
+import { parseMeasuredCalibration, type MeasuredCalibrationOptions } from "@/modules/region-lab/engine/measured-calibration";
+import { parseEmpiricalRegional } from "@/modules/region-lab/engine/empirical-calibration";
+export const CALIBRATION_EMPIRICAL_ENGINE_VERSION =
+  "region-lab-calibration-empirical-v2";
 export const REGIONAL_ENGINE_VERSION = "region-lab-regions-v1";
 export function simulateRegional(
   value: unknown,
@@ -24,12 +28,89 @@ export function simulateRegional(
         .map((i) => i.message)
         .join("; "),
     );
-  const input = parsed.data;
+  return executeValidatedRegional(
+    parsed.data,
+    options,
+    REGIONAL_ENGINE_VERSION,
+  );
+}
+/** Private calibration entry; hosted workers and experiment DTOs do not invoke it. */
+export function simulateRegionalEmpirical(
+  value: unknown,
+  options: FoundationOptions = {},
+) {
+  let input: RegionalInput;
+  try {
+    input = parseEmpiricalRegional(value);
+  } catch (error) {
+    throw new FoundationError(
+      "INVALID_INPUT",
+      error instanceof Error ? error.message : "Invalid empirical input",
+    );
+  }
+  return executeValidatedRegional(
+    input,
+    options,
+    CALIBRATION_EMPIRICAL_ENGINE_VERSION,
+  );
+}
+/** Unregistered repair preview: existing v1 and v2 entry points retain their original semantics. */
+export function simulateRegionalRetainedEmpirical(
+  value: unknown,
+  options: FoundationOptions = {},
+) {
+  let input: RegionalInput;
+  try {
+    input = parseEmpiricalRegional(value);
+  } catch (error) {
+    throw new FoundationError(
+      "INVALID_INPUT",
+      error instanceof Error ? error.message : "Invalid empirical input",
+    );
+  }
+  if (input.workload.operations.some((o) => o.retry.maxAttempts !== 1))
+    throw new FoundationError(
+      "UNSUPPORTED_CAPABILITY",
+      "Retained-work preview supports one foreground attempt only",
+    );
+  return executeValidatedRegional(
+    input,
+    options,
+    "region-lab-calibration-retained-v3-preview",
+    { deadlinePolicy: "continue_admitted_work" },
+  );
+}
+/** Private, paired-arrival v3 boundary. Never used by public workers or DTOs. */
+export function simulateRegionalMeasured(value: unknown, options: FoundationOptions = {}) {
+  let parsed: ReturnType<typeof parseMeasuredCalibration>;
+  try { parsed = parseMeasuredCalibration(value); }
+  catch (error) { throw new FoundationError("INVALID_INPUT", error instanceof Error ? error.message : "Invalid measured calibration envelope"); }
+  const output = executeValidatedRegional(parsed.input, options, "region-lab-calibration-measured-v3", {
+    deadlinePolicy: "continue_admitted_work",
+    arrivalPlan: parsed.arrivalPlan.roots,
+    clientChannels: parsed.clientChannels,
+  });
+  const result = {
+    ...output,
+    inputHash: createHash("sha256").update(JSON.stringify(value)).digest("hex"),
+    calibrationProvenance: { arrivalPlanSha256: parsed.arrivalPlan.sha256, protocolSemanticSha256: parsed.protocolSemanticSha256, frozenFitSha256: parsed.frozenFitSha256 },
+    limitations: [...output.limitations, "Fitting-only combined observation complement applied once on return; forward jitter is not reproduced", "Proxy channels model application timer delays, not packet or geographic propagation; route selection ordering remains approximate"],
+  };
+  if (Buffer.byteLength(JSON.stringify(result)) > (options.limits?.maxResultBytes ?? FOUNDATION_LIMITS.maxResultBytes)) throw new FoundationError("BUDGET_EXCEEDED", "Measured result exceeds size limit");
+  return result;
+}
+function executeValidatedRegional(
+  input: RegionalInput,
+  options: FoundationOptions,
+  engineVersion: string,
+  calibration?: MeasuredCalibrationOptions,
+) {
   canonical(input);
   const result = executeComponentModel(
     { ...input, componentVersion: 1 },
     options,
     input,
+    calibration,
   );
   const global = result.summary;
   const check = (s: typeof global, p95Ms: number, errorBudgetRatio: number) => {
@@ -70,7 +151,7 @@ export function simulateRegional(
         );
   const output = {
     ...result,
-    engineVersion: REGIONAL_ENGINE_VERSION,
+    engineVersion,
     stage: "uncalibrated-regional",
     inputHash: createHash("sha256").update(JSON.stringify(input)).digest("hex"),
     summary: {

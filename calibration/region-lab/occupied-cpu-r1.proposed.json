@@ -1,0 +1,123 @@
+{
+  "format": "stressforge-region-engineering-proposal-v1",
+  "id": "region-lab-occupied-cpu-r1",
+  "date": "2026-11-29",
+  "status": "proposed-not-approved-not-executable",
+  "parentProtocolSha256": "7b2a97f7cac4e3ec62cd6eb24cee2a4037825e99d0b4218c7235d333659f3694",
+  "scope": "Private CPU-worker occupancy engineering only. This is not a complete v5 protocol and cannot authorize fitting or acceptance measurements.",
+  "authorization": {
+    "required": "Explicit owner approval naming this exact proposal SHA256 before implementation",
+    "engineeringAfterApproval": true,
+    "physicalMeasurements": false,
+    "acceptanceCampaign": false,
+    "oldDataRefit": false,
+    "oldPredictionReplay": false,
+    "commitPushDeploy": false
+  },
+  "implementationBoundary": {
+    "privateEntry": "simulateRegionalOccupiedCpuR1",
+    "privateEnvelope": "stressforge-region-occupied-cpu-engineering-v1",
+    "privateEngineVersion": "region-lab-calibration-occupied-cpu-r1",
+    "moduleStrategy": "New private occupied-cpu-r1 fixture/mapping/engine/test modules and standalone engineering runner. Existing registered fixture, mapper, CLI, engine entries and public schemas are not edited for this engineering slice. Reuse only unchanged pure helpers; a private fork must be explicit and regression-checked, not silently routed through legacy entry points.",
+    "legacyMeasuredEntries": "v2/v3/v4 parsing, mapping and registered outputs remain byte-bound to their original evidence; introduce separate modules/entry for the new method",
+    "publicScenarioApiAndHostedBehavior": "unchanged; ordinary API/worker parsers must reject private occupancy controls",
+    "unchangedAcceptanceAndResourceRules": true
+  },
+  "affectedResources": {
+    "single": ["app"],
+    "replicas": ["app-1", "app-2"],
+    "cache": ["backend"],
+    "queue": ["worker"],
+    "external": ["external"],
+    "failover": ["primary", "fallback"]
+  },
+  "notAffected": [
+    "PostgreSQL pool/db service distribution or connection-release semantics",
+    "controller-local Map stages and cache lookup stage",
+    "cache hit probability or routing streams",
+    "arrival schedule, deadlines, drain, retry rules, capacity limits and outage policy",
+    "success cohort definitions, accuracy thresholds, sample sufficiency and saturation ladders"
+  ],
+  "clockAndIdentity": {
+    "clock": "One fixture performance.now coordinate; worker timestamps require declared identical monotonic origin. No epoch-time subtraction or inferred cross-process alignment.",
+    "key": ["fixtureSessionId", "rootId", "jobId", "resourceId", "slotId"],
+    "oneRecordPerAdmittedInvocation": true,
+    "missingDuplicateForeignOrNonfinite": "reject fitting/engineering input; never infer, drop, replace, clamp or repair a span",
+    "workerRestart": "new slot generation in slotId; never join spans across generations"
+  },
+  "timing": {
+    "q": "controller enqueue timestamp, before the invocation is reserved",
+    "s": "slot reservation timestamp immediately before posting the admitted work message",
+    "b": "worker CPU processing start",
+    "e": "worker CPU processing end",
+    "f": "parent slot-release-ready timestamp after completion bookkeeping, immediately before making this invocation's slot available to dispatch; record the actual release boundary, not CPU end or client completion",
+    "ordering": "0 <= q <= s <= b <= e <= f <= fixtureEndMs",
+    "queueWaitMs": "s-q; not fitted service demand",
+    "processingMs": "e-b; retained as diagnostic metadata only for affected CPU service nodes",
+    "occupiedMs": "f-s; one sampled service demand replacing processing-only demand for affected CPU nodes",
+    "occupiedOverheadMs": "(b-s)+(f-e); diagnostic decomposition, not an additional independently sampled demand",
+    "parentInstrumentation": "Capture f at the real release transition; append the occupancy record after dispatch bookkeeping without altering f. Record any release-to-next-dispatch scheduling gap separately. Do not claim all parent-event-loop idle scheduling gaps are CPU occupancy.",
+    "decomposition": "occupiedMs = processingMs + occupiedOverheadMs, subject only to floating arithmetic verification allowance; no inferred demand correction",
+    "rejectedBeforeReservation": "record rejection but emit no occupied sample; it never owned a slot",
+    "failedOrInterruptedAfterReservation": "emit a terminal invocation record with release/outcome; insufficient or interrupted fitting invalidates fit instead of selecting only favorable completions"
+  },
+  "futureFittingContract": {
+    "activation": "Only under a separately approved complete measurement protocol with fresh fitting/validation identities; no measurement authorized by this packet",
+    "selection": "All complete admitted CPU invocations belonging to eligible measured-arrival roots of the declared fitting cell; require fitting outcomes complete and successful under its existing eligibility rules; validation and old run data forbidden",
+    "sampling": "One equal-weight empirical distribution of occupiedMs per affected resource. Keep raw chronological record hash and sorted independent sampling copy. Do not sample processingMs or occupiedOverheadMs again for that same node.",
+    "minimumSamples": 200,
+    "maximumSamples": 10000,
+    "maximumSpanMs": 60000,
+    "allZero": "reject unresolved all-zero distribution",
+    "outliersOrBounds": "No trimming, flooring, CV clipping, extrapolation, truncation or heldout adjustment; invalid bounds invalidate fit",
+    "sampleBudgets": "New demands and lineage count toward existing stage/profile/expanded sample and byte limits; do not raise limits",
+    "failedFit": "stop dependent predictions; no fallback to v4 processing-only profile"
+  },
+  "modelSemantics": {
+    "privateBinding": "Only a declared affected CPU node may bind occupiedMs and releaseMode=before_children; exact resource coverage and fitting hash required",
+    "service": "Acquire existing finite pool slot and FIFO admission, sample occupiedMs once with a new versioned keyed stream, advance simulated time by that demand",
+    "release": "At service completion release the resource slot and drain its FIFO before issuing downstream work, while retaining the logical call until downstream completion",
+    "logicalCompletion": "completed/failed call counters and callbacks occur at logical completion, not automatically at slot release",
+    "utilization": "Accumulate occupied slot time once up to release; do not add child duration or observation delay",
+    "ownership": "Explicit per-call slot ownership; finish, timeout, failure, outage and cancellation paths may release only a currently owned slot; no double decrement or second FIFO wake",
+    "retainedWork": "Immutable client deadline outcome; admitted work continues to its existing bounded finish policy. Client timeout alone cannot release a slot or turn late work into success.",
+    "queueWorkers": "Release physical worker occupancy before detached queue ACK processing; existing queue in-service job/ACK lifetime remains separately tracked until acknowledgment",
+    "unaffectedNodes": "Retain existing blocking subtree behavior unless separately specified; do not apply before_children globally"
+  },
+  "clientBoundary": {
+    "formula": "(clientCompletedMs-scheduledMs)-(serverPreEndMs-handlerEntryMs)",
+    "unchanged": true,
+    "interpretation": "Client scheduling/admission/transport observation complement outside the measured server-handler interval; it does not include server-internal worker IPC",
+    "application": "Apply once at return without occupying server slots. Do not subtract occupied overhead again; it was already inside the excluded handler interval.",
+    "negativeOrMissing": "reject fit, no clamping or substitution",
+    "unmodeled": "Forward admission jitter, independent-sampling correlations and unrepresented parent scheduling gaps remain explicit limitations"
+  },
+  "engineeringChecks": [
+    "single_job_occupied_plus_client_delay",
+    "ten_job_fifo_accumulation",
+    "two_slot_overlap_and_capacity",
+    "release_before_slow_child",
+    "queue_worker_release_before_ack",
+    "client_deadline_retains_work",
+    "outage_cancellation_and_failure_single_release",
+    "cache_hit_bypasses_backend_miss_occupies_backend",
+    "span_identity_order_decomposition_and_completeness",
+    "private_only_schema_and_budget_rejection",
+    "legacy_entries_unchanged_and_no_profile_fallback"
+  ],
+  "requiredFaults": [
+    "replace_occupied_with_processing_only",
+    "add_occupied_overhead_twice",
+    "hold_affected_slot_through_child",
+    "release_on_client_timeout",
+    "release_twice_on_child_finish",
+    "include_worker_ipc_again_in_client_complement",
+    "accept_foreign_or_missing_occupied_span"
+  ],
+  "acceptanceBoundary": {
+    "engineeringPass": "All declared isolated checks and deliberate faults pass; scoped type/lint/build checks and unchanged-entry regressions pass; no calibration claim",
+    "remainingStage8Work": "PostgreSQL representability, stochastic behavior, latency sufficiency, saturation resolution, fresh full protocol and separate measurement authorization remain pending",
+    "v4Outcome": "Preserve FAIL, acceptance=false, productionCalibrated=false and consumed authorization",
+    "changedMethod": "Any material change to this engineering contract requires a new exact proposal SHA and owner approval before integration"
+  }
+}

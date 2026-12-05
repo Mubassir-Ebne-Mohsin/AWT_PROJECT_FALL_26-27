@@ -1,0 +1,198 @@
+{
+  "kind": "physical-timing-feasibility-registration-v3",
+  "proposalSha256": "d8f0cd263d6790a2b78642bd617dabaa3f752fefb2510a8427cf175a40088d0a",
+  "auditSha256": "d2593b14c725e3d8fc1cd803bcc056d27504728bfb72bb382a3d12024b388d29",
+  "runId": "timing-r1-20261201-screen1",
+  "receipt": {
+    "proposalSha256": "d8f0cd263d6790a2b78642bd617dabaa3f752fefb2510a8427cf175a40088d0a",
+    "authorization": "Owner explicitly authorized receipt activation, physical host preflight, and exactly ONE nine-cell timing screen on 2026-12-01",
+    "engineering": true,
+    "measurementExecution": "explicitly_authorized",
+    "attemptsAuthorized": 1,
+    "attemptConsumed": false,
+    "packageFile": "docs/audit/stage8-antigravity-takeover/timing-screen-package-20261201-v2/timing-r1-v4-final-package-20261201-v2.json",
+    "packageSha256": "d2593b14c725e3d8fc1cd803bcc056d27504728bfb72bb382a3d12024b388d29",
+    "finalSourceInventorySha256": "c857ca480852f9d2852d57e82792db9c163f9f17e6fcd707921dfd4743182c75",
+    "approvedRunId": "timing-r1-20261201-screen1",
+    "containmentProposalSha256": "4f616fd84766adb18c6b7aae824532f2430fe5c84d1249e279b082641a011bf3"
+  },
+  "preflightHost": {
+    "role": "parent",
+    "generation": "preflight-v4",
+    "tickOffsetMs": 0,
+    "preflight": true,
+    "callStart": 196.231,
+    "callEnd": 1159.3993,
+    "memoryCapturedAt": 196.2436,
+    "availableMiB": 2562.7421875,
+    "logicalCpus": 12,
+    "acPower": true,
+    "valid": true,
+    "reasons": [],
+    "cleanupComplete": true,
+    "scopeId": "preflight-v4-q1",
+    "pid": 5300,
+    "powerUnverified": false,
+    "broker": {
+      "cleanupComplete": true,
+      "cutoffEpoch": 1796131652240.3691,
+      "lockError": null,
+      "shutdown": {
+        "ok": true,
+        "reply": {
+          "reqId": 6,
+          "ok": true,
+          "shutdown": true,
+          "expiredBeforeOrDuringShutdown": false,
+          "inBudgetVerified": true,
+          "allVerifiedEmpty": true,
+          "unresolvedCount": 0
+        },
+        "exited": true,
+        "exitCode": 0,
+        "signal": null,
+        "inBudgetVerified": true,
+        "freshVerification": true,
+        "historicalInBudgetVerified": false,
+        "historicalShutdownProof": {
+          "verifiedWithinOriginalDeadline": true,
+          "completedAtMs": 1168.56,
+          "sharedDeadlineAtMs": 6159.773193359375,
+          "exitCode": 0,
+          "reply": {
+            "reqId": 6,
+            "ok": true,
+            "shutdown": true,
+            "expiredBeforeOrDuringShutdown": false,
+            "inBudgetVerified": true,
+            "allVerifiedEmpty": true,
+            "unresolvedCount": 0
+          }
+        },
+        "expiredBeforeShutdown": false,
+        "expiredDuringShutdown": false
+      },
+      "pendingRequests": 0,
+      "unresolvedContainers": 0,
+      "unresolvedRollbacks": [],
+      "faults": [],
+      "processInventory": {
+        "parentOwnedBrokerCount": 1,
+        "brokerPid": 15036,
+        "resourceWorkerBrokerCount": 0
+      },
+      "finishedParent": 1168.6312
+    }
+  },
+  "runtime": {
+    "node": "v24.14.1",
+    "nodeBinarySha256": "58e74bf02fc5bbacc41dcb8bef089961cd5bddd37830b87784e4fc624d145d1f",
+    "platform": "win32",
+    "osRelease": "10.0.26300",
+    "logicalCpus": 12,
+    "containment": "win32-job-broker-v2",
+    "inventory": {
+      "parentOwnedBrokerPerPreflightOrCell": 1,
+      "resourceWorkerOwnedBrokers": 0
+    }
+  },
+  "sources": {
+    "calibration/region-lab/timing-feasibility-r1.proposed.json": "d8f0cd263d6790a2b78642bd617dabaa3f752fefb2510a8427cf175a40088d0a",
+    "calibration/region-lab/timing-feasibility-v3.mjs": "14b731f36f042930fb70634d25b68e2660654e070c1f8e78ab4d5436144917b9",
+    "calibration/region-lab/lib/protocol.mjs": "d452e2ad865b7146d396dd8471bfcf9bd103359efbec8ddf517e5d0bde8c24d9",
+    "calibration/region-lab/lib/pg-stability-native.mjs": "3e2cfb1b65e0adaf4025e66ecfa490c0e154ea6b16bfb8031f480bc3e0ec07ae",
+    "calibration/region-lab/lib/timing-r1-core.mjs": "bf8123265fed98badeda6ac627f76406f2dbba65688b63b5301ef48983614d0e",
+    "calibration/region-lab/lib/timing-r1-timers.mjs": "53ed824f06bf13e24db2bae3b8dcb785e8872ea15065204b5df20bf64b57094a",
+    "calibration/region-lab/lib/timing-r1-host-sampler.mjs": "dda55aec4c32cdb83d66cfef4cf1dbc3ed36c2c9e6fd0f27ee2f4a39bd9a9a67",
+    "calibration/region-lab/lib/timing-r1-native-v3.mjs": "3747023c659f5b2255afc434aee19fd6be93c156f34d9383ace79213cf1c6c1a",
+    "calibration/region-lab/lib/timing-r1-workers-v3.mjs": "a2d7729385e217c1566195ede9de8117f2cbec952ec656896146a7fc6a7a2429",
+    "calibration/region-lab/lib/timing-r1-resource-worker-v3.mjs": "035c8b2bad8d1d6b1adcceb492f97295b830831413060ec1f08d13fb487721d5",
+    "calibration/region-lab/lib/timing-r1-echo-worker-v3.mjs": "bb3dfce920d779c08509c91ab2bd53d661505149cab77e97fe43cd74510dc48c",
+    "calibration/region-lab/lib/timing-r1-collector-v3.mjs": "a9937a6046a3949cd2317470ec46a03b6d0fbfa50afd38371b87bf9ced275ff4",
+    "calibration/region-lab/lib/timing-r1-campaign-v3.mjs": "6b64488bd3a9b3198f757cf30e5525a34906c36f890c9f2f0ab991ae26d656e2",
+    "calibration/region-lab/test/timing-r1-core.test.mjs": "709b23e428d52de8b5c1fab0c27586dd3d671e8063a7c0f9b5cd684cb8e5cdbc",
+    "calibration/region-lab/test/timing-r1-host-sampler.test.mjs": "257a83ab2af08b14193cbcf6d3203641c290e21d709552688618ae0775eeebda",
+    "calibration/region-lab/test/timing-r1-harness-v3.test.mjs": "64dc1c2ade4fbbbee47e322e50622b4aa0326c2c1b6f5cd13e88e5909e5fd61c",
+    "docs/audit/stage8-antigravity-takeover/timing-r1-harness-v3/run-timing-r1-harness-v3-checks.cjs": "3fc97949e16dcd81aacf1e57c37df9c40178400bed90f33a2a991b1e16d8cd23",
+    "calibration/region-lab/timing-feasibility-v4.mjs": "809095c9a7fe58b38334953d347bec898a6dac675c40e4e7e94a90a26b3ce778",
+    "calibration/region-lab/lib/timing-r1-integration-v4.mjs": "2644c7f7c9036999764e06693cc5a5db1b22ed2313d14b098af4dc7b4696231b",
+    "calibration/region-lab/lib/timing-r1-package-binding-v4.mjs": "c2243486efac2bed5836b0ef6ed24f03e559791c1f4ab632ebea833fe5089e1e",
+    "calibration/region-lab/lib/timing-r1-harness-v4.mjs": "214fe0766a789ff07ed434efaddcfd93ce68dc6b2a379d1e501b7678dbbc65b8",
+    "calibration/region-lab/lib/timing-r1-resource-worker-v4.mjs": "00632dbeaf71211d86f18a38ac4013a0c834f91f62c879ef72c286757a060eae",
+    "calibration/region-lab/lib/timing-r1-win32-broker-adapter-v2.mjs": "324ac41dc1625bc7546b327e0e64213020b6b521fbe684ec3353acc7a5fbe233",
+    "calibration/region-lab/native/timing-r1-win32-job-broker-v2.cs": "145b476fb0c23937d1e40a15ccd79b8eff34e4276781bdfb5c327f6b4b30e7e8",
+    "calibration/region-lab/native/timing-r1-win32-job-broker-v2.exe": "3981d195e3ed88c73f900cfab19536951a8c390ea6a48b751d62d1e97b7e256f",
+    "calibration/region-lab/timing-feasibility-r1-win32-containment-v4.proposed.json": "4f616fd84766adb18c6b7aae824532f2430fe5c84d1249e279b082641a011bf3",
+    "calibration/region-lab/approval.timing-feasibility-r1-win32-containment-v4.json": "c5a8cb1605a04fa6f682b17c99e9d21f32b66776caeb29ae6111f7cebaf24777",
+    "docs/audit/stage8-antigravity-takeover/timing-r1-win32-broker-v2/broker-v2-build-provenance.json": "ae5ab963ab49461b35532913b132df9cf7899208ed1a7fde44e242b38b0f91c0",
+    "calibration/region-lab/test/timing-r1-integration-v4.test.mjs": "d3f0d8e1a517ce6d92002173f2509d44ef0e9b86dad4841fd2a7c4fbcdece685",
+    "calibration/region-lab/test/timing-r1-integration-v4-correction.test.mjs": "525e43548122e813160e95f9cab22d0d758313346962d398c4b69997fd001b1d",
+    "calibration/region-lab/test/timing-r1-integration-v4-r1-fix.test.mjs": "9fd019fa89ba1504d9f69bf19ccae9e70296b6f817b768ffbbbae603d195c400",
+    "calibration/region-lab/test/timing-r1-package-binding-v4.test.mjs": "16f750ccfe309641eaa7af3c1e003bd74192ab3d77f7d35c62555ec32066dec2",
+    "calibration/region-lab/test/timing-r1-win32-broker-v2.test.mjs": "18d19e58dedf27de27eb7295c009341e8d6a7211f8471ee7656087ee49f22ac5",
+    "calibration/region-lab/test/timing-r1-win32-broker-v2-native.test.mjs": "c95afff2518f21296eb40d6f09e651b0d6ad33590215f1e0dbc8448e787caf2e",
+    "calibration/region-lab/test/timing-r1-win32-positive-budget.test.mjs": "aaf2caaa270179f4a346a9b1bad3409ddebf5f564f90d911415058cd1da0b959",
+    "docs/audit/region-lab-calibration-2026-11-28/timing-r1-v4-integration-20261201/mutant-loader.mjs": "5f16bcb76f01e061c4580c59c8fe282b7577a6c725dad6ae2342066f0baf3895",
+    "docs/audit/region-lab-calibration-2026-11-28/v4-integration-correction-20261201/run-checks.cjs": "3a8d697bca5c536ddc259a32835920bca524bbc300269f99dfcc25b396f80e77",
+    "docs/audit/region-lab-calibration-2026-11-28/v4-integration-correction-20261201/mutant-loader.mjs": "5f16bcb76f01e061c4580c59c8fe282b7577a6c725dad6ae2342066f0baf3895",
+    "docs/audit/region-lab-calibration-2026-11-28/timing-r1-v4-integration-20261201/run-checks.cjs": "ccaf7c31aa4b3f23025b0b0a9d686b76af3679081bf8abb589d383e3a225c324",
+    "docs/audit/stage8-antigravity-takeover/v4-integration-r1-fix-20261201/run-r1-fix-checks.cjs": "3f6eef4535599eda25461f5fa6e924b75e1eb44f826f43f7fe5ae709b70c8624",
+    "docs/audit/stage8-antigravity-takeover/v4-integration-r1-fix-20261201/mutant-loader.mjs": "f553d56310ec623888053efafb4df395dbb4325dfd78f023dd24d18d3ef8b956",
+    "docs/audit/stage8-antigravity-takeover/timing-screen-package-20261201-v2/build-v2-package.mjs": "30fb8d5f075202e178ed0f5800a725c7a4232b6c2efc402e43104d9fb34f4928",
+    "docs/audit/stage8-antigravity-takeover/timing-screen-package-20261201-v2/run-checkpoint2-v2-checks.cjs": "2449ee0899e5ab81f082806354782fc1d18cc42b067ba705d9d73dc21fb018bb",
+    "docs/audit/stage8-antigravity-takeover/timing-screen-package-20261201-v2/mutant-loader.mjs": "f553d56310ec623888053efafb4df395dbb4325dfd78f023dd24d18d3ef8b956"
+  },
+  "plans": [
+    {
+      "cellId": "timer-r1-baseline-40-seed9103",
+      "file": "plans/timer-r1-baseline-40-seed9103.json",
+      "sha256": "188b4d4ea72a35fb324e4aeb3eb12ac330a3bb2b844fa3c8495df34eadd6f900"
+    },
+    {
+      "cellId": "timer-r1-monitoring-80-seed9103",
+      "file": "plans/timer-r1-monitoring-80-seed9103.json",
+      "sha256": "eb6d3f46ffd3c62d9de831a7eb78cd8902c0671f12fad87dd256d9163c81cc4f"
+    },
+    {
+      "cellId": "timer-r1-messaging-220-seed9103",
+      "file": "plans/timer-r1-messaging-220-seed9103.json",
+      "sha256": "c4ec80e4ecbe54a6fe997406a27b82866de89dcfbcca2e016654e3f86dda1102"
+    },
+    {
+      "cellId": "timer-r1-baseline-80-seed9103",
+      "file": "plans/timer-r1-baseline-80-seed9103.json",
+      "sha256": "891d6d8cf06a9d9907fa2fdbffce96eccb057440d4795a951fb31684faa2076d"
+    },
+    {
+      "cellId": "timer-r1-monitoring-220-seed9103",
+      "file": "plans/timer-r1-monitoring-220-seed9103.json",
+      "sha256": "e16b20a6b3bf1e795fe7921921517dc0af1d8d32aeea3345319e0833a17f82ce"
+    },
+    {
+      "cellId": "timer-r1-messaging-40-seed9103",
+      "file": "plans/timer-r1-messaging-40-seed9103.json",
+      "sha256": "2e9ddf19974a7b7cc49569217afae3ce7b630b7b7d534950afdf1701a91c5e63"
+    },
+    {
+      "cellId": "timer-r1-baseline-220-seed9103",
+      "file": "plans/timer-r1-baseline-220-seed9103.json",
+      "sha256": "52492af72f311aebe418de8e7bf9c1729b151cfd721cc4e8944b25cf4dac60b4"
+    },
+    {
+      "cellId": "timer-r1-monitoring-40-seed9103",
+      "file": "plans/timer-r1-monitoring-40-seed9103.json",
+      "sha256": "b8457ea58315db37f3fb54602268c4b1818ff5b58c1a5790635a09d8001022d6"
+    },
+    {
+      "cellId": "timer-r1-messaging-80-seed9103",
+      "file": "plans/timer-r1-messaging-80-seed9103.json",
+      "sha256": "65348b33274920b5fd75bf6872fd11533480a36286fc645b19bf8afb1242cf45"
+    }
+  ],
+  "createdAt": "2026-12-01T13:27:27.387Z",
+  "integrationVersion": 4,
+  "containmentProposalSha256": "4f616fd84766adb18c6b7aae824532f2430fe5c84d1249e279b082641a011bf3",
+  "approvedPackageSha256": "d2593b14c725e3d8fc1cd803bcc056d27504728bfb72bb382a3d12024b388d29",
+  "approvedSourceInventorySha256": "c857ca480852f9d2852d57e82792db9c163f9f17e6fcd707921dfd4743182c75",
+  "approvedRunId": "timing-r1-20261201-screen1"
+}

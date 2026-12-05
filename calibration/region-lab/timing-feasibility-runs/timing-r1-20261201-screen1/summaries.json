@@ -1,0 +1,95 @@
+[
+  {
+    "cell": {
+      "cellId": "timer-r1-baseline-40-seed9103",
+      "mode": "baseline",
+      "rps": 40,
+      "seed": 9103,
+      "position": 1
+    },
+    "dispatch": {
+      "cell": {
+        "cellId": "timer-r1-baseline-40-seed9103",
+        "mode": "baseline",
+        "rps": 40,
+        "seed": 9103,
+        "position": 1
+      },
+      "scope": "dispatch-only-not-cell-validity",
+      "operationalValid": false,
+      "reasons": [
+        "send chronology",
+        "missing sends",
+        "insufficient observation roots"
+      ],
+      "timingPass": false,
+      "full": {
+        "count": 211,
+        "p50": 7.736620923255941,
+        "p75": 12.33464703061054,
+        "p90": 14.339741704126936,
+        "p95": 15.175658194895732,
+        "p99": 15.727102043622835,
+        "max": 16.225954332861875,
+        "min": 0.09766187902096135
+      },
+      "observation": {
+        "count": 92,
+        "p50": 7.736620923255941,
+        "p75": 12.33464703061054,
+        "p90": 14.059498875893041,
+        "p95": 15.10789722751997,
+        "p99": 15.737750466898433,
+        "max": 15.737750466898433,
+        "min": 0.09766187902096135
+      },
+      "warmup": {
+        "count": 119,
+        "p50": 7.597284966157531,
+        "p75": 12.282831868022186,
+        "p90": 14.489537923193893,
+        "p95": 15.20635186881691,
+        "p99": 15.686566041827064,
+        "max": 16.225954332861875,
+        "min": 0.3352887685668975
+      },
+      "acceptance": false,
+      "productionCalibrated": false,
+      "stage8Complete": false
+    },
+    "lifecycleValid": false,
+    "lifecycleReasons": [
+      "collector failure: COMMON_MONITOR_OVERLAP",
+      "end deadline",
+      "cell-end trace: missing due callback",
+      "cell-end trace: unexpected cancel on due timer"
+    ],
+    "resourcesValid": false,
+    "resourceReasons": [
+      "skipped monitoring tick",
+      "common: missing planned tick",
+      "common: final capture freshness gap"
+    ],
+    "sourceStable": true,
+    "operationalValid": false,
+    "timingPass": false,
+    "reasons": [
+      "send chronology",
+      "missing sends",
+      "insufficient observation roots",
+      "collector failure: COMMON_MONITOR_OVERLAP",
+      "end deadline",
+      "cell-end trace: missing due callback",
+      "cell-end trace: unexpected cancel on due timer",
+      "skipped monitoring tick",
+      "common: missing planned tick",
+      "common: final capture freshness gap"
+    ],
+    "powerUnverified": false,
+    "rawBytes": 348214,
+    "recordCount": 1590,
+    "acceptance": false,
+    "productionCalibrated": false,
+    "stage8Complete": false
+  }
+]

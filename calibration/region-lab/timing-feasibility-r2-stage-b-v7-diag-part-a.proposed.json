@@ -1,0 +1,382 @@
+{
+  "format": "stressforge-timing-feasibility-r2-stage-b-v7-diag-part-a-contract-v1",
+  "id": "timing-feasibility-r2-stage-b-v7-diag-part-a",
+  "date": "2026-12-02",
+  "status": "proposed-not-approved-not-executable",
+  "contractStage": "part-a-telemetry-contract-and-schema-only-source-implementation-separately-scoped",
+  "reviewBasis": {
+    "codexV7DiagnosisReview": {
+      "file": "docs/CODEX-R2-STAGE-B-V7-DIAGNOSIS-REVIEW-2026-12-02.md",
+      "sha256": "5bf4120801b06d95689ab5696e37eb70733d45e99a7e98eb38ac60c24f67e97e"
+    },
+    "codexV7NativeResultReview": {
+      "file": "docs/CODEX-R2-STAGE-B-V7-NATIVE-RESULT-REVIEW-2026-12-02.md",
+      "sha256": "137fed40a32bcc59067179713b5bd63499f5f4396ed7e8697f1c54eba278be2d"
+    },
+    "codexVerifiedResult": {
+      "file": "docs/audit/region-lab-calibration-2026-11-28/r2-stage-b-v7-native-result-review-20261202/verified-result.json",
+      "sha256": "f0c866fbf46402d6d1656a5e3467227d77684e3bef43e1264827bca5016e681d"
+    },
+    "antigravityV7DiagnosisReport": {
+      "file": "docs/REGION-LAB-TIMING-R2-STAGE-B-V7-FAILURE-DIAGNOSIS-2026-12-02.md",
+      "sha256": "fa1d22c0c4b48a548111e33874b4073b04f59cd086714478ba788126ad2e5b8d"
+    },
+    "antigravityV7DiagnosisVerification": {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-diagnosis-20261202/v7-diagnosis-verification.json",
+      "sha256": "be24765c72399c13d0ce160235be5cd6334d81aedf18f3fe98f593684b9cb97c"
+    },
+    "companionContractGuide": "docs/REGION-LAB-TIMING-R2-STAGE-B-V7-DIAG-PART-A-CONTRACT-2026-12-02.md"
+  },
+  "authorization": {
+    "executable": false,
+    "isApprovalReceipt": false,
+    "diagnosticExecutionAuthorized": false,
+    "stageBCompilationAndNativeAuthorized": false,
+    "stageCPhysicalMeasurementAuthorized": false,
+    "attemptsAuthorized": 0,
+    "automaticRetry": false,
+    "rebuildRequired": false,
+    "partBDrainIncluded": false,
+    "sourceImplementationAuthorizedYet": false,
+    "requiresCodexContractReviewBeforeSourceImplementation": true,
+    "requiresCodexImplementationReviewAndSeparateOwnerReceiptBeforeNativeDiagnostic": true,
+    "r2ConsumptionLedgerMustRemainAbsent": true,
+    "v7ActivatedReceiptMustRemainUntouched": true,
+    "commitPushDeploy": false
+  },
+  "strictBehavioralInvariance": {
+    "noNewRetry": true,
+    "noNewPollOrGraceInterval": true,
+    "no50msDrain": true,
+    "noChangedTerminationRule": true,
+    "noChangedOwnedQueryTerminatedValidityRule": true,
+    "noChangedCadence": true,
+    "noChangedDeadlinesOrCleanupCutoff": true,
+    "noChangedHostOrPowerGates": true,
+    "noInPlaceModificationOfV7PinnedSources": true,
+    "noRebuildOfFrozenV7Binaries": true,
+    "timingsAreDiagnosticOnlyNotPerformanceAcceptanceEvidence": true
+  },
+  "reusedFrozenV7NativeBinaries": {
+    "reuseRationale": "Frozen V7 Broker V4 (2ccd7299...) already emits distinct HandleVerify wire payloads for H1-compatible root-only snapshot (rootExited:true, assignedCount:1, remainingPids:[rootPid], reason:'OWNED_TREE_REMAINS'), H2 non-root process snapshot (assignedCount>1 or remainingPids containing pid!=rootPid), and H3 query failure (verified:false, descendantsChecked:false, reason:'JOB_QUERY_FAILED'). JS-side raw wire capture before normalization distinguishes all three classes without modifying or rebuilding native C# sources. Any future request for native Marshal.GetLastWin32Error() telemetry requires an explicit versioned Broker V5 rationale (for example after observing H3) and separate reviewed authorization.",
+    "win32ErrorWirePolicy": {
+      "frozenBrokerV4EmitsWin32Error": false,
+      "valueWhenOmittedOnWire": null,
+      "provenanceWhenOmittedOnWire": "unavailable_in_frozen_broker_v4_wire",
+      "neverCoerceMissingToZero": true
+    },
+    "powerStatusHelperExe": {
+      "file": "calibration/region-lab/native/timing-r2-win32-power-status.exe",
+      "sha256": "f515a59e89febb1f1b77d66579a52bd26ce1be597cbee2331bed9d59606deb94",
+      "sourceFile": "calibration/region-lab/native/timing-r2-win32-power-status.cs",
+      "sourceSha256": "c1dc900fefabe45f104e11a83f80bf118e0173e6d3d6ede9ad8159731ad91d36",
+      "buildProvenanceFile": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-run-20261202/helper-build-provenance.json",
+      "buildProvenanceSha256": "62df029e1bf4155fb82ae45475292bdbe82a1c3bbb8bc2b69252ce5202f2ebfa"
+    },
+    "jobBrokerV4Exe": {
+      "file": "calibration/region-lab/native/timing-r2-win32-job-broker-v4.exe",
+      "sha256": "2ccd7299a94bcba022c9eecbaeddb7ee2c22311cdaa8416195fea6e0339f0207",
+      "sourceFile": "calibration/region-lab/native/timing-r2-win32-job-broker-v4.cs",
+      "sourceSha256": "636018e8440bd3e2d447da3454361528beb8db8b04d55fda5150926c86865ac8",
+      "buildProvenanceFile": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-run-20261202/broker-v4-build-provenance.json",
+      "buildProvenanceSha256": "aaf062b1f30b61efeb5c3d0f4ba6d1157bee09100da9c40cf40e185a43a2d461"
+    }
+  },
+  "boundedExecutionContract": {
+    "sessionsMax": 1,
+    "phaseScope": "phase1_real_helper_sequential_cadence_only",
+    "phases2And3Forbidden": true,
+    "brokerMode": "--mode=power-status-v2",
+    "fixturesUsed": false,
+    "maxSamples": 30,
+    "anchoredTickOffsetsMs": [
+      0, 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000,
+      10000, 11000, 12000, 13000, 14000, 15000, 16000, 17000, 18000, 19000,
+      20000, 21000, 22000, 23000, 24000, 25000, 26000, 27000, 28000, 29000
+    ],
+    "cadenceIntervalMs": 1000,
+    "phaseWatchdogMs": 60000,
+    "sampleDeadlineMs": 5000,
+    "immutableCleanupCutoffMs": 5000,
+    "hostAndPowerGates": {
+      "minPreflightAvailableMiB": 2048,
+      "minDuringAvailableMiB": 1536,
+      "minLogicalCpus": 4,
+      "requiredAcPower": "Online"
+    },
+    "stopConditions": [
+      "STOP_ON_FIRST_NON_AFFIRMATIVE_INITIAL_VERIFY_AFTER_EXISTING_REQUIRED_OWNED_CLEANUP",
+      "STOP_ON_PRE_CLEANUP_SAMPLE_FAILURE_AFTER_EXISTING_REQUIRED_OWNED_CLEANUP",
+      "STOP_ON_HOST_RAM_CPU_OR_AC_POWER_GATE_FAILURE",
+      "STOP_ON_FIXED_CADENCE_OVERLAP",
+      "STOP_ON_WATCHDOG_OR_PROTOCOL_OR_TRANSPORT_FAILURE",
+      "STOP_ON_30_CLEAN_SAMPLES_COMPLETED"
+    ],
+    "automaticRetry": false,
+    "boundedInstrumentationLimits": {
+      "maxControlLineBytes": 4096,
+      "maxDiagnosticWireLogBytes": 1048576,
+      "maxRawStdoutHexBytesPerSample": 64,
+      "measureInstrumentationOverheadPerSample": true,
+      "failClosedIfDiagnosticLogBudgetExceeded": true
+    }
+  },
+  "telemetryCaptureSchema": {
+    "schemaVersion": "timing-r2-diag-part-a-sample-telemetry-v1",
+    "capturePoint": "js_wire_observer_before_client_normalization_and_scope_lifecycle_wrapper",
+    "requiredPerSampleFields": [
+      "sampleIndex",
+      "invocationClass",
+      "plannedTickOffsetMs",
+      "role",
+      "generation",
+      "scopeId",
+      "jobId",
+      "rootPid",
+      "identityToken",
+      "clockDomain",
+      "timeOrigin",
+      "jobExitedEvent",
+      "initialForce",
+      "preCleanupReasons",
+      "initialVerify",
+      "forcedEscalation",
+      "forcedTerminate",
+      "postTerminateVerify",
+      "cleanupOutcome",
+      "sampleOutcome",
+      "instrumentationOverheadMs"
+    ],
+    "jobExitedEventFields": [
+      "receivedAtMs",
+      "exitCode",
+      "stdoutByteLength",
+      "stderrByteLength",
+      "stdoutLineEndingObserved",
+      "outputBudgetExceeded",
+      "rawLineBytes"
+    ],
+    "verifyCaptureFields": [
+      "reqId",
+      "sentAtMs",
+      "receivedAtMs",
+      "rttMs",
+      "rawLineBytes",
+      "rawReplyBeforeNormalization",
+      "rawMissingOrMalformedFields",
+      "win32Error",
+      "win32ErrorProvenance",
+      "derivedProof",
+      "isVerifiedExitProof",
+      "transportError"
+    ],
+    "forcedEscalationFields": [
+      "escalated",
+      "cause",
+      "triggeringRawReason",
+      "triggeringDerivedReason"
+    ],
+    "forcedEscalationAllowedCauses": [
+      "NONE",
+      "PRE_CLEANUP_FAILURE_FORCE_TRUE",
+      "INITIAL_VERIFY_NON_AFFIRMATIVE",
+      "INITIAL_VERIFY_THREW_OR_TIMED_OUT"
+    ],
+    "terminateCaptureFields": [
+      "reqId",
+      "sentAtMs",
+      "receivedAtMs",
+      "rttMs",
+      "rawLineBytes",
+      "rawReplyBeforeNormalization",
+      "rawMissingOrMalformedFields",
+      "derivedResult",
+      "transportError"
+    ],
+    "cleanupOutcomeFields": [
+      "cleanupComplete",
+      "forced",
+      "failure",
+      "unresolvedContainersAfterSample",
+      "cleanupCompletedAtMs"
+    ],
+    "sampleOutcomeFields": [
+      "valid",
+      "acPower",
+      "availableMiB",
+      "logicalCpus",
+      "reasons",
+      "completeLifecycleMs",
+      "completeToCleanupMs"
+    ],
+    "instrumentationOverheadFields": [
+      "capturePreSendTotalMs",
+      "capturePostRecvTotalMs",
+      "serializationBytes"
+    ],
+    "honestFailureRetentionRules": [
+      "Preserve raw JSON keys verbatim before normalization; omit keys that were absent on the wire and list them in rawMissingOrMalformedFields.",
+      "Never coerce missing win32Error to 0; record win32Error: null and win32ErrorProvenance: 'unavailable_in_frozen_broker_v4_wire'.",
+      "Record acPower: true as accepted Online token parsing per parsePowerStatusOutputV2 without claiming an unverified newline byte; report stdoutLineEndingObserved directly from the raw job-exited frame.",
+      "Never suppress, retry, or alter failed verify/terminate/cleanup outcomes."
+    ]
+  },
+  "outcomeClassificationTaxonomy": {
+    "noSpeculativeFixPrescribed": true,
+    "classes": {
+      "H1_COMPATIBLE_ROOT_ONLY_SNAPSHOT": {
+        "matchRule": "initialForce===false && initialVerify.rawReplyBeforeNormalization.ok===true && exited===false && verified===true && descendantsChecked===true && rootExited===true && assignedCount===1 && Array.isArray(remainingPids) && remainingPids.length===1 && remainingPids[0]===rootPid && reason==='OWNED_TREE_REMAINS'",
+        "interpretiveLimit": "Establishes ONLY that the already-signaled root PID was still present in JobObjectBasicProcessIdList at initial verify. Because existing forced cleanup immediately runs terminate, this single snapshot does NOT by itself prove spontaneous drain without termination."
+      },
+      "H2_NON_ROOT_PROCESS_OBSERVED": {
+        "matchRule": "initialForce===false && initialVerify.rawReplyBeforeNormalization.ok===true && exited===false && verified===true && descendantsChecked===true && reason==='OWNED_TREE_REMAINS' && (assignedCount > 1 || (Array.isArray(remainingPids) && remainingPids.some(p => p !== rootPid)))",
+        "interpretiveLimit": "Records exact non-root PID(s) assigned to the Job Object at initial verify; does not speculate on process identity beyond observed PID(s)."
+      },
+      "H3_JOB_QUERY_FAILED_OBSERVED": {
+        "matchRule": "initialForce===false && initialVerify.rawReplyBeforeNormalization.reason==='JOB_QUERY_FAILED' && verified===false && descendantsChecked===false",
+        "interpretiveLimit": "Establishes that QueryJobPids failed on initial verify; win32Error remains null ('unavailable_in_frozen_broker_v4_wire') under frozen Broker V4."
+      },
+      "OTHER_NON_AFFIRMATIVE_INITIAL_VERIFY": {
+        "matchRule": "initialForce===false && initialVerify non-affirmative and not matching H1_COMPATIBLE_ROOT_ONLY_SNAPSHOT, H2_NON_ROOT_PROCESS_OBSERVED, or H3_JOB_QUERY_FAILED_OBSERVED (for example rootExited===false, CLEANUP_ALREADY_EXPIRED, UNKNOWN_OR_CLOSED_JOB, STALE_EXIT_PROOF, or contradictory counts)",
+        "interpretiveLimit": "Preserves exact raw reply for Codex review without forcing into H1/H2/H3."
+      },
+      "PRE_CLEANUP_OR_INVALID_SAMPLE_BEFORE_VERIFY": {
+        "matchRule": "initialForce===true (helper error/stdout/stderr/budget/timeout/pre-cleanup failure before initial verify)",
+        "interpretiveLimit": "Distinct from V7 sample 5 (which entered cleanup with initialForce===false)."
+      },
+      "HOST_POWER_OVERLAP_OR_WATCHDOG_STOP": {
+        "matchRule": "Aborted by RAM/CPU/AC power gate, fixed-cadence overlap, or phase watchdog before any non-affirmative initial verify.",
+        "interpretiveLimit": "Inconclusive for V7 forced-cleanup root cause."
+      },
+      "INVALID_OR_INCOMPLETE_DIAGNOSTIC": {
+        "matchRule": "Protocol fault, malformed control frame, missing required telemetry fields, diagnostic log budget exceeded, unresolved container debt (>0), or failed post-terminate cleanup.",
+        "interpretiveLimit": "Diagnostic capture invalid; preserve all partial evidence and unresolved debt."
+      },
+      "INCONCLUSIVE_NO_RECURRENCE_IN_30_SAMPLES": {
+        "matchRule": "30/30 samples completed with affirmative initial verify, zero forced escalations, zero overlaps, and zero unresolved containers.",
+        "interpretiveLimit": "Strictly INCONCLUSIVE for V7 sample-5 root cause. NOT evidence that the V7 failure vanished, NOT Stage B pass, and NOT performance acceptance evidence."
+      }
+    }
+  },
+  "distinctOneShotReceiptAndExclusiveOutputs": {
+    "distinctDiagnosticReceiptPath": "calibration/region-lab/approval.timing-feasibility-r2-v7-diag-part-a.json",
+    "diagnosticReceiptCurrentlyExists": false,
+    "requiredDiagnosticReceiptSchema": {
+      "format": "stressforge-timing-r2-v7-diag-part-a-approval-v1",
+      "diagnosticPacketFile": "calibration/region-lab/timing-feasibility-r2-stage-b-v7-diag-part-a.proposed.json",
+      "diagnosticPacketSha256": "<exact 64-hex SHA-256 of finalized implementation-pinned packet revision>",
+      "diagnosticClosureInventorySha256": "<exact 64-hex SHA-256 of finalized diagnostic closure inventory>",
+      "reusedPowerHelperExeSha256": "f515a59e89febb1f1b77d66579a52bd26ce1be597cbee2331bed9d59606deb94",
+      "reusedJobBrokerV4ExeSha256": "2ccd7299a94bcba022c9eecbaeddb7ee2c22311cdaa8416195fea6e0339f0207",
+      "diagnosticExecutionAuthorized": true,
+      "attemptsAuthorized": 1,
+      "automaticRetry": false,
+      "partBDrainForbidden": true,
+      "rebuildForbidden": true,
+      "stageBFullValidationAuthorized": false,
+      "stageCPhysicalMeasurementAuthorized": false,
+      "exclusiveOutputDirectory": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-diag-part-a-run-20261202",
+      "oneShotExecutionMarkerFile": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-diag-part-a-run-20261202/diagnostic-execution-started.json"
+    },
+    "exclusiveOutputDirectory": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-diag-part-a-run-20261202",
+    "exclusiveOutputFiles": [
+      "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-diag-part-a-run-20261202/diagnostic-execution-started.json",
+      "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-diag-part-a-run-20261202/diagnostic-preflight-and-pins.json",
+      "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-diag-part-a-run-20261202/phase1-diag-part-a-telemetry.json",
+      "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-diag-part-a-run-20261202/diagnostic-summary.json"
+    ],
+    "exclusiveWriteMode": "wx",
+    "forbiddenTouches": [
+      "calibration/region-lab/approval.timing-feasibility-r2.json",
+      "calibration/region-lab/timing-feasibility-runs/timing-feasibility-r2-attempt-consumed.json",
+      "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-run-20261202/",
+      "docs/audit/stage8-antigravity-takeover/codex-stage-b-v7-standalone-20261202/"
+    ]
+  },
+  "plannedAdditiveInstrumentationClosure": {
+    "status": "pending_separate_source_implementation_after_codex_contract_review",
+    "testFixtureHygieneRule": "All new diagnostic tests MUST use explicit immutable/disposable in-memory receipt fixtures and NEVER read live on-disk calibration/region-lab/approval.timing-feasibility-r2.json; existing 58/60 live-tree test state remains visible and untouched.",
+    "plannedNewFilesNotYetImplemented": [
+      {
+        "file": "calibration/region-lab/lib/timing-r2-diag-part-a-observer.mjs",
+        "purpose": "Non-invasive JS-side raw-wire/lifecycle observer subclassing Win32JobBrokerClientV4 and wrapping scope.verifyExited / scope.terminateOwnedTree without modifying any of the 33 pinned V7 files or altering verification behavior; includes strict byte/overhead bounds and non-speculative outcome classifier.",
+        "sha256": null
+      },
+      {
+        "file": "calibration/region-lab/timing-feasibility-r2-stage-b-v7-diag-part-a.mjs",
+        "purpose": "Dedicated one-shot Phase-1-only diagnostic CLI enforcing distinct diagnostic receipt, exact packet + 33 V7 pin + additive instrumentation + reused frozen V7 binary verification, exclusive wx execution-start marker, and exclusive diagnostic output artifacts.",
+        "sha256": null
+      },
+      {
+        "file": "calibration/region-lab/test/timing-r2-diag-part-a.test.mjs",
+        "purpose": "Deterministic synthetic tests and targeted mutation checks (zero native execution, disposable in-memory receipt fixtures) proving raw wire capture before normalization, missing-field/win32Error:null honesty, behavioral invariance (zero drain/retry/gate drift), one-shot marker refusal, and all 8 outcome classifications.",
+        "sha256": null
+      }
+    ],
+    "finalPacketRevisionRequiredBeforeNativeAuthorization": "Once Codex reviews and accepts this contract and the separately scoped source-only implementation is completed and tested, a finalized packet revision (v2) will replace the three null hashes above with exact 64-hex SHA-256 pins and a full closure inventory digest before any owner diagnostic authorization is requested."
+  },
+  "preservedV7BaselinePins": {
+    "stageBV7Packet": {
+      "file": "calibration/region-lab/timing-feasibility-r2-stage-b-v7.proposed.json",
+      "sha256": "e0818ca60e7b415c9e7b75f38178bb26c4280d7b5e0216fbed4136627ce2661b"
+    },
+    "v7ActivatedReceipt": {
+      "file": "calibration/region-lab/approval.timing-feasibility-r2.json",
+      "sha256": "eecf342e3ed029306394613aba7c38395dc0752ec3a94410931e4de9f3821b15"
+    },
+    "v7ArchivedDeferredReceipt": {
+      "file": "docs/audit/stage8-antigravity-takeover/codex-stage-b-v7-standalone-20261202/archived-deferred-receipt.json",
+      "sha256": "9debada6a56be5e2da523d8c4c5785a6efb5a0440426358344513d49c9a24a37"
+    },
+    "v7ExecutionStartMarker": {
+      "file": "docs/audit/stage8-antigravity-takeover/codex-stage-b-v7-standalone-20261202/authorized-execution-started.json",
+      "sha256": "2b17ff8a48646cab6c0c25a007b243c173db23e0ff89e7aef6ef66723c71b607"
+    },
+    "v7FailedPhase1Evidence": {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-run-20261202/phase1-sequential-real-helper.json",
+      "sha256": "a4aac1787dc6f6a262ed96f8ba5e61933814719ddf27a7e018dd693bef46a517"
+    },
+    "v7FailedSummaryEvidence": {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-run-20261202/stage-b-validation-summary.json",
+      "sha256": "1a91b623e1e6832b634e15cedeb7cfd2379de37ecf8afc3623478a1217a96f29"
+    },
+    "r2ConsumptionLedgerMustBeAbsent": "calibration/region-lab/timing-feasibility-runs/timing-feasibility-r2-attempt-consumed.json",
+    "stageBV7SourceClosurePinCount": 33,
+    "stageBV7SourceClosureInventorySha256": "65c1d1f32c837788f102d6c67513a11e2af61c18134cb1640a241e5fc4e47509",
+    "stageBV7SourceClosurePins": {
+      "calibration/region-lab/timing-feasibility-r2.proposed.json": "5fd608ea329669fd2a274dcdfb4a955afb4e6ed8b7c0a77b6705523f9aa7af4b",
+      "calibration/region-lab/timing-feasibility-r1.proposed.json": "d8f0cd263d6790a2b78642bd617dabaa3f752fefb2510a8427cf175a40088d0a",
+      "calibration/region-lab/timing-feasibility-r2.mjs": "7b5aee0523a3c3e14f05f6cff2f0f90f6ff7b4f58428c68916b040f606c12a31",
+      "calibration/region-lab/lib/protocol.mjs": "d452e2ad865b7146d396dd8471bfcf9bd103359efbec8ddf517e5d0bde8c24d9",
+      "calibration/region-lab/lib/collector.mjs": "b04b38ed9542daf4f3fff7e9e53dc3cfc937bc9a71002b7cdc67e627f6379d82",
+      "calibration/region-lab/lib/v3-method.mjs": "496b7a11d0c13d5c6fed162ffd3fc2b121770d7718863cd524ac5e05bdaa4d42",
+      "calibration/region-lab/lib/empirical-fit.mjs": "dda86f56d4712ec1f870bd36f79099ef8523187abd0a743e5eed630241e56fb9",
+      "calibration/region-lab/lib/timing-r1-core.mjs": "bf8123265fed98badeda6ac627f76406f2dbba65688b63b5301ef48983614d0e",
+      "calibration/region-lab/lib/timing-r1-timers.mjs": "53ed824f06bf13e24db2bae3b8dcb785e8872ea15065204b5df20bf64b57094a",
+      "calibration/region-lab/lib/timing-r1-host-sampler.mjs": "dda55aec4c32cdb83d66cfef4cf1dbc3ed36c2c9e6fd0f27ee2f4a39bd9a9a67",
+      "calibration/region-lab/lib/timing-r1-native-v3.mjs": "3747023c659f5b2255afc434aee19fd6be93c156f34d9383ace79213cf1c6c1a",
+      "calibration/region-lab/lib/timing-r2-core.mjs": "a64039db7879f7c468c9127b028fb0c054f053ba02bf13c2271e9ce61590d0fa",
+      "calibration/region-lab/lib/timing-r2-host-sampler.mjs": "53a084cd7266d33b8cd148a234b52572d01b025f39273ebcb68b96c9ff676691",
+      "calibration/region-lab/lib/timing-r2-package-binding.mjs": "8efdac784d189a5f0cc7cd72373c68fe7092510e03cea8aa9e5693c7576d38fc",
+      "calibration/region-lab/lib/timing-r2-harness.mjs": "17a2ae9eb01c2a5df95cbe590a4e1c77f397337f469ca63f1fb2a67c1852c48e",
+      "calibration/region-lab/native/timing-r2-win32-job-broker-v3.cs": "cfbade5b7d7448ecf7436a15b14c0b33654dece0bbd840c9249ffedefc7f4723",
+      "calibration/region-lab/native/timing-r2-win32-power-status.cs": "c1dc900fefabe45f104e11a83f80bf118e0173e6d3d6ede9ad8159731ad91d36",
+      "calibration/region-lab/test/timing-r2-core-and-parser.test.mjs": "432965fad5601cd2591cd78d75f33255fa10d8847e3edec8d4a6a0139ff82cef",
+      "calibration/region-lab/test/timing-r2-host-sampler.test.mjs": "bbd967c29dcab5190d58f8b3cf4758facc1a5225819fa03eab5067d5eb35a01e",
+      "calibration/region-lab/test/timing-r2-ownership-deadlines.test.mjs": "49409e3f140fd1b5a9400f07adf26bab81f8e3e72fe8593d89bc546b98a95006",
+      "calibration/region-lab/test/timing-r2-package-binding.test.mjs": "903bf3f0c9bd5c8a7ae6bff4a7e7baf8def9d397836eac06eb883a6a3fa07581",
+      "calibration/region-lab/test/timing-r2-csharp-contract.test.mjs": "e396505bc1cefea48ec8ed5fdbcf0c1f5b7458f16a113477e857388a10fafec3",
+      "calibration/region-lab/native/timing-r2-win32-job-broker-v4.cs": "636018e8440bd3e2d447da3454361528beb8db8b04d55fda5150926c86865ac8",
+      "calibration/region-lab/lib/timing-r2-win32-broker-client-v3.mjs": "1a6974e5b6cc189b79f35e003385f53c564c50de626bc94da8afe777fa83c8f0",
+      "calibration/region-lab/lib/timing-r2-win32-broker-client-v4.mjs": "be0d8e857ecc40d4fc4289bae8fe826ffd56d65d1c2d0482daaac159e9bd05d4",
+      "calibration/region-lab/lib/timing-r2-stage-b-runner.mjs": "6fc716efc6db966432ab0a7798ae8ce1fc230ab3b7225f7b9bff64a7325a2b17",
+      "calibration/region-lab/lib/timing-r2-stage-b-fixtures.mjs": "084d2996dd71f75784e457577f58c6d58cea4e14a4d35da3c5a6a3053f87f681",
+      "calibration/region-lab/timing-feasibility-r2-stage-b.mjs": "356979a4949830dac88d2eba2e4887fcd9b6657ee754c57f8b04100147c4be73",
+      "calibration/region-lab/test/timing-r2-broker-v3-wire-protocol.test.mjs": "8e2d8bc2cb7491261c5ac55d2d8468d22c339a05794766f5c363afcfb576f68d",
+      "calibration/region-lab/test/timing-r2-broker-v4-emergency-proof.test.mjs": "90c8665e2e4ef782ad51248519a35009efca9681d7c1d423b2e0b2b23cb4515e",
+      "calibration/region-lab/test/timing-r2-stage-b-runner.test.mjs": "b3d0392b8034453498eee2912f1781dcf96e0596e2cae42c91790774c109a9ea",
+      "calibration/region-lab/test/timing-r2-stage-b-scheduling-watchdogs.test.mjs": "809e005051d0a7db63761d51d80cf9ebe280de4ac9846e4576b60e2a080e90a7",
+      "calibration/region-lab/test/timing-r2-stage-b-integration.test.mjs": "ebb1b09ac61b7dcd759410fa3c21cbb436d5b55c3e6b696d4f5d687272c6aa4a"
+    }
+  }
+}

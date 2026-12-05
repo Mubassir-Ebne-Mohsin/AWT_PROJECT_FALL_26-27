@@ -1,0 +1,40 @@
+{
+  "format": "pgcpu1-typed-physical-topology-proposal-v1",
+  "dateLocal": "2026-12-04",
+  "status": "SOURCE_IMPLEMENTED_NOT_APPROVED_FOR_PHYSICAL_EXECUTION",
+  "executable": false,
+  "attemptsAuthorized": 0,
+  "nativeExecutionAuthorized": false,
+  "compilationAuthorized": false,
+  "fittingAuthorized": false,
+  "methodSha256": "7b78939a3880986d4b13809f0fc1e7f9001ef22044e75ec5b2e15fa87c04032b",
+  "topology": {
+    "workers": "Two Node worker_threads sharing the parent process PID; identities are ownerPid/threadId/launchToken/entry hash and actual observed exit events",
+    "broker": "One parent-owned frozen V5 custodian, native protocol 6; handshake/PID/session/process exit plus raw shutdown proof; only existing power_status_v2_exact helper profile",
+    "postgres": "Fresh managed loopback cluster on 127.0.0.1:55470, user/database sf_pgcpu1; exclusive run directory and marker hash, pinned tools, registered postmaster PID, pg_ctl stop, absent PID file and listener",
+    "helpers": "Native V5 two-phase suspended Job Object helpers registered before resume; full identity-bound exit/empty-descendant proofs retained"
+  },
+  "cleanup": {
+    "parentAbsoluteBudgetMs": 5000,
+    "rpcDrainTerminationReserveMs": 500,
+    "tierRule": "After raw RPC drain, start independently deadline-bounded helper, thread, PostgreSQL and broker tiers; no hung tier may skip another; all share the same original parent cutoff",
+    "noNewAllowance": true,
+    "noAutomaticMeasurementRetry": true,
+    "evidenceTypes": "Thread exit, custodian shutdown, managed PostgreSQL control and helper kernel Job Object proofs remain distinct; never relabel them as identical OS containment"
+  },
+  "preparation": {
+    "separateFromExposureAndFiveSecondLaunch": true,
+    "maximumEngineeringBudgetMs": 60000,
+    "requiredReview": "Exact physical packet must pin preparation scope/resource gates/deadlines and archive startup failures; this proposal does not authorize preparation"
+  },
+  "clock": "Local BigInt monotonic origins and causal message bounds; helper power observation is not a fabricated exact API timestamp; same-parent broker API offset only",
+  "sourceClosure": {
+    "engineeringManifestSha256": "9c84c929b238c2c6ad8655464f56fdf6e5f158417d2477a141b0bd947abf53d7",
+    "staticSourcePackageFiles": 80,
+    "nativeRuntimeFiles": 9,
+    "unresolvedStaticDependencies": 0,
+    "limitations": "Static literal graph and package resolution metadata, not observed runtime closure; runtime-read data/receipt/registration inputs and the parser/tool must be separately pinned in the exact packet"
+  },
+  "numericalGates": "No accuracy/resource/stability threshold is relaxed or accepted by this proposal",
+  "activation": "Existing physical-start guard still refuses default real Worker and command paths. A fresh exact private authorization/registration/attempt binding and independently reviewed qualification packet are required. Historical consumed receipts cannot authorize this method."
+}

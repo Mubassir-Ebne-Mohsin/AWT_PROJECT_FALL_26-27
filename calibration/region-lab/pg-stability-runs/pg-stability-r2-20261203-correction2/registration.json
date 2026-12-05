@@ -1,0 +1,164 @@
+{
+  "format": "stressforge-pg-stability-r2-run-registration-v1",
+  "parentProposalSha256": "1cec056df593e8dbd200391251bb274abb4e9f195ea59055ba815c1c0496974d",
+  "runId": "pg-stability-r2-20261203-correction2",
+  "packageSha256": "c2c778f8b03b371a99f3bc4958ed187b0275da8eef8568b6b465a79838a79a2c",
+  "inventorySha256": "8ec7c2e6fe4565230b1f9de826d90fd0ac66b4461adcd058fa072550b3721f40",
+  "receiptSha256": "b75b034f2e149d1b53f643044789c26c49f9dc92eb1b27e96e90d52b723e2f7c",
+  "sourcePins": {
+    "calibration/region-lab/lib/collector.mjs": "b04b38ed9542daf4f3fff7e9e53dc3cfc937bc9a71002b7cdc67e627f6379d82",
+    "calibration/region-lab/lib/empirical-fit.mjs": "dda86f56d4712ec1f870bd36f79099ef8523187abd0a743e5eed630241e56fb9",
+    "calibration/region-lab/lib/pg-stability-collector.mjs": "bf7e81396f46d16db208877832904a0245e830b02a9782d5880aed21d363408e",
+    "calibration/region-lab/lib/pg-stability-core.mjs": "ac7cf038047a38bfd577bfbd2cca3efeef814defb40b83dff39e553d2334921d",
+    "calibration/region-lab/lib/pg-stability-native.mjs": "3e2cfb1b65e0adaf4025e66ecfa490c0e154ea6b16bfb8031f480bc3e0ec07ae",
+    "calibration/region-lab/lib/pg-stability-pool.mjs": "7329a812534999e361a6e5e87d7651f389ce5f54e13393b9989120de085cb528",
+    "calibration/region-lab/lib/pg-stability-r2-binding.mjs": "ba9f68c037002d1decbfc052d80b8fbccabe591d316e54af3a54fc651ae154f5",
+    "calibration/region-lab/lib/pg-stability-r2-campaign.mjs": "dc06484e1ff2dd17a329bc30a5f78f5488efc0d451e5d51c7508a63e91fef27e",
+    "calibration/region-lab/lib/pg-stability-r2-runtime.mjs": "3c95834d659ce2fe09e07a427a274324479117a9c23205ac2dd309143ee2687e",
+    "calibration/region-lab/lib/pg-stability-r2-verifier.mjs": "434088e32b802ad05fa55c4b22996c41834ac59d2d9a333c6dd400e222b24f69",
+    "calibration/region-lab/lib/pg-stability-r2v2-binding.mjs": "5bc3d3941dc6d48004fc7ca89e6ce2a0d1ea44add427e1d13cdca77253b03035",
+    "calibration/region-lab/lib/pg-stability-r2v2-campaign.mjs": "1ee8d0109b6289a96b7fd84e18079bbe16700d74315b0bb7c63389a40d05d7bc",
+    "calibration/region-lab/lib/pg-stability-r2v2-guards.mjs": "206662f22403144083ecfedbd27a9fdf2150d6b40be5fdd20010f73b245d6054",
+    "calibration/region-lab/lib/pg-stability-r2v2-native.mjs": "50170968ec5b0ac6da0cefcf2efa1ea755b7a8c7e06a0de3a12b5b37a296e382",
+    "calibration/region-lab/lib/pg-stability-r2v2-runtime.mjs": "7012531509178623f349dea2fbea2aaedeb7cf3a8b17713e109811a041404999",
+    "calibration/region-lab/lib/pg-stability-r2v2-verifier.mjs": "4cb26f5343a5c484480bd716db0d382c175f7d57becbd53c2491b0c7a97d391c",
+    "calibration/region-lab/lib/pg-stability-worker.mjs": "abcf7a55822c464b5845aa74303f2f465c2097b58e99b0386a9aba9e5ff69490",
+    "calibration/region-lab/lib/protocol.mjs": "d452e2ad865b7146d396dd8471bfcf9bd103359efbec8ddf517e5d0bde8c24d9",
+    "calibration/region-lab/lib/timing-r1-core.mjs": "bf8123265fed98badeda6ac627f76406f2dbba65688b63b5301ef48983614d0e",
+    "calibration/region-lab/lib/timing-r1-host-sampler.mjs": "dda55aec4c32cdb83d66cfef4cf1dbc3ed36c2c9e6fd0f27ee2f4a39bd9a9a67",
+    "calibration/region-lab/lib/timing-r1-native-v3.mjs": "3747023c659f5b2255afc434aee19fd6be93c156f34d9383ace79213cf1c6c1a",
+    "calibration/region-lab/lib/timing-r1-timers.mjs": "53ed824f06bf13e24db2bae3b8dcb785e8872ea15065204b5df20bf64b57094a",
+    "calibration/region-lab/lib/timing-r2-core.mjs": "a64039db7879f7c468c9127b028fb0c054f053ba02bf13c2271e9ce61590d0fa",
+    "calibration/region-lab/lib/timing-r2-harness.mjs": "17a2ae9eb01c2a5df95cbe590a4e1c77f397337f469ca63f1fb2a67c1852c48e",
+    "calibration/region-lab/lib/timing-r2-host-sampler.mjs": "53a084cd7266d33b8cd148a234b52572d01b025f39273ebcb68b96c9ff676691",
+    "calibration/region-lab/lib/timing-r2-m3-highres-timer-v3.mjs": "87ff86e98f463dfb2cad846518f37b569e09659db18bb99241671dde6120c635",
+    "calibration/region-lab/lib/timing-r2-package-binding.mjs": "8efdac784d189a5f0cc7cd72373c68fe7092510e03cea8aa9e5693c7576d38fc",
+    "calibration/region-lab/lib/timing-r2-stage-b-runner.mjs": "6fc716efc6db966432ab0a7798ae8ce1fc230ab3b7225f7b9bff64a7325a2b17",
+    "calibration/region-lab/lib/timing-r2-win32-broker-client-v3.mjs": "1a6974e5b6cc189b79f35e003385f53c564c50de626bc94da8afe777fa83c8f0",
+    "calibration/region-lab/lib/timing-r2-win32-broker-client-v4.mjs": "be0d8e857ecc40d4fc4289bae8fe826ffd56d65d1c2d0482daaac159e9bd05d4",
+    "calibration/region-lab/lib/timing-r2-win32-broker-client-v5.mjs": "1022988a02a4504386e670120eaea658d1222391877c6981f118c8fe8725528d",
+    "calibration/region-lab/lib/v3-method.mjs": "496b7a11d0c13d5c6fed162ffd3fc2b121770d7718863cd524ac5e05bdaa4d42",
+    "calibration/region-lab/native/timing-r2-win32-highres-pacer-v1.exe": "c6919ec72e0d9d98b3edda9773c42f7e349e91bcf3c8a8cd8056be292faa8a93",
+    "calibration/region-lab/native/timing-r2-win32-job-broker-v5.exe": "4f472660be7d958311c9505dba64322efe50c424c6a35c58813ab9ea1599bf83",
+    "calibration/region-lab/native/timing-r2-win32-power-status-v2.exe": "78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a91",
+    "calibration/region-lab/postgres-stability-r1.proposed.json": "1cec056df593e8dbd200391251bb274abb4e9f195ea59055ba815c1c0496974d",
+    "calibration/region-lab/postgres-stability-r2-v2.mjs": "69aa8a3b8b280c99e8f803d17aab0f91b2a1856b9a5682c7cb91468fabf4f4ff",
+    "calibration/region-lab/postgres-stability-r2.mjs": "981dda12977a25eacd111490072530fe3f3df75921bd429ee40423fcd638f942",
+    "calibration/region-lab/postgres-stability-r2.proposed.json": "983cc55063e5276371d0f450783d4de8a30ed11c5dee59322d4abc72842c2502",
+    "calibration/region-lab/run-authorized-pg-stability-r2-v2.ps1": "edd172bf81c2d0caa919e307256d13d01ebcb8f86c8254090315785bf2291fe3",
+    "calibration/region-lab/run-authorized-pg-stability-r2.ps1": "9108e88edf4bd2759cce3499fcffcb2ddae8e2105e24916fa53097c8f67e2053",
+    "calibration/region-lab/test/lp1-native-fixtures.mjs": "864ed49c9f2b76a2344675f490a16d7d17ec7b350698db0bf3f3772f85b0115b",
+    "calibration/region-lab/test/pg-stability-r2.test.mjs": "fdca567f95c0f6cc2ba16a0a40bac0aa1faff7e5b72494d052a5aa981e419ce9",
+    "calibration/region-lab/test/pg-stability-r2v2.test.mjs": "b63cee341535329f44b92af83c0be1fc84ad3ff9c666a4602b0e7f2110e69a84",
+    "calibration/region-lab/timing-feasibility-runs/timing-feasibility-r2-attempt-consumed.json": "163682f68c363d6afb01d83bcb8d14e7877958f87411ab1c20ed7ac9e24994ee",
+    "calibration/region-lab/timing-feasibility-runs/timing-feasibility-r2-v3-attempt-consumed.json": "bfb4e9b1c6a51ae7f217f91ff7ddb0f22e7528d8fcbf9a26d8a84b5fb1378727",
+    "calibration/region-lab/timing-feasibility-runs/timing-r2-m3-20261203-v3-pacer-screen1/manifest.json": "77864e10f5313cbecc057dc72f4fdca378587abc6753ba79913c7fe1361d7eb4",
+    "calibration/region-lab/timing-r2-m3-measurement.v3.proposed.json": "386041fff98b434b62751f4aabba359b46932dc3979776a57b3d3d8e19b98cbc",
+    "docs/audit/region-lab-calibration-2026-11-28/m3-v3-screen-result-20261203/independent-m3-v3-screen-decision.json": "2dbddc94f59110bcf3123afaec759af8cdcf0324059a3de29907fe5c2cf5f644"
+  },
+  "runtime": {
+    "platform": "win32",
+    "arch": "x64",
+    "node": "v24.14.1",
+    "nodeExecutableSha256": "58e74bf02fc5bbacc41dcb8bef089961cd5bddd37830b87784e4fc624d145d1f",
+    "osRelease": "10.0.26300"
+  },
+  "frozenNativeBinaries": {
+    "calibration/region-lab/native/timing-r2-win32-power-status-v2.exe": "78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a91",
+    "calibration/region-lab/native/timing-r2-win32-job-broker-v5.exe": "4f472660be7d958311c9505dba64322efe50c424c6a35c58813ab9ea1599bf83",
+    "calibration/region-lab/native/timing-r2-win32-highres-pacer-v1.exe": "c6919ec72e0d9d98b3edda9773c42f7e349e91bcf3c8a8cd8056be292faa8a93"
+  },
+  "plans": [
+    {
+      "cellId": "pg-stability-r1-sleep-40-seed6011",
+      "file": "plans/pg-stability-r1-sleep-40-seed6011.json",
+      "sha256": "9a7a17582afd53a2941808237b63b42717a0f0bfd320f0e1b95ac9d177c3e372"
+    },
+    {
+      "cellId": "pg-stability-r1-control-80-seed6011",
+      "file": "plans/pg-stability-r1-control-80-seed6011.json",
+      "sha256": "748d0d97298e6cc7be1d5d0eedb4bed375342f09d5d9741fc817613e83ddf159"
+    },
+    {
+      "cellId": "pg-stability-r1-sleep-220-seed6011",
+      "file": "plans/pg-stability-r1-sleep-220-seed6011.json",
+      "sha256": "9cd0820807e94c73d09ce07fae72b9260afd48244ed1ee881b10eb54899534e5"
+    },
+    {
+      "cellId": "pg-stability-r1-control-40-seed6011",
+      "file": "plans/pg-stability-r1-control-40-seed6011.json",
+      "sha256": "b87973ca73dcfbd2038c513b37e5e496889d7e463ab7884984b3c1ff8fe0fdfb"
+    },
+    {
+      "cellId": "pg-stability-r1-sleep-80-seed6011",
+      "file": "plans/pg-stability-r1-sleep-80-seed6011.json",
+      "sha256": "81b6ff24bee75ffdd55f009fd7927c340f13dd9771acb81757e5576d54dd007e"
+    },
+    {
+      "cellId": "pg-stability-r1-control-220-seed6011",
+      "file": "plans/pg-stability-r1-control-220-seed6011.json",
+      "sha256": "bccde8a7c4c841d7fa3804196e7d2c57e8a9104c90bcce8a5592c8d0bcbe4520"
+    },
+    {
+      "cellId": "pg-stability-r1-control-220-seed6029",
+      "file": "plans/pg-stability-r1-control-220-seed6029.json",
+      "sha256": "4001261e7799126978d7fa48c08789933bf2d12cecafe94829dd00701c1af151"
+    },
+    {
+      "cellId": "pg-stability-r1-sleep-80-seed6029",
+      "file": "plans/pg-stability-r1-sleep-80-seed6029.json",
+      "sha256": "6d5b3e39bfd2cc0dd77aecbed554d0efee49499a7bc6427fddb75c879f00dcd8"
+    },
+    {
+      "cellId": "pg-stability-r1-control-40-seed6029",
+      "file": "plans/pg-stability-r1-control-40-seed6029.json",
+      "sha256": "4d831d7214b70b52265f0d1228744545fe518b757e08ec0b60e6291453a5c8af"
+    },
+    {
+      "cellId": "pg-stability-r1-sleep-220-seed6029",
+      "file": "plans/pg-stability-r1-sleep-220-seed6029.json",
+      "sha256": "9ed440952935cc740e51f8c8d66db90617d17b983b604250717a0eb6785db23d"
+    },
+    {
+      "cellId": "pg-stability-r1-control-80-seed6029",
+      "file": "plans/pg-stability-r1-control-80-seed6029.json",
+      "sha256": "6d6cb95a5cbda55fbcefbcd5b458f956a6f6a48262bf869085c0321c287b4afc"
+    },
+    {
+      "cellId": "pg-stability-r1-sleep-40-seed6029",
+      "file": "plans/pg-stability-r1-sleep-40-seed6029.json",
+      "sha256": "fb1a36ad656f635d52751e781fc52cb67ba1263ed3bc3957f1ff88fe896b67d9"
+    },
+    {
+      "cellId": "pg-stability-r1-control-40-seed6047",
+      "file": "plans/pg-stability-r1-control-40-seed6047.json",
+      "sha256": "288ca1f7390989215f4561eb91f36e790e3a861046bc2d25b3085cac5d393fb4"
+    },
+    {
+      "cellId": "pg-stability-r1-sleep-80-seed6047",
+      "file": "plans/pg-stability-r1-sleep-80-seed6047.json",
+      "sha256": "b6e67d6e5633d946d67f813b0d6b97648b2a0e507507b8edb0859b7637077934"
+    },
+    {
+      "cellId": "pg-stability-r1-control-220-seed6047",
+      "file": "plans/pg-stability-r1-control-220-seed6047.json",
+      "sha256": "6c3040da55856dc7311fb3360e9173004a7b5df4cb613ea7c42d3a7f57eb0aa4"
+    },
+    {
+      "cellId": "pg-stability-r1-sleep-40-seed6047",
+      "file": "plans/pg-stability-r1-sleep-40-seed6047.json",
+      "sha256": "e00a7ff8708bab0e46fc8c4145fd1a878a46c04ebcec70cd46a05d578c4847ac"
+    },
+    {
+      "cellId": "pg-stability-r1-control-80-seed6047",
+      "file": "plans/pg-stability-r1-control-80-seed6047.json",
+      "sha256": "999d4641cceddb2266efd482313878251f5415a75ef9ba99b9bce6498df15738"
+    },
+    {
+      "cellId": "pg-stability-r1-sleep-220-seed6047",
+      "file": "plans/pg-stability-r1-sleep-220-seed6047.json",
+      "sha256": "4fb3eda5f4aa7f64ed0706d213c50cf8cf32f5c6f230ae35a9faa7ffe1c550a7"
+    }
+  ],
+  "testOnly": false
+}

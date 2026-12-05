@@ -1,0 +1,371 @@
+{
+  "format": "stressforge-region-calibration-protocol-v1",
+  "id": "region-lab-controlled-fixtures-v2-empirical-proposal",
+  "status": "proposal-not-approved-not-executable",
+  "date": "2026-11-28",
+  "scope": "Local controlled HTTP/worker/PG fixtures only. No production hardware, commercial CDN/database/provider or geographic accuracy claim. No reference profile promoted by a passing local report.",
+  "timing": {
+    "warmupMs": 10000,
+    "durationMs": 30000,
+    "deadlineMs": 1000,
+    "drainMs": 3000
+  },
+  "repetitions": [
+    101,
+    202,
+    303
+  ],
+  "fittingSeed": 11,
+  "arrival": "poisson",
+  "familyCases": [
+    {
+      "family": "single",
+      "fit": {
+        "id": "single-fit",
+        "rps": 20,
+        "seed": 11
+      },
+      "heldout": [
+        {
+          "id": "single-heldout-1",
+          "rps": 40
+        },
+        {
+          "id": "single-heldout-2",
+          "rps": 110
+        }
+      ],
+      "fixture": {
+        "workMs": 10,
+        "replicas": 1,
+        "slots": 1,
+        "waitingCapacity": 128,
+        "hitRatio": 0.8,
+        "quotaRps": 50,
+        "quotaBurst": 10,
+        "networkDelayMs": 0,
+        "outageStartMs": 20000,
+        "outageDurationMs": 3000,
+        "detectionMs": 500,
+        "switchMs": 250,
+        "failbackMs": 250
+      }
+    },
+    {
+      "family": "replicas",
+      "fit": {
+        "id": "replicas-fit",
+        "rps": 40,
+        "seed": 11
+      },
+      "heldout": [
+        {
+          "id": "replicas-heldout-1",
+          "rps": 80
+        },
+        {
+          "id": "replicas-heldout-2",
+          "rps": 220
+        }
+      ],
+      "fixture": {
+        "workMs": 10,
+        "replicas": 2,
+        "slots": 1,
+        "waitingCapacity": 128,
+        "hitRatio": 0.8,
+        "quotaRps": 50,
+        "quotaBurst": 10,
+        "networkDelayMs": 0,
+        "outageStartMs": 20000,
+        "outageDurationMs": 3000,
+        "detectionMs": 500,
+        "switchMs": 250,
+        "failbackMs": 250
+      }
+    },
+    {
+      "family": "pool",
+      "fit": {
+        "id": "pool-fit",
+        "rps": 40,
+        "seed": 11
+      },
+      "heldout": [
+        {
+          "id": "pool-heldout-1",
+          "rps": 80
+        },
+        {
+          "id": "pool-heldout-2",
+          "rps": 220
+        }
+      ],
+      "fixture": {
+        "workMs": 10,
+        "replicas": 1,
+        "slots": 2,
+        "waitingCapacity": 128,
+        "hitRatio": 0.8,
+        "quotaRps": 50,
+        "quotaBurst": 10,
+        "networkDelayMs": 0,
+        "outageStartMs": 20000,
+        "outageDurationMs": 3000,
+        "detectionMs": 500,
+        "switchMs": 250,
+        "failbackMs": 250
+      }
+    },
+    {
+      "family": "cache",
+      "fit": {
+        "id": "cache-fit",
+        "rps": 80,
+        "seed": 11
+      },
+      "heldout": [
+        {
+          "id": "cache-heldout-1",
+          "rps": 200
+        },
+        {
+          "id": "cache-heldout-2",
+          "rps": 550
+        }
+      ],
+      "fixture": {
+        "workMs": 10,
+        "replicas": 1,
+        "slots": 1,
+        "waitingCapacity": 128,
+        "hitRatio": 0.8,
+        "quotaRps": 50,
+        "quotaBurst": 10,
+        "networkDelayMs": 0,
+        "outageStartMs": 20000,
+        "outageDurationMs": 3000,
+        "detectionMs": 500,
+        "switchMs": 250,
+        "failbackMs": 250
+      }
+    },
+    {
+      "family": "queue",
+      "fit": {
+        "id": "queue-fit",
+        "rps": 20,
+        "seed": 11
+      },
+      "heldout": [
+        {
+          "id": "queue-heldout-1",
+          "rps": 40
+        },
+        {
+          "id": "queue-heldout-2",
+          "rps": 110
+        }
+      ],
+      "fixture": {
+        "workMs": 10,
+        "replicas": 1,
+        "slots": 1,
+        "waitingCapacity": 128,
+        "hitRatio": 0.8,
+        "quotaRps": 50,
+        "quotaBurst": 10,
+        "networkDelayMs": 0,
+        "outageStartMs": 20000,
+        "outageDurationMs": 3000,
+        "detectionMs": 500,
+        "switchMs": 250,
+        "failbackMs": 250
+      }
+    },
+    {
+      "family": "external",
+      "fit": {
+        "id": "external-fit",
+        "rps": 20,
+        "seed": 11
+      },
+      "heldout": [
+        {
+          "id": "external-heldout-1",
+          "rps": 40
+        },
+        {
+          "id": "external-heldout-2",
+          "rps": 80
+        }
+      ],
+      "fixture": {
+        "workMs": 10,
+        "replicas": 1,
+        "slots": 1,
+        "waitingCapacity": 128,
+        "hitRatio": 0.8,
+        "quotaRps": 50,
+        "quotaBurst": 10,
+        "networkDelayMs": 0,
+        "outageStartMs": 20000,
+        "outageDurationMs": 3000,
+        "detectionMs": 500,
+        "switchMs": 250,
+        "failbackMs": 250
+      }
+    },
+    {
+      "family": "failover",
+      "fit": {
+        "id": "failover-fit",
+        "rps": 20,
+        "seed": 11
+      },
+      "heldout": [
+        {
+          "id": "failover-heldout-1",
+          "rps": 40
+        },
+        {
+          "id": "failover-heldout-2",
+          "rps": 70
+        }
+      ],
+      "fixture": {
+        "workMs": 10,
+        "replicas": 1,
+        "slots": 1,
+        "waitingCapacity": 128,
+        "hitRatio": 0.8,
+        "quotaRps": 50,
+        "quotaBurst": 10,
+        "networkDelayMs": 20,
+        "outageStartMs": 20000,
+        "outageDurationMs": 3000,
+        "detectionMs": 500,
+        "switchMs": 250,
+        "failbackMs": 250
+      }
+    }
+  ],
+  "fitPolicy": {
+    "minimumServiceSamplesPerStage": 200,
+    "cohort": "only fitting-run measured-arrival roots; processing spans exclude queue wait and must be directly instrumented for each mapped stage",
+    "method": "For every mapped stage, use all eligible fitting-only observed processing samples as an equal-weight empirical distribution, including zeros and all tails. No constant/lognormal choice, CV clipping, mean floor, outlier removal, extrapolation or heldout fitting. Sort an independent copy for canonical sampling; preserve raw order/hash. Negative/nonfinite/>60000ms values, fewer than200 or more than10000 observations, or all-zero unresolved stages invalidate fit. No truncation/subsampling to meet bounds.",
+    "overhead": "separately instrument actual HTTP/controller and any Map/PG terminal stages. Never infer fixed overhead from a latency that still includes queue wait; never add a fictional database demand. Unsupported physical-to-model mappings remain inconclusive.",
+    "freeze": "source-manifest.json and registration.json are immutable exclusive-created artifacts before first fitting; fit-manifest.json binds measured input hashes and resolved profiles before any heldout simulation or measurement. Source changes after freeze invalidate the session; changed rules require new owner approval.",
+    "disjoint": "heldout rates/seeds never supply fitting samples. No refitting, dropping failed repetitions or best-of retries. Additional healthy failover fitting run targets fallback independently.",
+    "empirical": {
+      "minimumSamples": 200,
+      "maximumSamplesPerStage": 10000,
+      "maximumStagesPerProfile": 32,
+      "maximumSamplesPerProfile": 50000,
+      "maximumExpandedSamplesPerModelInput": 250000,
+      "sampleRangeMs": [
+        0,
+        60000
+      ],
+      "stream": "SHA256 UTF8 JSON [seed,...keys,\"empirical-v2\"], first BE uint32; floor(((uint32+0.5)/2^32)*sampleCount)",
+      "allStages": true,
+      "unsupportedCorrelation": "Independent marginal resampling does not claim preservation of temporal/cross-stage correlations or unseen-tail accuracy. Clock/preemption noise not isolated by resampling. Retain these limitations and use unchanged heldout gates.",
+      "oldEvidence": "Both v1 attempts remain inconclusive. No retroactive fitting/acceptance. Fresh source registration and fitting exposures required."
+    }
+  },
+  "rules": {
+    "throughputRelative": 0.1,
+    "p50Relative": 0.15,
+    "p50AbsoluteMs": 1,
+    "p95Relative": 0.2,
+    "p95AbsoluteMs": 2,
+    "errorAbsoluteRatio": 0.01,
+    "errorRelative": 0.2,
+    "saturationRelative": 0.15,
+    "phaseAbsoluteMs": 50,
+    "phaseRelative": 0.05,
+    "p50Samples": 1,
+    "p95Samples": 1000,
+    "p99Samples": 10000
+  },
+  "throughputDefinition": "measuredCohortCompletionWindowRps = count(unique roots with scheduledMs in [W,W+D), success, completedMs in [W,W+D)) / (D/1000). Compatibility alias completionWindowRps must have the same value. This is not full service completion-window rate and not steady-state capacity. Report all-service completion counters and drained cohort rate separately.",
+  "errorPolicy": "failure/offered unique roots; preserve timeout/rejected/network/unsent/unresolved categories. Successful-only latency compared beside error ratio; no discarded timed-out requests. p99 descriptive only at>=10000 successful samples, no fabricated tails.",
+  "validity": {
+    "minFreeMemoryMiB": 2048,
+    "minAvailableDuringRunMiB": 1536,
+    "minLogicalCpus": 4,
+    "maxSendLatenessP99Ms": 5,
+    "maxSendLatenessMs": 50,
+    "maxFixtureBeginRoundTripMs": 10,
+    "maxOutstandingRequests": 1000,
+    "intervalMemorySampleMs": 1000,
+    "unresolvedAllowed": 0,
+    "requireACPowerIfReadable": true,
+    "paging": "record as diagnostic, never exclude by page counter alone",
+    "retry": "retain every invalid attempt; no best-of retries and no automatic acceptance rerun. Failed start/resource invalidation yields inconclusive, not a model pass.",
+    "monitoring": "Missing/nonfinite memory samples, sample gaps>2000ms, non-AC readable battery, generator outstanding cap or response byte cap exhaustion invalidate the attempt. Retain all scheduled roots and raw errors. Missing disposable PostgreSQL blocks required pool family, never substitutes a sleep."
+  },
+  "saturation": {
+    "families": [
+      "single",
+      "replicas",
+      "pool"
+    ],
+    "relativeLoads": [
+      0.7,
+      0.8,
+      0.9,
+      1,
+      1.1,
+      1.2
+    ],
+    "warmupMs": 5000,
+    "durationMs": 10000,
+    "repetitions": [
+      101,
+      202,
+      303
+    ],
+    "criterion": "Strict errorRatio>0.01 is crossing; equality is non-crossing. Bracket is last registered non-crossing rung immediately before FIRST crossing. Require all registered rungs valid, adjacent positive finite bounds, all preceding rungs non-crossing, and no later return to non-crossing. Missing bracket or nonmonotonicity is inconclusive.",
+    "referenceCapacity": "One shared configured reference per family: replicas*slots*1000/workMs; absolute rps rungs identical for measured and model. Do not renormalize each series independently.",
+    "comparison": "M=[mL,mU],P=[pL,pU]. dmax=max(abs(pL/mU-1),abs(pU/mL-1)); dmin=max(0,pL/mU-1,1-pU/mL). Pass dmax<=0.15; fail dmin>0.15; otherwise inconclusive. These are finite-run operational bounds, not confidence intervals."
+  },
+  "outage": {
+    "family": "failover",
+    "criteria": [
+      "primary failure",
+      "observed failure",
+      "switch complete",
+      "recovery",
+      "observed recovery",
+      "failback complete"
+    ],
+    "tolerance": "for each adjacent phase duration: max(50ms,5% declared duration), no averaging across repetitions; failure and recovery must be observed physically in the controlled proxy fixture",
+    "network": "application-level HTTP proxy propagation delay only; no packet-level netem, bandwidth accuracy or intercontinental claim",
+    "clock": "Fixture begin ACK defines session-relative anchor; retain measured IPC round-trip and both monotonic timestamps. Physical phase durations use differences in the same fixture clock. Model outage starts at session20000-warmup10000=measurement10000ms. No wall-clock adjustment or unreported timestamp shifting.",
+    "evidence": "Actual primary health-probe failure/recovery observations and dispatched-entry changes must support phase events, not merely identical scripted timer labels. Missing/duplicate/out-of-order events or unavailable probes make phase gate inconclusive.",
+    "fitting": "Primary fit with outage disabled, plus separate healthy fallback fit (seed12), both20rps and >=200 processing samples for each required stage. No heldout fallback samples in the fit."
+  },
+  "decision": "All required heldout cells, repetitions and saturation/outage gates must pass. Missing/invalid/under-sampled cells produce inconclusive. Any valid cell outside tolerance produces fail. Publish every failing case. No average headline can hide a failure.",
+  "approval": "Owner must approve the exact SHA256 of this proposal before fitting/acceptance; material protocol, source or metric changes require a new version and reapproval. Smoke/unit fixtures do not count as acceptance.",
+  "additionalFittingCases": [
+    {
+      "id": "failover-fallback-fit",
+      "family": "failover",
+      "rps": 20,
+      "seed": 12,
+      "forceEntry": "fallback",
+      "outageDurationMs": 0
+    }
+  ],
+  "comparisonArithmetic": "For all finite unrounded metrics: abs(predicted-measured)<=max(absoluteFloor,relativeTolerance*measured), inclusive equality. Throughput has no absolute floor; measured zero only matches predicted zero. Fail takes precedence over inconclusive. Required p95 with<1000 successes is inconclusive, never imputed.",
+  "registration": {
+    "proposal": "calibration/region-lab/protocol.proposed.json",
+    "approval": "operator-supplied owner approval receipt naming exact proposal SHA256; no self-approving CLI",
+    "sources": "every calibration/region-lab source .mjs and proposal, numerical engine .ts and compiled .js, backend pnpm-lock.yaml/package.json; installed Node/pg versions",
+    "outputs": "exclusive run directory containing registration.json, source-manifest.json, raw physical records, fit-manifest.json, predictions and report.json. Each input and output content-hashed; smoke/synthetic data forbidden as acceptance measurements",
+    "changePolicy": "any protocol change requires a new proposal SHA/owner approval; any source change after registration invalidates that run id"
+  },
+  "supersedesProtocolSha256": "26cd4e9bc306e2450415ff4c83670c7c040a9219f55d2d806795946c3e96dbb2",
+  "execution": "Not authorized by existing v1 receipt. Requires exact new protocol approval, integration verification and explicit fresh campaign authorization; no automatic retry."
+}

@@ -1,0 +1,54 @@
+{
+  "format": "pgcpu1-live-producer-binding-contract-proposal-v1",
+  "dateLocal": "2026-12-04",
+  "status": "SOURCE_IMPLEMENTED_NOT_EXECUTABLE",
+  "executable": false,
+  "attemptsAuthorized": 0,
+  "nativeExecutionAuthorized": false,
+  "compilationAuthorized": false,
+  "fittingAuthorized": false,
+  "automaticRetry": false,
+  "assembly": "lib/pgcpu1-live-cell-binding-v1.mjs",
+  "parts": [
+    "private observed campaign",
+    "parent/PostgreSQL observed preparation",
+    "authorized observed broker/thread/helper launch",
+    "observed fixed-window coordinator",
+    "fixed cleanup lifecycle",
+    "scoped native event journal",
+    "pinned synchronous module-hook producer",
+    "command/emergency capture adapter"
+  ],
+  "timing": {
+    "originalCleanupMs": 5000,
+    "afterDrainCaptureMaximumMs": 100,
+    "teardownReserveMs": 4900,
+    "commandObservationJoinMaximumMs": 100,
+    "observerCloseReserveMs": "min(100, half of remaining original cutoff)"
+  },
+  "coverage": {
+    "parent": "baseline and continuity before traffic; not a claim to observe pre-existing process birth",
+    "persistentChildren": "armed before creation; before-exposure and after-drain checkpoints",
+    "ephemeral": "every registered image, birth/ordered modules/exit, no lost events and exact identity/watermark",
+    "moduleHooks": "pinned load/resolve/source/package observations; observed entry required; no real hooks installed in this increment",
+    "nativeCommands": "all command events retained; emergency capture explicitly prearmed outside stop-critical path; ordinary command events are not relabeled emergency coverage"
+  },
+  "bounds": {
+    "nativeEventsPerCell": 8192,
+    "nativeEventAndBaselineBytesPerCell": 8388608,
+    "perSessionFaults": 1024,
+    "moduleObserverEvents": 8192,
+    "moduleObserverReadBytes": 134217728
+  },
+  "safety": "Capture/observer failures refuse qualification but cannot skip owned teardown. Original cutoff is never reset. Refused native arm handles remain available for cleanup.",
+  "notAnExecutablePackage": true,
+  "requiredBeforeActivation": [
+    "implement and pin concrete Windows native-event source with actual ownership and loss/continuity proof",
+    "implement and pin early parent/worker hook startup and private observation port transport",
+    "qualify instrumentation overhead and emergency-control lifetimes physically under separate exact authorization",
+    "include concrete producer roots in static/runtime inventory; refresh exposure audit",
+    "freeze and independently review replacement exact package and activation binding"
+  ],
+  "physicalExecuted": false,
+  "stage8Complete": false
+}

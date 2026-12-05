@@ -1,0 +1,46 @@
+{
+  "format": "pgcpu1-campaign-capture-contract-proposal-v1",
+  "dateLocal": "2026-12-04",
+  "status": "SOURCE_IMPLEMENTED_NOT_EXECUTABLE",
+  "executable": false,
+  "nativeExecutionAuthorized": false,
+  "fittingAuthorized": false,
+  "compilationAuthorized": false,
+  "attemptsAuthorized": 0,
+  "automaticRetry": false,
+  "runner": "lib/pgcpu1-campaign-runner-v1.mjs",
+  "capture": "lib/pgcpu1-runtime-capture-v1.mjs",
+  "sequence": [
+    "exclusive attempt consumption",
+    "ordered private cell permit and single clock tuple",
+    "pure component construction with cleanup handle before bounded preparation",
+    "authorized launch and scheduled coordinator",
+    "one original-cutoff cleanup join",
+    "saved raw SQL/window/scheduler replay and runtime finalization",
+    "write-once readback-verified artifacts and runtime sidecars",
+    "private cell finish or fencing",
+    "all nine positions and 108 comparisons/54 dependence checks retained in analysis"
+  ],
+  "engineeringBounds": {
+    "preparationMs": 50000,
+    "collectionMs": 93000,
+    "runtimeFinalizationMs": 5000,
+    "cleanupMs": 5000,
+    "captureCheckpointMaximumMs": 5000,
+    "images": 1024,
+    "modulePins": 2048,
+    "captureAndReplayReadBytes": 1073741824,
+    "captureRecordBytes": 16777216
+  },
+  "factoryContract": "Trusted exact package code only; createCell is synchronous and side-effect-free, returns cleanup ownership before prepare. No default native factory or CLI supplied. This is not a hostile JavaScript sandbox.",
+  "captureContract": "Identity-bound providers for native/JavaScript/package resolution; unknown or unobservable is incomplete, never observed empty. All registered image instances and stages retained. Local Node path adapter needs a complete ESM trace to certify JS coverage. Read only pinned canonical nonlinked files; no environment values returned.",
+  "remainingBeforePhysical": [
+    "bind and independently verify concrete parent/thread/native-image producers including short-lived helpers and emergency control",
+    "freeze exact runtime-loaded module policy and native factory wiring",
+    "refresh historical exposure inventory after source additions",
+    "freeze and review replacement exact package/receipt/registration/activation plan",
+    "separate explicit owner authorization for qualification; later fitting/heldout authorization"
+  ],
+  "physicalExecuted": false,
+  "stage8Complete": false
+}

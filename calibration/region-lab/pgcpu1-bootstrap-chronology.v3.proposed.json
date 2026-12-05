@@ -1,0 +1,117 @@
+{
+  "format": "pgcpu1-bootstrap-chronology-v3-engineering-proposal",
+  "dateLocal": "2026-12-06",
+  "status": "REVIEW_ONLY_REQUIRES_OWNER_ENGINEERING_APPROVAL",
+  "executable": false,
+  "engineeringAuthorized": false,
+  "compilationAuthorized": false,
+  "nativeExecutionAuthorized": false,
+  "attemptsAuthorized": 0,
+  "automaticRetry": false,
+  "fittingAuthorized": false,
+  "stage8Complete": false,
+  "supersedesOnly": "bootstrap self-Job before-process-birth proof condition; existing V2 sources and evidence retained",
+  "approvedV2": {
+    "path": "calibration/region-lab/pgcpu1-preparation-coverage.v2.proposed.json",
+    "sha256": "5af3b8e3e4ac57a785b7bdd75b6af534ba5b94bb65facf5b48b3360a15a19947"
+  },
+  "finding": {
+    "validator": "calibration/region-lab/lib/pgcpu1-active-cap-proof-v2.mjs",
+    "condition": "bootstrap Job beforeCreationQpc <= bootstrap birthQpc",
+    "actualNativeOrder": "broker birth -> SetOnce/query immutable cap -> assign broker to self Job -> bind -> create any child",
+    "counterexample": "held broker birth QPC 1; actual limit history before QPC 2; V2 must refuse (regression retained)"
+  },
+  "proposedEngineeringRules": {
+    "preserveChildJobBeforeCreation": true,
+    "preserveBootstrapCap1025": true,
+    "preserveChildCap1024": true,
+    "preserveGlobalImages1024": true,
+    "preserveUnknownOuterJobRefusal": true,
+    "preserveSoleOwnedHandles": true,
+    "preserveSingleSetAndImmutableHistory": true,
+    "bootstrapChronology": [
+      "Retain actual broker birth from independent native lifetime evidence; never backdate limit setup",
+      "Record QPC bounds around successful bootstrap Job assignment using actual native observations",
+      "After assignment and before any child creation, query that exact held Job: TotalProcesses=1, ActiveProcesses=1 and TotalTerminatedProcesses=0",
+      "Require continuous full descendant/process evidence from broker birth through assignment; zero child births before completed Job assignment",
+      "Require every later child creation lower bound >= confirmed assignment upper bound",
+      "Bind first snapshot, assignment bounds, exact broker identity, context and every effective Job to one reviewed immutable evidence lineage",
+      "Use strict final lifetime TotalProcesses < immutable cap and all unchanged source/accounting/cleanup gates",
+      "Preserve physical broker exit, stream closure and unchanged deadline proof; notification silence is never a proof"
+    ],
+    "notAuthorizedByThisProposal": [
+      "changing numerical/RAM/CPU/workload/SQL/sampling/accuracy gates",
+      "compilation or PE loading",
+      "physical preflight, native execution, PostgreSQL/SQL or measurement",
+      "receipt registration/activation or retry",
+      "claiming calibration from synthetic evidence"
+    ]
+  },
+  "pendingIntegration": [
+    "private observer V2 RPC config/frame/status delivery, with genuine permit/grant and exact role pins",
+    "V3 native assignment/first-accounting emitter plus versioned proof and regression tests if owner approves",
+    "frozen schema/build/preparation catalogs, source inventories/exposure and exact inactive package review before separate build or physical authorization"
+  ],
+  "sourceInventory": [
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-private-pipe-v2.mjs",
+      "bytes": 15526,
+      "sha256": "6f690ae4b8cbe453650edc22226a99cdf6e663e225de139d5947ec6ddd600b75"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-host-provider-v2.mjs",
+      "bytes": 3570,
+      "sha256": "52703caabf9002886024db9b5aea3877681f1b988f4024d7611259c3711c24ea"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-coverage-provider-lifecycle-v2.mjs",
+      "bytes": 7728,
+      "sha256": "41a26b12ca08f7bc1dd3a92e8a75b2f4f613fc04a16363b66a81cde381ae01dc"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-acquisition-kernel-v3.cs",
+      "bytes": 16548,
+      "sha256": "f8c02979095cde48a36e29e5b8105639de979e16efd4e00b5a107c6596ff0ca5"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-acquisition-private-host-v3.cs",
+      "bytes": 16072,
+      "sha256": "6137e16c3d98d2f23803bb4bef1f6772d86dbca2b038cafcd8ae11abba0680a3"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-job-evidence-emitter-v2.cs",
+      "bytes": 3107,
+      "sha256": "86c41a3e16b1bef4861e776419a740e1fe364e85742c8bac854b8aa4d581932d"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-tdh-evidence-emitter-v2.cs",
+      "bytes": 6690,
+      "sha256": "6556d82b480506c1dc385dccb1f14e9e81c35f6f4504fafe2a8e721f583a9944"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-win32-etw-v3.cs",
+      "bytes": 17550,
+      "sha256": "628394786fc5409ef46422d42dc3e64e1e4ed44a40de68f4e56b138cb9135454"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-native-lifecycle-v2/base-fixture.mjs",
+      "bytes": 6707,
+      "sha256": "f1ba21d891067a5516ac429c18147ea6f7c91c75cf981701ecdf3c5455533c84"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-native-lifecycle-v2/fixture.mjs",
+      "bytes": 6533,
+      "sha256": "d8e95bed05d75daffede21c6f7be18b146cede5c8a1a35ec364d635a7cdba2ec"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-native-lifecycle-v2/lifecycle.test.mjs",
+      "bytes": 10921,
+      "sha256": "18be73adf7897b7eb38b838b259b07dd3b085bd3f2fde60f5f09d6948f7971d6"
+    },
+    {
+      "path": "calibration/region-lab/tools/pgcpu1-native-lifecycle-v2-faults.mjs",
+      "bytes": 4393,
+      "sha256": "0c0295d156fe2a3dc883f7dc51be22c246193ea60697b063d1d4d11cfbe329ee"
+    }
+  ]
+}

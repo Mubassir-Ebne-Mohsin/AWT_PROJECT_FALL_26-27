@@ -1,0 +1,1 @@
+const path=require("path");module.exports=[...require("../eslint.config.js"),{files:["src/**/*.ts"],languageOptions:{parserOptions:{project:"test/tsconfig.occupied-cpu.json",tsconfigRootDir:path.resolve(__dirname,"..")}}}];

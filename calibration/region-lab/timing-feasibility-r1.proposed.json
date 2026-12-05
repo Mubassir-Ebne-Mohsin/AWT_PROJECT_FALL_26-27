@@ -1,0 +1,211 @@
+{
+  "format": "stressforge-timing-feasibility-proposal-v1",
+  "id": "timing-feasibility-r1",
+  "date": "2026-11-29",
+  "status": "proposed-not-approved-not-executable",
+  "parent": {
+    "file": "calibration/region-lab/postgres-stability-r1.proposed.json",
+    "sha256": "1cec056df593e8dbd200391251bb274abb4e9f195ea59055ba815c1c0496974d"
+  },
+  "authorization": {
+    "exactOwnerApprovalBeforeEngineering": true,
+    "engineeringApprovalRequested": true,
+    "physicalExecution": false,
+    "requiresSeparateMeasurementAuthorizationAfterEngineering": true,
+    "attemptsAuthorized": 0,
+    "automaticRetry": false,
+    "oldDataRefit": false,
+    "modelOrThresholdChange": false,
+    "commitPushDeploy": false
+  },
+  "purpose": "Screen dispatch timing with explicit observation overhead. Not PostgreSQL demand evidence, fitting, simulator acceptance or Stage8 completion.",
+  "workload": {
+    "rates": [
+      40,
+      80,
+      220
+    ],
+    "seed": 9103,
+    "repetitions": 1,
+    "warmupMs": 3000,
+    "observationMs": 10000,
+    "drainMs": 2000,
+    "cooldownMs": 2000,
+    "scheduledTotalMs": 151000,
+    "arrival": "For rate r and root i: h=SHA256 UTF8 timing-feasibility-r1:9103:r:i; u=(h.readUInt32BE(0)+0.5)/4294967296; incrementMs=-log1p(-u)*1000/r. Cumulative offsets strictly below13000ms; same exact root list for every mode at that rate. No arrivals during drain.",
+    "rootIds": "Zero-based schedule index; root identity includes run/cell/id. Never reseed, shift, trim or substitute a schedule after registration.",
+    "order": [
+      {
+        "cellId": "timer-r1-baseline-40-seed9103",
+        "mode": "baseline",
+        "rps": 40,
+        "seed": 9103,
+        "position": 1
+      },
+      {
+        "cellId": "timer-r1-monitoring-80-seed9103",
+        "mode": "monitoring",
+        "rps": 80,
+        "seed": 9103,
+        "position": 2
+      },
+      {
+        "cellId": "timer-r1-messaging-220-seed9103",
+        "mode": "messaging",
+        "rps": 220,
+        "seed": 9103,
+        "position": 3
+      },
+      {
+        "cellId": "timer-r1-baseline-80-seed9103",
+        "mode": "baseline",
+        "rps": 80,
+        "seed": 9103,
+        "position": 4
+      },
+      {
+        "cellId": "timer-r1-monitoring-220-seed9103",
+        "mode": "monitoring",
+        "rps": 220,
+        "seed": 9103,
+        "position": 5
+      },
+      {
+        "cellId": "timer-r1-messaging-40-seed9103",
+        "mode": "messaging",
+        "rps": 40,
+        "seed": 9103,
+        "position": 6
+      },
+      {
+        "cellId": "timer-r1-baseline-220-seed9103",
+        "mode": "baseline",
+        "rps": 220,
+        "seed": 9103,
+        "position": 7
+      },
+      {
+        "cellId": "timer-r1-monitoring-40-seed9103",
+        "mode": "monitoring",
+        "rps": 40,
+        "seed": 9103,
+        "position": 8
+      },
+      {
+        "cellId": "timer-r1-messaging-80-seed9103",
+        "mode": "messaging",
+        "rps": 80,
+        "seed": 9103,
+        "position": 9
+      }
+    ]
+  },
+  "modes": {
+    "baseline": "Parent schedules roots and immediately settles each dispatched root locally. Both owned workers exist: resource worker samples, echo worker remains idle. No per-root worker traffic.",
+    "monitoring": "Baseline plus parent owned host-sampler adapter then resource-worker memory RPC at anchored one-second ticks, including tick0. One sample task at a time. Record skipped ticks; failure, overlap or incomplete scheduled samples invalidates. Local root settlement unchanged.",
+    "messaging": "Monitoring plus one fixed64-byte Uint8Array payload in each root request to the echo worker. Worker immediately returns same root identity and64-byte payload once; no sleep, CPU loop or SQL. Retain separate send/receive clocks. Deadline1000ms from scheduled root, not send. Never turn a timeout into success."
+  },
+  "commonMonitoring": {
+    "workers": "Exactly two task-owned Node workers present in every mode, started and ready before anchoring a cell. Resource worker and echo worker persist for that cell only; no worker reuse across cells. No other process except bounded power queries spawned by existing readHost helper.",
+    "resourceHelper": "New dedicated owned host-sampler adapter preserves the readHost workload: OS free-memory/CPU read plus the same hidden bounded PowerShell power query on Windows. Unlike the old helper, retain each spawned child handle and expose capture intervals and cancellation to cleanup. Do not edit/import the old helper into a cleanup path that cannot track its children. Source comparison to old readHost is an engineering review requirement. Its startup/process overhead is included, not subtracted.",
+    "schedule": "Common resource worker starts a sample before anchor. Then fixed tick offsets0,1000,...,14000ms, without overlapping host reads. A tick already satisfied by the pre-anchor sample at offset0 is recorded as such. Record each planned tick and actual sample start/end; missing/skipped/failed samples invalidate. No make-up samples replace missed ticks.",
+    "freshness": "Memory capture is at host-adapter invocation, not async power-query completion. Keep interval [callStart,callEnd] for AC observation. Before starting require sample complete within2000ms and preflight memory>=2048MiB. During collection sample starts at most2000ms apart; first sample starts no later than anchor; final sample capture within2000ms of end. A returned sample older than2000ms is invalid even if its completion is recent.",
+    "power": "Record true/false/null from helper. A false sample always invalidates. Null is retained as unknown, never asserted AC. If preflight AC was readable, a later unknown sample invalidates. If preflight unknown, readable false still invalidates; an all-unknown run is explicitly power-unverified.",
+    "delivery": "Common resource sample messages delivered in all modes with identical schema. Parent records receipt and serializes bounded observations. Resource-worker metadata and RPC use separate message types/root-free identities.",
+    "metrics": "Record parent process RSS (process-wide, not per-worker RSS), logical CPUs, platform, Node binary hash, OS release and worker heap observations when requested. No env values or credentials. No monitorEventLoopDelay or extra high-frequency sampling in this r1; record eventLoopUtilization start/end identically in all modes."
+  },
+  "scheduler": {
+    "clock": "Parent performance.now() is numerical authority for scheduled/arm/callback/send/client-terminal instants. Worker raw timestamps have explicit origins and never subtract from parent clock; IPC roundtrip uses parent send/receive only.",
+    "timers": "One immutable deadline per root. Initial requested delay=max(0,target-armAt), kept fractional as V2. On early wakeup request=max(1,ceil(target-armAt)). Record armAt/requestedDelay/timer-kind/sequence and every callback-entry. Recheck every root dispatch, client expiry and collection-end deadline; no spinning or priority/OS timer changes.",
+    "dispatch": "Capture callback entry before root work; final send observation separately immediately before endpoint invocation. Check/record that final instant consistently. Negative delay is an early send and invalid. Actual time is never clamped/backdated. Baseline/monitoring local terminal uses final send instant; messaging terminal/deadline uses one receive observation. Cancel expiry on settlement and arm before send for synchronous fixture correctness.",
+    "end": "Fixed anchor+15000ms; early completion callbacks rearm. Stop admissions after last scheduled root, then drain; no extension to increase success. Late/missing echoes remain errors or timeouts. All roots must have exactly one immutable client outcome, including unsent records after abort.",
+    "rearmLimit": 128,
+    "rearmLimitMeaning": "Per logical timer chain (root dispatch, root expiry, collection end). Exceeding128 rearms is a declared new probe-only invalidity guard; never drop callbacks or silently pass. Does not modify any old diagnostic protocol.",
+    "serialization": "Account bytes using actual serialized messages/records. Trace bookkeeping and validation costs are included in measured timing; no subtraction or reinterpretation as zero-cost."
+  },
+  "observations": {
+    "root": [
+      "runId",
+      "cellId",
+      "rootId",
+      "scheduledOffsetMs",
+      "scheduledParent",
+      "arms[{kind,sequence,armedAtParent,requestedDelayMs}]",
+      "callbacks[{kind,sequence,entryParent}]",
+      "rearmCounts",
+      "finalDispatchCallbackParent",
+      "sentParent",
+      "callbackToSendMs",
+      "clientOutcome",
+      "clientTerminalParent",
+      "echoReceivedParent|null"
+    ],
+    "resources": [
+      "plannedTickOffsetMs",
+      "sampleStartParentOrWorker",
+      "sampleEndParentOrWorker",
+      "sampleOrigin",
+      "parentReceivedAt",
+      "availableMiB",
+      "acPower",
+      "parentProcessRssMiB"
+    ],
+    "identity": "Exact worker generation and root ownership; duplicate/foreign responses, backwards or nonfinite clocks and unknown message types invalidate. Workers receive only fixed root-id/payload data, never user content."
+  },
+  "limits": {
+    "minFreeMemoryMiB": 2048,
+    "minAvailableDuringRunMiB": 1536,
+    "minLogicalCpus": 4,
+    "maxSendLatenessP99Ms": 5,
+    "maxSendLatenessMs": 50,
+    "maxBeginHandshakeMs": 10,
+    "maxOutstandingRequests": 1000,
+    "maxRootsPerCell": 50000,
+    "maxRecordsPerCell": 400000,
+    "maxRawBytesPerCell": 67108864,
+    "maxSummaryBytes": 2097152,
+    "maxNodeOldSpaceMiB": 192,
+    "workerOldSpaceMiB": 192,
+    "workerYoungSpaceMiB": 16,
+    "workerStackMiB": 1,
+    "maxPowerQueriesInFlightPerSampler": 1,
+    "powerQueryTimeoutMs": 5000,
+    "powerQueryOutputBytes": 1024,
+    "cellWatchdogMs": 60000,
+    "campaignWatchdogMs": 300000,
+    "ownedCleanupMs": 5000,
+    "hostCallDeadlineMs": 5000
+  },
+  "analysis": {
+    "minimumObservationRoots": 200,
+    "percentiles": "Nearest rank ceil(p*n), using all scheduled roots whose offsets are [3000,13000), never successful-client-only. Missing send invalidates distribution; it is not omitted. Report signed lateness, early count, p50/p75/p90/p95/p99/max and separate warmup/full-cell distributions.",
+    "operationalValidity": "All planned roots accounted; no early/expired/unsent send, lineage/clock/byte/cap/resource/monitoring/cleanup failure; no unknown client outcome. At least200 observation roots. Missing echoes/deadlines invalidate cell, retained as failures, never successes.",
+    "timingGate": "Both observation-cohort and full-arrival-cohort dispatch p99<=5ms; maximum<=50ms over every dispatched root. No early sends in warmup or observation. Report warmup p99 separately; no offset rounding, trimming or tolerance changes.",
+    "classification": "Any operationally invalid or unexecuted cell => inconclusive. Otherwise any cell failing timing => timing_not_demonstrated; all9 pass => timing_screen_passed_on_this_host_once. Never acceptance/productionCalibrated/stage8Complete true. No significance/causal claim from paired one-repetition fixed order.",
+    "failPolicy": "Operational failure stops later cells; list every remaining cell notExecuted. Timing-only failure (p99>5ms but max<=50ms) remains recorded and continues fixed matrix for diagnosis. Single dispatch lateness>50ms aborts immediately as existing collector safeguard. No best-of or automatic rerun."
+  },
+  "registration": {
+    "beforeStart": "Exact packet SHA, reviewed source allowlist hashes including transitive local dependencies and test/runner version; Node binary/runtime/OS; all9 plan hashes; owner authorization receipt with one attempt; exclusive output dir and exclusive consumption ledger before creating workers. Preflight failures consume no physical attempt. No receipt exists at proposal stage.",
+    "sourceAllowlist": "Explicit list at engineering review, not globbed at runtime. Include new dedicated timing modules, dedicated owned host adapter and core helpers actually imported, plus original readHost source as a pinned comparison reference, worker entry files, packet and versioned analysis/CLI code. No hosted dist rebuild or dependency install.",
+    "sourceDrift": "Verify every pinned source before/after all collection; drift invalidates. Never write to old sources, receipts, registrations or raw files.",
+    "artifacts": "Separate timing-feasibility-runs root; registration/plans/raw/per-cell summaries/report/byte manifest. Atomic/exclusive writes, preserve partial/invalid evidence and all notExecuted entries. Raw data not fitting evidence; schema declares screening-only status."
+  },
+  "cleanup": {
+    "ownership": "Terminate only created worker objects and tracked task-owned power-query child PIDs; bounded descendants tracked by the helper adapter, no global process-name kill, ports or databases. Verify exits and no unresolved RPC/timer debt. Killing an owned timed-out child invalidates the cell. No file/directory deletion.",
+    "inFlight": "Stop callbacks/admissions, cancel tracked timers and resource tasks, then await/terminate only owned workers and query children within5000ms. Unkillable descendant or late messages after closure invalidate cleanup. Raw final outcome remains inconclusive."
+  },
+  "review": {
+    "engineeringRequired": [
+      "physical guard before any side effect",
+      "fixed paired plan hashes",
+      "early dispatch/expiry/end and128-rearm fault",
+      "completion identity and immutable timeout",
+      "settled timer cancellation",
+      "common monitoring freshness/unknown AC/slow overlapping sampler",
+      "RPC overload/foreign duplicate echo/byte budgets",
+      "watchdogs/source drift/owned child cleanup",
+      "whole candidate reproducible runner and assertion-based fault checks"
+    ],
+    "pending": "Exact engineering-only method approval requested for this packet. After engineering evidence, separately authorize physical probe. Antigravity reads occupied-CPU only; Codex owns proposal/harness/shared docs."
+  }
+}

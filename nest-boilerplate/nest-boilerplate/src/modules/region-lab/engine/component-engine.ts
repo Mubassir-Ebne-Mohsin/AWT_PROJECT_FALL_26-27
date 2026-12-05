@@ -24,6 +24,8 @@ import {
   SharedBandwidth,
 } from "@/modules/region-lab/engine/component-resources";
 
+import type { MeasuredCalibrationOptions } from "@/modules/region-lab/engine/measured-calibration";
+
 type Reason = "QUEUE_FULL" | "RATE_LIMITED" | "DEADLINE" | "UNAVAILABLE";
 type ServiceNode = Exclude<ComponentNode, { type: "client" | "queue" }>;
 interface Counters {
@@ -49,6 +51,10 @@ interface Context {
   measured: boolean;
   deadline: number;
   done: boolean;
+  clientDone?: boolean;
+  retainAfterDeadline?: boolean;
+  observationPending?: boolean;
+  serverFinished?: boolean;
   calls: Set<Call>;
   attempt: number;
   finish: (error: Reason | null) => void;
@@ -144,7 +150,12 @@ export function executeComponentModel(
   input: ComponentInput,
   options: FoundationOptions = {},
   regional?: RegionalInput,
+  calibration?: MeasuredCalibrationOptions,
 ) {
+  const retainAdmittedWork = calibration?.deadlinePolicy === "continue_admitted_work";
+  let retainedTimeouts=0, retainedCompletions=0, postDeadlineStarts=0;
+  let observationScheduled=0, observationCompleted=0;
+  const workBlocked=(ctx:Context)=>ctx.done||(!ctx.retainAfterDeadline&&now>=ctx.deadline);
   const compare = (a: { id: string }, b: { id: string }) =>
     a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
   input.nodes.sort(compare);
@@ -372,17 +383,24 @@ export function executeComponentModel(
         : n.pools.reduce((s, p) => s + p.waiting.length, 0),
     );
   }
+  function notifyClient(ctx: Context, error: Reason | null) {
+    if(ctx.clientDone)return;
+    ctx.clientDone=true;
+    ctx.finish(error);
+  }
   function endContext(ctx: Context, error: Reason | null) {
     if (ctx.done) return;
     ctx.done = true;
     contexts.delete(ctx);
-    ctx.finish(error);
+    if(ctx.retainAfterDeadline&&ctx.clientDone&&!ctx.serverFinished)retainedCompletions++;
+    notifyClient(ctx,error);
     for (const c of [...ctx.calls])
       if (c.state === "queued" || c.state === "children")
         finishCall(c, error ?? "DEADLINE");
   }
   function expire(ctx: Context) {
     if (ctx.done) return;
+    if(ctx.retainAfterDeadline){if(!ctx.clientDone){retainedTimeouts++;notifyClient(ctx,"DEADLINE");}return;}
     endContext(ctx, "DEADLINE");
     for (const c of [...ctx.calls])
       if (c.state === "queued" || c.state === "children")
@@ -397,7 +415,7 @@ export function executeComponentModel(
     ) {
       const c = pool.waiting.shift()!;
       if (c.state !== "queued") continue;
-      if (c.ctx.done || now >= c.ctx.deadline) finishCall(c, "DEADLINE");
+      if (workBlocked(c.ctx)) finishCall(c, "DEADLINE");
       else startCall(c);
     }
     peaks(n);
@@ -492,7 +510,8 @@ export function executeComponentModel(
     });
   }
   function dispatch(c: Call) {
-    if (c.ctx.done || now >= c.ctx.deadline) {
+    if(c.ctx.retainAfterDeadline&&now>=c.ctx.deadline&&c.ctx.measured)c.node.late++;
+    if (workBlocked(c.ctx)) {
       if (c.ctx.measured) c.node.late++;
       finishCall(c, "DEADLINE");
       return;
@@ -558,6 +577,7 @@ export function executeComponentModel(
     const def = c.node.definition as ServiceNode,
       p = def.properties;
     c.state = "processing";
+    if(c.ctx.retainAfterDeadline&&now>=c.ctx.deadline)postDeadlineStarts++;
     c.started = now;
     c.pool.busy++;
     peaks(c.node);
@@ -600,7 +620,8 @@ export function executeComponentModel(
             () => dispatch(c),
           );
         else if (hit) {
-          if (c.ctx.done || now >= c.ctx.deadline) {
+          if(c.ctx.retainAfterDeadline&&now>=c.ctx.deadline&&c.ctx.measured)c.node.late++;
+          if (workBlocked(c.ctx)) {
             if (c.ctx.measured) c.node.late++;
             finishCall(c, "DEADLINE");
           } else finishCall(c, null);
@@ -640,7 +661,7 @@ export function executeComponentModel(
     callback: (error: Reason | null) => void,
     transportFrom?: Region,
   ) {
-    if (ctx.done || now >= ctx.deadline) {
+    if (workBlocked(ctx)) {
       callback("DEADLINE");
       return;
     }
@@ -724,6 +745,7 @@ export function executeComponentModel(
       key: "job:" + jobIds++,
       deadline: Infinity,
       done: false,
+      ...(retainAdmittedWork?{retainAfterDeadline:false,clientDone:false}:{}),
       calls: new Set(),
       attempt: 0,
       finish: () => undefined,
@@ -774,6 +796,7 @@ export function executeComponentModel(
       job.attempts++;
       ctx.attempt = job.attempts;
       ctx.done = false;
+      ctx.clientDone = false;
       ctx.deadline = now + ctx.operation.deadlineMs;
       ctx.calls = new Set();
       contexts.add(ctx);
@@ -849,10 +872,11 @@ export function executeComponentModel(
     const measured = measuring(),
       arrived = now,
       groups = [total, origins.get(origin.id)!, operations.get(operation.id)!];
-    if (measured) { groups.forEach((c) => c.offered++); options.onRootEvent?.({kind:"offered",arrivedMs:arrived-w.warmupMs}); }
+    if (measured) { groups.forEach((c) => c.offered++); options.onRootEvent?.({kind:"offered",...(calibration?.arrivalPlan?{rootId:id}:{}),arrivedMs:arrived-w.warmupMs}); }
     else warmup++;
     const ctx: Context = {
       key: "root:" + id,
+      ...(retainAdmittedWork?{retainAfterDeadline:true,clientDone:false}:{}),
       origin: origin.id,
       operation,
       measured,
@@ -861,7 +885,7 @@ export function executeComponentModel(
       calls: new Set(),
       attempt: 0,
       finish: (error) => {
-        if(measured) options.onRootEvent?.({kind:"outcome",arrivedMs:arrived-w.warmupMs,latencyMs:now-arrived,error});
+        if(measured) options.onRootEvent?.({kind:"outcome",...(calibration?.arrivalPlan?{rootId:id}:{}),arrivedMs:arrived-w.warmupMs,latencyMs:now-arrived,error});
         if (measured)
           for (const c of groups) {
             if (error) {
@@ -877,9 +901,9 @@ export function executeComponentModel(
     };
     contexts.add(ctx);
     const attempt = () => {
-      if (ctx.done || now >= ctx.deadline) return;
+      if (workBlocked(ctx)) return;
       ctx.attempt++;
-      if (measured) { groups.forEach((c) => c.attempts++); options.onRootEvent?.({kind:"attempt",arrivedMs:arrived-w.warmupMs}); }
+      if (measured) { groups.forEach((c) => c.attempts++); options.onRootEvent?.({kind:"attempt",...(calibration?.arrivalPlan?{rootId:id}:{}),arrivedMs:arrived-w.warmupMs}); }
       const selected = net
         ? net.route(origin.id, operation.id, ctx.key, measured)
         : origin.entryNodeId;
@@ -906,8 +930,31 @@ export function executeComponentModel(
           if (at < ctx.deadline) schedule(at, 3, attempt);
         }
       };
+      const entry = selected ?? origin.entryNodeId;
+      const channels = calibration?.clientChannels?.[entry];
+      const delay = (kind: "observationDelay" | "proxyRequestDelay" | "proxyResponseDelay", next: () => void) => {
+        const demand = channels?.[kind];
+        if (!demand) { next(); return; }
+        schedule(now + sample(demand, input.seed, ctx.key, "measured-v3", kind), 3, next);
+      };
+      const observe = (error: Reason | null) => {
+        if (!channels) { receive(error); return; }
+        if (ctx.retainAfterDeadline && ctx.clientDone) retainedCompletions++;
+        ctx.serverFinished = true;
+        ctx.observationPending = true;
+        observationScheduled++;
+        delay("observationDelay", () => {
+          ctx.observationPending = false;
+          observationCompleted++;
+          receive(error);
+        });
+      };
+      const returned = (error: Reason | null) => {
+        if (error) observe(error);
+        else delay("proxyResponseDelay", () => observe(error));
+      };
       if (!selected) {
-        receive("UNAVAILABLE");
+        observe("UNAVAILABLE");
         return;
       }
       const target = nodes.get(selected)!;
@@ -919,9 +966,9 @@ export function executeComponentModel(
               origin.id,
               operation.responseBytes,
               ctx.key + ":" + ctx.attempt + ":client-return",
-              () => receive(error),
+              () => returned(error),
             );
-          else receive(error);
+          else returned(error);
         });
       if (net)
         transit(
@@ -929,9 +976,9 @@ export function executeComponentModel(
           target.definition.region,
           operation.requestBytes,
           ctx.key + ":" + ctx.attempt + ":client-forward",
-          send,
+          () => delay("proxyRequestDelay", send),
         );
-      else send();
+      else delay("proxyRequestDelay", send);
     };
     schedule(ctx.deadline, 0, () => expire(ctx));
     attempt();
@@ -954,7 +1001,16 @@ export function executeComponentModel(
     });
   }
   schedule(w.warmupMs, 2, () => nodes.forEach(peaks));
-  arrival();
+  if (calibration?.arrivalPlan) {
+    const plan = calibration.arrivalPlan;
+    const next = (index: number) => {
+      const item = plan[index];
+      if (!item) return;
+      roots++;
+      schedule(item.scheduledMs, 3, () => { root(item.id); next(index + 1); });
+    };
+    next(0);
+  } else arrival();
   while (events.peek() && events.peek()!.time <= stop) {
     if (++processed > limits.maxEvents)
       throw new FoundationError(
@@ -1033,6 +1089,8 @@ export function executeComponentModel(
         "Queue job conservation violated",
       );
   const result = {
+    ...(calibration?.arrivalPlan?{calibrationObservation:{scheduledReturns:observationScheduled,completedReturns:observationCompleted,pendingReturns:[...contexts].filter(c=>c.observationPending).length}}:{}),
+    ...(retainAdmittedWork?{calibrationWork:{deadlinePolicy:"continue_admitted_work",scope:"all roots including warmup; processing/waiting after client outcome",retainedTimeouts,retainedCompletions,postDeadlineStarts,pendingContexts:[...contexts].filter(c=>c.retainAfterDeadline&&c.clientDone&&!c.serverFinished).length,pendingCalls:[...live].filter(c=>c.ctx.retainAfterDeadline&&c.ctx.clientDone).length}}:{}),
     ...(net
       ? {
           regional: {
