@@ -20,7 +20,10 @@ export default function LandingPage() {
       <header className="sf-public-header">
         <Link href="/" className="sf-wordmark" aria-label="StressForge home"><svg viewBox="0 0 30 32" aria-hidden="true"><path d="m15 2 13 7-13 7L2 9Zm-13 14 13 7 13-7M2 23l13 7 13-7" fill="none" stroke="currentColor" strokeWidth="2" /></svg>STRESSFORGE<span className="sf-wordmark-period">.</span></Link>
         <nav className="sf-section-nav" aria-label="Page sections"><a href="#the-idea" data-nav="the-idea">The idea</a><a href="#inside" data-nav="inside">Inside the system</a></nav>
-        <Link href="/login" className="sf-login sf-magnetic">Log in <Arrow diagonal /></Link>
+        <nav className="sf-auth-actions" aria-label="Account">
+          <Link href="/login" className="sf-login sf-magnetic">Log in <Arrow diagonal /></Link>
+          <Link href="/register" className="sf-signup sf-button sf-magnetic">Sign up <Arrow /></Link>
+        </nav>
         <span className="sf-progress" aria-hidden="true" />
       </header>
 
