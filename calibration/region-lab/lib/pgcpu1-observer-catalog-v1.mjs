@@ -1,0 +1,14 @@
+/** Pinned TDH metadata/property validation; this never loads TDH or certifies OS origin. */
+import {decodeAcquisitionDto as dec,acquisitionHash as sha,fields,demand,isHash,qpc,validateIdentity} from './pgcpu1-acquisition-plan-v1.mjs';
+const catalogs=new WeakMap(),decodedRecords=new WeakMap(),guid=s=>typeof s==='string'&&/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(s),tag=x=>[x.provider,x.eventId,x.version,x.opcode].join(':');
+const types={pid:'uint32',parentPid:'uint32',creationFileTime:'uint64',parentCreationFileTime:'uint64',imagePath:'unicode',commandLine:'unicode'};
+export function compileObserverCatalogV1({catalogBytes,catalogSha256}){demand(isHash(catalogSha256)&&sha(catalogBytes)===catalogSha256,'V2_TDH_CATALOG_PIN');const c=dec(catalogBytes,131072);fields(c,['format','buildSha256','pointerBytes','clockType','entries']);demand(c.format==='pgcpu1-tdh-catalog-v2'&&isHash(c.buildSha256)&&c.pointerBytes===8&&c.clockType==='QPC'&&Array.isArray(c.entries)&&c.entries.length>0&&c.entries.length<=64&&new Set(c.entries.map(tag)).size===c.entries.length,'V2_TDH_CATALOG');
+ for(const e of c.entries){fields(e,['provider','eventId','version','opcode','kind','metadataSha256','metadataBytes','parentBinding','properties']);demand(guid(e.provider)&&Number.isInteger(e.eventId)&&e.eventId>=0&&e.eventId<=65535&&Number.isInteger(e.version)&&e.version>=0&&e.version<=255&&Number.isInteger(e.opcode)&&e.opcode>=0&&e.opcode<=255&&['start','exit','module','unload'].includes(e.kind)&&isHash(e.metadataSha256)&&Number.isInteger(e.metadataBytes)&&e.metadataBytes>0&&e.metadataBytes<=65536,'V2_TDH_ENTRY');
+  demand(Array.isArray(e.properties)&&e.properties.length>0&&e.properties.length<=6&&new Set(e.properties.map(x=>x.field)).size===e.properties.length&&new Set(e.properties.map(x=>x.name)).size===e.properties.length,'V2_TDH_PROPERTIES');
+  for(const x of e.properties){fields(x,['field','name','type']);demand(Object.hasOwn(types,x.field)&&x.type===types[x.field]&&typeof x.name==='string'&&/^[A-Za-z][A-Za-z0-9_]{0,127}$/.test(x.name),'V2_TDH_PROPERTY_TYPE');}
+  demand(e.kind==='start'?['event-birth','lifetime-interval'].includes(e.parentBinding):e.parentBinding==='not-applicable','V2_TDH_PARENT_BINDING');
+  const required=e.kind==='start'?Object.keys(types).filter(k=>e.parentBinding==='event-birth'||k!=='parentCreationFileTime'):e.kind==='exit'?['pid','creationFileTime']:['pid','creationFileTime','imagePath'];demand(required.every(field=>e.properties.some(x=>x.field===field)),'V2_TDH_REQUIRED_FIELDS');
+ }
+ const token=Object.freeze({format:'pgcpu1-private-tdh-catalog-v2',catalogSha256,complete:false,nativePending:true,physicalQualified:false});catalogs.set(token,{c,bytes:Buffer.from(catalogBytes)});return token;}
+
+export function inspectObserverCatalogV1(token){const s=catalogs.get(token);demand(s,'PRIVATE_OBSERVER_CATALOG');return {catalog:structuredClone(s.c),bytes:Buffer.from(s.bytes)};}
