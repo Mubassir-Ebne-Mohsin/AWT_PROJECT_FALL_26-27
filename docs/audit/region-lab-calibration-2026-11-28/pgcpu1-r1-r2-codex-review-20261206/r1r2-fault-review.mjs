@@ -1,0 +1,12 @@
+/** Review-only rerun: original mutations/targets/tests; separate logs and stronger failure classification. */
+import assert from 'node:assert/strict';import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';import {createHash} from 'node:crypto';import {fileURLToPath} from 'node:url';
+const root=new URL('../../../../',import.meta.url),url=new URL('calibration/region-lab/tools/check-pgcpu1-typed-host-v3.mjs',root),out=fileURLToPath(new URL('./faults/',import.meta.url));mkdirSync(out,{recursive:true});let source=readFileSync(url,'utf8');const hash=s=>createHash('sha256').update(s).digest('hex'),originalHash=hash(source);assert.equal(originalHash,'3bbc74c49517c62853677d73b027dc08187869239d9ef67daf379928f25808cc');
+function one(a,b){assert.equal(source.split(a).length,2,'Unique review adapter anchor');source=source.replace(a,b);}
+one("const AUDIT_DIR=join(ROOT,'docs','audit','region-lab-calibration-2026-11-28','pgcpu1-typed-host-r1-r2-20261206');",'const AUDIT_DIR='+JSON.stringify(out)+';');
+one("['--test',TEST_FILE]","['--test','--test-reporter=tap',TEST_FILE]");
+one('  const detected=failed&&!timedOut&&!cancelled&&syntaxValid&&!importError;',`  writeFileSync(join(AUDIT_DIR,fault.id+'.txt'),combined,'utf8');
+  const testBodyFailed=/failureType: 'testCodeFailure'/.test(combined)&&/# tests 9\\r?\\n/.test(combined);
+  const detected=failed&&!timedOut&&!cancelled&&syntaxValid&&!importError&&testBodyFailed&&!/testTimeoutFailure|unhandledRejection|ERR_UNKNOWN_FILE_EXTENSION/.test(combined);`);
+one("syntaxValid,importError});","syntaxValid,importError,testBodyFailed});");
+one('  rmSync(dir,{recursive:true,force:true});',"  if(!resolve(dir).startsWith(join(resolve(tmpdir()),'sf-typed-host-v3-fault-')))throw Error('Unexpected temporary fault directory');\n  rmSync(dir,{recursive:true,force:true});");
+source=source.replaceAll('import.meta.url',JSON.stringify(url.href));writeFileSync(out+'/adapter-provenance.json',JSON.stringify({originalToolSha256:originalHash,adaptedToolSha256:hash(source),changes:['separate audit path','explicit TAP and per-fault logs','require all nine tests to load and a test-body failure','exclude runtime/import/timeout infrastructure failures','verified task-owned temporary cleanup'],mutationsChanged:false,targetsChanged:false,testsChanged:false,nativeCompilation:false},null,2)+'\n');await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));

@@ -1,0 +1,253 @@
+{
+  "format": "pgcpu1-typed-parent-source-faults-v1",
+  "sourceSha256": "810ee07bf509e35fd9b07d03421aebc69bb1a57718919d43f81945802e2f4004",
+  "total": 20,
+  "detected": 20,
+  "results": [
+    {
+      "name": "command-pin",
+      "syntaxValid": true,
+      "testExit": 1,
+      "assertionFailures": 1,
+      "detected": true,
+      "mutantSha256": "596bcd66dd39767bb673c2b86a5f7120c9009f8e8c28b1e0e485bf8bd777bd99",
+      "outputSha256": "9a9533f8f80426d67fcd8fa809173edf9e3dd6d7d847533da562eeea57b23f64",
+      "failedTests": [
+        "binding refuses command hash"
+      ]
+    },
+    {
+      "name": "environment-pin",
+      "syntaxValid": true,
+      "testExit": 1,
+      "assertionFailures": 1,
+      "detected": true,
+      "mutantSha256": "f8668979887609b7187cdced2fef189fe56f2d2eb2b43129a8aed06990eb2916",
+      "outputSha256": "304ec8935272dd24b7ae6d14cbe31e58e643a92cb67bb3dd19295bf2a8a8d75b",
+      "failedTests": [
+        "binding refuses environment hash"
+      ]
+    },
+    {
+      "name": "startup-pending",
+      "syntaxValid": true,
+      "testExit": 1,
+      "assertionFailures": 1,
+      "detected": true,
+      "mutantSha256": "5adfc5bc7735ea5d6a18c15b477768f707e446880d9074b876ee26dac0f0e355",
+      "outputSha256": "0ef4fb14d5e9bb6321508c4fff10c1ce18def8bb7afc7656d9b5fc25fa22d428",
+      "failedTests": [
+        "binding refuses false complete"
+      ]
+    },
+    {
+      "name": "same-broker",
+      "syntaxValid": true,
+      "testExit": 1,
+      "assertionFailures": 1,
+      "detected": true,
+      "mutantSha256": "28f1ddca05ecde9f988f5b6affff3525ede63f9edf3c0c2fba08c68d8d1d7fa2",
+      "outputSha256": "c4bb73d20ed945e4eb4d2e8fc79191f5ebe745aed45a465d3162bf385bb68d83",
+      "failedTests": [
+        "refuses a foreign/mixed host descriptor broker"
+      ]
+    },
+    {
+      "name": "single-host-count",
+      "syntaxValid": true,
+      "testExit": 1,
+      "assertionFailures": 1,
+      "detected": true,
+      "mutantSha256": "4cddae8d58f3f009aa5adc0fadabdb71976b3e59276ef9d836eb8b0c2dc502a9",
+      "outputSha256": "2fd3298043007862c7f7eaa29255acc5a59cefcb4fecc380314c0427696e4a82",
+      "failedTests": [
+        "refuses a foreign/mixed host descriptor parentOwnedBrokerCount"
+      ]
+    },
+    {
+      "name": "held-identity",
+      "syntaxValid": true,
+      "testExit": 1,
+      "assertionFailures": 1,
+      "detected": true,
+      "mutantSha256": "da41faacc0e018f152f2dbba000c070f59b47c59f7f72d715b2acd5250c80a5e",
+      "outputSha256": "05999f62d4a8565e0a2fbda38ba8efe06952d2976b8610a99aa0d8df029029ea",
+      "failedTests": [
+        "foreign held identity is refused before the append-only journal is poisoned"
+      ]
+    },
+    {
+      "name": "baseline-before-resume",
+      "syntaxValid": true,
+      "testExit": 1,
+      "assertionFailures": 1,
+      "detected": true,
+      "mutantSha256": "6dc215232508acdda77b3f6e6f10cb09997529a39de9d9308dfd0e7ea01b3805",
+      "outputSha256": "630353d646d5fc5e014728e21a4b3d187aad0a47b692ec1b83a749f427e6ac45",
+      "failedTests": [
+        "preparation uses same host, binds held identity/baseline before one resume, registers postgres"
+      ]
+    },
+    {
+      "name": "resume-once",
+      "syntaxValid": true,
+      "testExit": 1,
+      "assertionFailures": 1,
+      "detected": true,
+      "mutantSha256": "df072fbf49cd778a2b7140dead665318a40037c2b0510c5796528db5942fc50b",
+      "outputSha256": "d799071ca88be2939224684da9281f57bf310bdcd1e2fa1668dd10276e7bde36",
+      "failedTests": [
+        "preparation rejects second resume"
+      ]
+    },
+    {
+      "name": "postgres-descendant",
+      "syntaxValid": true,
+      "testExit": 1,
+      "assertionFailures": 1,
+      "detected": true,
+      "mutantSha256": "ed487c69e818b96ec5e6dbcd17f6b72f960cdb82981f77c522412088c1041446",
+      "outputSha256": "5be2384591e8f2fef5d572245df91d3eb371e953b6ef758ba0cee1c45a148d91",
+      "failedTests": [
+        "preparation rejects unverified postgres child"
+      ]
+    },
+    {
+      "name": "online-output",
+      "syntaxValid": true,
+      "testExit": 1,
+      "assertionFailures": 2,
+      "detected": true,
+      "mutantSha256": "e5b428d74fe6b7ee2367480e1179e673846050ec66539996df944136e1337162",
+      "outputSha256": "cfa13740e24fa96459e739dcb72ec46d2860d5278f9d8d002bf40ff56244b6dc",
+      "failedTests": [
+        "power refuses offline output",
+        "invalid power evidence fences subsequent launch work and cleanup remains uncertain"
+      ]
+    },
+    {
+      "name": "native-output-budget",
+      "syntaxValid": true,
+      "testExit": 1,
+      "assertionFailures": 1,
+      "detected": true,
+      "mutantSha256": "6ab88c5d3deafcb53454580ee4767f410851f23323abd1fc9633879a2480fc3c",
+      "outputSha256": "e70560f12423ff0be47c35138af436f45f76ed28d408a062a71ab9cbf2d84810",
+      "failedTests": [
+        "power output acquisition asks the native host for at most 1024 bytes"
+      ]
+    },
+    {
+      "name": "helper-job",
+      "syntaxValid": true,
+      "testExit": 1,
+      "assertionFailures": 1,
+      "detected": true,
+      "mutantSha256": "0eaba18c55e1e419b491738e06fc0998bc78b641e4a33005ff6b95474ba629f0",
+      "outputSha256": "e46d8b1752d606a4afeaa35169eae44ab00253c1434fbd20a166ad5ff9fbf55d",
+      "failedTests": [
+        "power refuses unverified job"
+      ]
+    },
+    {
+      "name": "no-legacy-launch",
+      "syntaxValid": true,
+      "testExit": 1,
+      "assertionFailures": 1,
+      "detected": true,
+      "mutantSha256": "9f84fc697a812b4150c49927a6cc20d51864fdd2aa01b6d35cc62f69f0dffcf5",
+      "outputSha256": "1f42aefbe2c0b474a38b575c39e38f770aaf9bc29437ec480d86b619cf093451",
+      "failedTests": [
+        "legacy coordinator cannot silently coerce typed host into V5 broker proof"
+      ]
+    },
+    {
+      "name": "distinct-threads",
+      "syntaxValid": true,
+      "testExit": 1,
+      "assertionFailures": 1,
+      "detected": true,
+      "mutantSha256": "1aaf966042345c4ecda0a0b4e5d8b283817c43de972bb4fb778161b15547c7ba",
+      "outputSha256": "d0e8209e623efabf4bcb3dfc8018d290454f09875e835a5e78df274d6d16b7bf",
+      "failedTests": [
+        "reused worker thread cannot become ready and both owned threads are closed"
+      ]
+    },
+    {
+      "name": "held-scope-evidence",
+      "syntaxValid": true,
+      "testExit": 1,
+      "assertionFailures": 1,
+      "detected": true,
+      "mutantSha256": "fcea0648f60e6bdce1000a146f82e47e01f3de5599aef29aae988e3e29d97d14",
+      "outputSha256": "baa5c48589d10ab3bd15985b9d0233d37cbd9a4ed155e16986531668e707fc56",
+      "failedTests": [
+        "cleanup cannot accept unsealed evidence"
+      ]
+    },
+    {
+      "name": "listener-absent",
+      "syntaxValid": true,
+      "testExit": 1,
+      "assertionFailures": 1,
+      "detected": true,
+      "mutantSha256": "e533347eebead271996382b5e5da7c34a9d9736c2e04664bb28b30705cdbc816",
+      "outputSha256": "94e1430d3494058f4fffd993dbef885bab43699d65cf5f00a358f66c4e4c923f",
+      "failedTests": [
+        "cleanup cannot accept remaining listener"
+      ]
+    },
+    {
+      "name": "cutoff-reset",
+      "syntaxValid": true,
+      "testExit": 1,
+      "assertionFailures": 1,
+      "detected": true,
+      "mutantSha256": "df51d10b04455559d348c4b9abbbc6a37e9aa7db04a1d65bc88fa5a01a1f286b",
+      "outputSha256": "9912176606bf6d5d0d3b8197ec3b3eca784e7203d6eee777e6e083e74e133b60",
+      "failedTests": [
+        "cleanup uses one cutoff, starts both Worker closes, stops postgres, preserves typed proof"
+      ]
+    },
+    {
+      "name": "configuration-snapshot",
+      "syntaxValid": true,
+      "testExit": 1,
+      "assertionFailures": 1,
+      "detected": true,
+      "mutantSha256": "1d0f70d97f6a760017b82a0180363334de4826d7b3c47832b419d0027811ad42",
+      "outputSha256": "ce1b46c390681b7b42175c413dac5ae9caa83c39692d0be6c59a144cecb42d75",
+      "failedTests": [
+        "caller mutation cannot change Worker configuration; launch preserves clock tuple"
+      ]
+    },
+    {
+      "name": "observation-clock",
+      "syntaxValid": true,
+      "testExit": 1,
+      "assertionFailures": 1,
+      "detected": true,
+      "mutantSha256": "43b46577be711380062a71ab17ba91162ed5e28452d7ddb355c8d5d4cf67dbd1",
+      "outputSha256": "eedbe0acd89cfe323e7de98b883c8d40dbc3191f71265c5501ca9e4fcc77398d",
+      "failedTests": [
+        "future observation timestamp is rejected before any native create"
+      ]
+    },
+    {
+      "name": "power-failure-fence",
+      "syntaxValid": true,
+      "testExit": 1,
+      "assertionFailures": 2,
+      "detected": true,
+      "mutantSha256": "1152875f261b911ca984964c000319414734b72acb0054af098095f53258a4aa",
+      "outputSha256": "2361f31fd5cb20430e2c867eb2b2c7076a1c5201f84407185317b8a024966bfe",
+      "failedTests": [
+        "invalid power evidence fences subsequent launch work and cleanup remains uncertain",
+        "concurrent power requests cannot interleave the root acquisition journal"
+      ]
+    }
+  ],
+  "nativeExecuted": false,
+  "complete": false,
+  "physicalQualified": false
+}

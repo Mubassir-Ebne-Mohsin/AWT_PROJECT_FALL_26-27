@@ -1,0 +1,39 @@
+{
+  "dateLocal": "2026-12-06",
+  "verdict": "CHANGES_REQUIRED",
+  "blockingFindings": [
+    "F1 private source-closure clone loses brand",
+    "F2 normal PostgreSQL shutdown replaced by Job termination",
+    "F3 marker digest and later content never verified",
+    "F4 nested Worker exit and RPC facts replaced by successful defaults",
+    "F5 emergency validation bypassed when evidence missing"
+  ],
+  "counterexamplesReproduced": [
+    "F1",
+    "F4",
+    "F5"
+  ],
+  "sourceOnlyFindings": [
+    "F2",
+    "F3"
+  ],
+  "offlineTests": {
+    "files": 17,
+    "total": 504,
+    "passed": 504,
+    "failed": 0,
+    "cancelled": 0
+  },
+  "priorPins": 164,
+  "priorUnchanged": true,
+  "reviewedNewPins": 18,
+  "reviewedNewUnchanged": true,
+  "implementationFilesChanged": 0,
+  "existingTestsChanged": 0,
+  "nativeCompilation": false,
+  "nativeExecuted": false,
+  "physicalAttempts": 0,
+  "receiptActivation": false,
+  "stage8Complete": false,
+  "next": "Antigravity source corrections and added regressions, then narrow Codex re-review; no package acceptance yet"
+}

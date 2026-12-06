@@ -1,0 +1,16 @@
+/** Offline source faults; no native/process qualification or activation. */
+import fs from 'node:fs';import path from 'node:path';import os from 'node:os';import {spawnSync} from 'node:child_process';
+const [root,out]=process.argv.slice(2);if(!root||!out)throw Error('root/out required');fs.mkdirSync(out,{recursive:true});const temp=fs.mkdtempSync(path.join(os.tmpdir(),'sf-review3-'));for(const rel of ['lib/pgcpu1-inactive-review-v3.mjs','test/pgcpu1-inactive-review-v3.test.mjs']){const p=path.join(temp,rel);fs.mkdirSync(path.dirname(p),{recursive:true});fs.copyFileSync(path.join(root,'calibration/region-lab',rel),p);}
+const env={...process.env,REVIEW3_REPO_ROOT:root};const run=pattern=>spawnSync(process.execPath,['--max-old-space-size=768','--test','--test-concurrency=1','--test-timeout=30000',...(pattern?['--test-name-pattern='+pattern]:[]),'test/pgcpu1-inactive-review-v3.test.mjs'],{cwd:temp,env,encoding:'utf8',timeout:45000,maxBuffer:2*1024*1024});const base=run();fs.writeFileSync(path.join(out,'baseline.log'),base.stdout+base.stderr);if(base.status!==0||base.error)throw Error('healthy mirror failed');
+const cases=[
+ ['executable','p.executable===false','true','rejects authority change executable'],
+ ['compile','p.compilationAuthorized===false','true','rejects authority change compilationAuthorized'],
+ ['blockers','equal(p.blockers,REVIEW3_BLOCKERS)','true','rejects missing readiness blocker'],
+ ['gates','equal(p.validity,m.unchangedAcceptance.validity)','true','rejects relaxed resource gates'],
+ ['source-pin','Buffer.isBuffer(b)&&b.length===f.bytes&&hash(b)===f.sha256','true','rejects altered source bytes'],
+ ['build-target',"a.target==='winexe'",'true','rejects executable build target'],
+ ['exposure-stability','exposure.stable===true','true','rejects stale exposure stability'],
+ ['compatibility','findings.legacyTypedCompatibility===false','true','rejects optimistic compatibility claim'],
+ ['binding',".endsWith('.NOT-ACTIVE')",".endsWith('')",'rejects activation namespace'],
+ ['environment-guard','safe(f.path)&&!seen.has(f.path.toLowerCase())','!seen.has(f.path.toLowerCase())','rejects protected environment path before any file read']
+];const file=path.join(temp,'lib/pgcpu1-inactive-review-v3.mjs'),original=fs.readFileSync(file,'utf8'),results=[];for(const [id,from,to,pattern]of cases){if(original.split(from).length!==2)throw Error('target '+id);const source=original.replace(from,to);try{fs.writeFileSync(file,source);const syntax=spawnSync(process.execPath,['--check',file],{encoding:'utf8',timeout:5000});if(syntax.status!==0)throw Error('invalid syntax '+id);const r=run(pattern),log=r.stdout+r.stderr;fs.writeFileSync(path.join(out,id+'.mjs'),source);fs.writeFileSync(path.join(out,id+'.log'),log);results.push({id,syntaxChecked:true,detected:r.status!==0&&!r.error&&/ERR_ASSERTION|AssertionError/.test(log)&&!/ERR_MODULE_NOT_FOUND|ENOENT|testTimeoutFailure/.test(log),exitCode:r.status});}finally{fs.writeFileSync(file,original);}}const summary={offlineOnly:true,nativeExecuted:false,total:results.length,detected:results.filter(x=>x.detected).length,results};fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(summary,null,2)+'\n');console.log(JSON.stringify(summary));if(results.some(x=>!x.detected))process.exitCode=1;

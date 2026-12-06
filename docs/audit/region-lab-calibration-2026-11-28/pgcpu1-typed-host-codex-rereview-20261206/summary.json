@@ -1,0 +1,68 @@
+{
+  "dateLocal": "2026-12-06",
+  "verdict": "CHANGES_REQUIRED",
+  "manifestSha256": "10bf5628f5f26801acf990ce8d36fa900a22aacdcda02d1a1eca07a6a291918d",
+  "reviewedFiles": 19,
+  "reviewedFilesUnchanged": true,
+  "originalFindings": {
+    "F1": "CLOSED_SOURCE_ONLY",
+    "F2": "PARTIAL_REMAINS_P1_R1",
+    "F3": "CLOSED_SOURCE_ONLY",
+    "F4": "PARTIAL_REMAINS_P1_R2",
+    "F5": "CLOSED_SOURCE_ONLY"
+  },
+  "findings": [
+    {
+      "id": "R1",
+      "severity": "P1",
+      "original": "F2",
+      "reason": "Native normal-stop helper bypasses acquisition/runtime registration and is disposed while still present in registry live-accounting collection",
+      "evidence": "direct source lifecycle analysis; no native execution"
+    },
+    {
+      "id": "R2",
+      "severity": "P1",
+      "original": "F4",
+      "reason": "Actual transport expected close sets failed=true; corrected cleanup rejects zero-exit/zero-pending workers",
+      "evidence": "counterexamples.json; actual transport class with in-memory ports and integrated fixture variant"
+    }
+  ],
+  "tests": {
+    "correctionTests": 8,
+    "correctionPassed": 8,
+    "combinedFiles": 18,
+    "combinedTests": 512,
+    "combinedPassed": 512,
+    "syntaxMjs": 17
+  },
+  "faults": {
+    "total": 28,
+    "detected": 28,
+    "javascriptParsed": 25,
+    "nativeTextOnly": 3,
+    "timeouts": 0,
+    "cancellations": 0
+  },
+  "pins": {
+    "knownCodexBaseline": 164,
+    "review3Inputs": 114,
+    "independentUniqueUnion": 237,
+    "allMatched": true,
+    "reported209CountIndependentlyReproduced": false,
+    "note": "Membership/provenance saved in prior-union.json and verification-notes.txt; no actual mismatched current pin"
+  },
+  "implementationEdits": 0,
+  "existingTestEdits": 0,
+  "nativeCompilation": false,
+  "nativeExecuted": false,
+  "physicalAttempts": 0,
+  "receiptActivation": false,
+  "stage8Complete": false,
+  "historicalAccuracy": {
+    "passed": 29,
+    "failed": 9,
+    "inconclusive": 4,
+    "total": 42
+  },
+  "next": "Antigravity correct R1/F2 and R2/F4, add regressions and return exact inventory for narrow re-review; no package acceptance or physical authorization"
+}

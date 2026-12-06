@@ -1,0 +1,63 @@
+{
+  "dateLocal": "2026-12-06",
+  "verdict": "CHANGES_REQUIRED",
+  "manifestSha256": "943a6f53c44b0b5d67c0565331008604dfa923ebef33b84ca769292952d7d05c",
+  "reviewedFiles": 18,
+  "reviewedFilesUnchanged": true,
+  "originalFindings": {
+    "R1_F2": "original unobserved/premature-disposal defect CLOSED_SOURCE_ONLY; mandatory acquisition seal integration still incomplete",
+    "R2_F4": "CLOSED_SOURCE_ONLY",
+    "F1": "PRESERVED_SOURCE_ONLY",
+    "F3": "PRESERVED_SOURCE_ONLY",
+    "F5": "PRESERVED_SOURCE_ONLY"
+  },
+  "findings": [
+    {
+      "id": "R3",
+      "severity": "P1",
+      "scope": "R1 acquisition sealing/result integration",
+      "reason": "Acquisition seal validator is optional and not required by integrated session/cell/campaign result verification",
+      "reproduction": "Simulated normal-stop raw Job totalProcesses=2 (and separately changed raw cap=2048) accepted as savedEvidenceConsistent while lifecycle.sealed=false",
+      "nativeAcceptanceObtained": false
+    }
+  ],
+  "verification": {
+    "combinedFiles": 19,
+    "combinedTests": 521,
+    "combinedPassed": 521,
+    "newRegressionTests": 9,
+    "newRegressionPassed": 9,
+    "syntaxEsm": 16,
+    "faults": {
+      "detected": 18,
+      "total": 18,
+      "javascriptParsed": 16,
+      "nativeTextOnly": 2
+    },
+    "priorEnumerated": 256,
+    "priorAllMatched": true,
+    "supplementalPriorManifest": {
+      "path": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-typed-host-20261206/source-inventory-v2.json",
+      "sha256": "10bf5628f5f26801acf990ce8d36fa900a22aacdcda02d1a1eca07a6a291918d",
+      "enumeratedIn256": false,
+      "matched": true
+    }
+  },
+  "implementationEdits": 0,
+  "existingTestEdits": 0,
+  "nativeCompiled": false,
+  "nativeExecuted": false,
+  "realWorker": false,
+  "postgresql": false,
+  "etw": false,
+  "physicalAttempts": 0,
+  "receiptActivation": false,
+  "stage8Complete": false,
+  "historicalAccuracy": {
+    "passed": 29,
+    "failed": 9,
+    "inconclusive": 4,
+    "total": 42
+  },
+  "next": "Antigravity integrate mandatory sealed acquisition proof into the same-cell result/campaign gate, add end-to-end negative regressions and return a fresh inventory for narrow review; no package acceptance or physical authorization"
+}

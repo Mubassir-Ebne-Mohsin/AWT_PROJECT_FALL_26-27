@@ -1,0 +1,142 @@
+{
+  "kind": "source-only-narrow-rereview",
+  "results": [
+    {
+      "check": "F1 original clone counterexample",
+      "closed": true,
+      "genuineBinding": true,
+      "sameObject": true
+    },
+    {
+      "check": "F5 missing-evidence counterexample",
+      "closed": true,
+      "cleanupComplete": false,
+      "proof": {
+        "verified": false,
+        "pending": true,
+        "reason": "EMERGENCY_EVIDENCE_PENDING",
+        "originalFileUnavailable": false,
+        "normalCapabilityRevoked": true,
+        "proofSha256": null,
+        "completedMs": 11
+      }
+    },
+    {
+      "check": "F4 original abnormal-exit counterexample",
+      "closed": true,
+      "cleanupComplete": false,
+      "exitCodes": [
+        7,
+        7
+      ]
+    },
+    {
+      "check": "F2 JavaScript proof rejects skipped normal shutdown despite host success",
+      "correctedGuard": true,
+      "cleanupComplete": false,
+      "faults": [
+        "PGCPU1_ACQUISITION_PROVIDER_STOP_PROOF",
+        "PGCPU1_TYPED_SESSION_V3_FENCED"
+      ]
+    },
+    {
+      "check": "F3 marker and file-identity counterexamples",
+      "correctedGuard": true,
+      "cases": [
+        {
+          "options": {
+            "tamperMarkerAt": "prepare"
+          },
+          "rejected": true,
+          "reason": "PGCPU1_ACQUISITION_PROVIDER_DIR_PROOF"
+        },
+        {
+          "options": {
+            "tamperMarkerAt": "adopt"
+          },
+          "rejected": true,
+          "reason": "PGCPU1_ACQUISITION_PROVIDER_PG_PROOF"
+        },
+        {
+          "options": {
+            "swapMarkerFileIdAt": "adopt"
+          },
+          "rejected": true,
+          "reason": "PGCPU1_ACQUISITION_PROVIDER_PG_PROOF"
+        },
+        {
+          "options": {
+            "tamperMarkerAt": "stop"
+          },
+          "rejected": true,
+          "faults": [
+            "PGCPU1_ACQUISITION_PROVIDER_STOP_PROOF",
+            "PGCPU1_TYPED_SESSION_V3_FENCED"
+          ]
+        },
+        {
+          "options": {
+            "swapMarkerFileIdAt": "stop"
+          },
+          "rejected": true,
+          "faults": [
+            "PGCPU1_ACQUISITION_PROVIDER_STOP_PROOF",
+            "PGCPU1_TYPED_SESSION_V3_FENCED"
+          ]
+        }
+      ]
+    },
+    {
+      "check": "F4 real transport authenticated exit with zero pending RPCs",
+      "remainingBlocker": true,
+      "snapshot": {
+        "pendingIds": [],
+        "failed": true,
+        "closed": true,
+        "records": [],
+        "physicalExecutionAuthorized": false
+      }
+    },
+    {
+      "check": "F4 integrated valid exit plus actual transport close",
+      "remainingBlocker": true,
+      "cleanupComplete": false,
+      "threads": [
+        {
+          "kind": "node-thread-exit",
+          "role": "sql-worker",
+          "workerSlot": "worker",
+          "threadId": 1,
+          "exitThreadId": 1,
+          "ownerPid": 42,
+          "launchToken": "typed-host-launch-token-0001",
+          "exitObserved": true,
+          "exitCode": 0,
+          "exitObservedParentMs": 9,
+          "unresolvedRpc": 0,
+          "transportEvidenceVerified": true,
+          "transportFailed": true,
+          "issues": []
+        },
+        {
+          "kind": "node-thread-exit",
+          "role": "resource-worker",
+          "workerSlot": "sampler",
+          "threadId": 2,
+          "exitThreadId": 2,
+          "ownerPid": 42,
+          "launchToken": "typed-host-launch-token-0001",
+          "exitObserved": true,
+          "exitCode": 0,
+          "exitObservedParentMs": 9,
+          "unresolvedRpc": 0,
+          "transportEvidenceVerified": true,
+          "transportFailed": true,
+          "issues": []
+        }
+      ]
+    }
+  ],
+  "nativeExecuted": false,
+  "physicalAttempts": 0
+}

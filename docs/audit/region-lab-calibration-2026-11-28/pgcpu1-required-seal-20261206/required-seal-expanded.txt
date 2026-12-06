@@ -1,0 +1,36 @@
+✔ mandatory acquisition seal is joined to the actual full coordinator/cell result and exact source bytes (660.3944ms)
+✔ R3 count: contradictory retained native Job evidence rejects actual result after cleanup (639.4127ms)
+✔ R3 cap: contradictory retained native Job evidence rejects actual result after cleanup (632.7347ms)
+✔ missing/cross-cell/changed/copy-only acquisition results are not accepted (661.146ms)
+✖ missing/lost/unjoined acquisition evidence missing-job remains invalid and retains failed bytes (436.5772ms)
+✔ missing/lost/unjoined acquisition evidence loss remains invalid and retains failed bytes (451.2886ms)
+✔ missing/lost/unjoined acquisition evidence unknown-child remains invalid and retains failed bytes (463.0957ms)
+✔ complete cleanup is mandatory; repeated close cannot reset the original cutoff (467.9025ms)
+✔ actual campaign invokes the required verifier, retains failed sidecar and stops without retry (3033.4456ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7757.2805
+
+✖ failing tests:
+
+test at calibration\region-lab\test\pgcpu1-required-seal-v1\required-seal.test.mjs:85:59
+✖ missing/lost/unjoined acquisition evidence missing-job remains invalid and retains failed bytes (436.5772ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pgcpu1-required-seal-v1/required-seal.test.mjs:87:9)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

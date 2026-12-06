@@ -1,0 +1,82 @@
+✔ binding derives six exact profiles, actual host identity, private policy and journal (6.5793ms)
+✔ binding refuses method bytes (1.9117ms)
+✔ binding refuses revision bytes (1.6347ms)
+✔ binding refuses command hash (2.8892ms)
+✔ binding refuses environment hash (1.4101ms)
+✔ binding refuses duplicate profile (1.5669ms)
+✔ binding refuses extra profile field (1.2578ms)
+✔ binding refuses unsafe data directory (1.5102ms)
+✔ binding refuses catalog mismatch (1.5158ms)
+✔ binding refuses false complete (2.1283ms)
+✔ native exports reject a fabricated permit without launching anything (0.5105ms)
+✔ test exports require the explicit test tag and private test binding (2.1408ms)
+✔ session V2 missing primitives is an explicit pre-prepare blocker (2.1978ms)
+✔ refuses a foreign/mixed host descriptor plan (1.9529ms)
+✔ refuses a foreign/mixed host descriptor policy (1.822ms)
+✔ refuses a foreign/mixed host descriptor journal (1.935ms)
+✔ refuses a foreign/mixed host descriptor clock (1.6731ms)
+✔ refuses a foreign/mixed host descriptor broker (1.9718ms)
+✔ refuses a foreign/mixed host descriptor parentOwnedBrokerCount (1.9376ms)
+✔ refuses a foreign/mixed host descriptor resourceWorkerBrokerCount (3.6928ms)
+✔ refuses a foreign/mixed host descriptor coordinatorOwnership (2.3707ms)
+✔ preparation uses same host, binds held identity/baseline before one resume, registers postgres (5.0963ms)
+✔ preparation rejects occupied port (3.1085ms)
+✔ preparation rejects foreign marker (1.7384ms)
+✔ preparation rejects missing containment (1.8682ms)
+✔ preparation rejects foreign held identity (2.0291ms)
+✔ preparation rejects second resume (2.1185ms)
+✔ preparation rejects failed root (2.2105ms)
+✔ preparation rejects unverified postgres child (3.2755ms)
+✖ caller mutation cannot change Worker configuration; launch preserves clock tuple (4.2868ms)
+✔ legacy coordinator cannot silently coerce typed host into V5 broker proof (3.2819ms)
+✔ power helper requires Online bytes and verified held job from same host (4.2729ms)
+✔ power refuses offline output (5.5409ms)
+✔ power refuses stderr (6.7185ms)
+✔ power refuses oversized output (4.3985ms)
+✔ power refuses unverified job (3.0551ms)
+✔ cleanup uses one cutoff, starts both Worker closes, stops postgres, preserves typed proof (3.8194ms)
+✔ cleanup cannot accept worker close error (4.3964ms)
+✔ cleanup cannot accept worker false close (5.4207ms)
+✔ cleanup cannot accept remaining listener (3.4772ms)
+✔ cleanup cannot accept unsealed evidence (2.7574ms)
+✔ cleanup cannot accept foreign host evidence (3.7681ms)
+✔ legacy cleanup evidence is refused, never rebranded (3.1621ms)
+✔ cleanup during pending arm fences all later process creation (2.5151ms)
+✔ timeout retains pending creation and cleanup does not invent settled ownership (5.2338ms)
+✔ late worker is closed at the original cutoff after cleanup has started (3.4332ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 45
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 270.8356
+
+✖ failing tests:
+
+test at calibration\region-lab\test\pgcpu1-typed-parent-v1\parent.test.mjs:27:1
+✖ caller mutation cannot change Worker configuration; launch preserves clock tuple (4.2868ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /LAUNCH_ONCE/. Input:
+  
+  'Error: PGCPU1_TYPED_PARENT_PREPARED_REQUIRED'
+  
+      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pgcpu1-typed-parent-v1/parent.test.mjs:27:573)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: PGCPU1_TYPED_PARENT_PREPARED_REQUIRED
+        at check (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/pgcpu1-typed-parent-entry-v1.mjs:11:33)
+        at Object.createLaunch (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/pgcpu1-typed-parent-entry-v1.mjs:132:18)
+        at Object.launch (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pgcpu1-typed-parent-v1/fixture.mjs:44:24)
+        at file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pgcpu1-typed-parent-v1/parent.test.mjs:27:586
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pgcpu1-typed-parent-v1/parent.test.mjs:27:573)
+        at async Test.run (node:internal/test_runner/test:1125:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:787:7),
+    expected: /LAUNCH_ONCE/,
+    operator: 'throws',
+    diff: 'simple'
+  }

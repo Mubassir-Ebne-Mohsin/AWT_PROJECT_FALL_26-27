@@ -1,0 +1,101 @@
+{
+  "format": "pgcpu1-review4-audit-summary-v1",
+  "dateLocal": "2026-12-06",
+  "author": "Antigravity",
+  "subagentsUsed": false,
+  "status": "BLOCKED_REVIEW_ONLY",
+  "packet": {
+    "path": "docs/REGION-LAB-QUALIFICATION-REVIEW4-2026-12-06.json",
+    "bytes": 46867,
+    "sha256": "e259b320f441a4bc32503b66084a621156d15509334e4305f5a1a4b2d9819a59"
+  },
+  "sourceInventory": {
+    "path": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-exposure-20261204/review4-20261206/source-inventory.json",
+    "sha256": "185b7615eb5f5be43fa9d263d910e34d064a123f2a4f063c81d46d8809569bc9",
+    "count": 6
+  },
+  "esmSyntaxChecks": {
+    "passed": 5,
+    "total": 5
+  },
+  "standaloneTests": {
+    "passed": 29,
+    "total": 29
+  },
+  "combinedTests": {
+    "status": 0,
+    "testFiles": 23,
+    "tests": 596,
+    "pass": 596,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "mutationChecks": {
+    "initialImportResolutionRun": "faults/source-faults.json (0/12 due to missing transitive sibling import in temp dir)",
+    "initialPreludeAnchorRun": "faults-final/source-faults.json (11/12; V4-prelude-closure-guard masked by LOADER_PRELUDE)",
+    "finalRun": "faults-final2/source-faults.json",
+    "total": 12,
+    "detected": 12,
+    "jsBehavioral": 12,
+    "allAssertionError": true
+  },
+  "priorPreservation": {
+    "checkedEntries": 316,
+    "mismatches": 0,
+    "review3PacketExact": true,
+    "priorMismatches": []
+  },
+  "exposure": {
+    "origin": "local-filesystem-audit",
+    "scopeComplete": true,
+    "status": "NO_COLLISION_IN_DECLARED_LOCAL_SCOPE",
+    "files": 14588,
+    "records": 1682,
+    "totalJsonBytes": 2343993976,
+    "collisions": 0,
+    "ambiguous": 0,
+    "issues": 0,
+    "stable": true,
+    "externalObservationCoverage": false,
+    "inventorySha256": "bbb6cb54518cd0a67b59cf770136bcf7d0ec32e583ee0177a1c67bd4fc92293a",
+    "snapshotSha256": "b0cdc23103003266d39a1bf601a1118983257dc72788b58ec93cba9520c45ecc",
+    "phaseChecks": {
+      "qualification": {
+        "status": "NO_COLLISION_IN_DECLARED_LOCAL_SCOPE",
+        "candidates": 9,
+        "exactPlanCoverage": true,
+        "executionAuthorized": false
+      },
+      "fitting": {
+        "status": "NO_COLLISION_IN_DECLARED_LOCAL_SCOPE",
+        "candidates": 1,
+        "exactPlanCoverage": true,
+        "executionAuthorized": false
+      },
+      "heldout": {
+        "status": "NO_COLLISION_IN_DECLARED_LOCAL_SCOPE",
+        "candidates": 3,
+        "exactPlanCoverage": false,
+        "executionAuthorized": false
+      }
+    }
+  },
+  "boundaries": {
+    "nativeCompiledOrExecuted": false,
+    "physicalAttempts": 0,
+    "activationAllowed": false,
+    "compilationAuthorized": false,
+    "nativeExecutionAuthorized": false,
+    "fittingAuthorized": false,
+    "stage8M4Status": "ACTIVE",
+    "stage8Status": "INCOMPLETE",
+    "historicalAccuracy": {
+      "passed": 29,
+      "failed": 9,
+      "inconclusive": 4,
+      "total": 42
+    }
+  }
+}

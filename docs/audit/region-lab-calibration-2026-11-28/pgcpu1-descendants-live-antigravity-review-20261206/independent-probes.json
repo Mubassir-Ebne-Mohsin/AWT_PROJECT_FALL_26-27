@@ -1,0 +1,83 @@
+{
+  "total": 7,
+  "passed": 7,
+  "failed": 0,
+  "results": [
+    {
+      "id": "P01-distinct-postmaster-alias-rpc-count-and-held-proof-labels",
+      "ok": true,
+      "detail": {
+        "pipeRpcCount": 794,
+        "descendantPageRpcCount": 79,
+        "nativeHostSerialLimit": 1024,
+        "storedSidecarBytes": 1724349,
+        "distinctPostmasterAliasPassed": true
+      }
+    },
+    {
+      "id": "P02-COUNTEREXAMPLE-dag-decode-bypasses-16MiB-unique-node-budget",
+      "ok": true,
+      "detail": {
+        "bugConfirmed": true,
+        "storedBytes": 26352,
+        "plainBytes": 18002901,
+        "uniqueContentBytes": 18001451,
+        "encodeRejected": true,
+        "decodeAccepted": true
+      }
+    },
+    {
+      "id": "P03-COUNTEREXAMPLE-dag-decode-unbounded-depth-crashes-stringify",
+      "ok": true,
+      "detail": {
+        "bugConfirmed": true,
+        "depth": 15000,
+        "storedBytes": 839793,
+        "plainBytes": 2220202,
+        "decodeAccepted": true,
+        "stringifyCrashedWithRangeError": true
+      }
+    },
+    {
+      "id": "P04-COUNTEREXAMPLE-dag-accessor-invocation-and-orphan-nodes",
+      "ok": true,
+      "detail": {
+        "getterInvokedOnEncode": true,
+        "orphanNodesAcceptedOnDecode": true
+      }
+    },
+    {
+      "id": "P05-COUNTEREXAMPLE-pipe-v8-pins-stale-v6-native-sources",
+      "ok": true,
+      "detail": {
+        "bugConfirmed": true,
+        "pinsV6Host": true,
+        "pinsV6Kernel": true,
+        "pinsV6Config": true,
+        "pinsV7Host": false,
+        "pinsV7Kernel": false,
+        "pinsCaptureV1": false
+      }
+    },
+    {
+      "id": "P06-dag-positive-defenses",
+      "ok": true,
+      "detail": {
+        "protoRejected": true,
+        "forwardRefRejected": true,
+        "malformedBufferRejected": true,
+        "expansionBombRejected": true
+      }
+    },
+    {
+      "id": "P07-ledger-alias-and-R1-R2-R3-F1-F3-F5-preservation",
+      "ok": true,
+      "detail": {
+        "postmasterAliasChecked": true,
+        "duplicateEpochChecked": true,
+        "R3Count2Rejected": true,
+        "F1R2Preserved": true
+      }
+    }
+  ]
+}

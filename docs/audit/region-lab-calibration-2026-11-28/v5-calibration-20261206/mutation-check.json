@@ -1,0 +1,56 @@
+{
+  "format": "v5-mutation-check-v1",
+  "baselinePassed": true,
+  "total": 8,
+  "detected": 8,
+  "results": [
+    {
+      "id": "M1_skip_frozen_rules",
+      "exitCode": 1,
+      "detected": true,
+      "failLine": "validateV5Protocol rejects exposed prior seeds and tampered frozen tolerances"
+    },
+    {
+      "id": "M2_allow_exposed_seeds",
+      "exitCode": 1,
+      "detected": true,
+      "failLine": "validateV5Protocol rejects exposed prior seeds and tampered frozen tolerances"
+    },
+    {
+      "id": "M3_allow_legacy_worker_cpu",
+      "exitCode": 1,
+      "detected": true,
+      "failLine": "fitCellV5 fits occupied-slot and PG-CPU1 profiles and rejects legacy worker-cpu, overlap, bad checksum, and inverted lease"
+    },
+    {
+      "id": "M4_skip_slot_overlap",
+      "exitCode": 1,
+      "detected": true,
+      "failLine": "fitCellV5 fits occupied-slot and PG-CPU1 profiles and rejects legacy worker-cpu, overlap, bad checksum, and inverted lease"
+    },
+    {
+      "id": "M5_skip_pg_checksum",
+      "exitCode": 1,
+      "detected": true,
+      "failLine": "fitCellV5 fits occupied-slot and PG-CPU1 profiles and rejects legacy worker-cpu, overlap, bad checksum, and inverted lease"
+    },
+    {
+      "id": "M6_skip_pg_lease_bounds",
+      "exitCode": 1,
+      "detected": true,
+      "failLine": "fitCellV5 fits occupied-slot and PG-CPU1 profiles and rejects legacy worker-cpu, overlap, bad checksum, and inverted lease"
+    },
+    {
+      "id": "M7_skip_owner_approval_gate",
+      "exitCode": 1,
+      "detected": true,
+      "failLine": "evaluateHeldoutV5 enforces all-case pass, fail precedence, and owner approval gate"
+    },
+    {
+      "id": "M8_wrong_pool_duration",
+      "exitCode": 1,
+      "detected": true,
+      "failLine": "Derived V5 held-out loads resolve all 5 historical gaps (real regional-engine.js predictions have >=1000 successes & stable cache p95)"
+    }
+  ]
+}

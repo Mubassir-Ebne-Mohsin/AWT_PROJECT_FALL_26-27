@@ -1,0 +1,207 @@
+TAP version 13
+# Subtest: F1: typedWorkloadDescriptor preserves the genuine WeakSet-branded source-closure binding without cloning
+ok 1 - F1: typedWorkloadDescriptor preserves the genuine WeakSet-branded source-closure binding without cloning
+  ---
+  duration_ms: 27.0429
+  type: 'test'
+  ...
+# Subtest: F2: normal stop-postgres rejects skipped normal shutdown, nonzero pg_ctl exit, Job-termination fallback, or remaining listener even if host claims stopped=true
+ok 2 - F2: normal stop-postgres rejects skipped normal shutdown, nonzero pg_ctl exit, Job-termination fallback, or remaining listener even if host claims stopped=true
+  ---
+  duration_ms: 66.2362
+  type: 'test'
+  ...
+# Subtest: F2: native C\# 5 kernel-v5 and private-host-v5 run bounded normal pg_ctl stop with safe fallback and zero postmaster.pid deletion
+ok 3 - F2: native C\# 5 kernel-v5 and private-host-v5 run bounded normal pg_ctl stop with safe fallback and zero postmaster.pid deletion
+  ---
+  duration_ms: 2.4217
+  type: 'test'
+  ...
+# Subtest: F3: ownership-marker bytes are non-self-referential and mismatched/tampered/swapped markers fail at prepare, adopt, and stop
+not ok 4 - F3: ownership-marker bytes are non-self-referential and mismatched/tampered/swapped markers fail at prepare, adopt, and stop
+  ---
+  duration_ms: 25.1702
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\test\\pgcpu1-typed-host-v2\\review-corrections.test.mjs:72:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection: expected swapped fileId at adopt to fail'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pgcpu1-typed-host-v2/review-corrections.test.mjs:88:3)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: F3: native C\# 5 private-host-v5 builds non-self-referential marker bytes and hashes + checks FileId at prepare, adopt, and stop
+ok 5 - F3: native C\# 5 private-host-v5 builds non-self-referential marker bytes and hashes + checks FileId at prepare, adopt, and stop
+  ---
+  duration_ms: 1.3017
+  type: 'test'
+  ...
+# Subtest: F4: actual nested exit.code=7, missing exit record, wrong exit threadId, pending/unconfirmed RPC, and missing transport snapshot are never defaulted to 0 or accepted
+ok 6 - F4: actual nested exit.code=7, missing exit record, wrong exit threadId, pending/unconfirmed RPC, and missing transport snapshot are never defaulted to 0 or accepted
+  ---
+  duration_ms: 63.7196
+  type: 'test'
+  ...
+# Subtest: F5: plannedEmergency cleanup without required descendant/window/accounting evidence remains unverified and fails cleanup
+ok 7 - F5: plannedEmergency cleanup without required descendant/window/accounting evidence remains unverified and fails cleanup
+  ---
+  duration_ms: 18.4714
+  type: 'test'
+  ...
+# Subtest: F5: plannedEmergency joins actual Job accounting (rejects dirty accounting rather than synthesizing zeros) and validates unmodified source frames
+ok 8 - F5: plannedEmergency joins actual Job accounting (rejects dirty accounting rather than synthesizing zeros) and validates unmodified source frames
+  ---
+  duration_ms: 16.1934
+  type: 'test'
+  ...
+# Subtest: sessionV3 satisfies frozen inspectTypedParentHostReadinessV1 and V2 with zero missing capabilities
+ok 9 - sessionV3 satisfies frozen inspectTypedParentHostReadinessV1 and V2 with zero missing capabilities
+  ---
+  duration_ms: 24.8388
+  type: 'test'
+  ...
+# Subtest: acquisitionClockSample is monotonic and acquisitionArm/Bind ordering is enforced
+ok 10 - acquisitionClockSample is monotonic and acquisitionArm/Bind ordering is enforced
+  ---
+  duration_ms: 8.2926
+  type: 'test'
+  ...
+# Subtest: prepareOwnedDirectory rejects bad marker, occupied port, or wrong dataDir
+ok 11 - prepareOwnedDirectory rejects bad marker, occupied port, or wrong dataDir
+  ---
+  duration_ms: 12.3061
+  type: 'test'
+  ...
+# Subtest: inspectOwnedPostgres verifies held postmaster descendant and rejects wrong image/fileId/container/flag
+ok 12 - inspectOwnedPostgres verifies held postmaster descendant and rejects wrong image/fileId/container/flag
+  ---
+  duration_ms: 47.9668
+  type: 'test'
+  ...
+# Subtest: stopOwnedPostgres rejects remaining listener, remaining postmaster.pid, or surviving postmaster
+ok 13 - stopOwnedPostgres rejects remaining listener, remaining postmaster.pid, or surviving postmaster
+  ---
+  duration_ms: 33.1895
+  type: 'test'
+  ...
+# Subtest: power-helper captures bounded <=1024B Online output and verifies empty helper Job
+ok 14 - power-helper captures bounded <=1024B Online output and verifies empty helper Job
+  ---
+  duration_ms: 14.3763
+  type: 'test'
+  ...
+# Subtest: power-helper rejects Offline stdout, non-empty stderr, oversize/truncated output, and dirty helper Job
+ok 15 - power-helper rejects Offline stdout, non-empty stderr, oversize/truncated output, and dirty helper Job
+  ---
+  duration_ms: 92.1409
+  type: 'test'
+  ...
+# Subtest: readHeldPowerOutput refuses >1024 maxBytes and non-power-helper leases
+ok 16 - readHeldPowerOutput refuses >1024 maxBytes and non-power-helper leases
+  ---
+  duration_ms: 17.0087
+  type: 'test'
+  ...
+# Subtest: ephemeral roots use held-executable-plus-prearmed-lifetime-trace without calling live runtimeBaseline on suspended processes
+ok 17 - ephemeral roots use held-executable-plus-prearmed-lifetime-trace without calling live runtimeBaseline on suspended processes
+  ---
+  duration_ms: 10.3956
+  type: 'test'
+  ...
+# Subtest: collector-v2 still rejects an unpinned DLL loaded during an ephemeral process lifetime at finalize
+ok 18 - collector-v2 still rejects an unpinned DLL loaded during an ephemeral process lifetime at finalize
+  ---
+  duration_ms: 16.3077
+  type: 'test'
+  ...
+# Subtest: truthful planned emergency stop fences normal control (keeping original pg_ctl present), refuses normal stop, runs emergency-stop, and validates with validateAcquisitionEmergencyProof
+ok 19 - truthful planned emergency stop fences normal control (keeping original pg_ctl present), refuses normal stop, runs emergency-stop, and validates with validateAcquisitionEmergencyProof
+  ---
+  duration_ms: 12.9067
+  type: 'test'
+  ...
+# Subtest: fenceNormalControl rejects fake originalFileUnavailable=true
+ok 20 - fenceNormalControl rejects fake originalFileUnavailable=true
+  ---
+  duration_ms: 8.0017
+  type: 'test'
+  ...
+# Subtest: PgCpu1TypedOwnershipV2 explicitly refuses legacy win32-broker-custodian / protocolVersion:6 / brokerVersion:5
+ok 21 - PgCpu1TypedOwnershipV2 explicitly refuses legacy win32-broker-custodian / protocolVersion:6 / brokerVersion:5
+  ---
+  duration_ms: 0.4243
+  type: 'test'
+  ...
+# Subtest: PgCpu1ObservedQualificationCoordinatorV3 rejects dependencies lacking ownershipProtocol=typed-acquisition-v1
+ok 22 - PgCpu1ObservedQualificationCoordinatorV3 rejects dependencies lacking ownershipProtocol=typed-acquisition-v1
+  ---
+  duration_ms: 0.9689
+  type: 'test'
+  ...
+# Subtest: full end-to-end offline qualification cell succeeds across sessionV3 + entryV2 + coordinatorV3 + savedCellV2 + resultV2 with zero legacy broker coercion
+ok 23 - full end-to-end offline qualification cell succeeds across sessionV3 + entryV2 + coordinatorV3 + savedCellV2 + resultV2 with zero legacy broker coercion
+  ---
+  duration_ms: 383.7223
+  type: 'test'
+  ...
+# Subtest: cutoff immutability is enforced across workload lock and session close
+ok 24 - cutoff immutability is enforced across workload lock and session close
+  ---
+  duration_ms: 7.3678
+  type: 'test'
+  ...
+# Subtest: runPgCpu1ObservedCampaignV4 rejects bad config and preserves non-acceptance flags
+ok 25 - runPgCpu1ObservedCampaignV4 rejects bad config and preserves non-acceptance flags
+  ---
+  duration_ms: 0.643
+  type: 'test'
+  ...
+# Subtest: PgCpu1TypedOwnershipV2.verifyScope refuses legacy broker proofs and missing emergency proof on emergency stop
+ok 26 - PgCpu1TypedOwnershipV2.verifyScope refuses legacy broker proofs and missing emergency proof on emergency stop
+  ---
+  duration_ms: 0.5154
+  type: 'test'
+  ...
+# Subtest: createTypedCampaignCellV3 wires sessionV3 prepare, launch, cleanup, and runtime capture
+ok 27 - createTypedCampaignCellV3 wires sessionV3 prepare, launch, cleanup, and runtime capture
+  ---
+  duration_ms: 346.4525
+  type: 'test'
+  ...
+# Subtest: verifyTypedCampaignRuntimeV2 rejects forged non-private runtime DTOs
+ok 28 - verifyTypedCampaignRuntimeV2 rejects forged non-private runtime DTOs
+  ---
+  duration_ms: 0.1908
+  type: 'test'
+  ...
+# Subtest: verifyPgCpu1SavedCellV2 rejects tampered coordinatorOwnership or missing typed host
+ok 29 - verifyPgCpu1SavedCellV2 rejects tampered coordinatorOwnership or missing typed host
+  ---
+  duration_ms: 326.5599
+  type: 'test'
+  ...
+# Subtest: runPgCpu1ObservedCampaignV4 fences on cell prepare failure, closes runtime hooks, saves sidecar, and refuses retry
+ok 30 - runPgCpu1ObservedCampaignV4 fences on cell prepare failure, closes runtime hooks, saves sidecar, and refuses retry
+  ---
+  duration_ms: 986.9192
+  type: 'test'
+  ...
+# Subtest: native C\# 5 kernel-v5 and private-host-v5 sources implement all same-host primitives with zero legacy broker labels
+ok 31 - native C\# 5 kernel-v5 and private-host-v5 sources implement all same-host primitives with zero legacy broker labels
+  ---
+  duration_ms: 3.6991
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 30
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2755.1711

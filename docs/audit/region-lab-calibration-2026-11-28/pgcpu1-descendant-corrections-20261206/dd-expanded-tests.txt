@@ -1,0 +1,32 @@
+DESCENDANT_SIDECAR_BYTES=1723765
+WIDE_DESCENDANT_SIDECAR_BYTES=2761933
+✔ full held preparation and PostgreSQL backend tree seals, passes runtime/cell validation and deduplicates exact source recipes (1819.5241ms)
+✔ refuses capture-invalid descendant proof, retains evidence and releases owned handles (1166.9256ms)
+✔ refuses missing descendant proof, retains evidence and releases owned handles (1182.5488ms)
+✔ refuses unheld descendant proof, retains evidence and releases owned handles (1128.9474ms)
+✔ refuses membership descendant proof, retains evidence and releases owned handles (1101.3788ms)
+✔ refuses late-check descendant proof, retains evidence and releases owned handles (1110.6446ms)
+✔ refuses parent descendant proof, retains evidence and releases owned handles (1128.0882ms)
+✔ refuses command descendant proof, retains evidence and releases owned handles (1109.3367ms)
+✔ refuses history descendant proof, retains evidence and releases owned handles (1166.6824ms)
+✔ deduplicated recipes retain exact bytes and reject corruption and expansion bombs (3.7518ms)
+✔ new native capture source prearms empty Jobs, retains handles, refuses missing totals and avoids PID-only identity (0.803ms)
+✔ paginated held backend tree plus nine DLLs per root preserves all evidence under 16 MiB (2606.3468ms)
+✔ private combined result still requires complete cleanup and exact context after deduplication (1429.9841ms)
+✔ actual V7 campaign rejects invalid held evidence, saves readable deduplicated sidecar and refuses retry (2113.255ms)
+✔ D3a decoder refuses the same >16 MiB unique content that the encoder refuses (289.3471ms)
+✔ D3b decoder rejects a 15000-deep forged DAG before JSON.stringify can overflow (67.1941ms)
+✔ D4a getters and proxies are rejected without executing input code (0.3549ms)
+✔ D4b orphan nodes and extra or non-object envelope fields are refused (7.3475ms)
+✔ D1 exact three-source native closure accepts V8 and refuses stale, missing and mismatched pins (0.9154ms)
+✔ D2 native TEXT contract propagates one cleanup cutoff, posts wake and never waits for missing counts (0.5619ms)
+✔ D5 finite common RPC budget reserves cleanup requests at both admission boundaries (0.3493ms)
+✔ D5 actual in-memory pipe supports more than 1024 bounded RPCs and retains cleanup (60.5414ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17824.5439

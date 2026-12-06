@@ -1,0 +1,177 @@
+{
+  "total": 13,
+  "passed": 13,
+  "failed": 0,
+  "results": [
+    {
+      "id": "P01-positive-full-cell-and-sizes",
+      "ok": true,
+      "detail": {
+        "totalRuntimeEvidenceBytes": 8976613,
+        "decodedAcquisitionBytes": 3246706,
+        "decodedRuntimeBytes": 3444685,
+        "acqSectionBytes": {
+          "boundSealInput": 146504,
+          "complete": 5,
+          "context": 283,
+          "cutoffParentMs": 5,
+          "format": 41,
+          "input": 144184,
+          "metadataConsistent": 4,
+          "physicalQualified": 5,
+          "seal": 592,
+          "sources": 2954941
+        },
+        "leasesCount": 79,
+        "allLeasesDisposed": true
+      }
+    },
+    {
+      "id": "P02-R3-repro-cell-and-campaign-v6-R3-count-2",
+      "ok": true,
+      "detail": {
+        "faultKind": "R3-count-2",
+        "sessionFaults": [
+          "PGCPU1_ACQUISITION_CAPTURE_CLEANUP_JOB"
+        ],
+        "campaignIssues": [
+          "PGCPU1_CAMPAIGN_V6_CLEANUP_UNCERTAIN",
+          "PGCPU1_CAMPAIGN_V6_NO_COMPLETE_ARTIFACT",
+          "PGCPU1_TYPED_RESULT_V4_BYTES"
+        ],
+        "analysisClassification": "inconclusive",
+        "savedSidecarBytes": 10981393,
+        "allDisposed": true
+      }
+    },
+    {
+      "id": "P02-R3-repro-cell-and-campaign-v6-R3-cap-2048",
+      "ok": true,
+      "detail": {
+        "faultKind": "R3-cap-2048",
+        "sessionFaults": [
+          "PGCPU1_ACQUISITION_CAPTURE_HISTORY_LIMIT"
+        ],
+        "campaignIssues": [
+          "PGCPU1_CAMPAIGN_V6_CLEANUP_UNCERTAIN",
+          "PGCPU1_CAMPAIGN_V6_NO_COMPLETE_ARTIFACT",
+          "PGCPU1_TYPED_RESULT_V4_BYTES"
+        ],
+        "analysisClassification": "inconclusive",
+        "savedSidecarBytes": 10981403,
+        "allDisposed": true
+      }
+    },
+    {
+      "id": "P04-unknown-descendant-fail-closed-postgres-backend-child",
+      "ok": true,
+      "detail": {
+        "faults": [
+          "PGCPU1_REQUIRED_SEAL_UNJOINED_DESCENDANT"
+        ],
+        "allDisposed": true
+      }
+    },
+    {
+      "id": "P04-unknown-descendant-fail-closed-initdb-boot-child",
+      "ok": true,
+      "detail": {
+        "faults": [
+          "PGCPU1_REQUIRED_SEAL_UNJOINED_DESCENDANT"
+        ],
+        "allDisposed": true
+      }
+    },
+    {
+      "id": "P05-missing-or-contradictory-missing-postmaster-exit",
+      "ok": true,
+      "detail": {
+        "faults": [
+          "PGCPU1_REQUIRED_SEAL_LIFETIME_exit"
+        ]
+      }
+    },
+    {
+      "id": "P05-missing-or-contradictory-bootstrap-job-count-mismatch",
+      "ok": true,
+      "detail": {
+        "faults": [
+          "PGCPU1_ACQUISITION_CAPTURE_BOOTSTRAP_CLEANUP_COUNT"
+        ]
+      }
+    },
+    {
+      "id": "P05-missing-or-contradictory-events-lost-1",
+      "ok": true,
+      "detail": {
+        "faults": [
+          "PGCPU1_REQUIRED_SEAL_CLOSURE"
+        ]
+      }
+    },
+    {
+      "id": "P06-partial-startup-failures-and-cleanup",
+      "ok": true,
+      "detail": {
+        "observerOpenFail": {
+          "retained": true,
+          "faults": [
+            "SYNTH_OBSERVER_OPEN_FAIL",
+            "Cannot read properties of null (reading 'pipe')"
+          ]
+        },
+        "preparePortBusy": {
+          "workloadCleanup": false,
+          "sessionClosed": false,
+          "metadataConsistent": false
+        }
+      }
+    },
+    {
+      "id": "P07-deadline-exceeded-before-seal",
+      "ok": true,
+      "detail": {
+        "closed": false,
+        "metadataConsistent": false,
+        "faults": [
+          "PGCPU1_TYPED_SESSION_V5_TIMEOUT:bridge-close",
+          "PGCPU1_TYPED_SESSION_V5_TIMEOUT:runtime-finalize",
+          "PGCPU1_TYPED_SESSION_V5_TIMEOUT:owned-close:0",
+          "PGCPU1_TYPED_SESSION_V5_TIMEOUT:owned-close:1",
+          "PGCPU1_TYPED_SESSION_V5_ACQUISITION_CUTOFF"
+        ]
+      }
+    },
+    {
+      "id": "P08-serialization-budget-overflow-fails-closed",
+      "ok": true,
+      "detail": {
+        "canonicalDtoCapEnforced": true,
+        "sixteenMiBSerializationOverflowVerified": true
+      }
+    },
+    {
+      "id": "P09-F1-F3-F5-R1-R2-and-plannedEmergency-preservation",
+      "ok": true,
+      "detail": {
+        "F1": true,
+        "F3": true,
+        "F5": true,
+        "R1": true,
+        "R2AsyncPass": true,
+        "R2Exit7Reject": true
+      }
+    },
+    {
+      "id": "P10-exposure-and-hash-and-tamper-checks",
+      "ok": true,
+      "detail": {
+        "exposureStartMismatchRejected": true,
+        "exposureEndMismatchRejected": true,
+        "nullExposureRejected": true,
+        "runIdMismatchRejected": true,
+        "testOnlyToNativePermitRejected": true
+      }
+    }
+  ]
+}

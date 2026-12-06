@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-06",
+  "reviewer": "Antigravity",
+  "mode": "narrow-independent-source-only-rereview",
+  "subagentsUsed": false,
+  "verdict": "ACCEPTED_SOURCE_ONLY",
+  "findings": {
+    "p1": 0,
+    "p2": 0,
+    "closedFromPriorReview": ["D1", "D2", "D3", "D4", "D5"],
+    "nonBlockingQualificationNotes": [
+      "HeldDescendantCaptureV2.Pump checks while(!stop) before draining any queued NEW_PROCESS notifications ahead of WakeMessage (fail-closed at rows.Count==expectedTotal; verify under burst scheduling in physical qualification).",
+      "HeldDescendantCaptureV2.Capture samples OpenedQpc immediately after WaitForSingleObject(r.Handle,0)==258 (fail-closed, never false-positive).",
+      "AcquisitionPrivateHostV8.Main finally computes one Math.Min finalCutoff across Registry.Snapshot() instead of per-lease BoundCleanupCutoff (all JS callers lock one cutoff and JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE terminates child Jobs on exit)."
+    ]
+  },
+  "reviewedInventory": {
+    "path": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-descendant-corrections-20261206/source-inventory.json",
+    "sha256": "8143cb3f2ca5efc2752fa5ff24849b85f78913c7f2b238ef883ae157f7338b79",
+    "fileCount": 16,
+    "allFilesExactMatch": true,
+    "isTransitiveExecutablePackage": false
+  },
+  "independentVerification": {
+    "priorPinsVerified": 300,
+    "priorPinsChanged": 0,
+    "esmSyntaxChecksPassed": 13,
+    "esmSyntaxChecksTotal": 13,
+    "standaloneTestsPassed": 24,
+    "standaloneTestsTotal": 24,
+    "combinedTestsPassed": 567,
+    "combinedTestsTotal": 567,
+    "combinedTestFiles": 22,
+    "mutationChecksDetected": 12,
+    "mutationChecksTotal": 12,
+    "mutationJsBehavioral": 8,
+    "mutationNativeTextOnly": 4,
+    "mutationAssertionErrorCount": 12,
+    "mutationSyntaxImportTimeoutCount": 0,
+    "independentProbesPassed": 7,
+    "independentProbesTotal": 7
+  },
+  "boundaries": {
+    "implementationFilesModified": 0,
+    "existingTestsModified": 0,
+    "nativeCompiledOrExecuted": false,
+    "physicalAttempts": 0,
+    "qualificationPackageAccepted": false,
+    "physicalExecutionAuthorized": false,
+    "stage8M4Status": "ACTIVE",
+    "stage8Status": "INCOMPLETE",
+    "historicalAccuracy": {
+      "passed": 29,
+      "failed": 9,
+      "inconclusive": 4,
+      "total": 42
+    }
+  },
+  "report": "docs/ANTIGRAVITY-D1-D5-REREVIEW-2026-12-06.md",
+  "auditArtifacts": [
+    "inventory-pins-syntax.json",
+    "combined-567-tests.txt",
+    "version-diffs.txt",
+    "mutation-check/source-faults.json",
+    "independent-review-probes.mjs",
+    "independent-review-probes.json",
+    "summary.json"
+  ]
+}

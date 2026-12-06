@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: F1: typedWorkloadDescriptor preserves the genuine WeakSet-branded source-closure binding without cloning
+ok 1 - F1: typedWorkloadDescriptor preserves the genuine WeakSet-branded source-closure binding without cloning
+  ---
+  duration_ms: 14.1034
+  type: 'test'
+  ...
+# Subtest: F2: normal stop-postgres rejects skipped normal shutdown, nonzero pg_ctl exit, Job-termination fallback, or remaining listener even if host claims stopped=true
+ok 2 - F2: normal stop-postgres rejects skipped normal shutdown, nonzero pg_ctl exit, Job-termination fallback, or remaining listener even if host claims stopped=true
+  ---
+  duration_ms: 56.0723
+  type: 'test'
+  ...
+# Subtest: F2: native C\# 5 kernel-v5 and private-host-v5 run bounded normal pg_ctl stop with safe fallback and zero postmaster.pid deletion
+ok 3 - F2: native C\# 5 kernel-v5 and private-host-v5 run bounded normal pg_ctl stop with safe fallback and zero postmaster.pid deletion
+  ---
+  duration_ms: 3.1121
+  type: 'test'
+  ...
+# Subtest: F3: ownership-marker bytes are non-self-referential and mismatched/tampered/swapped markers fail at prepare, adopt, and stop
+ok 4 - F3: ownership-marker bytes are non-self-referential and mismatched/tampered/swapped markers fail at prepare, adopt, and stop
+  ---
+  duration_ms: 44.5836
+  type: 'test'
+  ...
+# Subtest: F3: native C\# 5 private-host-v5 builds non-self-referential marker bytes and hashes + checks FileId at prepare, adopt, and stop
+ok 5 - F3: native C\# 5 private-host-v5 builds non-self-referential marker bytes and hashes + checks FileId at prepare, adopt, and stop
+  ---
+  duration_ms: 1.269
+  type: 'test'
+  ...
+# Subtest: F4: actual nested exit.code=7, missing exit record, wrong exit threadId, pending/unconfirmed RPC, and missing transport snapshot are never defaulted to 0 or accepted
+ok 6 - F4: actual nested exit.code=7, missing exit record, wrong exit threadId, pending/unconfirmed RPC, and missing transport snapshot are never defaulted to 0 or accepted
+  ---
+  duration_ms: 58.179
+  type: 'test'
+  ...
+# Subtest: F5: plannedEmergency cleanup without required descendant/window/accounting evidence remains unverified and fails cleanup
+ok 7 - F5: plannedEmergency cleanup without required descendant/window/accounting evidence remains unverified and fails cleanup
+  ---
+  duration_ms: 14.2054
+  type: 'test'
+  ...
+# Subtest: F5: plannedEmergency joins actual Job accounting (rejects dirty accounting rather than synthesizing zeros) and validates unmodified source frames
+ok 8 - F5: plannedEmergency joins actual Job accounting (rejects dirty accounting rather than synthesizing zeros) and validates unmodified source frames
+  ---
+  duration_ms: 18.8856
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 581.877

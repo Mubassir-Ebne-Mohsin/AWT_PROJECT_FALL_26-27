@@ -1,0 +1,28 @@
+✖ full held preparation and PostgreSQL backend tree seals, passes runtime/cell validation and deduplicates exact source recipes (786.8991ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1090.8975
+
+✖ failing tests:
+
+test at calibration\region-lab\test\pgcpu1-descendants-live-v1\descendant-integration.test.mjs:60:1
+✖ full held preparation and PostgreSQL backend tree seals, passes runtime/cell validation and deduplicates exact source recipes (786.8991ms)
+  AssertionError [ERR_ASSERTION]: {"faults":["PGCPU1_TYPED_RUNTIME_UNPINNED_PATH"],"pipe":{"started":true,"closed":true,"invalid":false,"reason":null,"bound":true,"normalStopBound":true,"pending":0,"bytes":867709,"processExit":{"code":0,"signal":null,"atMs":74615},"streamExit":{"code":0,"signal":null,"atMs":74615},"mapping":{"qpcOrigin":"7","frequency":1000,"parentOriginMs":7,"uncertaintyMs":0},"complete":false,"nativePending":true},"lifecycle":[],"bridge":[]}
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pgcpu1-descendants-live-v1/descendant-integration.test.mjs:61:32)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

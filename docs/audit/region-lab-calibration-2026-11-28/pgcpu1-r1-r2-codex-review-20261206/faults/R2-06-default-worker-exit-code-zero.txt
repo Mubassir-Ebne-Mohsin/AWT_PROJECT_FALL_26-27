@@ -1,0 +1,80 @@
+TAP version 13
+# Subtest: R1/F2: normal PostgreSQL shutdown launches declared pgctl-stop through arm/create/registerNative/bind/resume/exit, retains live handles through bootstrap-evidence, and passes TypedRuntimeCollectorV2 with zero UNBOUND_RECORD
+ok 1 - R1/F2: normal PostgreSQL shutdown launches declared pgctl-stop through arm/create/registerNative/bind/resume/exit, retains live handles through bootstrap-evidence, and passes TypedRuntimeCollectorV2 with zero UNBOUND_RECORD
+  ---
+  duration_ms: 51.0669
+  type: 'test'
+  ...
+# Subtest: R1/F2: premature disposal of pgctl-stop before bootstrap-evidence deterministically fails finalize, and hanging pgctl-stop triggers bounded fallback within original cutoff
+ok 2 - R1/F2: premature disposal of pgctl-stop before bootstrap-evidence deterministically fails finalize, and hanging pgctl-stop triggers bounded fallback within original cutoff
+  ---
+  duration_ms: 149.8716
+  type: 'test'
+  ...
+# Subtest: R1/F2: capture-v4 seals all TDH frames including pgctl-stop without hiding events and rejects missing or unpinned cleanup-root evidence
+ok 3 - R1/F2: capture-v4 seals all TDH frames including pgctl-stop without hiding events and rejects missing or unpinned cleanup-root evidence
+  ---
+  duration_ms: 37.5048
+  type: 'test'
+  ...
+# Subtest: R1/F2: native C\# 5 kernel-v6 and private-host-v6 eliminate ad-hoc RunBoundedNormalShutdown / using-disposed registry helpers and bind declared pgctl-stop through standard Leases/Registry
+ok 4 - R1/F2: native C\# 5 kernel-v6 and private-host-v6 eliminate ad-hoc RunBoundedNormalShutdown / using-disposed registry helpers and bind declared pgctl-stop through standard Leases/Registry
+  ---
+  duration_ms: 2.3519
+  type: 'test'
+  ...
+# Subtest: R2/F4: PgCpu1ObservedMessageTransportV2 wrapping actual frozen PgCpu1MessageTransport V1 handles sync close, async close race, and pre-terminate expected close cleanly while preserving raw V1 failed=true
+ok 5 - R2/F4: PgCpu1ObservedMessageTransportV2 wrapping actual frozen PgCpu1MessageTransport V1 handles sync close, async close race, and pre-terminate expected close cleanly while preserving raw V1 failed=true
+  ---
+  duration_ms: 0.5621
+  type: 'test'
+  ...
+# Subtest: R2/F4: PgCpu1ObservedMessageTransportV2 NEVER clears unexpected early port close, messageerror, pending/unconfirmed RPCs, or port-close join timeout
+ok 6 - R2/F4: PgCpu1ObservedMessageTransportV2 NEVER clears unexpected early port close, messageerror, pending/unconfirmed RPCs, or port-close join timeout
+  ---
+  duration_ms: 0.6196
+  type: 'test'
+  ...
+# Subtest: R2/F4: integrated typed-host V3 cleanup passes with real V1 transport in sync, async, and during-terminate modes and rejects unexpected close, messageerror, pending RPC, abnormal exit 7, and missing exit
+not ok 7 - R2/F4: integrated typed-host V3 cleanup passes with real V1 transport in sync, async, and during-terminate modes and rejects unexpected close, messageerror, pending RPC, abnormal exit 7, and missing exit
+  ---
+  duration_ms: 79.0877
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\test\\pgcpu1-typed-host-v3\\r1-r2-corrections.test.mjs:432:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pgcpu1-typed-host-v3/r1-r2-corrections.test.mjs:506:10)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: F1/F3/F5 preserved on V3/V4/V6/V7: genuine source-closure brand, marker FileId/hash checks, and strict emergency validation
+ok 8 - F1/F3/F5 preserved on V3/V4/V6/V7: genuine source-closure brand, marker FileId/hash checks, and strict emergency validation
+  ---
+  duration_ms: 43.8494
+  type: 'test'
+  ...
+# Subtest: Full 73s+5s coordinator cell replay with real V1 transport V2 adapter and full pgctl-stop normal shutdown passes saved-cell and runtime verification
+ok 9 - Full 73s+5s coordinator cell replay with real V1 transport V2 adapter and full pgctl-stop normal shutdown passes saved-cell and runtime verification
+  ---
+  duration_ms: 412.1543
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 8
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1145.3083

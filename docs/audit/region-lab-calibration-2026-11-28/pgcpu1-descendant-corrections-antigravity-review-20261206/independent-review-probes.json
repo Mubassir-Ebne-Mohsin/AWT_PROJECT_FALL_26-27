@@ -1,0 +1,42 @@
+{
+  "total": 7,
+  "passed": 7,
+  "failed": 0,
+  "results": [
+    {
+      "id": "D1-closure-matrix",
+      "pass": true,
+      "detail": "12 closure mutations rejected + pipe-v9 pre-spawn check verified"
+    },
+    {
+      "id": "CHAIN-no-stale-imports",
+      "pass": true,
+      "detail": "9 versioned ESM wiring files clean of stale imports/formats"
+    },
+    {
+      "id": "D2-D5-native-alignment",
+      "pass": true,
+      "detail": "All 3 native V8/V2 files + pipe-v9 + closure-v1 aligned (11 cleanup ops, 8192/16384 budget)"
+    },
+    {
+      "id": "D3-adversarial-codec",
+      "pass": true,
+      "detail": "All D3 symmetric budget, depth, shape, and expansion-bomb attacks rejected"
+    },
+    {
+      "id": "D4-adversarial-data-only",
+      "pass": true,
+      "detail": "All D4 getter/proxy/sparse/hidden/prototype/orphan/envelope/recipe attacks rejected with 0 invocations"
+    },
+    {
+      "id": "D5-pipe-byte-and-count-reserves",
+      "pass": true,
+      "detail": "4 MiB byte reserve triggered after 487 polls while fence+shutdown succeeded; 1203 clocks + shutdown passed; 8192/16384 boundaries verified"
+    },
+    {
+      "id": "R3-and-invalid-seal-preservation",
+      "pass": true,
+      "detail": "R3 stop-total-2 rejected + invalid-v2 cleanup continuation (bootstrap-evidence, release, shutdown) verified"
+    }
+  ]
+}

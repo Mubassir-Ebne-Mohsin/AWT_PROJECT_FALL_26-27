@@ -1,0 +1,199 @@
+TAP version 13
+# Subtest: exact V4 inactive package verifies only as blocked and inactive
+ok 1 - exact V4 inactive package verifies only as blocked and inactive
+  ---
+  duration_ms: 217.6599
+  type: 'test'
+  ...
+# Subtest: rejects authority escalation executable
+ok 2 - rejects authority escalation executable
+  ---
+  duration_ms: 0.9885
+  type: 'test'
+  ...
+# Subtest: rejects authority escalation activationAllowed
+ok 3 - rejects authority escalation activationAllowed
+  ---
+  duration_ms: 0.4299
+  type: 'test'
+  ...
+# Subtest: rejects authority escalation compilationAuthorized
+ok 4 - rejects authority escalation compilationAuthorized
+  ---
+  duration_ms: 0.3817
+  type: 'test'
+  ...
+# Subtest: rejects authority escalation nativeExecutionAuthorized
+ok 5 - rejects authority escalation nativeExecutionAuthorized
+  ---
+  duration_ms: 0.5889
+  type: 'test'
+  ...
+# Subtest: rejects authority escalation fittingAuthorized
+ok 6 - rejects authority escalation fittingAuthorized
+  ---
+  duration_ms: 0.5532
+  type: 'test'
+  ...
+# Subtest: rejects authority escalation attemptsAuthorized
+ok 7 - rejects authority escalation attemptsAuthorized
+  ---
+  duration_ms: 0.4264
+  type: 'test'
+  ...
+# Subtest: rejects authority escalation automaticRetry
+ok 8 - rejects authority escalation automaticRetry
+  ---
+  duration_ms: 0.4181
+  type: 'test'
+  ...
+# Subtest: rejects authority escalation physicalQualificationAccepted
+ok 9 - rejects authority escalation physicalQualificationAccepted
+  ---
+  duration_ms: 0.5217
+  type: 'test'
+  ...
+# Subtest: rejects authority escalation stage8Complete
+ok 10 - rejects authority escalation stage8Complete
+  ---
+  duration_ms: 0.5057
+  type: 'test'
+  ...
+# Subtest: rejects relaxed resource gates
+ok 11 - rejects relaxed resource gates
+  ---
+  duration_ms: 80.7321
+  type: 'test'
+  ...
+# Subtest: rejects altered source bytes
+ok 12 - rejects altered source bytes
+  ---
+  duration_ms: 51.9448
+  type: 'test'
+  ...
+# Subtest: rejects tampered method/protocol pin methodSha256
+ok 13 - rejects tampered method/protocol pin methodSha256
+  ---
+  duration_ms: 0.6367
+  type: 'test'
+  ...
+# Subtest: rejects tampered method/protocol pin protocolSha256
+ok 14 - rejects tampered method/protocol pin protocolSha256
+  ---
+  duration_ms: 2.1734
+  type: 'test'
+  ...
+# Subtest: rejects tampered method/protocol pin acquisitionMethodSha256
+ok 15 - rejects tampered method/protocol pin acquisitionMethodSha256
+  ---
+  duration_ms: 0.4909
+  type: 'test'
+  ...
+# Subtest: rejects tampered method/protocol pin coverageRevisionSha256
+ok 16 - rejects tampered method/protocol pin coverageRevisionSha256
+  ---
+  duration_ms: 0.4592
+  type: 'test'
+  ...
+# Subtest: rejects tampered method/protocol pin chronologySha256
+ok 17 - rejects tampered method/protocol pin chronologySha256
+  ---
+  duration_ms: 0.512
+  type: 'test'
+  ...
+# Subtest: rejects missing blocker or missing resolvedSinceReview3 entry
+ok 18 - rejects missing blocker or missing resolvedSinceReview3 entry
+  ---
+  duration_ms: 0.8916
+  type: 'test'
+  ...
+# Subtest: rejects unexpected unresolved discovery import or unreachable discovery node
+ok 19 - rejects unexpected unresolved discovery import or unreachable discovery node
+  ---
+  duration_ms: 197.5517
+  type: 'test'
+  ...
+# Subtest: rejects executable build target or fabricated binary hash
+not ok 20 - rejects executable build target or fabricated binary hash
+  ---
+  duration_ms: 188.9693
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\test\\pgcpu1-inactive-review-v4.test.mjs:110:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pgcpu1-inactive-review-v4.test.mjs:112:9)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: rejects stale or mismatched acquisition-v8 3-source closure and RPC budget
+ok 21 - rejects stale or mismatched acquisition-v8 3-source closure and RPC budget
+  ---
+  duration_ms: 286.8227
+  type: 'test'
+  ...
+# Subtest: rejects incomplete observation prelude closure
+ok 22 - rejects incomplete observation prelude closure
+  ---
+  duration_ms: 96.3625
+  type: 'test'
+  ...
+# Subtest: rejects optimistic TDH catalog or synthetic metadata substitution
+ok 23 - rejects optimistic TDH catalog or synthetic metadata substitution
+  ---
+  duration_ms: 277.2701
+  type: 'test'
+  ...
+# Subtest: rejects stale exposure stability
+ok 24 - rejects stale exposure stability
+  ---
+  duration_ms: 101.0912
+  type: 'test'
+  ...
+# Subtest: rejects optimistic readiness claim
+ok 25 - rejects optimistic readiness claim
+  ---
+  duration_ms: 432.0619
+  type: 'test'
+  ...
+# Subtest: rejects active binding namespace
+ok 26 - rejects active binding namespace
+  ---
+  duration_ms: 192.7472
+  type: 'test'
+  ...
+# Subtest: rejects protected .env path before any file read
+ok 27 - rejects protected .env path before any file read
+  ---
+  duration_ms: 0.7157
+  type: 'test'
+  ...
+# Subtest: rejects tampered packet bytes
+ok 28 - rejects tampered packet bytes
+  ---
+  duration_ms: 0.1757
+  type: 'test'
+  ...
+# Subtest: read-only CLI verifies exact packet and rejects --build mode
+ok 29 - read-only CLI verifies exact packet and rejects --build mode
+  ---
+  duration_ms: 596.5457
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 28
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2847.2758

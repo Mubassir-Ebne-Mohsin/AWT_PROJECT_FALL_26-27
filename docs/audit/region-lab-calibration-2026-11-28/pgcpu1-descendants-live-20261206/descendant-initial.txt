@@ -1,0 +1,35 @@
+✖ full held preparation and PostgreSQL backend tree seals, passes runtime/cell validation and deduplicates exact source recipes (732.6486ms)
+✔ refuses missing descendant proof, retains evidence and releases owned handles (916.2192ms)
+✔ refuses unheld descendant proof, retains evidence and releases owned handles (807.0738ms)
+✔ refuses parent descendant proof, retains evidence and releases owned handles (735.288ms)
+✔ refuses command descendant proof, retains evidence and releases owned handles (707.0061ms)
+✔ refuses history descendant proof, retains evidence and releases owned handles (689.3679ms)
+✔ deduplicated recipes retain exact bytes and reject corruption and expansion bombs (6931.6733ms)
+✔ new native capture source prearms empty Jobs, retains handles, refuses missing totals and avoids PID-only identity (2.3084ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11838.5966
+
+✖ failing tests:
+
+test at calibration\region-lab\test\pgcpu1-descendants-live-v1\descendant-integration.test.mjs:60:1
+✖ full held preparation and PostgreSQL backend tree seals, passes runtime/cell validation and deduplicates exact source recipes (732.6486ms)
+  AssertionError [ERR_ASSERTION]: ["PGCPU1_REQUIRED_SEAL_HOST_EXIT"]
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pgcpu1-descendants-live-v1/descendant-integration.test.mjs:61:32)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

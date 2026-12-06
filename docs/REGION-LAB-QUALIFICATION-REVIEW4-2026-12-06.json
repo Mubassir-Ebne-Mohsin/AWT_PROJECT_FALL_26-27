@@ -1,0 +1,1088 @@
+{
+  "format": "pgcpu1-inactive-qualification-review-v4",
+  "dateLocal": "2026-12-06",
+  "status": "BLOCKED_REVIEW_ONLY",
+  "executable": false,
+  "activationAllowed": false,
+  "compilationAuthorized": false,
+  "nativeExecutionAuthorized": false,
+  "fittingAuthorized": false,
+  "attemptsAuthorized": 0,
+  "automaticRetry": false,
+  "physicalQualificationAccepted": false,
+  "stage8Complete": false,
+  "blockers": [
+    "NATIVE_ASSEMBLIES_NOT_BUILT_OR_QUALIFIED",
+    "CPP_TOOLCHAIN_MISSING_FOR_NAPI_PROBE",
+    "QUALIFIED_TDH_CATALOG_AND_PATH_ALIASES_MISSING",
+    "BINARY_AND_FILE_ID_PINS_PENDING_BUILD",
+    "RUNTIME_DLL_THREAD_AND_CLEANUP_CLOSURE_UNQUALIFIED",
+    "EXECUTION_PACKAGE_NOT_REGISTERED",
+    "BUILD_AND_MEASUREMENT_NOT_AUTHORIZED"
+  ],
+  "resolvedSinceReview3": [
+    "TYPED_OBSERVER_NOT_COMPOSED_IN_CAMPAIGN_ENTRY",
+    "LEGACY_OBSERVER_COLLECTOR_CONTRACT_MISMATCH",
+    "PRIVATE_CONFIG_AND_DYNAMIC_IMPORT_TARGETS_UNBOUND"
+  ],
+  "methodSha256": "7b78939a3880986d4b13809f0fc1e7f9001ef22044e75ec5b2e15fa87c04032b",
+  "protocolSha256": "7b2a97f7cac4e3ec62cd6eb24cee2a4037825e99d0b4218c7235d333659f3694",
+  "acquisitionMethodSha256": "127c496bef86709cd47ebe6484340bad46f412dd0558a355bf4c784b6df3f589",
+  "coverageRevisionSha256": "5af3b8e3e4ac57a785b7bdd75b6af534ba5b94bb65facf5b48b3360a15a19947",
+  "chronologySha256": "adb5a0addd803b849b98b0b0333278e81289c9013420e6f6ae96cc100d49522d",
+  "qualificationCells": 9,
+  "stabilityComparisons": 108,
+  "dependenceChecks": 54,
+  "workload": {
+    "sql": "SELECT sum((g * 48271::bigint) % 2147483647::bigint)::text AS checksum FROM pg_catalog.generate_series(1::bigint, $1::bigint) AS series(g)",
+    "parameters": [
+      "200000"
+    ],
+    "expectedRows": 1,
+    "expectedField": "checksum",
+    "expectedChecksum": "202810434377360",
+    "nodePgQueryMode": "unnamed parameterized extended query; no named prepared-statement cache",
+    "scope": "PostgreSQL executor/SQL protocol and controlled reusable-client lease queue; not table I/O, transaction contention, production throughput or pure server CPU",
+    "noQueryTuning": "Fixed cardinality/expression/settings; no selecting N, another query or per-load demands from qualification results",
+    "settings": {
+      "jit": "off",
+      "max_parallel_workers_per_gather": "0",
+      "work_mem": "16MB",
+      "statement_timeout": "2000ms"
+    },
+    "settingsScope": "session-local on exactly two dedicated clients of a disposable cluster; verify SHOW results before collection; never ALTER SYSTEM or modify user services",
+    "checksumOracle": "BigInt direct sum and independent quotient-block closed form agree; live SQL result still unverified"
+  },
+  "allocator": {
+    "clients": 2,
+    "connections": "two persistent genuine PostgreSQL Client connections; application-owned reusable SQL client pool, not node-pg Pool internal acquire/release semantics",
+    "waitingCapacity": 128,
+    "discipline": "FIFO; first assignment client0; round-robin among ready clients, preserve waiting order; ties use allocator event order",
+    "transport": "fixed task-owned loopback only; no user data, tables, arbitrary SQL or network targets",
+    "setup": "new client pair per cell; open/configure both before traffic; run one identical checksum query per client, then fixed warmup; no re-connect/retry on errors",
+    "deadline": "client1000ms terminal is immutable; admitted jobs retain leases and execute to actual SQL completion/error; 2000ms server statement timeout is a separate safety error, not a successful response",
+    "ownership": "reserveBegin/reserveEnd bracket allocator ownership acquisition; releaseBegin/releaseEnd bracket final completion bookkeeping and ready publication in the same monotonic worker clock",
+    "demand": "upper=releaseEnd-reserveBegin is conservative controller lease demand, not exact PostgreSQL CPU/service; lower=max(0,releaseBegin-reserveEnd) is diagnostic; do not add either to query elapsed as extra demand",
+    "bracketGate": "each reservation and release bracket finite/ordered and width<=0.25ms; actual sampler/source must establish these transition boundaries before a physical packet can be reviewed",
+    "subsequentDispatch": "all mandatory completion/control work precedes releaseBegin; releaseEnd precedes the next reservation on that client; no unaccounted occupied work after ready publication",
+    "record": "authoritative offered/client/admission/query/checksum/lease/transition/connection-sequence logs with hashed complete manifests; full admitted work including client timeouts; same-client upper spans cannot overlap",
+    "clock": "local duration arithmetic only until separately reviewed parent/worker monotonic clock mapping has finite uncertainty and containment proofs; a clock label alone is insufficient"
+  },
+  "validity": {
+    "minFreeMemoryMiB": 2048,
+    "minAvailableDuringRunMiB": 1536,
+    "minLogicalCpus": 4,
+    "maxSendLatenessP99Ms": 5,
+    "maxSendLatenessMs": 50,
+    "maxFixtureBeginRoundTripMs": 10,
+    "maxOutstandingRequests": 1000,
+    "intervalMemorySampleMs": 1000,
+    "unresolvedAllowed": 0,
+    "requireACPowerIfReadable": true,
+    "paging": "record as diagnostic, never exclude by page counter alone",
+    "retry": "retain every invalid attempt; no best-of retries and no automatic acceptance rerun. Failed start/resource invalidation yields inconclusive, not a model pass.",
+    "monitoring": "Missing/nonfinite memory samples, sample gaps>2000ms, non-AC readable battery, generator outstanding cap or response byte cap exhaustion invalidate the attempt. Retain all scheduled roots and raw errors. Missing disposable PostgreSQL blocks required pool family, never substitutes a sleep."
+  },
+  "qualification": {
+    "phase": "new diagnostic only, not fitting or acceptance",
+    "cells": [
+      {
+        "cellId": "pgcpu1-qual-8-seed82009",
+        "seed": 82009,
+        "rps": 8,
+        "repetition": 1
+      },
+      {
+        "cellId": "pgcpu1-qual-64-seed82009",
+        "seed": 82009,
+        "rps": 64,
+        "repetition": 1
+      },
+      {
+        "cellId": "pgcpu1-qual-256-seed82009",
+        "seed": 82009,
+        "rps": 256,
+        "repetition": 1
+      },
+      {
+        "cellId": "pgcpu1-qual-256-seed82037",
+        "seed": 82037,
+        "rps": 256,
+        "repetition": 2
+      },
+      {
+        "cellId": "pgcpu1-qual-8-seed82037",
+        "seed": 82037,
+        "rps": 8,
+        "repetition": 2
+      },
+      {
+        "cellId": "pgcpu1-qual-64-seed82037",
+        "seed": 82037,
+        "rps": 64,
+        "repetition": 2
+      },
+      {
+        "cellId": "pgcpu1-qual-64-seed82073",
+        "seed": 82073,
+        "rps": 64,
+        "repetition": 3
+      },
+      {
+        "cellId": "pgcpu1-qual-256-seed82073",
+        "seed": 82073,
+        "rps": 256,
+        "repetition": 3
+      },
+      {
+        "cellId": "pgcpu1-qual-8-seed82073",
+        "seed": 82073,
+        "rps": 8,
+        "repetition": 3
+      }
+    ],
+    "arrival": "independent seeded Poisson open loop; freeze exact root plans and generator source before execution",
+    "warmupMs": 10000,
+    "durationMs": 60000,
+    "deadlineMs": 1000,
+    "drainMs": 3000,
+    "cooldownMs": 5000,
+    "maximumPlannedRootsPerCell": 50000,
+    "minimumCompleteGlobalSpans": 400,
+    "minimumCompletePerConnectionSpans": 200,
+    "scheduledWorkMs": 702000,
+    "contrasts": "For the one CPU query, each repetition compares64 and256RPS against8RPS, pooled and separately by client, for EACH required metric queryElapsed/leaseLower/leaseUpper mean and nearest-rank p95. No averaging away failures.",
+    "stabilityRules": {
+      "meanRelative": 0.05,
+      "meanAbsoluteFloorMs": 0.5,
+      "p95Relative": 0.1,
+      "p95AbsoluteFloorMs": 1,
+      "arithmetic": "abs(high-low)<=max(absoluteFloor,relative*abs(low)); inclusive boundary. Apply independently to queryElapsed, leaseLower and leaseUpper for the one CPU query, pooled and per-client in every repetition. leaseLower is a mandatory diagnostic stability gate, not fitted service demand.",
+      "nature": "Prospective descriptive screening criteria for the newly proposed single-query fixture, not substituted accuracy targets, statistical confidence bounds or proof of enterprise realism. Numerical thresholds inherited unchanged; metric/fixture scope explicitly versioned."
+    },
+    "dependence": "lag1 Pearson on chronological pooled sequence and each client sequence; plus per-acquisition-index client0/client1 cross-correlations at lags -1,0,+1 with at least200 paired samples each. Zero variance explicitly constant; any missing required sequence inconclusive; abs(r)>0.2 unsupported",
+    "nonacceptance": "Screens are prospective descriptive refusal rules, not confidence intervals or proof of independence. Qualification at8/64/256 does not establish all intermediate loads; fresh held-out accuracy remains mandatory.",
+    "invalid": "missing/invalid/insufficient required evidence, SQL/checksum/connection error, transition bracket failure, incomplete drain, resource/clock/lateness gate or byte/record cap failure => inconclusive; stop remaining cells, retain every failure",
+    "decisionOrder": [
+      "any invalid/missing required evidence -> inconclusive; preserve other numerical/dependence failures",
+      "all cells operationally valid and any failed screen/flag -> candidate_unsupported",
+      "all cells operationally valid and every screen passed -> candidate_for_fresh_fitting_only"
+    ],
+    "stopAfter": "no automatic fitting, refit, source/fixture change, retry or next phase, even when all screens pass",
+    "requiredStabilityMetrics": [
+      "queryElapsed",
+      "leaseLower",
+      "leaseUpper"
+    ]
+  },
+  "binding": {
+    "activationAllowed": false,
+    "attemptsAuthorized": 0,
+    "receipt": "calibration/region-lab/approval.pgcpu1-review4.NOT-ACTIVE",
+    "registration": "calibration/region-lab/pgcpu1-review4-registration.NOT-ACTIVE",
+    "ledger": "calibration/region-lab/pgcpu1-review4-ledger.NOT-ACTIVE",
+    "output": "calibration/region-lab/pgcpu1-review4-output.NOT-ACTIVE"
+  },
+  "inputs": [
+    {
+      "role": "method",
+      "path": "calibration/region-lab/m4-postgres-cpu1-method.proposed.json",
+      "bytes": 14970,
+      "sha256": "7b78939a3880986d4b13809f0fc1e7f9001ef22044e75ec5b2e15fa87c04032b"
+    },
+    {
+      "role": "protocol",
+      "path": "calibration/region-lab/protocol.v4.proposed.json",
+      "bytes": 29020,
+      "sha256": "7b2a97f7cac4e3ec62cd6eb24cee2a4037825e99d0b4218c7235d333659f3694"
+    },
+    {
+      "role": "plans",
+      "path": "calibration/region-lab/pgcpu1-qualification-review1.plans.json",
+      "bytes": 8691943,
+      "sha256": "fcdc661e4634b448d6258ad1aaa2df87330f6a4a96b537af253f29f4b4c32138"
+    },
+    {
+      "role": "acquisition-method",
+      "path": "calibration/region-lab/pgcpu1-acquisition.v1.proposed.json",
+      "bytes": 20276,
+      "sha256": "127c496bef86709cd47ebe6484340bad46f412dd0558a355bf4c784b6df3f589"
+    },
+    {
+      "role": "coverage-revision",
+      "path": "calibration/region-lab/pgcpu1-preparation-coverage.v2.proposed.json",
+      "bytes": 20572,
+      "sha256": "5af3b8e3e4ac57a785b7bdd75b6af534ba5b94bb65facf5b48b3360a15a19947"
+    },
+    {
+      "role": "chronology-revision",
+      "path": "calibration/region-lab/pgcpu1-bootstrap-chronology.v3.proposed.json",
+      "bytes": 5651,
+      "sha256": "adb5a0addd803b849b98b0b0333278e81289c9013420e6f6ae96cc100d49522d"
+    },
+    {
+      "role": "observation-host-source",
+      "path": "calibration/region-lab/native/pgcpu1-private-etw-host-v3.cs",
+      "bytes": 17028,
+      "sha256": "7727f5216d346d727487d839862d6dc805e5bb4fb1acd6cc9ce6b4605ae95c41"
+    },
+    {
+      "role": "observation-library-source",
+      "path": "calibration/region-lab/native/pgcpu1-win32-etw-v5.cs",
+      "bytes": 18379,
+      "sha256": "007ce8e1414ac2cf839ea9bf65bff68419276b43b49c6ec290e07994d689bb44"
+    },
+    {
+      "role": "tdh-evidence-emitter-source",
+      "path": "calibration/region-lab/native/pgcpu1-tdh-evidence-emitter-v4.cs",
+      "bytes": 8881,
+      "sha256": "f14ea43a9780ff35bb8760c398be92c66e01f1e2e07e17c164aee15a01879bed"
+    },
+    {
+      "role": "tdh-property-reader-source",
+      "path": "calibration/region-lab/native/pgcpu1-tdh-property-reader-v2.cs",
+      "bytes": 3782,
+      "sha256": "03ae587a30263a2921aed0a0a96c31e1bdeb3275294ca730f26251649f0e923c"
+    },
+    {
+      "role": "runtime-snapshot-source",
+      "path": "calibration/region-lab/native/pgcpu1-runtime-snapshot-v1.cs",
+      "bytes": 3022,
+      "sha256": "c87680d4f59a54e4d20773dfdde4253d894451ebfd9bd86533cf995deb206f31"
+    },
+    {
+      "role": "acquisition-host-source",
+      "path": "calibration/region-lab/native/pgcpu1-acquisition-private-host-v8.cs",
+      "bytes": 37285,
+      "sha256": "1855466e6c54ffc7bcf4e13be12b336a04d8cf7e9d31780ae5f6ca3bdd6cd0b2"
+    },
+    {
+      "role": "acquisition-kernel-source",
+      "path": "calibration/region-lab/native/pgcpu1-acquisition-kernel-v8.cs",
+      "bytes": 37643,
+      "sha256": "cd81f7d765a1eb2183ed6398bb0bcf4be9b19257db26a95d411f028a5f8559e1"
+    },
+    {
+      "role": "held-descendant-capture-source",
+      "path": "calibration/region-lab/native/pgcpu1-held-descendant-capture-v2.cs",
+      "bytes": 9153,
+      "sha256": "fde0ac560a18c55db5385fcdd653558454a0a78c1ece28d0069417b7c884b20f"
+    },
+    {
+      "role": "runtime-thread-probe-source",
+      "path": "calibration/region-lab/native/pgcpu1-runtime-thread-v1.cc",
+      "bytes": 2901,
+      "sha256": "fc379e83c602083fe2140a338253c7c4da84e576e0d983a96872fdd55630601c"
+    },
+    {
+      "role": "helper-binary",
+      "path": "calibration/region-lab/native/timing-r2-win32-power-status-v2.exe",
+      "bytes": 5120,
+      "sha256": "78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a91"
+    },
+    {
+      "role": "static-discovery",
+      "path": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-exposure-20261204/review4-20261206/static-discovery.json",
+      "bytes": 89092,
+      "sha256": "2c7f6bef7aed22057109111624418a10106c462a72d267d7e11c51e1da9a602f"
+    },
+    {
+      "role": "build-manifest",
+      "path": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-exposure-20261204/review4-20261206/build-manifest.json",
+      "bytes": 6522,
+      "sha256": "ea2f5d27a8b9c2984296a58bd5e50e0590bd77dafec3cb68f7c390a23c5fe7f9"
+    },
+    {
+      "role": "acquisition-host-config-review",
+      "path": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-exposure-20261204/review4-20261206/acquisition-host-config-review.json",
+      "bytes": 3720,
+      "sha256": "6eb61d57308b439396a12f7257ab6e662d71d902feeb01368fbf5b9e4d2ac801"
+    },
+    {
+      "role": "source-closure-review",
+      "path": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-exposure-20261204/review4-20261206/source-closure-review.json",
+      "bytes": 77645,
+      "sha256": "ce76b2c8c3a9bed3ae5fa7d9993407f801779b1dcdc5aeb1dba76d866fd06385"
+    },
+    {
+      "role": "observation-config-review",
+      "path": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-exposure-20261204/review4-20261206/observation-config-review.json",
+      "bytes": 35321,
+      "sha256": "4b12f0ce18b8ec438fbf0c7dc5a1221710a6d7b87e6117cd7f8a9a63f4f9c897"
+    },
+    {
+      "role": "tdh-catalog-readiness",
+      "path": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-exposure-20261204/review4-20261206/tdh-catalog-readiness.json",
+      "bytes": 1065,
+      "sha256": "6d2f7160be1ed143333f0675790a5e875d5181d1466e4fdf58d36f96dc1ab5b5"
+    },
+    {
+      "role": "exposure-summary",
+      "path": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-exposure-20261204/review4-20261206/exposure-summary.json",
+      "bytes": 1017,
+      "sha256": "2ebe0856a79b433b59eeca2dd0a6a7ed87878356954d15a7a426df3ba98aa0d5"
+    },
+    {
+      "role": "exposure-snapshot",
+      "path": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-exposure-20261204/review4-20261206/exposure-snapshot.json",
+      "bytes": 37010287,
+      "sha256": "b0cdc23103003266d39a1bf601a1118983257dc72788b58ec93cba9520c45ecc"
+    },
+    {
+      "role": "exposure-stability",
+      "path": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-exposure-20261204/review4-20261206/exposure-stability.json",
+      "bytes": 259,
+      "sha256": "8b4666e641cc6e631cb6eb734d58999e33c3d3bdb083e648f100b985c4ed3f71"
+    },
+    {
+      "role": "readiness",
+      "path": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-exposure-20261204/review4-20261206/readiness.json",
+      "bytes": 3541,
+      "sha256": "941b305621a170c2856f0edf7c2fa4d42f0d77ed7663139932994d8a6132c550"
+    },
+    {
+      "role": "closure-mod-001",
+      "path": "calibration/region-lab/lib/analysis.mjs",
+      "bytes": 33988,
+      "sha256": "a4b1637373358b0d5c05a932c9bc54564790aa85529a43c38b6b95336bf1ccb5"
+    },
+    {
+      "role": "closure-mod-002",
+      "path": "calibration/region-lab/lib/collector.mjs",
+      "bytes": 13242,
+      "sha256": "b04b38ed9542daf4f3fff7e9e53dc3cfc937bc9a71002b7cdc67e627f6379d82"
+    },
+    {
+      "role": "closure-mod-003",
+      "path": "calibration/region-lab/lib/empirical-fit.mjs",
+      "bytes": 2677,
+      "sha256": "dda86f56d4712ec1f870bd36f79099ef8523187abd0a743e5eed630241e56fb9"
+    },
+    {
+      "role": "closure-mod-004",
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-host-provider-v6.mjs",
+      "bytes": 13459,
+      "sha256": "878f5671a69cda1ae2d53da3baa17948cb1db2df278db50e2ba75368cdb87ec1"
+    },
+    {
+      "role": "closure-mod-005",
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-host-provider-v9.mjs",
+      "bytes": 14934,
+      "sha256": "c955fc8878b1571588bbd793db92576531f2f0ccd7916fdf074d5dc24b9d8781"
+    },
+    {
+      "role": "closure-mod-006",
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-journal-v1.mjs",
+      "bytes": 6084,
+      "sha256": "ba70bfd807f9e6aa065cfbf9c68ea8d8b358865e929a382c6d2df0d76862e0be"
+    },
+    {
+      "role": "closure-mod-007",
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-plan-v1.mjs",
+      "bytes": 6125,
+      "sha256": "d8c8ecd19d45af6541e5e8b44ea9ec17f754b652152167b4a40eefa1a940df0e"
+    },
+    {
+      "role": "closure-mod-008",
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-private-pipe-v6.mjs",
+      "bytes": 17383,
+      "sha256": "1a0a16ee3ef2bd7f7511aa49d38b24c482b92d3f043012faeba7edc2a815a5d4"
+    },
+    {
+      "role": "closure-mod-009",
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-private-pipe-v9.mjs",
+      "bytes": 18806,
+      "sha256": "fa12164999fd694deca355d0fced799740f9c2638c231001cbc6d9c186660873"
+    },
+    {
+      "role": "closure-mod-010",
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-process-decoder-v1.mjs",
+      "bytes": 3823,
+      "sha256": "5b24ded1402d6fb17ce859cbcc45077b10b4c71fea928baad81b1eac47c13060"
+    },
+    {
+      "role": "closure-mod-011",
+      "path": "calibration/region-lab/lib/pgcpu1-active-cap-proof-v3.mjs",
+      "bytes": 5230,
+      "sha256": "904be2ff45fb9b6a068d644a09412da9ad9a568b179209fa4270878cd0d3e287"
+    },
+    {
+      "role": "closure-mod-012",
+      "path": "calibration/region-lab/lib/pgcpu1-allocator-v1.mjs",
+      "bytes": 13920,
+      "sha256": "15e667f35bf2597872a08c27137a3d3d05d87db581a51f46993308e5a1e50353"
+    },
+    {
+      "role": "closure-mod-013",
+      "path": "calibration/region-lab/lib/pgcpu1-arrival-scheduler-v1.mjs",
+      "bytes": 4535,
+      "sha256": "1e353a4be81eacbabf7a9cb47c7e4d44e6f919ed82c26c027cf0cbf8b11c4c93"
+    },
+    {
+      "role": "worker-entry",
+      "path": "calibration/region-lab/lib/pgcpu1-authorized-thread-entry-v1.mjs",
+      "bytes": 2265,
+      "sha256": "5d1c5b565b0e288fc4cc8bdc79635849aaaa32a07173fa4d71c506a5ce432bf0"
+    },
+    {
+      "role": "closure-mod-014",
+      "path": "calibration/region-lab/lib/pgcpu1-bootstrap-admission-v3.mjs",
+      "bytes": 5165,
+      "sha256": "8a417f1d50c6dfa71d0268e24a604785604d810944f6e857c2762270c9bf8427"
+    },
+    {
+      "role": "closure-mod-015",
+      "path": "calibration/region-lab/lib/pgcpu1-clock-v1.mjs",
+      "bytes": 2323,
+      "sha256": "66e32d9d14f3b9936887fb03672686bf70e714fb753a4029eee581ff47e80ba2"
+    },
+    {
+      "role": "closure-mod-016",
+      "path": "calibration/region-lab/lib/pgcpu1-coverage-capture-v4.mjs",
+      "bytes": 13016,
+      "sha256": "ed9cd30338f857d38317dcb3154dce510cd2b030c7e6612ce3a7a752922cc150"
+    },
+    {
+      "role": "closure-mod-017",
+      "path": "calibration/region-lab/lib/pgcpu1-coverage-policy-v2.mjs",
+      "bytes": 3291,
+      "sha256": "e8108252d021b3cd0c70dadb0648e2d0447edc6eb279919b89d473910663da41"
+    },
+    {
+      "role": "closure-mod-018",
+      "path": "calibration/region-lab/lib/pgcpu1-coverage-provider-lifecycle-v9.mjs",
+      "bytes": 10613,
+      "sha256": "77110ac9210d7e8037accd0fa9e373de0e019d7c373dc0a6fd57b55a8169c786"
+    },
+    {
+      "role": "closure-mod-019",
+      "path": "calibration/region-lab/lib/pgcpu1-descendants-v1.mjs",
+      "bytes": 6973,
+      "sha256": "15d90e63097d6aa833e64223a39168832d0e801524571c26866d467feec0dd29"
+    },
+    {
+      "role": "closure-mod-020",
+      "path": "calibration/region-lab/lib/pgcpu1-descendants-v2.mjs",
+      "bytes": 8491,
+      "sha256": "eb8bf6c3256f68bf0ac08cec22d37a6115145a8d08a98aed180314b99688a63d"
+    },
+    {
+      "role": "closure-mod-021",
+      "path": "calibration/region-lab/lib/pgcpu1-diagnostic-spans-v1.mjs",
+      "bytes": 3239,
+      "sha256": "a1171541652c172b7158602bdfa95ae693d2d11f15cbbaa398efbf622ab2c975"
+    },
+    {
+      "role": "closure-mod-022",
+      "path": "calibration/region-lab/lib/pgcpu1-early-entry-v1.mjs",
+      "bytes": 1567,
+      "sha256": "d26c11f3170f21733550f750d7326c223f0b32fce6c90cd38e2a237ee0c734be"
+    },
+    {
+      "role": "closure-mod-023",
+      "path": "calibration/region-lab/lib/pgcpu1-early-observer-v1.mjs",
+      "bytes": 6438,
+      "sha256": "a71469e2720cf2c7f2eb0e6c47dc1c4458af59ebc03523a053fa83aa93be86a2"
+    },
+    {
+      "role": "closure-mod-024",
+      "path": "calibration/region-lab/lib/pgcpu1-emergency-proof-v2.mjs",
+      "bytes": 5576,
+      "sha256": "9d23451bed9367d315665e8e56543842d98ad365d05f51828cd90713a9867a3b"
+    },
+    {
+      "role": "closure-mod-025",
+      "path": "calibration/region-lab/lib/pgcpu1-evidence-dag-v2.mjs",
+      "bytes": 8897,
+      "sha256": "95682fe65ee70d01a8d82de369c2849d187beac114e2d5abe6f18e4aa9a23f43"
+    },
+    {
+      "role": "authority",
+      "path": "calibration/region-lab/lib/pgcpu1-execution-authority-v1.mjs",
+      "bytes": 15769,
+      "sha256": "fa79b92f0c892861feeb513642078a7a579ccc57df3e4e83589df70d937389ec"
+    },
+    {
+      "role": "closure-mod-026",
+      "path": "calibration/region-lab/lib/pgcpu1-fixed-cleanup-lifecycle-v1.mjs",
+      "bytes": 12010,
+      "sha256": "32ed83018ef0905cee03f9c3f388e8d985c14f7b6a96f395c0b64f1e51503305"
+    },
+    {
+      "role": "closure-mod-027",
+      "path": "calibration/region-lab/lib/pgcpu1-held-descendant-ledger-v1.mjs",
+      "bytes": 7075,
+      "sha256": "a59b63419d51b9703f84a87a7ccd6c83eba9932c1415be6426491e2cc57b2517"
+    },
+    {
+      "role": "closure-mod-028",
+      "path": "calibration/region-lab/lib/pgcpu1-lifecycle-v1.mjs",
+      "bytes": 11620,
+      "sha256": "91ea9109d63d6527ec2b7bd80380f43f5da08b874c0cddfd4bc53c74f401f4c2"
+    },
+    {
+      "role": "closure-mod-029",
+      "path": "calibration/region-lab/lib/pgcpu1-message-transport-v1.mjs",
+      "bytes": 4453,
+      "sha256": "2c2606709cc2c1a02c99433695d9d5a4a3c432578f3853020ebd62e6cdc3813d"
+    },
+    {
+      "role": "closure-mod-030",
+      "path": "calibration/region-lab/lib/pgcpu1-message-transport-v2.mjs",
+      "bytes": 7150,
+      "sha256": "4831f3e8ae49c04841039a5fd744a8f29ca7e3ee0bcf63129ef103369eef889c"
+    },
+    {
+      "role": "closure-mod-031",
+      "path": "calibration/region-lab/lib/pgcpu1-native-codec-v1.mjs",
+      "bytes": 5741,
+      "sha256": "7f2bf1753a1a2f0d2ca324af299120842388c6850766f45c0df5d8449d9b02a6"
+    },
+    {
+      "role": "closure-mod-032",
+      "path": "calibration/region-lab/lib/pgcpu1-native-descendant-closure-v1.mjs",
+      "bytes": 2053,
+      "sha256": "3d0141a60027b2a04ed56e5a0befb321a0116a04ca07964780913d812c1a70ea"
+    },
+    {
+      "role": "closure-mod-033",
+      "path": "calibration/region-lab/lib/pgcpu1-nine-cell-analysis-v1.mjs",
+      "bytes": 10158,
+      "sha256": "03a07bb82149ffd44e8a845e96e86e7d15c7aed54f067cd01b9ba44b5debfc83"
+    },
+    {
+      "role": "closure-mod-034",
+      "path": "calibration/region-lab/lib/pgcpu1-normal-stop-profile-v1.mjs",
+      "bytes": 8709,
+      "sha256": "ab0508347c8b44943423c56b1e642c6eef546633c1542d34e64945cf21106549"
+    },
+    {
+      "role": "closure-mod-035",
+      "path": "calibration/region-lab/lib/pgcpu1-observation-authority-v1.mjs",
+      "bytes": 7430,
+      "sha256": "6e85c91755d8a83681189085d5a68907ed552ff046075c7e564911b6637aaf21"
+    },
+    {
+      "role": "closure-mod-036",
+      "path": "calibration/region-lab/lib/pgcpu1-observation-port-v1.mjs",
+      "bytes": 4344,
+      "sha256": "88bfae4433304798c3520d34e4d72d257757f4e5b2e65d364e260142533265ff"
+    },
+    {
+      "role": "closure-mod-037",
+      "path": "calibration/region-lab/lib/pgcpu1-observed-bridge-lifecycle-v1.mjs",
+      "bytes": 711,
+      "sha256": "b9bb3042785c2310efc8a9731df2410d347fa05b8658a8d24c8b3ffee3d5cdf4"
+    },
+    {
+      "role": "closure-mod-038",
+      "path": "calibration/region-lab/lib/pgcpu1-observed-campaign-v8.mjs",
+      "bytes": 11271,
+      "sha256": "28eaa7c4c81f41fa5b569dba9efb2b995562142fa0adac9b59b6781a89030572"
+    },
+    {
+      "role": "closure-mod-039",
+      "path": "calibration/region-lab/lib/pgcpu1-observed-coordinator-v3.mjs",
+      "bytes": 19519,
+      "sha256": "8ca0684d23579c73d3c6626dda2c0efd89e050beed01e7ec1609728f5003be30"
+    },
+    {
+      "role": "worker-bootstrap",
+      "path": "calibration/region-lab/lib/pgcpu1-observed-thread-bootstrap-v3.mjs",
+      "bytes": 2563,
+      "sha256": "41434c89f1e20b2606e7588a2bb15545e1e4d4c5b317d313a2e6f8dce26f1e30"
+    },
+    {
+      "role": "closure-mod-040",
+      "path": "calibration/region-lab/lib/pgcpu1-observer-catalog-v1.mjs",
+      "bytes": 2925,
+      "sha256": "58278e3576603427e6b217d9c65906c10f9ad89c0a025efd479341a96e1ee82d"
+    },
+    {
+      "role": "closure-mod-041",
+      "path": "calibration/region-lab/lib/pgcpu1-observer-provider-bridge-v6.mjs",
+      "bytes": 9326,
+      "sha256": "96c0ac1e2a54e655825aa677b013f51c9c87ae79f7d14f4e1d433dd3d8b299cc"
+    },
+    {
+      "role": "parent-bootstrap",
+      "path": "calibration/region-lab/lib/pgcpu1-owned-parent-bootstrap-v3.mjs",
+      "bytes": 3710,
+      "sha256": "7aed25a7cedaae5724442d97af0a5f9ea20e805759cbddc21867ae7a6da58096"
+    },
+    {
+      "role": "closure-mod-042",
+      "path": "calibration/region-lab/lib/pgcpu1-parent-clock-v1.mjs",
+      "bytes": 1476,
+      "sha256": "922220fc1822d24105849606f658df1c22887960abf76bdbf8483a999d42dda8"
+    },
+    {
+      "role": "closure-mod-043",
+      "path": "calibration/region-lab/lib/pgcpu1-parent-ledger-v1.mjs",
+      "bytes": 3778,
+      "sha256": "1d817f3af536a47f213a6546a8931ebfc46fd9334ea66d3dc95cbed2fccc03f4"
+    },
+    {
+      "role": "closure-mod-044",
+      "path": "calibration/region-lab/lib/pgcpu1-physical-clock-contract-v1.mjs",
+      "bytes": 2529,
+      "sha256": "4d2f01e1f4a116eac609327bba1ae8f7288e5c694bc9fb58a987d063d087db60"
+    },
+    {
+      "role": "closure-mod-045",
+      "path": "calibration/region-lab/lib/pgcpu1-power-port-v1.mjs",
+      "bytes": 2466,
+      "sha256": "36e7570c42a2073a3e17c6c15d274c49c0c2637e58c1d71b258d4aa1502351bd"
+    },
+    {
+      "role": "closure-mod-046",
+      "path": "calibration/region-lab/lib/pgcpu1-private-observer-rpc-v3.mjs",
+      "bytes": 20410,
+      "sha256": "79964aaf833d527def8dca8fed234982a3ffe6fcc34dd539e7235a4c21831657"
+    },
+    {
+      "role": "closure-mod-047",
+      "path": "calibration/region-lab/lib/pgcpu1-provenance-v1.mjs",
+      "bytes": 3748,
+      "sha256": "7d2afca88f48e80dd33ad37b6643d75aeafcc3d813166275c435dba292eafca8"
+    },
+    {
+      "role": "closure-mod-048",
+      "path": "calibration/region-lab/lib/pgcpu1-qualification-review-binding-v1.mjs",
+      "bytes": 5103,
+      "sha256": "81ca1e1c4aac0336c06b3a0eedca198eda0ab700378b84d186e74adead30b924"
+    },
+    {
+      "role": "closure-mod-049",
+      "path": "calibration/region-lab/lib/pgcpu1-qualification-v1.mjs",
+      "bytes": 7068,
+      "sha256": "1b05ff2cdd9afca483715a9fd8e142cc2e361845f72ec74f7bad859cd0d756ad"
+    },
+    {
+      "role": "closure-mod-050",
+      "path": "calibration/region-lab/lib/pgcpu1-required-acquisition-seal-v2.mjs",
+      "bytes": 8540,
+      "sha256": "d0d75349b8987fd8ed1bca4c791877a7ff85abb3424f6d17ad40c334ddae631c"
+    },
+    {
+      "role": "closure-mod-051",
+      "path": "calibration/region-lab/lib/pgcpu1-resource-bridges-v1.mjs",
+      "bytes": 12458,
+      "sha256": "25229fbddc44791426b4baf94727228854cb424b5968e48712aa66cd1ebfbcb7"
+    },
+    {
+      "role": "closure-mod-052",
+      "path": "calibration/region-lab/lib/pgcpu1-runtime-capture-v1.mjs",
+      "bytes": 10857,
+      "sha256": "837d2c3e6a5fa7a4e29d7440ff4db6f919a392603c249104d6e6a36ea68f140c"
+    },
+    {
+      "role": "closure-mod-053",
+      "path": "calibration/region-lab/lib/pgcpu1-runtime-closure-v1.mjs",
+      "bytes": 6081,
+      "sha256": "c86a27cae143b7a984457ab8c6ac3089765147764ae8ec19ab04cf20af23e22e"
+    },
+    {
+      "role": "closure-mod-054",
+      "path": "calibration/region-lab/lib/pgcpu1-runtime-thread-channel-v1.mjs",
+      "bytes": 10215,
+      "sha256": "5f1df1764bfeba442c80d7a4c2c521032696195ab0c21577825f028ae5a38298"
+    },
+    {
+      "role": "closure-mod-055",
+      "path": "calibration/region-lab/lib/pgcpu1-saved-cell-verifier-v1.mjs",
+      "bytes": 7728,
+      "sha256": "28bd8d3aa98ae005e6cf7b13797703c7017b6ce8c530d0dead76774991d29bae"
+    },
+    {
+      "role": "closure-mod-056",
+      "path": "calibration/region-lab/lib/pgcpu1-saved-cell-verifier-v2.mjs",
+      "bytes": 8091,
+      "sha256": "daafded73cfa0d6eed400edc13c8029ccfdb3a200643ef61ebb5f1729baa853a"
+    },
+    {
+      "role": "closure-mod-057",
+      "path": "calibration/region-lab/lib/pgcpu1-source-closure-v1.mjs",
+      "bytes": 2940,
+      "sha256": "2835b397f231d39172d8663472d9070862daf4568bd6e679d5a023fa2d7d04ef"
+    },
+    {
+      "role": "closure-mod-058",
+      "path": "calibration/region-lab/lib/pgcpu1-spec-v1.mjs",
+      "bytes": 2237,
+      "sha256": "1a4c61c9bcdab883f75052af0473f3e572823753ddc7d73446b0016e18a1ee5a"
+    },
+    {
+      "role": "closure-mod-059",
+      "path": "calibration/region-lab/lib/pgcpu1-sql-emitter-v1.mjs",
+      "bytes": 4983,
+      "sha256": "571bc85140b2650abd5996c461fe204f3b9bfdd29965186dc204dfe9335aa04b"
+    },
+    {
+      "role": "closure-mod-060",
+      "path": "calibration/region-lab/lib/pgcpu1-tdh-schema-v2.mjs",
+      "bytes": 6305,
+      "sha256": "e81c5ed8aae9c70553d85cbd09a66a5f66157c6f7d95ada733fb43c4a227db33"
+    },
+    {
+      "role": "closure-mod-061",
+      "path": "calibration/region-lab/lib/pgcpu1-thread-runtime-v1.mjs",
+      "bytes": 3101,
+      "sha256": "ca6d7c52ac979beec6bb9288a93fc1a56f244e0951a021d0178901a92e8743f0"
+    },
+    {
+      "role": "closure-mod-062",
+      "path": "calibration/region-lab/lib/pgcpu1-typed-campaign-cell-v7.mjs",
+      "bytes": 3647,
+      "sha256": "a28cd1261bd56d4b4cd7164c0c86bd8ec91af7c1b10973de0740bf68dfc37798"
+    },
+    {
+      "role": "closure-mod-063",
+      "path": "calibration/region-lab/lib/pgcpu1-typed-campaign-result-v6.mjs",
+      "bytes": 3049,
+      "sha256": "ee5282035a9b2a7b89c27e3b26ec9b1c0c2180e9093f8fce418c8d9a1a2ed97c"
+    },
+    {
+      "role": "closure-mod-064",
+      "path": "calibration/region-lab/lib/pgcpu1-typed-campaign-session-v7.mjs",
+      "bytes": 32052,
+      "sha256": "1e568a5752095954972c000360a02b8cdbc8b3f6920bfc6bf06fec375db745e7"
+    },
+    {
+      "role": "closure-mod-065",
+      "path": "calibration/region-lab/lib/pgcpu1-typed-ownership-v1.mjs",
+      "bytes": 6148,
+      "sha256": "06cf62b4eac35fb90891547ea10d72dac18fd06117e8ad44f305a2a7de3369cc"
+    },
+    {
+      "role": "closure-mod-066",
+      "path": "calibration/region-lab/lib/pgcpu1-typed-ownership-v2.mjs",
+      "bytes": 8040,
+      "sha256": "46df539a2ecf4b641b333b36b249f871719ea5f0b1c739cb65a13e074ab7e737"
+    },
+    {
+      "role": "parent-entry",
+      "path": "calibration/region-lab/lib/pgcpu1-typed-parent-entry-v6.mjs",
+      "bytes": 37474,
+      "sha256": "44a24c75baa645edff965f4253dc8707dfb7f9a5ced010e86389920bc6b06119"
+    },
+    {
+      "role": "closure-mod-067",
+      "path": "calibration/region-lab/lib/pgcpu1-typed-runtime-collector-v3.mjs",
+      "bytes": 19842,
+      "sha256": "76ab63fc1ea642a9001ef2b7c435d4761cc36da7e3a25b1a8c2b3277afdbb854"
+    },
+    {
+      "role": "closure-mod-068",
+      "path": "calibration/region-lab/lib/pgcpu1-typed-runtime-worker-v2.mjs",
+      "bytes": 10948,
+      "sha256": "77c32aa685492c5286a5db8720fa2a4ede0056fd9564150b62f75cf63e8f87ee"
+    },
+    {
+      "role": "closure-mod-069",
+      "path": "calibration/region-lab/lib/pgcpu1-windowed-qualification-map-v1.mjs",
+      "bytes": 9265,
+      "sha256": "a64337a150ec2b72a7241cf5fb889fce233c35ebf389daf45633a99d1350d204"
+    },
+    {
+      "role": "closure-mod-070",
+      "path": "calibration/region-lab/lib/pgcpu1-wire-bridge-v1.mjs",
+      "bytes": 4986,
+      "sha256": "9df33831f27008fbbdda0d0e45c038e3e32b35603038d9ffe8fe2b640b601429"
+    },
+    {
+      "role": "closure-mod-071",
+      "path": "calibration/region-lab/lib/protocol.mjs",
+      "bytes": 13060,
+      "sha256": "d452e2ad865b7146d396dd8471bfcf9bd103359efbec8ddf517e5d0bde8c24d9"
+    },
+    {
+      "role": "closure-mod-072",
+      "path": "calibration/region-lab/lib/v3-method.mjs",
+      "bytes": 15786,
+      "sha256": "496b7a11d0c13d5c6fed162ffd3fc2b121770d7718863cd524ac5e05bdaa4d42"
+    },
+    {
+      "role": "closure-mod-073",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg-cloudflare@1.4.1/node_modules/pg-cloudflare/dist/empty.js",
+      "bytes": 258,
+      "sha256": "3f83d105df21adbeeffb03450deb422644c30023ece93b2d6191fac3c620a316"
+    },
+    {
+      "role": "closure-mod-074",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg-cloudflare@1.4.1/node_modules/pg-cloudflare/package.json",
+      "bytes": 944,
+      "sha256": "93b30ce3bed1ce3b836aa344c8afdaab74a42c03720e8d5baa801b6ae84ca3e7"
+    },
+    {
+      "role": "closure-mod-075",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg-connection-string@2.14.1/node_modules/pg-connection-string/index.js",
+      "bytes": 7497,
+      "sha256": "d8c0ca43dc70daf05a9ff5469c92fd0a3cbcd11cacf68156ebb19ee32d127cfd"
+    },
+    {
+      "role": "closure-mod-076",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg-connection-string@2.14.1/node_modules/pg-connection-string/package.json",
+      "bytes": 1349,
+      "sha256": "53d453c5a426e69a11ff479e0d8a293505faa1833e6eb3ff7ceefdaac569e3ea"
+    },
+    {
+      "role": "closure-mod-077",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg-int8@1.0.1/node_modules/pg-int8/index.js",
+      "bytes": 1572,
+      "sha256": "f991b0a41119bce0efbb471275dbd02de31a79fe6f87f8f5e5678e373a0f1627"
+    },
+    {
+      "role": "closure-mod-078",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg-int8@1.0.1/node_modules/pg-int8/package.json",
+      "bytes": 475,
+      "sha256": "147155887a41bb6f69ff98b3dde827b7e6a8214c3a71938da4babf8e12adff2e"
+    },
+    {
+      "role": "closure-mod-079",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg-protocol@1.16.1/node_modules/pg-protocol/dist/buffer-reader.js",
+      "bytes": 1600,
+      "sha256": "fdae5fd80c1ad1015f91a92da667467752eabdf531f19558897e205559e6b714"
+    },
+    {
+      "role": "closure-mod-080",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg-protocol@1.16.1/node_modules/pg-protocol/dist/buffer-writer.js",
+      "bytes": 4094,
+      "sha256": "78428fc0607cd87c28009159e87ca3704faf7bda000ea44d2ec46a97805cec9d"
+    },
+    {
+      "role": "closure-mod-081",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg-protocol@1.16.1/node_modules/pg-protocol/dist/index.js",
+      "bytes": 775,
+      "sha256": "e7a99ac02633393d8c3ef16cd6385b8246100d28c838b02420844068429a46c9"
+    },
+    {
+      "role": "closure-mod-082",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg-protocol@1.16.1/node_modules/pg-protocol/dist/messages.js",
+      "bytes": 4973,
+      "sha256": "dfd22ad639f3030b41617ff0ee201ece7cdbce4adb7e1aae7978541b1384cd31"
+    },
+    {
+      "role": "closure-mod-083",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg-protocol@1.16.1/node_modules/pg-protocol/dist/parser.js",
+      "bytes": 13515,
+      "sha256": "6f841aabda7240df44e1b08bbe8e202502ead969576c1ecc17311af48f57f2ef"
+    },
+    {
+      "role": "closure-mod-084",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg-protocol@1.16.1/node_modules/pg-protocol/dist/serializer.js",
+      "bytes": 7102,
+      "sha256": "0c81a499cd210334e14bc65ee514b2ecf842588e27533f5e9a461f914d0b9623"
+    },
+    {
+      "role": "closure-mod-085",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg-protocol@1.16.1/node_modules/pg-protocol/package.json",
+      "bytes": 1073,
+      "sha256": "a4a4e23027b26c72be7729d045d0100ad9329959db0449c535fa7b2ba2e717c6"
+    },
+    {
+      "role": "closure-mod-086",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg-types@2.2.0/node_modules/pg-types/index.js",
+      "bytes": 1214,
+      "sha256": "ece6d549270ba55d08126b10c9997324d808ee828ef00dad236e84e54d9d556d"
+    },
+    {
+      "role": "closure-mod-087",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg-types@2.2.0/node_modules/pg-types/lib/arrayParser.js",
+      "bytes": 208,
+      "sha256": "cad20b20e6312125b45f74480eba3ef46b456997da4f53bbec56356d66edd730"
+    },
+    {
+      "role": "closure-mod-088",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg-types@2.2.0/node_modules/pg-types/lib/binaryParsers.js",
+      "bytes": 6063,
+      "sha256": "4b0105414068ea96450ef0d420db9449c00c565c5894683955af15bf94075fb9"
+    },
+    {
+      "role": "closure-mod-089",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg-types@2.2.0/node_modules/pg-types/lib/builtins.js",
+      "bytes": 1564,
+      "sha256": "09213197e4b44012e4c83669aa80884a189e90c777ddfef1f44c90c412167354"
+    },
+    {
+      "role": "closure-mod-090",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg-types@2.2.0/node_modules/pg-types/lib/textParsers.js",
+      "bytes": 5367,
+      "sha256": "bd811a530000508b6b90c1db462078e122f0404769d73f57ad41fe90aca159bd"
+    },
+    {
+      "role": "closure-mod-091",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg-types@2.2.0/node_modules/pg-types/package.json",
+      "bytes": 973,
+      "sha256": "3ec0293cb38cc8d9475e3eb32ac5f19d195bf9fccc8b19a0714e6ecd6e7c2cf0"
+    },
+    {
+      "role": "closure-mod-092",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js",
+      "bytes": 25715,
+      "sha256": "ad6aa93c26b0bf26db1f2ebe74216212790a04c41af5585c63760f9fa8322a32"
+    },
+    {
+      "role": "closure-mod-093",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/connection-parameters.js",
+      "bytes": 5957,
+      "sha256": "6b6548f99acba3502663a17a180582ba8e1f1725aa9d94b5f47cac19dcb6211b"
+    },
+    {
+      "role": "closure-mod-094",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/connection.js",
+      "bytes": 6399,
+      "sha256": "f93e914bf408657f2301393489da561a5a464e9c30f4f51b681b18a21a5f1c84"
+    },
+    {
+      "role": "closure-mod-095",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/crypto/cert-signatures.js",
+      "bytes": 4089,
+      "sha256": "c4b666a8d8b0dedc0724fbeeb55333d15ced942d1b10f9cd854d77d7861b3d08"
+    },
+    {
+      "role": "closure-mod-096",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/crypto/sasl.js",
+      "bytes": 9900,
+      "sha256": "99f1a2607fe2a29f1c4dd1aaf43dec0fc2b5de8755de72b39d3aa8c575bd6a71"
+    },
+    {
+      "role": "closure-mod-097",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/crypto/utils.js",
+      "bytes": 2649,
+      "sha256": "a849cfe22d7590d79ddee76c8d7a058e2b67360a0d76683275d34133e5637117"
+    },
+    {
+      "role": "closure-mod-098",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/defaults.js",
+      "bytes": 2612,
+      "sha256": "d91c22d082ec974f9f878a71e8d9d56a7e5fa9a711cc63f32522b43f5e9169d4"
+    },
+    {
+      "role": "closure-mod-099",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/query.js",
+      "bytes": 7710,
+      "sha256": "ecf885185f0ad8b82c680a184d65bc08462fd2adee047218268c35dade9f8913"
+    },
+    {
+      "role": "closure-mod-100",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/result.js",
+      "bytes": 2829,
+      "sha256": "6d7193da53f8557600a065e4356626026e8c5baf12c477dc19e439d8f204225c"
+    },
+    {
+      "role": "closure-mod-101",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/stream.js",
+      "bytes": 2132,
+      "sha256": "0bd4001775301604ddf7c94152e05f6f30a9354876717bdae2ab636d00eb12ba"
+    },
+    {
+      "role": "closure-mod-102",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/type-overrides.js",
+      "bytes": 770,
+      "sha256": "47cb7f7bc6a6e1b1d4dc7c92bacacb436f12e99242b77da8391fd5b71991d2a5"
+    },
+    {
+      "role": "closure-mod-103",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/utils.js",
+      "bytes": 5797,
+      "sha256": "0348fa1818f4490823187cafc3d31738de7fe3bd30dd0cd12711c272367b2d80"
+    },
+    {
+      "role": "closure-mod-104",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg@8.23.1/node_modules/pg/package.json",
+      "bytes": 1668,
+      "sha256": "b1e53333a3d0c2c47c49a5cb919d221135dc03145df740925b899bc2baacc435"
+    },
+    {
+      "role": "closure-mod-105",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pgpass@1.0.5/node_modules/pgpass/lib/helper.js",
+      "bytes": 5488,
+      "sha256": "28d823dcde115f31848ba93d9cb55ba20089ac701b6a38b228d185d96df4f1b5"
+    },
+    {
+      "role": "closure-mod-106",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pgpass@1.0.5/node_modules/pgpass/lib/index.js",
+      "bytes": 467,
+      "sha256": "cc95b8ef6c32a9afdc48b85a5e7128d5e29567f8ded02d9bf7acd27c3d870c39"
+    },
+    {
+      "role": "closure-mod-107",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pgpass@1.0.5/node_modules/pgpass/package.json",
+      "bytes": 1074,
+      "sha256": "d75240eb4fe759c10db9f903838275348676a8bdc1f329e20a833713cd7c99bd"
+    },
+    {
+      "role": "closure-mod-108",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/postgres-array@2.0.0/node_modules/postgres-array/index.js",
+      "bytes": 2320,
+      "sha256": "807ba580ed423e518672c27b4022a56acb693be04349733ffc1fe6f324fbcee2"
+    },
+    {
+      "role": "closure-mod-109",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/postgres-array@2.0.0/node_modules/postgres-array/package.json",
+      "bytes": 649,
+      "sha256": "dcd6a505fcbc032b409ee2838ab2c776dea3a9cfe02b736364b6cb82a946665f"
+    },
+    {
+      "role": "closure-mod-110",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/postgres-bytea@1.0.1/node_modules/postgres-bytea/index.js",
+      "bytes": 863,
+      "sha256": "c078b99e1009c4bcf6e3ab59d9fe808b12caee3461204ae599cdd9cccd990801"
+    },
+    {
+      "role": "closure-mod-111",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/postgres-bytea@1.0.1/node_modules/postgres-bytea/package.json",
+      "bytes": 617,
+      "sha256": "9125568c5fb51a65b8f11adb0080c2775b99ee82822d73bff8b56b2a9d47d7aa"
+    },
+    {
+      "role": "closure-mod-112",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/postgres-date@1.0.7/node_modules/postgres-date/index.js",
+      "bytes": 2676,
+      "sha256": "9a09e3ec0775237576b1f6ff0fba0ed6171235aeded635a42c174b517e34cb1a"
+    },
+    {
+      "role": "closure-mod-113",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/postgres-date@1.0.7/node_modules/postgres-date/package.json",
+      "bytes": 607,
+      "sha256": "03f9edefa96697072075e02df045cc61ed4ca2f8dfffb1ff87f4070bc3404151"
+    },
+    {
+      "role": "closure-mod-114",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/postgres-interval@1.2.0/node_modules/postgres-interval/index.js",
+      "bytes": 3413,
+      "sha256": "836fe0a39e52f051d62583d8375d3b270b4cb93dd026b125438a89e5a0258c41"
+    },
+    {
+      "role": "closure-mod-115",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/postgres-interval@1.2.0/node_modules/postgres-interval/package.json",
+      "bytes": 666,
+      "sha256": "cc3056db105e66c9128cb8a387cda782d5f1ae9281be90de0b8d26a90af89c57"
+    },
+    {
+      "role": "closure-mod-116",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/split2@4.2.0/node_modules/split2/index.js",
+      "bytes": 3764,
+      "sha256": "842471719e0e901e01ae1a1d3a6a4d1ff3e36747a7f50d5644f09d1d595c1857"
+    },
+    {
+      "role": "closure-mod-117",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/split2@4.2.0/node_modules/split2/package.json",
+      "bytes": 1113,
+      "sha256": "87b734c3087c8d9ed5d76d1bff00db30f960831ba8705dd18d73b180d08d2140"
+    },
+    {
+      "role": "closure-mod-118",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/xtend@4.0.2/node_modules/xtend/mutable.js",
+      "bytes": 369,
+      "sha256": "71a38649c77408217483f81f55daee1d6646d6c670e3d034a4482cb3453886e9"
+    },
+    {
+      "role": "closure-mod-119",
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/xtend@4.0.2/node_modules/xtend/package.json",
+      "bytes": 1056,
+      "sha256": "b02ffef8cda96c5c3ee00a00390e63f608362c2ddfb3ed754e181d013a45d48a"
+    }
+  ]
+}

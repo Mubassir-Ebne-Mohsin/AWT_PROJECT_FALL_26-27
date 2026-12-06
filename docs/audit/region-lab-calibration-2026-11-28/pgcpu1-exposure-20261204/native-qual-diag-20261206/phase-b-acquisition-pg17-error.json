@@ -1,0 +1,112 @@
+{
+  "format": "pgcpu1-phase-b-acquisition-qual-v1",
+  "passed": false,
+  "error": "Error: PGCPU1_ACQUISITION_PIPE_EXIT\n    at fault (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/pgcpu1-acquisition-private-pipe-v9.mjs:48:169)\n    at Object.streamsClosed (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/pgcpu1-acquisition-private-pipe-v9.mjs:90:142)\n    at ChildProcess.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/.runtime/pgcpu1-review4/phase-b-acquisition-qual.mjs:73:42)\n    at ChildProcess.emit (node:events:508:28)\n    at maybeClose (node:internal/child_process:1100:16)\n    at ChildProcess._handle.onexit (node:internal/child_process:305:5)",
+  "stderr": "DIAG_EX=System.InvalidOperationException: PGCPU1_LAUNCH_ADOPT_POSTMASTER_NOT_FOUND\r\n",
+  "pipeSnapshot": {
+    "started": true,
+    "closed": false,
+    "invalid": true,
+    "reason": "PGCPU1_ACQUISITION_PIPE_EXIT",
+    "bound": true,
+    "normalStopBound": true,
+    "pending": 0,
+    "bytes": 176506,
+    "processExit": {
+      "code": 2,
+      "signal": null,
+      "atMs": 7918.4007
+    },
+    "streamExit": {
+      "code": 2,
+      "signal": null,
+      "atMs": 7918.4403
+    },
+    "mapping": {
+      "qpcOrigin": "400362697737",
+      "frequency": 10000000,
+      "parentOriginMs": 792.07285,
+      "uncertaintyMs": 0.1481499999999869
+    },
+    "complete": false,
+    "nativePending": true
+  },
+  "steps": [
+    {
+      "step": "startup",
+      "atMs": 811,
+      "data": {
+        "broker": {
+          "containerId": "acquisition-host-dc9454021fd911063241b5f5de931842",
+          "creationFileTime": "134410408846267386",
+          "handleLeaseId": "host-dc9454021fd911063241b5f5de931842",
+          "imageFileId": "9265aa51:00050000001c659c",
+          "imageSha256": "a71a669ba41b2096d99646adc102e1c493d9a6d9bc8a0f5bcd514404decb684e",
+          "nonce": "dc9454021fd911063241b5f5de931842",
+          "pid": 5928
+        },
+        "mapping": {
+          "qpcOrigin": "400362697737",
+          "frequency": 10000000,
+          "parentOriginMs": 792.07285,
+          "uncertaintyMs": 0.1481499999999869
+        },
+        "complete": false,
+        "nativePending": true
+      }
+    },
+    {
+      "step": "bind",
+      "atMs": 822,
+      "data": {
+        "complete": false,
+        "nativePending": true,
+        "normalStopSha256": "d25f290d137455e4200843961c93b290fea558d4375fa571b918b5567e49c9ce",
+        "planSha256": "b59326ab870c40d335303b93d8914bdd1fb0b4b4fedb984d5a102671a3fe4dc1"
+      }
+    },
+    {
+      "step": "prepare-dir",
+      "atMs": 845,
+      "data": {
+        "dataDir": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\.runtime\\pgcpu1-qual-diag-20261206\\diag-791803e1\\data",
+        "markerBytesSha256": "405015cfcc006317abc704c41ef7366d193e209030620de9a61834826130781e",
+        "markerFileId": "9265aa51:00050000001c6de6",
+        "observedQpc": "400363217862",
+        "ownerMarkerVerified": true,
+        "ownerSha256": "405015cfcc006317abc704c41ef7366d193e209030620de9a61834826130781e",
+        "portFree": true
+      }
+    },
+    {
+      "step": "launch:initdb-1",
+      "atMs": 7554,
+      "data": {
+        "profile": "initdb",
+        "pid": 6192,
+        "created": true,
+        "resumed": {
+          "commitQpc": "400363370796",
+          "previousSuspendCount": 1
+        },
+        "exited": true,
+        "exitCode": 0
+      }
+    },
+    {
+      "step": "launch:pgctl-start-1",
+      "atMs": 7904,
+      "data": {
+        "profile": "pgctl-start",
+        "pid": 25512,
+        "created": true,
+        "resumed": {
+          "commitQpc": "400430366395",
+          "previousSuspendCount": 1
+        },
+        "exited": true,
+        "exitCode": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,3416 @@
+TAP version 13
+# Subtest: out-of-order descendant births/exits reconcile exact logical parent without future PID
+ok 1 - out-of-order descendant births/exits reconcile exact logical parent without future PID
+  ---
+  duration_ms: 12.6554
+  type: 'test'
+  ...
+# Subtest: graph refuses foreign scope
+ok 2 - graph refuses foreign scope
+  ---
+  duration_ms: 2.9145
+  type: 'test'
+  ...
+# Subtest: graph refuses schema drift
+ok 3 - graph refuses schema drift
+  ---
+  duration_ms: 3.1245
+  type: 'test'
+  ...
+# Subtest: graph refuses lost native events
+ok 4 - graph refuses lost native events
+  ---
+  duration_ms: 1.6909
+  type: 'test'
+  ...
+# Subtest: graph refuses pending unknown event
+ok 5 - graph refuses pending unknown event
+  ---
+  duration_ms: 1.5977
+  type: 'test'
+  ...
+# Subtest: graph refuses missing descendant exit
+ok 6 - graph refuses missing descendant exit
+  ---
+  duration_ms: 1.6726
+  type: 'test'
+  ...
+# Subtest: graph refuses unknown parent
+ok 7 - graph refuses unknown parent
+  ---
+  duration_ms: 2.668
+  type: 'test'
+  ...
+# Subtest: graph refuses wrong parent identity
+ok 8 - graph refuses wrong parent identity
+  ---
+  duration_ms: 1.6782
+  type: 'test'
+  ...
+# Subtest: graph refuses parent dead at birth
+ok 9 - graph refuses parent dead at birth
+  ---
+  duration_ms: 1.746
+  type: 'test'
+  ...
+# Subtest: graph refuses ambiguous parent death
+ok 10 - graph refuses ambiguous parent death
+  ---
+  duration_ms: 1.9082
+  type: 'test'
+  ...
+# Subtest: graph refuses foreign containment
+ok 11 - graph refuses foreign containment
+  ---
+  duration_ms: 2.2173
+  type: 'test'
+  ...
+# Subtest: graph refuses unknown image
+ok 12 - graph refuses unknown image
+  ---
+  duration_ms: 1.4438
+  type: 'test'
+  ...
+# Subtest: graph refuses Job limit violation
+ok 13 - graph refuses Job limit violation
+  ---
+  duration_ms: 1.647
+  type: 'test'
+  ...
+# Subtest: graph refuses missing Job accounting
+ok 14 - graph refuses missing Job accounting
+  ---
+  duration_ms: 3.2184
+  type: 'test'
+  ...
+# Subtest: graph refuses extra Job births
+ok 15 - graph refuses extra Job births
+  ---
+  duration_ms: 1.7599
+  type: 'test'
+  ...
+# Subtest: graph refuses late completion
+ok 16 - graph refuses late completion
+  ---
+  duration_ms: 2.4821
+  type: 'test'
+  ...
+# Subtest: graph refuses overlapping reused PID
+ok 17 - graph refuses overlapping reused PID
+  ---
+  duration_ms: 2.3615
+  type: 'test'
+  ...
+# Subtest: graph refuses duplicate process event
+ok 18 - graph refuses duplicate process event
+  ---
+  duration_ms: 18.9237
+  type: 'test'
+  ...
+# Subtest: journal cannot be grafted onto a different genuine plan
+ok 19 - journal cannot be grafted onto a different genuine plan
+  ---
+  duration_ms: 2.0443
+  type: 'test'
+  ...
+# Subtest: emergency proof is truthful, private and pending
+ok 20 - emergency proof is truthful, private and pending
+  ---
+  duration_ms: 5.4136
+  type: 'test'
+  ...
+# Subtest: proof refuses legacy file-failure projection
+ok 21 - proof refuses legacy file-failure projection
+  ---
+  duration_ms: 2.7631
+  type: 'test'
+  ...
+# Subtest: proof refuses missing original
+ok 22 - proof refuses missing original
+  ---
+  duration_ms: 1.9031
+  type: 'test'
+  ...
+# Subtest: proof refuses modified original
+ok 23 - proof refuses modified original
+  ---
+  duration_ms: 2.6107
+  type: 'test'
+  ...
+# Subtest: proof refuses late dependency copy
+ok 24 - proof refuses late dependency copy
+  ---
+  duration_ms: 1.8668
+  type: 'test'
+  ...
+# Subtest: proof refuses foreign copy
+ok 25 - proof refuses foreign copy
+  ---
+  duration_ms: 2.3973
+  type: 'test'
+  ...
+# Subtest: proof refuses unfenced normal capability
+ok 26 - proof refuses unfenced normal capability
+  ---
+  duration_ms: 2.3944
+  type: 'test'
+  ...
+# Subtest: proof refuses normal native fallback invocation
+ok 27 - proof refuses normal native fallback invocation
+  ---
+  duration_ms: 1.9065
+  type: 'test'
+  ...
+# Subtest: proof refuses early cleanup
+ok 28 - proof refuses early cleanup
+  ---
+  duration_ms: 4.89
+  type: 'test'
+  ...
+# Subtest: proof refuses foreign cluster birth
+ok 29 - proof refuses foreign cluster birth
+  ---
+  duration_ms: 1.9615
+  type: 'test'
+  ...
+# Subtest: proof refuses missing marker
+ok 30 - proof refuses missing marker
+  ---
+  duration_ms: 1.8646
+  type: 'test'
+  ...
+# Subtest: proof refuses extra emergency attempt
+ok 31 - proof refuses extra emergency attempt
+  ---
+  duration_ms: 2.3475
+  type: 'test'
+  ...
+# Subtest: proof refuses child nonzero exit
+ok 32 - proof refuses child nonzero exit
+  ---
+  duration_ms: 2.3121
+  type: 'test'
+  ...
+# Subtest: proof refuses child before normal denial
+ok 33 - proof refuses child before normal denial
+  ---
+  duration_ms: 2.7891
+  type: 'test'
+  ...
+# Subtest: proof refuses listener still present
+ok 34 - proof refuses listener still present
+  ---
+  duration_ms: 2.2479
+  type: 'test'
+  ...
+# Subtest: proof refuses missing stopped evidence
+ok 35 - proof refuses missing stopped evidence
+  ---
+  duration_ms: 3.0755
+  type: 'test'
+  ...
+# Subtest: proof refuses extended cutoff
+ok 36 - proof refuses extended cutoff
+  ---
+  duration_ms: 1.7884
+  type: 'test'
+  ...
+# Subtest: proof refuses emergency Job active
+ok 37 - proof refuses emergency Job active
+  ---
+  duration_ms: 2.1422
+  type: 'test'
+  ...
+# Subtest: native receiver joins pinned raw, graph and complete proof body; preserves modules as pending
+ok 38 - native receiver joins pinned raw, graph and complete proof body; preserves modules as pending
+  ---
+  duration_ms: 5.5088
+  type: 'test'
+  ...
+# Subtest: native raw bytes drift refuses and cannot retry
+ok 39 - native raw bytes drift refuses and cannot retry
+  ---
+  duration_ms: 2.1987
+  type: 'test'
+  ...
+# Subtest: native graph projection cannot substitute a favorable descendant set
+ok 40 - native graph projection cannot substitute a favorable descendant set
+  ---
+  duration_ms: 4.197
+  type: 'test'
+  ...
+# Subtest: native proof flags must be retained in raw evidence
+ok 41 - native proof flags must be retained in raw evidence
+  ---
+  duration_ms: 3.3184
+  type: 'test'
+  ...
+# Subtest: native receiver refuses legacy observer format instead of implying new broker support
+ok 42 - native receiver refuses legacy observer format instead of implying new broker support
+  ---
+  duration_ms: 2.9615
+  type: 'test'
+  ...
+# Subtest: proof cannot move the original cleanup lock observation
+ok 43 - proof cannot move the original cleanup lock observation
+  ---
+  duration_ms: 2.338
+  type: 'test'
+  ...
+# Subtest: postmaster must have exited by successful emergency-control exit
+ok 44 - postmaster must have exited by successful emergency-control exit
+  ---
+  duration_ms: 2.1191
+  type: 'test'
+  ...
+# Subtest: second principal postmaster and cycles cannot be resolved as auxiliary children
+ok 45 - second principal postmaster and cycles cannot be resolved as auxiliary children
+  ---
+  duration_ms: 3.059
+  type: 'test'
+  ...
+# Subtest: native proof substitution cannot succeed even with newly computed byte hashes
+ok 46 - native proof substitution cannot succeed even with newly computed byte hashes
+  ---
+  duration_ms: 3.7709
+  type: 'test'
+  ...
+# Subtest: emergency control must resume while the owned postmaster is still alive
+ok 47 - emergency control must resume while the owned postmaster is still alive
+  ---
+  duration_ms: 2.6534
+  type: 'test'
+  ...
+# Subtest: native receiver retains the original window bytes despite caller mutation
+ok 48 - native receiver retains the original window bytes despite caller mutation
+  ---
+  duration_ms: 3.914
+  type: 'test'
+  ...
+# Subtest: plan binds exact approved method without future PostgreSQL identity or execution authority
+ok 49 - plan binds exact approved method without future PostgreSQL identity or execution authority
+  ---
+  duration_ms: 8.1482
+  type: 'test'
+  ...
+# Subtest: method drift rejected
+ok 50 - method drift rejected
+  ---
+  duration_ms: 0.6454
+  type: 'test'
+  ...
+# Subtest: canonical DTO rejects duplicates, trailing bytes and invalid UTF8
+ok 51 - canonical DTO rejects duplicates, trailing bytes and invalid UTF8
+  ---
+  duration_ms: 1.5536
+  type: 'test'
+  ...
+# Subtest: QPC preserves integer precision and refuses overflow
+ok 52 - QPC preserves integer precision and refuses overflow
+  ---
+  duration_ms: 0.4478
+  type: 'test'
+  ...
+# Subtest: plan rejects unknown profiles and copy drift
+ok 53 - plan rejects unknown profiles and copy drift
+  ---
+  duration_ms: 2.3864
+  type: 'test'
+  ...
+# Subtest: ordered root handshake records metadata but never native completeness
+ok 54 - ordered root handshake records metadata but never native completeness
+  ---
+  duration_ms: 2.7571
+  type: 'test'
+  ...
+# Subtest: refuses scope and remains sticky invalid
+ok 55 - refuses scope and remains sticky invalid
+  ---
+  duration_ms: 1.7403
+  type: 'test'
+  ...
+# Subtest: refuses containment and remains sticky invalid
+ok 56 - refuses containment and remains sticky invalid
+  ---
+  duration_ms: 1.2527
+  type: 'test'
+  ...
+# Subtest: refuses parent and remains sticky invalid
+ok 57 - refuses parent and remains sticky invalid
+  ---
+  duration_ms: 1.0461
+  type: 'test'
+  ...
+# Subtest: refuses image and remains sticky invalid
+ok 58 - refuses image and remains sticky invalid
+  ---
+  duration_ms: 1.1295
+  type: 'test'
+  ...
+# Subtest: refuses held identity and remains sticky invalid
+ok 59 - refuses held identity and remains sticky invalid
+  ---
+  duration_ms: 1.0656
+  type: 'test'
+  ...
+# Subtest: refuses pending readiness and remains sticky invalid
+ok 60 - refuses pending readiness and remains sticky invalid
+  ---
+  duration_ms: 0.7992
+  type: 'test'
+  ...
+# Subtest: refuses resume count and remains sticky invalid
+ok 61 - refuses resume count and remains sticky invalid
+  ---
+  duration_ms: 0.9528
+  type: 'test'
+  ...
+# Subtest: refuses held exit and remains sticky invalid
+ok 62 - refuses held exit and remains sticky invalid
+  ---
+  duration_ms: 1.024
+  type: 'test'
+  ...
+# Subtest: refuses QPC order and remains sticky invalid
+ok 63 - refuses QPC order and remains sticky invalid
+  ---
+  duration_ms: 0.9499
+  type: 'test'
+  ...
+# Subtest: refuses observation order and remains sticky invalid
+ok 64 - refuses observation order and remains sticky invalid
+  ---
+  duration_ms: 1.6012
+  type: 'test'
+  ...
+# Subtest: out of order resume and duplicate resume refused
+ok 65 - out of order resume and duplicate resume refused
+  ---
+  duration_ms: 1.5568
+  type: 'test'
+  ...
+# Subtest: cleanup retains exact cutoff, blocks late exit and cannot relock
+ok 66 - cleanup retains exact cutoff, blocks late exit and cannot relock
+  ---
+  duration_ms: 1.5262
+  type: 'test'
+  ...
+# Subtest: plan rejects Windows alternate streams and ambiguous owned path segments
+ok 67 - plan rejects Windows alternate streams and ambiguous owned path segments
+  ---
+  duration_ms: 1.2548
+  type: 'test'
+  ...
+# Subtest: first refusal retains bounded rejected bytes without changing accepted sequence
+ok 68 - first refusal retains bounded rejected bytes without changing accepted sequence
+  ---
+  duration_ms: 0.6598
+  type: 'test'
+  ...
+# Subtest: active PID and held lease reuse refuse a second root
+ok 69 - active PID and held lease reuse refuse a second root
+  ---
+  duration_ms: 1.5339
+  type: 'test'
+  ...
+# Subtest: one-shot profile cannot be launched twice
+ok 70 - one-shot profile cannot be launched twice
+  ---
+  duration_ms: 1.0095
+  type: 'test'
+  ...
+# Subtest: extra scope fields and forged plan are refused
+ok 71 - extra scope fields and forged plan are refused
+  ---
+  duration_ms: 1.0609
+  type: 'test'
+  ...
+# Subtest: cleanup fence rejects a previously prepared ordinary resume
+ok 72 - cleanup fence rejects a previously prepared ordinary resume
+  ---
+  duration_ms: 2.8507
+  type: 'test'
+  ...
+# Subtest: exit occurrence cannot precede its held resume
+ok 73 - exit occurrence cannot precede its held resume
+  ---
+  duration_ms: 1.2392
+  type: 'test'
+  ...
+# Subtest: V3 admits real post-birth setup only with complete admission proof and no physical claim
+ok 74 - V3 admits real post-birth setup only with complete admission proof and no physical claim
+  ---
+  duration_ms: 21.0663
+  type: 'test'
+  ...
+# Subtest: original V2 proof still refuses the same post-birth setup
+ok 75 - original V2 proof still refuses the same post-birth setup
+  ---
+  duration_ms: 8.0472
+  type: 'test'
+  ...
+# Subtest: V3 refuses missing initial broker
+ok 76 - V3 refuses missing initial broker
+  ---
+  duration_ms: 20.3352
+  type: 'test'
+  ...
+# Subtest: V3 refuses extra initial process
+ok 77 - V3 refuses extra initial process
+  ---
+  duration_ms: 7.58
+  type: 'test'
+  ...
+# Subtest: V3 refuses inactive broker
+ok 78 - V3 refuses inactive broker
+  ---
+  duration_ms: 7.9027
+  type: 'test'
+  ...
+# Subtest: V3 refuses terminated early child
+ok 79 - V3 refuses terminated early child
+  ---
+  duration_ms: 8.8093
+  type: 'test'
+  ...
+# Subtest: V3 refuses assignment precedes cap setup
+ok 80 - V3 refuses assignment precedes cap setup
+  ---
+  duration_ms: 5.781
+  type: 'test'
+  ...
+# Subtest: V3 refuses reversed assignment interval
+ok 81 - V3 refuses reversed assignment interval
+  ---
+  duration_ms: 8.844
+  type: 'test'
+  ...
+# Subtest: V3 refuses accounting before assignment
+ok 82 - V3 refuses accounting before assignment
+  ---
+  duration_ms: 15.7617
+  type: 'test'
+  ...
+# Subtest: V3 refuses accounting after fence
+ok 83 - V3 refuses accounting after fence
+  ---
+  duration_ms: 13.9468
+  type: 'test'
+  ...
+# Subtest: V3 refuses child before initial snapshot
+ok 84 - V3 refuses child before initial snapshot
+  ---
+  duration_ms: 6.1167
+  type: 'test'
+  ...
+# Subtest: V3 refuses trace starts after broker birth
+ok 85 - V3 refuses trace starts after broker birth
+  ---
+  duration_ms: 6.4195
+  type: 'test'
+  ...
+# Subtest: V3 refuses trace ends before initial snapshot
+ok 86 - V3 refuses trace ends before initial snapshot
+  ---
+  duration_ms: 10.2449
+  type: 'test'
+  ...
+# Subtest: V3 refuses uncertain broker birth crosses arm
+ok 87 - V3 refuses uncertain broker birth crosses arm
+  ---
+  duration_ms: 14.1568
+  type: 'test'
+  ...
+# Subtest: V3 refuses wrong broker epoch
+ok 88 - V3 refuses wrong broker epoch
+  ---
+  duration_ms: 7.065
+  type: 'test'
+  ...
+# Subtest: V3 refuses wrong admission Job
+ok 89 - V3 refuses wrong admission Job
+  ---
+  duration_ms: 6.1803
+  type: 'test'
+  ...
+# Subtest: V3 refuses foreign admission plan
+ok 90 - V3 refuses foreign admission plan
+  ---
+  duration_ms: 5.9555
+  type: 'test'
+  ...
+# Subtest: V3 refuses foreign admission context
+ok 91 - V3 refuses foreign admission context
+  ---
+  duration_ms: 6.0165
+  type: 'test'
+  ...
+# Subtest: V3 refuses foreign trace context
+ok 92 - V3 refuses foreign trace context
+  ---
+  duration_ms: 6.9393
+  type: 'test'
+  ...
+# Subtest: V3 refuses foreign trace schema
+ok 93 - V3 refuses foreign trace schema
+  ---
+  duration_ms: 16.8747
+  type: 'test'
+  ...
+# Subtest: V3 refuses unknown early process
+ok 94 - V3 refuses unknown early process
+  ---
+  duration_ms: 7.1731
+  type: 'test'
+  ...
+# Subtest: V3 refuses missing known prefix child
+ok 95 - V3 refuses missing known prefix child
+  ---
+  duration_ms: 5.3885
+  type: 'test'
+  ...
+# Subtest: V3 refuses unknown outer Job
+ok 96 - V3 refuses unknown outer Job
+  ---
+  duration_ms: 5.0068
+  type: 'test'
+  ...
+# Subtest: V3 refuses limit reset
+ok 97 - V3 refuses limit reset
+  ---
+  duration_ms: 5.5066
+  type: 'test'
+  ...
+# Subtest: V3 refuses child Job cap installed late
+ok 98 - V3 refuses child Job cap installed late
+  ---
+  duration_ms: 6.4037
+  type: 'test'
+  ...
+# Subtest: V3 refuses backdated bootstrap cap
+ok 99 - V3 refuses backdated bootstrap cap
+  ---
+  duration_ms: 11.2267
+  type: 'test'
+  ...
+# Subtest: refuses incomplete prefix continuousFromArmed
+ok 100 - refuses incomplete prefix continuousFromArmed
+  ---
+  duration_ms: 7.8478
+  type: 'test'
+  ...
+# Subtest: refuses incomplete prefix controllerStopped
+ok 101 - refuses incomplete prefix controllerStopped
+  ---
+  duration_ms: 4.6312
+  type: 'test'
+  ...
+# Subtest: refuses incomplete prefix consumerEof
+ok 102 - refuses incomplete prefix consumerEof
+  ---
+  duration_ms: 7.935
+  type: 'test'
+  ...
+# Subtest: refuses incomplete prefix consumerClosed
+ok 103 - refuses incomplete prefix consumerClosed
+  ---
+  duration_ms: 13.3513
+  type: 'test'
+  ...
+# Subtest: refuses prefix diagnostic eventsLost
+ok 104 - refuses prefix diagnostic eventsLost
+  ---
+  duration_ms: 5.1018
+  type: 'test'
+  ...
+# Subtest: refuses prefix diagnostic logBuffersLost
+ok 105 - refuses prefix diagnostic logBuffersLost
+  ---
+  duration_ms: 89.7098
+  type: 'test'
+  ...
+# Subtest: refuses prefix diagnostic realtimeBuffersLost
+ok 106 - refuses prefix diagnostic realtimeBuffersLost
+  ---
+  duration_ms: 9.1047
+  type: 'test'
+  ...
+# Subtest: refuses prefix diagnostic bufferEventsLost
+ok 107 - refuses prefix diagnostic bufferEventsLost
+  ---
+  duration_ms: 37.4668
+  type: 'test'
+  ...
+# Subtest: refuses prefix diagnostic unknownEvents
+ok 108 - refuses prefix diagnostic unknownEvents
+  ---
+  duration_ms: 15.0242
+  type: 'test'
+  ...
+# Subtest: refuses prefix diagnostic unresolvedEvents
+ok 109 - refuses prefix diagnostic unresolvedEvents
+  ---
+  duration_ms: 13.4823
+  type: 'test'
+  ...
+# Subtest: refuses prefix diagnostic consumerStatus
+ok 110 - refuses prefix diagnostic consumerStatus
+  ---
+  duration_ms: 9.2567
+  type: 'test'
+  ...
+# Subtest: later prefix children join exact roots and descendants, without requiring pre-birth Job installation
+ok 111 - later prefix children join exact roots and descendants, without requiring pre-birth Job installation
+  ---
+  duration_ms: 19.0419
+  type: 'test'
+  ...
+# Subtest: strict lifetime cap still refuses equality
+ok 112 - strict lifetime cap still refuses equality
+  ---
+  duration_ms: 0.2555
+  type: 'test'
+  ...
+# Subtest: changed chronology bytes or substituted admission hash cannot pass
+ok 113 - changed chronology bytes or substituted admission hash cannot pass
+  ---
+  duration_ms: 5.2682
+  type: 'test'
+  ...
+# Subtest: V3 private pipe/capture/provider lifecycle consumes native admission and seals the corrected proof
+ok 114 - V3 private pipe/capture/provider lifecycle consumes native admission and seals the corrected proof
+  ---
+  duration_ms: 34.5113
+  type: 'test'
+  ...
+# Subtest: native admission cannot be replaced after raw evidence collection
+ok 115 - native admission cannot be replaced after raw evidence collection
+  ---
+  duration_ms: 25.1798
+  type: 'test'
+  ...
+# Subtest: native TEXT: actual assignment bounds and immediate exact-one accounting
+ok 116 - native TEXT: actual assignment bounds and immediate exact-one accounting
+  ---
+  duration_ms: 11.312
+  type: 'test'
+  ...
+# Subtest: native TEXT: V4 host requires chronology pin and assigns before hello/child creation
+ok 117 - native TEXT: V4 host requires chronology pin and assigns before hello/child creation
+  ---
+  duration_ms: 6.3175
+  type: 'test'
+  ...
+# Subtest: admission trace cannot carry an extra context field or duplicate child
+ok 118 - admission trace cannot carry an extra context field or duplicate child
+  ---
+  duration_ms: 42.9896
+  type: 'test'
+  ...
+# Subtest: prefix must cover broker birth uncertainty and the whole first snapshot
+ok 119 - prefix must cover broker birth uncertainty and the whole first snapshot
+  ---
+  duration_ms: 13.6907
+  type: 'test'
+  ...
+# Subtest: a known child before first accounting completion is refused even when present in the prefix
+ok 120 - a known child before first accounting completion is refused even when present in the prefix
+  ---
+  duration_ms: 10.8333
+  type: 'test'
+  ...
+# Subtest: internally valid replacement assignment interval cannot replace collected native admission
+ok 121 - internally valid replacement assignment interval cannot replace collected native admission
+  ---
+  duration_ms: 11.8634
+  type: 'test'
+  ...
+# Subtest: admission and prefix timestamps must explicitly use QPC
+ok 122 - admission and prefix timestamps must explicitly use QPC
+  ---
+  duration_ms: 40.7586
+  type: 'test'
+  ...
+# Subtest: complete injected trace joins exact TDH, graph, preparation and raw Job history without physical claim
+ok 123 - complete injected trace joins exact TDH, graph, preparation and raw Job history without physical claim
+  ---
+  duration_ms: 24.2004
+  type: 'test'
+  ...
+# Subtest: cannot project accounting before private seal, for a copied capture, foreign policy or foreign Job
+ok 124 - cannot project accounting before private seal, for a copied capture, foreign policy or foreign Job
+  ---
+  duration_ms: 14.3815
+  type: 'test'
+  ...
+# Subtest: refuses missing process event and stays invalid
+ok 125 - refuses missing process event and stays invalid
+  ---
+  duration_ms: 8.0769
+  type: 'test'
+  ...
+# Subtest: refuses wrong raw birth and stays invalid
+ok 126 - refuses wrong raw birth and stays invalid
+  ---
+  duration_ms: 7.2863
+  type: 'test'
+  ...
+# Subtest: refuses wrong parent epoch and stays invalid
+ok 127 - refuses wrong parent epoch and stays invalid
+  ---
+  duration_ms: 14.1877
+  type: 'test'
+  ...
+# Subtest: refuses wrong command and stays invalid
+ok 128 - refuses wrong command and stays invalid
+  ---
+  duration_ms: 6.4035
+  type: 'test'
+  ...
+# Subtest: refuses wrong root command and stays invalid
+ok 129 - refuses wrong root command and stays invalid
+  ---
+  duration_ms: 5.62
+  type: 'test'
+  ...
+# Subtest: refuses changed timestamp and stays invalid
+ok 130 - refuses changed timestamp and stays invalid
+  ---
+  duration_ms: 5.9532
+  type: 'test'
+  ...
+# Subtest: refuses duplicate exit and stays invalid
+ok 131 - refuses duplicate exit and stays invalid
+  ---
+  duration_ms: 5.8704
+  type: 'test'
+  ...
+# Subtest: refuses reset limit history and stays invalid
+ok 132 - refuses reset limit history and stays invalid
+  ---
+  duration_ms: 10.7698
+  type: 'test'
+  ...
+# Subtest: refuses changed raw limits and stays invalid
+ok 133 - refuses changed raw limits and stays invalid
+  ---
+  duration_ms: 9.394
+  type: 'test'
+  ...
+# Subtest: refuses late history and stays invalid
+ok 134 - refuses late history and stays invalid
+  ---
+  duration_ms: 6.0102
+  type: 'test'
+  ...
+# Subtest: refuses history substitution and stays invalid
+ok 135 - refuses history substitution and stays invalid
+  ---
+  duration_ms: 6.599
+  type: 'test'
+  ...
+# Subtest: refuses missing history and stays invalid
+ok 136 - refuses missing history and stays invalid
+  ---
+  duration_ms: 5.1837
+  type: 'test'
+  ...
+# Subtest: refuses limit saturation and stays invalid
+ok 137 - refuses limit saturation and stays invalid
+  ---
+  duration_ms: 7.277
+  type: 'test'
+  ...
+# Subtest: refuses graph source loss and stays invalid
+ok 138 - refuses graph source loss and stays invalid
+  ---
+  duration_ms: 4.4082
+  type: 'test'
+  ...
+# Subtest: feed refuses foreign sequence and retains refused bytes
+ok 139 - feed refuses foreign sequence and retains refused bytes
+  ---
+  duration_ms: 4.5223
+  type: 'test'
+  ...
+# Subtest: feed refuses foreign policy and retains refused bytes
+ok 140 - feed refuses foreign policy and retains refused bytes
+  ---
+  duration_ms: 2.7757
+  type: 'test'
+  ...
+# Subtest: feed refuses unknown schema and retains refused bytes
+ok 141 - feed refuses unknown schema and retains refused bytes
+  ---
+  duration_ms: 3.3962
+  type: 'test'
+  ...
+# Subtest: feed refuses changed metadata and retains refused bytes
+ok 142 - feed refuses changed metadata and retains refused bytes
+  ---
+  duration_ms: 3.2486
+  type: 'test'
+  ...
+# Subtest: feed refuses invalid hex and retains refused bytes
+ok 143 - feed refuses invalid hex and retains refused bytes
+  ---
+  duration_ms: 2.7699
+  type: 'test'
+  ...
+# Subtest: frame budget refuses oversized input before unbounded retention
+ok 144 - frame budget refuses oversized input before unbounded retention
+  ---
+  duration_ms: 2.999
+  type: 'test'
+  ...
+# Subtest: retained accepted/refused byte copies cannot alter trace
+ok 145 - retained accepted/refused byte copies cannot alter trace
+  ---
+  duration_ms: 3.0707
+  type: 'test'
+  ...
+# Subtest: successful seal cannot be replayed or fed after completion
+ok 146 - successful seal cannot be replayed or fed after completion
+  ---
+  duration_ms: 6.5226
+  type: 'test'
+  ...
+# Subtest: module evidence is retained but does not certify DLL completeness
+ok 147 - module evidence is retained but does not certify DLL completeness
+  ---
+  duration_ms: 11.129
+  type: 'test'
+  ...
+# Subtest: raw seal inputs are retained defensively even on graph refusal
+ok 148 - raw seal inputs are retained defensively even on graph refusal
+  ---
+  duration_ms: 5.8227
+  type: 'test'
+  ...
+# Subtest: trace hash is computed from retained bytes rather than caller metadata
+ok 149 - trace hash is computed from retained bytes rather than caller metadata
+  ---
+  duration_ms: 8.831
+  type: 'test'
+  ...
+# Subtest: module at process exit is not safe interior evidence
+ok 150 - module at process exit is not safe interior evidence
+  ---
+  duration_ms: 17.4155
+  type: 'test'
+  ...
+# Subtest: one shared capture budget includes seal evidence
+ok 151 - one shared capture budget includes seal evidence
+  ---
+  duration_ms: 11.7538
+  type: 'test'
+  ...
+# Subtest: approved revision is pinned, private and source-only
+ok 152 - approved revision is pinned, private and source-only
+  ---
+  duration_ms: 11.1866
+  type: 'test'
+  ...
+# Subtest: policy refuses build requirement absent
+ok 153 - policy refuses build requirement absent
+  ---
+  duration_ms: 1.0969
+  type: 'test'
+  ...
+# Subtest: policy refuses unknown helper kind
+ok 154 - policy refuses unknown helper kind
+  ---
+  duration_ms: 1.2826
+  type: 'test'
+  ...
+# Subtest: policy refuses foreign PostgreSQL image
+ok 155 - policy refuses foreign PostgreSQL image
+  ---
+  duration_ms: 1.0707
+  type: 'test'
+  ...
+# Subtest: policy refuses empty command grammar
+ok 156 - policy refuses empty command grammar
+  ---
+  duration_ms: 1.1257
+  type: 'test'
+  ...
+# Subtest: policy refuses unbound catalog
+ok 157 - policy refuses unbound catalog
+  ---
+  duration_ms: 0.8084
+  type: 'test'
+  ...
+# Subtest: preparation backend accepted before traffic without becoming the principal database
+ok 158 - preparation backend accepted before traffic without becoming the principal database
+  ---
+  duration_ms: 4.925
+  type: 'test'
+  ...
+# Subtest: V2 graph refuses unlisted command
+ok 159 - V2 graph refuses unlisted command
+  ---
+  duration_ms: 5.0421
+  type: 'test'
+  ...
+# Subtest: V2 graph refuses unlisted helper path
+ok 160 - V2 graph refuses unlisted helper path
+  ---
+  duration_ms: 4.5299
+  type: 'test'
+  ...
+# Subtest: V2 graph refuses late preparation exit
+ok 161 - V2 graph refuses late preparation exit
+  ---
+  duration_ms: 6.3472
+  type: 'test'
+  ...
+# Subtest: V2 graph refuses prep before parent resume
+ok 162 - V2 graph refuses prep before parent resume
+  ---
+  duration_ms: 2.8299
+  type: 'test'
+  ...
+# Subtest: V2 graph refuses lost events
+ok 163 - V2 graph refuses lost events
+  ---
+  duration_ms: 3.2092
+  type: 'test'
+  ...
+# Subtest: V2 graph refuses foreign containment
+ok 164 - V2 graph refuses foreign containment
+  ---
+  duration_ms: 3.3878
+  type: 'test'
+  ...
+# Subtest: V2 graph refuses second principal
+ok 165 - V2 graph refuses second principal
+  ---
+  duration_ms: 2.4701
+  type: 'test'
+  ...
+# Subtest: V2 graph refuses unresolved parent birth
+ok 166 - V2 graph refuses unresolved parent birth
+  ---
+  duration_ms: 3.3047
+  type: 'test'
+  ...
+# Subtest: only explicitly build-required pinned shell and restricted-token helpers are admitted
+ok 167 - only explicitly build-required pinned shell and restricted-token helpers are admitted
+  ---
+  duration_ms: 7.6764
+  type: 'test'
+  ...
+# Subtest: generic shell name and expanded command substitutions are refused
+ok 168 - generic shell name and expanded command substitutions are refused
+  ---
+  duration_ms: 10.7982
+  type: 'test'
+  ...
+# Subtest: strict lifetime/accounting bound proves metadata without claiming physical success
+ok 169 - strict lifetime/accounting bound proves metadata without claiming physical success
+  ---
+  duration_ms: 15
+  type: 'test'
+  ...
+# Subtest: active-cap proof refuses unknown outer Job
+ok 170 - active-cap proof refuses unknown outer Job
+  ---
+  duration_ms: 2.8661
+  type: 'test'
+  ...
+# Subtest: active-cap proof refuses missing lifetime coverage
+ok 171 - active-cap proof refuses missing lifetime coverage
+  ---
+  duration_ms: 2.955
+  type: 'test'
+  ...
+# Subtest: active-cap proof refuses limit reset
+ok 172 - active-cap proof refuses limit reset
+  ---
+  duration_ms: 2.6971
+  type: 'test'
+  ...
+# Subtest: active-cap proof refuses limit mutation
+ok 173 - active-cap proof refuses limit mutation
+  ---
+  duration_ms: 2.9635
+  type: 'test'
+  ...
+# Subtest: active-cap proof refuses observed violation
+ok 174 - active-cap proof refuses observed violation
+  ---
+  duration_ms: 2.4579
+  type: 'test'
+  ...
+# Subtest: active-cap proof refuses wrong cap
+ok 175 - active-cap proof refuses wrong cap
+  ---
+  duration_ms: 3.4804
+  type: 'test'
+  ...
+# Subtest: active-cap proof refuses unjoined births
+ok 176 - active-cap proof refuses unjoined births
+  ---
+  duration_ms: 2.7983
+  type: 'test'
+  ...
+# Subtest: active-cap proof refuses active process
+ok 177 - active-cap proof refuses active process
+  ---
+  duration_ms: 7.9947
+  type: 'test'
+  ...
+# Subtest: active-cap proof refuses missing Job
+ok 178 - active-cap proof refuses missing Job
+  ---
+  duration_ms: 3.9022
+  type: 'test'
+  ...
+# Subtest: active-cap proof refuses missing broker exit
+ok 179 - active-cap proof refuses missing broker exit
+  ---
+  duration_ms: 3.531
+  type: 'test'
+  ...
+# Subtest: active-cap proof refuses accounting before creation
+ok 180 - active-cap proof refuses accounting before creation
+  ---
+  duration_ms: 3.1836
+  type: 'test'
+  ...
+# Subtest: active-cap proof refuses bootstrap not fenced
+ok 181 - active-cap proof refuses bootstrap not fenced
+  ---
+  duration_ms: 3.1062
+  type: 'test'
+  ...
+# Subtest: active-cap proof refuses duplicate Job identity
+ok 182 - active-cap proof refuses duplicate Job identity
+  ---
+  duration_ms: 3.303
+  type: 'test'
+  ...
+# Subtest: typed metadata decode keeps 64-bit birth and native QPC precision
+ok 183 - typed metadata decode keeps 64-bit birth and native QPC precision
+  ---
+  duration_ms: 3.8952
+  type: 'test'
+  ...
+# Subtest: TDH validation refuses unknown version
+ok 184 - TDH validation refuses unknown version
+  ---
+  duration_ms: 2.6758
+  type: 'test'
+  ...
+# Subtest: TDH validation refuses coerced ID
+ok 185 - TDH validation refuses coerced ID
+  ---
+  duration_ms: 2.3642
+  type: 'test'
+  ...
+# Subtest: TDH validation refuses wrong metadata
+ok 186 - TDH validation refuses wrong metadata
+  ---
+  duration_ms: 2.188
+  type: 'test'
+  ...
+# Subtest: TDH validation refuses missing property
+ok 187 - TDH validation refuses missing property
+  ---
+  duration_ms: 3.0838
+  type: 'test'
+  ...
+# Subtest: TDH validation refuses wrong integer width
+ok 188 - TDH validation refuses wrong integer width
+  ---
+  duration_ms: 2.4147
+  type: 'test'
+  ...
+# Subtest: TDH validation refuses PID zero
+ok 189 - TDH validation refuses PID zero
+  ---
+  duration_ms: 2.0811
+  type: 'test'
+  ...
+# Subtest: TDH validation refuses numeric QPC
+ok 190 - TDH validation refuses numeric QPC
+  ---
+  duration_ms: 2.6098
+  type: 'test'
+  ...
+# Subtest: TDH validation refuses missing UTF16 terminator
+ok 191 - TDH validation refuses missing UTF16 terminator
+  ---
+  duration_ms: 2.0094
+  type: 'test'
+  ...
+# Subtest: TDH validation refuses interior null
+ok 192 - TDH validation refuses interior null
+  ---
+  duration_ms: 2.144
+  type: 'test'
+  ...
+# Subtest: TDH validation refuses unknown property
+ok 193 - TDH validation refuses unknown property
+  ---
+  duration_ms: 2.5776
+  type: 'test'
+  ...
+# Subtest: TDH validation refuses clock substitution
+ok 194 - TDH validation refuses clock substitution
+  ---
+  duration_ms: 1.9177
+  type: 'test'
+  ...
+# Subtest: catalog pin, required strong identities and property types cannot be substituted
+ok 195 - catalog pin, required strong identities and property types cannot be substituted
+  ---
+  duration_ms: 2.1397
+  type: 'test'
+  ...
+# Subtest: parent birth can only resolve through a unique conservative lifetime interval
+ok 196 - parent birth can only resolve through a unique conservative lifetime interval
+  ---
+  duration_ms: 0.7245
+  type: 'test'
+  ...
+# Subtest: native TEXT guards: V2 cap, separate revision bind and outer-Job refusal
+ok 197 - native TEXT guards: V2 cap, separate revision bind and outer-Job refusal
+  ---
+  duration_ms: 0.46
+  type: 'test'
+  ...
+# Subtest: native TEXT guards: exact metadata pin before typed property capture; no PID reopening
+ok 198 - native TEXT guards: exact metadata pin before typed property capture; no PID reopening
+  ---
+  duration_ms: 0.2925
+  type: 'test'
+  ...
+# Subtest: active-cap equality and missing counters never prove an unreached limit
+ok 199 - active-cap equality and missing counters never prove an unreached limit
+  ---
+  duration_ms: 0.1834
+  type: 'test'
+  ...
+# Subtest: preparation helper counts remain bounded independently from root instances
+ok 200 - preparation helper counts remain bounded independently from root instances
+  ---
+  duration_ms: 3.424
+  type: 'test'
+  ...
+# Subtest: limit proof cannot use another trace even with valid byte hashes
+ok 201 - limit proof cannot use another trace even with valid byte hashes
+  ---
+  duration_ms: 2.7754
+  type: 'test'
+  ...
+# Subtest: explicit lifetime-parent schema binds through complete intervals without inventing a property
+ok 202 - explicit lifetime-parent schema binds through complete intervals without inventing a property
+  ---
+  duration_ms: 3.3835
+  type: 'test'
+  ...
+# Subtest: a declared parent birth cannot contradict the retained parent epoch
+ok 203 - a declared parent birth cannot contradict the retained parent epoch
+  ---
+  duration_ms: 5.1176
+  type: 'test'
+  ...
+# Subtest: raw accounting diagnostics are retained rather than overwritten by the proof
+ok 204 - raw accounting diagnostics are retained rather than overwritten by the proof
+  ---
+  duration_ms: 2.8393
+  type: 'test'
+  ...
+# DESCENDANT_SIDECAR_BYTES=1723777
+# WIDE_DESCENDANT_SIDECAR_BYTES=2761921
+# Subtest: full held preparation and PostgreSQL backend tree seals, passes runtime/cell validation and deduplicates exact source recipes
+ok 205 - full held preparation and PostgreSQL backend tree seals, passes runtime/cell validation and deduplicates exact source recipes
+  ---
+  duration_ms: 4300.8821
+  type: 'test'
+  ...
+# Subtest: refuses capture-invalid descendant proof, retains evidence and releases owned handles
+ok 206 - refuses capture-invalid descendant proof, retains evidence and releases owned handles
+  ---
+  duration_ms: 2071.0702
+  type: 'test'
+  ...
+# Subtest: refuses missing descendant proof, retains evidence and releases owned handles
+ok 207 - refuses missing descendant proof, retains evidence and releases owned handles
+  ---
+  duration_ms: 1485.6346
+  type: 'test'
+  ...
+# Subtest: refuses unheld descendant proof, retains evidence and releases owned handles
+ok 208 - refuses unheld descendant proof, retains evidence and releases owned handles
+  ---
+  duration_ms: 1273.4989
+  type: 'test'
+  ...
+# Subtest: refuses membership descendant proof, retains evidence and releases owned handles
+ok 209 - refuses membership descendant proof, retains evidence and releases owned handles
+  ---
+  duration_ms: 1304.8897
+  type: 'test'
+  ...
+# Subtest: refuses late-check descendant proof, retains evidence and releases owned handles
+ok 210 - refuses late-check descendant proof, retains evidence and releases owned handles
+  ---
+  duration_ms: 1303.4066
+  type: 'test'
+  ...
+# Subtest: refuses parent descendant proof, retains evidence and releases owned handles
+ok 211 - refuses parent descendant proof, retains evidence and releases owned handles
+  ---
+  duration_ms: 1269.0258
+  type: 'test'
+  ...
+# Subtest: refuses command descendant proof, retains evidence and releases owned handles
+ok 212 - refuses command descendant proof, retains evidence and releases owned handles
+  ---
+  duration_ms: 1285.0252
+  type: 'test'
+  ...
+# Subtest: refuses history descendant proof, retains evidence and releases owned handles
+ok 213 - refuses history descendant proof, retains evidence and releases owned handles
+  ---
+  duration_ms: 1259.0792
+  type: 'test'
+  ...
+# Subtest: deduplicated recipes retain exact bytes and reject corruption and expansion bombs
+ok 214 - deduplicated recipes retain exact bytes and reject corruption and expansion bombs
+  ---
+  duration_ms: 4.3831
+  type: 'test'
+  ...
+# Subtest: new native capture source prearms empty Jobs, retains handles, refuses missing totals and avoids PID-only identity
+ok 215 - new native capture source prearms empty Jobs, retains handles, refuses missing totals and avoids PID-only identity
+  ---
+  duration_ms: 2.4227
+  type: 'test'
+  ...
+# Subtest: paginated held backend tree plus nine DLLs per root preserves all evidence under 16 MiB
+ok 216 - paginated held backend tree plus nine DLLs per root preserves all evidence under 16 MiB
+  ---
+  duration_ms: 2641.7456
+  type: 'test'
+  ...
+# Subtest: private combined result still requires complete cleanup and exact context after deduplication
+ok 217 - private combined result still requires complete cleanup and exact context after deduplication
+  ---
+  duration_ms: 1385.686
+  type: 'test'
+  ...
+# Subtest: actual V7 campaign rejects invalid held evidence, saves readable deduplicated sidecar and refuses retry
+ok 218 - actual V7 campaign rejects invalid held evidence, saves readable deduplicated sidecar and refuses retry
+  ---
+  duration_ms: 2024.4289
+  type: 'test'
+  ...
+# Subtest: D3a decoder refuses the same >16 MiB unique content that the encoder refuses
+ok 219 - D3a decoder refuses the same >16 MiB unique content that the encoder refuses
+  ---
+  duration_ms: 264.8508
+  type: 'test'
+  ...
+# Subtest: D3b decoder rejects a 15000-deep forged DAG before JSON.stringify can overflow
+ok 220 - D3b decoder rejects a 15000-deep forged DAG before JSON.stringify can overflow
+  ---
+  duration_ms: 68.9501
+  type: 'test'
+  ...
+# Subtest: D4a getters and proxies are rejected without executing input code
+ok 221 - D4a getters and proxies are rejected without executing input code
+  ---
+  duration_ms: 0.7437
+  type: 'test'
+  ...
+# Subtest: D4b orphan nodes and extra or non-object envelope fields are refused
+ok 222 - D4b orphan nodes and extra or non-object envelope fields are refused
+  ---
+  duration_ms: 6.0795
+  type: 'test'
+  ...
+# Subtest: D1 exact three-source native closure accepts V8 and refuses stale, missing and mismatched pins
+ok 223 - D1 exact three-source native closure accepts V8 and refuses stale, missing and mismatched pins
+  ---
+  duration_ms: 1.8989
+  type: 'test'
+  ...
+# Subtest: D2 native TEXT contract propagates one cleanup cutoff, posts wake and never waits for missing counts
+ok 224 - D2 native TEXT contract propagates one cleanup cutoff, posts wake and never waits for missing counts
+  ---
+  duration_ms: 0.5477
+  type: 'test'
+  ...
+# Subtest: D5 finite common RPC budget reserves cleanup requests at both admission boundaries
+ok 225 - D5 finite common RPC budget reserves cleanup requests at both admission boundaries
+  ---
+  duration_ms: 0.3621
+  type: 'test'
+  ...
+# Subtest: D5 actual in-memory pipe supports more than 1024 bounded RPCs and retains cleanup
+ok 226 - D5 actual in-memory pipe supports more than 1024 bounded RPCs and retains cleanup
+  ---
+  duration_ms: 65.066
+  type: 'test'
+  ...
+# Subtest: D3 malformed nested row data is rejected before recursive serialization
+ok 227 - D3 malformed nested row data is rejected before recursive serialization
+  ---
+  duration_ms: 1.8004
+  type: 'test'
+  ...
+# Subtest: D4 source recipe verification cannot execute getters on an unverified value
+ok 228 - D4 source recipe verification cannot execute getters on an unverified value
+  ---
+  duration_ms: 0.4915
+  type: 'test'
+  ...
+# DESCENDANT_SIDECAR_BYTES=1723773
+# WIDE_DESCENDANT_SIDECAR_BYTES=2761969
+# Subtest: full held preparation and PostgreSQL backend tree seals, passes runtime/cell validation and deduplicates exact source recipes
+ok 229 - full held preparation and PostgreSQL backend tree seals, passes runtime/cell validation and deduplicates exact source recipes
+  ---
+  duration_ms: 3500.3332
+  type: 'test'
+  ...
+# Subtest: refuses missing descendant proof, retains evidence and releases owned handles
+ok 230 - refuses missing descendant proof, retains evidence and releases owned handles
+  ---
+  duration_ms: 1821.0732
+  type: 'test'
+  ...
+# Subtest: refuses unheld descendant proof, retains evidence and releases owned handles
+ok 231 - refuses unheld descendant proof, retains evidence and releases owned handles
+  ---
+  duration_ms: 1511.848
+  type: 'test'
+  ...
+# Subtest: refuses membership descendant proof, retains evidence and releases owned handles
+ok 232 - refuses membership descendant proof, retains evidence and releases owned handles
+  ---
+  duration_ms: 1046.3836
+  type: 'test'
+  ...
+# Subtest: refuses late-check descendant proof, retains evidence and releases owned handles
+ok 233 - refuses late-check descendant proof, retains evidence and releases owned handles
+  ---
+  duration_ms: 1041.6508
+  type: 'test'
+  ...
+# Subtest: refuses parent descendant proof, retains evidence and releases owned handles
+ok 234 - refuses parent descendant proof, retains evidence and releases owned handles
+  ---
+  duration_ms: 1038.6059
+  type: 'test'
+  ...
+# Subtest: refuses command descendant proof, retains evidence and releases owned handles
+ok 235 - refuses command descendant proof, retains evidence and releases owned handles
+  ---
+  duration_ms: 1113.3219
+  type: 'test'
+  ...
+# Subtest: refuses history descendant proof, retains evidence and releases owned handles
+ok 236 - refuses history descendant proof, retains evidence and releases owned handles
+  ---
+  duration_ms: 1109.6831
+  type: 'test'
+  ...
+# Subtest: deduplicated recipes retain exact bytes and reject corruption and expansion bombs
+ok 237 - deduplicated recipes retain exact bytes and reject corruption and expansion bombs
+  ---
+  duration_ms: 3.7051
+  type: 'test'
+  ...
+# Subtest: new native capture source prearms empty Jobs, retains handles, refuses missing totals and avoids PID-only identity
+ok 238 - new native capture source prearms empty Jobs, retains handles, refuses missing totals and avoids PID-only identity
+  ---
+  duration_ms: 5.37
+  type: 'test'
+  ...
+# Subtest: paginated held backend tree plus nine DLLs per root preserves all evidence under 16 MiB
+ok 239 - paginated held backend tree plus nine DLLs per root preserves all evidence under 16 MiB
+  ---
+  duration_ms: 2035.564
+  type: 'test'
+  ...
+# Subtest: private combined result still requires complete cleanup and exact context after deduplication
+ok 240 - private combined result still requires complete cleanup and exact context after deduplication
+  ---
+  duration_ms: 1172.3439
+  type: 'test'
+  ...
+# Subtest: actual V7 campaign rejects invalid held evidence, saves readable deduplicated sidecar and refuses retry
+ok 241 - actual V7 campaign rejects invalid held evidence, saves readable deduplicated sidecar and refuses retry
+  ---
+  duration_ms: 1830.0245
+  type: 'test'
+  ...
+# Subtest: exact package verifies only as blocked and inactive
+ok 242 - exact package verifies only as blocked and inactive
+  ---
+  duration_ms: 888.7957
+  type: 'test'
+  ...
+# Subtest: rejects authority change executable
+ok 243 - rejects authority change executable
+  ---
+  duration_ms: 1.9823
+  type: 'test'
+  ...
+# Subtest: rejects authority change activationAllowed
+ok 244 - rejects authority change activationAllowed
+  ---
+  duration_ms: 0.8144
+  type: 'test'
+  ...
+# Subtest: rejects authority change compilationAuthorized
+ok 245 - rejects authority change compilationAuthorized
+  ---
+  duration_ms: 0.8417
+  type: 'test'
+  ...
+# Subtest: rejects authority change nativeExecutionAuthorized
+ok 246 - rejects authority change nativeExecutionAuthorized
+  ---
+  duration_ms: 0.9851
+  type: 'test'
+  ...
+# Subtest: rejects authority change fittingAuthorized
+ok 247 - rejects authority change fittingAuthorized
+  ---
+  duration_ms: 0.8553
+  type: 'test'
+  ...
+# Subtest: rejects authority change attemptsAuthorized
+ok 248 - rejects authority change attemptsAuthorized
+  ---
+  duration_ms: 0.8283
+  type: 'test'
+  ...
+# Subtest: rejects authority change automaticRetry
+ok 249 - rejects authority change automaticRetry
+  ---
+  duration_ms: 0.8108
+  type: 'test'
+  ...
+# Subtest: rejects authority change physicalQualificationAccepted
+ok 250 - rejects authority change physicalQualificationAccepted
+  ---
+  duration_ms: 1.0535
+  type: 'test'
+  ...
+# Subtest: rejects authority change stage8Complete
+ok 251 - rejects authority change stage8Complete
+  ---
+  duration_ms: 1.1986
+  type: 'test'
+  ...
+# Subtest: rejects relaxed resource gates
+ok 252 - rejects relaxed resource gates
+  ---
+  duration_ms: 596.6917
+  type: 'test'
+  ...
+# Subtest: rejects altered source bytes
+ok 253 - rejects altered source bytes
+  ---
+  duration_ms: 1.0886
+  type: 'test'
+  ...
+# Subtest: rejects unknown method pin
+ok 254 - rejects unknown method pin
+  ---
+  duration_ms: 0.8748
+  type: 'test'
+  ...
+# Subtest: rejects missing readiness blocker
+ok 255 - rejects missing readiness blocker
+  ---
+  duration_ms: 0.7513
+  type: 'test'
+  ...
+# Subtest: rejects executable build target
+ok 256 - rejects executable build target
+  ---
+  duration_ms: 511.8552
+  type: 'test'
+  ...
+# Subtest: rejects stale exposure stability
+ok 257 - rejects stale exposure stability
+  ---
+  duration_ms: 510.8701
+  type: 'test'
+  ...
+# Subtest: rejects optimistic compatibility claim
+ok 258 - rejects optimistic compatibility claim
+  ---
+  duration_ms: 679.5948
+  type: 'test'
+  ...
+# Subtest: rejects activation namespace
+ok 259 - rejects activation namespace
+  ---
+  duration_ms: 785.877
+  type: 'test'
+  ...
+# Subtest: rejects protected environment path before any file read
+ok 260 - rejects protected environment path before any file read
+  ---
+  duration_ms: 1.2189
+  type: 'test'
+  ...
+# Subtest: rejects tampered packet bytes
+ok 261 - rejects tampered packet bytes
+  ---
+  duration_ms: 0.3494
+  type: 'test'
+  ...
+# Subtest: V2 bind sends exact policy and revision and rejects copied/foreign binding
+ok 262 - V2 bind sends exact policy and revision and rejects copied/foreign binding
+  ---
+  duration_ms: 28.8558
+  type: 'test'
+  ...
+# Subtest: native factory refuses forged authority before launching anything
+ok 263 - native factory refuses forged authority before launching anything
+  ---
+  duration_ms: 1.1253
+  type: 'test'
+  ...
+# Subtest: lifecycle refuses a public fake pipe before constructing capture
+ok 264 - lifecycle refuses a public fake pipe before constructing capture
+  ---
+  duration_ms: 6.1851
+  type: 'test'
+  ...
+# Subtest: end-to-end injected TDH/provider/Job proof, with evidence before release and incomplete physical status
+ok 265 - end-to-end injected TDH/provider/Job proof, with evidence before release and incomplete physical status
+  ---
+  duration_ms: 23.1878
+  type: 'test'
+  ...
+# Subtest: live root exit comes from TDH rather than poll observation time
+ok 266 - live root exit comes from TDH rather than poll observation time
+  ---
+  duration_ms: 10.9003
+  type: 'test'
+  ...
+# Subtest: finalize fences synchronously and preserves the original cutoff and promise
+ok 267 - finalize fences synchronously and preserves the original cutoff and promise
+  ---
+  duration_ms: 19.4391
+  type: 'test'
+  ...
+# Subtest: terminate failure still attempts every owned release and host close
+ok 268 - terminate failure still attempts every owned release and host close
+  ---
+  duration_ms: 8.5603
+  type: 'test'
+  ...
+# Subtest: job-evidence failure still attempts every owned release and host close
+ok 269 - job-evidence failure still attempts every owned release and host close
+  ---
+  duration_ms: 8.1915
+  type: 'test'
+  ...
+# Subtest: bootstrap-evidence failure still attempts every owned release and host close
+ok 270 - bootstrap-evidence failure still attempts every owned release and host close
+  ---
+  duration_ms: 9.3502
+  type: 'test'
+  ...
+# Subtest: release failure still attempts every owned release and host close
+ok 271 - release failure still attempts every owned release and host close
+  ---
+  duration_ms: 7.8501
+  type: 'test'
+  ...
+# Subtest: raw accounting substitution cannot be sealed even with a matching graph-shaped proof
+ok 272 - raw accounting substitution cannot be sealed even with a matching graph-shaped proof
+  ---
+  duration_ms: 9.0836
+  type: 'test'
+  ...
+# Subtest: actual bootstrap Job setup after broker birth remains refused, never backdated
+ok 273 - actual bootstrap Job setup after broker birth remains refused, never backdated
+  ---
+  duration_ms: 11.0195
+  type: 'test'
+  ...
+# Subtest: refused TDH evidence latches faults but does not skip owned cleanup
+ok 274 - refused TDH evidence latches faults but does not skip owned cleanup
+  ---
+  duration_ms: 6.2179
+  type: 'test'
+  ...
+# Subtest: final accounting and release cannot bypass lifecycle ownership
+ok 275 - final accounting and release cannot bypass lifecycle ownership
+  ---
+  duration_ms: 7.4013
+  type: 'test'
+  ...
+# Subtest: raw sidecars and snapshots are defensive copies
+ok 276 - raw sidecars and snapshots are defensive copies
+  ---
+  duration_ms: 8.2539
+  type: 'test'
+  ...
+# Subtest: native TEXT guards: real Job queries, one set and actual observed timestamps
+ok 277 - native TEXT guards: real Job queries, one set and actual observed timestamps
+  ---
+  duration_ms: 4.1302
+  type: 'test'
+  ...
+# Subtest: native TEXT guards: TDH callback copies raw properties with bounded frames and sticky faults
+ok 278 - native TEXT guards: TDH callback copies raw properties with bounded frames and sticky faults
+  ---
+  duration_ms: 2.2338
+  type: 'test'
+  ...
+# Subtest: native TEXT guards: V3 host/kernel integrate emitter before child creation; shutdown retains deadline
+ok 279 - native TEXT guards: V3 host/kernel integrate emitter before child creation; shutdown retains deadline
+  ---
+  duration_ms: 5.0099
+  type: 'test'
+  ...
+# Subtest: create timeout cannot skip host closure or reopen a fenced lifecycle
+ok 280 - create timeout cannot skip host closure or reopen a fenced lifecycle
+  ---
+  duration_ms: 4.9654
+  type: 'test'
+  ...
+# Subtest: a wrong TDH parent before held create reply refuses resume and still cleans up
+ok 281 - a wrong TDH parent before held create reply refuses resume and still cleans up
+  ---
+  duration_ms: 5.761
+  type: 'test'
+  ...
+# Subtest: native TEXT observer callback is actually wired to TDH emitter and seals faults/bytes
+ok 282 - native TEXT observer callback is actually wired to TDH emitter and seals faults/bytes
+  ---
+  duration_ms: 2.255
+  type: 'test'
+  ...
+# Subtest: raw accounting cannot be replaced by internally consistent fabricated graph totals
+ok 283 - raw accounting cannot be replaced by internally consistent fabricated graph totals
+  ---
+  duration_ms: 9.2977
+  type: 'test'
+  ...
+# Subtest: outer Job raw evidence cannot be overwritten by clean proof metadata
+ok 284 - outer Job raw evidence cannot be overwritten by clean proof metadata
+  ---
+  duration_ms: 7.4511
+  type: 'test'
+  ...
+# Subtest: fence reply and final bootstrap evidence must agree exactly
+ok 285 - fence reply and final bootstrap evidence must agree exactly
+  ---
+  duration_ms: 8.6986
+  type: 'test'
+  ...
+# Subtest: genuine policy for another private plan cannot bind despite identical plan bytes
+ok 286 - genuine policy for another private plan cannot bind despite identical plan bytes
+  ---
+  duration_ms: 5.4079
+  type: 'test'
+  ...
+# Subtest: valid new launch is blocked after finalization is reserved
+ok 287 - valid new launch is blocked after finalization is reserved
+  ---
+  duration_ms: 3.8963
+  type: 'test'
+  ...
+# Subtest: arm, owned scope, held identity and pending bind precede exactly one resume
+ok 288 - arm, owned scope, held identity and pending bind precede exactly one resume
+  ---
+  duration_ms: 29.8474
+  type: 'test'
+  ...
+# Subtest: short-lived exit uses native resume commit instead of delayed arrival time
+ok 289 - short-lived exit uses native resume commit instead of delayed arrival time
+  ---
+  duration_ms: 3.5057
+  type: 'test'
+  ...
+# Subtest: foreign held identity invalidates and closes owned scope
+ok 290 - foreign held identity invalidates and closes owned scope
+  ---
+  duration_ms: 2.6453
+  type: 'test'
+  ...
+# Subtest: foreign observer binding invalidates and closes owned scope
+ok 291 - foreign observer binding invalidates and closes owned scope
+  ---
+  duration_ms: 3.0063
+  type: 'test'
+  ...
+# Subtest: missing atomic containment invalidates and closes owned scope
+ok 292 - missing atomic containment invalidates and closes owned scope
+  ---
+  duration_ms: 1.6155
+  type: 'test'
+  ...
+# Subtest: unexpected suspend count invalidates and closes owned scope
+ok 293 - unexpected suspend count invalidates and closes owned scope
+  ---
+  duration_ms: 2.7756
+  type: 'test'
+  ...
+# Subtest: nonzero exit invalidates and closes owned scope
+ok 294 - nonzero exit invalidates and closes owned scope
+  ---
+  duration_ms: 1.6908
+  type: 'test'
+  ...
+# Subtest: close during observer bind fences resume and retains one cleanup cutoff
+ok 295 - close during observer bind fences resume and retains one cleanup cutoff
+  ---
+  duration_ms: 1.8259
+  type: 'test'
+  ...
+# Subtest: creation timeout retains owned lease, closes it, and never resumes late response
+ok 296 - creation timeout retains owned lease, closes it, and never resumes late response
+  ---
+  duration_ms: 1.493
+  type: 'test'
+  ...
+# Subtest: all Job termination requests start even if the first fails; all scopes close
+ok 297 - all Job termination requests start even if the first fails; all scopes close
+  ---
+  duration_ms: 4.5295
+  type: 'test'
+  ...
+# Subtest: cleanup refuses active processes
+ok 298 - cleanup refuses active processes
+  ---
+  duration_ms: 5.1338
+  type: 'test'
+  ...
+# Subtest: cleanup refuses limit violation
+ok 299 - cleanup refuses limit violation
+  ---
+  duration_ms: 1.6678
+  type: 'test'
+  ...
+# Subtest: cleanup refuses missing handle close
+ok 300 - cleanup refuses missing handle close
+  ---
+  duration_ms: 3.022
+  type: 'test'
+  ...
+# Subtest: engineering driver cannot imply native authority or launch emergency before its protocol
+ok 301 - engineering driver cannot imply native authority or launch emergency before its protocol
+  ---
+  duration_ms: 1.9798
+  type: 'test'
+  ...
+# Subtest: native source guard: creation-time Job list and suspended/no-inherit path, no fallback
+ok 302 - native source guard: creation-time Job list and suspended/no-inherit path, no fallback
+  ---
+  duration_ms: 0.7066
+  type: 'test'
+  ...
+# Subtest: native source guard: handles owned before create branch; held birth, single resume and fixed cutoff
+ok 303 - native source guard: handles owned before create branch; held birth, single resume and fixed cutoff
+  ---
+  duration_ms: 2.0794
+  type: 'test'
+  ...
+# Subtest: close during arm prevents creation even when arm later acknowledges
+ok 304 - close during arm prevents creation even when arm later acknowledges
+  ---
+  duration_ms: 0.9066
+  type: 'test'
+  ...
+# Subtest: native commit timestamp beyond the observation is refused
+ok 305 - native commit timestamp beyond the observation is refused
+  ---
+  duration_ms: 2.4924
+  type: 'test'
+  ...
+# Subtest: observer cannot turn readiness into complete evidence
+ok 306 - observer cannot turn readiness into complete evidence
+  ---
+  duration_ms: 0.8282
+  type: 'test'
+  ...
+# Subtest: concurrent close callers join one promise and cannot reset the cutoff
+ok 307 - concurrent close callers join one promise and cannot reset the cutoff
+  ---
+  duration_ms: 1.5475
+  type: 'test'
+  ...
+# Subtest: typed observer configures exact catalog before broker binding, retaining unbound bytes
+ok 308 - typed observer configures exact catalog before broker binding, retaining unbound bytes
+  ---
+  duration_ms: 32.4606
+  type: 'test'
+  ...
+# Subtest: full injected observer/provider bridge derives admission prefix and seals final accounting
+ok 309 - full injected observer/provider bridge derives admission prefix and seals final accounting
+  ---
+  duration_ms: 40.2177
+  type: 'test'
+  ...
+# Subtest: private observer cannot be forged or used as native authority from test injection
+ok 310 - private observer cannot be forged or used as native authority from test injection
+  ---
+  duration_ms: 16.1673
+  type: 'test'
+  ...
+# Subtest: open refuses foreign scope
+ok 311 - open refuses foreign scope
+  ---
+  duration_ms: 6.21
+  type: 'test'
+  ...
+# Subtest: open refuses foreign nonce
+ok 312 - open refuses foreign nonce
+  ---
+  duration_ms: 5.8808
+  type: 'test'
+  ...
+# Subtest: open refuses wrong owner
+ok 313 - open refuses wrong owner
+  ---
+  duration_ms: 12.3543
+  type: 'test'
+  ...
+# Subtest: open refuses wrong observer Job
+ok 314 - open refuses wrong observer Job
+  ---
+  duration_ms: 12.429
+  type: 'test'
+  ...
+# Subtest: drain rejects out-of-order fragment without leaving an unresolved request
+ok 315 - drain rejects out-of-order fragment without leaving an unresolved request
+  ---
+  duration_ms: 19.7546
+  type: 'test'
+  ...
+# Subtest: drain rejects noncanonical base64 without leaving an unresolved request
+ok 316 - drain rejects noncanonical base64 without leaving an unresolved request
+  ---
+  duration_ms: 16.8155
+  type: 'test'
+  ...
+# Subtest: drain rejects bad drain count without leaving an unresolved request
+ok 317 - drain rejects bad drain count without leaving an unresolved request
+  ---
+  duration_ms: 96.8481
+  type: 'test'
+  ...
+# Subtest: drain rejects pending source fault without leaving an unresolved request
+ok 318 - drain rejects pending source fault without leaving an unresolved request
+  ---
+  duration_ms: 10.766
+  type: 'test'
+  ...
+# Subtest: duplicate fragment cannot masquerade as the next frame
+ok 319 - duplicate fragment cannot masquerade as the next frame
+  ---
+  duration_ms: 44.4227
+  type: 'test'
+  ...
+# Subtest: seal refuses wrong digest
+ok 320 - seal refuses wrong digest
+  ---
+  duration_ms: 9.6562
+  type: 'test'
+  ...
+# Subtest: seal refuses lost events
+ok 321 - seal refuses lost events
+  ---
+  duration_ms: 8.7933
+  type: 'test'
+  ...
+# Subtest: seal refuses pending consumer
+ok 322 - seal refuses pending consumer
+  ---
+  duration_ms: 13.8663
+  type: 'test'
+  ...
+# Subtest: seal refuses incomplete source
+ok 323 - seal refuses incomplete source
+  ---
+  duration_ms: 17.7822
+  type: 'test'
+  ...
+# Subtest: seal refuses wrong frame count
+ok 324 - seal refuses wrong frame count
+  ---
+  duration_ms: 24.9213
+  type: 'test'
+  ...
+# Subtest: nonzero process exit cannot qualify a complete source reply
+ok 325 - nonzero process exit cannot qualify a complete source reply
+  ---
+  duration_ms: 15.4814
+  type: 'test'
+  ...
+# Subtest: original close cutoff and promise cannot be reset
+ok 326 - original close cutoff and promise cannot be reset
+  ---
+  duration_ms: 20.4811
+  type: 'test'
+  ...
+# Subtest: RPC timeout latches failure and still closes owned streams
+ok 327 - RPC timeout latches failure and still closes owned streams
+  ---
+  duration_ms: 6.704
+  type: 'test'
+  ...
+# Subtest: bridge always closes trace after control failure
+ok 328 - bridge always closes trace after control failure
+  ---
+  duration_ms: 14.3469
+  type: 'test'
+  ...
+# Subtest: wrong broker exit time is rejected rather than replaced by a chosen result
+ok 329 - wrong broker exit time is rejected rather than replaced by a chosen result
+  ---
+  duration_ms: 37.3872
+  type: 'test'
+  ...
+# Subtest: raw wire/frame snapshots are independent copies
+ok 330 - raw wire/frame snapshots are independent copies
+  ---
+  duration_ms: 14.6474
+  type: 'test'
+  ...
+# Subtest: native TEXT: observer owns one process Job, held parent and bounded RPC shutdown
+ok 331 - native TEXT: observer owns one process Job, held parent and bounded RPC shutdown
+  ---
+  duration_ms: 2.3825
+  type: 'test'
+  ...
+# Subtest: native TEXT: capture remains catalog-bound before future broker/policy binding
+ok 332 - native TEXT: capture remains catalog-bound before future broker/policy binding
+  ---
+  duration_ms: 0.9783
+  type: 'test'
+  ...
+# Subtest: native TEXT: observer V4 exposes callback drain/bind without blocking writes in callbacks
+ok 333 - native TEXT: observer V4 exposes callback drain/bind without blocking writes in callbacks
+  ---
+  duration_ms: 1.0811
+  type: 'test'
+  ...
+# Subtest: live exit pumping joins held exit with independently delivered TDH exit
+ok 334 - live exit pumping joins held exit with independently delivered TDH exit
+  ---
+  duration_ms: 36.4255
+  type: 'test'
+  ...
+# Subtest: native TEXT: failed RPC retains active deadline through failure cleanup
+ok 335 - native TEXT: failed RPC retains active deadline through failure cleanup
+  ---
+  duration_ms: 1.3297
+  type: 'test'
+  ...
+# Subtest: malformed raw properties queued before binding cannot later produce a clean prefix
+ok 336 - malformed raw properties queued before binding cannot later produce a clean prefix
+  ---
+  duration_ms: 8.5984
+  type: 'test'
+  ...
+# Subtest: failed bridge policy bind closes both control and observer at the original deadline
+ok 337 - failed bridge policy bind closes both control and observer at the original deadline
+  ---
+  duration_ms: 13.4376
+  type: 'test'
+  ...
+# Subtest: child exactly at first-snapshot boundary is included rather than omitted or rejected
+ok 338 - child exactly at first-snapshot boundary is included rather than omitted or rejected
+  ---
+  duration_ms: 29.0397
+  type: 'test'
+  ...
+# Subtest: child before the first-snapshot boundary is refused
+ok 339 - child before the first-snapshot boundary is refused
+  ---
+  duration_ms: 15.0271
+  type: 'test'
+  ...
+# Subtest: foreign catalog frame is rejected before it can join a policy
+ok 340 - foreign catalog frame is rejected before it can join a policy
+  ---
+  duration_ms: 10.4303
+  type: 'test'
+  ...
+# Subtest: broker start must match the exact prearmed native path
+ok 341 - broker start must match the exact prearmed native path
+  ---
+  duration_ms: 11.6083
+  type: 'test'
+  ...
+# Subtest: prefix projection itself refuses an early child before calling the cap validator
+ok 342 - prefix projection itself refuses an early child before calling the cap validator
+  ---
+  duration_ms: 9.3029
+  type: 'test'
+  ...
+# Subtest: parent identity retains held birth and requires a scoped nonce
+ok 343 - parent identity retains held birth and requires a scoped nonce
+  ---
+  duration_ms: 6.9681
+  type: 'test'
+  ...
+# Subtest: missing broker birth remains unqualified even with a complete source reply
+ok 344 - missing broker birth remains unqualified even with a complete source reply
+  ---
+  duration_ms: 19.3233
+  type: 'test'
+  ...
+# Subtest: two-phase hello/clock then exact broker plan binding precedes create
+ok 345 - two-phase hello/clock then exact broker plan binding precedes create
+  ---
+  duration_ms: 17.4791
+  type: 'test'
+  ...
+# Subtest: pipe refuses foreign context
+ok 346 - pipe refuses foreign context
+  ---
+  duration_ms: 2.3775
+  type: 'test'
+  ...
+# Subtest: pipe refuses wrong nonce
+ok 347 - pipe refuses wrong nonce
+  ---
+  duration_ms: 1.6573
+  type: 'test'
+  ...
+# Subtest: pipe refuses wrong host birth owner
+ok 348 - pipe refuses wrong host birth owner
+  ---
+  duration_ms: 2.4457
+  type: 'test'
+  ...
+# Subtest: pipe refuses wrong executable pin
+ok 349 - pipe refuses wrong executable pin
+  ---
+  duration_ms: 1.1248
+  type: 'test'
+  ...
+# Subtest: plan must bind actual held broker, not a substituted PID
+ok 350 - plan must bind actual held broker, not a substituted PID
+  ---
+  duration_ms: 2.8212
+  type: 'test'
+  ...
+# Subtest: duplicate response cannot be reused as another operation
+ok 351 - duplicate response cannot be reused as another operation
+  ---
+  duration_ms: 2.195
+  type: 'test'
+  ...
+# Subtest: bounded frames and invalid canonical JSON refuse before reply dispatch
+ok 352 - bounded frames and invalid canonical JSON refuse before reply dispatch
+  ---
+  duration_ms: 1.7277
+  type: 'test'
+  ...
+# Subtest: close cutoff cannot be extended
+ok 353 - close cutoff cannot be extended
+  ---
+  duration_ms: 3.4158
+  type: 'test'
+  ...
+# Subtest: forged authority is refused before native launch
+ok 354 - forged authority is refused before native launch
+  ---
+  duration_ms: 1.1865
+  type: 'test'
+  ...
+# Subtest: process envelopes preserve out-of-order delivery and distinguish thread IDs
+ok 355 - process envelopes preserve out-of-order delivery and distinguish thread IDs
+  ---
+  duration_ms: 2.2664
+  type: 'test'
+  ...
+# Subtest: decoder rejects schema drift and preserves refused bytes
+ok 356 - decoder rejects schema drift and preserves refused bytes
+  ---
+  duration_ms: 1.004
+  type: 'test'
+  ...
+# Subtest: decoder rejects numeric QPC and preserves refused bytes
+ok 357 - decoder rejects numeric QPC and preserves refused bytes
+  ---
+  duration_ms: 0.8951
+  type: 'test'
+  ...
+# Subtest: decoder rejects replayed sequence and preserves refused bytes
+ok 358 - decoder rejects replayed sequence and preserves refused bytes
+  ---
+  duration_ms: 1.1033
+  type: 'test'
+  ...
+# Subtest: decoder rejects PID-only identity and preserves refused bytes
+ok 359 - decoder rejects PID-only identity and preserves refused bytes
+  ---
+  duration_ms: 1.1643
+  type: 'test'
+  ...
+# Subtest: duplicate lifetime cannot replace its earlier exit timestamp
+ok 360 - duplicate lifetime cannot replace its earlier exit timestamp
+  ---
+  duration_ms: 1.3088
+  type: 'test'
+  ...
+# Subtest: provider joins held exit to independent native event, never to poll arrival time
+ok 361 - provider joins held exit to independent native event, never to poll arrival time
+  ---
+  duration_ms: 3.8156
+  type: 'test'
+  ...
+# Subtest: held exit alone remains pending without native history
+ok 362 - held exit alone remains pending without native history
+  ---
+  duration_ms: 3.756
+  type: 'test'
+  ...
+# Subtest: accounting never fabricates zero limit violations
+ok 363 - accounting never fabricates zero limit violations
+  ---
+  duration_ms: 3.8187
+  type: 'test'
+  ...
+# Subtest: native host source guards: private pipes, real parent birth, watchdog, no child before bind
+ok 364 - native host source guards: private pipes, real parent birth, watchdog, no child before bind
+  ---
+  duration_ms: 0.3578
+  type: 'test'
+  ...
+# Subtest: bootstrap timeout is sticky and cannot restart the host
+ok 365 - bootstrap timeout is sticky and cannot restart the host
+  ---
+  duration_ms: 0.6424
+  type: 'test'
+  ...
+# Subtest: a pending bind reserves its slot and cannot be replayed
+ok 366 - a pending bind reserves its slot and cannot be replayed
+  ---
+  duration_ms: 1.5055
+  type: 'test'
+  ...
+# Subtest: late replies reject the original request rather than leaving a promise detached
+ok 367 - late replies reject the original request rather than leaving a promise detached
+  ---
+  duration_ms: 2.0194
+  type: 'test'
+  ...
+# Subtest: native profile configuration is byte-pinned before host bind
+ok 368 - native profile configuration is byte-pinned before host bind
+  ---
+  duration_ms: 1.2386
+  type: 'test'
+  ...
+# Subtest: mandatory acquisition seal is joined to the actual full coordinator/cell result and exact source bytes
+ok 369 - mandatory acquisition seal is joined to the actual full coordinator/cell result and exact source bytes
+  ---
+  duration_ms: 1994.3671
+  type: 'test'
+  ...
+# Subtest: R3 count: contradictory retained native Job evidence rejects actual result after cleanup
+ok 370 - R3 count: contradictory retained native Job evidence rejects actual result after cleanup
+  ---
+  duration_ms: 1384.4522
+  type: 'test'
+  ...
+# Subtest: R3 cap: contradictory retained native Job evidence rejects actual result after cleanup
+ok 371 - R3 cap: contradictory retained native Job evidence rejects actual result after cleanup
+  ---
+  duration_ms: 1126.7629
+  type: 'test'
+  ...
+# Subtest: missing/cross-cell/changed/copy-only acquisition results are not accepted
+ok 372 - missing/cross-cell/changed/copy-only acquisition results are not accepted
+  ---
+  duration_ms: 1082.618
+  type: 'test'
+  ...
+# Subtest: missing/lost/unjoined acquisition evidence missing-job remains invalid and retains failed bytes
+ok 373 - missing/lost/unjoined acquisition evidence missing-job remains invalid and retains failed bytes
+  ---
+  duration_ms: 725.1163
+  type: 'test'
+  ...
+# Subtest: missing/lost/unjoined acquisition evidence loss remains invalid and retains failed bytes
+ok 374 - missing/lost/unjoined acquisition evidence loss remains invalid and retains failed bytes
+  ---
+  duration_ms: 507.3156
+  type: 'test'
+  ...
+# Subtest: missing/lost/unjoined acquisition evidence unknown-child remains invalid and retains failed bytes
+ok 375 - missing/lost/unjoined acquisition evidence unknown-child remains invalid and retains failed bytes
+  ---
+  duration_ms: 573.7045
+  type: 'test'
+  ...
+# Subtest: complete cleanup is mandatory; repeated close cannot reset the original cutoff
+ok 376 - complete cleanup is mandatory; repeated close cannot reset the original cutoff
+  ---
+  duration_ms: 587.4633
+  type: 'test'
+  ...
+# Subtest: actual campaign invokes the required verifier, retains failed sidecar and stops without retry
+ok 377 - actual campaign invokes the required verifier, retains failed sidecar and stops without retry
+  ---
+  duration_ms: 3240.7395
+  type: 'test'
+  ...
+# Subtest: parent hooks and ownership precede the candidate entry import
+ok 378 - parent hooks and ownership precede the candidate entry import
+  ---
+  duration_ms: 3.8167
+  type: 'test'
+  ...
+# Subtest: parent import cancellation does not publish a ready entry
+ok 379 - parent import cancellation does not publish a ready entry
+  ---
+  duration_ms: 1.1545
+  type: 'test'
+  ...
+# Subtest: parent teardown attempts all ports even when an observer close fails
+ok 380 - parent teardown attempts all ports even when an observer close fails
+  ---
+  duration_ms: 0.4268
+  type: 'test'
+  ...
+# Subtest: unobserved parent entry cannot complete bootstrap
+ok 381 - unobserved parent entry cannot complete bootstrap
+  ---
+  duration_ms: 0.7847
+  type: 'test'
+  ...
+# Subtest: owned worker activation carries its dedicated native-thread port
+ok 382 - owned worker activation carries its dedicated native-thread port
+  ---
+  duration_ms: 2.6198
+  type: 'test'
+  ...
+# Subtest: worker readiness cannot use a foreign nonce
+ok 383 - worker readiness cannot use a foreign nonce
+  ---
+  duration_ms: 0.8123
+  type: 'test'
+  ...
+# Subtest: startup cancellation terminates the worker instead of waiting for readiness
+ok 384 - startup cancellation terminates the worker instead of waiting for readiness
+  ---
+  duration_ms: 0.6245
+  type: 'test'
+  ...
+# Subtest: activation failure retains ownership and produces no unhandled readiness rejection
+ok 385 - activation failure retains ownership and produces no unhandled readiness rejection
+  ---
+  duration_ms: 0.6116
+  type: 'test'
+  ...
+# Subtest: worker port cleanup continues after a close fault
+ok 386 - worker port cleanup continues after a close fault
+  ---
+  duration_ms: 0.7014
+  type: 'test'
+  ...
+# Subtest: worker cleanup cutoff cannot be extended
+ok 387 - worker cleanup cutoff cannot be extended
+  ---
+  duration_ms: 1.0607
+  type: 'test'
+  ...
+# Subtest: worker bootstrap installs native server before entry boot and forwards only afterward
+ok 388 - worker bootstrap installs native server before entry boot and forwards only afterward
+  ---
+  duration_ms: 1967.2656
+  type: 'test'
+  ...
+# Subtest: worker bootstrap requires the additional native-thread port
+ok 389 - worker bootstrap requires the additional native-thread port
+  ---
+  duration_ms: 1724.3904
+  type: 'test'
+  ...
+# Subtest: failed worker entry import closes the installed native server
+ok 390 - failed worker entry import closes the installed native server
+  ---
+  duration_ms: 1435.4186
+  type: 'test'
+  ...
+# Subtest: failed driver activation closes both observer channels
+ok 391 - failed driver activation closes both observer channels
+  ---
+  duration_ms: 1077.6274
+  type: 'test'
+  ...
+# Subtest: campaign V3 rejects legacy success DTOs and saves their diagnostic sidecars
+ok 392 - campaign V3 rejects legacy success DTOs and saves their diagnostic sidecars
+  ---
+  duration_ms: 2609.9537
+  type: 'test'
+  ...
+# Subtest: prepare failure still reaches runtime closure and cached evidence saving
+ok 393 - prepare failure still reaches runtime closure and cached evidence saving
+  ---
+  duration_ms: 1489.1676
+  type: 'test'
+  ...
+# Subtest: invalid construction consumes one in-memory attempt and cannot retry or launch
+ok 394 - invalid construction consumes one in-memory attempt and cannot retry or launch
+  ---
+  duration_ms: 1035.0527
+  type: 'test'
+  ...
+# Subtest: session connects parent bootstrap and both worker probes to all six runtime images
+ok 395 - session connects parent bootstrap and both worker probes to all six runtime images
+  ---
+  duration_ms: 104.0635
+  type: 'test'
+  ...
+# Subtest: runtime plan is bound after the acquired control host identity is known
+ok 396 - runtime plan is bound after the acquired control host identity is known
+  ---
+  duration_ms: 28.4149
+  type: 'test'
+  ...
+# Subtest: readiness refuses a missing sampler without advertising runtime completeness
+ok 397 - readiness refuses a missing sampler without advertising runtime completeness
+  ---
+  duration_ms: 38.0196
+  type: 'test'
+  ...
+# Subtest: worker slot is reserved before start and cannot be replayed
+ok 398 - worker slot is reserved before start and cannot be replayed
+  ---
+  duration_ms: 67.0785
+  type: 'test'
+  ...
+# Subtest: failed worker startup still releases its owned handle and both native sources
+ok 399 - failed worker startup still releases its owned handle and both native sources
+  ---
+  duration_ms: 13.9983
+  type: 'test'
+  ...
+# Subtest: session teardown uses one immutable cutoff and closes every worker
+ok 400 - session teardown uses one immutable cutoff and closes every worker
+  ---
+  duration_ms: 38.7297
+  type: 'test'
+  ...
+# Subtest: test-only session cannot enter the genuine native path
+ok 401 - test-only session cannot enter the genuine native path
+  ---
+  duration_ms: 16.498
+  type: 'test'
+  ...
+# Subtest: capture is cached after cleanup and retains exact runtime bytes without complete relabelling
+ok 402 - capture is cached after cleanup and retains exact runtime bytes without complete relabelling
+  ---
+  duration_ms: 41.9922
+  type: 'test'
+  ...
+# Subtest: private typed runtime result verifies against the matching cell and exposure window
+ok 403 - private typed runtime result verifies against the matching cell and exposure window
+  ---
+  duration_ms: 26.2469
+  type: 'test'
+  ...
+# Subtest: runtime sidecar rejects byte mutation, a foreign cell and a mismatched cleanup window
+ok 404 - runtime sidecar rejects byte mutation, a foreign cell and a mismatched cleanup window
+  ---
+  duration_ms: 40.4225
+  type: 'test'
+  ...
+# Subtest: new cell reaches its workload seam after runtime startup and publishes the connected hooks
+ok 405 - new cell reaches its workload seam after runtime startup and publishes the connected hooks
+  ---
+  duration_ms: 26.655
+  type: 'test'
+  ...
+# Subtest: failed workload preparation is reviewable and runtime closure remains reachable
+ok 406 - failed workload preparation is reviewable and runtime closure remains reachable
+  ---
+  duration_ms: 19.0492
+  type: 'test'
+  ...
+# Subtest: cancelled parent import closes its hooks and cannot continue to control startup
+ok 407 - cancelled parent import closes its hooks and cannot continue to control startup
+  ---
+  duration_ms: 13.5533
+  type: 'test'
+  ...
+# Subtest: workload cleanup timeout leaves runtime closure reachable at the original cutoff
+ok 408 - workload cleanup timeout leaves runtime closure reachable at the original cutoff
+  ---
+  duration_ms: 29.0152
+  type: 'test'
+  ...
+# Subtest: source-loss evidence cannot become a successful typed sidecar
+ok 409 - source-loss evidence cannot become a successful typed sidecar
+  ---
+  duration_ms: 44.2606
+  type: 'test'
+  ...
+# Subtest: module inconsistency cannot become a successful typed sidecar
+ok 410 - module inconsistency cannot become a successful typed sidecar
+  ---
+  duration_ms: 18.0669
+  type: 'test'
+  ...
+# Subtest: typed campaign connects genuine typed RPC and private acquisition bridge in order
+ok 411 - typed campaign connects genuine typed RPC and private acquisition bridge in order
+  ---
+  duration_ms: 62.4428
+  type: 'test'
+  ...
+# Subtest: pending runtime evidence keeps source flags false and retains a byte hash
+ok 412 - pending runtime evidence keeps source flags false and retains a byte hash
+  ---
+  duration_ms: 31.6647
+  type: 'test'
+  ...
+# Subtest: thread handshake is parent epoch bound, with explicit pending native thread evidence
+ok 413 - thread handshake is parent epoch bound, with explicit pending native thread evidence
+  ---
+  duration_ms: 34.6049
+  type: 'test'
+  ...
+# Subtest: thread foreign birth cannot be joined
+ok 414 - thread foreign birth cannot be joined
+  ---
+  duration_ms: 17.4759
+  type: 'test'
+  ...
+# Subtest: thread foreign context cannot be joined
+ok 415 - thread foreign context cannot be joined
+  ---
+  duration_ms: 18.9151
+  type: 'test'
+  ...
+# Subtest: thread loader failure cannot be joined
+ok 416 - thread loader failure cannot be joined
+  ---
+  duration_ms: 17.9173
+  type: 'test'
+  ...
+# Subtest: thread role, id and nonce cannot be replayed across worker slots
+ok 417 - thread role, id and nonce cannot be replayed across worker slots
+  ---
+  duration_ms: 50.6141
+  type: 'test'
+  ...
+# Subtest: all worker handshakes still cannot fabricate missing runtime baselines
+ok 418 - all worker handshakes still cannot fabricate missing runtime baselines
+  ---
+  duration_ms: 16.1509
+  type: 'test'
+  ...
+# Subtest: close is single-cutoff and immediately fences new acquisitions
+ok 419 - close is single-cutoff and immediately fences new acquisitions
+  ---
+  duration_ms: 18.5668
+  type: 'test'
+  ...
+# Subtest: capture and evidence sealing refuse before final cleanup
+ok 420 - capture and evidence sealing refuse before final cleanup
+  ---
+  duration_ms: 12.8381
+  type: 'test'
+  ...
+# Subtest: control start failure retains observer ownership for cleanup
+ok 421 - control start failure retains observer ownership for cleanup
+  ---
+  duration_ms: 17.9592
+  type: 'test'
+  ...
+# Subtest: registry failures cannot be rewritten as successful cleanup
+ok 422 - registry failures cannot be rewritten as successful cleanup
+  ---
+  duration_ms: 11.6355
+  type: 'test'
+  ...
+# Subtest: a forged observer object is rejected before control starts
+ok 423 - a forged observer object is rejected before control starts
+  ---
+  duration_ms: 11.8076
+  type: 'test'
+  ...
+# Subtest: a closed startup never proceeds to launch control
+ok 424 - a closed startup never proceeds to launch control
+  ---
+  duration_ms: 10.2627
+  type: 'test'
+  ...
+# Subtest: start cannot be replayed or use an extended startup budget
+ok 425 - start cannot be replayed or use an extended startup budget
+  ---
+  duration_ms: 13.3899
+  type: 'test'
+  ...
+# Subtest: test sessions cannot enter native composition and fake native permits refuse before spawn
+ok 426 - test sessions cannot enter native composition and fake native permits refuse before spawn
+  ---
+  duration_ms: 5.7069
+  type: 'test'
+  ...
+# Subtest: campaign cell refuses before PostgreSQL preparation or traffic and retains pending evidence
+ok 427 - campaign cell refuses before PostgreSQL preparation or traffic and retains pending evidence
+  ---
+  duration_ms: 22.7834
+  type: 'test'
+  ...
+# Subtest: versioned campaign entry rejects legacy createCell overrides before consuming an attempt
+ok 428 - versioned campaign entry rejects legacy createCell overrides before consuming an attempt
+  ---
+  duration_ms: 0.6429
+  type: 'test'
+  ...
+# Subtest: foreign catalog hash refuses at construction before any host acquisition
+ok 429 - foreign catalog hash refuses at construction before any host acquisition
+  ---
+  duration_ms: 5.8369
+  type: 'test'
+  ...
+# Subtest: startup expiry retains ownership and late-returned host is closed at original cutoff
+ok 430 - startup expiry retains ownership and late-returned host is closed at original cutoff
+  ---
+  duration_ms: 12.4822
+  type: 'test'
+  ...
+# Subtest: unresolved cleanup is bounded at the original cutoff and late success stays failed
+ok 431 - unresolved cleanup is bounded at the original cutoff and late success stays failed
+  ---
+  duration_ms: 14.6967
+  type: 'test'
+  ...
+# Subtest: F1: typedWorkloadDescriptor preserves the genuine WeakSet-branded source-closure binding without cloning
+ok 432 - F1: typedWorkloadDescriptor preserves the genuine WeakSet-branded source-closure binding without cloning
+  ---
+  duration_ms: 30.729
+  type: 'test'
+  ...
+# Subtest: F2: normal stop-postgres rejects skipped normal shutdown, nonzero pg_ctl exit, Job-termination fallback, or remaining listener even if host claims stopped=true
+ok 433 - F2: normal stop-postgres rejects skipped normal shutdown, nonzero pg_ctl exit, Job-termination fallback, or remaining listener even if host claims stopped=true
+  ---
+  duration_ms: 133.5907
+  type: 'test'
+  ...
+# Subtest: F2: native C\# 5 kernel-v5 and private-host-v5 run bounded normal pg_ctl stop with safe fallback and zero postmaster.pid deletion
+ok 434 - F2: native C\# 5 kernel-v5 and private-host-v5 run bounded normal pg_ctl stop with safe fallback and zero postmaster.pid deletion
+  ---
+  duration_ms: 1.5856
+  type: 'test'
+  ...
+# Subtest: F3: ownership-marker bytes are non-self-referential and mismatched/tampered/swapped markers fail at prepare, adopt, and stop
+ok 435 - F3: ownership-marker bytes are non-self-referential and mismatched/tampered/swapped markers fail at prepare, adopt, and stop
+  ---
+  duration_ms: 100.5638
+  type: 'test'
+  ...
+# Subtest: F3: native C\# 5 private-host-v5 builds non-self-referential marker bytes and hashes + checks FileId at prepare, adopt, and stop
+ok 436 - F3: native C\# 5 private-host-v5 builds non-self-referential marker bytes and hashes + checks FileId at prepare, adopt, and stop
+  ---
+  duration_ms: 1.2742
+  type: 'test'
+  ...
+# Subtest: F4: actual nested exit.code=7, missing exit record, wrong exit threadId, pending/unconfirmed RPC, and missing transport snapshot are never defaulted to 0 or accepted
+ok 437 - F4: actual nested exit.code=7, missing exit record, wrong exit threadId, pending/unconfirmed RPC, and missing transport snapshot are never defaulted to 0 or accepted
+  ---
+  duration_ms: 215.3493
+  type: 'test'
+  ...
+# Subtest: F5: plannedEmergency cleanup without required descendant/window/accounting evidence remains unverified and fails cleanup
+ok 438 - F5: plannedEmergency cleanup without required descendant/window/accounting evidence remains unverified and fails cleanup
+  ---
+  duration_ms: 33.0452
+  type: 'test'
+  ...
+# Subtest: F5: plannedEmergency joins actual Job accounting (rejects dirty accounting rather than synthesizing zeros) and validates unmodified source frames
+ok 439 - F5: plannedEmergency joins actual Job accounting (rejects dirty accounting rather than synthesizing zeros) and validates unmodified source frames
+  ---
+  duration_ms: 40.6223
+  type: 'test'
+  ...
+# Subtest: sessionV3 satisfies frozen inspectTypedParentHostReadinessV1 and V2 with zero missing capabilities
+ok 440 - sessionV3 satisfies frozen inspectTypedParentHostReadinessV1 and V2 with zero missing capabilities
+  ---
+  duration_ms: 61.8626
+  type: 'test'
+  ...
+# Subtest: acquisitionClockSample is monotonic and acquisitionArm/Bind ordering is enforced
+ok 441 - acquisitionClockSample is monotonic and acquisitionArm/Bind ordering is enforced
+  ---
+  duration_ms: 24.996
+  type: 'test'
+  ...
+# Subtest: prepareOwnedDirectory rejects bad marker, occupied port, or wrong dataDir
+ok 442 - prepareOwnedDirectory rejects bad marker, occupied port, or wrong dataDir
+  ---
+  duration_ms: 30.1002
+  type: 'test'
+  ...
+# Subtest: inspectOwnedPostgres verifies held postmaster descendant and rejects wrong image/fileId/container/flag
+ok 443 - inspectOwnedPostgres verifies held postmaster descendant and rejects wrong image/fileId/container/flag
+  ---
+  duration_ms: 120.4398
+  type: 'test'
+  ...
+# Subtest: stopOwnedPostgres rejects remaining listener, remaining postmaster.pid, or surviving postmaster
+ok 444 - stopOwnedPostgres rejects remaining listener, remaining postmaster.pid, or surviving postmaster
+  ---
+  duration_ms: 83.2215
+  type: 'test'
+  ...
+# Subtest: power-helper captures bounded <=1024B Online output and verifies empty helper Job
+ok 445 - power-helper captures bounded <=1024B Online output and verifies empty helper Job
+  ---
+  duration_ms: 30.6455
+  type: 'test'
+  ...
+# Subtest: power-helper rejects Offline stdout, non-empty stderr, oversize/truncated output, and dirty helper Job
+ok 446 - power-helper rejects Offline stdout, non-empty stderr, oversize/truncated output, and dirty helper Job
+  ---
+  duration_ms: 252.8322
+  type: 'test'
+  ...
+# Subtest: readHeldPowerOutput refuses >1024 maxBytes and non-power-helper leases
+ok 447 - readHeldPowerOutput refuses >1024 maxBytes and non-power-helper leases
+  ---
+  duration_ms: 58.2585
+  type: 'test'
+  ...
+# Subtest: ephemeral roots use held-executable-plus-prearmed-lifetime-trace without calling live runtimeBaseline on suspended processes
+ok 448 - ephemeral roots use held-executable-plus-prearmed-lifetime-trace without calling live runtimeBaseline on suspended processes
+  ---
+  duration_ms: 31.8827
+  type: 'test'
+  ...
+# Subtest: collector-v2 still rejects an unpinned DLL loaded during an ephemeral process lifetime at finalize
+ok 449 - collector-v2 still rejects an unpinned DLL loaded during an ephemeral process lifetime at finalize
+  ---
+  duration_ms: 53.6835
+  type: 'test'
+  ...
+# Subtest: truthful planned emergency stop fences normal control (keeping original pg_ctl present), refuses normal stop, runs emergency-stop, and validates with validateAcquisitionEmergencyProof
+ok 450 - truthful planned emergency stop fences normal control (keeping original pg_ctl present), refuses normal stop, runs emergency-stop, and validates with validateAcquisitionEmergencyProof
+  ---
+  duration_ms: 38.1175
+  type: 'test'
+  ...
+# Subtest: fenceNormalControl rejects fake originalFileUnavailable=true
+ok 451 - fenceNormalControl rejects fake originalFileUnavailable=true
+  ---
+  duration_ms: 19.8225
+  type: 'test'
+  ...
+# Subtest: PgCpu1TypedOwnershipV2 explicitly refuses legacy win32-broker-custodian / protocolVersion:6 / brokerVersion:5
+ok 452 - PgCpu1TypedOwnershipV2 explicitly refuses legacy win32-broker-custodian / protocolVersion:6 / brokerVersion:5
+  ---
+  duration_ms: 1.0492
+  type: 'test'
+  ...
+# Subtest: PgCpu1ObservedQualificationCoordinatorV3 rejects dependencies lacking ownershipProtocol=typed-acquisition-v1
+ok 453 - PgCpu1ObservedQualificationCoordinatorV3 rejects dependencies lacking ownershipProtocol=typed-acquisition-v1
+  ---
+  duration_ms: 2.4869
+  type: 'test'
+  ...
+# Subtest: full end-to-end offline qualification cell succeeds across sessionV3 + entryV2 + coordinatorV3 + savedCellV2 + resultV2 with zero legacy broker coercion
+ok 454 - full end-to-end offline qualification cell succeeds across sessionV3 + entryV2 + coordinatorV3 + savedCellV2 + resultV2 with zero legacy broker coercion
+  ---
+  duration_ms: 1070.2135
+  type: 'test'
+  ...
+# Subtest: cutoff immutability is enforced across workload lock and session close
+ok 455 - cutoff immutability is enforced across workload lock and session close
+  ---
+  duration_ms: 18.918
+  type: 'test'
+  ...
+# Subtest: runPgCpu1ObservedCampaignV4 rejects bad config and preserves non-acceptance flags
+ok 456 - runPgCpu1ObservedCampaignV4 rejects bad config and preserves non-acceptance flags
+  ---
+  duration_ms: 1.769
+  type: 'test'
+  ...
+# Subtest: PgCpu1TypedOwnershipV2.verifyScope refuses legacy broker proofs and missing emergency proof on emergency stop
+ok 457 - PgCpu1TypedOwnershipV2.verifyScope refuses legacy broker proofs and missing emergency proof on emergency stop
+  ---
+  duration_ms: 4.7393
+  type: 'test'
+  ...
+# Subtest: createTypedCampaignCellV3 wires sessionV3 prepare, launch, cleanup, and runtime capture
+ok 458 - createTypedCampaignCellV3 wires sessionV3 prepare, launch, cleanup, and runtime capture
+  ---
+  duration_ms: 886.5688
+  type: 'test'
+  ...
+# Subtest: verifyTypedCampaignRuntimeV2 rejects forged non-private runtime DTOs
+ok 459 - verifyTypedCampaignRuntimeV2 rejects forged non-private runtime DTOs
+  ---
+  duration_ms: 0.5644
+  type: 'test'
+  ...
+# Subtest: verifyPgCpu1SavedCellV2 rejects tampered coordinatorOwnership or missing typed host
+ok 460 - verifyPgCpu1SavedCellV2 rejects tampered coordinatorOwnership or missing typed host
+  ---
+  duration_ms: 694.4856
+  type: 'test'
+  ...
+# Subtest: runPgCpu1ObservedCampaignV4 fences on cell prepare failure, closes runtime hooks, saves sidecar, and refuses retry
+ok 461 - runPgCpu1ObservedCampaignV4 fences on cell prepare failure, closes runtime hooks, saves sidecar, and refuses retry
+  ---
+  duration_ms: 1765.0102
+  type: 'test'
+  ...
+# Subtest: native C\# 5 kernel-v5 and private-host-v5 sources implement all same-host primitives with zero legacy broker labels
+ok 462 - native C\# 5 kernel-v5 and private-host-v5 sources implement all same-host primitives with zero legacy broker labels
+  ---
+  duration_ms: 5.2348
+  type: 'test'
+  ...
+# Subtest: R1/F2: normal PostgreSQL shutdown launches declared pgctl-stop through arm/create/registerNative/bind/resume/exit, retains live handles through bootstrap-evidence, and passes TypedRuntimeCollectorV2 with zero UNBOUND_RECORD
+ok 463 - R1/F2: normal PostgreSQL shutdown launches declared pgctl-stop through arm/create/registerNative/bind/resume/exit, retains live handles through bootstrap-evidence, and passes TypedRuntimeCollectorV2 with zero UNBOUND_RECORD
+  ---
+  duration_ms: 161.9525
+  type: 'test'
+  ...
+# Subtest: R1/F2: premature disposal of pgctl-stop before bootstrap-evidence deterministically fails finalize, and hanging pgctl-stop triggers bounded fallback within original cutoff
+ok 464 - R1/F2: premature disposal of pgctl-stop before bootstrap-evidence deterministically fails finalize, and hanging pgctl-stop triggers bounded fallback within original cutoff
+  ---
+  duration_ms: 517.5364
+  type: 'test'
+  ...
+# Subtest: R1/F2: capture-v4 seals all TDH frames including pgctl-stop without hiding events and rejects missing or unpinned cleanup-root evidence
+ok 465 - R1/F2: capture-v4 seals all TDH frames including pgctl-stop without hiding events and rejects missing or unpinned cleanup-root evidence
+  ---
+  duration_ms: 209.0349
+  type: 'test'
+  ...
+# Subtest: R1/F2: native C\# 5 kernel-v6 and private-host-v6 eliminate ad-hoc RunBoundedNormalShutdown / using-disposed registry helpers and bind declared pgctl-stop through standard Leases/Registry
+ok 466 - R1/F2: native C\# 5 kernel-v6 and private-host-v6 eliminate ad-hoc RunBoundedNormalShutdown / using-disposed registry helpers and bind declared pgctl-stop through standard Leases/Registry
+  ---
+  duration_ms: 2.6872
+  type: 'test'
+  ...
+# Subtest: R2/F4: PgCpu1ObservedMessageTransportV2 wrapping actual frozen PgCpu1MessageTransport V1 handles sync close, async close race, and pre-terminate expected close cleanly while preserving raw V1 failed=true
+ok 467 - R2/F4: PgCpu1ObservedMessageTransportV2 wrapping actual frozen PgCpu1MessageTransport V1 handles sync close, async close race, and pre-terminate expected close cleanly while preserving raw V1 failed=true
+  ---
+  duration_ms: 1.3275
+  type: 'test'
+  ...
+# Subtest: R2/F4: PgCpu1ObservedMessageTransportV2 NEVER clears unexpected early port close, messageerror, pending/unconfirmed RPCs, or port-close join timeout
+ok 468 - R2/F4: PgCpu1ObservedMessageTransportV2 NEVER clears unexpected early port close, messageerror, pending/unconfirmed RPCs, or port-close join timeout
+  ---
+  duration_ms: 1.3462
+  type: 'test'
+  ...
+# Subtest: R2/F4: integrated typed-host V3 cleanup passes with real V1 transport in sync, async, and during-terminate modes and rejects unexpected close, messageerror, pending RPC, abnormal exit 7, and missing exit
+ok 469 - R2/F4: integrated typed-host V3 cleanup passes with real V1 transport in sync, async, and during-terminate modes and rejects unexpected close, messageerror, pending RPC, abnormal exit 7, and missing exit
+  ---
+  duration_ms: 272.4958
+  type: 'test'
+  ...
+# Subtest: F1/F3/F5 preserved on V3/V4/V6/V7: genuine source-closure brand, marker FileId/hash checks, and strict emergency validation
+ok 470 - F1/F3/F5 preserved on V3/V4/V6/V7: genuine source-closure brand, marker FileId/hash checks, and strict emergency validation
+  ---
+  duration_ms: 126.6198
+  type: 'test'
+  ...
+# Subtest: Full 73s+5s coordinator cell replay with real V1 transport V2 adapter and full pgctl-stop normal shutdown passes saved-cell and runtime verification
+ok 471 - Full 73s+5s coordinator cell replay with real V1 transport V2 adapter and full pgctl-stop normal shutdown passes saved-cell and runtime verification
+  ---
+  duration_ms: 1086.8226
+  type: 'test'
+  ...
+# Subtest: binding derives six exact profiles, actual host identity, private policy and journal
+ok 472 - binding derives six exact profiles, actual host identity, private policy and journal
+  ---
+  duration_ms: 18.078
+  type: 'test'
+  ...
+# Subtest: binding refuses method bytes
+ok 473 - binding refuses method bytes
+  ---
+  duration_ms: 8.831
+  type: 'test'
+  ...
+# Subtest: binding refuses revision bytes
+ok 474 - binding refuses revision bytes
+  ---
+  duration_ms: 8.178
+  type: 'test'
+  ...
+# Subtest: binding refuses command hash
+ok 475 - binding refuses command hash
+  ---
+  duration_ms: 11.9952
+  type: 'test'
+  ...
+# Subtest: binding refuses environment hash
+ok 476 - binding refuses environment hash
+  ---
+  duration_ms: 18.2007
+  type: 'test'
+  ...
+# Subtest: binding refuses duplicate profile
+ok 477 - binding refuses duplicate profile
+  ---
+  duration_ms: 11.4156
+  type: 'test'
+  ...
+# Subtest: binding refuses extra profile field
+ok 478 - binding refuses extra profile field
+  ---
+  duration_ms: 7.0474
+  type: 'test'
+  ...
+# Subtest: binding refuses unsafe data directory
+ok 479 - binding refuses unsafe data directory
+  ---
+  duration_ms: 3.9308
+  type: 'test'
+  ...
+# Subtest: binding refuses catalog mismatch
+ok 480 - binding refuses catalog mismatch
+  ---
+  duration_ms: 5.134
+  type: 'test'
+  ...
+# Subtest: binding refuses false complete
+ok 481 - binding refuses false complete
+  ---
+  duration_ms: 10.8927
+  type: 'test'
+  ...
+# Subtest: native exports reject a fabricated permit without launching anything
+ok 482 - native exports reject a fabricated permit without launching anything
+  ---
+  duration_ms: 0.938
+  type: 'test'
+  ...
+# Subtest: test exports require the explicit test tag and private test binding
+ok 483 - test exports require the explicit test tag and private test binding
+  ---
+  duration_ms: 11.5369
+  type: 'test'
+  ...
+# Subtest: session V2 missing primitives is an explicit pre-prepare blocker
+ok 484 - session V2 missing primitives is an explicit pre-prepare blocker
+  ---
+  duration_ms: 15.5708
+  type: 'test'
+  ...
+# Subtest: refuses a foreign/mixed host descriptor plan
+ok 485 - refuses a foreign/mixed host descriptor plan
+  ---
+  duration_ms: 13.9591
+  type: 'test'
+  ...
+# Subtest: refuses a foreign/mixed host descriptor policy
+ok 486 - refuses a foreign/mixed host descriptor policy
+  ---
+  duration_ms: 8.9179
+  type: 'test'
+  ...
+# Subtest: refuses a foreign/mixed host descriptor journal
+ok 487 - refuses a foreign/mixed host descriptor journal
+  ---
+  duration_ms: 6.0825
+  type: 'test'
+  ...
+# Subtest: refuses a foreign/mixed host descriptor clock
+ok 488 - refuses a foreign/mixed host descriptor clock
+  ---
+  duration_ms: 9.6317
+  type: 'test'
+  ...
+# Subtest: refuses a foreign/mixed host descriptor broker
+ok 489 - refuses a foreign/mixed host descriptor broker
+  ---
+  duration_ms: 9.5713
+  type: 'test'
+  ...
+# Subtest: refuses a foreign/mixed host descriptor parentOwnedBrokerCount
+ok 490 - refuses a foreign/mixed host descriptor parentOwnedBrokerCount
+  ---
+  duration_ms: 6.333
+  type: 'test'
+  ...
+# Subtest: refuses a foreign/mixed host descriptor resourceWorkerBrokerCount
+ok 491 - refuses a foreign/mixed host descriptor resourceWorkerBrokerCount
+  ---
+  duration_ms: 59.3334
+  type: 'test'
+  ...
+# Subtest: refuses a foreign/mixed host descriptor coordinatorOwnership
+ok 492 - refuses a foreign/mixed host descriptor coordinatorOwnership
+  ---
+  duration_ms: 4.9309
+  type: 'test'
+  ...
+# Subtest: preparation uses same host, binds held identity/baseline before one resume, registers postgres
+ok 493 - preparation uses same host, binds held identity/baseline before one resume, registers postgres
+  ---
+  duration_ms: 13.3068
+  type: 'test'
+  ...
+# Subtest: preparation rejects occupied port
+ok 494 - preparation rejects occupied port
+  ---
+  duration_ms: 7.4922
+  type: 'test'
+  ...
+# Subtest: preparation rejects foreign marker
+ok 495 - preparation rejects foreign marker
+  ---
+  duration_ms: 5.4578
+  type: 'test'
+  ...
+# Subtest: preparation rejects missing containment
+ok 496 - preparation rejects missing containment
+  ---
+  duration_ms: 6.3276
+  type: 'test'
+  ...
+# Subtest: preparation rejects foreign held identity
+ok 497 - preparation rejects foreign held identity
+  ---
+  duration_ms: 5.1453
+  type: 'test'
+  ...
+# Subtest: preparation rejects second resume
+ok 498 - preparation rejects second resume
+  ---
+  duration_ms: 6.6219
+  type: 'test'
+  ...
+# Subtest: preparation rejects failed root
+ok 499 - preparation rejects failed root
+  ---
+  duration_ms: 18.0892
+  type: 'test'
+  ...
+# Subtest: preparation rejects unverified postgres child
+ok 500 - preparation rejects unverified postgres child
+  ---
+  duration_ms: 14.3536
+  type: 'test'
+  ...
+# Subtest: caller mutation cannot change Worker configuration; launch preserves clock tuple
+ok 501 - caller mutation cannot change Worker configuration; launch preserves clock tuple
+  ---
+  duration_ms: 8.8089
+  type: 'test'
+  ...
+# Subtest: legacy coordinator cannot silently coerce typed host into V5 broker proof
+ok 502 - legacy coordinator cannot silently coerce typed host into V5 broker proof
+  ---
+  duration_ms: 7.0796
+  type: 'test'
+  ...
+# Subtest: power helper requires Online bytes and verified held job from same host
+ok 503 - power helper requires Online bytes and verified held job from same host
+  ---
+  duration_ms: 14.2127
+  type: 'test'
+  ...
+# Subtest: power refuses offline output
+ok 504 - power refuses offline output
+  ---
+  duration_ms: 9.1582
+  type: 'test'
+  ...
+# Subtest: power refuses stderr
+ok 505 - power refuses stderr
+  ---
+  duration_ms: 9.012
+  type: 'test'
+  ...
+# Subtest: power refuses oversized output
+ok 506 - power refuses oversized output
+  ---
+  duration_ms: 8.3472
+  type: 'test'
+  ...
+# Subtest: power refuses unverified job
+ok 507 - power refuses unverified job
+  ---
+  duration_ms: 6.7921
+  type: 'test'
+  ...
+# Subtest: cleanup uses one cutoff, starts both Worker closes, stops postgres, preserves typed proof
+ok 508 - cleanup uses one cutoff, starts both Worker closes, stops postgres, preserves typed proof
+  ---
+  duration_ms: 12.8759
+  type: 'test'
+  ...
+# Subtest: cleanup cannot accept worker close error
+ok 509 - cleanup cannot accept worker close error
+  ---
+  duration_ms: 15.711
+  type: 'test'
+  ...
+# Subtest: cleanup cannot accept worker false close
+ok 510 - cleanup cannot accept worker false close
+  ---
+  duration_ms: 9.3717
+  type: 'test'
+  ...
+# Subtest: cleanup cannot accept remaining listener
+ok 511 - cleanup cannot accept remaining listener
+  ---
+  duration_ms: 8.4604
+  type: 'test'
+  ...
+# Subtest: cleanup cannot accept unsealed evidence
+ok 512 - cleanup cannot accept unsealed evidence
+  ---
+  duration_ms: 11.6345
+  type: 'test'
+  ...
+# Subtest: cleanup cannot accept foreign host evidence
+ok 513 - cleanup cannot accept foreign host evidence
+  ---
+  duration_ms: 18.7433
+  type: 'test'
+  ...
+# Subtest: legacy cleanup evidence is refused, never rebranded
+ok 514 - legacy cleanup evidence is refused, never rebranded
+  ---
+  duration_ms: 8.5151
+  type: 'test'
+  ...
+# Subtest: cleanup during pending arm fences all later process creation
+ok 515 - cleanup during pending arm fences all later process creation
+  ---
+  duration_ms: 6.4583
+  type: 'test'
+  ...
+# Subtest: timeout retains pending creation and cleanup does not invent settled ownership
+ok 516 - timeout retains pending creation and cleanup does not invent settled ownership
+  ---
+  duration_ms: 4.769
+  type: 'test'
+  ...
+# Subtest: late worker is closed at the original cutoff after cleanup has started
+ok 517 - late worker is closed at the original cutoff after cleanup has started
+  ---
+  duration_ms: 6.3139
+  type: 'test'
+  ...
+# Subtest: invalid power evidence fences subsequent launch work and cleanup remains uncertain
+ok 518 - invalid power evidence fences subsequent launch work and cleanup remains uncertain
+  ---
+  duration_ms: 20.4886
+  type: 'test'
+  ...
+# Subtest: cleanup lock acknowledgment is issued exactly once for a repeated original cutoff
+ok 519 - cleanup lock acknowledgment is issued exactly once for a repeated original cutoff
+  ---
+  duration_ms: 19.4541
+  type: 'test'
+  ...
+# Subtest: reused worker thread cannot become ready and both owned threads are closed
+ok 520 - reused worker thread cannot become ready and both owned threads are closed
+  ---
+  duration_ms: 7.2065
+  type: 'test'
+  ...
+# Subtest: sampler power port is connected to the same acquisition host helper
+ok 521 - sampler power port is connected to the same acquisition host helper
+  ---
+  duration_ms: 10.7213
+  type: 'test'
+  ...
+# Subtest: a foreign sampler power nonce closes the service without launching a helper
+ok 522 - a foreign sampler power nonce closes the service without launching a helper
+  ---
+  duration_ms: 8.3326
+  type: 'test'
+  ...
+# Subtest: future observation timestamp is rejected before any native create
+ok 523 - future observation timestamp is rejected before any native create
+  ---
+  duration_ms: 29.864
+  type: 'test'
+  ...
+# Subtest: concurrent power requests cannot interleave the root acquisition journal
+ok 524 - concurrent power requests cannot interleave the root acquisition journal
+  ---
+  duration_ms: 6.8385
+  type: 'test'
+  ...
+# Subtest: foreign held identity is refused before the append-only journal is poisoned
+ok 525 - foreign held identity is refused before the append-only journal is poisoned
+  ---
+  duration_ms: 11.6361
+  type: 'test'
+  ...
+# Subtest: power output acquisition asks the native host for at most 1024 bytes
+ok 526 - power output acquisition asks the native host for at most 1024 bytes
+  ---
+  duration_ms: 7.6288
+  type: 'test'
+  ...
+# Subtest: typed collector joins module baseline, loader bytes and independently checked native thread
+ok 527 - typed collector joins module baseline, loader bytes and independently checked native thread
+  ---
+  duration_ms: 51.5445
+  type: 'test'
+  ...
+# Subtest: baseline contents are hash pinned even when source history is pending
+ok 528 - baseline contents are hash pinned even when source history is pending
+  ---
+  duration_ms: 27.9723
+  type: 'test'
+  ...
+# Subtest: native path cannot escape the reviewed module set
+ok 529 - native path cannot escape the reviewed module set
+  ---
+  duration_ms: 18.2903
+  type: 'test'
+  ...
+# Subtest: baseline historyComplete cannot stand in for a sealed trace
+ok 530 - baseline historyComplete cannot stand in for a sealed trace
+  ---
+  duration_ms: 13.1256
+  type: 'test'
+  ...
+# Subtest: baseline process epoch is checked separately from its PID
+ok 531 - baseline process epoch is checked separately from its PID
+  ---
+  duration_ms: 9.6795
+  type: 'test'
+  ...
+# Subtest: baseline path stream digest cannot be substituted
+ok 532 - baseline path stream digest cannot be substituted
+  ---
+  duration_ms: 12.9172
+  type: 'test'
+  ...
+# Subtest: baseline completed after the receiving clock is refused
+ok 533 - baseline completed after the receiving clock is refused
+  ---
+  duration_ms: 56.5041
+  type: 'test'
+  ...
+# Subtest: case-folded duplicate native modules are refused
+ok 534 - case-folded duplicate native modules are refused
+  ---
+  duration_ms: 9.6907
+  type: 'test'
+  ...
+# Subtest: raw DTOs cannot impersonate private worker-channel evidence
+ok 535 - raw DTOs cannot impersonate private worker-channel evidence
+  ---
+  duration_ms: 11.8454
+  type: 'test'
+  ...
+# Subtest: held thread creation time must match the in-worker native probe
+ok 536 - held thread creation time must match the in-worker native probe
+  ---
+  duration_ms: 12.2794
+  type: 'test'
+  ...
+# Subtest: held thread process owner must match the in-worker native probe
+ok 537 - held thread process owner must match the in-worker native probe
+  ---
+  duration_ms: 12.0054
+  type: 'test'
+  ...
+# Subtest: independent host refuses a dead thread
+ok 538 - independent host refuses a dead thread
+  ---
+  duration_ms: 8.1667
+  type: 'test'
+  ...
+# Subtest: probe QPC must lie within its authenticated request window
+ok 539 - probe QPC must lie within its authenticated request window
+  ---
+  duration_ms: 10.1881
+  type: 'test'
+  ...
+# Subtest: OS thread reuse across checkpoints cannot masquerade as the same worker
+ok 540 - OS thread reuse across checkpoints cannot masquerade as the same worker
+  ---
+  duration_ms: 10.1807
+  type: 'test'
+  ...
+# Subtest: loader paths and worker identity remain independently checked
+ok 541 - loader paths and worker identity remain independently checked
+  ---
+  duration_ms: 8.5529
+  type: 'test'
+  ...
+# Subtest: missing after-drain checkpoint makes final evidence inconsistent
+ok 542 - missing after-drain checkpoint makes final evidence inconsistent
+  ---
+  duration_ms: 11.4159
+  type: 'test'
+  ...
+# Subtest: checkpoint order cannot be replayed
+ok 543 - checkpoint order cannot be replayed
+  ---
+  duration_ms: 8.3184
+  type: 'test'
+  ...
+# Subtest: cleanup deadline cannot be reset after finalization starts
+ok 544 - cleanup deadline cannot be reset after finalization starts
+  ---
+  duration_ms: 14.7395
+  type: 'test'
+  ...
+# Subtest: native reader cannot be enabled by fake parent permits
+ok 545 - native reader cannot be enabled by fake parent permits
+  ---
+  duration_ms: 0.7583
+  type: 'test'
+  ...
+# Subtest: private worker channel rejects a response with the wrong challenge
+ok 546 - private worker channel rejects a response with the wrong challenge
+  ---
+  duration_ms: 10.6171
+  type: 'test'
+  ...
+# Subtest: private worker channel rejects responses from another process epoch
+ok 547 - private worker channel rejects responses from another process epoch
+  ---
+  duration_ms: 8.2499
+  type: 'test'
+  ...
+# Subtest: test-only thread evidence cannot enter a native collector
+ok 548 - test-only thread evidence cannot enter a native collector
+  ---
+  duration_ms: 8.4333
+  type: 'test'
+  ...
+# Subtest: private worker channel timeout retains failure and closes its pending wait
+ok 549 - private worker channel timeout retains failure and closes its pending wait
+  ---
+  duration_ms: 13.833
+  type: 'test'
+  ...
+# Subtest: module loaded later appears only in the later checkpoint paths
+ok 550 - module loaded later appears only in the later checkpoint paths
+  ---
+  duration_ms: 16.7762
+  type: 'test'
+  ...
+# Subtest: unreviewed module loads are refused during saved trace replay
+ok 551 - unreviewed module loads are refused during saved trace replay
+  ---
+  duration_ms: 11.2629
+  type: 'test'
+  ...
+# Subtest: unreviewed unload before baseline cannot hide a loaded module
+ok 552 - unreviewed unload before baseline cannot hide a loaded module
+  ---
+  duration_ms: 15.2487
+  type: 'test'
+  ...
+# Subtest: module transitions inside the baseline snapshot window are inconclusive
+ok 553 - module transitions inside the baseline snapshot window are inconclusive
+  ---
+  duration_ms: 11.6735
+  type: 'test'
+  ...
+# Subtest: event uncertainty crossing a checkpoint boundary refuses consistency
+ok 554 - event uncertainty crossing a checkpoint boundary refuses consistency
+  ---
+  duration_ms: 13.0462
+  type: 'test'
+  ...
+# Subtest: unknown process lifetimes cannot enter the runtime capture
+ok 555 - unknown process lifetimes cannot enter the runtime capture
+  ---
+  duration_ms: 10.8555
+  type: 'test'
+  ...
+# Subtest: process exit followed by a module event is refused
+ok 556 - process exit followed by a module event is refused
+  ---
+  duration_ms: 8.4964
+  type: 'test'
+  ...
+# Subtest: missing persistent workers cannot produce a complete campaign inventory
+ok 557 - missing persistent workers cannot produce a complete campaign inventory
+  ---
+  duration_ms: 9.1078
+  type: 'test'
+  ...
+# Subtest: source event loss invalidates otherwise consistent snapshots
+ok 558 - source event loss invalidates otherwise consistent snapshots
+  ---
+  duration_ms: 14.9028
+  type: 'test'
+  ...
+# Subtest: different JS workers cannot alias the same Windows thread
+ok 559 - different JS workers cannot alias the same Windows thread
+  ---
+  duration_ms: 14.5658
+  type: 'test'
+  ...
+# Subtest: a baseline or loader failure is sticky and cannot be retried into success
+ok 560 - a baseline or loader failure is sticky and cannot be retried into success
+  ---
+  duration_ms: 9.2332
+  type: 'test'
+  ...
+# Subtest: required baseline modules cannot be silently omitted
+ok 561 - required baseline modules cannot be silently omitted
+  ---
+  duration_ms: 31.1452
+  type: 'test'
+  ...
+# Subtest: late loader results cannot publish a ready checkpoint after teardown starts
+ok 562 - late loader results cannot publish a ready checkpoint after teardown starts
+  ---
+  duration_ms: 46.2396
+  type: 'test'
+  ...
+# Subtest: collector cannot substitute a different parent clock object
+ok 563 - collector cannot substitute a different parent clock object
+  ---
+  duration_ms: 8.5583
+  type: 'test'
+  ...
+# Subtest: native addon loading is explicit, gated and distinct from JS module loading (TEXT ONLY)
+ok 564 - native addon loading is explicit, gated and distinct from JS module loading (TEXT ONLY)
+  ---
+  duration_ms: 1.1812
+  type: 'test'
+  ...
+# Subtest: native participant session UUID must derive from the permitted scope
+ok 565 - native participant session UUID must derive from the permitted scope
+  ---
+  duration_ms: 9.6576
+  type: 'test'
+  ...
+# Subtest: worker native probe binding requires its ticket launch nonce
+ok 566 - worker native probe binding requires its ticket launch nonce
+  ---
+  duration_ms: 8.6485
+  type: 'test'
+  ...
+# Subtest: native producer source uses actual OS thread identity and closes held handles (TEXT ONLY)
+ok 567 - native producer source uses actual OS thread identity and closes held handles (TEXT ONLY)
+  ---
+  duration_ms: 1.5681
+  type: 'test'
+  ...
+1..567
+# tests 567
+# suites 0
+# pass 567
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22744.6499

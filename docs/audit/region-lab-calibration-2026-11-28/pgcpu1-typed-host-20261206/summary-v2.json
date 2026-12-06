@@ -1,0 +1,57 @@
+{
+  "dateLocal": "2026-12-06",
+  "task": "same-host-typed-integration-v2-codex-review-corrections",
+  "status": "READY_FOR_CODEX_NARROW_RE_REVIEW_SOURCE_ONLY",
+  "reviewAddressed": "docs/CODEX-TYPED-HOST-V2-REVIEW-2026-12-06.md",
+  "findingsCorrected": [
+    "F1: genuine WeakSet-branded source-closure binding preserved without structuredClone in session-v3 and enforced at session + workload entry",
+    "F2: bounded normal pg_ctl -m fast -t stop in kernel-v5/private-host-v5 with safe Job-termination fallback only if processes survive, zero postmaster.pid deletion, and strict JS proof checks",
+    "F3: non-self-referential canonical ownership-marker bytes (pgcpu1-owned-cluster-marker-v1) hashed and verified by content + FileId + non-reparse at prepare-dir, adopt-postgres, and stop-postgres",
+    "F4: real nested Worker exit records (threadId, code, observedParentMs) and PgCpu1MessageTransport.snapshot() pending/unconfirmed RPC state propagated; missing facts remain null/false, never 0 or success",
+    "F5: synthesized emergency verified=true fallback removed; missing/incomplete emergency evidence remains verified=false, pending=true, cleanupComplete=false; complete evidence validates unmodified source frames and actual Job accounting via frozen validateAcquisitionEmergencyProof"
+  ],
+  "sourceInventoryFile": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-typed-host-20261206/source-inventory-v2.json",
+  "sourceInventorySha256": "10bf5628f5f26801acf990ce8d36fa900a22aacdcda02d1a1eca07a6a291918d",
+  "sourceFiles": 19,
+  "syntaxChecksMjs": 17,
+  "newCorrectionTests": 8,
+  "typedHostSuiteTests": 31,
+  "combinedTests": 512,
+  "combinedPassed": 512,
+  "combinedTestFiles": 18,
+  "sourceFaults": {
+    "total": 28,
+    "detected": 28,
+    "missed": 0,
+    "allSyntaxValid": true,
+    "zeroTimeouts": true,
+    "zeroCancelled": true
+  },
+  "priorPinsVerified": {
+    "count": 209,
+    "unchanged": true,
+    "faults": 0,
+    "inactiveReviewPacket": "docs/REGION-LAB-QUALIFICATION-REVIEW3-2026-12-06.json",
+    "inactiveReviewPacketSha256": "1b6d228723a7839c5f34afde883a9176ef02b7c7a73ba409e7614388b45921fe",
+    "priorTrackedCodeFilesModified": 0
+  },
+  "execution": {
+    "nativeCompilation": false,
+    "nativeExecution": false,
+    "postgresql": false,
+    "realWorker": false,
+    "etw": false,
+    "preflight": false,
+    "physicalAttempts": 0,
+    "receiptActivation": false
+  },
+  "complete": false,
+  "stage8Complete": false,
+  "physicalQualified": false,
+  "historicalAccuracy": {
+    "passed": 29,
+    "failed": 9,
+    "inconclusive": 4,
+    "total": 42
+  }
+}

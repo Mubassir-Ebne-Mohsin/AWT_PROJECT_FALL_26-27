@@ -1,0 +1,74 @@
+{
+  "format": "pgcpu1-readiness-review-v3",
+  "status": "BLOCKED",
+  "blockers": [
+    "NATIVE_ASSEMBLIES_NOT_BUILT_OR_QUALIFIED",
+    "QUALIFIED_TDH_CATALOG_AND_PATH_ALIASES_MISSING",
+    "PRIVATE_CONFIG_AND_DYNAMIC_IMPORT_TARGETS_UNBOUND",
+    "TYPED_OBSERVER_NOT_COMPOSED_IN_CAMPAIGN_ENTRY",
+    "LEGACY_OBSERVER_COLLECTOR_CONTRACT_MISMATCH",
+    "RUNTIME_DLL_THREAD_AND_CLEANUP_CLOSURE_UNQUALIFIED",
+    "EXECUTION_PACKAGE_NOT_REGISTERED",
+    "BUILD_AND_MEASUREMENT_NOT_AUTHORIZED"
+  ],
+  "legacyTypedCompatibility": false,
+  "campaignEntryConnected": false,
+  "qualifiedCatalogAvailable": false,
+  "runtimeLoadedClosureQualified": false,
+  "sourceOnlyCounterexamples": {
+    "oldBrandCheckerRejectsTypedTransport": "PGCPU1_ETW_PIPE_PRIVATE_TRANSPORT",
+    "typedObserverRejectsWorkerRoleExpectedByLegacyCollector": "PGCPU1_ACQUISITION_OBSERVER_PARENT_IDENTITY",
+    "nativeExecuted": false,
+    "engineeringFixture": true
+  },
+  "dynamicBindings": [
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-early-entry-v1.mjs",
+      "line": 6,
+      "required": "Exactly pinned role-specific loader.entry from a new reviewed observation config"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-owned-parent-bootstrap-v2.mjs",
+      "line": 14,
+      "required": "Exactly pinned parent loader.entry and complete eager/lazy module closure"
+    }
+  ],
+  "activeDefaultPaths": [
+    {
+      "path": "calibration/region-lab/pgcpu1-qualification-execution.v1.proposed.json",
+      "exists": false,
+      "written": false
+    },
+    {
+      "path": "calibration/region-lab/approval.pgcpu1-qualification-v1.json",
+      "exists": false,
+      "written": false
+    },
+    {
+      "path": "calibration/region-lab/pgcpu1-qualification-registration.v1.json",
+      "exists": false,
+      "written": false
+    }
+  ],
+  "qualifiedCatalog": "Only explicitly labelled synthetic test catalog exists in this source lineage; no measured Windows metadata/build/path alias catalogue accepted",
+  "missingRoleBindings": [
+    "observation-config",
+    "source-closure",
+    "observation-host-binary",
+    "observation-host-source",
+    "observation-library-source",
+    "tdh-catalog",
+    "tdh-evidence-emitter-source",
+    "tdh-property-reader-source",
+    "acquisition-host-binary",
+    "acquisition-host-config",
+    "chronology-revision"
+  ],
+  "requiredCorrections": [
+    "Compose the new typed provider into one non-test campaign factory with early parent/thread hooks",
+    "Version/bridge the old native transport branding and close-result contract; do not set complete=true merely to satisfy old consumers",
+    "Bind actual worker roles, exact dynamic import destinations and package resolutions in reviewed configuration",
+    "Supply qualified catalogue/build/path identities and later observed runtime DLL closure; never use synthetic schema metadata"
+  ],
+  "physicalAuthorization": false
+}

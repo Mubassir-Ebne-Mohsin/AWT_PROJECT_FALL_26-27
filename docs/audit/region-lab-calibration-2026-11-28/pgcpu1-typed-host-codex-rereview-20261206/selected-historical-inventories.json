@@ -1,0 +1,875 @@
+{
+  "count": 169,
+  "baselineCount": 164,
+  "faults": [],
+  "inventories": [
+    "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-acquisition-contracts-20261205/source-inventory.json",
+    "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-acquisition-descendants-20261205/source-inventory.json",
+    "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-bootstrap-v3-20261206/source-inventory.json",
+    "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-coverage-capture-v2-20261206/source-inventory.json",
+    "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-coverage-v2-20261205/source-inventory.json",
+    "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-native-lifecycle-v2-20261206/source-inventory.json",
+    "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-native-producer-20261205/source-inventory.json",
+    "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-observer-rpc-v2-20261206/source-inventory.json",
+    "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-private-host-20261205/source-inventory.json",
+    "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-runtime-wiring-20261206/source-inventory.json",
+    "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-typed-campaign-20261206/source-inventory-final.json",
+    "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-typed-parent-20261206/source-inventory.json",
+    "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-typed-runtime-20261206/source-inventory-final.json"
+  ],
+  "supersededHistoricalRows": [
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-journal-v1.mjs",
+      "historicalInventory": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-acquisition-contracts-20261205/source-inventory.json",
+      "historicalSha256": "658d66cb8999908e5862934f432cb9a179ecaf26aa971ad10595de5a09535353",
+      "selectedCurrentSha256": "ba70bfd807f9e6aa065cfbf9c68ea8d8b358865e929a382c6d2df0d76862e0be"
+    }
+  ],
+  "pins": [
+    {
+      "path": "calibration/region-lab/protocol.v4.proposed.json",
+      "bytes": 29020,
+      "sha256": "7b2a97f7cac4e3ec62cd6eb24cee2a4037825e99d0b4218c7235d333659f3694"
+    },
+    {
+      "path": "calibration/region-lab/pgcpu1-live-producer-contract.v1.proposed.json",
+      "bytes": 2643,
+      "sha256": "ebe56d873f612053a898b1c4260f0c32d785094bdf66fcba1e5e90ffa421592a"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-native-lifetime-journal-v1.mjs",
+      "bytes": 5383,
+      "sha256": "72acbc89ea697ac9b39da1a76648fcf350c074a6221c6d3bd41e0ec9df62e578"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-lifecycle-capture-v1.mjs",
+      "bytes": 9723,
+      "sha256": "a266513bbeef0adde93ee016efb64a3d75472c434d22dc3993173a294ee96640"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-runtime-capture-v1.mjs",
+      "bytes": 10857,
+      "sha256": "837d2c3e6a5fa7a4e29d7440ff4db6f919a392603c249104d6e6a36ea68f140c"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-win32-etw-v1.cs",
+      "bytes": 18765,
+      "sha256": "9dd6bd1c1c54b1f64d3a6051823324928957c16f76e2dddb5e38308bfe25b0a9"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-deferred-native-journal-v2.mjs",
+      "bytes": 12057,
+      "sha256": "af5310f896da60f4216a61eadd195f722de8cf645ba16efa578c9d75b5fce8cb"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-deferred-runtime-v2.mjs",
+      "bytes": 9922,
+      "sha256": "6c245f7b7e83a3ee3830a0291efa622e7fcd7cece7659b90a1a86ff7f043f289"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-deferred-native-v2.test.mjs",
+      "bytes": 17317,
+      "sha256": "6d0a0ebb87a42e3cf11d944b1de8c1886f755a918f894c5995d6694a3188f204"
+    },
+    {
+      "path": "calibration/region-lab/pgcpu1-discover-capture-prefix-v1.mjs",
+      "bytes": 3971,
+      "sha256": "fe43e1007abe7631ea6978911eed5fba3fab2ca989bfae2163676acd1e495daf"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-early-entry-v1.mjs",
+      "bytes": 1567,
+      "sha256": "d26c11f3170f21733550f750d7326c223f0b32fce6c90cd38e2a237ee0c734be"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-early-observed-launch-v2.mjs",
+      "bytes": 17504,
+      "sha256": "6dbc576a711cb2ee52040239e018958d2e1ab3cb390d57178b67803ed05ee2d8"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-early-observer-v1.mjs",
+      "bytes": 6438,
+      "sha256": "a71469e2720cf2c7f2eb0e6c47dc1c4458af59ebc03523a053fa83aa93be86a2"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observation-authority-v1.mjs",
+      "bytes": 7430,
+      "sha256": "6e85c91755d8a83681189085d5a68907ed552ff046075c7e564911b6637aaf21"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observation-port-v1.mjs",
+      "bytes": 4344,
+      "sha256": "88bfae4433304798c3520d34e4d72d257757f4e5b2e65d364e260142533265ff"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observed-parent-bootstrap-v1.mjs",
+      "bytes": 1461,
+      "sha256": "3ae3eb933df46160ab86bf8dea36cfff91fc5ec4eec019c3d01651725804d892"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observed-thread-bootstrap-v2.mjs",
+      "bytes": 1968,
+      "sha256": "fe1a967e2fda462a7dbca2b15c8b0df120883a6e5faa1744b12c161bc623a6ea"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-private-capture-v1.test.mjs",
+      "bytes": 23057,
+      "sha256": "555e314db70c91f72d82abd8dfa9689bbc231422465df622c7777ff522d436be"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-private-etw-host-v1.cs",
+      "bytes": 10247,
+      "sha256": "1ffcc2b4db2331421b9bd1add51fe932454f5c7b4fef4a03e073c8870e7229a6"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-private-launch-fixture-v1.mjs",
+      "bytes": 9195,
+      "sha256": "c4a13e485ab08f26cd5243065088916f6245291e60b0d700b059ffdee6f97783"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-private-native-transport-v1.mjs",
+      "bytes": 12908,
+      "sha256": "299ccca60f0ee38fcf8bc2bc06ae18aee42f7c76f2ddc59f5e659ba41d3e0705"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-win32-etw-v2.cs",
+      "bytes": 19036,
+      "sha256": "0e8af7cc79aa524b8f900838be8e002f21af99b06ca37cb75d9867568179d154"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-live-collector-v2.mjs",
+      "bytes": 18212,
+      "sha256": "a319448a2caa69f564e3505d97b0e2676b8763965152927b29ec5377ca95d810"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-deferred-native-journal-v3.mjs",
+      "bytes": 12121,
+      "sha256": "1066f5f93f26c57c66d2da64973fe6dc25e92824776cf02df3af2ce081fc2e54"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-deferred-runtime-v3.mjs",
+      "bytes": 15070,
+      "sha256": "e0ea8b6fe424d2605b34ae0557c5320646903671a9c3ae5b90d5e9b6446803c8"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-live-collector-fixture-v2.mjs",
+      "bytes": 9485,
+      "sha256": "00dfb6a96c6d36d57eb13c97464941e32dc11086f66dc03c4728ea2ab3cdf25b"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-collector-launch-fixture-v2.mjs",
+      "bytes": 9192,
+      "sha256": "0fd3a152bd73b61fc2f1ccd18c7eae548fcbf65d6c352664fa07f302f851bccd"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-live-collector-v2.test.mjs",
+      "bytes": 14347,
+      "sha256": "27da8e1bd8f63e85b2b1d57f166cdff4cbc039ca4be0a6edac7c266eeeb65701"
+    },
+    {
+      "path": "calibration/region-lab/pgcpu1-discover-live-prefix-v2.mjs",
+      "bytes": 4002,
+      "sha256": "18728709f46edab7e55ce2ad26c6024c68e62d0016f7cccb8ac3d00b249b1a1f"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-live-collector-v3.mjs",
+      "bytes": 19207,
+      "sha256": "e6b520d8901936f707502227979ee186dacb837ad1e447bee0acfbcd25ae4245"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observed-coordinator-v2.mjs",
+      "bytes": 19427,
+      "sha256": "61de01309f6f02d2332c7544c8f16e50c10e327628f4af595a63a8d08d527ab3"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observed-campaign-v2.mjs",
+      "bytes": 11536,
+      "sha256": "4c1589b9f8d03cfba32118972a1a9cf4596fc319b9df60cf3999c01d015b3f53"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-deferred-lifecycle-v2.mjs",
+      "bytes": 9483,
+      "sha256": "046f2c51aa8db78aaa32d727e9ba0bf58879b82b88e9feb2ddfb5c54e5a3c1ba"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-deferred-command-capture-v2.mjs",
+      "bytes": 3663,
+      "sha256": "8a97cdc449c7207ab305443113f42389e93c3584f6887f83682ab47724ae1a6d"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observed-cluster-v2.mjs",
+      "bytes": 12521,
+      "sha256": "c31c1f76b94452c817f36602a646d64debaa2d0e08717121642b21ae80bf30b2"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-live-cell-binding-v2.mjs",
+      "bytes": 10222,
+      "sha256": "ba85b03bbd145ce42f9d7abe896b1aa1793cc334476076a71e9f9fd1af2fcfea"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observation-close-v2.mjs",
+      "bytes": 1343,
+      "sha256": "4401083d0731ddd396c9a2dc218401901f9f95abb585dd40bbc5113b3495ed18"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-owned-parent-bootstrap-v2.mjs",
+      "bytes": 2880,
+      "sha256": "968a45e2ee5b3c41adead3133e384a0eed4ca73bdeb139e7791a8846f9bfd27b"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-deferred-cell-fixture-v2.mjs",
+      "bytes": 9595,
+      "sha256": "ab7cf586593350d3e11602c39401422bf5b36f1cda150852dada5435317d5858"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-deferred-cell-launch-fixture-v2.mjs",
+      "bytes": 9333,
+      "sha256": "54180f9aabbc3d675d825089d5bf3a1b2da798e03765ffc54d6aac1352e52f11"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-deferred-cell-integration-fixture-v2.mjs",
+      "bytes": 6648,
+      "sha256": "e5ddf21a60e10d71fde2a6eca70e85d2054adf39848d7d2164f1b8b89eadaccf"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-deferred-cell-v2.test.mjs",
+      "bytes": 9506,
+      "sha256": "60b8ee6fa714301ca54be303a4bb90b4dc70bfb2515545c43b20cde677f9ba81"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-versioned-run-fixture-v2.mjs",
+      "bytes": 1860,
+      "sha256": "94fe8b6b47d0382ad44955651fc49941f42d898b08649b3ba52e7a1d7dbd2c4e"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-versioned-cluster-fixture-v2.mjs",
+      "bytes": 3128,
+      "sha256": "0f2742ad521ce2086f732e25245f0b0497fe4ca0411dc0f68238150c74e97dc6"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-versioned-campaign-v2.test.mjs",
+      "bytes": 6144,
+      "sha256": "20e7f834eca56306d9ddb9ef486f4e5711f4fa4f47e9a1dbce0fece1e45df497"
+    },
+    {
+      "path": "calibration/region-lab/pgcpu1-discover-lifecycle-prefix-v3.mjs",
+      "bytes": 4036,
+      "sha256": "83ae30393944e40533492ba133a513b1f367c839476efa9615bd63118609303d"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-acquisition-kernel-v1.cs",
+      "bytes": 16492,
+      "sha256": "b0fdd14f6a3f2979718354232838c02efa2b82bc5f064bc4ddd43bf3d9ab9b8f"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-engineering-driver-v1.mjs",
+      "bytes": 8912,
+      "sha256": "be83a566b670d8a6326078fb0439230b927f45cb58c7cdd0aadee624aad492ab"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-native-producer-v1/base-fixture.mjs",
+      "bytes": 2275,
+      "sha256": "00c810a9cf70d598f81059eeef982c5822f75b0d12b3003810eee5f5119b0021"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-native-producer-v1/fixture.mjs",
+      "bytes": 3538,
+      "sha256": "0d1cc3f6d816664fc2943b4bfc87cf7a509cc296bc7ffa797f374275dc949b4b"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-native-producer-v1/driver.test.mjs",
+      "bytes": 7194,
+      "sha256": "a4a3dd5fe2cbb8fcf3339ae6808e1f32c19f53f5b2380fd038aa84a37d994661"
+    },
+    {
+      "path": "calibration/region-lab/tools/pgcpu1-native-producer-faults-v1.mjs",
+      "bytes": 3961,
+      "sha256": "0f3273fce8777eaf72fa6ac4068e26d9b3980468abbda72e293af46c3923cd28"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-journal-v1.mjs",
+      "bytes": 6084,
+      "sha256": "ba70bfd807f9e6aa065cfbf9c68ea8d8b358865e929a382c6d2df0d76862e0be"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-descendants-v1.mjs",
+      "bytes": 6973,
+      "sha256": "15d90e63097d6aa833e64223a39168832d0e801524571c26866d467feec0dd29"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-emergency-proof-v2.mjs",
+      "bytes": 5576,
+      "sha256": "9d23451bed9367d315665e8e56543842d98ad365d05f51828cd90713a9867a3b"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-native-integration-v1.mjs",
+      "bytes": 3926,
+      "sha256": "42f278522cd7daf478d00dbc31d1511d379caa06612c124544be41a4e62bcd94"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-acquisition-next-v1/base-fixture.mjs",
+      "bytes": 2275,
+      "sha256": "00c810a9cf70d598f81059eeef982c5822f75b0d12b3003810eee5f5119b0021"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-acquisition-next-v1/fixture.mjs",
+      "bytes": 4103,
+      "sha256": "e2fc802feefd8366ed2aed240450d3cc464c3819f44a52dc017ce7905a5fcece"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-acquisition-next-v1/contracts.test.mjs",
+      "bytes": 8891,
+      "sha256": "22b8d6256efc885b062eb2d74d5d2c14f875442cd2a1f0c4457822b30e406138"
+    },
+    {
+      "path": "calibration/region-lab/tools/pgcpu1-acquisition-next-faults-v1.mjs",
+      "bytes": 5007,
+      "sha256": "c1bd0d864b69fd6b3fe5891b6ec3794c918873c4d30dc810ce378980f185506a"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-acquisition-private-host-v1.cs",
+      "bytes": 14661,
+      "sha256": "a9636eb75642fc5da25fd6f62c2eb64a9d4311839a164c7faa4c4e78f2d58384"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-private-pipe-v1.mjs",
+      "bytes": 14424,
+      "sha256": "639977ab7148326ed797c382828e00cd0fc28654692fa996d329f7302a59f02c"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-process-decoder-v1.mjs",
+      "bytes": 3823,
+      "sha256": "5b24ded1402d6fb17ce859cbcc45077b10b4c71fea928baad81b1eac47c13060"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-host-provider-v1.mjs",
+      "bytes": 3418,
+      "sha256": "7de5a4d757989df7364643404309a2b952052d65ebb2e8f1c23dbf457bd0ae1e"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-private-host-v1/base-fixture.mjs",
+      "bytes": 2275,
+      "sha256": "00c810a9cf70d598f81059eeef982c5822f75b0d12b3003810eee5f5119b0021"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-private-host-v1/fixture.mjs",
+      "bytes": 3693,
+      "sha256": "175dbf805ff9075cc2bc3603469f1f86aa0b54eff7333100b195488d15564ebc"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-private-host-v1/host.test.mjs",
+      "bytes": 8150,
+      "sha256": "81b4a36ff15349bf5799c8d4052ed7ad40e111eaf99d13b171a0f876f268669c"
+    },
+    {
+      "path": "calibration/region-lab/tools/pgcpu1-private-host-faults-v1.mjs",
+      "bytes": 4850,
+      "sha256": "3cef54cf80da90a287ff984e71ebbf7c17abf9122ab64b0c14f09f2b875b771a"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-coverage-policy-v2.mjs",
+      "bytes": 3291,
+      "sha256": "e8108252d021b3cd0c70dadb0648e2d0447edc6eb279919b89d473910663da41"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-descendants-v2.mjs",
+      "bytes": 8491,
+      "sha256": "eb8bf6c3256f68bf0ac08cec22d37a6115145a8d08a98aed180314b99688a63d"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-active-cap-proof-v2.mjs",
+      "bytes": 4910,
+      "sha256": "3923ee60c2e2d568c00b3bd9551bc226697d8c458eaca3226e3232c229e31357"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-tdh-schema-v2.mjs",
+      "bytes": 6305,
+      "sha256": "e81c5ed8aae9c70553d85cbd09a66a5f66157c6f7d95ada733fb43c4a227db33"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-acquisition-kernel-v2.cs",
+      "bytes": 16478,
+      "sha256": "d5ea6515be56b9db8899367fc44904722dc113fdbfdc1a712b7fa3047719eb8e"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-acquisition-private-host-v2.cs",
+      "bytes": 15215,
+      "sha256": "4ea0ab208526ee8792374d64c19d4e1fe934dec150bf67b61de9f2dacd9119bf"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-tdh-property-reader-v2.cs",
+      "bytes": 3782,
+      "sha256": "03ae587a30263a2921aed0a0a96c31e1bdeb3275294ca730f26251649f0e923c"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-coverage-v2/base-fixture.mjs",
+      "bytes": 2275,
+      "sha256": "00c810a9cf70d598f81059eeef982c5822f75b0d12b3003810eee5f5119b0021"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-coverage-v2/fixture.mjs",
+      "bytes": 6115,
+      "sha256": "686ff6edd0ea387b37c03592bc42eab89d47fad9f60b34e7d34dd2a973be08a4"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-coverage-v2/coverage.test.mjs",
+      "bytes": 12625,
+      "sha256": "68e33219043e4039d02803034d5ff8c2103c86aaddeda2fe92c69d4d649066ee"
+    },
+    {
+      "path": "calibration/region-lab/tools/pgcpu1-coverage-v2-faults.mjs",
+      "bytes": 4718,
+      "sha256": "6c6082c0cca8cae1f99b3f2e0a70053e425d5ccb199205e467cb2a17cb63bc58"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-coverage-capture-v2.mjs",
+      "bytes": 8425,
+      "sha256": "86bc1137988650f8f4408cc9f8acb8b189bf0cff85e0ac8483b66c4bf5137b06"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-coverage-capture-v2/fixture.mjs",
+      "bytes": 6571,
+      "sha256": "72abde52245c3ebdfce3ac0e5cead9f7b2480edcf39e96b68377393a65064609"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-coverage-capture-v2/capture.test.mjs",
+      "bytes": 8555,
+      "sha256": "b38780dbeabbb7683f744b969e5c7b7e0bcb7925f874d537234f3a13841c5252"
+    },
+    {
+      "path": "calibration/region-lab/tools/pgcpu1-coverage-capture-v2-faults.mjs",
+      "bytes": 3473,
+      "sha256": "72cb642124575347982a4c3c8ff1166cca8978571211faf9adda32daacf58c4c"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-private-pipe-v2.mjs",
+      "bytes": 15526,
+      "sha256": "6f690ae4b8cbe453650edc22226a99cdf6e663e225de139d5947ec6ddd600b75"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-host-provider-v2.mjs",
+      "bytes": 3570,
+      "sha256": "52703caabf9002886024db9b5aea3877681f1b988f4024d7611259c3711c24ea"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-coverage-provider-lifecycle-v2.mjs",
+      "bytes": 7728,
+      "sha256": "41a26b12ca08f7bc1dd3a92e8a75b2f4f613fc04a16363b66a81cde381ae01dc"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-acquisition-kernel-v3.cs",
+      "bytes": 16548,
+      "sha256": "f8c02979095cde48a36e29e5b8105639de979e16efd4e00b5a107c6596ff0ca5"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-acquisition-private-host-v3.cs",
+      "bytes": 16072,
+      "sha256": "6137e16c3d98d2f23803bb4bef1f6772d86dbca2b038cafcd8ae11abba0680a3"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-job-evidence-emitter-v2.cs",
+      "bytes": 3107,
+      "sha256": "86c41a3e16b1bef4861e776419a740e1fe364e85742c8bac854b8aa4d581932d"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-tdh-evidence-emitter-v2.cs",
+      "bytes": 6690,
+      "sha256": "6556d82b480506c1dc385dccb1f14e9e81c35f6f4504fafe2a8e721f583a9944"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-win32-etw-v3.cs",
+      "bytes": 17550,
+      "sha256": "628394786fc5409ef46422d42dc3e64e1e4ed44a40de68f4e56b138cb9135454"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-native-lifecycle-v2/base-fixture.mjs",
+      "bytes": 6707,
+      "sha256": "f1ba21d891067a5516ac429c18147ea6f7c91c75cf981701ecdf3c5455533c84"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-native-lifecycle-v2/fixture.mjs",
+      "bytes": 6533,
+      "sha256": "d8e95bed05d75daffede21c6f7be18b146cede5c8a1a35ec364d635a7cdba2ec"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-native-lifecycle-v2/lifecycle.test.mjs",
+      "bytes": 10921,
+      "sha256": "18be73adf7897b7eb38b838b259b07dd3b085bd3f2fde60f5f09d6948f7971d6"
+    },
+    {
+      "path": "calibration/region-lab/tools/pgcpu1-native-lifecycle-v2-faults.mjs",
+      "bytes": 4393,
+      "sha256": "0c0295d156fe2a3dc883f7dc51be22c246193ea60697b063d1d4d11cfbe329ee"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-bootstrap-admission-v3.mjs",
+      "bytes": 5165,
+      "sha256": "8a417f1d50c6dfa71d0268e24a604785604d810944f6e857c2762270c9bf8427"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-active-cap-proof-v3.mjs",
+      "bytes": 5230,
+      "sha256": "904be2ff45fb9b6a068d644a09412da9ad9a568b179209fa4270878cd0d3e287"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-coverage-capture-v3.mjs",
+      "bytes": 9010,
+      "sha256": "662f173f5e3b7a981110df2763d43144b4ea1f2b0b877bf772382bf6a0b54950"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-private-pipe-v3.mjs",
+      "bytes": 15791,
+      "sha256": "6d9e1b6bb9884b2f231d480199408bdef41d6cc79c3ed1f914c8573bd56d1975"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-host-provider-v3.mjs",
+      "bytes": 3570,
+      "sha256": "5f8f29a94d4fcdfb609be06c5eff404c577a9ad3c850902e0abd0962657dac82"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-coverage-provider-lifecycle-v3.mjs",
+      "bytes": 7871,
+      "sha256": "78d0cdd4a122e8113aaa537569c04f285f7c3034318e0c500a4bf08ae4d20a0f"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-job-evidence-emitter-v3.cs",
+      "bytes": 5522,
+      "sha256": "16c2bb85da3d18b80343d01a59df33c53e456664fe28eaaa3f1a6c3072fb5f4c"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-acquisition-kernel-v4.cs",
+      "bytes": 16548,
+      "sha256": "266a7c61aeb64bc60cffec208c89ee3c1951dbc7e3c252c5ba565d75a56b34a8"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-acquisition-private-host-v4.cs",
+      "bytes": 16281,
+      "sha256": "8dca724cbcbc7938bef8c0c914e465cdf36bd3412e37e938d41170b1d320e27d"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-bootstrap-v3/base-fixture.mjs",
+      "bytes": 6707,
+      "sha256": "f1ba21d891067a5516ac429c18147ea6f7c91c75cf981701ecdf3c5455533c84"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-bootstrap-v3/fixture.mjs",
+      "bytes": 8054,
+      "sha256": "c5a2539e12a4ebf750205811af2a24c0be4e4c5b9aa81362cb88085ac31a1c33"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-bootstrap-v3/bootstrap.test.mjs",
+      "bytes": 9312,
+      "sha256": "f7b38bac999c5ed8604755659ad411504cd15e1c6ca7aa0c4d8859b6ab151376"
+    },
+    {
+      "path": "calibration/region-lab/tools/pgcpu1-bootstrap-v3-faults.mjs",
+      "bytes": 4629,
+      "sha256": "b96e14a8b5f33d9bd7713d273542107f006b27258f280d6bfd6803357bb2fc05"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observer-catalog-v1.mjs",
+      "bytes": 2925,
+      "sha256": "58278e3576603427e6b217d9c65906c10f9ad89c0a025efd479341a96e1ee82d"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-private-observer-rpc-v2.mjs",
+      "bytes": 18911,
+      "sha256": "021972a2c7c69715e889674d6bc2508bbb1fc0b66e7e04ccdba2f2e110d9a3a9"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observer-provider-bridge-v1.mjs",
+      "bytes": 4860,
+      "sha256": "189b31bd10b2430cc180c4437173bd3da78dff810c3143b6e67f4235b7c941b6"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-private-pipe-v4.mjs",
+      "bytes": 15767,
+      "sha256": "ec2661dff2267ad2acb2211e539bef84b393fd01068f5a375b8439b074ffc3b3"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-host-provider-v4.mjs",
+      "bytes": 3570,
+      "sha256": "a3e06298ab80e552297a5e31347f81c70ce8c6cca01865f58140f0be3a76cddf"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-coverage-provider-lifecycle-v4.mjs",
+      "bytes": 7871,
+      "sha256": "1e8e02a26b7a18a435e4704f1287dfc5d731859e70712d5b0a11594a2db08e98"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-private-etw-host-v2.cs",
+      "bytes": 15782,
+      "sha256": "801873687853fc387dfca5f599153ee464fbe3f804e9fd1951ae544898a110ef"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-tdh-evidence-emitter-v3.cs",
+      "bytes": 8732,
+      "sha256": "01d92db32595043d78a6d613fd1dd92d20209e199aafe2bedfdb4654b41b957c"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-win32-etw-v4.cs",
+      "bytes": 17992,
+      "sha256": "70b13860fd7255be064ea600c91a1ea6888d07e640abc1441cdc0714ebc639e1"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-observer-rpc-v2/base-fixture.mjs",
+      "bytes": 6707,
+      "sha256": "f1ba21d891067a5516ac429c18147ea6f7c91c75cf981701ecdf3c5455533c84"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-observer-rpc-v2/fixture.mjs",
+      "bytes": 8084,
+      "sha256": "43f74c3ae1be092454cd94d8215a1983f737af8bfc53ba7e6b9bfc745ede3df7"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-observer-rpc-v2/observer-fixture.mjs",
+      "bytes": 4528,
+      "sha256": "b282a9b3b6888e59f0382446f97fbbe260c5dea453b525c0f08c108b4b206cf2"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-observer-rpc-v2/rpc.test.mjs",
+      "bytes": 13090,
+      "sha256": "ba0e7a7903aacef65ed1150e91f39e41981ae543a155e83236bdd9eb74c4f57c"
+    },
+    {
+      "path": "calibration/region-lab/tools/pgcpu1-observer-rpc-v2-faults.mjs",
+      "bytes": 4730,
+      "sha256": "9545e5deefeaf256b7051927ac6fb19358dc7967cda72d03865ae57eedfbaf7a"
+    },
+    {
+      "path": "calibration/region-lab/pgcpu1-discover-qualification-v3.mjs",
+      "bytes": 5965,
+      "sha256": "ffd13a9d9df5982cff07145eb824d99e7662d05508b558c54edba0d55faa0f2d"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-inactive-review-v3.mjs",
+      "bytes": 5922,
+      "sha256": "59864bdd93ab22676b3c25c75a5cfbd1224c802202761fe24528e83bd1a28f51"
+    },
+    {
+      "path": "calibration/region-lab/pgcpu1-qualification-review-v3.mjs",
+      "bytes": 843,
+      "sha256": "ed8dcd0398a2453b5217cab7a27a5928e527494f00210a1548d1222dcc3d7570"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-inactive-review-v3.test.mjs",
+      "bytes": 3684,
+      "sha256": "d82d1239a090867fe30060e2f81a7946a5f1d2c46662fcf51a6f47c37837ebc4"
+    },
+    {
+      "path": "docs/region-lab-review-tools/inactive-review3-faults.mjs",
+      "bytes": 3286,
+      "sha256": "23fc886cdcffcca4e410b27b117fd56de6cf4631e7d59b6b4d10ca738ccd2589"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-typed-campaign-session-v1.mjs",
+      "bytes": 11659,
+      "sha256": "6ad7f6d0063cb29684f4e1cd35827216597d4d94ce2b42815d7cf0111ffda9f9"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-typed-campaign-cell-v1.mjs",
+      "bytes": 2130,
+      "sha256": "73dcde6ce60062b4cdcd2a3e582bdf968b88f156473f3a9cdaefeb1e13825785"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-typed-campaign-session-v1.test.mjs",
+      "bytes": 9859,
+      "sha256": "bda6f4333950cb86791008f46d83a97c5088b7f9f1cf690156f8d360b02ab565"
+    },
+    {
+      "path": "docs/region-lab-review-tools/typed-campaign-faults-v1.mjs",
+      "bytes": 4096,
+      "sha256": "546d1b710818c56d801bcdf7918b3659bf7bc73e6107bd710d7f33a5bf65b40f"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-runtime-snapshot-v1.cs",
+      "bytes": 3022,
+      "sha256": "c87680d4f59a54e4d20773dfdde4253d894451ebfd9bd86533cf995deb206f31"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-runtime-thread-v1.cc",
+      "bytes": 2901,
+      "sha256": "fc379e83c602083fe2140a338253c7c4da84e576e0d983a96872fdd55630601c"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-private-etw-host-v3.cs",
+      "bytes": 17028,
+      "sha256": "7727f5216d346d727487d839862d6dc805e5bb4fb1acd6cc9ce6b4605ae95c41"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-win32-etw-v5.cs",
+      "bytes": 18379,
+      "sha256": "007ce8e1414ac2cf839ea9bf65bff68419276b43b49c6ec290e07994d689bb44"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-tdh-evidence-emitter-v4.cs",
+      "bytes": 8881,
+      "sha256": "f14ea43a9780ff35bb8760c398be92c66e01f1e2e07e17c164aee15a01879bed"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-private-observer-rpc-v3.mjs",
+      "bytes": 20410,
+      "sha256": "79964aaf833d527def8dca8fed234982a3ffe6fcc34dd539e7235a4c21831657"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-runtime-thread-channel-v1.mjs",
+      "bytes": 10215,
+      "sha256": "5f1df1764bfeba442c80d7a4c2c521032696195ab0c21577825f028ae5a38298"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-typed-runtime-collector-v1.mjs",
+      "bytes": 14551,
+      "sha256": "413118631ee2e75cf966be0b43907be6cfe9370438fd1e900a89724387758ee8"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-typed-runtime-v1/fixture.mjs",
+      "bytes": 4723,
+      "sha256": "b407c4c2addc8f80b1b2b23c101b8c3147b6269237708607422c6e51b9a966d8"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-typed-runtime-v1/collector.test.mjs",
+      "bytes": 17629,
+      "sha256": "8ea69c36e66f934cbb11f9b18b43122be1dd7bd2596a640686205f27e4aef996"
+    },
+    {
+      "path": "docs/region-lab-review-tools/typed-runtime-faults-v1.mjs",
+      "bytes": 5820,
+      "sha256": "46eb215181a94de8a07a0cf1bb7526437717ef2e9721893abc2119ffa35c7ace"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-host-provider-v5.mjs",
+      "bytes": 3570,
+      "sha256": "e45effd12d06b9b7662ce5bb79e657c05e518cd497291fe5d640e0a54faaa850"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-private-pipe-v5.mjs",
+      "bytes": 15769,
+      "sha256": "a754dd0fcb16cac8ec551785be8304d1f03efa1f81ca7d3fc708ab5df06ecebd"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-coverage-provider-lifecycle-v5.mjs",
+      "bytes": 7871,
+      "sha256": "977745f447bc3e4f036419916564ecdc8cbe15de773e9bc0451e7971c58f8c79"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observed-campaign-v3.mjs",
+      "bytes": 11491,
+      "sha256": "99be460882c4bc1e8a9bf2bedabe0a52bd7eaba9f63653873a62f384da0ca108"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observed-thread-bootstrap-v3.mjs",
+      "bytes": 2563,
+      "sha256": "41434c89f1e20b2606e7588a2bb15545e1e4d4c5b317d313a2e6f8dce26f1e30"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observer-provider-bridge-v2.mjs",
+      "bytes": 4860,
+      "sha256": "6cfcf6759af59b1e9791fc77c5a3fe9c4a851aca651c457af833bd236e80422e"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-owned-parent-bootstrap-v3.mjs",
+      "bytes": 3710,
+      "sha256": "7aed25a7cedaae5724442d97af0a5f9ea20e805759cbddc21867ae7a6da58096"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-typed-campaign-cell-v2.mjs",
+      "bytes": 3309,
+      "sha256": "d4f080e023ad8ccec099f0a3ef9637b10247705233bd03afc6f72f72a8abe1ae"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-typed-campaign-result-v1.mjs",
+      "bytes": 2451,
+      "sha256": "193e16f3e76461b4c1b1c6468157634bf2329d2ebd5814e2e9fc2a629672ea13"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-typed-campaign-session-v2.mjs",
+      "bytes": 15100,
+      "sha256": "815709bc6078f5b113c9a6e5e4b1b8d6662a6b4a9364475680557792a3b128d0"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-typed-runtime-worker-v1.mjs",
+      "bytes": 8623,
+      "sha256": "b64f0c0ac3f20dc372a3714b96d837b63a83348a1f8a5fb9f9995371a205b3b9"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-runtime-wiring-v1/bootstrap-worker.test.mjs",
+      "bytes": 8079,
+      "sha256": "af000c948bf3181f3974e07923cea7c4d9988b3253427a8e15e40fb92abd2157"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-runtime-wiring-v1/campaign.test.mjs",
+      "bytes": 2035,
+      "sha256": "c118888badcc54681006e974c3cd199072c9f0db54d18e07290fb25cd7cfc2bc"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-runtime-wiring-v1/control-fixture.mjs",
+      "bytes": 8116,
+      "sha256": "af0e9cb8762f21580481873a71f4a2c2818e0e677fe80868e30cf29789ab0d5a"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-runtime-wiring-v1/integration.test.mjs",
+      "bytes": 10117,
+      "sha256": "e8e37ed19b3ec98be2e3aa171510316a409d56d5fbdf23c7c0cbe335620655cb"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-runtime-wiring-v1/observer-fixture.mjs",
+      "bytes": 4707,
+      "sha256": "4a2ca4a2a0e23b6497dcb6d034a2bc52fcdcad52b2d6b26852aef745d382d849"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-runtime-wiring-v1/session-fixture.mjs",
+      "bytes": 5990,
+      "sha256": "7e5d7f4c0f8bd301e9cf3c675aabe07aca1849981a20b62d9c3c44b341bb338e"
+    },
+    {
+      "path": "docs/region-lab-review-tools/runtime-wiring-faults-v1.mjs",
+      "bytes": 6105,
+      "sha256": "a1ac3b1746076b398d75fb85e0c7ab1c9a872289aae11322bfe00b1f2a8df622"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-typed-parent-entry-v1.mjs",
+      "bytes": 24924,
+      "sha256": "810ee07bf509e35fd9b07d03421aebc69bb1a57718919d43f81945802e2f4004"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-typed-parent-v1/fixture.mjs",
+      "bytes": 7871,
+      "sha256": "770fbc1f9ef2fd947eaf9be7806369d4e58ecb5b7ce534dd999b7ccd482b7382"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-typed-parent-v1/parent.test.mjs",
+      "bytes": 13262,
+      "sha256": "6e2c12e2c20a3f23cb879c5a53b7c53493fd115f86fc6274fd74c9066753639f"
+    },
+    {
+      "path": "calibration/region-lab/tools/check-pgcpu1-typed-parent-v1.mjs",
+      "bytes": 4840,
+      "sha256": "063f350e12462e790640dbcd42753792186918d574d02a310527fa4686387502"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-plan-v1.mjs",
+      "bytes": 6125,
+      "sha256": "d8c8ecd19d45af6541e5e8b44ea9ec17f754b652152167b4a40eefa1a940df0e"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-acquisition-v1/fixture.mjs",
+      "bytes": 2275,
+      "sha256": "00c810a9cf70d598f81059eeef982c5822f75b0d12b3003810eee5f5119b0021"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-acquisition-v1/contracts.test.mjs",
+      "bytes": 6399,
+      "sha256": "ce168a9e37867bd239d568c0eb730ec7a454ec78d30a3fa839b17f8216fd783e"
+    },
+    {
+      "path": "calibration/region-lab/tools/pgcpu1-acquisition-contract-faults-v1.mjs",
+      "bytes": 3809,
+      "sha256": "c2cc34c98377523a94cc35e05caea2d1a8bfb6de60156a0e5b571cd317586911"
+    },
+    {
+      "path": "docs/REGION-LAB-QUALIFICATION-REVIEW3-2026-12-06.json",
+      "bytes": 36988,
+      "sha256": "1b6d228723a7839c5f34afde883a9176ef02b7c7a73ba409e7614388b45921fe"
+    }
+  ]
+}

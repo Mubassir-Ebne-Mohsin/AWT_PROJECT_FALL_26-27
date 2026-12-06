@@ -1,0 +1,74 @@
+{
+  "dateLocal": "2026-12-06",
+  "reviewer": "Antigravity (solo, no subagents)",
+  "milestone": "S8-M4",
+  "target": "Codex R3 mandatory acquisition-sealing correction (8-file inventory)",
+  "verdict": "ACCEPTED_SOURCE_ONLY",
+  "p1Findings": 0,
+  "p2Findings": 0,
+  "inventoryPath": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-required-seal-20261206/source-inventory.json",
+  "inventorySha256": "95ae313ab369018a005cf5019e2a6d9802d3b9d8a911a7903aa6b629cf55de3a",
+  "inventoryShaMatched": true,
+  "eightFilesMatched": 8,
+  "independentVerification": {
+    "newRegressions": { "passed": 9, "failed": 0, "total": 9 },
+    "combinedOfflineSuite": { "testFiles": 20, "passed": 530, "failed": 0, "cancelled": 0, "skipped": 0, "todo": 0, "total": 530 },
+    "esmSyntaxChecks": { "passed": 8, "total": 8 },
+    "behavioralFaults": {
+      "passed": 8,
+      "total": 8,
+      "classification": "testCodeFailure+AssertionError",
+      "outputDirectory": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-required-seal-antigravity-review-20261206/mutation-check"
+    },
+    "priorPins": {
+      "enumeratedPrior256Matched": 256,
+      "reviewedV3ManifestSha256": "943a6f53c44b0b5d67c0565331008604dfa923ebef33b84ca769292952d7d05c",
+      "reviewedV3FilesMatched": 18,
+      "priorV2ManifestSha256": "10bf5628f5f26801acf990ce8d36fa900a22aacdcda02d1a1eca07a6a291918d",
+      "priorV2ManifestMatched": true,
+      "existingTestsModified": 0,
+      "priorSourceFilesModified": 0
+    },
+    "independentAdversarialProbes": {
+      "initialPassed": 8,
+      "initialTotal": 13,
+      "initialNote": "Initial 5 probe assertion mismatches reflected stricter/earlier fail-closed enforcement (verifyPgCpu1SavedCellV2 already rejected R3 with PGCPU1_SAVED_V2_SETTLED; eventsLost=1 rejected at PGCPU1_REQUIRED_SEAL_CLOSURE; canonical DTO rejected oversized string at PGCPU1_ACQUISITION_JSON_VALUE; R1 early-dispose surfaced in bridge/lifecycle faults). Preserved in independent-probes-initial.json.",
+      "finalPassed": 13,
+      "finalTotal": 13,
+      "measuredToy73sSidecarBytes": {
+        "positiveTotalRuntimeEvidenceBytes": 8976613,
+        "positiveDecodedAcquisitionBytes": 3246706,
+        "positiveDecodedRuntimeBytes": 3444685,
+        "failedR3CountSidecarBytes": 10981393,
+        "failedR3CapSidecarBytes": 10981403,
+        "capBytes": 16777216
+      }
+    }
+  },
+  "remainingPrePhysicalBlockers": [
+    "Live multi-process PostgreSQL 17 descendant-identity integration blocker: buildRequiredAcquisitionSealV1 joins only journal-held roots, held cleanup leases, and the single held/adopted postmaster, failing closed (PGCPU1_REQUIRED_SEAL_UNJOINED_DESCENDANT) on both injected initdb->postgres(--boot) and postmaster->backend descendants. General live PostgreSQL readiness is NOT achieved until held-descendant identity capture and graph assembly for real PostgreSQL 17 preparation and backend descendants are implemented and verified.",
+    "Qualification-package / sizing gate: even the 1-DLL synthetic 73s+5s replay produces 8.56 MiB (pass) and 10.47 MiB (failed, where encodeFailedAcquisitionSealV1 duplicates observer.raw() alongside bridge.raw()) against the 16.00 MiB CAPTURE_BUDGET cap; real Windows DLL/descendant traces require explicit sizing/deduplication review alongside full V5/V4/V4/V5/V6 entry, chronology pin, exposure, catalog, and build-manifest package closure before separately authorized compilation/physical execution."
+  ],
+  "implementationEdits": 0,
+  "existingTestEdits": 0,
+  "nativeCompiled": false,
+  "nativeExecuted": false,
+  "realWorker": false,
+  "postgresql": false,
+  "etw": false,
+  "preflight": false,
+  "receiptActivation": false,
+  "fitting": false,
+  "physicalAttempts": 0,
+  "packageAccepted": false,
+  "physicalAuthorized": false,
+  "stage8M4Status": "ACTIVE",
+  "stage8Complete": false,
+  "historicalAccuracy": {
+    "passed": 29,
+    "failed": 9,
+    "inconclusive": 4,
+    "total": 42
+  },
+  "nextTask": "Resolve live PostgreSQL 17 multi-process descendant-identity capture/graph assembly (initdb preparation descendants under approved V2 policy 5af3b8e3 and postmaster auxiliary/client backend descendants) and complete the exact inactive qualification package / configuration / sidecar-sizing / exposure / build-manifest review before separately authorized native compilation, binary freeze, and physical qualification."
+}

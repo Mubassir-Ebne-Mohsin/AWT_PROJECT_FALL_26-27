@@ -1,0 +1,1711 @@
+{
+  "format": "pgcpu1-phase-b-acquisition-qual-v1",
+  "passed": true,
+  "stderr": "",
+  "pipeSnapshot": {
+    "started": true,
+    "closed": true,
+    "invalid": false,
+    "reason": null,
+    "bound": true,
+    "normalStopBound": true,
+    "pending": 0,
+    "bytes": 274594,
+    "processExit": {
+      "code": 0,
+      "signal": null,
+      "atMs": 9553.7661
+    },
+    "streamExit": {
+      "code": 0,
+      "signal": null,
+      "atMs": 9553.8183
+    },
+    "mapping": {
+      "qpcOrigin": "409003630419",
+      "frequency": 10000000,
+      "parentOriginMs": 761.3765500000001,
+      "uncertaintyMs": 0.19195000000001983
+    },
+    "complete": false,
+    "nativePending": true
+  },
+  "steps": [
+    {
+      "step": "startup",
+      "atMs": 774,
+      "data": {
+        "broker": {
+          "containerId": "acquisition-host-a0211702525dcff85843a93542b33db7",
+          "creationFileTime": "134410417487036461",
+          "handleLeaseId": "host-a0211702525dcff85843a93542b33db7",
+          "imageFileId": "9265aa51:00050000001c659c",
+          "imageSha256": "6bc9a44bbc344427826d11421b4745551e2537872b40d9e35ecdd65ca8596cb3",
+          "nonce": "a0211702525dcff85843a93542b33db7",
+          "pid": 16764
+        },
+        "mapping": {
+          "qpcOrigin": "409003630419",
+          "frequency": 10000000,
+          "parentOriginMs": 761.3765500000001,
+          "uncertaintyMs": 0.19195000000001983
+        },
+        "complete": false,
+        "nativePending": true
+      }
+    },
+    {
+      "step": "bind",
+      "atMs": 784,
+      "data": {
+        "complete": false,
+        "nativePending": true,
+        "normalStopSha256": "ce1fc83abef1656c63d7c05a0cab11cd2f09967333af78886c79fa3bc416ad8a",
+        "planSha256": "b400e2017b35ccd59c57dcc65c4de052bc113d2071a5acbbda020f548122424f"
+      }
+    },
+    {
+      "step": "prepare-dir",
+      "atMs": 809,
+      "data": {
+        "dataDir": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\.runtime\\pgcpu1-qual-diag-20261206\\diag-b87798df\\data",
+        "markerBytesSha256": "bf443ff016f85d56dc290dff5d144d2825397ab2b35fbc0170f27bce23f292c7",
+        "markerFileId": "9265aa51:00050000001c7259",
+        "observedQpc": "409004098950",
+        "ownerMarkerVerified": true,
+        "ownerSha256": "bf443ff016f85d56dc290dff5d144d2825397ab2b35fbc0170f27bce23f292c7",
+        "portFree": true
+      }
+    },
+    {
+      "step": "launch:initdb-1",
+      "atMs": 7417,
+      "data": {
+        "profile": "initdb",
+        "pid": 25688,
+        "created": true,
+        "resumed": {
+          "commitQpc": "409004285645",
+          "previousSuspendCount": 1
+        },
+        "exited": true,
+        "exitCode": 0
+      }
+    },
+    {
+      "step": "launch:pgctl-start-1",
+      "atMs": 7764,
+      "data": {
+        "profile": "pgctl-start",
+        "pid": 4148,
+        "created": true,
+        "resumed": {
+          "commitQpc": "409070256108",
+          "previousSuspendCount": 1
+        },
+        "exited": true,
+        "exitCode": 0
+      }
+    },
+    {
+      "step": "adopt-postgres",
+      "atMs": 7779,
+      "data": {
+        "ancestor": {
+          "containerId": "job-99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+          "creationFileTime": "134410417554389211",
+          "handleLeaseId": "lease-99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+          "imageFileId": "9265aa51:001b00000007269a",
+          "imageSha256": "9885ac53af9d67c76c1ddde87c19e6b15539d7c482bca70cd5ead5dad0b7ce3c",
+          "nonce": "99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+          "pid": 4148
+        },
+        "dataDir": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\.runtime\\pgcpu1-qual-diag-20261206\\diag-b87798df\\data",
+        "database": {
+          "database": "sf_pgcpu1",
+          "host": "127.0.0.1",
+          "port": 55470,
+          "user": "sf_pgcpu1"
+        },
+        "heldDescendantVerified": true,
+        "identity": {
+          "containerId": "job-99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+          "creationFileTime": "134410417555384777",
+          "handleLeaseId": "lease-d4ef4824bab7b02da90e276218578d989a997617336677fb89db715cf4fa130a",
+          "imageFileId": "9265aa51:004e0000000913b7",
+          "imageSha256": "f5dbfd059f8088b9511a02fc014e659369996fc7d3e88e47658b1cfa2fbb02d2",
+          "nonce": "d4ef4824bab7b02da90e276218578d989a997617336677fb89db715cf4fa130a",
+          "pid": 13808
+        },
+        "markerFileId": "9265aa51:00050000001c7259",
+        "observedQpc": "409073801907",
+        "ownerSha256": "bf443ff016f85d56dc290dff5d144d2825397ab2b35fbc0170f27bce23f292c7"
+      }
+    },
+    {
+      "step": "launch:createdb-1",
+      "atMs": 8156,
+      "data": {
+        "profile": "createdb",
+        "pid": 19144,
+        "created": true,
+        "resumed": {
+          "commitQpc": "409073860224",
+          "previousSuspendCount": 1
+        },
+        "exited": true,
+        "exitCode": 0
+      }
+    },
+    {
+      "step": "sql-oracle",
+      "atMs": 8307,
+      "data": {
+        "backendPid": 20220,
+        "checksum": "202810434377360",
+        "matchesExpected": true,
+        "elapsedMs": 33.42
+      }
+    },
+    {
+      "step": "launch:power-helper-1",
+      "atMs": 8367,
+      "data": {
+        "profile": "power-helper",
+        "pid": 14576,
+        "created": true,
+        "resumed": {
+          "commitQpc": "409079160158",
+          "previousSuspendCount": 1
+        },
+        "exited": true,
+        "exitCode": 0
+      }
+    },
+    {
+      "step": "power-helper-proof",
+      "atMs": 8370,
+      "data": {
+        "stdout": "Online",
+        "stderr": "",
+        "bytes": 7,
+        "verified": true,
+        "totalProcesses": 1,
+        "activeProcesses": 0
+      }
+    },
+    {
+      "step": "lock-cutoff",
+      "atMs": 8370,
+      "data": {
+        "cutoffQpc": "409127716997",
+        "locked": true,
+        "observedQpc": "409079720506"
+      }
+    },
+    {
+      "step": "launch:pgctl-stop-1",
+      "atMs": 9517,
+      "data": {
+        "profile": "pgctl-stop",
+        "pid": 21372,
+        "created": true,
+        "resumed": {
+          "commitQpc": "409079771552",
+          "previousSuspendCount": 1
+        },
+        "exited": true,
+        "exitCode": 0
+      }
+    },
+    {
+      "step": "stop-postgres",
+      "atMs": 9520,
+      "data": {
+        "fallbackJobTerminated": false,
+        "listenerAbsent": true,
+        "markerFileId": "9265aa51:00050000001c7259",
+        "markerVerified": true,
+        "mode": "normal",
+        "normalShutdownExitCode": 0,
+        "normalShutdownInvoked": true,
+        "normalStopIdentity": {
+          "containerId": "job-3e0a2c81f7840b57110184bfbef19f09dee7e22bb36c174385db600fc5e3159d",
+          "creationFileTime": "134410417563906320",
+          "handleLeaseId": "lease-3e0a2c81f7840b57110184bfbef19f09dee7e22bb36c174385db600fc5e3159d",
+          "imageFileId": "9265aa51:001b00000007269a",
+          "imageSha256": "9885ac53af9d67c76c1ddde87c19e6b15539d7c482bca70cd5ead5dad0b7ce3c",
+          "nonce": "3e0a2c81f7840b57110184bfbef19f09dee7e22bb36c174385db600fc5e3159d",
+          "pid": 21372
+        },
+        "normalStopLaunchKey": "pgctl-stop-1",
+        "observedQpc": "409091211643",
+        "ownerSha256": "bf443ff016f85d56dc290dff5d144d2825397ab2b35fbc0170f27bce23f292c7",
+        "pidFileAbsent": true,
+        "postmasterExited": true,
+        "stopped": true
+      }
+    },
+    {
+      "step": "fence",
+      "atMs": 9520,
+      "data": {
+        "commandsFencedQpc": "409091216030"
+      }
+    },
+    {
+      "step": "job-evidence-summary",
+      "atMs": 9532,
+      "data": {
+        "initdb-1": {
+          "activeProcesses": 0,
+          "containerId": "job-70892ab01c8f29dfb9ae25696672a7c94402cb593a9f627a910d2407bebb9eac",
+          "totalProcesses": 13,
+          "totalTerminatedProcesses": 0
+        },
+        "pgctl-start-1": {
+          "activeProcesses": 0,
+          "containerId": "job-99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+          "totalProcesses": 16,
+          "totalTerminatedProcesses": 0
+        },
+        "createdb-1": {
+          "activeProcesses": 0,
+          "containerId": "job-1a64595f9fbb7a465eb34759bd31b4e6d69cc80566238566d68abecd748fdf1e",
+          "totalProcesses": 2,
+          "totalTerminatedProcesses": 0
+        },
+        "power-helper-1": {
+          "activeProcesses": 0,
+          "containerId": "job-fbeaf15036f535db658a51aafe5d8326b6a42d322d81d5c064428a8da1f89da5",
+          "totalProcesses": 1,
+          "totalTerminatedProcesses": 0
+        },
+        "pgctl-stop-1": {
+          "activeProcesses": 0,
+          "containerId": "job-3e0a2c81f7840b57110184bfbef19f09dee7e22bb36c174385db600fc5e3159d",
+          "totalProcesses": 2,
+          "totalTerminatedProcesses": 0
+        }
+      }
+    },
+    {
+      "step": "descendant-pages-summary",
+      "atMs": 9532,
+      "data": {
+        "initdb-1": {
+          "format": "pgcpu1-held-descendant-page-v1",
+          "reason": null,
+          "totalProcesses": 13,
+          "capturedDescendants": 12,
+          "pageCount": 2,
+          "rows": [
+            {
+              "pid": 24084,
+              "parentPid": 25688,
+              "imagePath": "C:\\Windows\\System32\\conhost.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 0
+            },
+            {
+              "pid": 20056,
+              "parentPid": 25688,
+              "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\initdb.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 0
+            },
+            {
+              "pid": 4156,
+              "parentPid": 20056,
+              "imagePath": "C:\\Windows\\System32\\cmd.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 0
+            },
+            {
+              "pid": 16488,
+              "parentPid": 4156,
+              "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 0
+            },
+            {
+              "pid": 8476,
+              "parentPid": 20056,
+              "imagePath": "C:\\Windows\\System32\\cmd.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 0
+            },
+            {
+              "pid": 24628,
+              "parentPid": 8476,
+              "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 0
+            },
+            {
+              "pid": 25768,
+              "parentPid": 20056,
+              "imagePath": "C:\\Windows\\System32\\cmd.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 0
+            },
+            {
+              "pid": 13640,
+              "parentPid": 25768,
+              "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 0
+            },
+            {
+              "pid": 412,
+              "parentPid": 20056,
+              "imagePath": "C:\\Windows\\System32\\cmd.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 0
+            },
+            {
+              "pid": 16356,
+              "parentPid": 412,
+              "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 0
+            },
+            {
+              "pid": 8844,
+              "parentPid": 20056,
+              "imagePath": "C:\\Windows\\System32\\cmd.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 0
+            },
+            {
+              "pid": 10960,
+              "parentPid": 8844,
+              "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 0
+            }
+          ]
+        },
+        "pgctl-start-1": {
+          "format": "pgcpu1-held-descendant-page-v1",
+          "reason": null,
+          "totalProcesses": 16,
+          "capturedDescendants": 15,
+          "pageCount": 2,
+          "rows": [
+            {
+              "pid": 12832,
+              "parentPid": 4148,
+              "imagePath": "C:\\Windows\\System32\\conhost.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 0
+            },
+            {
+              "pid": 26560,
+              "parentPid": 4148,
+              "imagePath": "C:\\Windows\\System32\\cmd.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 0
+            },
+            {
+              "pid": 11748,
+              "parentPid": 26560,
+              "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 0
+            },
+            {
+              "pid": 1920,
+              "parentPid": 4148,
+              "imagePath": "C:\\Windows\\System32\\cmd.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 0
+            },
+            {
+              "pid": 13808,
+              "parentPid": 1920,
+              "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 0
+            },
+            {
+              "pid": 19360,
+              "parentPid": 13808,
+              "imagePath": "C:\\Windows\\System32\\cmd.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 0
+            },
+            {
+              "pid": 11084,
+              "parentPid": 19360,
+              "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 0
+            },
+            {
+              "pid": 20896,
+              "parentPid": 13808,
+              "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 0
+            },
+            {
+              "pid": 23508,
+              "parentPid": 13808,
+              "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 0
+            },
+            {
+              "pid": 13776,
+              "parentPid": 13808,
+              "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 0
+            },
+            {
+              "pid": 24892,
+              "parentPid": 13808,
+              "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 0
+            },
+            {
+              "pid": 11760,
+              "parentPid": 13808,
+              "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 0
+            },
+            {
+              "pid": 20264,
+              "parentPid": 13808,
+              "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 1
+            },
+            {
+              "pid": 17544,
+              "parentPid": 13808,
+              "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 0
+            },
+            {
+              "pid": 20220,
+              "parentPid": 13808,
+              "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 0
+            }
+          ]
+        },
+        "createdb-1": {
+          "format": "pgcpu1-held-descendant-page-v1",
+          "reason": null,
+          "totalProcesses": 2,
+          "capturedDescendants": 1,
+          "pageCount": 1,
+          "rows": [
+            {
+              "pid": 2344,
+              "parentPid": 19144,
+              "imagePath": "C:\\Windows\\System32\\conhost.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 0
+            }
+          ]
+        },
+        "power-helper-1": {
+          "format": "pgcpu1-held-descendant-page-v1",
+          "reason": null,
+          "totalProcesses": 1,
+          "capturedDescendants": 0,
+          "pageCount": 1,
+          "rows": []
+        },
+        "pgctl-stop-1": {
+          "format": "pgcpu1-held-descendant-page-v1",
+          "reason": null,
+          "totalProcesses": 2,
+          "capturedDescendants": 1,
+          "pageCount": 1,
+          "rows": [
+            {
+              "pid": 10732,
+              "parentPid": 21372,
+              "imagePath": "C:\\Windows\\System32\\conhost.exe",
+              "openedAlive": true,
+              "exited": true,
+              "exitCode": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": "bootstrap-evidence",
+      "atMs": 9534,
+      "data": {
+        "outerInspectionComplete": true,
+        "unknownOuterJobs": 0,
+        "accounting": {
+          "activeProcesses": 1,
+          "containerId": "acquisition-host-a0211702525dcff85843a93542b33db7",
+          "totalProcesses": 35,
+          "totalTerminatedProcesses": 0
+        }
+      }
+    },
+    {
+      "step": "releases",
+      "atMs": 9541,
+      "data": {
+        "initdb-1": {
+          "faults": [],
+          "handlesClosed": true
+        },
+        "pgctl-start-1": {
+          "faults": [],
+          "handlesClosed": true
+        },
+        "createdb-1": {
+          "faults": [],
+          "handlesClosed": true
+        },
+        "power-helper-1": {
+          "faults": [],
+          "handlesClosed": true
+        },
+        "pgctl-stop-1": {
+          "faults": [],
+          "handlesClosed": true
+        }
+      }
+    },
+    {
+      "step": "shutdown-close",
+      "atMs": 9554,
+      "data": {
+        "transportClosed": true,
+        "complete": false,
+        "nativePending": true,
+        "physicalQualified": false
+      }
+    }
+  ],
+  "jobEvidence": {
+    "initdb-1": {
+      "accounting": {
+        "activeProcesses": 0,
+        "containerId": "job-70892ab01c8f29dfb9ae25696672a7c94402cb593a9f627a910d2407bebb9eac",
+        "totalProcesses": 13,
+        "totalTerminatedProcesses": 0
+      },
+      "accountingQpc": "409091241039",
+      "beforeCreationQpc": "409004150879",
+      "complete": false,
+      "containerId": "job-70892ab01c8f29dfb9ae25696672a7c94402cb593a9f627a910d2407bebb9eac",
+      "format": "pgcpu1-job-evidence-native-v2",
+      "history": {
+        "after": {
+          "activeProcessLimit": 1024,
+          "flags": 8200,
+          "qpc": "409091241039"
+        },
+        "before": {
+          "activeProcessLimit": 1024,
+          "flags": 8200,
+          "qpc": "409004150879"
+        },
+        "containerId": "job-70892ab01c8f29dfb9ae25696672a7c94402cb593a9f627a910d2407bebb9eac",
+        "format": "pgcpu1-job-limit-history-v2",
+        "policySha256": "49615c37a2e7c7c6f18d2b72578ec8d0d8c73aaf10b0b4b8c902de7ab464c3ab",
+        "setCalls": [
+          {
+            "activeProcessLimit": 1024,
+            "flags": 8200,
+            "qpc": "409004150855"
+          }
+        ]
+      },
+      "limitEvidencePending": true,
+      "nativePending": true,
+      "policySha256": "49615c37a2e7c7c6f18d2b72578ec8d0d8c73aaf10b0b4b8c902de7ab464c3ab"
+    },
+    "pgctl-start-1": {
+      "accounting": {
+        "activeProcesses": 0,
+        "containerId": "job-99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+        "totalProcesses": 16,
+        "totalTerminatedProcesses": 0
+      },
+      "accountingQpc": "409091246616",
+      "beforeCreationQpc": "409070209626",
+      "complete": false,
+      "containerId": "job-99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+      "format": "pgcpu1-job-evidence-native-v2",
+      "history": {
+        "after": {
+          "activeProcessLimit": 1024,
+          "flags": 8200,
+          "qpc": "409091246616"
+        },
+        "before": {
+          "activeProcessLimit": 1024,
+          "flags": 8200,
+          "qpc": "409070209626"
+        },
+        "containerId": "job-99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+        "format": "pgcpu1-job-limit-history-v2",
+        "policySha256": "49615c37a2e7c7c6f18d2b72578ec8d0d8c73aaf10b0b4b8c902de7ab464c3ab",
+        "setCalls": [
+          {
+            "activeProcessLimit": 1024,
+            "flags": 8200,
+            "qpc": "409070209602"
+          }
+        ]
+      },
+      "limitEvidencePending": true,
+      "nativePending": true,
+      "policySha256": "49615c37a2e7c7c6f18d2b72578ec8d0d8c73aaf10b0b4b8c902de7ab464c3ab"
+    },
+    "createdb-1": {
+      "accounting": {
+        "activeProcesses": 0,
+        "containerId": "job-1a64595f9fbb7a465eb34759bd31b4e6d69cc80566238566d68abecd748fdf1e",
+        "totalProcesses": 2,
+        "totalTerminatedProcesses": 0
+      },
+      "accountingQpc": "409091250868",
+      "beforeCreationQpc": "409073811925",
+      "complete": false,
+      "containerId": "job-1a64595f9fbb7a465eb34759bd31b4e6d69cc80566238566d68abecd748fdf1e",
+      "format": "pgcpu1-job-evidence-native-v2",
+      "history": {
+        "after": {
+          "activeProcessLimit": 1024,
+          "flags": 8200,
+          "qpc": "409091250868"
+        },
+        "before": {
+          "activeProcessLimit": 1024,
+          "flags": 8200,
+          "qpc": "409073811925"
+        },
+        "containerId": "job-1a64595f9fbb7a465eb34759bd31b4e6d69cc80566238566d68abecd748fdf1e",
+        "format": "pgcpu1-job-limit-history-v2",
+        "policySha256": "49615c37a2e7c7c6f18d2b72578ec8d0d8c73aaf10b0b4b8c902de7ab464c3ab",
+        "setCalls": [
+          {
+            "activeProcessLimit": 1024,
+            "flags": 8200,
+            "qpc": "409073811906"
+          }
+        ]
+      },
+      "limitEvidencePending": true,
+      "nativePending": true,
+      "policySha256": "49615c37a2e7c7c6f18d2b72578ec8d0d8c73aaf10b0b4b8c902de7ab464c3ab"
+    },
+    "power-helper-1": {
+      "accounting": {
+        "activeProcesses": 0,
+        "containerId": "job-fbeaf15036f535db658a51aafe5d8326b6a42d322d81d5c064428a8da1f89da5",
+        "totalProcesses": 1,
+        "totalTerminatedProcesses": 0
+      },
+      "accountingQpc": "409091255045",
+      "beforeCreationQpc": "409079095403",
+      "complete": false,
+      "containerId": "job-fbeaf15036f535db658a51aafe5d8326b6a42d322d81d5c064428a8da1f89da5",
+      "format": "pgcpu1-job-evidence-native-v2",
+      "history": {
+        "after": {
+          "activeProcessLimit": 1024,
+          "flags": 8200,
+          "qpc": "409091255045"
+        },
+        "before": {
+          "activeProcessLimit": 1024,
+          "flags": 8200,
+          "qpc": "409079095403"
+        },
+        "containerId": "job-fbeaf15036f535db658a51aafe5d8326b6a42d322d81d5c064428a8da1f89da5",
+        "format": "pgcpu1-job-limit-history-v2",
+        "policySha256": "49615c37a2e7c7c6f18d2b72578ec8d0d8c73aaf10b0b4b8c902de7ab464c3ab",
+        "setCalls": [
+          {
+            "activeProcessLimit": 1024,
+            "flags": 8200,
+            "qpc": "409079095379"
+          }
+        ]
+      },
+      "limitEvidencePending": true,
+      "nativePending": true,
+      "policySha256": "49615c37a2e7c7c6f18d2b72578ec8d0d8c73aaf10b0b4b8c902de7ab464c3ab"
+    },
+    "pgctl-stop-1": {
+      "accounting": {
+        "activeProcesses": 0,
+        "containerId": "job-3e0a2c81f7840b57110184bfbef19f09dee7e22bb36c174385db600fc5e3159d",
+        "totalProcesses": 2,
+        "totalTerminatedProcesses": 0
+      },
+      "accountingQpc": "409091258271",
+      "beforeCreationQpc": "409079726697",
+      "complete": false,
+      "containerId": "job-3e0a2c81f7840b57110184bfbef19f09dee7e22bb36c174385db600fc5e3159d",
+      "format": "pgcpu1-job-evidence-native-v2",
+      "history": {
+        "after": {
+          "activeProcessLimit": 1024,
+          "flags": 8200,
+          "qpc": "409091258271"
+        },
+        "before": {
+          "activeProcessLimit": 1024,
+          "flags": 8200,
+          "qpc": "409079726697"
+        },
+        "containerId": "job-3e0a2c81f7840b57110184bfbef19f09dee7e22bb36c174385db600fc5e3159d",
+        "format": "pgcpu1-job-limit-history-v2",
+        "policySha256": "49615c37a2e7c7c6f18d2b72578ec8d0d8c73aaf10b0b4b8c902de7ab464c3ab",
+        "setCalls": [
+          {
+            "activeProcessLimit": 1024,
+            "flags": 8200,
+            "qpc": "409079726682"
+          }
+        ]
+      },
+      "limitEvidencePending": true,
+      "nativePending": true,
+      "policySha256": "49615c37a2e7c7c6f18d2b72578ec8d0d8c73aaf10b0b4b8c902de7ab464c3ab"
+    }
+  },
+  "descendantPages": {
+    "initdb-1": [
+      {
+        "activeProcesses": 0,
+        "armedBeforeCreation": true,
+        "capturedDescendants": 12,
+        "complete": false,
+        "containerId": "job-70892ab01c8f29dfb9ae25696672a7c94402cb593a9f627a910d2407bebb9eac",
+        "context": {
+          "cellId": "diag-cell-1",
+          "generation": "diag-gen-1",
+          "runId": "pgcpu1-qual-diag-1",
+          "scopeToken": "99ccbc582f467419a776cbc0a41a98f8",
+          "sessionId": "99ccbc58-2f46-7419-a776-cbc0a41a98f8"
+        },
+        "done": false,
+        "format": "pgcpu1-held-descendant-page-v1",
+        "launchKey": "initdb-1",
+        "next": 8,
+        "offset": 0,
+        "physicalQualified": false,
+        "planSha256": "b400e2017b35ccd59c57dcc65c4de052bc113d2071a5acbbda020f548122424f",
+        "policySha256": "49615c37a2e7c7c6f18d2b72578ec8d0d8c73aaf10b0b4b8c902de7ab464c3ab",
+        "records": [
+          {
+            "checkedQpc": "409091300990",
+            "exitCode": 0,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-70892ab01c8f29dfb9ae25696672a7c94402cb593a9f627a910d2407bebb9eac",
+              "creationFileTime": "134410417488515655",
+              "handleLeaseId": "desc-6f69f63ec8a44c58af158ab3b2995e25",
+              "imageFileId": "9265aa51:000a0000001b724e",
+              "imageSha256": "dd5c3514132d92052004d302c66c756ffb6beef572de6538b4fc55f62579eb11",
+              "nonce": "f84c852e267f439e864717d6d5e2e4d7",
+              "pid": 24084
+            },
+            "imageBytes": 1003520,
+            "imagePath": "C:\\Windows\\System32\\conhost.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409004342544",
+            "parentPid": 25688
+          },
+          {
+            "checkedQpc": "409091301046",
+            "exitCode": 0,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-70892ab01c8f29dfb9ae25696672a7c94402cb593a9f627a910d2407bebb9eac",
+              "creationFileTime": "134410417488806828",
+              "handleLeaseId": "desc-8788fbd1395e458f827ceed2f4295900",
+              "imageFileId": "9265aa51:002200000007265a",
+              "imageSha256": "d385519a50d2cd5e143e86c2c10acfe0d44d3039d714c8211b804011bca2409f",
+              "nonce": "5831c104f305496a9b1146f98cf9a85d",
+              "pid": 20056
+            },
+            "imageBytes": 245248,
+            "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\initdb.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409004634050",
+            "parentPid": 25688
+          },
+          {
+            "checkedQpc": "409091301065",
+            "exitCode": 0,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-70892ab01c8f29dfb9ae25696672a7c94402cb593a9f627a910d2407bebb9eac",
+              "creationFileTime": "134410417488918734",
+              "handleLeaseId": "desc-54089c7857b747dcbe9abaa1b2992289",
+              "imageFileId": "9265aa51:00040000001b7e09",
+              "imageSha256": "ccd79a7568ea9240ccd6fe124807b9d3e4dbc3a4cf92954299ac3029f4a91d02",
+              "nonce": "92e3dc3ffc7649cabdaf48c3059c578c",
+              "pid": 4156
+            },
+            "imageBytes": 339968,
+            "imagePath": "C:\\Windows\\System32\\cmd.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409004745477",
+            "parentPid": 20056
+          },
+          {
+            "checkedQpc": "409091301084",
+            "exitCode": 0,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-70892ab01c8f29dfb9ae25696672a7c94402cb593a9f627a910d2407bebb9eac",
+              "creationFileTime": "134410417489186044",
+              "handleLeaseId": "desc-9737dd1cbb1942d482ce044e7037e572",
+              "imageFileId": "9265aa51:004e0000000913b7",
+              "imageSha256": "f5dbfd059f8088b9511a02fc014e659369996fc7d3e88e47658b1cfa2fbb02d2",
+              "nonce": "4529a263a65e4fcbbeadffa0f3a0044c",
+              "pid": 16488
+            },
+            "imageBytes": 9939456,
+            "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409005012857",
+            "parentPid": 4156
+          },
+          {
+            "checkedQpc": "409091301108",
+            "exitCode": 0,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-70892ab01c8f29dfb9ae25696672a7c94402cb593a9f627a910d2407bebb9eac",
+              "creationFileTime": "134410417489702867",
+              "handleLeaseId": "desc-09619c8fe77540e1aeafc5606e6ac8ca",
+              "imageFileId": "9265aa51:00040000001b7e09",
+              "imageSha256": "ccd79a7568ea9240ccd6fe124807b9d3e4dbc3a4cf92954299ac3029f4a91d02",
+              "nonce": "95947f3c1eca4e12996fb570556e9c9e",
+              "pid": 8476
+            },
+            "imageBytes": 339968,
+            "imagePath": "C:\\Windows\\System32\\cmd.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409005529617",
+            "parentPid": 20056
+          },
+          {
+            "checkedQpc": "409091301126",
+            "exitCode": 0,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-70892ab01c8f29dfb9ae25696672a7c94402cb593a9f627a910d2407bebb9eac",
+              "creationFileTime": "134410417489875871",
+              "handleLeaseId": "desc-c1b4a1a8c6b34781a4a4b776b2984e29",
+              "imageFileId": "9265aa51:004e0000000913b7",
+              "imageSha256": "f5dbfd059f8088b9511a02fc014e659369996fc7d3e88e47658b1cfa2fbb02d2",
+              "nonce": "e2e4ee9bac824bb989783d167c2fd56c",
+              "pid": 24628
+            },
+            "imageBytes": 9939456,
+            "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409005702209",
+            "parentPid": 8476
+          },
+          {
+            "checkedQpc": "409091301142",
+            "exitCode": 0,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-70892ab01c8f29dfb9ae25696672a7c94402cb593a9f627a910d2407bebb9eac",
+              "creationFileTime": "134410417490224700",
+              "handleLeaseId": "desc-51bbe4d2297b44e6917a4cd076e219cc",
+              "imageFileId": "9265aa51:00040000001b7e09",
+              "imageSha256": "ccd79a7568ea9240ccd6fe124807b9d3e4dbc3a4cf92954299ac3029f4a91d02",
+              "nonce": "eddb9beddd8c445ab92cef421364dce4",
+              "pid": 25768
+            },
+            "imageBytes": 339968,
+            "imagePath": "C:\\Windows\\System32\\cmd.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409006051419",
+            "parentPid": 20056
+          },
+          {
+            "checkedQpc": "409091301162",
+            "exitCode": 0,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-70892ab01c8f29dfb9ae25696672a7c94402cb593a9f627a910d2407bebb9eac",
+              "creationFileTime": "134410417490395044",
+              "handleLeaseId": "desc-0246d437ca654190b91612cd216c20e7",
+              "imageFileId": "9265aa51:004e0000000913b7",
+              "imageSha256": "f5dbfd059f8088b9511a02fc014e659369996fc7d3e88e47658b1cfa2fbb02d2",
+              "nonce": "af99807242ee47e99493371dfeadc0d2",
+              "pid": 13640
+            },
+            "imageBytes": 9939456,
+            "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409006222444",
+            "parentPid": 25768
+          }
+        ],
+        "rootIdentity": {
+          "containerId": "job-70892ab01c8f29dfb9ae25696672a7c94402cb593a9f627a910d2407bebb9eac",
+          "creationFileTime": "134410417488386145",
+          "handleLeaseId": "lease-70892ab01c8f29dfb9ae25696672a7c94402cb593a9f627a910d2407bebb9eac",
+          "imageFileId": "9265aa51:002200000007265a",
+          "imageSha256": "d385519a50d2cd5e143e86c2c10acfe0d44d3039d714c8211b804011bca2409f",
+          "nonce": "70892ab01c8f29dfb9ae25696672a7c94402cb593a9f627a910d2407bebb9eac",
+          "pid": 25688
+        },
+        "sealed": true,
+        "totalProcesses": 13
+      },
+      {
+        "activeProcesses": 0,
+        "armedBeforeCreation": true,
+        "capturedDescendants": 12,
+        "complete": false,
+        "containerId": "job-70892ab01c8f29dfb9ae25696672a7c94402cb593a9f627a910d2407bebb9eac",
+        "context": {
+          "cellId": "diag-cell-1",
+          "generation": "diag-gen-1",
+          "runId": "pgcpu1-qual-diag-1",
+          "scopeToken": "99ccbc582f467419a776cbc0a41a98f8",
+          "sessionId": "99ccbc58-2f46-7419-a776-cbc0a41a98f8"
+        },
+        "done": true,
+        "format": "pgcpu1-held-descendant-page-v1",
+        "launchKey": "initdb-1",
+        "next": 12,
+        "offset": 8,
+        "physicalQualified": false,
+        "planSha256": "b400e2017b35ccd59c57dcc65c4de052bc113d2071a5acbbda020f548122424f",
+        "policySha256": "49615c37a2e7c7c6f18d2b72578ec8d0d8c73aaf10b0b4b8c902de7ab464c3ab",
+        "records": [
+          {
+            "checkedQpc": "409091301176",
+            "exitCode": 0,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-70892ab01c8f29dfb9ae25696672a7c94402cb593a9f627a910d2407bebb9eac",
+              "creationFileTime": "134410417491001480",
+              "handleLeaseId": "desc-de96ab7e198d422aa5e75f5152029672",
+              "imageFileId": "9265aa51:00040000001b7e09",
+              "imageSha256": "ccd79a7568ea9240ccd6fe124807b9d3e4dbc3a4cf92954299ac3029f4a91d02",
+              "nonce": "90659407774f4985b2e63298b26fe9da",
+              "pid": 412
+            },
+            "imageBytes": 339968,
+            "imagePath": "C:\\Windows\\System32\\cmd.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409006828222",
+            "parentPid": 20056
+          },
+          {
+            "checkedQpc": "409091301191",
+            "exitCode": 0,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-70892ab01c8f29dfb9ae25696672a7c94402cb593a9f627a910d2407bebb9eac",
+              "creationFileTime": "134410417491213369",
+              "handleLeaseId": "desc-6cf401f3a7e149f3a8d53c7263575f07",
+              "imageFileId": "9265aa51:004e0000000913b7",
+              "imageSha256": "f5dbfd059f8088b9511a02fc014e659369996fc7d3e88e47658b1cfa2fbb02d2",
+              "nonce": "76808129e495456a9e449ac7f8b5e17d",
+              "pid": 16356
+            },
+            "imageBytes": 9939456,
+            "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409007041038",
+            "parentPid": 412
+          },
+          {
+            "checkedQpc": "409091301211",
+            "exitCode": 0,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-70892ab01c8f29dfb9ae25696672a7c94402cb593a9f627a910d2407bebb9eac",
+              "creationFileTime": "134410417503181133",
+              "handleLeaseId": "desc-68b12b8eb6fb476a86f5a57264945fa1",
+              "imageFileId": "9265aa51:00040000001b7e09",
+              "imageSha256": "ccd79a7568ea9240ccd6fe124807b9d3e4dbc3a4cf92954299ac3029f4a91d02",
+              "nonce": "f073112526e14daf82ef3c27d5e293e7",
+              "pid": 8844
+            },
+            "imageBytes": 339968,
+            "imagePath": "C:\\Windows\\System32\\cmd.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409019007675",
+            "parentPid": 20056
+          },
+          {
+            "checkedQpc": "409091301227",
+            "exitCode": 0,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-70892ab01c8f29dfb9ae25696672a7c94402cb593a9f627a910d2407bebb9eac",
+              "creationFileTime": "134410417503435089",
+              "handleLeaseId": "desc-8741090e20de4b588f201731d8cfa386",
+              "imageFileId": "9265aa51:004e0000000913b7",
+              "imageSha256": "f5dbfd059f8088b9511a02fc014e659369996fc7d3e88e47658b1cfa2fbb02d2",
+              "nonce": "21d5389eeffc40898cc28fd4f224ad62",
+              "pid": 10960
+            },
+            "imageBytes": 9939456,
+            "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409019261923",
+            "parentPid": 8844
+          }
+        ],
+        "rootIdentity": {
+          "containerId": "job-70892ab01c8f29dfb9ae25696672a7c94402cb593a9f627a910d2407bebb9eac",
+          "creationFileTime": "134410417488386145",
+          "handleLeaseId": "lease-70892ab01c8f29dfb9ae25696672a7c94402cb593a9f627a910d2407bebb9eac",
+          "imageFileId": "9265aa51:002200000007265a",
+          "imageSha256": "d385519a50d2cd5e143e86c2c10acfe0d44d3039d714c8211b804011bca2409f",
+          "nonce": "70892ab01c8f29dfb9ae25696672a7c94402cb593a9f627a910d2407bebb9eac",
+          "pid": 25688
+        },
+        "sealed": true,
+        "totalProcesses": 13
+      }
+    ],
+    "pgctl-start-1": [
+      {
+        "activeProcesses": 0,
+        "armedBeforeCreation": true,
+        "capturedDescendants": 15,
+        "complete": false,
+        "containerId": "job-99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+        "context": {
+          "cellId": "diag-cell-1",
+          "generation": "diag-gen-1",
+          "runId": "pgcpu1-qual-diag-1",
+          "scopeToken": "99ccbc582f467419a776cbc0a41a98f8",
+          "sessionId": "99ccbc58-2f46-7419-a776-cbc0a41a98f8"
+        },
+        "done": false,
+        "format": "pgcpu1-held-descendant-page-v1",
+        "launchKey": "pgctl-start-1",
+        "next": 8,
+        "offset": 0,
+        "physicalQualified": false,
+        "planSha256": "b400e2017b35ccd59c57dcc65c4de052bc113d2071a5acbbda020f548122424f",
+        "policySha256": "49615c37a2e7c7c6f18d2b72578ec8d0d8c73aaf10b0b4b8c902de7ab464c3ab",
+        "records": [
+          {
+            "checkedQpc": "409091315150",
+            "exitCode": 0,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+              "creationFileTime": "134410417554482701",
+              "handleLeaseId": "desc-2bfeb581043b4e24855dace80bcb134d",
+              "imageFileId": "9265aa51:000a0000001b724e",
+              "imageSha256": "dd5c3514132d92052004d302c66c756ffb6beef572de6538b4fc55f62579eb11",
+              "nonce": "5ff03c8130b54a139414ee4888d30015",
+              "pid": 12832
+            },
+            "imageBytes": 1003520,
+            "imagePath": "C:\\Windows\\System32\\conhost.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409070310522",
+            "parentPid": 4148
+          },
+          {
+            "checkedQpc": "409091315174",
+            "exitCode": 0,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+              "creationFileTime": "134410417554713896",
+              "handleLeaseId": "desc-fa916fdf014f423b8e2fecca129e2dfe",
+              "imageFileId": "9265aa51:00040000001b7e09",
+              "imageSha256": "ccd79a7568ea9240ccd6fe124807b9d3e4dbc3a4cf92954299ac3029f4a91d02",
+              "nonce": "25d2944bd0e24c04b8c5530b39485ae1",
+              "pid": 26560
+            },
+            "imageBytes": 339968,
+            "imagePath": "C:\\Windows\\System32\\cmd.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409070541982",
+            "parentPid": 4148
+          },
+          {
+            "checkedQpc": "409091315202",
+            "exitCode": 0,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+              "creationFileTime": "134410417554935853",
+              "handleLeaseId": "desc-75a08af343a94d4db507668df2722ca1",
+              "imageFileId": "9265aa51:004e0000000913b7",
+              "imageSha256": "f5dbfd059f8088b9511a02fc014e659369996fc7d3e88e47658b1cfa2fbb02d2",
+              "nonce": "cecb56f2e3b9495fa93c32d2e1dd4722",
+              "pid": 11748
+            },
+            "imageBytes": 9939456,
+            "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409070763481",
+            "parentPid": 26560
+          },
+          {
+            "checkedQpc": "409091315217",
+            "exitCode": 0,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+              "creationFileTime": "134410417555164279",
+              "handleLeaseId": "desc-d3a4c0806bf243c68264a90c0d9074e3",
+              "imageFileId": "9265aa51:00040000001b7e09",
+              "imageSha256": "ccd79a7568ea9240ccd6fe124807b9d3e4dbc3a4cf92954299ac3029f4a91d02",
+              "nonce": "e486ea854e0141cc87d6d2fda757fbfc",
+              "pid": 1920
+            },
+            "imageBytes": 339968,
+            "imagePath": "C:\\Windows\\System32\\cmd.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409071005874",
+            "parentPid": 4148
+          },
+          {
+            "checkedQpc": "409091315231",
+            "exitCode": 0,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+              "creationFileTime": "134410417555384777",
+              "handleLeaseId": "desc-89e7b70317f242bfb0ea1ea1abdaa691",
+              "imageFileId": "9265aa51:004e0000000913b7",
+              "imageSha256": "f5dbfd059f8088b9511a02fc014e659369996fc7d3e88e47658b1cfa2fbb02d2",
+              "nonce": "6cea7b24423b4bc0acc330a610e2d96f",
+              "pid": 13808
+            },
+            "imageBytes": 9939456,
+            "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409071212546",
+            "parentPid": 1920
+          },
+          {
+            "checkedQpc": "409091315248",
+            "exitCode": 0,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+              "creationFileTime": "134410417555593768",
+              "handleLeaseId": "desc-6788117171d3461f809fc3c3f5a7a57b",
+              "imageFileId": "9265aa51:00040000001b7e09",
+              "imageSha256": "ccd79a7568ea9240ccd6fe124807b9d3e4dbc3a4cf92954299ac3029f4a91d02",
+              "nonce": "8a3107458bb34f90b2cc58d118f1f70b",
+              "pid": 19360
+            },
+            "imageBytes": 339968,
+            "imagePath": "C:\\Windows\\System32\\cmd.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409071421884",
+            "parentPid": 13808
+          },
+          {
+            "checkedQpc": "409091315269",
+            "exitCode": 0,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+              "creationFileTime": "134410417555854709",
+              "handleLeaseId": "desc-1cf940d8405446c586c54b41ee700e0d",
+              "imageFileId": "9265aa51:004e0000000913b7",
+              "imageSha256": "f5dbfd059f8088b9511a02fc014e659369996fc7d3e88e47658b1cfa2fbb02d2",
+              "nonce": "2865f68c847b41059fbe6ba75dc5117a",
+              "pid": 11084
+            },
+            "imageBytes": 9939456,
+            "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409071682183",
+            "parentPid": 19360
+          },
+          {
+            "checkedQpc": "409091315284",
+            "exitCode": 0,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+              "creationFileTime": "134410417556441228",
+              "handleLeaseId": "desc-50a2cccf094e4c99a1844fe47aaa5cd1",
+              "imageFileId": "9265aa51:004e0000000913b7",
+              "imageSha256": "f5dbfd059f8088b9511a02fc014e659369996fc7d3e88e47658b1cfa2fbb02d2",
+              "nonce": "f0de5e5806294c0cb88f865ab7ca5f35",
+              "pid": 20896
+            },
+            "imageBytes": 9939456,
+            "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409072269330",
+            "parentPid": 13808
+          }
+        ],
+        "rootIdentity": {
+          "containerId": "job-99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+          "creationFileTime": "134410417554389211",
+          "handleLeaseId": "lease-99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+          "imageFileId": "9265aa51:001b00000007269a",
+          "imageSha256": "9885ac53af9d67c76c1ddde87c19e6b15539d7c482bca70cd5ead5dad0b7ce3c",
+          "nonce": "99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+          "pid": 4148
+        },
+        "sealed": true,
+        "totalProcesses": 16
+      },
+      {
+        "activeProcesses": 0,
+        "armedBeforeCreation": true,
+        "capturedDescendants": 15,
+        "complete": false,
+        "containerId": "job-99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+        "context": {
+          "cellId": "diag-cell-1",
+          "generation": "diag-gen-1",
+          "runId": "pgcpu1-qual-diag-1",
+          "scopeToken": "99ccbc582f467419a776cbc0a41a98f8",
+          "sessionId": "99ccbc58-2f46-7419-a776-cbc0a41a98f8"
+        },
+        "done": true,
+        "format": "pgcpu1-held-descendant-page-v1",
+        "launchKey": "pgctl-start-1",
+        "next": 15,
+        "offset": 8,
+        "physicalQualified": false,
+        "planSha256": "b400e2017b35ccd59c57dcc65c4de052bc113d2071a5acbbda020f548122424f",
+        "policySha256": "49615c37a2e7c7c6f18d2b72578ec8d0d8c73aaf10b0b4b8c902de7ab464c3ab",
+        "records": [
+          {
+            "checkedQpc": "409091315298",
+            "exitCode": 0,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+              "creationFileTime": "134410417556513465",
+              "handleLeaseId": "desc-719a6beabb85473599c4e77ae1733d92",
+              "imageFileId": "9265aa51:004e0000000913b7",
+              "imageSha256": "f5dbfd059f8088b9511a02fc014e659369996fc7d3e88e47658b1cfa2fbb02d2",
+              "nonce": "2bb5291e1c874bff9ca75d4e9bc879c6",
+              "pid": 23508
+            },
+            "imageBytes": 9939456,
+            "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409072442959",
+            "parentPid": 13808
+          },
+          {
+            "checkedQpc": "409091315318",
+            "exitCode": 0,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+              "creationFileTime": "134410417556560799",
+              "handleLeaseId": "desc-97c6649c4a8d49079832e28b3d641f98",
+              "imageFileId": "9265aa51:004e0000000913b7",
+              "imageSha256": "f5dbfd059f8088b9511a02fc014e659369996fc7d3e88e47658b1cfa2fbb02d2",
+              "nonce": "b3bad33f3246459e899a841493bd6565",
+              "pid": 13776
+            },
+            "imageBytes": 9939456,
+            "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409072595651",
+            "parentPid": 13808
+          },
+          {
+            "checkedQpc": "409091315333",
+            "exitCode": 0,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+              "creationFileTime": "134410417557006968",
+              "handleLeaseId": "desc-19e3f5b6f33d4f84b103cd9d3dfd27d9",
+              "imageFileId": "9265aa51:004e0000000913b7",
+              "imageSha256": "f5dbfd059f8088b9511a02fc014e659369996fc7d3e88e47658b1cfa2fbb02d2",
+              "nonce": "b08e2fcf41554819b5878b9a2d7b8775",
+              "pid": 24892
+            },
+            "imageBytes": 9939456,
+            "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409072835043",
+            "parentPid": 13808
+          },
+          {
+            "checkedQpc": "409091315348",
+            "exitCode": 0,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+              "creationFileTime": "134410417557051523",
+              "handleLeaseId": "desc-7eb9823fdd824e4cbbbb283c1f51a7c8",
+              "imageFileId": "9265aa51:004e0000000913b7",
+              "imageSha256": "f5dbfd059f8088b9511a02fc014e659369996fc7d3e88e47658b1cfa2fbb02d2",
+              "nonce": "3d9a21765d514a5a95e880bb7c53bf25",
+              "pid": 11760
+            },
+            "imageBytes": 9939456,
+            "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409072983611",
+            "parentPid": 13808
+          },
+          {
+            "checkedQpc": "409091315370",
+            "exitCode": 1,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+              "creationFileTime": "134410417557104125",
+              "handleLeaseId": "desc-ccf3100a152c4843a010d36b8acb1382",
+              "imageFileId": "9265aa51:004e0000000913b7",
+              "imageSha256": "f5dbfd059f8088b9511a02fc014e659369996fc7d3e88e47658b1cfa2fbb02d2",
+              "nonce": "e79eafea3b4245c1b73b20b787881920",
+              "pid": 20264
+            },
+            "imageBytes": 9939456,
+            "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409073167981",
+            "parentPid": 13808
+          },
+          {
+            "checkedQpc": "409091315398",
+            "exitCode": 0,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+              "creationFileTime": "134410417558376780",
+              "handleLeaseId": "desc-3ab6cd13cba742f0b8820712cadfa1c1",
+              "imageFileId": "9265aa51:004e0000000913b7",
+              "imageSha256": "f5dbfd059f8088b9511a02fc014e659369996fc7d3e88e47658b1cfa2fbb02d2",
+              "nonce": "76e628b749da4a0d8ff87d7a55a030f3",
+              "pid": 17544
+            },
+            "imageBytes": 9939456,
+            "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409074204742",
+            "parentPid": 13808
+          },
+          {
+            "checkedQpc": "409091315414",
+            "exitCode": 0,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+              "creationFileTime": "134410417562431177",
+              "handleLeaseId": "desc-75fcfd15570c47b6bd6d744d73c619a4",
+              "imageFileId": "9265aa51:004e0000000913b7",
+              "imageSha256": "f5dbfd059f8088b9511a02fc014e659369996fc7d3e88e47658b1cfa2fbb02d2",
+              "nonce": "54124bd51e33465192268b9101c29ddd",
+              "pid": 20220
+            },
+            "imageBytes": 9939456,
+            "imagePath": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409078258311",
+            "parentPid": 13808
+          }
+        ],
+        "rootIdentity": {
+          "containerId": "job-99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+          "creationFileTime": "134410417554389211",
+          "handleLeaseId": "lease-99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+          "imageFileId": "9265aa51:001b00000007269a",
+          "imageSha256": "9885ac53af9d67c76c1ddde87c19e6b15539d7c482bca70cd5ead5dad0b7ce3c",
+          "nonce": "99b98fa1e0cbcfa5e6e3e98b3dc3eaacbd99f24e0020c2b5c565199c8a4d451a",
+          "pid": 4148
+        },
+        "sealed": true,
+        "totalProcesses": 16
+      }
+    ],
+    "createdb-1": [
+      {
+        "activeProcesses": 0,
+        "armedBeforeCreation": true,
+        "capturedDescendants": 1,
+        "complete": false,
+        "containerId": "job-1a64595f9fbb7a465eb34759bd31b4e6d69cc80566238566d68abecd748fdf1e",
+        "context": {
+          "cellId": "diag-cell-1",
+          "generation": "diag-gen-1",
+          "runId": "pgcpu1-qual-diag-1",
+          "scopeToken": "99ccbc582f467419a776cbc0a41a98f8",
+          "sessionId": "99ccbc58-2f46-7419-a776-cbc0a41a98f8"
+        },
+        "done": true,
+        "format": "pgcpu1-held-descendant-page-v1",
+        "launchKey": "createdb-1",
+        "next": 1,
+        "offset": 0,
+        "physicalQualified": false,
+        "planSha256": "b400e2017b35ccd59c57dcc65c4de052bc113d2071a5acbbda020f548122424f",
+        "policySha256": "49615c37a2e7c7c6f18d2b72578ec8d0d8c73aaf10b0b4b8c902de7ab464c3ab",
+        "records": [
+          {
+            "checkedQpc": "409091329722",
+            "exitCode": 0,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-1a64595f9fbb7a465eb34759bd31b4e6d69cc80566238566d68abecd748fdf1e",
+              "creationFileTime": "134410417558105242",
+              "handleLeaseId": "desc-574d5b14527f48ba8d7713236876fcb6",
+              "imageFileId": "9265aa51:000a0000001b724e",
+              "imageSha256": "dd5c3514132d92052004d302c66c756ffb6beef572de6538b4fc55f62579eb11",
+              "nonce": "417028d31cf44de08927d8da36d4aeca",
+              "pid": 2344
+            },
+            "imageBytes": 1003520,
+            "imagePath": "C:\\Windows\\System32\\conhost.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409073933344",
+            "parentPid": 19144
+          }
+        ],
+        "rootIdentity": {
+          "containerId": "job-1a64595f9fbb7a465eb34759bd31b4e6d69cc80566238566d68abecd748fdf1e",
+          "creationFileTime": "134410417557991196",
+          "handleLeaseId": "lease-1a64595f9fbb7a465eb34759bd31b4e6d69cc80566238566d68abecd748fdf1e",
+          "imageFileId": "9265aa51:019e00000001c177",
+          "imageSha256": "b0fa5901c3e26e858c8d5882a78b71fa4afc4d38ced45781f13f610717cb03e2",
+          "nonce": "1a64595f9fbb7a465eb34759bd31b4e6d69cc80566238566d68abecd748fdf1e",
+          "pid": 19144
+        },
+        "sealed": true,
+        "totalProcesses": 2
+      }
+    ],
+    "power-helper-1": [
+      {
+        "activeProcesses": 0,
+        "armedBeforeCreation": false,
+        "capturedDescendants": 0,
+        "complete": false,
+        "containerId": "job-fbeaf15036f535db658a51aafe5d8326b6a42d322d81d5c064428a8da1f89da5",
+        "context": {
+          "cellId": "diag-cell-1",
+          "generation": "diag-gen-1",
+          "runId": "pgcpu1-qual-diag-1",
+          "scopeToken": "99ccbc582f467419a776cbc0a41a98f8",
+          "sessionId": "99ccbc58-2f46-7419-a776-cbc0a41a98f8"
+        },
+        "done": true,
+        "format": "pgcpu1-held-descendant-page-v1",
+        "launchKey": "power-helper-1",
+        "next": 0,
+        "offset": 0,
+        "physicalQualified": false,
+        "planSha256": "b400e2017b35ccd59c57dcc65c4de052bc113d2071a5acbbda020f548122424f",
+        "policySha256": "49615c37a2e7c7c6f18d2b72578ec8d0d8c73aaf10b0b4b8c902de7ab464c3ab",
+        "records": [],
+        "rootIdentity": {
+          "containerId": "job-fbeaf15036f535db658a51aafe5d8326b6a42d322d81d5c064428a8da1f89da5",
+          "creationFileTime": "134410417563277166",
+          "handleLeaseId": "lease-fbeaf15036f535db658a51aafe5d8326b6a42d322d81d5c064428a8da1f89da5",
+          "imageFileId": "9265aa51:0035000000034154",
+          "imageSha256": "78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a91",
+          "nonce": "fbeaf15036f535db658a51aafe5d8326b6a42d322d81d5c064428a8da1f89da5",
+          "pid": 14576
+        },
+        "sealed": true,
+        "totalProcesses": 1
+      }
+    ],
+    "pgctl-stop-1": [
+      {
+        "activeProcesses": 0,
+        "armedBeforeCreation": true,
+        "capturedDescendants": 1,
+        "complete": false,
+        "containerId": "job-3e0a2c81f7840b57110184bfbef19f09dee7e22bb36c174385db600fc5e3159d",
+        "context": {
+          "cellId": "diag-cell-1",
+          "generation": "diag-gen-1",
+          "runId": "pgcpu1-qual-diag-1",
+          "scopeToken": "99ccbc582f467419a776cbc0a41a98f8",
+          "sessionId": "99ccbc58-2f46-7419-a776-cbc0a41a98f8"
+        },
+        "done": true,
+        "format": "pgcpu1-held-descendant-page-v1",
+        "launchKey": "pgctl-stop-1",
+        "next": 1,
+        "offset": 0,
+        "physicalQualified": false,
+        "planSha256": "b400e2017b35ccd59c57dcc65c4de052bc113d2071a5acbbda020f548122424f",
+        "policySha256": "49615c37a2e7c7c6f18d2b72578ec8d0d8c73aaf10b0b4b8c902de7ab464c3ab",
+        "records": [
+          {
+            "checkedQpc": "409091336782",
+            "exitCode": 0,
+            "exited": true,
+            "heldImage": true,
+            "heldProcess": true,
+            "identity": {
+              "containerId": "job-3e0a2c81f7840b57110184bfbef19f09dee7e22bb36c174385db600fc5e3159d",
+              "creationFileTime": "134410417563982393",
+              "handleLeaseId": "desc-e4e1e839101f40e4bd81c704468ab78c",
+              "imageFileId": "9265aa51:000a0000001b724e",
+              "imageSha256": "dd5c3514132d92052004d302c66c756ffb6beef572de6538b4fc55f62579eb11",
+              "nonce": "3bc784822d1c42c392dc2b5a327cc006",
+              "pid": 10732
+            },
+            "imageBytes": 1003520,
+            "imagePath": "C:\\Windows\\System32\\conhost.exe",
+            "jobMember": true,
+            "openedAlive": true,
+            "openedQpc": "409079809854",
+            "parentPid": 21372
+          }
+        ],
+        "rootIdentity": {
+          "containerId": "job-3e0a2c81f7840b57110184bfbef19f09dee7e22bb36c174385db600fc5e3159d",
+          "creationFileTime": "134410417563906320",
+          "handleLeaseId": "lease-3e0a2c81f7840b57110184bfbef19f09dee7e22bb36c174385db600fc5e3159d",
+          "imageFileId": "9265aa51:001b00000007269a",
+          "imageSha256": "9885ac53af9d67c76c1ddde87c19e6b15539d7c482bca70cd5ead5dad0b7ce3c",
+          "nonce": "3e0a2c81f7840b57110184bfbef19f09dee7e22bb36c174385db600fc5e3159d",
+          "pid": 21372
+        },
+        "sealed": true,
+        "totalProcesses": 2
+      }
+    ]
+  }
+}

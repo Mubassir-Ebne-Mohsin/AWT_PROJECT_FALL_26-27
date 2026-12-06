@@ -1,0 +1,22 @@
+DESCENDANT_SIDECAR_BYTES=1723785
+WIDE_DESCENDANT_SIDECAR_BYTES=2761965
+✔ full held preparation and PostgreSQL backend tree seals, passes runtime/cell validation and deduplicates exact source recipes (1384.3252ms)
+✔ refuses missing descendant proof, retains evidence and releases owned handles (927.2213ms)
+✔ refuses unheld descendant proof, retains evidence and releases owned handles (826.5629ms)
+✔ refuses membership descendant proof, retains evidence and releases owned handles (807.7057ms)
+✔ refuses late-check descendant proof, retains evidence and releases owned handles (852.0695ms)
+✔ refuses parent descendant proof, retains evidence and releases owned handles (937.3523ms)
+✔ refuses command descendant proof, retains evidence and releases owned handles (841.8157ms)
+✔ refuses history descendant proof, retains evidence and releases owned handles (864.6199ms)
+✔ deduplicated recipes retain exact bytes and reject corruption and expansion bombs (3.1048ms)
+✔ new native capture source prearms empty Jobs, retains handles, refuses missing totals and avoids PID-only identity (2.4578ms)
+✔ paginated held backend tree plus nine DLLs per root preserves all evidence under 16 MiB (1974.7431ms)
+✔ private combined result still requires complete cleanup and exact context after deduplication (1032.5515ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10763.4014

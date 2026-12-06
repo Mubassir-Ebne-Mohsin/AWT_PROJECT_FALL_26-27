@@ -1,0 +1,314 @@
+{
+  "format": "stressforge-region-v5-run-audit-v1",
+  "runId": "stage8-v5-20261206",
+  "auditedAt": "2026-12-06",
+  "status": "fail",
+  "acceptance": false,
+  "protocolSha256": "3d50705f90a2441b3265aa3a4b091bfbb4b2bc45a6abd2a982fb594e8812f808",
+  "sourceManifestHash": "072bf18e381fbdef93544254f31871c262d951db4338b3f5477e4e9513b6fe39",
+  "frozenFitHash": "1ed9833f6621ccb7b04922f4235eab6cb98d0a31cb2af61b3797fb1a61ff9abe",
+  "cleanupComplete": true,
+  "stopReason": null,
+  "totalArtifacts": 148,
+  "validArtifacts": 147,
+  "summary": {
+    "heldout": {
+      "pass": 39,
+      "fail": 2,
+      "inconclusive": 1,
+      "total": 42
+    },
+    "saturation": {
+      "pass": 14,
+      "fail": 0,
+      "inconclusive": 4,
+      "total": 18
+    },
+    "outage": {
+      "pass": 6,
+      "fail": 0,
+      "inconclusive": 0,
+      "total": 6
+    }
+  },
+  "artifactHashes": {
+    "registrationSha256": "6c80803414cf9220458f2ffa651294c5c4f2e6a2d374ce8fb185fb6061ae3076",
+    "fitManifestSha256": "e9cee7c693e59db2def8a9f0c376c17e4a5c916fa2f61850734009173e631e28",
+    "derivedPlanSha256": "14d775b87f66d58bcd2549c372cb64bb72d8c614aad09e96ad377cca395ff961",
+    "measurementsSha256": "ab7c491b99eaf6d7abeeaf6fd17489af7a60b844ee6ce4199cbd5d9704bcd1b4",
+    "reportSha256": "6abf3fa1aa5ec56e028becbd27efe31e35d2b48373119ff8576854f7561f4041"
+  },
+  "fittedStageMeansMs": {
+    "single-fit": {
+      "controller": 0.0005,
+      "app": 10.2068,
+      "db": 0.0004
+    },
+    "replicas-fit": {
+      "controller": 0.0184,
+      "db": 0.0004,
+      "app-1": 10.1886,
+      "app-2": 10.1921
+    },
+    "pool-fit": {
+      "controller": 0.0006,
+      "app": 0.0008,
+      "db": 24.1352
+    },
+    "cache-fit": {
+      "controller": 0.0176,
+      "app": 0.0005,
+      "cache": 0.0009,
+      "backend": 10.2012,
+      "db": 0.0004
+    },
+    "queue-fit": {
+      "controller": 0.0005,
+      "app": 0.0006,
+      "db": 0.0004,
+      "queue": 0.0183,
+      "worker": 10.2251,
+      "queue-ack": 0.0006
+    },
+    "external-fit": {
+      "controller": 0.0006,
+      "app": 0.0006,
+      "db": 0.0004,
+      "quota": 0.0014,
+      "external": 10.1988
+    },
+    "failover-fit": {
+      "controller": 0.0005,
+      "db": 0.0005,
+      "primary": 10.2083
+    },
+    "failover-fallback-fit": {
+      "controller": 0.0004,
+      "db": 0.0004,
+      "fallback": 10.216
+    }
+  },
+  "nonPassChecks": [
+    {
+      "name": "[\"pool-heldout-1\",5501]:saturation",
+      "status": "inconclusive",
+      "reason": "required shared-reference registered saturation ladder",
+      "measuredBracket": {
+        "lowerRps": 74.57990029648252,
+        "upperRps": 78.72322809073154
+      },
+      "predictedBracket": {
+        "lowerRps": 82.86655588498057,
+        "upperRps": 87.0098836792296
+      },
+      "details": [
+        {
+          "name": "saturation",
+          "status": "inconclusive",
+          "reason": "interval separation versus frozen relative tolerance",
+          "dmin": 0.05263157894736836,
+          "dmax": 0.16666666666666652,
+          "tolerance": 0.15
+        }
+      ]
+    },
+    {
+      "name": "[\"pool-heldout-1\",6607]:saturation",
+      "status": "inconclusive",
+      "reason": "required shared-reference registered saturation ladder",
+      "measuredBracket": {
+        "lowerRps": 74.57990029648252,
+        "upperRps": 78.72322809073154
+      },
+      "predictedBracket": {
+        "lowerRps": 82.86655588498057,
+        "upperRps": 87.0098836792296
+      },
+      "details": [
+        {
+          "name": "saturation",
+          "status": "inconclusive",
+          "reason": "interval separation versus frozen relative tolerance",
+          "dmin": 0.05263157894736836,
+          "dmax": 0.16666666666666652,
+          "tolerance": 0.15
+        }
+      ]
+    },
+    {
+      "name": "[\"pool-heldout-2\",5501]:saturation",
+      "status": "inconclusive",
+      "reason": "required shared-reference registered saturation ladder",
+      "measuredBracket": {
+        "lowerRps": 74.57990029648252,
+        "upperRps": 78.72322809073154
+      },
+      "predictedBracket": {
+        "lowerRps": 82.86655588498057,
+        "upperRps": 87.0098836792296
+      },
+      "details": [
+        {
+          "name": "saturation",
+          "status": "inconclusive",
+          "reason": "interval separation versus frozen relative tolerance",
+          "dmin": 0.05263157894736836,
+          "dmax": 0.16666666666666652,
+          "tolerance": 0.15
+        }
+      ]
+    },
+    {
+      "name": "[\"pool-heldout-2\",6607]",
+      "status": "fail",
+      "reason": "individual heldout comparison"
+    },
+    {
+      "name": "[\"pool-heldout-2\",6607]:saturation",
+      "status": "inconclusive",
+      "reason": "required shared-reference registered saturation ladder",
+      "measuredBracket": {
+        "lowerRps": 74.57990029648252,
+        "upperRps": 78.72322809073154
+      },
+      "predictedBracket": {
+        "lowerRps": 82.86655588498057,
+        "upperRps": 87.0098836792296
+      },
+      "details": [
+        {
+          "name": "saturation",
+          "status": "inconclusive",
+          "reason": "interval separation versus frozen relative tolerance",
+          "dmin": 0.05263157894736836,
+          "dmax": 0.16666666666666652,
+          "tolerance": 0.15
+        }
+      ]
+    },
+    {
+      "name": "[\"cache-heldout-2\",4409]",
+      "status": "fail",
+      "reason": "individual heldout comparison"
+    },
+    {
+      "name": "[\"queue-heldout-1\",5501]",
+      "status": "inconclusive",
+      "reason": "individual heldout comparison"
+    }
+  ],
+  "nonPassComparisons": [
+    {
+      "caseId": "pool-heldout-2",
+      "repetition": 6607,
+      "scored": true,
+      "status": "fail",
+      "checks": [
+        {
+          "name": "completionWindowRps",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 62,
+          "predicted": 62,
+          "difference": 0,
+          "tolerance": 6.2
+        },
+        {
+          "name": "p50Ms",
+          "status": "fail",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 43.40410842771962,
+          "predicted": 32.37241848625126,
+          "difference": 11.031689941468358,
+          "tolerance": 6.510616264157943
+        },
+        {
+          "name": "p95Ms",
+          "status": "fail",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 109.87610901194421,
+          "predicted": 76.76680265725372,
+          "difference": 33.10930635469049,
+          "tolerance": 21.975221802388845
+        },
+        {
+          "name": "errorRatio",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 0,
+          "predicted": 0,
+          "difference": 0,
+          "tolerance": 0.01
+        }
+      ]
+    },
+    {
+      "caseId": "cache-heldout-2",
+      "repetition": 4409,
+      "scored": true,
+      "status": "fail",
+      "checks": [
+        {
+          "name": "completionWindowRps",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 398.6333333333333,
+          "predicted": 398.6666666666667,
+          "difference": 0.03333333333335986,
+          "tolerance": 39.86333333333334
+        },
+        {
+          "name": "p50Ms",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 0.25913714496346074,
+          "predicted": 0.34238938917405903,
+          "difference": 0.08325224421059829,
+          "tolerance": 1
+        },
+        {
+          "name": "p95Ms",
+          "status": "fail",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 40.17215683847098,
+          "predicted": 52.71541663132302,
+          "difference": 12.54325979285204,
+          "tolerance": 8.034431367694197
+        },
+        {
+          "name": "errorRatio",
+          "status": "pass",
+          "reason": "absolute difference versus frozen tolerance",
+          "measured": 0,
+          "predicted": 0,
+          "difference": 0,
+          "tolerance": 0.01
+        }
+      ]
+    },
+    {
+      "caseId": "queue-heldout-1",
+      "repetition": 5501,
+      "scored": true,
+      "status": "inconclusive",
+      "checks": [
+        {
+          "name": "validity",
+          "status": "inconclusive",
+          "reason": "missing or invalid heldout cell"
+        }
+      ]
+    }
+  ],
+  "invalidCells": [
+    {
+      "cellId": "queue-heldout-1-seed5501",
+      "validity": {
+        "valid": false,
+        "reasons": [
+          "Scheduled-send maximum lateness exceeds bound"
+        ]
+      }
+    }
+  ]
+}
