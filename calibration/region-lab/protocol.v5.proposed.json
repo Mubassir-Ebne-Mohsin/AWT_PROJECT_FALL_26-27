@@ -1,0 +1,477 @@
+{
+  "format": "stressforge-region-calibration-protocol-v5",
+  "id": "region-lab-controlled-fixtures-v5-m4-calibrated",
+  "status": "proposal-not-approved-not-executable",
+  "date": "2026-12-06",
+  "scope": "Local controlled HTTP/worker/PG-CPU1 fixtures only. Resolves all five Stage 8 M4 accuracy gaps (worker-slot occupancy, PG-CPU1 deterministic SQL workload, cache high-load cohort boundary, fitting-derived held-out sample coverage, and fine 0.05-step bounded saturation ladder) while preserving every frozen numerical tolerance, sample floor, and resource gate unchanged. No production hardware, commercial CDN/database/provider or geographic accuracy claim.",
+  "timing": {
+    "warmupMs": 10000,
+    "durationMs": 30000,
+    "deadlineMs": 1000,
+    "drainMs": 3000
+  },
+  "poolHeldoutTiming": {
+    "warmupMs": 10000,
+    "durationMs": 60000,
+    "deadlineMs": 1000,
+    "drainMs": 3000
+  },
+  "repetitions": [
+    4409,
+    5501,
+    6607
+  ],
+  "fittingSeed": 503,
+  "arrival": "poisson",
+  "familyCases": [
+    {
+      "family": "single",
+      "fit": {
+        "id": "single-fit",
+        "rps": 20,
+        "seed": 503
+      },
+      "heldout": [
+        {
+          "id": "single-heldout-1",
+          "relativeLoad": 0.4
+        },
+        {
+          "id": "single-heldout-2",
+          "relativeLoad": 0.8
+        }
+      ],
+      "fixture": {
+        "workMs": 10,
+        "replicas": 1,
+        "slots": 1,
+        "waitingCapacity": 128,
+        "hitRatio": 0.8,
+        "quotaRps": 50,
+        "quotaBurst": 10,
+        "networkDelayMs": 0,
+        "outageStartMs": 20000,
+        "outageDurationMs": 3000,
+        "detectionMs": 500,
+        "switchMs": 250,
+        "failbackMs": 250
+      }
+    },
+    {
+      "family": "replicas",
+      "fit": {
+        "id": "replicas-fit",
+        "rps": 40,
+        "seed": 503
+      },
+      "heldout": [
+        {
+          "id": "replicas-heldout-1",
+          "relativeLoad": 0.4
+        },
+        {
+          "id": "replicas-heldout-2",
+          "relativeLoad": 0.8
+        }
+      ],
+      "fixture": {
+        "workMs": 10,
+        "replicas": 2,
+        "slots": 1,
+        "waitingCapacity": 128,
+        "hitRatio": 0.8,
+        "quotaRps": 50,
+        "quotaBurst": 10,
+        "networkDelayMs": 0,
+        "outageStartMs": 20000,
+        "outageDurationMs": 3000,
+        "detectionMs": 500,
+        "switchMs": 250,
+        "failbackMs": 250
+      }
+    },
+    {
+      "family": "pool",
+      "fit": {
+        "id": "pool-fit",
+        "rps": 16,
+        "seed": 503
+      },
+      "heldout": [
+        {
+          "id": "pool-heldout-1",
+          "relativeLoad": 0.4
+        },
+        {
+          "id": "pool-heldout-2",
+          "relativeLoad": 0.75
+        }
+      ],
+      "fixture": {
+        "workMs": 10,
+        "pgCpu1SeriesN": 200000,
+        "pgCpu1ExpectedChecksum": "202810434377360",
+        "replicas": 1,
+        "slots": 2,
+        "waitingCapacity": 128,
+        "hitRatio": 0.8,
+        "quotaRps": 50,
+        "quotaBurst": 10,
+        "networkDelayMs": 0,
+        "outageStartMs": 20000,
+        "outageDurationMs": 3000,
+        "detectionMs": 500,
+        "switchMs": 250,
+        "failbackMs": 250
+      }
+    },
+    {
+      "family": "cache",
+      "fit": {
+        "id": "cache-fit",
+        "rps": 80,
+        "seed": 503
+      },
+      "heldout": [
+        {
+          "id": "cache-heldout-1",
+          "relativeLoad": 0.4
+        },
+        {
+          "id": "cache-heldout-2",
+          "relativeLoad": 0.8
+        }
+      ],
+      "fixture": {
+        "workMs": 10,
+        "replicas": 1,
+        "slots": 1,
+        "waitingCapacity": 128,
+        "hitRatio": 0.8,
+        "quotaRps": 50,
+        "quotaBurst": 10,
+        "networkDelayMs": 0,
+        "outageStartMs": 20000,
+        "outageDurationMs": 3000,
+        "detectionMs": 500,
+        "switchMs": 250,
+        "failbackMs": 250
+      }
+    },
+    {
+      "family": "queue",
+      "fit": {
+        "id": "queue-fit",
+        "rps": 20,
+        "seed": 503
+      },
+      "heldout": [
+        {
+          "id": "queue-heldout-1",
+          "rps": 40
+        },
+        {
+          "id": "queue-heldout-2",
+          "rps": 110
+        }
+      ],
+      "fixture": {
+        "workMs": 10,
+        "replicas": 1,
+        "slots": 1,
+        "waitingCapacity": 128,
+        "hitRatio": 0.8,
+        "quotaRps": 50,
+        "quotaBurst": 10,
+        "networkDelayMs": 0,
+        "outageStartMs": 20000,
+        "outageDurationMs": 3000,
+        "detectionMs": 500,
+        "switchMs": 250,
+        "failbackMs": 250
+      }
+    },
+    {
+      "family": "external",
+      "fit": {
+        "id": "external-fit",
+        "rps": 20,
+        "seed": 503
+      },
+      "heldout": [
+        {
+          "id": "external-heldout-1",
+          "rps": 40
+        },
+        {
+          "id": "external-heldout-2",
+          "rps": 80
+        }
+      ],
+      "fixture": {
+        "workMs": 10,
+        "replicas": 1,
+        "slots": 1,
+        "waitingCapacity": 128,
+        "hitRatio": 0.8,
+        "quotaRps": 50,
+        "quotaBurst": 10,
+        "networkDelayMs": 0,
+        "outageStartMs": 20000,
+        "outageDurationMs": 3000,
+        "detectionMs": 500,
+        "switchMs": 250,
+        "failbackMs": 250
+      }
+    },
+    {
+      "family": "failover",
+      "fit": {
+        "id": "failover-fit",
+        "rps": 20,
+        "seed": 503
+      },
+      "heldout": [
+        {
+          "id": "failover-heldout-1",
+          "rps": 40
+        },
+        {
+          "id": "failover-heldout-2",
+          "rps": 70
+        }
+      ],
+      "fixture": {
+        "workMs": 10,
+        "replicas": 1,
+        "slots": 1,
+        "waitingCapacity": 128,
+        "hitRatio": 0.8,
+        "quotaRps": 50,
+        "quotaBurst": 10,
+        "networkDelayMs": 20,
+        "outageStartMs": 20000,
+        "outageDurationMs": 3000,
+        "detectionMs": 500,
+        "switchMs": 250,
+        "failbackMs": 250
+      }
+    }
+  ],
+  "additionalFittingCases": [
+    {
+      "id": "failover-fallback-fit",
+      "family": "failover",
+      "rps": 20,
+      "seed": 509,
+      "forceEntry": "fallback",
+      "outageDurationMs": 0
+    }
+  ],
+  "workerOccupancyPolicy": {
+    "contract": "m4-method-contract.v1",
+    "spanDefinition": "occupiedMs = slotReleasedMs - reservedMs on the parent monotonic clock; queueWaitMs = reservedMs - enqueuedMs is strictly excluded; workerProcessingMs and ipcOverheadMs are retained as diagnostic partitions only and never added back.",
+    "residualNoDoubleCounting": "observationResidualMs = (clientCompletedMs - clientScheduledMs) - (serverPreEndMs - serverReceivedMs); server handler interval already encloses occupied worker-slot demand so E is counted once at client return without occupying server slots."
+  },
+  "pgCpu1Policy": {
+    "methodProposalSha256": "7b78939a3880986d4b13809f0fc1e7f9001ef22044e75ec5b2e15fa87c04032b",
+    "query": "SELECT sum((g * 48271::bigint) % 2147483647::bigint)::text AS checksum FROM pg_catalog.generate_series(1::bigint, $1::bigint) AS series(g)",
+    "seriesN": 200000,
+    "expectedChecksum": "202810434377360",
+    "sessionSettings": "SET jit = 'off'; SET max_parallel_workers_per_gather = '0'; SET work_mem = '16MB'; SET statement_timeout = '2000ms';",
+    "allocator": "explicit-fifo-2-client-lease-v1",
+    "fittedDemand": "leaseUpper = releaseEndMs - acquireEndMs (conservative full connection lease; queryElapsed and leaseLower retained for diagnostic bounds; checkout wait acquireEndMs - acquireStartMs excluded from service demand)."
+  },
+  "fitPolicy": {
+    "minimumServiceSamplesPerStage": 200,
+    "empirical": {
+      "minimumSamples": 200,
+      "maximumSamplesPerStage": 10000,
+      "maximumStagesPerProfile": 32,
+      "maximumSamplesPerProfile": 50000,
+      "maximumExpandedSamplesPerModelInput": 250000,
+      "sampleRangeMs": [
+        0,
+        60000
+      ],
+      "stream": "SHA256 UTF8 JSON [seed,...keys,\"empirical-v2\"], first BE uint32; floor(((uint32+0.5)/2^32)*sampleCount)",
+      "allStages": true
+    }
+  },
+  "rules": {
+    "throughputRelative": 0.1,
+    "p50Relative": 0.15,
+    "p50AbsoluteMs": 1,
+    "p95Relative": 0.2,
+    "p95AbsoluteMs": 2,
+    "errorAbsoluteRatio": 0.01,
+    "errorRelative": 0.2,
+    "saturationRelative": 0.15,
+    "phaseAbsoluteMs": 50,
+    "phaseRelative": 0.05,
+    "p50Samples": 1,
+    "p95Samples": 1000,
+    "p99Samples": 10000
+  },
+  "validity": {
+    "minFreeMemoryMiB": 2048,
+    "minAvailableDuringRunMiB": 1536,
+    "minLogicalCpus": 4,
+    "maxSendLatenessP99Ms": 5,
+    "maxSendLatenessMs": 50,
+    "maxFixtureBeginRoundTripMs": 10,
+    "maxOutstandingRequests": 1000,
+    "intervalMemorySampleMs": 1000,
+    "unresolvedAllowed": 0,
+    "requireACPowerIfReadable": true
+  },
+  "saturation": {
+    "families": [
+      "single",
+      "replicas",
+      "pool"
+    ],
+    "relativeLoads": [
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1,
+      1.05,
+      1.1,
+      1.15,
+      1.2
+    ],
+    "warmupMs": 5000,
+    "durationMs": 10000,
+    "repetitions": [
+      4409,
+      5501,
+      6607
+    ],
+    "criterion": "Strict errorRatio>0.01 is crossing; equality is non-crossing. Bracket is last registered non-crossing rung immediately before FIRST crossing. All registered rungs valid and monotone required.",
+    "referenceDerivation": {
+      "source": "fresh frozen v5 occupied-slot / PG-CPU1 leaseUpper fitting profiles",
+      "formulas": {
+        "single": "slots*1000/meanMs(app)",
+        "replicas": "min_i(replicas*slots*1000/meanMs(app-i))",
+        "pool": "slots*1000/meanMs(db)",
+        "cache": "(slots*1000/meanMs(backend))/(1-hitRatio)"
+      },
+      "relativeRungs": [
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95,
+        1,
+        1.05,
+        1.1,
+        1.15,
+        1.2
+      ]
+    }
+  },
+  "outage": {
+    "family": "failover",
+    "criteria": [
+      "primary failure",
+      "observed failure",
+      "switch complete",
+      "recovery",
+      "observed recovery",
+      "failback complete"
+    ]
+  },
+  "operationalPilot": {
+    "seedSet": [
+      601,
+      607
+    ],
+    "cases": [
+      {
+        "family": "replicas",
+        "rps": 150
+      },
+      {
+        "family": "pool",
+        "rps": 50
+      },
+      {
+        "family": "cache",
+        "rps": 200
+      },
+      {
+        "family": "cache",
+        "rps": 360
+      }
+    ],
+    "count": 8,
+    "timing": {
+      "warmupMs": 10000,
+      "durationMs": 30000,
+      "deadlineMs": 1000,
+      "drainMs": 3000
+    }
+  },
+  "freshEvidence": {
+    "fittingSeeds": [
+      503,
+      509
+    ],
+    "pilotSeeds": [
+      601,
+      607
+    ],
+    "validationSeeds": [
+      4409,
+      5501,
+      6607
+    ],
+    "excludedPriorSeeds": [
+      11,
+      12,
+      41,
+      43,
+      101,
+      202,
+      303,
+      1103,
+      2207,
+      3301
+    ]
+  },
+  "nativeQualification": {
+    "phaseCAuditPath": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-exposure-20261204/native-qual-diag-20261206/phase-c-full-live-qual.json",
+    "phaseCAuditSha256": "be2e6e39953dfb03cfc4d875f1e740315b5e7128ec8104782a1c64149260b541",
+    "binaries": {
+      "acquisitionV9ExeSha256": "6bc9a44bbc344427826d11421b4745551e2537872b40d9e35ecdd65ca8596cb3",
+      "typedObserverV4ExeSha256": "4370218132d99f8dd13ecd19c8a1cf66fc260141ccdee3e260178382e99f43f7",
+      "runtimeThreadProbeNodeSha256": "5a15a28b8d33a7cac4c48d6636ad24a2baf3ee7cc31c3c8ca1bf9786683cf514",
+      "highresPacerV1ExeSha256": "c6919ec788670a6e176c47380f274e79c63f38e3d970f6f836fd3a71e59b73a5",
+      "powerHelperV2ExeSha256": "78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a91"
+    }
+  },
+  "matrix": {
+    "operationalPilot": 8,
+    "fitting": 8,
+    "heldout": 42,
+    "saturation": 90,
+    "acceptanceMatrix": 140,
+    "maximumTotalCells": 148
+  },
+  "physicalTransport": {
+    "method": "bounded-late-response-drain-v1",
+    "serverKeepAliveTimeoutMs": 5000,
+    "agentKeepAlive": true,
+    "agentKeepAliveTimeoutBufferMs": 1000,
+    "maxSockets": 1000,
+    "maxOutstandingClientObservations": 1000,
+    "maxOutstandingTransportRequests": 1000,
+    "maxResponseBytes": 65536,
+    "maximumScheduledRoots": 50000
+  },
+  "supersedesProtocolSha256": "7b2a97f7cac4e3ec62cd6eb24cee2a4037825e99d0b4218c7235d333659f3694",
+  "execution": "Engineering/method proposal only; no current receipt authorizes v5 acceptance execution. Owner approval of exact protocol SHA-256 is required before any acceptance measurement run."
+}
