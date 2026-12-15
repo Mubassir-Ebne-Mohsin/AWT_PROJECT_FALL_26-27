@@ -1,0 +1,23 @@
+const fs=require('node:fs'),path=require('node:path'),{spawnSync}=require('node:child_process'),crypto=require('node:crypto');const root='C:/ADVANCED WEB TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE',src=path.join(root,'calibration/region-lab/stage9-qualification'),out=path.join(__dirname,'routing-scaling-fault-evidence');fs.mkdirSync(out,{recursive:true});const names=fs.readdirSync(src).filter(n=>n.endsWith('.mjs')),source=Object.fromEntries(names.map(n=>[n,fs.readFileSync(path.join(src,n),'utf8')]));
+const S='reference-scaling-dns.test.mjs',W='reference-workload.test.mjs',A='async-driver-qualification.test.mjs';
+const cases=[
+ ['instant-ready','reference-scaling.mjs','c.at(t+p.startupMs,','c.at(t,',S,'fleet uses past READY'],
+ ['outage-healed','reference-scaling.mjs','if(closing||!availability)return null;','if(closing)return null;',S,'new READY replicas'],
+ ['wrong-forced-abort','reference-scaling.mjs',"call.abort('UNAVAILABLE')","call.abort('DEADLINE')",S,'downscale chooses'],
+ ['cooldown-skipped','reference-scaling.mjs','lastUp=t;counts.up++','lastUp=-Infinity;counts.up++',S,'fleet enforces step'],
+ ['ttl-equality-hit','reference-dns.mjs','if(c.now()<cell.expires)','if(c.now()<=cell.expires)',S,'DNS keeps a stale'],
+ ['ttl-not-completion-anchored','reference-dns.mjs','cell.expires=c.now()+Math.max','cell.expires=Math.max',S,'DNS keeps a stale'],
+ ['fallback-forced','reference-dns.mjs','if(w.cohort.respectsFallback)','if(true)',S,'DNS samples published'],
+ ['single-flight-disabled','reference-dns.mjs','if(cell.flight&&!cell.flight.done)','if(false)',S,'cold concurrent lookups'],
+ ['early-app-release','reference-workload.mjs',"const processing=attempt.phase==='processing'","const processing=false",W,'root deadline does not release'],
+ ['mutable-arrival-plan','reference-workload.mjs','plan=structuredClone(plan);','',W,'workload freezes arrivals'],
+ ['layered-fallback-clocks','reference-workload.mjs','const applicationClocks=!config.dns||config.dns.cohorts.some(co=>co.respectsFallback);','const applicationClocks=true;',W,'DNS fallback changes observed'],
+ ['cleanup-cutoff-reset','async-driver-qualification.mjs','owned.force({deadlineMs:cleanupCutoffMs})','owned.force({deadlineMs:c.now()+cleanupMs})',A,'hanging normal stop reserves'],
+ ['acquisition-closure-ignored','async-driver-qualification.mjs','e.acquisitionClosed===true&&','',A,'unclosed acquisition proof'],
+ ['foreign-owner-accepted','async-driver-qualification.mjs','if(prepareReturned!==owned||owned===null)','if(false)',A,'a returned foreign handle'],
+ ['unverified-cleanup-accepted','async-driver-qualification.mjs','e.verified===true&&','',A,'unverified zero accounting'],
+ ['event-priority-ignored','manual-runtime.mjs','a.at===b.at&&(a.priority<b.priority||a.priority===b.priority&&a.serial<b.serial)','a.at===b.at&&a.serial<b.serial',S,'manual clock enforces'],
+ ['synchronous-timer-accepted','reference-io.mjs',"if(!armed)throw Error('REFERENCE_TIMER_MUST_DEFER');",'',S,'invalid reference shapes'],
+];
+function run(name,fault){const dir=path.join(out,name);fs.mkdirSync(dir,{recursive:true});for(const n of names){let s=source[n];if(fault&&n===fault[1]){if(s.split(fault[2]).length!==2)throw Error('Ambiguous fault '+name);s=s.replace(fault[2],fault[3]);}fs.writeFileSync(path.join(dir,n),s);}if(fault&&spawnSync(process.execPath,['--check',path.join(dir,fault[1])],{encoding:'utf8'}).status!==0)throw Error('Invalid source '+name);const args=['--test','--test-reporter=tap'];if(fault)args.push('--test-name-pattern='+fault[5],path.join(dir,fault[4]));else args.push(...[S,W,A].map(n=>path.join(dir,n)));const r=spawnSync(process.execPath,args,{encoding:'utf8',timeout:60000}),log=(r.stdout||'')+(r.stderr||'');fs.writeFileSync(path.join(dir,'result.log'),log);return{name,exit:r.status,passed:Number(log.match(/# pass (\d+)/)?.[1]||0),failed:Number(log.match(/# fail (\d+)/)?.[1]||0),assertions:(log.match(/code: 'ERR_ASSERTION'/g)||[]).length,syntaxValid:true};}
+const baseline=run('baseline');if(baseline.exit!==0)throw Error('Baseline failed');const results=cases.map(c=>run(c[0],c)),unchanged=names.every(n=>fs.readFileSync(path.join(src,n),'utf8')===source[n]),accepted=unchanged&&results.every(r=>r.exit===1&&r.failed>0&&r.failed===r.assertions);fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({baseline,results,unchanged,accepted,sourcePins:names.map(n=>({path:n,sha256:crypto.createHash('sha256').update(source[n]).digest('hex')}))},null,2)+'\n');console.log(JSON.stringify({baseline:baseline.passed,detected:results.filter(r=>r.exit===1&&r.failed>0&&r.failed===r.assertions).length,total:results.length,unchanged,accepted}));process.exitCode=accepted?0:1;

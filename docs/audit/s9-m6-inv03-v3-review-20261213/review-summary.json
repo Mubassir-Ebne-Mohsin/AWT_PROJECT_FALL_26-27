@@ -1,0 +1,62 @@
+{
+  "verdict": "CHANGES_REQUIRED",
+  "packetSha256": "d207c4bbc65f5597c8de995d4c8a6db02769dfb18be4489b1cdf9d75d0c1e7e6",
+  "sourcePins": 465,
+  "baselines": 4,
+  "originalFindings": {
+    "R1": "CLOSED_SOURCE_ONLY",
+    "R2": "CLOSED_SOURCE_ONLY_DOCKER_CLEANUP",
+    "R3": "CLOSED_SOURCE_ONLY",
+    "R4": "CLOSED_SOURCE_ONLY_BACKEND_CONTRACT_PRESERVED",
+    "R5": "CLOSED_SOURCE_ONLY"
+  },
+  "offlineRerunTests": 25,
+  "powershellBehavioralChecks": 37,
+  "newFindings": [
+    {
+      "id": "V3-R6",
+      "priority": "P1",
+      "file": "Run-M6BackendAndContainment.ps1",
+      "line": 154,
+      "title": "Compiler wait ignores remaining registered execution budget",
+      "observed": {
+        "requestedWaitMs": 240000,
+        "remainingBudgetMs": 4814.716600000001,
+        "waitExceedsOriginalBudget": true
+      },
+      "required": "Check before launch and bound compilation wait by min(240000, remaining original invocation time); no workload after original cutoff. Test near-deadline and zero-budget entry."
+    },
+    {
+      "id": "V3-R7",
+      "priority": "P1",
+      "file": "Run-M6BackendAndContainment.ps1",
+      "lines": [
+        134,
+        154
+      ],
+      "related": "compile-isolated-dist.mjs:5",
+      "title": "Host wrapper termination does not account for compiler/Jest descendants",
+      "observed": {
+        "rootKilled": true,
+        "failure": "Isolated compilation timeout",
+        "hostDescendantAccountingPresent": false,
+        "teardownRecordedZeroContainers": true,
+        "teardownClaimsOwnershipReconciled": true,
+        "compilerDescendantStillAlive": true
+      },
+      "required": "Own and bound all host process trees, verify descendants empty before successful teardown; cover compiler timeout, Jest timeout and interrupted parent. An in-process parent Kill is not a descendant proof."
+    }
+  ],
+  "reviewScope": {
+    "sourceFilesEdited": false,
+    "realCompilerOrWorkerRun": false,
+    "servicesStarted": false,
+    "receiptActivated": false,
+    "qualificationAttempts": 0
+  },
+  "authority": {
+    "activeReceiptExists": false,
+    "attemptExists": false,
+    "runExists": false
+  }
+}

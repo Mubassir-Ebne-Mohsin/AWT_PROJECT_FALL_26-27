@@ -1,0 +1,105 @@
+{
+  "physicalExecution": false,
+  "comparisonMethodsExtractedUnchanged": true,
+  "comparisonInputsFromActualFrozenAdmission": true,
+  "comparisonResult": {
+    "comparable": false,
+    "reasons": [
+      "extensions"
+    ],
+    "policyExperimentDelta": {
+      "allowed": true,
+      "changedDimensions": [
+        "extensions"
+      ]
+    },
+    "calibration": "uncalibrated",
+    "left": {
+      "runId": "left",
+      "scenario": "baseline",
+      "repetition": 0,
+      "seed": 6101,
+      "verdict": "pass"
+    },
+    "right": {
+      "runId": "11111111-1111-4111-8111-111111111111",
+      "scenario": "baseline",
+      "repetition": 0,
+      "seed": 6101,
+      "verdict": "pass"
+    },
+    "items": [
+      {
+        "metric": "offeredRequests",
+        "left": 1,
+        "right": 1,
+        "delta": null
+      },
+      {
+        "metric": "successfulRequests",
+        "left": 1,
+        "right": 1,
+        "delta": null
+      },
+      {
+        "metric": "failedRequests",
+        "left": 0,
+        "right": 0,
+        "delta": null
+      },
+      {
+        "metric": "unresolvedRequests",
+        "left": 0,
+        "right": 0,
+        "delta": null
+      },
+      {
+        "metric": "attempts",
+        "left": 1,
+        "right": 1,
+        "delta": null
+      },
+      {
+        "metric": "errorRateRatio",
+        "left": 0,
+        "right": 0,
+        "delta": null
+      },
+      {
+        "metric": "p50Ms",
+        "left": 1,
+        "right": 1,
+        "delta": null
+      },
+      {
+        "metric": "p95Ms",
+        "left": 1,
+        "right": 1,
+        "delta": null
+      },
+      {
+        "metric": "p99Ms",
+        "left": 1,
+        "right": 1,
+        "delta": null
+      }
+    ],
+    "note": "Right minus left, only for matching foundation and seed. No averaging of percentiles or repetitions."
+  },
+  "handshakeJson": {
+    "rejected": true,
+    "message": "Unexpected token '﻿', \"﻿{\r\n    \"i\"... is not valid JSON",
+    "firstThreeBytesHex": "efbbbf"
+  },
+  "launcherProbe": {
+    "powershellVersion": "5.1.26100.10248",
+    "argumentLine": "redis-server --save  --appendonly no",
+    "emptyArgumentPreserved": false,
+    "cleanupModeAssignments": [
+      "$cleanupMode=$false"
+    ],
+    "cleanupModeEnabled": false,
+    "syntaxErrors": 0,
+    "liveServicesStarted": false
+  }
+}

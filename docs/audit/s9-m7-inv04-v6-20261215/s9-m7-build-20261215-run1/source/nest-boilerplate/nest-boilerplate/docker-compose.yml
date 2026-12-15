@@ -1,0 +1,4 @@
+# Hosting entry point. Development remains docker-compose.dev.yml.
+# Supply a dedicated deployment environment; never reuse the development project.
+include:
+  - ../../deploy/compose.yml

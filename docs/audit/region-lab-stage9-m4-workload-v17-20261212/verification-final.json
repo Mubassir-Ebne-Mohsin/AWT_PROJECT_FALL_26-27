@@ -1,0 +1,363 @@
+{
+  "syntax": [
+    {
+      "name": "check-precision-wakeup-v17.mjs",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "check-workload-v17.mjs",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "managed-wire-session-v17.mjs",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "precision-wakeup-v17.mjs",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "precision-wakeup-v17.test.mjs",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "prepare-workload-package-v17.mjs",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "private-spawner-v17.mjs",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "real-workload-collector-v17.mjs",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "real-workload-entry-v17.mjs",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "workload-authority-v17.mjs",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "workload-bindings-v17.test.mjs",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "workload-campaign-v17.mjs",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "workload-cleanup-v17.test.mjs",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "workload-cli-v17.mjs",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "workload-contract-v17.mjs",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "workload-evaluation-v17.mjs",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "workload-fixture-v17.mjs",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "workload-host-gate-v17.mjs",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "workload-host-power-v17.mjs",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "workload-lifecycle-v17.mjs",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "workload-lifecycle-v17.test.mjs",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "workload-orphan-v17.test.mjs",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "workload-package-v17.test.mjs",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "workload-scheduling-v17.test.mjs",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "workload-session-v17.mjs",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "name": "workload-v17.test.mjs",
+      "exitCode": 0,
+      "error": ""
+    }
+  ],
+  "tests": 254,
+  "exitCode": 0,
+  "pass": 254,
+  "fail": 0,
+  "packetSha256": "6a6c7066531dc647dda6453c804587b9437185a19ff5f3caef90c93981125637",
+  "pinsVerified": true,
+  "pinCount": 304,
+  "priorPinsPreserved": 276,
+  "consumedScreen2EvidenceUnchanged": true,
+  "evidenceCount": 40,
+  "receiptActivated": false,
+  "runExists": false,
+  "nativeExecuted": false,
+  "physicalExperimentPerformed": false,
+  "testFiles": [
+    "contained-watchdog-v5.test.mjs",
+    "qualification-preparation-v5.test.mjs",
+    "native-job-wire-v6.test.mjs",
+    "windows-control-host-v7.test.mjs",
+    "windows-wire-v8.test.mjs",
+    "windows-wire-takeover-v8.test.mjs",
+    "private-bootstrap-v9.test.mjs",
+    "bootstrap-corrections-v10.test.mjs",
+    "precision-wakeup-v17.test.mjs",
+    "workload-bindings-v17.test.mjs",
+    "workload-cleanup-v17.test.mjs",
+    "workload-lifecycle-v17.test.mjs",
+    "workload-orphan-v17.test.mjs",
+    "workload-package-v17.test.mjs",
+    "workload-scheduling-v17.test.mjs",
+    "workload-v17.test.mjs"
+  ],
+  "faults": {
+    "precision": {
+      "scope": "INJECTED_PRECISION_DRIVER_ONLY",
+      "baselinePassed": true,
+      "baselineChecks": 14,
+      "total": 9,
+      "detected": 9,
+      "results": [
+        {
+          "id": "early-dispatch",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        },
+        {
+          "id": "per-wake-poll-budget",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        },
+        {
+          "id": "global-poll-budget",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        },
+        {
+          "id": "stale-generation",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        },
+        {
+          "id": "timer-cancel",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        },
+        {
+          "id": "immediate-cancel",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        },
+        {
+          "id": "per-wake-callback-bound",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        },
+        {
+          "id": "global-callback-bound",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        },
+        {
+          "id": "registration-cleanup",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        }
+      ],
+      "nativeExecuted": false
+    },
+    "bindings": {
+      "scope": "INJECTED_BINDING_BEHAVIOR_ONLY",
+      "baselinePassed": true,
+      "baselineChecks": 34,
+      "total": 20,
+      "detected": 20,
+      "results": [
+        {
+          "id": "R1-exchange-anchor",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        },
+        {
+          "id": "R1-rpc-deadline",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        },
+        {
+          "id": "R1-arm-cutoff",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        },
+        {
+          "id": "R2-canonical-identity",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        },
+        {
+          "id": "R1-send-boundary",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        },
+        {
+          "id": "R1-receive-boundary",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        },
+        {
+          "id": "R1-reply-boundary",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        },
+        {
+          "id": "R3-snapshot-arrival",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        },
+        {
+          "id": "R3-close-event",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        },
+        {
+          "id": "R3-close-time",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        },
+        {
+          "id": "R3-snapshot-order",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        },
+        {
+          "id": "R4-soft-deadline-leak",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        },
+        {
+          "id": "R4-skip-forced-transition",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        },
+        {
+          "id": "R4-reset-hard-deadline",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        },
+        {
+          "id": "lifecycle-retain",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        },
+        {
+          "id": "lifecycle-fatal-exit",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        },
+        {
+          "id": "lifecycle-clean-model",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        },
+        {
+          "id": "scheduler-early-guard",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        },
+        {
+          "id": "scheduler-single-dispatch",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        },
+        {
+          "id": "scheduler-clamped-send",
+          "syntaxValid": true,
+          "exitCode": 1,
+          "assertionDetected": true
+        }
+      ],
+      "nativeExecuted": false
+    }
+  },
+  "activationPlanSha256": "38ae5d04ac1fdd7fbdf70f87c2178b2251f7dc1bd1462d6369092a727069c6f0"
+}

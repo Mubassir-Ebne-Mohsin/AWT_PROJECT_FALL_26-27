@@ -1,0 +1,443 @@
+{
+  "scope": "V20_SCREEN1_SAVED_EVIDENCE_REVIEW",
+  "verified": true,
+  "status": "RUNTIME_LOAD_QUALIFIED",
+  "runtimeQualified": true,
+  "acceptance": false,
+  "productionCalibrated": false,
+  "monitoringRevision": "S9_M4_MONITORING_V19",
+  "packetSha256": "50643b7d7995e9fcf9b2d38360a94537dd61c7deb996bd3502b05d9350f651fb",
+  "runId": "s9-m4-workload-v20-20261213-screen1",
+  "attemptConsumed": true,
+  "attempts": 1,
+  "manualInvocations": 1,
+  "cellsPassed": 14,
+  "cellsRequired": 14,
+  "overheadPairsPassed": 3,
+  "manifestHashesVerified": 62,
+  "monitoringWritesVerified": 46,
+  "rawCasesVerified": 14,
+  "nativeClosuresVerified": 14,
+  "packetPinsVerified": 401,
+  "frozenReviewHashesPreserved": 15,
+  "v20SourceHashesPreserved": 19,
+  "priorFailedReviewHashesPreserved": 21,
+  "minimumAvailableMiB": 2489.16796875,
+  "minimumRamMarginMiB": 441.16796875,
+  "minimumLogicalCpus": 12,
+  "resourceSamples": 2493,
+  "powerSamples": 194,
+  "allPowerOnline": true,
+  "maximumPowerHelperMs": 48.11579999999992,
+  "hostDurationMs": 170101.0976,
+  "maximumRequiredResourceGapMs": 518.1131000000023,
+  "maximumRequiredPowerGapMs": 1013.8162000000011,
+  "maximumHttpTimerP99Ms": 0.21309999999994034,
+  "maximumHttpTimerMaxMs": 3.3387000000002445,
+  "httpRows": [
+    {
+      "cellId": "http-2000",
+      "variant": "B",
+      "sourceChecksPass": true,
+      "failures": [],
+      "metrics": {
+        "timerP99Ms": 0.21309999999994034,
+        "timerMaxMs": 2.145599999999831,
+        "responseP50Ms": 0.20719999999982974
+      },
+      "acceptance": false,
+      "productionCalibrated": false
+    },
+    {
+      "cellId": "overhead-1-A",
+      "variant": "A",
+      "sourceChecksPass": true,
+      "failures": [],
+      "metrics": {
+        "timerP99Ms": 0.17050000000017462,
+        "timerMaxMs": 0.7363000000000284,
+        "responseP50Ms": 0.25129999999990105
+      },
+      "acceptance": false,
+      "productionCalibrated": false
+    },
+    {
+      "cellId": "overhead-2-B",
+      "variant": "B",
+      "sourceChecksPass": true,
+      "failures": [],
+      "metrics": {
+        "timerP99Ms": 0.19020000000091386,
+        "timerMaxMs": 0.5851000000002387,
+        "responseP50Ms": 0.21309999999903084
+      },
+      "acceptance": false,
+      "productionCalibrated": false
+    },
+    {
+      "cellId": "overhead-3-B",
+      "variant": "B",
+      "sourceChecksPass": true,
+      "failures": [],
+      "metrics": {
+        "timerP99Ms": 0.15910000000076252,
+        "timerMaxMs": 3.3387000000002445,
+        "responseP50Ms": 0.1893999999992957
+      },
+      "acceptance": false,
+      "productionCalibrated": false
+    },
+    {
+      "cellId": "overhead-4-A",
+      "variant": "A",
+      "sourceChecksPass": true,
+      "failures": [],
+      "metrics": {
+        "timerP99Ms": 0.11290000000008149,
+        "timerMaxMs": 0.7921999999998661,
+        "responseP50Ms": 0.2128999999986263
+      },
+      "acceptance": false,
+      "productionCalibrated": false
+    },
+    {
+      "cellId": "overhead-5-A",
+      "variant": "A",
+      "sourceChecksPass": true,
+      "failures": [],
+      "metrics": {
+        "timerP99Ms": 0.17990000000008877,
+        "timerMaxMs": 1.0460999999995693,
+        "responseP50Ms": 0.19290000000182772
+      },
+      "acceptance": false,
+      "productionCalibrated": false
+    },
+    {
+      "cellId": "overhead-6-B",
+      "variant": "B",
+      "sourceChecksPass": true,
+      "failures": [],
+      "metrics": {
+        "timerP99Ms": 0.18980000000010477,
+        "timerMaxMs": 0.7338999999999487,
+        "responseP50Ms": 0.19570000000021537
+      },
+      "acceptance": false,
+      "productionCalibrated": false
+    }
+  ],
+  "pairs": [
+    {
+      "a": "overhead-1-A",
+      "b": "overhead-2-B",
+      "timerDelta": 0.019700000000739237,
+      "responseDelta": -0.038200000000870205,
+      "pass": true
+    },
+    {
+      "a": "overhead-4-A",
+      "b": "overhead-3-B",
+      "timerDelta": 0.04620000000068103,
+      "responseDelta": -0.023499999999330612,
+      "pass": true
+    },
+    {
+      "a": "overhead-5-A",
+      "b": "overhead-6-B",
+      "timerDelta": 0.009900000000016007,
+      "responseDelta": 0.002799999998387648,
+      "pass": true
+    }
+  ],
+  "caseCoverage": [
+    {
+      "cellId": "control-healthy",
+      "resourceMaximumGapMs": 424.1700000000001,
+      "powerMaximumGapMs": 985.8956999999999,
+      "postProofAfterDurableCase": true,
+      "terminalBytes": 76521,
+      "terminalWriteMs": 8.27619999999979
+    },
+    {
+      "cellId": "control-stall",
+      "resourceMaximumGapMs": 466.3579999999997,
+      "powerMaximumGapMs": 1011.4054000000006,
+      "postProofAfterDurableCase": true,
+      "terminalBytes": 116324,
+      "terminalWriteMs": 11.150399999999536
+    },
+    {
+      "cellId": "control-crash-descendant",
+      "resourceMaximumGapMs": 439.1979000000001,
+      "powerMaximumGapMs": 1006.1310000000003,
+      "postProofAfterDurableCase": true,
+      "terminalBytes": 81904,
+      "terminalWriteMs": 9.04870000000119
+    },
+    {
+      "cellId": "control-no-hello",
+      "resourceMaximumGapMs": 445.0010000000002,
+      "powerMaximumGapMs": 1012.8469000000005,
+      "postProofAfterDurableCase": true,
+      "terminalBytes": 124829,
+      "terminalWriteMs": 12.128899999999703
+    },
+    {
+      "cellId": "control-leak-after-done",
+      "resourceMaximumGapMs": 442.84490000000005,
+      "powerMaximumGapMs": 1001.2970999999998,
+      "postProofAfterDurableCase": true,
+      "terminalBytes": 223272,
+      "terminalWriteMs": 14.511200000000827
+    },
+    {
+      "cellId": "control-orphan-after-intermediate-exit",
+      "resourceMaximumGapMs": 495.6240999999991,
+      "powerMaximumGapMs": 1013.8162000000011,
+      "postProofAfterDurableCase": true,
+      "terminalBytes": 234443,
+      "terminalWriteMs": 14.088999999999942
+    },
+    {
+      "cellId": "power-30",
+      "resourceMaximumGapMs": 431.5358000000015,
+      "powerMaximumGapMs": 1011.4179000000004,
+      "postProofAfterDurableCase": true,
+      "terminalBytes": 134383,
+      "terminalWriteMs": 9.692999999999302
+    },
+    {
+      "cellId": "http-2000",
+      "resourceMaximumGapMs": 447.01710000000094,
+      "powerMaximumGapMs": 1006.3050000000003,
+      "postProofAfterDurableCase": true,
+      "terminalBytes": 4194618,
+      "terminalWriteMs": 140.86990000000515
+    },
+    {
+      "cellId": "overhead-1-A",
+      "resourceMaximumGapMs": 469.0850999999966,
+      "powerMaximumGapMs": 1004.2263000000021,
+      "postProofAfterDurableCase": true,
+      "terminalBytes": 4189135,
+      "terminalWriteMs": 131.4971000000005
+    },
+    {
+      "cellId": "overhead-2-B",
+      "resourceMaximumGapMs": 469.1411999999982,
+      "powerMaximumGapMs": 1004.7197000000015,
+      "postProofAfterDurableCase": true,
+      "terminalBytes": 4151991,
+      "terminalWriteMs": 147.49490000000515
+    },
+    {
+      "cellId": "overhead-3-B",
+      "resourceMaximumGapMs": 461.4444000000076,
+      "powerMaximumGapMs": 1005.3631000000023,
+      "postProofAfterDurableCase": true,
+      "terminalBytes": 4174154,
+      "terminalWriteMs": 228.42579999999725
+    },
+    {
+      "cellId": "overhead-4-A",
+      "resourceMaximumGapMs": 518.1131000000023,
+      "powerMaximumGapMs": 1006.0497000000032,
+      "postProofAfterDurableCase": true,
+      "terminalBytes": 4202482,
+      "terminalWriteMs": 139.9765000000043
+    },
+    {
+      "cellId": "overhead-5-A",
+      "resourceMaximumGapMs": 438.0923000000039,
+      "powerMaximumGapMs": 1006.4214999999967,
+      "postProofAfterDurableCase": true,
+      "terminalBytes": 4210200,
+      "terminalWriteMs": 137.04910000000382
+    },
+    {
+      "cellId": "overhead-6-B",
+      "resourceMaximumGapMs": 449.69960000002175,
+      "powerMaximumGapMs": 1002.381400000013,
+      "postProofAfterDurableCase": true,
+      "terminalBytes": 4209434,
+      "terminalWriteMs": 152.4206000000122
+    }
+  ],
+  "closure": [
+    {
+      "cellId": "control-healthy",
+      "reason": "DONE",
+      "forceUsed": false,
+      "activeProcesses": 0,
+      "scopeClosed": true,
+      "shimExit": {
+        "code": 0,
+        "signal": null
+      },
+      "joined": true
+    },
+    {
+      "cellId": "control-stall",
+      "reason": "WORKLOAD_LOOP_STALL",
+      "forceUsed": true,
+      "activeProcesses": 0,
+      "scopeClosed": true,
+      "shimExit": {
+        "code": 0,
+        "signal": null
+      },
+      "joined": true
+    },
+    {
+      "cellId": "control-crash-descendant",
+      "reason": "CHILD_CRASH",
+      "forceUsed": true,
+      "activeProcesses": 0,
+      "scopeClosed": true,
+      "shimExit": {
+        "code": 0,
+        "signal": null
+      },
+      "joined": true
+    },
+    {
+      "cellId": "control-no-hello",
+      "reason": "ACQUISITION_CUTOFF",
+      "forceUsed": true,
+      "activeProcesses": 0,
+      "scopeClosed": true,
+      "shimExit": {
+        "code": 0,
+        "signal": null
+      },
+      "joined": true
+    },
+    {
+      "cellId": "control-leak-after-done",
+      "reason": "DONE",
+      "forceUsed": true,
+      "activeProcesses": 0,
+      "scopeClosed": true,
+      "shimExit": {
+        "code": 0,
+        "signal": null
+      },
+      "joined": true
+    },
+    {
+      "cellId": "control-orphan-after-intermediate-exit",
+      "reason": "DONE",
+      "forceUsed": true,
+      "activeProcesses": 0,
+      "scopeClosed": true,
+      "shimExit": {
+        "code": 0,
+        "signal": null
+      },
+      "joined": true
+    },
+    {
+      "cellId": "power-30",
+      "reason": "DONE",
+      "forceUsed": false,
+      "activeProcesses": 0,
+      "scopeClosed": true,
+      "shimExit": {
+        "code": 0,
+        "signal": null
+      },
+      "joined": true
+    },
+    {
+      "cellId": "http-2000",
+      "reason": "DONE",
+      "forceUsed": false,
+      "activeProcesses": 0,
+      "scopeClosed": true,
+      "shimExit": {
+        "code": 0,
+        "signal": null
+      },
+      "joined": true
+    },
+    {
+      "cellId": "overhead-1-A",
+      "reason": "DONE",
+      "forceUsed": false,
+      "activeProcesses": 0,
+      "scopeClosed": true,
+      "shimExit": {
+        "code": 0,
+        "signal": null
+      },
+      "joined": true
+    },
+    {
+      "cellId": "overhead-2-B",
+      "reason": "DONE",
+      "forceUsed": false,
+      "activeProcesses": 0,
+      "scopeClosed": true,
+      "shimExit": {
+        "code": 0,
+        "signal": null
+      },
+      "joined": true
+    },
+    {
+      "cellId": "overhead-3-B",
+      "reason": "DONE",
+      "forceUsed": false,
+      "activeProcesses": 0,
+      "scopeClosed": true,
+      "shimExit": {
+        "code": 0,
+        "signal": null
+      },
+      "joined": true
+    },
+    {
+      "cellId": "overhead-4-A",
+      "reason": "DONE",
+      "forceUsed": false,
+      "activeProcesses": 0,
+      "scopeClosed": true,
+      "shimExit": {
+        "code": 0,
+        "signal": null
+      },
+      "joined": true
+    },
+    {
+      "cellId": "overhead-5-A",
+      "reason": "DONE",
+      "forceUsed": false,
+      "activeProcesses": 0,
+      "scopeClosed": true,
+      "shimExit": {
+        "code": 0,
+        "signal": null
+      },
+      "joined": true
+    },
+    {
+      "cellId": "overhead-6-B",
+      "reason": "DONE",
+      "forceUsed": false,
+      "activeProcesses": 0,
+      "scopeClosed": true,
+      "shimExit": {
+        "code": 0,
+        "signal": null
+      },
+      "joined": true
+    }
+  ],
+  "physicalMemorySavingsCausallyQuantified": false,
+  "controlledExtensionAccuracyAccepted": false,
+  "realBackendWorkflowsAccepted": false,
+  "newPhysicalRun": false,
+  "thresholdsChanged": false,
+  "stage9Complete": false
+}

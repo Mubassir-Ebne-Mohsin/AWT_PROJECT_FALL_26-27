@@ -1,0 +1,43 @@
+{
+  "scope": "INV05_V8_RUN1_RESULT_VERIFICATION",
+  "auditedUtc": "2026-12-15T11:43:03.431Z",
+  "status": "FAILED_MIGRATE_POPULATED_COMPOSE_YAML_UNQUOTED_TMPFS",
+  "attemptConsumed": true,
+  "rehearsalAccepted": false,
+  "memoryRelated": false,
+  "verifySavedExitCode": 2,
+  "verifySavedStderr": "INV05_SAVED_VERIFICATION_FAILED",
+  "passedChecks": [
+    "https-trusted-ca",
+    "https-untrusted-ca-rejected",
+    "pg-tls-trusted",
+    "pg-tls-untrusted-rejected",
+    "pg-tls-hostname-rejected",
+    "proxy-csrf-and-forwarding"
+  ],
+  "workloadStatus": "FAILED_OR_INCOMPLETE",
+  "workloadReason": "REHEARSAL_PHASE_FAILED:migrate-populated",
+  "workloadFailureCode": "Error",
+  "resourcesClean": true,
+  "externalCleanup": {
+    "ownedContainers": 0,
+    "ownedVolumes": 0,
+    "ownedNetworks": 0,
+    "portsFree": true,
+    "errors": [],
+    "hostCleanupPending": true
+  },
+  "hostDescendantsVerifiedEmpty": true,
+  "hostCleanupErrors": [],
+  "hostTreeRecordsCount": 2,
+  "preflightAvailableMiB": 2129,
+  "minObservedAvailableMiB": 1169,
+  "resourceSampleCount": 12,
+  "inventorySha256": "a400f9a7753ff68b9bd77e7b7fd9393fc0e1f59a245bdeca63d27ab75d6c3291",
+  "preservedFileCount": 103,
+  "rootCause": "deploy/compose.yml:80 had unquoted commas inside YAML flow sequence (tmpfs: [/tmp:size=16m,noexec,nosuid,nodev]), causing js-yaml to parse four array elements instead of one mount string. Docker rejected region-worker creation with invalid mount path: nosuid mount path must be absolute. All 6 start-and-tls checks, live HTTPS prior-user login and design survival, app-role least-privilege, RAM safety (2129 -> 1169 MiB), and zero-leak cleanup passed live.",
+  "imageRebuildRequired": false,
+  "stage8Complete": true,
+  "stage9Complete": false,
+  "productionCalibrated": false
+}

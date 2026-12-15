@@ -1,0 +1,234 @@
+{
+  "date": "2026-12-08",
+  "status": "R1_CORRECTED_OFFLINE_VERIFIED_INDEPENDENT_ACCEPTANCE_PENDING",
+  "review": "Separate solo review by implementation author; not independent authorship",
+  "finding": {
+    "id": "R1",
+    "priority": "P2",
+    "title": "Impossible autoscaling counters accepted",
+    "originalReproductions": 6,
+    "originalAccepted": 6,
+    "afterCorrectionRejected": 6
+  },
+  "changedFiles": [
+    "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/autoscale-controller.spec.ts",
+    "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-result.ts"
+  ],
+  "checks": {
+    "backend": {
+      "suites": 11,
+      "passed": 199
+    },
+    "backendTypecheck": 0,
+    "scopedLint": 0,
+    "validScenarios": 24,
+    "validSides": 36,
+    "faults": {
+      "total": 9,
+      "detected": 9
+    },
+    "originalAuditPinsPreserved": 15,
+    "unchangedSubmittedPins": 28,
+    "frontend": "Unchanged, prior 645/645 pass; not rerun",
+    "stage8": {
+      "format": "stressforge-region-v6-protocol-verification",
+      "protocolId": "region-lab-controlled-fixtures-v6-m4-calibrated",
+      "protocolSha256": "1baef7141c80251dcfbb3cca6d9f6b4f877a0ccb99e4ec682d4fc5048fcfc0c0",
+      "sourceManifestSha256": "3cefca0d3a1ad49d20bb5c9260a6784105b60d2e9ffa30a959cffb119ee42183",
+      "sourceCount": 17,
+      "approvalPresent": true,
+      "approvalAuthorized": false,
+      "initialPilotCount": 8,
+      "initialFitCount": 8,
+      "derivedValidationCount": 150,
+      "maximumTotalCells": 166,
+      "verified": true
+    }
+  },
+  "pins": [
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/autoscale-controller.ts",
+      "bytes": 10241,
+      "sha256": "563ade18995519bfa7b4ce120d04f7d25eae7ff0fdd1231030546a767a2949f2",
+      "changedFromSubmitted": false
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/autoscale-controller.spec.ts",
+      "bytes": 15020,
+      "sha256": "c75f00e67768dbc553018726be966c4e86e5ffe4fab2f70eb435b1454cad208f",
+      "changedFromSubmitted": true
+    },
+    {
+      "path": "web/src/components/region-lab/autoscaling-controls.tsx",
+      "bytes": 5169,
+      "sha256": "b6235dc80745e99bd82c01863a761c785fad2aeb927bf299fcada26d94f1205a",
+      "changedFromSubmitted": false
+    },
+    {
+      "path": "web/tests/region-lab-m3d-autoscale.test.cjs",
+      "bytes": 3113,
+      "sha256": "5365f7539999c1517640cfecbea53c0d199c458f24415d1e05c9708dbdfc2120",
+      "changedFromSubmitted": false
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/scenario-v2.ts",
+      "bytes": 54023,
+      "sha256": "207c26677accc2ebaa644e84395d30c28a60f6a0e8a214873015e97684dc9504",
+      "changedFromSubmitted": false
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/regional-engine-v2.ts",
+      "bytes": 57621,
+      "sha256": "cf191561735b2f24e4fcaa97d76e89cff311ec67f34bb7005e42c646b2893499",
+      "changedFromSubmitted": false
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/region.dto.ts",
+      "bytes": 2053,
+      "sha256": "d12321501e4ec3d4bd60e6d97d21405198013baaa63905acbb605257f0f5b7f5",
+      "changedFromSubmitted": false
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/region-policy.ts",
+      "bytes": 10135,
+      "sha256": "bd5ec0866d735b7474dfcd5301870c50bab8ad9b3bba9df154439982417a5810",
+      "changedFromSubmitted": false
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-result.ts",
+      "bytes": 38148,
+      "sha256": "8abeb0f58bfe283a407e370caa53fdb836e26a67761928bd79441a7237416804",
+      "changedFromSubmitted": true
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/results/region-result.dto.ts",
+      "bytes": 2988,
+      "sha256": "41996a47ae0e350014c9acc2183d2e64229f28102002468b592712176b03df67",
+      "changedFromSubmitted": false
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/results/region-results.service.ts",
+      "bytes": 20613,
+      "sha256": "d68ad19bb265fa58fb6017485e89ac9f9895ec9c495388ed246e60027985b9a8",
+      "changedFromSubmitted": false
+    },
+    {
+      "path": "web/src/lib/region-lab/contract.ts",
+      "bytes": 61187,
+      "sha256": "eb593a9fdd42ae149661835727225deb701121e5a37c93bff33e661e380a5dd5",
+      "changedFromSubmitted": false
+    },
+    {
+      "path": "web/src/lib/region-lab/editor-model.ts",
+      "bytes": 80918,
+      "sha256": "862dee4c76eb8bf4bf7d77b1cb1953190d550b1f8fc59b69da03c1a70b3a1182",
+      "changedFromSubmitted": false
+    },
+    {
+      "path": "web/src/components/region-lab/region-lab.tsx",
+      "bytes": 86446,
+      "sha256": "7c5dc6932b6171a15b88ce95677b68263d35c878f4ed4465022c0d66b07f3200",
+      "changedFromSubmitted": false
+    },
+    {
+      "path": "web/src/styles/region-lab.css",
+      "bytes": 20809,
+      "sha256": "8000b104ec6ae6a31cfbf0244b574dfb247cbd414c340e6a2f3efe41c021f3a2",
+      "changedFromSubmitted": false
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/connection-pool.spec.ts",
+      "bytes": 49601,
+      "sha256": "843def6f6468640885555bc74464e41f1b562117c69adca5581d52404cbe630e",
+      "changedFromSubmitted": false
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/circuit-breaker.spec.ts",
+      "bytes": 70049,
+      "sha256": "fbe3b80977712a72b3c689a1e0dd322d65cf879e36ebbfc8afdd074a56678471",
+      "changedFromSubmitted": false
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/retry-budget.spec.ts",
+      "bytes": 56255,
+      "sha256": "0a4d487beda6328f1a66ddea528752d0ab907bc34659601f5bef2756494d6251",
+      "changedFromSubmitted": false
+    },
+    {
+      "path": "web/tests/region-lab-m2-editor.test.cjs",
+      "bytes": 56612,
+      "sha256": "5eedd5c67c0fa6bad496c23f87ab62ee7ad6d77ed6b6ecbf1a51b0b9538e0b51",
+      "changedFromSubmitted": false
+    },
+    {
+      "path": "web/tests/browser/region-lab-m2-editor.spec.ts",
+      "bytes": 30465,
+      "sha256": "8a756dfd229fe5e6cc9b101f602f67e57645d7b54823202807039f8045aac30a",
+      "changedFromSubmitted": false
+    },
+    {
+      "path": "web/tests/region-lab-m3a-pool.test.cjs",
+      "bytes": 20461,
+      "sha256": "024d1ac979d670c80219ee96aca4dfa4718092a5f27dfcbc48c866061b990f7f",
+      "changedFromSubmitted": false
+    },
+    {
+      "path": "web/tests/region-lab-m3b-breaker.test.cjs",
+      "bytes": 14553,
+      "sha256": "2c08fd76a872ba63336f9d3577367960d82a1b9d99327ac6eff9b96da9511c91",
+      "changedFromSubmitted": false
+    },
+    {
+      "path": "web/tests/region-lab-m3c-retry.test.cjs",
+      "bytes": 8456,
+      "sha256": "09fbdcc866592dc9d56c2d00a0e61a5295872a79b7bdd440f7b06c5ab1702620",
+      "changedFromSubmitted": false
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/dist/modules/region-lab/engine/regional-engine.js",
+      "bytes": 11227,
+      "sha256": "ef637eddbef20e20cace9ff30a822f2e11cefc30dfe92b9c92cf9a138941e98e",
+      "changedFromSubmitted": false
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/regional-engine.ts",
+      "bytes": 11403,
+      "sha256": "405f78f69c463b5c344aac0972e5b7c7e204a77ddbe6a48a3f2a9a9170d8590d",
+      "changedFromSubmitted": false
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/connection-pool.ts",
+      "bytes": 18760,
+      "sha256": "2023fdf29a9e34d3d2066cddf9557ff3359e8192764cfab6a5bf20b7556e0b09",
+      "changedFromSubmitted": false
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/circuit-breaker.ts",
+      "bytes": 11480,
+      "sha256": "b24aaf60cca0d00416e3c88d6119c2fd695bc2623a2a27e73583e0e3d07cc5a4",
+      "changedFromSubmitted": false
+    },
+    {
+      "path": "docs/REGION-LAB-STAGE9-M2-CONTRACTS-V2-2026-12-07.md",
+      "bytes": 70950,
+      "sha256": "01863bd82a5d0d0e670b1d8343abbda896f1e2c08b03ca5a28936f9f5324eee9",
+      "changedFromSubmitted": false
+    },
+    {
+      "path": "docs/REGION-LAB-STAGE9-M2-R4-CORRECTION-V3-2026-12-07.md",
+      "bytes": 6492,
+      "sha256": "ebbb50c5147cf8b3d5e3bb607fe2d0c39b685e26f1d19fe47f4d6c284b8c3192",
+      "changedFromSubmitted": false
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/retry-budget.ts",
+      "bytes": 11652,
+      "sha256": "7bd769ce81bfe79428cee87ea7c745f290cada14370037b62c31b48e3cccf381",
+      "changedFromSubmitted": false
+    }
+  ],
+  "stage9": "INCOMPLETE",
+  "m3d": "IN_PROGRESS",
+  "m3e": "NOT_STARTED",
+  "productionCalibrated": false
+}

@@ -1,0 +1,144 @@
+{
+  "format": "stressforge-stage9-remaining-execution-plan-verification-v1",
+  "verifiedAt": "2026-12-13T08:46:00.255Z",
+  "scope": "SOURCE_ONLY_PLANNING_CONSISTENCY_CHECK_NOT_RUNTIME_OR_PHYSICAL_ACCEPTANCE",
+  "verified": true,
+  "executionAuthorized": false,
+  "stage9Complete": false,
+  "positive": {
+    "ok": true,
+    "gatesVerified": 11,
+    "standaloneInvocationsVerified": 5,
+    "conditionalRange": {
+      "min": 5,
+      "max": 7,
+      "conditionalBreakdown": "+1 if OD-01 requires disjoint fit/held-out or 2-batch M4 split; +1 if OD-03 adds live public hosting deployment"
+    },
+    "offlineWorkstreamsVerified": 5,
+    "manualSessionsVerified": 1,
+    "unresolvedDecisionsVerified": 3,
+    "pinnedDocumentsVerified": 18
+  },
+  "negativeChecksSummary": {
+    "total": 14,
+    "passed": 14,
+    "allPassed": true
+  },
+  "negativeChecks": [
+    {
+      "id": "NEG-01_MISSING_MANDATORY_GATE",
+      "expectedCode": "MISSING_MANDATORY_GATE",
+      "actualCode": "MISSING_MANDATORY_GATE",
+      "rejected": true,
+      "passed": true
+    },
+    {
+      "id": "NEG-02_INVENTED_EIGHTH_MILESTONE",
+      "expectedCode": "INVENTED_OR_MISSING_MILESTONE",
+      "actualCode": "INVENTED_OR_MISSING_MILESTONE",
+      "rejected": true,
+      "passed": true
+    },
+    {
+      "id": "NEG-03_INCORRECT_RUN_COUNT",
+      "expectedCode": "RUN_COUNT_MISMATCH",
+      "actualCode": "RUN_COUNT_MISMATCH",
+      "rejected": true,
+      "passed": true
+    },
+    {
+      "id": "NEG-04_FALSE_GUARANTEED_TOTAL",
+      "expectedCode": "FALSE_GUARANTEED_TOTAL",
+      "actualCode": "FALSE_GUARANTEED_TOTAL",
+      "rejected": true,
+      "passed": true
+    },
+    {
+      "id": "NEG-05_UNSAFE_CONSOLIDATION_NUMERICAL_WITH_SECURITY",
+      "expectedCode": "UNSAFE_CONSOLIDATION_NUMERICAL",
+      "actualCode": "UNSAFE_CONSOLIDATION_NUMERICAL",
+      "rejected": true,
+      "passed": true
+    },
+    {
+      "id": "NEG-06_UNSAFE_CONSOLIDATION_BUILD_AND_REHEARSAL",
+      "expectedCode": "UNSAFE_CONSOLIDATION_BUILD_AND_REHEARSAL",
+      "actualCode": "UNSAFE_CONSOLIDATION_BUILD_AND_REHEARSAL",
+      "rejected": true,
+      "passed": true
+    },
+    {
+      "id": "NEG-07_WEAKENED_RAM_GATE",
+      "expectedCode": "WEAKENED_RAM_LIMIT",
+      "actualCode": "WEAKENED_RAM_LIMIT",
+      "rejected": true,
+      "passed": true
+    },
+    {
+      "id": "NEG-08_WEAKENED_GENERATOR_TIMING",
+      "expectedCode": "WEAKENED_TIMING_LIMIT",
+      "actualCode": "WEAKENED_TIMING_LIMIT",
+      "rejected": true,
+      "passed": true
+    },
+    {
+      "id": "NEG-09_WEAKENED_JOB_COMMIT_CAP",
+      "expectedCode": "WEAKENED_JOB_COMMIT_LIMIT",
+      "actualCode": "WEAKENED_JOB_COMMIT_LIMIT",
+      "rejected": true,
+      "passed": true
+    },
+    {
+      "id": "NEG-10_PREMATURE_EXECUTION_AUTHORIZATION",
+      "expectedCode": "PREMATURE_EXECUTION_AUTHORIZATION",
+      "actualCode": "PREMATURE_EXECUTION_AUTHORIZATION",
+      "rejected": true,
+      "passed": true
+    },
+    {
+      "id": "NEG-11_AUTOMATIC_RETRY_OR_SPLICING_ENABLED",
+      "expectedCode": "WEAKENED_DISCIPLINE_POLICY",
+      "actualCode": "WEAKENED_DISCIPLINE_POLICY",
+      "rejected": true,
+      "passed": true
+    },
+    {
+      "id": "NEG-12_REUSE_CONSUMED_V20_RUN",
+      "expectedCode": "V20_BASELINE_CORRUPTED",
+      "actualCode": "V20_BASELINE_CORRUPTED",
+      "rejected": true,
+      "passed": true
+    },
+    {
+      "id": "NEG-13_TARGET_FORBIDDEN_OWNER_PORT",
+      "expectedCode": "FORBIDDEN_OWNER_PORT_TARGETED",
+      "actualCode": "FORBIDDEN_OWNER_PORT_TARGETED",
+      "rejected": true,
+      "passed": true
+    },
+    {
+      "id": "NEG-14_PREMATURE_READY_TO_EXECUTE",
+      "expectedCode": "PREMATURE_READY_TO_EXECUTE",
+      "actualCode": "PREMATURE_READY_TO_EXECUTE",
+      "rejected": true,
+      "passed": true
+    }
+  ],
+  "artifactHashes": {
+    "executionRegister": {
+      "path": "docs/audit/s9-remaining-execution-plan-20261213/execution-register.proposed.json",
+      "bytes": 73879,
+      "sha256": "304f502811a5ea730bf92abdbdebdb0294625016ed3c67126c6b13743c5198c6"
+    },
+    "readablePlan": {
+      "path": "docs/REGION-LAB-STAGE9-REMAINING-EXECUTION-PLAN-2026-12-13.md",
+      "bytes": 24748,
+      "sha256": "81c6feef892ec8c50ca91c6eaf0fb20c22dbfa927188c4e07fce3b4745374566"
+    },
+    "verifierScript": {
+      "path": "docs/audit/s9-remaining-execution-plan-20261213/verify-execution-plan.mjs",
+      "bytes": 22638,
+      "sha256": "aee98b9cd2f71fcd0d84040cfddd22288ed90cc24d49b5d1a0dbda703d853782"
+    }
+  }
+}

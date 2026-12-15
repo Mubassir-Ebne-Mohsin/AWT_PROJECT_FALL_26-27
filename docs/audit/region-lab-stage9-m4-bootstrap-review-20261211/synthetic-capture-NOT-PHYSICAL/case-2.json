@@ -1,0 +1,83 @@
+{
+  "format": "S9_M4_BOOTSTRAP_V9_CASE",
+  "name": "duplicate-json",
+  "profileSha256": "68ed90c43f31bd134024929548bb852c266184b667424b8122ce4d7f677efc2a",
+  "runId": "s9-m4-bootstrap-v9-20261211-screen1-2",
+  "startParentMs": 0,
+  "endParentMs": 2,
+  "passed": true,
+  "error": null,
+  "result": {
+    "kind": "EXPECTED_NATIVE_REFUSAL_NOT_CLEAN_RELEASE",
+    "frames": [
+      {
+        "v": 8,
+        "ch": "shim",
+        "seq": 0,
+        "nativeMs": 0,
+        "kind": "ready",
+        "pid": 7001,
+        "creationFileTime": "134000000000000777",
+        "protocolVersion": 8,
+        "imageSha256": "e4eeed9716aaeecbbe8ec5f0e3ddc26d20d512a39095361fdd583feb6a62129f",
+        "clockDomain": "NATIVE_STOPWATCH_ELAPSED_MS"
+      },
+      {
+        "v": 8,
+        "ch": "shim",
+        "seq": 1,
+        "nativeMs": 3,
+        "kind": "fault",
+        "code": "InvalidDataException:STRICT_JSON",
+        "raw": "InvalidDataException:STRICT_JSON"
+      }
+    ],
+    "join": {
+      "joined": true,
+      "exit": {
+        "code": 2,
+        "signal": null
+      },
+      "stdoutEnd": true,
+      "stderrEnd": true,
+      "closed": true,
+      "requestedKill": false,
+      "faults": []
+    }
+  },
+  "processJoin": {
+    "joined": true,
+    "exit": {
+      "code": 2,
+      "signal": null
+    },
+    "stdoutEnd": true,
+    "stderrEnd": true,
+    "closed": true,
+    "requestedKill": false,
+    "faults": []
+  },
+  "processEvidence": {
+    "mode": "PHYSICAL_CAPTURE_NOT_QUALIFIED",
+    "spawned": true,
+    "identity": {
+      "pid": 7001,
+      "creationFileTime": "134000000000000777"
+    },
+    "identityProvenance": "PINNED_SHIM_SELF_ATTESTATION_OVER_PRIVATE_STDOUT_MATCHED_TO_HELD_CHILD_PID",
+    "exit": {
+      "code": 2,
+      "signal": null
+    },
+    "stdoutEnd": true,
+    "stderrEnd": true,
+    "closed": true,
+    "requestedKill": false,
+    "faults": [],
+    "subscriptions": 0,
+    "rawBytes": 391,
+    "physicalQualified": false
+  },
+  "physicalQualified": false,
+  "numericalAcceptance": false
+}

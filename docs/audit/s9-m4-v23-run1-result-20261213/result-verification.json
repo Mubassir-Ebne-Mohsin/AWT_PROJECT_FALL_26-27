@@ -1,0 +1,649 @@
+{
+  "format": "S9_M4_V23_RUN1_SAVED_EVIDENCE_REVIEW",
+  "reviewedUtc": "2026-12-13T10:22:12.810Z",
+  "verdict": "CONTROLLED_EXTENSION_ACCEPTED_NOT_PRODUCTION_CALIBRATED",
+  "runId": "s9-m4-controlled-acceptance-v23-20261213-run1",
+  "packetSha256": "e024c10304ae257406913a2d326264072b6fc57b296702a1d41373b9425e3837",
+  "packetPinsVerified": 53,
+  "activeReceiptSha256": "220d97ea2364936fca29199eb21b2aaf45ec95d1f82c854c76f3e508a9f24c06",
+  "inactiveReceiptSha256": "1218bcca831cc839b6604613e29b052c4df529d3df550edf5d0536d96740c942",
+  "officialOfflineVerifierResult": {
+    "verified": true,
+    "status": "CONTROLLED_EXTENSION_ACCEPTED_NOT_PRODUCTION_CALIBRATED",
+    "controlledExtensionAccepted": true,
+    "acceptance": true,
+    "productionCalibrated": false,
+    "cellsVerified": 14,
+    "totalManifestBytes": 93673381,
+    "monitoringRevision": "S9_M4_MONITORING_V19"
+  },
+  "preservedBaselines": {
+    "stage8ProtocolSha256": "1baef7141c80251dcfbb3cca6d9f6b4f877a0ccb99e4ec682d4fc5048fcfc0c0",
+    "v20QualifiedPacketSha256": "50643b7d7995e9fcf9b2d38360a94537dd61c7deb996bd3502b05d9350f651fb",
+    "v21FailedEvidenceFilesVerified": 13,
+    "v22FailedEvidenceFilesVerified": 44
+  },
+  "attemptConsumed": true,
+  "attempts": 1,
+  "manualInvocations": 1,
+  "manifestHashesVerified": 76,
+  "manifestTotalBytes": 93673381,
+  "monitoringDurableFiles": 46,
+  "monitoringReplays": 14,
+  "casesExecuted": 14,
+  "cellsPassed": 14,
+  "cellsRequired": 14,
+  "aggregateRequiredPassed": 44,
+  "aggregateRequiredTotal": 44,
+  "lifecycleRequiredPassed": 274,
+  "lifecycleRequiredTotal": 274,
+  "lifecycleDiagnosticRecorded": 16,
+  "dnsFallbackComparison": [
+    {
+      "repetition": 1,
+      "dnsNoFallbackErrorRate": 0.1515,
+      "dnsFallbackErrorRate": 0.0305,
+      "pass": true
+    },
+    {
+      "repetition": 2,
+      "dnsNoFallbackErrorRate": 0.1515,
+      "dnsFallbackErrorRate": 0.0305,
+      "pass": true
+    }
+  ],
+  "hostMetrics": {
+    "resourceSamples": 4382,
+    "powerSamples": 348,
+    "allPowerOnline": true,
+    "minimumAvailableMiB": 2852.51953125,
+    "maximumAvailableMiB": 3130.80859375,
+    "minimumRamMarginMiB": 804.51953125,
+    "minimumLogicalCpus": 12,
+    "maxResourceGapMs": 298.1007,
+    "maxPowerGapMs": 1018.1062,
+    "maxPowerHelperMs": 66.0596,
+    "hostElapsedMs": 323181.1471,
+    "hostCoverage": {
+      "consistent": true,
+      "sampledNotContinuous": true
+    },
+    "hostFailureField": null
+  },
+  "timingAndSchedulerAcrossAll14": {
+    "worstGeneratorP99Ms": 0.4839,
+    "worstGeneratorMaxMs": 9.908,
+    "maxWakeupRegistrations": 8403,
+    "totalFallbackWakeups": 0,
+    "all14NativeJobClosuresVerified": true
+  },
+  "cells": [
+    {
+      "index": 0,
+      "cellId": "pool-healthy-rep1",
+      "family": "pool-healthy",
+      "repetition": 1,
+      "seed": 6101,
+      "metricTier": "FULL_WITH_PERCENTILES",
+      "sourceChecksPass": true,
+      "failures": [],
+      "aggregatePass": "4/4",
+      "lifecyclePass": "12/12",
+      "lifecycleDiagnosticCount": 0,
+      "metrics": {
+        "throughputRps": 100,
+        "errorRate": 0,
+        "p50Ms": 6.3385,
+        "p95Ms": 6.6625,
+        "generatorP99Ms": 0.2629,
+        "generatorMaxMs": 3.9534
+      },
+      "dnsUpstreamLookups": null,
+      "durationParentMs": 23014.83,
+      "nativeJobClosure": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true,
+        "forceUsed": false,
+        "shimExitCode": 0
+      },
+      "scheduler": {
+        "executed": 18904,
+        "immediateDrains": 2102,
+        "wakeupRegistrations": 8401,
+        "fallbackWakeups": 0
+      },
+      "rawFileSha256": "2e2ad46dbc0f3253ddeccad7d10d49f433c5570b1d1fcbb35cdb859902ca1607",
+      "rawFileBytes": 5192930
+    },
+    {
+      "index": 1,
+      "cellId": "pool-pressure-rep1",
+      "family": "pool-pressure",
+      "repetition": 1,
+      "seed": 6102,
+      "metricTier": "SATURATED_LOW_SUCCESS_RATES_AND_LIFECYCLE",
+      "sourceChecksPass": true,
+      "failures": [],
+      "aggregatePass": "2/2",
+      "lifecyclePass": "12/12",
+      "lifecycleDiagnosticCount": 0,
+      "metrics": {
+        "throughputRps": 24.95,
+        "errorRate": 0.7338666666666667,
+        "p50Ms": 131.9844,
+        "p95Ms": 140.7984,
+        "generatorP99Ms": 0.4154,
+        "generatorMaxMs": 7.8374
+      },
+      "dnsUpstreamLookups": null,
+      "durationParentMs": 22644.57,
+      "nativeJobClosure": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true,
+        "forceUsed": false,
+        "shimExitCode": 0
+      },
+      "scheduler": {
+        "executed": 15475,
+        "immediateDrains": 2242,
+        "wakeupRegistrations": 7447,
+        "fallbackWakeups": 0
+      },
+      "rawFileSha256": "473960c2241a681334bddac8da1f2c74e97be832a200541b541cd187f414b78a",
+      "rawFileBytes": 4352999
+    },
+    {
+      "index": 2,
+      "cellId": "breaker-retry-rep1",
+      "family": "breaker-retry",
+      "repetition": 1,
+      "seed": 6103,
+      "metricTier": "SATURATED_LOW_SUCCESS_RATES_AND_LIFECYCLE",
+      "sourceChecksPass": true,
+      "failures": [],
+      "aggregatePass": "2/2",
+      "lifecyclePass": "23/23",
+      "lifecycleDiagnosticCount": 1,
+      "metrics": {
+        "throughputRps": 20.3,
+        "errorRate": 0.7834666666666666,
+        "p50Ms": 122.3885,
+        "p95Ms": 222.6984,
+        "generatorP99Ms": 0.4839,
+        "generatorMaxMs": 7.294
+      },
+      "dnsUpstreamLookups": null,
+      "durationParentMs": 22635.49,
+      "nativeJobClosure": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true,
+        "forceUsed": false,
+        "shimExitCode": 0
+      },
+      "scheduler": {
+        "executed": 12011,
+        "immediateDrains": 2202,
+        "wakeupRegistrations": 7358,
+        "fallbackWakeups": 0
+      },
+      "rawFileSha256": "9c0578b8740973a46ac9128a1f613e40fe38ad1fc99c7f1ac40e2637a2e076bd",
+      "rawFileBytes": 4513662
+    },
+    {
+      "index": 3,
+      "cellId": "autoscale-ramp-rep1",
+      "family": "autoscale-ramp",
+      "repetition": 1,
+      "seed": 6104,
+      "metricTier": "FULL_WITH_PERCENTILES",
+      "sourceChecksPass": true,
+      "failures": [],
+      "aggregatePass": "4/4",
+      "lifecyclePass": "17/17",
+      "lifecycleDiagnosticCount": 0,
+      "metrics": {
+        "throughputRps": 100,
+        "errorRate": 0,
+        "p50Ms": 25.349,
+        "p95Ms": 25.8734,
+        "generatorP99Ms": 0.3703,
+        "generatorMaxMs": 2.318
+      },
+      "dnsUpstreamLookups": null,
+      "durationParentMs": 22628.66,
+      "nativeJobClosure": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true,
+        "forceUsed": false,
+        "shimExitCode": 0
+      },
+      "scheduler": {
+        "executed": 18027,
+        "immediateDrains": 2052,
+        "wakeupRegistrations": 7757,
+        "fallbackWakeups": 0
+      },
+      "rawFileSha256": "d509ae716c801633de5f8af801031be15d8ba832c4f6c6fafc9126bb1254fb6e",
+      "rawFileBytes": 4948305
+    },
+    {
+      "index": 4,
+      "cellId": "dns-no-fallback-rep1",
+      "family": "dns-no-fallback",
+      "repetition": 1,
+      "seed": 6105,
+      "metricTier": "FULL_WITH_PERCENTILES",
+      "sourceChecksPass": true,
+      "failures": [],
+      "aggregatePass": "4/4",
+      "lifecyclePass": "19/19",
+      "lifecycleDiagnosticCount": 2,
+      "metrics": {
+        "throughputRps": 84.85,
+        "errorRate": 0.1515,
+        "p50Ms": 6.3827,
+        "p95Ms": 6.7321,
+        "generatorP99Ms": 0.2843,
+        "generatorMaxMs": 4.3931
+      },
+      "dnsUpstreamLookups": 5,
+      "durationParentMs": 22636.39,
+      "nativeJobClosure": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true,
+        "forceUsed": false,
+        "shimExitCode": 0
+      },
+      "scheduler": {
+        "executed": 17140,
+        "immediateDrains": 2097,
+        "wakeupRegistrations": 7826,
+        "fallbackWakeups": 0
+      },
+      "rawFileSha256": "8a7e29fc9611db55255f85293c20b8ea18736ab72f7da883f1dddfe7b0a89e49",
+      "rawFileBytes": 6062671
+    },
+    {
+      "index": 5,
+      "cellId": "dns-fallback-rep1",
+      "family": "dns-fallback",
+      "repetition": 1,
+      "seed": 6106,
+      "metricTier": "FULL_WITH_PERCENTILES",
+      "sourceChecksPass": true,
+      "failures": [],
+      "aggregatePass": "4/4",
+      "lifecyclePass": "19/19",
+      "lifecycleDiagnosticCount": 2,
+      "metrics": {
+        "throughputRps": 96.95,
+        "errorRate": 0.0305,
+        "p50Ms": 6.3636,
+        "p95Ms": 6.7193,
+        "generatorP99Ms": 0.3473,
+        "generatorMaxMs": 4.0291
+      },
+      "dnsUpstreamLookups": 5,
+      "durationParentMs": 22807.91,
+      "nativeJobClosure": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true,
+        "forceUsed": false,
+        "shimExitCode": 0
+      },
+      "scheduler": {
+        "executed": 18596,
+        "immediateDrains": 2095,
+        "wakeupRegistrations": 8315,
+        "fallbackWakeups": 0
+      },
+      "rawFileSha256": "065d5c81b207983cc319e594e0c51d8ab4ab5911d66b83f61ba44298a7f0c01a",
+      "rawFileBytes": 6594551
+    },
+    {
+      "index": 6,
+      "cellId": "all-five-rep1",
+      "family": "all-five",
+      "repetition": 1,
+      "seed": 6107,
+      "metricTier": "SATURATED_LOW_SUCCESS_RATES_AND_LIFECYCLE",
+      "sourceChecksPass": true,
+      "failures": [],
+      "aggregatePass": "2/2",
+      "lifecyclePass": "35/35",
+      "lifecycleDiagnosticCount": 3,
+      "metrics": {
+        "throughputRps": 20.1,
+        "errorRate": 0.799,
+        "p50Ms": 154.0914,
+        "p95Ms": 159.7376,
+        "generatorP99Ms": 0.3875,
+        "generatorMaxMs": 6.1342
+      },
+      "dnsUpstreamLookups": 5,
+      "durationParentMs": 22728.39,
+      "nativeJobClosure": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true,
+        "forceUsed": false,
+        "shimExitCode": 0
+      },
+      "scheduler": {
+        "executed": 13446,
+        "immediateDrains": 2234,
+        "wakeupRegistrations": 5738,
+        "fallbackWakeups": 0
+      },
+      "rawFileSha256": "84346dea6bb95c2be1347414d972eb43bad6b0507495864fb169332e3e4b63b0",
+      "rawFileBytes": 6014093
+    },
+    {
+      "index": 7,
+      "cellId": "pool-healthy-rep2",
+      "family": "pool-healthy",
+      "repetition": 2,
+      "seed": 7211,
+      "metricTier": "FULL_WITH_PERCENTILES",
+      "sourceChecksPass": true,
+      "failures": [],
+      "aggregatePass": "4/4",
+      "lifecyclePass": "12/12",
+      "lifecycleDiagnosticCount": 0,
+      "metrics": {
+        "throughputRps": 100,
+        "errorRate": 0,
+        "p50Ms": 6.3407,
+        "p95Ms": 6.7093,
+        "generatorP99Ms": 0.304,
+        "generatorMaxMs": 3.7727
+      },
+      "dnsUpstreamLookups": null,
+      "durationParentMs": 22641.19,
+      "nativeJobClosure": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true,
+        "forceUsed": false,
+        "shimExitCode": 0
+      },
+      "scheduler": {
+        "executed": 18904,
+        "immediateDrains": 2102,
+        "wakeupRegistrations": 8403,
+        "fallbackWakeups": 0
+      },
+      "rawFileSha256": "08dae0baa3cfe19c364c18d4b8b45779ba2f54e050faab88fb05dbec402c3ad5",
+      "rawFileBytes": 5162590
+    },
+    {
+      "index": 8,
+      "cellId": "pool-pressure-rep2",
+      "family": "pool-pressure",
+      "repetition": 2,
+      "seed": 7212,
+      "metricTier": "SATURATED_LOW_SUCCESS_RATES_AND_LIFECYCLE",
+      "sourceChecksPass": true,
+      "failures": [],
+      "aggregatePass": "2/2",
+      "lifecyclePass": "12/12",
+      "lifecycleDiagnosticCount": 0,
+      "metrics": {
+        "throughputRps": 24.95,
+        "errorRate": 0.7338666666666667,
+        "p50Ms": 129.1199,
+        "p95Ms": 140.8058,
+        "generatorP99Ms": 0.4433,
+        "generatorMaxMs": 9.908
+      },
+      "dnsUpstreamLookups": null,
+      "durationParentMs": 22774.92,
+      "nativeJobClosure": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true,
+        "forceUsed": false,
+        "shimExitCode": 0
+      },
+      "scheduler": {
+        "executed": 15473,
+        "immediateDrains": 2243,
+        "wakeupRegistrations": 7442,
+        "fallbackWakeups": 0
+      },
+      "rawFileSha256": "ae7325de1bc116930ac54a05b9fcef65d2022bf63f62063716ba877e739d9a8c",
+      "rawFileBytes": 4375552
+    },
+    {
+      "index": 9,
+      "cellId": "breaker-retry-rep2",
+      "family": "breaker-retry",
+      "repetition": 2,
+      "seed": 7213,
+      "metricTier": "SATURATED_LOW_SUCCESS_RATES_AND_LIFECYCLE",
+      "sourceChecksPass": true,
+      "failures": [],
+      "aggregatePass": "2/2",
+      "lifecyclePass": "23/23",
+      "lifecycleDiagnosticCount": 1,
+      "metrics": {
+        "throughputRps": 20.3,
+        "errorRate": 0.7834666666666666,
+        "p50Ms": 121.63,
+        "p95Ms": 222.9668,
+        "generatorP99Ms": 0.3549,
+        "generatorMaxMs": 7.6325
+      },
+      "dnsUpstreamLookups": null,
+      "durationParentMs": 22829.56,
+      "nativeJobClosure": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true,
+        "forceUsed": false,
+        "shimExitCode": 0
+      },
+      "scheduler": {
+        "executed": 12011,
+        "immediateDrains": 2205,
+        "wakeupRegistrations": 7335,
+        "fallbackWakeups": 0
+      },
+      "rawFileSha256": "e826589a8c6238240aebe81b3327d654a2be399885d956d45164a77aa68d76c9",
+      "rawFileBytes": 4549520
+    },
+    {
+      "index": 10,
+      "cellId": "autoscale-ramp-rep2",
+      "family": "autoscale-ramp",
+      "repetition": 2,
+      "seed": 7214,
+      "metricTier": "FULL_WITH_PERCENTILES",
+      "sourceChecksPass": true,
+      "failures": [],
+      "aggregatePass": "4/4",
+      "lifecyclePass": "17/17",
+      "lifecycleDiagnosticCount": 0,
+      "metrics": {
+        "throughputRps": 100,
+        "errorRate": 0,
+        "p50Ms": 25.3384,
+        "p95Ms": 25.8719,
+        "generatorP99Ms": 0.385,
+        "generatorMaxMs": 1.7518
+      },
+      "dnsUpstreamLookups": null,
+      "durationParentMs": 22639.97,
+      "nativeJobClosure": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true,
+        "forceUsed": false,
+        "shimExitCode": 0
+      },
+      "scheduler": {
+        "executed": 18027,
+        "immediateDrains": 2057,
+        "wakeupRegistrations": 7810,
+        "fallbackWakeups": 0
+      },
+      "rawFileSha256": "5675a473816c04cff0b1f5821ad291030952aa6ad7609934a644821374d3960f",
+      "rawFileBytes": 4966117
+    },
+    {
+      "index": 11,
+      "cellId": "dns-no-fallback-rep2",
+      "family": "dns-no-fallback",
+      "repetition": 2,
+      "seed": 7215,
+      "metricTier": "FULL_WITH_PERCENTILES",
+      "sourceChecksPass": true,
+      "failures": [],
+      "aggregatePass": "4/4",
+      "lifecyclePass": "19/19",
+      "lifecycleDiagnosticCount": 2,
+      "metrics": {
+        "throughputRps": 84.85,
+        "errorRate": 0.1515,
+        "p50Ms": 6.4263,
+        "p95Ms": 6.7503,
+        "generatorP99Ms": 0.1789,
+        "generatorMaxMs": 3.9525
+      },
+      "dnsUpstreamLookups": 5,
+      "durationParentMs": 22666.02,
+      "nativeJobClosure": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true,
+        "forceUsed": false,
+        "shimExitCode": 0
+      },
+      "scheduler": {
+        "executed": 17140,
+        "immediateDrains": 2097,
+        "wakeupRegistrations": 7828,
+        "fallbackWakeups": 0
+      },
+      "rawFileSha256": "8d28c5b230b12c2f11ae46167246add24911852fc6bed810532fd00a705588a2",
+      "rawFileBytes": 6057518
+    },
+    {
+      "index": 12,
+      "cellId": "dns-fallback-rep2",
+      "family": "dns-fallback",
+      "repetition": 2,
+      "seed": 7216,
+      "metricTier": "FULL_WITH_PERCENTILES",
+      "sourceChecksPass": true,
+      "failures": [],
+      "aggregatePass": "4/4",
+      "lifecyclePass": "19/19",
+      "lifecycleDiagnosticCount": 2,
+      "metrics": {
+        "throughputRps": 96.95,
+        "errorRate": 0.0305,
+        "p50Ms": 6.3757,
+        "p95Ms": 6.7848,
+        "generatorP99Ms": 0.3185,
+        "generatorMaxMs": 5.5005
+      },
+      "dnsUpstreamLookups": 5,
+      "durationParentMs": 22683.75,
+      "nativeJobClosure": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true,
+        "forceUsed": false,
+        "shimExitCode": 0
+      },
+      "scheduler": {
+        "executed": 18596,
+        "immediateDrains": 2098,
+        "wakeupRegistrations": 8316,
+        "fallbackWakeups": 0
+      },
+      "rawFileSha256": "ba474e49eee30be346f117c78a169145e8a8b301ac06b947caffe03cd9ba9fcb",
+      "rawFileBytes": 6571604
+    },
+    {
+      "index": 13,
+      "cellId": "all-five-rep2",
+      "family": "all-five",
+      "repetition": 2,
+      "seed": 7217,
+      "metricTier": "SATURATED_LOW_SUCCESS_RATES_AND_LIFECYCLE",
+      "sourceChecksPass": true,
+      "failures": [],
+      "aggregatePass": "2/2",
+      "lifecyclePass": "35/35",
+      "lifecycleDiagnosticCount": 3,
+      "metrics": {
+        "throughputRps": 19.45,
+        "errorRate": 0.8055,
+        "p50Ms": 153.3874,
+        "p95Ms": 159.3134,
+        "generatorP99Ms": 0.3256,
+        "generatorMaxMs": 3.9208
+      },
+      "dnsUpstreamLookups": 5,
+      "durationParentMs": 22678.17,
+      "nativeJobClosure": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true,
+        "forceUsed": false,
+        "shimExitCode": 0
+      },
+      "scheduler": {
+        "executed": 13397,
+        "immediateDrains": 2218,
+        "wakeupRegistrations": 5740,
+        "fallbackWakeups": 0
+      },
+      "rawFileSha256": "d2da1084d4a45854cbc916ff7aa5035b6df3c0894b64c209810712eb17cbdcb3",
+      "rawFileBytes": 6004556
+    }
+  ],
+  "inv01GateClosed": true,
+  "m4G1ControlledExtensionAccepted": true,
+  "m4Complete": false,
+  "controlledExtensionAccepted": true,
+  "acceptance": true,
+  "productionCalibrated": false,
+  "stage9Complete": false
+}

@@ -1,0 +1,696 @@
+{
+  "scope": "SOURCE_ONLY_OFFLINE_NOT_PHYSICAL",
+  "tests": [
+    "contained-watchdog-v5.test.mjs",
+    "qualification-preparation-v5.test.mjs",
+    "native-job-wire-v6.test.mjs",
+    "windows-control-host-v7.test.mjs",
+    "windows-wire-v8.test.mjs",
+    "windows-wire-takeover-v8.test.mjs",
+    "private-bootstrap-v9.test.mjs",
+    "bootstrap-corrections-v10.test.mjs",
+    "workload-v11.test.mjs",
+    "workload-package-v11.test.mjs",
+    "workload-v12.test.mjs",
+    "workload-package-v12.test.mjs",
+    "workload-bindings-v12.test.mjs"
+  ],
+  "testsExitCode": 0,
+  "testSummary": "rnal refusal prevents any native acquisition (0.8956ms)\n✔ resource summaries and root deadlines cannot be hidden by aggregate metrics (661.7994ms)\nℹ tests 252\nℹ suites 0\nℹ pass 252\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 10162.2287\n",
+  "syntax": [
+    {
+      "name": "analysis.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "analysis.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "async-driver-qualification.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "async-driver-qualification.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "async-root-capture-v3.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "async-root-capture-v3.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "async-root-capture.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "async-root-capture.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "bootstrap-cli-v10.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "bootstrap-cli-v9.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "bootstrap-corrections-v10-fixture.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "bootstrap-corrections-v10.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "bootstrap-entry-v10.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "bootstrap-entry-v9.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "bootstrap-evidence-v10.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "bootstrap-host-gate-v10.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "bootstrap-permit-v10.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "bootstrap-permit-v9.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "bootstrap-qualification-v10.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "bootstrap-qualification-v9.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "bootstrap-runtime-v10.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "bootstrap-runtime-v9.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "campaign-supervisor.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "campaign-supervisor.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "check-bootstrap-corrections-v10.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "check-private-bootstrap-v9.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "check-workload-v11.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "check-workload-v12.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "collector-core.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "collector-core.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "contained-watchdog-v5.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "contained-watchdog-v5.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "exact-family-mapping-v3.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "exact-family-mapping.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "exact-family-mapping.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "external-watchdog-fixture-v4.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "external-watchdog-integration-v4.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "external-watchdog-v4.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "external-watchdog-v4.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "held-job-fixture-v5.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "held-job-port-v5.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "host-resource-monitor.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "host-resource-monitor.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "lifecycle-projection-v3.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "lifecycle-projection-v3.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "lifecycle-projection.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "lifecycle-projection.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "live-loopback-provider-v3.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "live-loopback-provider-v3.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "live-loopback-provider.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "live-loopback-provider.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "live-permit.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "live-permit.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "live-reference-semantics.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "live-timer-runtime.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "managed-wire-frame-v8.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "managed-wire-session-v10.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "managed-wire-session-v11.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "managed-wire-session-v12.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "managed-wire-session-v8.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "managed-wire-session-v9.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "manual-runtime.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "native-job-wire-v6.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "native-job-wire-v6.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "prediction-adapter.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "prediction-adapter.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "prepare-workload-package-v11.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "prepare-workload-package-v12.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "private-bootstrap-v9.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "private-spawner-v10.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "private-spawner-v11.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "private-spawner-v12.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "private-spawner-v9.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "qualification-preparation-v5.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "qualification-preparation-v5.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "real-workload-collector-v11.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "real-workload-collector-v12.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "real-workload-entry-v11.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "real-workload-entry-v12.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "reference-dns-live-v2.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "reference-dns-v3.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "reference-dns-v3.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "reference-dns.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "reference-io.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "reference-policies.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "reference-policies.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "reference-resources-live-v2.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "reference-resources.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "reference-resources.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "reference-scaling-dns.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "reference-scaling.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "reference-wire-shim-v8.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "reference-workload-live-v2.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "reference-workload-live-v2.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "reference-workload-v3.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "reference-workload.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "reference-workload.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "runtime-qualification-cases-v4.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "runtime-qualification-child-v4.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "runtime-qualification-gate-v4.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "runtime-qualification-main-v4.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "runtime-qualification-v4.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "runtime-qualification-workload-v4.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "shared-arrival-binding.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "supervised-integration.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "supervised-live-cell-v3.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "supervised-live-cell-v3.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "supervised-live-cell-v4.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "supervised-live-cell.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "supervised-live-cell.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "system-host-probe.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "system-host-probe.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "v3-family-qualification.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "v3-semantics-regressions.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "watchdog-system-ports-v4.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "watchdog-workload-endpoint-v4.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "watched-native-session-v6.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "windows-clock-binding-v8.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "windows-control-host-v7.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "windows-control-host-v7.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "windows-control-transport-v7.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "windows-private-profile-v8.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "windows-wire-takeover-v8.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "windows-wire-v8.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "wire-fixture-v8.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "workload-authority-v11.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "workload-authority-v12.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "workload-bindings-v12.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "workload-campaign-v11.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "workload-campaign-v12.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "workload-cli-v11.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "workload-cli-v12.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "workload-contract-v11.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "workload-contract-v12.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "workload-endpoint-v5.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "workload-evaluation-v11.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "workload-evaluation-v12.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "workload-fixture-v11.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "workload-fixture-v12.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "workload-host-gate-v11.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "workload-host-gate-v12.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "workload-host-power-v11.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "workload-host-power-v12.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "workload-package-v11.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "workload-package-v12.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "workload-session-v11.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "workload-session-v12.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "workload-v11.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "name": "workload-v12.test.mjs",
+      "exitCode": 0
+    }
+  ],
+  "powerShellParserExitCode": 0,
+  "preservedInventories": [
+    {
+      "directory": "docs/audit/region-lab-stage9-m4-workload-20261212",
+      "files": 13
+    },
+    {
+      "directory": "docs/audit/region-lab-stage9-m4-workload-review-20261212",
+      "files": 5
+    },
+    {
+      "directory": "docs/audit/region-lab-stage9-m4-screen2-result-review-20261212",
+      "files": 19
+    }
+  ],
+  "preservedV11Pins": 162,
+  "currentPacketPins": 182,
+  "packetSha256": "a96e7e99837f37c905713fb6e33055ae606070a98ea697879b6a30123c7c163e",
+  "planSha256": "5a38d2765c7cda8704ea8c80ca3d3605df8d23560aa946d1ef24ebc68d89a6bb",
+  "faults": {
+    "scope": "INJECTED_BINDING_BEHAVIOR_ONLY",
+    "baselinePassed": true,
+    "baselineChecks": 12,
+    "total": 7,
+    "detected": 7,
+    "results": [
+      {
+        "id": "R1-exchange-anchor",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R1-rpc-deadline",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R1-arm-cutoff",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R2-canonical-identity",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R1-send-boundary",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R1-receive-boundary",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R1-reply-boundary",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      }
+    ],
+    "nativeExecuted": false
+  },
+  "activeReceiptExists": false,
+  "runExists": false,
+  "manualMarkerExists": false,
+  "nativeHelperOrJobExecuted": false,
+  "physicalExperiments": 0,
+  "acceptance": false,
+  "productionCalibrated": false
+}

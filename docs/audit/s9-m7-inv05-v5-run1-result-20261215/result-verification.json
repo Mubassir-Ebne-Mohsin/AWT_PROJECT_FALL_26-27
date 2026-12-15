@@ -1,0 +1,33 @@
+{
+  "scope": "INV05_V5_RUN1_RESULT_VERIFICATION",
+  "auditedUtc": "2026-12-15T09:10:35.149Z",
+  "status": "FAILED_START_AND_TLS_PENDING_MIGRATION_BOOT_GUARD",
+  "attemptConsumed": true,
+  "rehearsalAccepted": false,
+  "verifySavedExitCode": 2,
+  "verifySavedStderr": "INV05_SAVED_VERIFICATION_FAILED",
+  "workloadStatus": "FAILED_OR_INCOMPLETE",
+  "workloadReason": "REHEARSAL_PHASE_FAILED:start-and-tls",
+  "resourcesClean": true,
+  "externalCleanup": {
+    "ownedContainers": 0,
+    "ownedVolumes": 0,
+    "ownedNetworks": 0,
+    "portsFree": true,
+    "errors": [],
+    "hostCleanupPending": true
+  },
+  "hostDescendantsVerifiedEmpty": true,
+  "hostCleanupErrors": [],
+  "hostTreeRecordsCount": 2,
+  "preflightAvailableMiB": 2343,
+  "minObservedAvailableMiB": 1660,
+  "resourceSampleCount": 8,
+  "inventorySha256": "679ddf5784cbd5e143363684191336b2efba53e7d0803892920152a3ede690ff",
+  "preservedFileCount": 85,
+  "rootCause": "nest-boilerplate/nest-boilerplate/src/main.ts:16-19 enforces HOSTED_MODE pending-migration refusal (showMigrations()===true -> exit 1), while deploy/stage9/live-adapters.cjs:10-11 ran migrate-prior (deliberately leaving RegionLabStorage1795600000000 unapplied) and then immediately started api before migrate-all. validate, postgres, redis, migrate-prior, proxy, and web all succeeded; only api exited (1).",
+  "imageRebuildRequired": false,
+  "stage8Complete": true,
+  "stage9Complete": false,
+  "productionCalibrated": false
+}

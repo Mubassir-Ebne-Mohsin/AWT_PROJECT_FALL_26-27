@@ -1,0 +1,1131 @@
+{
+  "scope": "OFFLINE_IDEAL_CLOCK_COUNTER_DIAGNOSIS",
+  "physicalCollectionOccurred": false,
+  "acceptance": false,
+  "rows": [
+    {
+      "family": "pool-healthy",
+      "mappingSha256": "88159fc1908b496443b0c820d23e6f3486e0a0f597af800fb273f3d6765aaf0f",
+      "cleanupComplete": true,
+      "projection": {
+        "scope": "LIFECYCLE_COUNTER_PROJECTION_NOT_ACCEPTANCE",
+        "planSha256": "fc4576ddbc9da85c1d33c7f75ab68f6ae17806f16bd47f9ef088199651314b77",
+        "mappingSha256": "88159fc1908b496443b0c820d23e6f3486e0a0f597af800fb273f3d6765aaf0f",
+        "metrics": {
+          "pool.calls": 1000,
+          "pool.acquiredImmediate": 1000,
+          "pool.acquiredAfterWait": 0,
+          "pool.acquireTimeouts": 0,
+          "pool.queueRejections": 0,
+          "pool.cancelledWhileWaiting": 0,
+          "pool.setupsStarted": 0,
+          "pool.setupsCompleted": 0
+        },
+        "uncovered": [
+          "pool.occupancy/wait/lease distributions, peaks, eviction and end/post-drain states"
+        ],
+        "coverageComplete": false,
+        "acceptance": false,
+        "physicalProvenanceVerified": false
+      },
+      "comparison": {
+        "scope": "IDEAL_COUNTER_DIAGNOSTIC_ONLY",
+        "status": "inconclusive",
+        "checks": [
+          {
+            "metric": "pool.calls",
+            "observed": 1000,
+            "predicted": 1000,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.acquiredImmediate",
+            "observed": 1000,
+            "predicted": 1000,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.acquiredAfterWait",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.acquireTimeouts",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.queueRejections",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.cancelledWhileWaiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.setupsStarted",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.setupsCompleted",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          }
+        ],
+        "uncovered": [
+          "pool.occupancy/wait/lease distributions, peaks, eviction and end/post-drain states"
+        ],
+        "coverageComplete": false,
+        "acceptance": false,
+        "physicalProvenanceVerified": false
+      },
+      "acceptance": false
+    },
+    {
+      "family": "pool-pressure",
+      "mappingSha256": "b907e74f127c9597fc5da1d6b1a9ff99f706a920376ccbd88ffb8e2d2db15355",
+      "cleanupComplete": true,
+      "projection": {
+        "scope": "LIFECYCLE_COUNTER_PROJECTION_NOT_ACCEPTANCE",
+        "planSha256": "30a0563b779dcf7436c6229a0ca3e3660e4470277b0afbb61c738cf516a4cc14",
+        "mappingSha256": "b907e74f127c9597fc5da1d6b1a9ff99f706a920376ccbd88ffb8e2d2db15355",
+        "metrics": {
+          "pool.calls": 937,
+          "pool.acquiredImmediate": 1,
+          "pool.acquiredAfterWait": 251,
+          "pool.acquireTimeouts": 370,
+          "pool.queueRejections": 315,
+          "pool.cancelledWhileWaiting": 0,
+          "pool.setupsStarted": 0,
+          "pool.setupsCompleted": 0
+        },
+        "uncovered": [
+          "pool.occupancy/wait/lease distributions, peaks, eviction and end/post-drain states"
+        ],
+        "coverageComplete": false,
+        "acceptance": false,
+        "physicalProvenanceVerified": false
+      },
+      "comparison": {
+        "scope": "IDEAL_COUNTER_DIAGNOSTIC_ONLY",
+        "status": "inconclusive",
+        "checks": [
+          {
+            "metric": "pool.calls",
+            "observed": 937,
+            "predicted": 937,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.acquiredImmediate",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.acquiredAfterWait",
+            "observed": 251,
+            "predicted": 251,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.acquireTimeouts",
+            "observed": 370,
+            "predicted": 370,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.queueRejections",
+            "observed": 315,
+            "predicted": 315,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.cancelledWhileWaiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.setupsStarted",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.setupsCompleted",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          }
+        ],
+        "uncovered": [
+          "pool.occupancy/wait/lease distributions, peaks, eviction and end/post-drain states"
+        ],
+        "coverageComplete": false,
+        "acceptance": false,
+        "physicalProvenanceVerified": false
+      },
+      "acceptance": false
+    },
+    {
+      "family": "breaker-retry",
+      "mappingSha256": "5a154a3ba97c7a55499ee90b00ba3a5b44fc362c1af1dd7f4682a78a868db587",
+      "cleanupComplete": true,
+      "projection": {
+        "scope": "LIFECYCLE_COUNTER_PROJECTION_NOT_ACCEPTANCE",
+        "planSha256": "4f30e5a6039762ddff3c891740c783d5b4e1b92825d095b64ddc056fe38b5427",
+        "mappingSha256": "5a154a3ba97c7a55499ee90b00ba3a5b44fc362c1af1dd7f4682a78a868db587",
+        "metrics": {
+          "pool.calls": 272,
+          "pool.acquiredImmediate": 181,
+          "pool.acquiredAfterWait": 17,
+          "pool.acquireTimeouts": 69,
+          "pool.queueRejections": 5,
+          "pool.cancelledWhileWaiting": 0,
+          "pool.setupsStarted": 0,
+          "pool.setupsCompleted": 0,
+          "breaker.admittedCalls": 272,
+          "breaker.rejectedOpenCalls": 729,
+          "breaker.probesAdmitted": 5,
+          "breaker.probesSucceeded": 5,
+          "breaker.probesFailed": 0,
+          "breaker.staleEpochCompletions": 84,
+          "breaker.transitionsToOpen": 5,
+          "breaker.transitionsToHalfOpen": 5,
+          "breaker.transitionsToClosed": 5,
+          "breaker.timeOpenMs": 2500,
+          "breaker.timeHalfOpenMs": 249.480778505976,
+          "retry.firstAttempts": 937,
+          "retry.retriesRequested": 74,
+          "retry.retriesGranted": 64,
+          "retry.retriesSuppressedByBudget": 10,
+          "retry.retriesSuppressedByDeadline": 0,
+          "retry.retriesSuppressedByPolicy": 729
+        },
+        "uncovered": [
+          "pool.occupancy/wait/lease distributions, peaks, eviction and end/post-drain states",
+          "breaker exact bounded timeline",
+          "retry token extrema and end-window balance"
+        ],
+        "coverageComplete": false,
+        "acceptance": false,
+        "physicalProvenanceVerified": false
+      },
+      "comparison": {
+        "scope": "IDEAL_COUNTER_DIAGNOSTIC_ONLY",
+        "status": "inconclusive",
+        "checks": [
+          {
+            "metric": "pool.calls",
+            "observed": 272,
+            "predicted": 272,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.acquiredImmediate",
+            "observed": 181,
+            "predicted": 181,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.acquiredAfterWait",
+            "observed": 17,
+            "predicted": 17,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.acquireTimeouts",
+            "observed": 69,
+            "predicted": 69,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.queueRejections",
+            "observed": 5,
+            "predicted": 5,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.cancelledWhileWaiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.setupsStarted",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.setupsCompleted",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "breaker.admittedCalls",
+            "observed": 272,
+            "predicted": 272,
+            "status": "pass"
+          },
+          {
+            "metric": "breaker.rejectedOpenCalls",
+            "observed": 729,
+            "predicted": 729,
+            "status": "pass"
+          },
+          {
+            "metric": "breaker.probesAdmitted",
+            "observed": 5,
+            "predicted": 5,
+            "status": "pass"
+          },
+          {
+            "metric": "breaker.probesSucceeded",
+            "observed": 5,
+            "predicted": 5,
+            "status": "pass"
+          },
+          {
+            "metric": "breaker.probesFailed",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "breaker.staleEpochCompletions",
+            "observed": 84,
+            "predicted": 84,
+            "status": "pass"
+          },
+          {
+            "metric": "breaker.transitionsToOpen",
+            "observed": 5,
+            "predicted": 5,
+            "status": "pass"
+          },
+          {
+            "metric": "breaker.transitionsToHalfOpen",
+            "observed": 5,
+            "predicted": 5,
+            "status": "pass"
+          },
+          {
+            "metric": "breaker.transitionsToClosed",
+            "observed": 5,
+            "predicted": 5,
+            "status": "pass"
+          },
+          {
+            "metric": "breaker.timeOpenMs",
+            "observed": 2500,
+            "predicted": 2500,
+            "status": "pass"
+          },
+          {
+            "metric": "breaker.timeHalfOpenMs",
+            "observed": 249.480778505976,
+            "predicted": 249.480778505976,
+            "status": "pass"
+          },
+          {
+            "metric": "retry.firstAttempts",
+            "observed": 937,
+            "predicted": 937,
+            "status": "pass"
+          },
+          {
+            "metric": "retry.retriesRequested",
+            "observed": 74,
+            "predicted": 74,
+            "status": "pass"
+          },
+          {
+            "metric": "retry.retriesGranted",
+            "observed": 64,
+            "predicted": 64,
+            "status": "pass"
+          },
+          {
+            "metric": "retry.retriesSuppressedByBudget",
+            "observed": 10,
+            "predicted": 10,
+            "status": "pass"
+          },
+          {
+            "metric": "retry.retriesSuppressedByDeadline",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "retry.retriesSuppressedByPolicy",
+            "observed": 729,
+            "predicted": 729,
+            "status": "pass"
+          }
+        ],
+        "uncovered": [
+          "pool.occupancy/wait/lease distributions, peaks, eviction and end/post-drain states",
+          "breaker exact bounded timeline",
+          "retry token extrema and end-window balance"
+        ],
+        "coverageComplete": false,
+        "acceptance": false,
+        "physicalProvenanceVerified": false
+      },
+      "acceptance": false
+    },
+    {
+      "family": "autoscale-ramp",
+      "mappingSha256": "77fbe96714a88b9ea54afdfe7dbef70440d0344cefbbe51e316dada9c45a069d",
+      "cleanupComplete": true,
+      "projection": {
+        "scope": "LIFECYCLE_COUNTER_PROJECTION_NOT_ACCEPTANCE",
+        "planSha256": "8e8a1628efd34332977045ae92fa8b9ab6456836ee673dac4161c2388b627e98",
+        "mappingSha256": "77fbe96714a88b9ea54afdfe7dbef70440d0344cefbbe51e316dada9c45a069d",
+        "metrics": {
+          "pool.calls": 1000,
+          "pool.acquiredImmediate": 1000,
+          "pool.acquiredAfterWait": 0,
+          "pool.acquireTimeouts": 0,
+          "pool.queueRejections": 0,
+          "pool.cancelledWhileWaiting": 0,
+          "pool.setupsStarted": 0,
+          "pool.setupsCompleted": 0,
+          "scaling.evaluations": 9,
+          "scaling.scaleUpDecisions": 3,
+          "scaling.scaleDownDecisions": 0,
+          "scaling.replicasStarted": 3,
+          "scaling.replicasReady": 3,
+          "scaling.replicasDrainedClean": 0,
+          "scaling.replicasForceTerminated": 0,
+          "scaling.callsAbortedOnForceDrain": 0
+        },
+        "uncovered": [
+          "pool.occupancy/wait/lease distributions, peaks, eviction and end/post-drain states",
+          "scaling READY extrema, boundary populations and bounded timeline"
+        ],
+        "coverageComplete": false,
+        "acceptance": false,
+        "physicalProvenanceVerified": false
+      },
+      "comparison": {
+        "scope": "IDEAL_COUNTER_DIAGNOSTIC_ONLY",
+        "status": "inconclusive",
+        "checks": [
+          {
+            "metric": "pool.calls",
+            "observed": 1000,
+            "predicted": 1000,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.acquiredImmediate",
+            "observed": 1000,
+            "predicted": 1000,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.acquiredAfterWait",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.acquireTimeouts",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.queueRejections",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.cancelledWhileWaiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.setupsStarted",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.setupsCompleted",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "scaling.evaluations",
+            "observed": 9,
+            "predicted": 9,
+            "status": "pass"
+          },
+          {
+            "metric": "scaling.scaleUpDecisions",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "scaling.scaleDownDecisions",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "scaling.replicasStarted",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "scaling.replicasReady",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "scaling.replicasDrainedClean",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "scaling.replicasForceTerminated",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "scaling.callsAbortedOnForceDrain",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          }
+        ],
+        "uncovered": [
+          "pool.occupancy/wait/lease distributions, peaks, eviction and end/post-drain states",
+          "scaling READY extrema, boundary populations and bounded timeline"
+        ],
+        "coverageComplete": false,
+        "acceptance": false,
+        "physicalProvenanceVerified": false
+      },
+      "acceptance": false
+    },
+    {
+      "family": "dns-no-fallback",
+      "mappingSha256": "2037a10fa9888dc1fb813b870d8fb967196fef9b2347d3f02de543929666c70d",
+      "cleanupComplete": true,
+      "projection": {
+        "scope": "LIFECYCLE_COUNTER_PROJECTION_NOT_ACCEPTANCE",
+        "planSha256": "9a90fb119b4d55ffc4bfd5bbc0a5339799f2d74ac80ce311319f3f4a94a2830a",
+        "mappingSha256": "2037a10fa9888dc1fb813b870d8fb967196fef9b2347d3f02de543929666c70d",
+        "metrics": {
+          "pool.calls": 800,
+          "pool.acquiredImmediate": 800,
+          "pool.acquiredAfterWait": 0,
+          "pool.acquireTimeouts": 0,
+          "pool.queueRejections": 0,
+          "pool.cancelledWhileWaiting": 0,
+          "pool.setupsStarted": 0,
+          "pool.setupsCompleted": 0,
+          "dns.totalResolutions": 1000,
+          "dns.cacheHits": 998,
+          "dns.cacheMisses": 2,
+          "dns.coalescedWaiters": 0,
+          "dns.lookupDeadlineExpiries": 0,
+          "dns.requestsSentToStaleAnswer": 200,
+          "dns.authoritativeAnswerChanges": 2
+        },
+        "uncovered": [
+          "pool.occupancy/wait/lease distributions, peaks, eviction and end/post-drain states",
+          "DNS per-cohort lookup means, answer changes and bounded timeline"
+        ],
+        "coverageComplete": false,
+        "acceptance": false,
+        "physicalProvenanceVerified": false
+      },
+      "comparison": {
+        "scope": "IDEAL_COUNTER_DIAGNOSTIC_ONLY",
+        "status": "fail",
+        "checks": [
+          {
+            "metric": "pool.calls",
+            "observed": 800,
+            "predicted": 800,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.acquiredImmediate",
+            "observed": 800,
+            "predicted": 800,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.acquiredAfterWait",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.acquireTimeouts",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.queueRejections",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.cancelledWhileWaiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.setupsStarted",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.setupsCompleted",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "dns.totalResolutions",
+            "observed": 1000,
+            "predicted": 1000,
+            "status": "pass"
+          },
+          {
+            "metric": "dns.cacheHits",
+            "observed": 998,
+            "predicted": 998,
+            "status": "pass"
+          },
+          {
+            "metric": "dns.cacheMisses",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "dns.coalescedWaiters",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "dns.lookupDeadlineExpiries",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "dns.requestsSentToStaleAnswer",
+            "observed": 200,
+            "predicted": 200,
+            "status": "pass"
+          },
+          {
+            "metric": "dns.authoritativeAnswerChanges",
+            "observed": 2,
+            "predicted": 4,
+            "status": "fail"
+          }
+        ],
+        "uncovered": [
+          "pool.occupancy/wait/lease distributions, peaks, eviction and end/post-drain states",
+          "DNS per-cohort lookup means, answer changes and bounded timeline"
+        ],
+        "coverageComplete": false,
+        "acceptance": false,
+        "physicalProvenanceVerified": false
+      },
+      "acceptance": false
+    },
+    {
+      "family": "dns-fallback",
+      "mappingSha256": "d8d283135babe9d1163627a84dc4e3c52d63f4aaf8b5cd22cf3f1316b1aa7838",
+      "cleanupComplete": true,
+      "projection": {
+        "scope": "LIFECYCLE_COUNTER_PROJECTION_NOT_ACCEPTANCE",
+        "planSha256": "bd5c9da5eda2cfa384b8d451224943bd3d47e14af7423f37e6a15e7237059b1a",
+        "mappingSha256": "d8d283135babe9d1163627a84dc4e3c52d63f4aaf8b5cd22cf3f1316b1aa7838",
+        "metrics": {
+          "pool.calls": 940,
+          "pool.acquiredImmediate": 940,
+          "pool.acquiredAfterWait": 0,
+          "pool.acquireTimeouts": 0,
+          "pool.queueRejections": 0,
+          "pool.cancelledWhileWaiting": 0,
+          "pool.setupsStarted": 0,
+          "pool.setupsCompleted": 0,
+          "dns.totalResolutions": 1000,
+          "dns.cacheHits": 998,
+          "dns.cacheMisses": 2,
+          "dns.coalescedWaiters": 0,
+          "dns.lookupDeadlineExpiries": 0,
+          "dns.requestsSentToStaleAnswer": 200,
+          "dns.authoritativeAnswerChanges": 2
+        },
+        "uncovered": [
+          "pool.occupancy/wait/lease distributions, peaks, eviction and end/post-drain states",
+          "DNS per-cohort lookup means, answer changes and bounded timeline"
+        ],
+        "coverageComplete": false,
+        "acceptance": false,
+        "physicalProvenanceVerified": false
+      },
+      "comparison": {
+        "scope": "IDEAL_COUNTER_DIAGNOSTIC_ONLY",
+        "status": "fail",
+        "checks": [
+          {
+            "metric": "pool.calls",
+            "observed": 940,
+            "predicted": 940,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.acquiredImmediate",
+            "observed": 940,
+            "predicted": 940,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.acquiredAfterWait",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.acquireTimeouts",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.queueRejections",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.cancelledWhileWaiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.setupsStarted",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.setupsCompleted",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "dns.totalResolutions",
+            "observed": 1000,
+            "predicted": 1000,
+            "status": "pass"
+          },
+          {
+            "metric": "dns.cacheHits",
+            "observed": 998,
+            "predicted": 998,
+            "status": "pass"
+          },
+          {
+            "metric": "dns.cacheMisses",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "dns.coalescedWaiters",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "dns.lookupDeadlineExpiries",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "dns.requestsSentToStaleAnswer",
+            "observed": 200,
+            "predicted": 200,
+            "status": "pass"
+          },
+          {
+            "metric": "dns.authoritativeAnswerChanges",
+            "observed": 2,
+            "predicted": 4,
+            "status": "fail"
+          }
+        ],
+        "uncovered": [
+          "pool.occupancy/wait/lease distributions, peaks, eviction and end/post-drain states",
+          "DNS per-cohort lookup means, answer changes and bounded timeline"
+        ],
+        "coverageComplete": false,
+        "acceptance": false,
+        "physicalProvenanceVerified": false
+      },
+      "acceptance": false
+    },
+    {
+      "family": "all-five",
+      "mappingSha256": "a8734af735c04bd2352ec519dda38e5bf48a16577f953506fe631fa274128e49",
+      "cleanupComplete": true,
+      "projection": {
+        "scope": "LIFECYCLE_COUNTER_PROJECTION_NOT_ACCEPTANCE",
+        "planSha256": "09add58a09bb0e63f127d94ba961b4f7cf6d81d6c87b120e942a385beeeacd07",
+        "mappingSha256": "a8734af735c04bd2352ec519dda38e5bf48a16577f953506fe631fa274128e49",
+        "metrics": {
+          "pool.calls": 370,
+          "pool.acquiredImmediate": 12,
+          "pool.acquiredAfterWait": 165,
+          "pool.acquireTimeouts": 192,
+          "pool.queueRejections": 0,
+          "pool.cancelledWhileWaiting": 1,
+          "pool.setupsStarted": 0,
+          "pool.setupsCompleted": 0,
+          "breaker.admittedCalls": 202,
+          "breaker.rejectedOpenCalls": 320,
+          "breaker.probesAdmitted": 5,
+          "breaker.probesSucceeded": 5,
+          "breaker.probesFailed": 0,
+          "breaker.staleEpochCompletions": 32,
+          "breaker.transitionsToOpen": 6,
+          "breaker.transitionsToHalfOpen": 5,
+          "breaker.transitionsToClosed": 5,
+          "breaker.timeOpenMs": 2845,
+          "breaker.timeHalfOpenMs": 250,
+          "retry.firstAttempts": 1000,
+          "retry.retriesRequested": 519,
+          "retry.retriesGranted": 184,
+          "retry.retriesSuppressedByBudget": 335,
+          "retry.retriesSuppressedByDeadline": 0,
+          "retry.retriesSuppressedByPolicy": 489,
+          "scaling.evaluations": 9,
+          "scaling.scaleUpDecisions": 4,
+          "scaling.scaleDownDecisions": 1,
+          "scaling.replicasStarted": 4,
+          "scaling.replicasReady": 4,
+          "scaling.replicasDrainedClean": 1,
+          "scaling.replicasForceTerminated": 0,
+          "scaling.callsAbortedOnForceDrain": 0,
+          "dns.totalResolutions": 1184,
+          "dns.cacheHits": 1182,
+          "dns.cacheMisses": 2,
+          "dns.coalescedWaiters": 0,
+          "dns.lookupDeadlineExpiries": 0,
+          "dns.requestsSentToStaleAnswer": 240,
+          "dns.authoritativeAnswerChanges": 2
+        },
+        "uncovered": [
+          "pool.occupancy/wait/lease distributions, peaks, eviction and end/post-drain states",
+          "breaker exact bounded timeline",
+          "retry token extrema and end-window balance",
+          "scaling READY extrema, boundary populations and bounded timeline",
+          "DNS per-cohort lookup means, answer changes and bounded timeline"
+        ],
+        "coverageComplete": false,
+        "acceptance": false,
+        "physicalProvenanceVerified": false
+      },
+      "comparison": {
+        "scope": "IDEAL_COUNTER_DIAGNOSTIC_ONLY",
+        "status": "fail",
+        "checks": [
+          {
+            "metric": "pool.calls",
+            "observed": 370,
+            "predicted": 370,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.acquiredImmediate",
+            "observed": 12,
+            "predicted": 12,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.acquiredAfterWait",
+            "observed": 165,
+            "predicted": 165,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.acquireTimeouts",
+            "observed": 192,
+            "predicted": 192,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.queueRejections",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.cancelledWhileWaiting",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.setupsStarted",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "pool.setupsCompleted",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "breaker.admittedCalls",
+            "observed": 202,
+            "predicted": 202,
+            "status": "pass"
+          },
+          {
+            "metric": "breaker.rejectedOpenCalls",
+            "observed": 320,
+            "predicted": 324,
+            "status": "fail"
+          },
+          {
+            "metric": "breaker.probesAdmitted",
+            "observed": 5,
+            "predicted": 5,
+            "status": "pass"
+          },
+          {
+            "metric": "breaker.probesSucceeded",
+            "observed": 5,
+            "predicted": 5,
+            "status": "pass"
+          },
+          {
+            "metric": "breaker.probesFailed",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "breaker.staleEpochCompletions",
+            "observed": 32,
+            "predicted": 32,
+            "status": "pass"
+          },
+          {
+            "metric": "breaker.transitionsToOpen",
+            "observed": 6,
+            "predicted": 6,
+            "status": "pass"
+          },
+          {
+            "metric": "breaker.transitionsToHalfOpen",
+            "observed": 5,
+            "predicted": 5,
+            "status": "pass"
+          },
+          {
+            "metric": "breaker.transitionsToClosed",
+            "observed": 5,
+            "predicted": 5,
+            "status": "pass"
+          },
+          {
+            "metric": "breaker.timeOpenMs",
+            "observed": 2845,
+            "predicted": 2845,
+            "status": "pass"
+          },
+          {
+            "metric": "breaker.timeHalfOpenMs",
+            "observed": 250,
+            "predicted": 250,
+            "status": "pass"
+          },
+          {
+            "metric": "retry.firstAttempts",
+            "observed": 1000,
+            "predicted": 1000,
+            "status": "pass"
+          },
+          {
+            "metric": "retry.retriesRequested",
+            "observed": 519,
+            "predicted": 534,
+            "status": "fail"
+          },
+          {
+            "metric": "retry.retriesGranted",
+            "observed": 184,
+            "predicted": 192,
+            "status": "fail"
+          },
+          {
+            "metric": "retry.retriesSuppressedByBudget",
+            "observed": 335,
+            "predicted": 342,
+            "status": "fail"
+          },
+          {
+            "metric": "retry.retriesSuppressedByDeadline",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "retry.retriesSuppressedByPolicy",
+            "observed": 489,
+            "predicted": 482,
+            "status": "fail"
+          },
+          {
+            "metric": "scaling.evaluations",
+            "observed": 9,
+            "predicted": 9,
+            "status": "pass"
+          },
+          {
+            "metric": "scaling.scaleUpDecisions",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "scaling.scaleDownDecisions",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "scaling.replicasStarted",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "scaling.replicasReady",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "scaling.replicasDrainedClean",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "scaling.replicasForceTerminated",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "scaling.callsAbortedOnForceDrain",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "dns.totalResolutions",
+            "observed": 1184,
+            "predicted": 1192,
+            "status": "fail"
+          },
+          {
+            "metric": "dns.cacheHits",
+            "observed": 1182,
+            "predicted": 1190,
+            "status": "fail"
+          },
+          {
+            "metric": "dns.cacheMisses",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "dns.coalescedWaiters",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "dns.lookupDeadlineExpiries",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "dns.requestsSentToStaleAnswer",
+            "observed": 240,
+            "predicted": 240,
+            "status": "pass"
+          },
+          {
+            "metric": "dns.authoritativeAnswerChanges",
+            "observed": 2,
+            "predicted": 4,
+            "status": "fail"
+          }
+        ],
+        "uncovered": [
+          "pool.occupancy/wait/lease distributions, peaks, eviction and end/post-drain states",
+          "breaker exact bounded timeline",
+          "retry token extrema and end-window balance",
+          "scaling READY extrema, boundary populations and bounded timeline",
+          "DNS per-cohort lookup means, answer changes and bounded timeline"
+        ],
+        "coverageComplete": false,
+        "acceptance": false,
+        "physicalProvenanceVerified": false
+      },
+      "acceptance": false
+    }
+  ]
+}

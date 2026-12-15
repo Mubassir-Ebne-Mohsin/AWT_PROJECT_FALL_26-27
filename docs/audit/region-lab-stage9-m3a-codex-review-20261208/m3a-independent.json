@@ -1,0 +1,353 @@
+{
+  "scope": "Independent offline actual-source review; no native/Workers/SQL/services",
+  "findings": {
+    "observationBudget": {
+      "configuredCap": 1,
+      "successfulRoots": 0,
+      "failedRoots": 100,
+      "reportedObservations": 0,
+      "poolCalls": 100,
+      "acquired": 100,
+      "poolWaitAndLeaseSamplesExpected": 200,
+      "returnedWithoutBudgetError": true,
+      "rawPoolSamplesObservedAtFinalize": 200,
+      "successfulRootControlRejected": true,
+      "controlError": {
+        "code": "BUDGET_EXCEEDED",
+        "message": "Regional V2 execution budget exceeded"
+      }
+    },
+    "httpDto": {
+      "v2AdapterAccepted": true,
+      "checks": [
+        {
+          "kind": "CreateRegionDto",
+          "accepted": false,
+          "actualZodPipeStatus": 400,
+          "issues": [
+            {
+              "path": [
+                "scenario",
+                "schemaVersion"
+              ],
+              "message": "Invalid input: expected 1"
+            },
+            {
+              "path": [
+                "scenario",
+                "engineContract"
+              ],
+              "message": "Invalid input: expected \"region-lab-event-v1-draft\""
+            },
+            {
+              "path": [
+                "scenario",
+                "profiles",
+                2,
+                "component"
+              ],
+              "message": "Invalid option: expected one of \"cdn\"|\"lb\"|\"gateway\"|\"app\"|\"worker\"|\"cache\"|\"db\"|\"replica\"|\"queue\"|\"storage\"|\"external\""
+            },
+            {
+              "path": [
+                "scenario",
+                "graph",
+                "nodes",
+                3,
+                "type"
+              ],
+              "message": "Invalid discriminator value. Expected 'client' | 'cdn' | 'lb' | 'gateway' | 'app' | 'worker' | 'cache' | 'db' | 'queue' | 'storage' | 'external' | 'replica'"
+            }
+          ]
+        },
+        {
+          "kind": "PatchRegionDto",
+          "accepted": false,
+          "actualZodPipeStatus": 400,
+          "issues": [
+            {
+              "path": [
+                "scenario",
+                "schemaVersion"
+              ],
+              "message": "Invalid input: expected 1"
+            },
+            {
+              "path": [
+                "scenario",
+                "engineContract"
+              ],
+              "message": "Invalid input: expected \"region-lab-event-v1-draft\""
+            },
+            {
+              "path": [
+                "scenario",
+                "profiles",
+                2,
+                "component"
+              ],
+              "message": "Invalid option: expected one of \"cdn\"|\"lb\"|\"gateway\"|\"app\"|\"worker\"|\"cache\"|\"db\"|\"replica\"|\"queue\"|\"storage\"|\"external\""
+            },
+            {
+              "path": [
+                "scenario",
+                "graph",
+                "nodes",
+                3,
+                "type"
+              ],
+              "message": "Invalid discriminator value. Expected 'client' | 'cdn' | 'lb' | 'gateway' | 'app' | 'worker' | 'cache' | 'db' | 'queue' | 'storage' | 'external' | 'replica'"
+            }
+          ]
+        },
+        {
+          "kind": "ValidateRegionDto",
+          "accepted": false,
+          "actualZodPipeStatus": 400,
+          "issues": [
+            {
+              "path": [
+                "schemaVersion"
+              ],
+              "message": "Invalid input: expected 1"
+            },
+            {
+              "path": [
+                "engineContract"
+              ],
+              "message": "Invalid input: expected \"region-lab-event-v1-draft\""
+            },
+            {
+              "path": [
+                "profiles",
+                2,
+                "component"
+              ],
+              "message": "Invalid option: expected one of \"cdn\"|\"lb\"|\"gateway\"|\"app\"|\"worker\"|\"cache\"|\"db\"|\"replica\"|\"queue\"|\"storage\"|\"external\""
+            },
+            {
+              "path": [
+                "graph",
+                "nodes",
+                3,
+                "type"
+              ],
+              "message": "Invalid discriminator value. Expected 'client' | 'cdn' | 'lb' | 'gateway' | 'app' | 'worker' | 'cache' | 'db' | 'queue' | 'storage' | 'external' | 'replica'"
+            }
+          ]
+        }
+      ],
+      "v1Controls": {
+        "create": true,
+        "patch": true,
+        "validate": true
+      }
+    },
+    "workerTelemetry": {
+      "cleanAccepted": true,
+      "corruptions": [
+        {
+          "name": "call conservation",
+          "accepted": true
+        },
+        {
+          "name": "impossible peak occupancy",
+          "accepted": true
+        },
+        {
+          "name": "negative wait percentile",
+          "accepted": true
+        },
+        {
+          "name": "missing end state",
+          "accepted": true
+        },
+        {
+          "name": "negative lease duration",
+          "accepted": true
+        }
+      ],
+      "duplicateIds": {
+        "expected": [
+          "db_pool",
+          "other_pool"
+        ],
+        "received": [
+          "db_pool",
+          "db_pool"
+        ],
+        "accepted": true
+      }
+    }
+  },
+  "pins": [
+    {
+      "file": "docs/REGION-LAB-STAGE9-M2-CONTRACTS-V2-2026-12-07.md",
+      "sha256": "01863bd82a5d0d0e670b1d8343abbda896f1e2c08b03ca5a28936f9f5324eee9",
+      "match": true,
+      "bytesMatch": true
+    },
+    {
+      "file": "docs/REGION-LAB-STAGE9-M2-R4-CORRECTION-V3-2026-12-07.md",
+      "sha256": "ebbb50c5147cf8b3d5e3bb607fe2d0c39b685e26f1d19fe47f4d6c284b8c3192",
+      "match": true,
+      "bytesMatch": true
+    },
+    {
+      "file": "nest-boilerplate/nest-boilerplate/dist/modules/region-lab/engine/regional-engine.js",
+      "sha256": "ef637eddbef20e20cace9ff30a822f2e11cefc30dfe92b9c92cf9a138941e98e",
+      "match": true,
+      "bytesMatch": true
+    },
+    {
+      "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/regional-engine.ts",
+      "sha256": "405f78f69c463b5c344aac0972e5b7c7e204a77ddbe6a48a3f2a9a9170d8590d",
+      "match": true,
+      "bytesMatch": true
+    },
+    {
+      "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/regional-scenario.ts",
+      "sha256": "1d2db49441b4e87f95b1f2885b5f6c3e0f0e1a5ad1d571370054f7882a2df6a3",
+      "match": true,
+      "bytesMatch": true
+    },
+    {
+      "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/scenario-v2.ts",
+      "sha256": "21fe4b5e8ed25495903a3d4d4e50648859f5264efce05c40f081e7b8a8f6968f",
+      "match": true,
+      "bytesMatch": true
+    },
+    {
+      "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/connection-pool.ts",
+      "sha256": "7efd03bd3dfe6ad26937dd1dacaf8be260d35367975e01bd5674afe2e8d907d2",
+      "match": true,
+      "bytesMatch": true
+    },
+    {
+      "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/regional-engine-v2.ts",
+      "sha256": "4ecd19aff4c7f3deb084501932ecacedcb1e51b8a8f4248d56fcc533cfad1c23",
+      "match": true,
+      "bytesMatch": true
+    },
+    {
+      "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/connection-pool.spec.ts",
+      "sha256": "329e42ccd1d7abfef3662458e2818e290559928789258fa77b9943933c63d15e",
+      "match": true,
+      "bytesMatch": true
+    },
+    {
+      "file": "web/tests/region-lab-m3a-pool.test.cjs",
+      "sha256": "9fd42eb4293df5013fee0bcd9a7f6d522c21c31ac6ff424199cde073ae0719d2",
+      "match": true,
+      "bytesMatch": true
+    },
+    {
+      "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/region-policy.ts",
+      "sha256": "43a79c600dfc9b7c83522794becdae3003b5408c41056ba05c52f7c6fd704bd1",
+      "match": true,
+      "bytesMatch": true
+    },
+    {
+      "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/results/result-codec.ts",
+      "sha256": "bc6082839af06615578801ab01eca7340d5bd766e65f6e1ff9883e1dcf7be5f9",
+      "match": true,
+      "bytesMatch": true
+    },
+    {
+      "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/results/region-result.dto.ts",
+      "sha256": "ea680e7a141369bcbf2b850286386d73672cf38fcfa2f32f894886063383aeaf",
+      "match": true,
+      "bytesMatch": true
+    },
+    {
+      "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/results/region-results.service.ts",
+      "sha256": "d33821de16d99c8300236830d0d5f3bb6e2a699c683d0b11b423883e8810791a",
+      "match": true,
+      "bytesMatch": true
+    },
+    {
+      "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-compute.worker.ts",
+      "sha256": "92008b7ee06f9f1acf94ee2e96e9e3b664e06a2f1cfb82ee81bb4c5d20ae0e47",
+      "match": true,
+      "bytesMatch": true
+    },
+    {
+      "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-result.ts",
+      "sha256": "f3cd73ec5e686e29b92bd69aa03dbd14758246256ab652527d0d2f6494c7f85e",
+      "match": true,
+      "bytesMatch": true
+    },
+    {
+      "file": "nest-boilerplate/nest-boilerplate/test/region-lab.e2e-spec.ts",
+      "sha256": "515195f0cb353e8f69796c991d60e121caff4a5772e58c10ca7da4eed5e1ff60",
+      "match": true,
+      "bytesMatch": true
+    },
+    {
+      "file": "web/src/lib/region-lab/contract.ts",
+      "sha256": "fe36294796aa2b35b79e829f749d8a9b07179952d8ba4fff221f673869480c4c",
+      "match": true,
+      "bytesMatch": true
+    },
+    {
+      "file": "web/src/lib/region-lab/editor-model.ts",
+      "sha256": "82c916d18dd050e92df2810abcfdb7d4f147ace051d7a65f4e4cc4b43165cd53",
+      "match": true,
+      "bytesMatch": true
+    },
+    {
+      "file": "web/src/components/region-lab/regional-canvas.tsx",
+      "sha256": "690faf4e535c6de469131668ea626b0484704b000a7e01fc7c4142f798944d34",
+      "match": true,
+      "bytesMatch": true
+    },
+    {
+      "file": "web/src/components/region-lab/properties-panel.tsx",
+      "sha256": "cea149d506666aed9ca1df6c4ecd6334624cd386cd5dd678f364fd54dfdc2d4a",
+      "match": true,
+      "bytesMatch": true
+    },
+    {
+      "file": "web/src/components/region-lab/region-lab.tsx",
+      "sha256": "b0a2958ef62a378e95527d05c6ac6c39c6165a3ac48e83a591a8ed1e0b3858f1",
+      "match": true,
+      "bytesMatch": true
+    },
+    {
+      "file": "web/src/styles/region-lab.css",
+      "sha256": "6c724ae905040db62c2eaea0a601ec90fa9c620f96b762c22b4fc4d5c5dd2892",
+      "match": true,
+      "bytesMatch": true
+    },
+    {
+      "file": "web/tests/region-lab-m2-editor.test.cjs",
+      "sha256": "5ccd582fbba12925976c8268ac65172062b3634feef31c1f95a535c1f15527ef",
+      "match": true,
+      "bytesMatch": true
+    },
+    {
+      "file": "web/tests/browser/region-lab-m2-editor.spec.ts",
+      "sha256": "5c059191261b5a875974f0dfa4fd9e89e7d2d5d8d28756dfd862bd7d40cc7e05",
+      "match": true,
+      "bytesMatch": true
+    }
+  ],
+  "additionalReviewPins": [
+    {
+      "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/region.dto.ts",
+      "sha256": "0997d077d6629577c919290675396e9bb91b790b36ce92968c9fc80b48d1556d"
+    },
+    {
+      "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/region.controller.ts",
+      "sha256": "de8b7160d623cb97b717415b0d7b41a024b05b6301e532b0aeef2c8229dc3027"
+    },
+    {
+      "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/region-store.service.ts",
+      "sha256": "682e7915770ce1985668e40cce46fb9821c838087e42781966b9d28b52509a6c"
+    },
+    {
+      "file": "nest-boilerplate/nest-boilerplate/src/app.module.ts",
+      "sha256": "770e18a174a64aef4135725d7197b32d153ff9486823268dc2fe2ba6e84f0f76"
+    }
+  ]
+}

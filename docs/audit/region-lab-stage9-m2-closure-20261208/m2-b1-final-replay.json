@@ -1,0 +1,202 @@
+{
+  "scope": "Actual pure layout/reducer/input adapter checks only; no live stack, browser, SQL, worker or simulation.",
+  "originalMoveCase": {
+    "lanes": [
+      {
+        "region": "us-east",
+        "active": true,
+        "x": -36,
+        "y": -44,
+        "w": 756,
+        "h": 148
+      },
+      {
+        "region": "eu-west",
+        "active": true,
+        "x": -36,
+        "y": 156,
+        "w": 756,
+        "h": 148
+      },
+      {
+        "region": "ap-south",
+        "active": false,
+        "x": -36,
+        "y": 336,
+        "w": 756,
+        "h": 112
+      }
+    ],
+    "wrongMembership": [],
+    "valid": true
+  },
+  "focusCase": {
+    "viewport": {
+      "k": 0.85,
+      "x": -36,
+      "y": 49
+    },
+    "center": {
+      "x": 450.2,
+      "y": 249.6
+    },
+    "documentUnchanged": true,
+    "historyUnchanged": true,
+    "fingerprintUnchanged": true
+  },
+  "oldSaveAndJsonCase": {
+    "serverAccepted": true,
+    "serverError": null,
+    "load": {
+      "lanes": [
+        {
+          "region": "us-east",
+          "active": true,
+          "x": -36,
+          "y": -44,
+          "w": 756,
+          "h": 148
+        },
+        {
+          "region": "eu-west",
+          "active": true,
+          "x": -36,
+          "y": 136,
+          "w": 756,
+          "h": 148
+        },
+        {
+          "region": "ap-south",
+          "active": false,
+          "x": -36,
+          "y": 316,
+          "w": 756,
+          "h": 112
+        }
+      ],
+      "wrongMembership": [],
+      "valid": true
+    },
+    "applyJson": {
+      "lanes": [
+        {
+          "region": "us-east",
+          "active": true,
+          "x": -36,
+          "y": -44,
+          "w": 756,
+          "h": 148
+        },
+        {
+          "region": "eu-west",
+          "active": true,
+          "x": -36,
+          "y": 136,
+          "w": 756,
+          "h": 148
+        },
+        {
+          "region": "ap-south",
+          "active": false,
+          "x": -36,
+          "y": 316,
+          "w": 756,
+          "h": 112
+        }
+      ],
+      "wrongMembership": [],
+      "valid": true
+    },
+    "saveAllowed": true
+  },
+  "browserAudit": {
+    "checks": {
+      "paletteM3DisabledCount": 5,
+      "lanesDisjointBeforeAndAfterMoves": true,
+      "addedCacheBlockedSaveUntilConnected": true,
+      "rejectedClientRequestEdgeAndClearedAnchor": true,
+      "connectedEdgeClearedDiagnostics": true,
+      "inspectorMoveRebasedIntoEuWest": true,
+      "smallSubsequentDragRetainedEuWest": true,
+      "directCrossRegionDragEuToUsAndBackToEu": true,
+      "duplicateDeleteWithImpactPreviewAndUndo": true,
+      "edgeSelectUpdateDisconnectAndUndo": true,
+      "zoomResetFitPanOffscreenAndFocusSelected": true,
+      "focusSelectedPreservedUndoHistory": true,
+      "editedLabelReplicasAndProfileApplied": true,
+      "sharedProfileForkPreservedSibling": true,
+      "malformedAndDirtyJsonBlockedSave": true,
+      "dirtyJsonSurvivedUndoAndRedo": true,
+      "applyUndoRedoDiscardWorked": true,
+      "savedRevision2ReopenedHardReloadedExactFields": true,
+      "overflow1440Dark": false,
+      "overflow1024Light": false,
+      "isolatedWorkerRunCompletedWithCacheResult": true,
+      "overlappingJsonImportRebasedAndPersisted": true,
+      "legacyOverlappingPgSaveLoadedCleanDraggedAndSaved": true,
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    "persistedAfterHardReload": {
+      "cacheId": "us_cache",
+      "cacheRegion": "eu-west",
+      "cacheX": 504,
+      "cacheY": 204,
+      "cacheReplicas": 3,
+      "cacheProfile": "cache_custom@1",
+      "cacheSlotsPerReplica": 8,
+      "cacheHitRatio": 0.85,
+      "usAppProfile": "app_reference_custom@1",
+      "usAppServiceTimeMs": 12,
+      "euAppServiceTimeMs": 10,
+      "p95TargetMs": 333
+    }
+  },
+  "sourcePins": {
+    "web/src/lib/region-lab/contract.ts": {
+      "expected": "7c63ed23b8f275e5db714d18e95ecca47d9cc6547f3385a1d78b673593eeebcc",
+      "actual": "7c63ed23b8f275e5db714d18e95ecca47d9cc6547f3385a1d78b673593eeebcc",
+      "match": true
+    },
+    "web/src/lib/region-lab/layout.ts": {
+      "expected": "0af2dfe1ea36b59d0fb6041a5f045b025baa8133ef200f4c88cbe231efe787e8",
+      "actual": "0af2dfe1ea36b59d0fb6041a5f045b025baa8133ef200f4c88cbe231efe787e8",
+      "match": true
+    },
+    "web/src/lib/region-lab/editor-model.ts": {
+      "expected": "dd8e8632a41283a253a51e24fc416aea2877dd4e5ec9948ed3768588661ea75f",
+      "actual": "dd8e8632a41283a253a51e24fc416aea2877dd4e5ec9948ed3768588661ea75f",
+      "match": true
+    },
+    "web/src/components/region-lab/regional-canvas.tsx": {
+      "expected": "d8aa4d5e2310443141318c525feb4cc7ef843c0a77c8d505d79065909c4064e8",
+      "actual": "d8aa4d5e2310443141318c525feb4cc7ef843c0a77c8d505d79065909c4064e8",
+      "match": true
+    },
+    "web/src/components/region-lab/properties-panel.tsx": {
+      "expected": "3dc8368d941a94a0a78cb7ec34a717be65b7630f9fd4d7dc19114f90f5bc14ee",
+      "actual": "3dc8368d941a94a0a78cb7ec34a717be65b7630f9fd4d7dc19114f90f5bc14ee",
+      "match": true
+    },
+    "web/src/components/region-lab/region-lab.tsx": {
+      "expected": "56158025987d8b494470d8448763c3854a7f55646130e6ddf9112b59e019e615",
+      "actual": "56158025987d8b494470d8448763c3854a7f55646130e6ddf9112b59e019e615",
+      "match": true
+    },
+    "web/src/styles/region-lab.css": {
+      "expected": "86d2b5cfb883d5d2620059bf2d4b7220c349cdb8e0980c6eadc1619507227b72",
+      "actual": "86d2b5cfb883d5d2620059bf2d4b7220c349cdb8e0980c6eadc1619507227b72",
+      "match": true
+    },
+    "web/tests/region-lab-m2-editor.test.cjs": {
+      "expected": "8ae988b7d1ea756da41ad99f84e2b3135613bd962f67848d9159377b2d3e9731",
+      "actual": "8ae988b7d1ea756da41ad99f84e2b3135613bd962f67848d9159377b2d3e9731",
+      "match": true
+    },
+    "web/tests/browser/region-lab-m2-editor.spec.ts": {
+      "expected": "f684391fd2f6c5ce289fd0303b0e770a6f514dc9a97b908c6fcd09e1b71e4188",
+      "actual": "f684391fd2f6c5ce289fd0303b0e770a6f514dc9a97b908c6fcd09e1b71e4188",
+      "match": true
+    }
+  }
+}

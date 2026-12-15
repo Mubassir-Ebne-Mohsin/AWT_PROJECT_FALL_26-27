@@ -1,0 +1,94 @@
+{
+  "status": "FAILED_OR_INCOMPLETE",
+  "attemptsConsumed": 1,
+  "pinsVerified": 249,
+  "artifactHashesVerified": 37,
+  "cells": [
+    {
+      "id": "control-healthy",
+      "pass": true,
+      "closureVerified": true,
+      "rawReplay": true
+    },
+    {
+      "id": "control-stall",
+      "pass": true,
+      "closureVerified": true,
+      "rawReplay": true
+    },
+    {
+      "id": "control-crash-descendant",
+      "pass": true,
+      "closureVerified": true,
+      "rawReplay": true
+    },
+    {
+      "id": "control-no-hello",
+      "pass": true,
+      "closureVerified": true,
+      "rawReplay": true
+    },
+    {
+      "id": "control-leak-after-done",
+      "pass": true,
+      "closureVerified": true,
+      "rawReplay": true
+    },
+    {
+      "id": "control-orphan-after-intermediate-exit",
+      "pass": true,
+      "closureVerified": true,
+      "rawReplay": true
+    },
+    {
+      "id": "power-30",
+      "pass": true,
+      "closureVerified": true,
+      "rawReplay": true
+    },
+    {
+      "id": "http-2000",
+      "pass": false,
+      "closureVerified": true,
+      "rawReplay": true
+    }
+  ],
+  "unexecutedCells": 6,
+  "requests": 2000,
+  "verifiedSuccessfulResponses": 2000,
+  "earlyRequests": 44,
+  "minimumDispatchOffsetMs": -1.3765999999995984,
+  "maximumDispatchOffsetMs": 699.4454999999998,
+  "signedDispatchOffsetP99Ms": 684.3865999999998,
+  "offlineEarlyTimerProbe": [
+    {
+      "id": "q0",
+      "scheduledMs": 0,
+      "sentMs": 0,
+      "endMs": 0.1,
+      "status": 200,
+      "bodyVerified": true,
+      "outcome": "success"
+    },
+    {
+      "id": "q1",
+      "scheduledMs": 10,
+      "sentMs": 9,
+      "endMs": 9.1,
+      "status": 200,
+      "bodyVerified": true,
+      "outcome": "success"
+    },
+    {
+      "id": "q2",
+      "scheduledMs": 20,
+      "sentMs": 19,
+      "endMs": 19.1,
+      "status": 200,
+      "bodyVerified": true,
+      "outcome": "success"
+    }
+  ],
+  "acceptance": false,
+  "runtimeQualified": false
+}

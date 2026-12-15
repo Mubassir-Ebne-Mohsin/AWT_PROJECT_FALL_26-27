@@ -1,0 +1,349 @@
+{
+  "format": "stressforge-stage9-m3c-verification-v2",
+  "date": "2026-12-08",
+  "generatedAt": "2026-12-08T15:17:00.082Z",
+  "milestone": "Stage 9 M3c — Shared Retry Budgets (R1 Review Correction Applied)",
+  "status": "IN PROGRESS (awaiting Codex narrow R1 re-review)",
+  "productionCalibrated": false,
+  "scope": {
+    "implemented": [
+      "M3c shared retry budgets (backend engine, DTO, policy, worker validator with R1 population/attempt-limit bounds, results/compare/PDF, web contract/editor/UI/telemetry, tests, fault checks)"
+    ],
+    "r1ChangedFilesOnly": [
+      "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-result.ts",
+      "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/retry-budget.spec.ts"
+    ],
+    "disabledAndRejected": [
+      "M3d autoscaleControllers (EXTENSION_NOT_IMPLEMENTED)",
+      "M3e dnsFailover (EXTENSION_NOT_IMPLEMENTED)"
+    ],
+    "outOfScope": [
+      "physical measurements",
+      "live infrastructure",
+      "native compilation",
+      "deployment",
+      "commit",
+      "push",
+      "M3d",
+      "M3e"
+    ]
+  },
+  "bindingConfirmations": {
+    "ud05WarmupMeasurementDrain": "Token state carries continuously through warmup [0, warmupMs). Reported counters cover measurement-window roots [warmupMs, end). minTokensObserved initializes from carried balance at warmupMs, includes every update in [warmupMs, end), and includes exact end balance at t=end; warmup-only dips and post-end drain activity are excluded. Lazy refill applied consistently before boundary observations with zero added timer events.",
+    "approvedObsoleteTestGroupsUpdated": 6,
+    "r1WorkerBounds": "Added exact terminal-failure partition (retriesSuppressedByPolicy + (retriesRequested - retriesGranted) === pop.failedRequests), non-retryable policy lower bound (retriesSuppressedByPolicy >= DEADLINE + CIRCUIT_OPEN), and configured per-operation attempt-limit/idempotency upper bound (retriesRequested <= maxScopeRetryRequests && retriesGranted <= maxScopeRetryRequests) across global, region, and operation scopes while preserving overlapping-budget veto-only retriesSuppressedByBudget, zero-population controls, drain accounting, and disabled-budget parity."
+  },
+  "verification": {
+    "backendTypecheck": {
+      "command": "pnpm --dir nest-boilerplate/nest-boilerplate exec tsc -p tsconfig.build.json --noEmit",
+      "exitCode": 0
+    },
+    "backendEslint": {
+      "command": "pnpm --dir nest-boilerplate/nest-boilerplate exec eslint --max-warnings 0 src/modules/region-lab/engine/v2/scenario-v2.ts src/modules/region-lab/engine/v2/retry-budget.ts src/modules/region-lab/engine/v2/regional-engine-v2.ts src/modules/region-lab/region.dto.ts src/modules/region-lab/region-policy.ts src/modules/region-lab/worker/region-result.ts src/modules/region-lab/results/region-result.dto.ts src/modules/region-lab/results/region-results.service.ts",
+      "exitCode": 0,
+      "warnings": 0
+    },
+    "backendJest": {
+      "command": "pnpm --dir nest-boilerplate/nest-boilerplate exec jest --runInBand src/modules/region-lab/",
+      "exitCode": 0,
+      "suitesPassed": 10,
+      "suitesTotal": 10,
+      "testsPassed": 188,
+      "testsTotal": 188
+    },
+    "webPriorVerifiedUnchanged": {
+      "note": "Zero web files were modified in the R1 backend correction; prior verified 642/642 web tests, non-incremental tsc, and 4-file eslint pins remain byte-identical.",
+      "testsPassed": 642,
+      "testsTotal": 642
+    },
+    "stage8ProtocolVerify": {
+      "command": "node calibration/region-lab/v6-cli.mjs --verify-protocol",
+      "exitCode": 0,
+      "verified": true,
+      "protocolSha256": "1baef7141c80251dcfbb3cca6d9f6b4f877a0ccb99e4ec682d4fc5048fcfc0c0",
+      "sourceManifestSha256": "3cefca0d3a1ad49d20bb5c9260a6784105b60d2e9ffa30a959cffb119ee42183"
+    }
+  },
+  "faultChecks": {
+    "initialM3c": {
+      "timestamp": "2026-12-08T09:33:10.009Z",
+      "baselineBackendExit": 0,
+      "baselineWebExit": 0,
+      "totalFaults": 8,
+      "detectedCount": 8,
+      "allDetected": true,
+      "allRestoredByteIdentical": true,
+      "results": [
+        {
+          "id": "F1_EPSILON_BOUNDARY",
+          "description": "Drop RETRY_TOKEN_EPS tolerance so 10*0.1 IEEE-754 sum fails token check",
+          "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/retry-budget.ts",
+          "exitCode": 1,
+          "isCompileError": false,
+          "detected": true,
+          "restoredByteIdentical": true,
+          "originalSha256": "7bd769ce81bfe79428cee87ea7c745f290cada14370037b62c31b48e3cccf381"
+        },
+        {
+          "id": "F2_JITTER_PRECEDENCE",
+          "description": "Invert jitter owner precedence (global overrides operation)",
+          "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/retry-budget.ts",
+          "exitCode": 1,
+          "isCompileError": false,
+          "detected": true,
+          "restoredByteIdentical": true,
+          "originalSha256": "7bd769ce81bfe79428cee87ea7c745f290cada14370037b62c31b48e3cccf381"
+        },
+        {
+          "id": "F3_ATOMIC_DEDUCTION",
+          "description": "Leak partial token deduction on passing sibling budgets when another vetoes",
+          "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/retry-budget.ts",
+          "exitCode": 1,
+          "isCompileError": false,
+          "detected": true,
+          "restoredByteIdentical": true,
+          "originalSha256": "7bd769ce81bfe79428cee87ea7c745f290cada14370037b62c31b48e3cccf381"
+        },
+        {
+          "id": "F4_DEADLINE_BEFORE_TOKEN",
+          "description": "Skip Check 4 deadline check before token deduction",
+          "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/retry-budget.ts",
+          "exitCode": 1,
+          "isCompileError": false,
+          "detected": true,
+          "restoredByteIdentical": true,
+          "originalSha256": "7bd769ce81bfe79428cee87ea7c745f290cada14370037b62c31b48e3cccf381"
+        },
+        {
+          "id": "F5_UD05_WARMUP_DIP_LEAK",
+          "description": "Leak warmup-only min token dip into measurement-window minTokensObserved",
+          "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/retry-budget.ts",
+          "exitCode": 1,
+          "isCompileError": false,
+          "detected": true,
+          "restoredByteIdentical": true,
+          "originalSha256": "7bd769ce81bfe79428cee87ea7c745f290cada14370037b62c31b48e3cccf381"
+        },
+        {
+          "id": "F6_UD05_DRAIN_LEAK",
+          "description": "Leak post-end drain token drops into measurement-window minTokensObserved",
+          "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/retry-budget.ts",
+          "exitCode": 1,
+          "isCompileError": false,
+          "detected": true,
+          "restoredByteIdentical": true,
+          "originalSha256": "7bd769ce81bfe79428cee87ea7c745f290cada14370037b62c31b48e3cccf381"
+        },
+        {
+          "id": "F7_WORKER_POPULATION_CONSERVATION",
+          "description": "Bypass worker validateRegionResult retry-budget population conservation check",
+          "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-result.ts",
+          "exitCode": 1,
+          "isCompileError": false,
+          "detected": true,
+          "restoredByteIdentical": true,
+          "originalSha256": "cbb5db2d3b132d0942e9c17043fc1be579e97505d45c25a8f581665ddec52955"
+        },
+        {
+          "id": "F8_WEB_DUPLICATE_SCOPE_CHECK",
+          "description": "Bypass web contract RETRY_DUPLICATE_SCOPE validation",
+          "file": "web/src/lib/region-lab/contract.ts",
+          "exitCode": 1,
+          "isCompileError": false,
+          "detected": true,
+          "restoredByteIdentical": true,
+          "originalSha256": "f81d3741e8e7c8f76d2819bdb99aa7bb31d2aa2ac37817dbccba9933447468e6"
+        }
+      ]
+    },
+    "r1Correction": {
+      "timestamp": "2026-12-08T15:15:28.015Z",
+      "baselineBackendExit": 0,
+      "totalFaults": 3,
+      "detectedCount": 3,
+      "allDetected": true,
+      "allRestoredByteIdentical": true,
+      "results": [
+        {
+          "id": "F9_R1_TERMINAL_FAILURE_PARTITION_BYPASS",
+          "description": "Bypass worker terminal-failure partition (policy + requested - granted === pop.failedRequests)",
+          "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-result.ts",
+          "exitCode": 1,
+          "isCompileError": false,
+          "detected": true,
+          "restoredByteIdentical": true,
+          "originalSha256": "a88166e34105ebe6247dd4cf7cb08cc8a762244899a9a08a940f410183d10e62"
+        },
+        {
+          "id": "F10_R1_NON_RETRYABLE_POLICY_FLOOR_BYPASS",
+          "description": "Bypass worker DEADLINE + CIRCUIT_OPEN policy-suppression lower bound",
+          "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-result.ts",
+          "exitCode": 1,
+          "isCompileError": false,
+          "detected": true,
+          "restoredByteIdentical": true,
+          "originalSha256": "a88166e34105ebe6247dd4cf7cb08cc8a762244899a9a08a940f410183d10e62"
+        },
+        {
+          "id": "F11_R1_PER_OP_ATTEMPT_LIMIT_BYPASS",
+          "description": "Bypass worker configured per-operation attempt-limit & idempotency cap on retry requests/grants",
+          "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-result.ts",
+          "exitCode": 1,
+          "isCompileError": false,
+          "detected": true,
+          "restoredByteIdentical": true,
+          "originalSha256": "a88166e34105ebe6247dd4cf7cb08cc8a762244899a9a08a940f410183d10e62"
+        }
+      ]
+    },
+    "combinedTotal": 11,
+    "combinedDetected": 11,
+    "allDetected": true,
+    "allRestoredByteIdentical": true
+  },
+  "files": {
+    "created": [
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/retry-budget.ts",
+        "bytes": 11652,
+        "sha256": "7bd769ce81bfe79428cee87ea7c745f290cada14370037b62c31b48e3cccf381"
+      },
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/retry-budget.spec.ts",
+        "bytes": 56304,
+        "sha256": "2310e736f3fdcece1e6ab0327b46816984a9deb43d30018b0c51340787dae902"
+      },
+      {
+        "path": "web/tests/region-lab-m3c-retry.test.cjs",
+        "bytes": 8527,
+        "sha256": "e8e52bc07f6f7cbabf061cc7750d7a514debb6cf9de6509fa3cef87f8b6d165d"
+      }
+    ],
+    "modified": [
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/scenario-v2.ts",
+        "bytes": 50789,
+        "sha256": "e64c674abd16e20b0b090dc4dd69f397a89ce275c79ea6aa6e3884dbaf49cf31"
+      },
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/regional-engine-v2.ts",
+        "bytes": 54563,
+        "sha256": "0a909edea3acdd0ab415aac2c99be7f5098b1385b563570fb112051fb9f5590e"
+      },
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/region.dto.ts",
+        "bytes": 2347,
+        "sha256": "2a9c988252d5fb7fbbf0a0519a9b55f99eb1fcc215451579faa81021a051b400"
+      },
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/region-policy.ts",
+        "bytes": 10102,
+        "sha256": "4f7710d85fd5c241c8015518c260458192bce884a041fb5ca6559920bcdfd76c"
+      },
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-result.ts",
+        "bytes": 33265,
+        "sha256": "a88166e34105ebe6247dd4cf7cb08cc8a762244899a9a08a940f410183d10e62"
+      },
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/results/region-result.dto.ts",
+        "bytes": 2928,
+        "sha256": "03616ab4df13e34baa30bd0390adb681942f875db8d67d8fb618d96d718fbf1b"
+      },
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/results/region-results.service.ts",
+        "bytes": 19900,
+        "sha256": "eb9c9060784e155c944cebb6e984425fa01d88d2614fc82d984edacc08f360b8"
+      },
+      {
+        "path": "web/src/lib/region-lab/contract.ts",
+        "bytes": 58654,
+        "sha256": "f81d3741e8e7c8f76d2819bdb99aa7bb31d2aa2ac37817dbccba9933447468e6"
+      },
+      {
+        "path": "web/src/lib/region-lab/editor-model.ts",
+        "bytes": 79042,
+        "sha256": "736abb022552ed3ddde896f71ad07796323b8706e3a538f7675d259aa4a7bef5"
+      },
+      {
+        "path": "web/src/components/region-lab/regional-canvas.tsx",
+        "bytes": 39282,
+        "sha256": "704ad8e094409dca5c4a8491216c895abebc1203c8f1dbc5fc5b90313bc3a284"
+      },
+      {
+        "path": "web/src/components/region-lab/region-lab.tsx",
+        "bytes": 83499,
+        "sha256": "57f1c5e6f9cbf5ac4dc7c02ac4be13827430471549234902f90af51b64dfbf00"
+      },
+      {
+        "path": "web/src/styles/region-lab.css",
+        "bytes": 20436,
+        "sha256": "4be825facc5432c7af72b9c5910ef1ab61b6d3aa6c0bf3de510266dcf5e2e233"
+      }
+    ],
+    "approvedObsoleteTestUpdates": [
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/connection-pool.spec.ts",
+        "bytes": 49650,
+        "sha256": "34b6c4020b9cf5798bb82770cdf54f00886846f2b243e79441202323786f82e6"
+      },
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/circuit-breaker.spec.ts",
+        "bytes": 70098,
+        "sha256": "f93f9e06b64bee9f60b212488243b604bf2cf8adeb577364ce21e5a5b222a8a8"
+      },
+      {
+        "path": "web/tests/region-lab-m2-editor.test.cjs",
+        "bytes": 56612,
+        "sha256": "0f0e79e106e124819ac062107f90bcc36ee6ad3467a6135bdc52b5295344e160"
+      },
+      {
+        "path": "web/tests/browser/region-lab-m2-editor.spec.ts",
+        "bytes": 30465,
+        "sha256": "6a5c87f6cd66f73b60714ee4c902d68b312c06edca27d0ef2686ba1964dff914"
+      },
+      {
+        "path": "web/tests/region-lab-m3a-pool.test.cjs",
+        "bytes": 20532,
+        "sha256": "62873f1620a162efa99a68e5ee451180ece6da35440d6ea266c63c1a8fe6e79e"
+      },
+      {
+        "path": "web/tests/region-lab-m3b-breaker.test.cjs",
+        "bytes": 14624,
+        "sha256": "f7afcf4a3e55c3983b5e37ff560009950d17824597f4d98579d00af5bf403753"
+      }
+    ],
+    "preservedPins": [
+      {
+        "path": "nest-boilerplate/nest-boilerplate/dist/modules/region-lab/engine/regional-engine.js",
+        "bytes": 11227,
+        "sha256": "ef637eddbef20e20cace9ff30a822f2e11cefc30dfe92b9c92cf9a138941e98e"
+      },
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/regional-engine.ts",
+        "bytes": 11403,
+        "sha256": "405f78f69c463b5c344aac0972e5b7c7e204a77ddbe6a48a3f2a9a9170d8590d"
+      },
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/connection-pool.ts",
+        "bytes": 18760,
+        "sha256": "2023fdf29a9e34d3d2066cddf9557ff3359e8192764cfab6a5bf20b7556e0b09"
+      },
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/circuit-breaker.ts",
+        "bytes": 11480,
+        "sha256": "b24aaf60cca0d00416e3c88d6119c2fd695bc2623a2a27e73583e0e3d07cc5a4"
+      },
+      {
+        "path": "docs/REGION-LAB-STAGE9-M2-CONTRACTS-V2-2026-12-07.md",
+        "bytes": 70950,
+        "sha256": "01863bd82a5d0d0e670b1d8343abbda896f1e2c08b03ca5a28936f9f5324eee9"
+      },
+      {
+        "path": "docs/REGION-LAB-STAGE9-M2-R4-CORRECTION-V3-2026-12-07.md",
+        "bytes": 6492,
+        "sha256": "ebbb50c5147cf8b3d5e3bb607fe2d0c39b685e26f1d19fe47f4d6c284b8c3192"
+      }
+    ]
+  }
+}

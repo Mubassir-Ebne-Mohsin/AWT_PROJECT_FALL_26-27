@@ -1,0 +1,1032 @@
+{
+  "format": "stressforge-stage9-remaining-execution-register-v1",
+  "date": "2026-12-13",
+  "timezone": "Asia/Dhaka",
+  "repository": "C:/ADVANCED WEB TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE",
+  "planDocument": "docs/REGION-LAB-STAGE9-REMAINING-EXECUTION-PLAN-2026-12-13.md",
+  "authorityState": {
+    "planStatus": "FROZEN_PLANNING_BASELINE_NOT_EXECUTABLE",
+    "planFrozenForReview": true,
+    "executionAuthorized": false,
+    "physicalExecutionAuthorized": false,
+    "receiptActivated": false,
+    "stage8Complete": true,
+    "stage9Complete": false,
+    "productionCalibrated": false,
+    "activeMilestone": "S9-M4",
+    "fixedMilestoneIds": [
+      "S9-M1",
+      "S9-M2",
+      "S9-M3",
+      "S9-M4",
+      "S9-M5",
+      "S9-M6",
+      "S9-M7"
+    ],
+    "milestoneStatuses": {
+      "S9-M1": "COMPLETE (source-only readiness audit and V2 fixed scope)",
+      "S9-M2": "COMPLETE (declared contracts and visual editor scope)",
+      "S9-M3": "COMPLETE (M3a-M3e development/source/offline scope)",
+      "S9-M4": "ACTIVE (V20 runtime/load prerequisite qualified; controlled-extension acceptance and real-backend workflows pending)",
+      "S9-M5": "PARTIAL (mocked-API functional controls verified; measured canvas performance and full accessibility/state acceptance pending)",
+      "S9-M6": "PENDING (real auth/isolation/abuse, durability/recovery, and release-target per-job OS containment pending)",
+      "S9-M7": "PENDING (release manifest/CI/builds, operational readiness, isolated whole-stack HTTPS rehearsal, and final release decision pending)"
+    }
+  },
+  "verifiedBaseline": {
+    "stage8": {
+      "campaignId": "stage8-v6-20261206",
+      "status": "COMPLETE",
+      "productionCalibrated": false,
+      "protocolId": "region-lab-controlled-fixtures-v6-m4-calibrated",
+      "protocolSha256": "1baef7141c80251dcfbb3cca6d9f6b4f877a0ccb99e4ec682d4fc5048fcfc0c0",
+      "sourceManifestSha256": "3cefca0d3a1ad49d20bb5c9260a6784105b60d2e9ffa30a959cffb119ee42183",
+      "sourceCount": 17,
+      "doNotRepeat": true
+    },
+    "v20RuntimeLoadQualification": {
+      "runId": "s9-m4-workload-v20-20261213-screen1",
+      "packetPath": "docs/audit/s9-m4-workload-v20-20261213/runtime-qualification.proposed.json",
+      "packetSha256": "50643b7d7995e9fcf9b2d38360a94537dd61c7deb996bd3502b05d9350f651fb",
+      "resultVerificationPath": "docs/audit/s9-m4-v20-screen1-result-20261213/result-verification.json",
+      "resultReportPath": "docs/REGION-LAB-STAGE9-M4-V20-SCREEN1-RESULT-2026-12-13.md",
+      "status": "RUNTIME_LOAD_QUALIFIED",
+      "runtimeQualified": true,
+      "acceptance": false,
+      "productionCalibrated": false,
+      "attemptConsumed": true,
+      "attempts": 1,
+      "manualInvocations": 1,
+      "doNotRepeat": true,
+      "cellsPassed": 14,
+      "cellsRequired": 14,
+      "overheadPairsPassed": 3,
+      "minimumAvailableMiB": 2489.16796875,
+      "minimumRamMarginMiB": 441.16796875,
+      "minimumLogicalCpus": 12,
+      "powerSamples": 194,
+      "allPowerOnline": true,
+      "maximumPowerHelperMs": 48.11579999999992,
+      "maximumRequiredResourceGapMs": 518.1131000000023,
+      "maximumRequiredPowerGapMs": 1013.8162000000011,
+      "maximumHttpTimerP99Ms": 0.21309999999994034,
+      "maximumHttpTimerMaxMs": 3.3387000000002445,
+      "hostDurationMs": 170101.0976,
+      "nativeClosuresVerified": 14,
+      "manifestHashesVerified": 62,
+      "monitoringWritesVerified": 46,
+      "packetPinsVerified": 401,
+      "establishes": "Feasibility and integrity of the V20 bounded-streaming runtime, V19 async monitoring, Windows Job Object containment, and observer overhead on this 8 GiB laptop under the unchanged 2048 MiB RAM gate.",
+      "doesNotEstablish": [
+        "Controlled-extension numerical accuracy for M3a-M3e",
+        "Production calibration (productionCalibrated remains false)",
+        "Real-backend Region Lab persistence/workflow acceptance",
+        "M5 measured canvas performance or full accessibility",
+        "M6 release-target per-job OS worker containment",
+        "M7 production builds, isolated HTTPS rehearsal, or Stage 9 completion"
+      ]
+    },
+    "preservedHistoricalRunsDoNotReuse": [
+      "stage8-v6-20261206 (accepted frozen Stage 8 calibration — do not rerun or modify)",
+      "s9-m4-workload-v20-20261213-screen1 (consumed passing M4 runtime/load qualification — do not rerun or replace)",
+      "V10-V19 consumed/failed M4 runtime screens (preserved as historical failure evidence)",
+      "Host baseline V1/V2, memory attribution, and memory diagnostic 1/2 runs (preserved diagnostic evidence)",
+      "stressforge-h2-qa-1795754694687 / docs/audit/h2-2026-11-27/integration.json (RAM-blocked failed H2 rehearsal — preserved, not a pass)"
+    ]
+  },
+  "hostConstraintsAndSafetyLimits": {
+    "targetHardware": "Owner Windows x64 laptop, 8 GiB physical RAM (7,916 MiB reported), 12 logical CPUs, AC power required",
+    "laptopRamGiB": 8,
+    "minimumAvailableRamMiB": 2048,
+    "minimumLogicalCpus": 4,
+    "acPowerRequired": true,
+    "workerJobCommitBytes": 268435456,
+    "workerJobProcessLimit": 32,
+    "workerWallBudgetMs": 45000,
+    "scenarioInputMaxBytes": 92160,
+    "simulationMaxEvents": 2000000,
+    "simulationMaxResultBytes": 2097152,
+    "generatorLagP99MaxMs": 5,
+    "generatorLagMaxMs": 50,
+    "overheadSignedP99DeltaMaxMs": 2,
+    "overheadSignedResponseP50DeltaMaxMs": 1,
+    "resourceGapMaxMs": 1000,
+    "powerGapMaxMs": 2000,
+    "powerHelperMaxMs": 1000,
+    "noAutomaticRetry": true,
+    "noPartialResume": true,
+    "noBestRunSelection": true,
+    "noCampaignSplicing": true,
+    "preserveFailedEvidence": true,
+    "noCloudOrHardwareUpgradeAssumed": true,
+    "noSecuritySoftwareDisabled": true,
+    "forbiddenOwnerPorts": [3000, 5001],
+    "forbiddenOwnerResourcePatterns": [
+      "stressforge-dev-*",
+      "sf-qa-p1-*",
+      "owner .env values"
+    ]
+  },
+  "pinnedBaselineDocuments": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 4398,
+      "sha256": "28974830bd51a9ed8661076ffb430144c2acdc8a9ca919e68bba63c6138660f7"
+    },
+    {
+      "path": "docs/REGION-LAB-STAGE9-SCOPE.md",
+      "bytes": 21903,
+      "sha256": "053a37efbb547e4d9ddcbae479f61e711e1d75ad17f859073f0f37542bb8ce74"
+    },
+    {
+      "path": "docs/REGION-LAB-STAGE9-READINESS-2026-12-07.md",
+      "bytes": 10337,
+      "sha256": "2d6b40b5cedd8657a074dbba722cbb8fc136afe3d6a5b3f4948e66d4736b0386"
+    },
+    {
+      "path": "docs/REGION-LAB-STAGE9-EXTENSIONS-V2.md",
+      "bytes": 16038,
+      "sha256": "a17633266d91230ecee3b502633fe63364cae9537a913dfac2069fce32eea041"
+    },
+    {
+      "path": "docs/REGION-LAB-STAGE9-M4-RUNTIME-LOAD-PLAN-2026-12-13.md",
+      "bytes": 14217,
+      "sha256": "d647e3b7ba0b7139dc8b0f2204c567deb16ab02510dbab72017ec06ee4c188cd"
+    },
+    {
+      "path": "docs/REGION-LAB-STAGE9-M4-V20-SCREEN1-RESULT-2026-12-13.md",
+      "bytes": 5256,
+      "sha256": "13f644741ad0760859c203fba66e38e2376357f09af42b5c3ea6f970e35d3350"
+    },
+    {
+      "path": "docs/audit/s9-m4-v20-screen1-result-20261213/result-verification.json",
+      "bytes": 11573,
+      "sha256": "97df05cf1c10b56a876d6691794734de1f4fdbee53ca018496f46ae95d42b04b"
+    },
+    {
+      "path": "docs/audit/s9-m4-workload-v20-20261213/runtime-qualification.proposed.json",
+      "bytes": 198942,
+      "sha256": "50643b7d7995e9fcf9b2d38360a94537dd61c7deb996bd3502b05d9350f651fb"
+    },
+    {
+      "path": "docs/REGION-LAB-STAGE9-M4-M5-CHECKPOINT-2026-12-09.md",
+      "bytes": 4071,
+      "sha256": "515daa6f6faf25fe54f3e02aa337ef0b8464bc455737f809560958396ce95edb"
+    },
+    {
+      "path": "docs/HOSTING-HARDENING-PLAN.md",
+      "bytes": 9764,
+      "sha256": "24c9a46d58b94db3d7bc3116df9a06b418aa7dac6df04863558be0f4b2da7377"
+    },
+    {
+      "path": "deploy/compose.yml",
+      "bytes": 5891,
+      "sha256": "1350abcc7339f40a574aa1f544ed923ab0b0ed57baf78f26e09f0c5f865ada3c"
+    },
+    {
+      "path": "deploy/verify-hosting.cjs",
+      "bytes": 20607,
+      "sha256": "3dee92a89ff78b95af64695510a3f860577fa9396c386d77a70ce1bd52f03929"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-executor.ts",
+      "bytes": 5001,
+      "sha256": "2a674247ac15e02866eab844ed4cc8d5be768cea6b0274f402511502c970f2b4"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/health/health.controller.ts",
+      "bytes": 1980,
+      "sha256": "ed19f477992b5cd65c33a271550b113677517c98b3ade3a39c02eae286c3545e"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/test/region-lab.e2e-spec.ts",
+      "bytes": 43972,
+      "sha256": "515195f0cb353e8f69796c991d60e121caff4a5772e58c10ca7da4eed5e1ff60"
+    },
+    {
+      "path": "calibration/region-lab/stage9-qualification/exact-family-mapping-v3.mjs",
+      "bytes": 7868,
+      "sha256": "24195fb0445fa88ab8620c101d64d4a90e87a6e87983eaf267516cda1b67e4ca"
+    },
+    {
+      "path": "calibration/region-lab/stage9-qualification/lifecycle-projection-v3.mjs",
+      "bytes": 10353,
+      "sha256": "4b3eec1130c8e23a71a292cbfb354b1fa2ceb8975ed5fff4fe0c07757019c11f"
+    },
+    {
+      "path": "docs/audit/h2-2026-11-27/integration.json",
+      "bytes": 226,
+      "sha256": "d76bd385c9a9b7e20972d95a5bcf9cada6dffc3c4de1767dc3e7b05d9f3f26fc"
+    }
+  ],
+  "remainingGates": [
+    {
+      "gateId": "M4-G1",
+      "milestone": "S9-M4",
+      "title": "Controlled-extension numerical acceptance (all 7 declared families)",
+      "existingEvidence": [
+        "V20 runtime/load qualification passed (s9-m4-workload-v20-20261213-screen1, 14/14 cells, 3/3 overhead pairs, 2489.17 MiB min RAM).",
+        "Offline exact-family-mapping-v3.mjs, lifecycle-projection-v3.mjs, reference-workload.mjs, and analysis.mjs verified ideal-clock root counts and p50 across 7 families (137+ offline tests)."
+      ],
+      "existingLimitations": [
+        "V20 screen1 retains acceptance:false and productionCalibrated:false; it verified runtime/load transport only, not extension numerical agreement.",
+        "10s diagnostic fixtures reached >=1,000 successes on only 2 of 7 families (pool-healthy, autoscale-ramp); other 5 families had <1,000 successes (inconclusive for p95).",
+        "No frozen controlled-extension acceptance protocol, physical reference runner integration into V20, or physical extension campaign exists yet."
+      ],
+      "remainingPreparation": [
+        "Freeze exact 7-family acceptance protocol (durations/loads/seeds/repetitions/zero-fitting vs disjoint fit-heldout decision OD-01, prospective metric/sample rules, and lifecycle telemetry tolerances).",
+        "Wire exact 7-family controlled physical reference fixtures + lifecycle-projection-v3.mjs comparator onto the qualified V20 bounded-integrity / V19 async-monitoring runtime.",
+        "Assemble inactive execution packet, offline fault tests, and exact package review prior to requesting separate physical owner authorization."
+      ],
+      "requiredEnvironment": "Quiet standalone Windows x64 laptop (AC online, >=2048 MiB free RAM, >=4 CPUs, Codex/browser/Docker closed), pinned Node v24.14.1, Windows Job Object native broker.",
+      "executionModes": ["offline", "physical", "ownerAction"],
+      "governingContractCriteria": "REGION-LAB-STAGE9-SCOPE.md S9-M4 & REGION-LAB-STAGE9-EXTENSIONS-V2.md §9: predeclared 7-family matrix, independent physical reference (no production policy imports), raw scheduled/sent/terminal + lifecycle evidence, >=1,000 successful measurement roots per required percentile (or prospectively declared low-success metric suite), zero averaged failures/inconclusives, explicit assumption/scope bounds.",
+      "completionArtifact": "docs/REGION-LAB-STAGE9-M4-CONTROLLED-ACCEPTANCE-RESULT-<date>.md + docs/audit/s9-m4-controlled-acceptance-<date>/result-verification.json",
+      "assignedInvocationIds": ["INV-01"],
+      "assignedOfflineIds": ["OFF-01"],
+      "assignedManualIds": []
+    },
+    {
+      "gateId": "M4-G2",
+      "milestone": "S9-M4",
+      "title": "Real isolated-backend V2 user workflows, topology-result linkage, comparisons & exports",
+      "existingEvidence": [
+        "M2 live browser workflow verified V1 persistence against isolated PG17 (2026-12-08).",
+        "M4/M5 browser checkpoint verified 5/5 mocked-API UI journeys (DNS pending/apply, 409 conflict, leave protection, panel controls).",
+        "Backend V2 unit/service tests (207 tests) and Stage 7 V1 E2E (35 tests in region-lab.e2e-spec.ts) exist on disk."
+      ],
+      "existingLimitations": [
+        "M4/M5 browser checkpoint used mocked API/auth, not real PostgreSQL/NestJS/worker persistence.",
+        "region-lab.e2e-spec.ts has not been extended for all 5 V2 extensions (pools/breakers/retries/autoscaling/DNS), policyExperimentDelta comparisons, V2 JSON/PDF export round-trips, or rerun on the current tree.",
+        "Readable canvas topology-to-result linkage for selected region/component/bottleneck needs verification/completion."
+      ],
+      "remainingPreparation": [
+        "Verify and complete UI topology-to-result highlight linkage (marking derived visuals distinct from recorded telemetry).",
+        "Extend region-lab.e2e-spec.ts with full V2 create/edit/save/reopen/revision/duplicate/delete/run/cancel/compare/JSON+PDF export and V1 old-save compatibility suites."
+      ],
+      "requiredEnvironment": "Isolated disposable PostgreSQL + Redis + compiled NestJS API + real Region Lab compute worker (loopback test ports, zero owner DB/ports).",
+      "executionModes": ["offline", "physical"],
+      "governingContractCriteria": "REGION-LAB-STAGE9-SCOPE.md S9-M4: visual V2 authoring without raw JSON, immutable revisions, request-id run/cancel replay, all 5 extension results frozen in run/comparison/JSON/PDF, V1 compatibility, honest uncalibrated provenance.",
+      "completionArtifact": "docs/audit/s9-m6-backend-security-containment-<date>/m4-workflow-e2e.json + docs/audit/s9-m7-rehearsal-<date>/rehearsal-verification.json",
+      "assignedInvocationIds": ["INV-03", "INV-05"],
+      "assignedOfflineIds": ["OFF-02", "OFF-03"],
+      "assignedManualIds": []
+    },
+    {
+      "gateId": "M5-G1",
+      "milestone": "S9-M5",
+      "title": "Measured canvas interaction performance on declared hardware",
+      "existingEvidence": [
+        "Frame-coalesced pointer drag/pan, final-point flush, cancel cleanup, one-undo-per-drag, and collapsible/resizable panels verified functionally in region-lab-m5-frame.test.cjs and mocked Chrome (2026-12-09)."
+      ],
+      "existingLimitations": [
+        "Zero measured frame-time or input-latency numbers exist on a quiet host; prior M4/M5 run had 673-852 MiB free RAM and explicitly prohibited inferring 60 fps.",
+        "Representative and max-supported (36-node/120-edge) performance fixtures and objective pass thresholds are not yet preregistered."
+      ],
+      "remainingPreparation": [
+        "Preregister valid representative and 36-node/120-edge regional graph fixtures, declared hardware/viewport, frame/input-latency telemetry protocol, and objective pass thresholds before measuring.",
+        "Build standalone M5 performance harness (verifying zero simulation runs during drag/pan and quiet-host >=2048 MiB RAM preflight)."
+      ],
+      "requiredEnvironment": "Quiet standalone Windows x64 laptop (AC online, >=2048 MiB free RAM, no Docker/DB/Codex), isolated Next.js server + installed Chrome (1 worker, 0 retries).",
+      "executionModes": ["offline", "browser", "physical", "ownerAction"],
+      "governingContractCriteria": "REGION-LAB-STAGE9-SCOPE.md S9-M5: preregistered representative + 36-node/120-edge fixtures, declared hardware/viewport/thresholds before collection, batched rAF drag/pan with zero simulator runs during drag, non-stalling property edits/polling/results; no universal 60 fps promise.",
+      "completionArtifact": "docs/REGION-LAB-STAGE9-M5-ACCEPTANCE-<date>.md + docs/audit/s9-m5-perf-a11y-<date>/perf-verification.json",
+      "assignedInvocationIds": ["INV-02"],
+      "assignedOfflineIds": ["OFF-02"],
+      "assignedManualIds": []
+    },
+    {
+      "gateId": "M5-G2",
+      "milestone": "S9-M5",
+      "title": "Complete accessibility, responsive themes, keyboard/touch, Back/Forward traversal & UI states",
+      "existingEvidence": [
+        "5/5 mocked-API Chrome journeys verified desktop dark, tablet dark, mobile light, reduced-motion flag, keyboard Fit, panel collapse/resize, and touch add/connect."
+      ],
+      "existingLimitations": [
+        "Screenshot inspection alone does not establish WCAG contrast, screen-reader live-region announcements, complete focus order/traps, or all error states.",
+        "Real browser Back/Forward history traversal was unit-tested on Navigation API only, not verified in live Chrome.",
+        "Empty, loading, offline, forbidden, failed, cancelled, and stale-revision UI states lack consolidated automated browser audit."
+      ],
+      "remainingPreparation": [
+        "Implement any remaining ARIA live announcements, contrast fixes, keyboard delete/connect/move equivalents, and complete error-state fixtures.",
+        "Extend Playwright suite for contrast/a11y checks, keyboard-only full workflow, real Back/Forward traversal, and all required UI states across desktop/tablet/mobile and light/dark themes."
+      ],
+      "requiredEnvironment": "Isolated Next.js server + installed Chrome (1 worker, 0 retries) plus brief owner screen-reader spot-check (NVDA/Narrator).",
+      "executionModes": ["offline", "browser", "ownerAction"],
+      "governingContractCriteria": "REGION-LAB-STAGE9-SCOPE.md S9-M5: desktop/tablet/mobile light/dark zero page overflow, keyboard/touch parity, named controls/focus order/visible focus/recoverable dialogs, live status/error announcements, contrast/reduced-motion/no color-only verdicts, complete state coverage.",
+      "completionArtifact": "docs/REGION-LAB-STAGE9-M5-ACCEPTANCE-<date>.md + docs/audit/s9-m5-perf-a11y-<date>/a11y-verification.json",
+      "assignedInvocationIds": ["INV-02"],
+      "assignedOfflineIds": ["OFF-02"],
+      "assignedManualIds": ["MAN-01"]
+    },
+    {
+      "gateId": "M6-G1",
+      "milestone": "S9-M6",
+      "title": "Auth, owner isolation across all roles, CSRF/CORS, strict V1/V2 bounds, throttling & adversarial V2 admission",
+      "existingEvidence": [
+        "Stage 7 region-lab.e2e-spec.ts contains V1 bearer guard, hostile-origin, Admin/other 404 isolation, suspension, and secret-free child checks.",
+        "M3a-M3e unit tests check individual schema/admission bounds offline."
+      ],
+      "existingLimitations": [
+        "Stage 7 E2E is historical evidence not rerun on the current V2 tree.",
+        "Missing fresh E2E + deliberate-fault coverage for all 5 roles (User/Admin/Instructor/Support/Reviewer) on V2 private routes, throttling under V2, and adversarial V2 admission (autoscaling oscillation, DNS cohort growth, connection churn, breaker probes, retry amplification)."
+      ],
+      "remainingPreparation": [
+        "Expand region-lab.e2e-spec.ts with V2 multi-role owner A/B 404 isolation, logout/suspension invalidation, CSRF/CORS, throttling, secret non-propagation, and adversarial V2 admission rejection tests + deliberate security fault proofs."
+      ],
+      "requiredEnvironment": "Isolated disposable PostgreSQL + Redis + compiled NestJS API/worker.",
+      "executionModes": ["offline", "physical"],
+      "governingContractCriteria": "REGION-LAB-STAGE9-SCOPE.md S9-M6: guest denial, owner A/B isolation with zero implicit elevated-role private access, suspension/logout invalidation, strict bodies/provenance/CSRF/CORS/throttling, zero secret leakage, adversarial V2 admission rejection, deliberate-fault evidence.",
+      "completionArtifact": "docs/REGION-LAB-STAGE9-M6-ACCEPTANCE-<date>.md + docs/audit/s9-m6-backend-security-containment-<date>/security-e2e.json",
+      "assignedInvocationIds": ["INV-03"],
+      "assignedOfflineIds": ["OFF-03"],
+      "assignedManualIds": []
+    },
+    {
+      "gateId": "M6-G2",
+      "milestone": "S9-M6",
+      "title": "PostgreSQL slot leasing, idempotency, cancel/complete races, DB outage, crashes & restart recovery",
+      "existingEvidence": [
+        "Stage 7 region-lab.e2e-spec.ts contains V1 tests for single-dispatcher lease claim, stale token refusal, atomic cancel/complete winner, expired lease reconciliation without silent retry, owner deletion/suspension fencing, and graceful API shutdown interruption."
+      ],
+      "existingLimitations": [
+        "Not rerun on the current V2 worker/result pipeline.",
+        "DB outage mid-dispatch and V2 worker abnormal crash/restart recovery need fresh real-PostgreSQL execution evidence."
+      ],
+      "remainingPreparation": [
+        "Extend E2E durability suite for V2 runs under DB outage, API/worker restart, cancel-vs-complete races, stale publisher fencing, and request-id tombstone preservation."
+      ],
+      "requiredEnvironment": "Isolated disposable PostgreSQL + Redis + compiled NestJS API/worker.",
+      "executionModes": ["offline", "physical"],
+      "governingContractCriteria": "REGION-LAB-STAGE9-SCOPE.md S9-M6: PostgreSQL queue/slot leasing, duplicate/concurrent submissions, cancel/complete races, DB outages, API/worker restart, stale publisher and owner delete/suspend fencing, preserved request-id tombstones, explicit interruption semantics.",
+      "completionArtifact": "docs/REGION-LAB-STAGE9-M6-ACCEPTANCE-<date>.md + docs/audit/s9-m6-backend-security-containment-<date>/durability-e2e.json",
+      "assignedInvocationIds": ["INV-03"],
+      "assignedOfflineIds": ["OFF-03"],
+      "assignedManualIds": []
+    },
+    {
+      "gateId": "M6-G3",
+      "milestone": "S9-M6",
+      "title": "Per-job OS-enforced memory/process/deadline containment & verified cleanup on release target (closes A05)",
+      "existingEvidence": [
+        "RegionExecutor uses separate Node child, stripped env, --max-old-space-size=160, cooperative heartbeat RSS check (256 MiB), and 45s parent watchdog.",
+        "M4 V20 proved Windows Job Object containment for the standalone measurement harness (not yet wired into production RegionExecutor)."
+      ],
+      "existingLimitations": [
+        "Finding A05 remains OPEN: RegionExecutor currently relies on V8 flags + cooperative heartbeat RSS inside a 768 MiB whole-API Linux container, which REGION-LAB-STAGE9-SCOPE.md explicitly declares insufficient to close M6.",
+        "Exact Linux release-target OS containment mechanism requires architectural decision OD-02 before implementation."
+      ],
+      "remainingPreparation": [
+        "Resolve OD-02 (Linux per-job cgroup v2 / isolated worker container vs hybrid) and implement true OS-enforced <=256 MiB memory, <=32 process, <=45s deadline, kill-on-close containment in RegionExecutor.",
+        "Add adversarial hang, allocation pressure (native Buffer/RSS outside V8 heap), abnormal exit, and parent termination tests proving single-slot capacity cannot be reused while a prior worker remains alive and API stays responsive + deliberate fault proofs."
+      ],
+      "requiredEnvironment": "Isolated release-target Linux container runtime (Docker) with disposable PostgreSQL/Redis (zero owner containers/ports).",
+      "executionModes": ["offline", "physical", "ownerAction"],
+      "governingContractCriteria": "REGION-LAB-STAGE9-SCOPE.md S9-M6 & A05: per-job OS-enforced memory/process containment and kill/deadline/cleanup proof on release target (whole-API cap or V8 flag alone insufficient), capacity never reused while prior worker lives, API stays responsive, deliberate-fault evidence.",
+      "completionArtifact": "docs/REGION-LAB-STAGE9-M6-ACCEPTANCE-<date>.md + docs/audit/s9-m6-backend-security-containment-<date>/os-containment.json",
+      "assignedInvocationIds": ["INV-03"],
+      "assignedOfflineIds": ["OFF-03"],
+      "assignedManualIds": []
+    },
+    {
+      "gateId": "M7-G1",
+      "milestone": "S9-M7",
+      "title": "Clean release manifest, root CI workflows, serial production builds & core product regression (closes A08)",
+      "existingEvidence": [
+        "deploy/compose.yml, Dockerfiles, deploy/environment.test.cjs, and deploy/validate-environment.cjs exist.",
+        "Historical H1/H2 build logs exist from 2026-11-27 on an older tree."
+      ],
+      "existingLimitations": [
+        "Working tree has extensive uncommitted Stage 9 work; no clean/selectively committed release manifest or current immutable image digests exist.",
+        "Finding A08 remains OPEN: no root .github/workflows CI configuration exists.",
+        "Production web/API/verification/proxy images have not been rebuilt on the final Stage 9 tree; ordinary Designs/auth/core navigation regressions must pass on final tree without overwriting frozen host dist."
+      ],
+      "remainingPreparation": [
+        "Add reproducible root .github/workflows CI checks (builds, types, zero-warning lint, contract parity, relevant numerical/storage/security tests).",
+        "After M4-M6 pass and owner authorizes selective commit/manifest freeze, assemble release manifest pinning sources, contracts, migrations, and build immutable images serially in INV-04."
+      ],
+      "requiredEnvironment": "Standalone Docker build host (serial image builds only, zero concurrent rehearsal, protecting frozen host dist/).",
+      "executionModes": ["offline", "physical", "ownerAction"],
+      "governingContractCriteria": "REGION-LAB-STAGE9-SCOPE.md S9-M7 & A08: clean/selectively committed release manifest with source/engine/contract/migration/image digest pins, reproducible CI/local checks, production web/API builds, types/lint/contracts, ordinary Designs/auth/navigation regression.",
+      "completionArtifact": "docs/REGION-LAB-STAGE9-RELEASE-MANIFEST-<date>.md + docs/audit/s9-m7-build-<date>/image-manifest.json",
+      "assignedInvocationIds": ["INV-04"],
+      "assignedOfflineIds": ["OFF-04"],
+      "assignedManualIds": []
+    },
+    {
+      "gateId": "M7-G2",
+      "milestone": "S9-M7",
+      "title": "Operational health/readiness signals, populated prior-schema migration, least-privilege roles & runbooks",
+      "existingEvidence": [
+        "HealthController (/v1/health) currently checks PostgreSQL SELECT 1 and Redis PING.",
+        "deploy/postgres-init.sh sets sf_migrator and sf_app roles; deploy/README.md documents basic compose deployment."
+      ],
+      "existingLimitations": [
+        "Health endpoint does not yet surface Region Lab migration readiness, dispatcher/worker progress, queue saturation, failures, or backup freshness.",
+        "Populated prior-schema migration upgrade and rollback refusal need fresh verification on the final Stage 9 schema.",
+        "Operational runbooks (restart, incident, capacity, encrypted backup retention, restore, rollback) need final Stage 9 updates."
+      ],
+      "remainingPreparation": [
+        "Add safe, non-sensitive operational readiness/health signals for migration status, dispatcher/worker liveness, queue saturation, failures, and backup freshness.",
+        "Write/update Stage 9 operational runbooks and add populated prior-schema migration + rollback-refusal verification to the M7 rehearsal harness."
+      ],
+      "requiredEnvironment": "Isolated Docker Compose stack in INV-05 (disposable PostgreSQL/Redis/API).",
+      "executionModes": ["offline", "physical"],
+      "governingContractCriteria": "REGION-LAB-STAGE9-SCOPE.md S9-M7: health/readiness covers dependencies, migration readiness, dispatcher/worker progress, queue saturation, failures and backup freshness without leaking private scenarios; populated prior-schema migration, least-privilege roles, safe rollback/refusal, documented runbooks.",
+      "completionArtifact": "docs/REGION-LAB-STAGE9-OPERATIONS-RUNBOOK-<date>.md + docs/audit/s9-m7-rehearsal-<date>/rehearsal-verification.json",
+      "assignedInvocationIds": ["INV-05"],
+      "assignedOfflineIds": ["OFF-04"],
+      "assignedManualIds": []
+    },
+    {
+      "gateId": "M7-G3",
+      "milestone": "S9-M7",
+      "title": "Isolated whole-stack HTTPS production rehearsal, real-auth Region Lab V2 browser journey & populated backup/restore (closes A07)",
+      "existingEvidence": [
+        "deploy/verify-hosting.cjs exists for H2 Designs smoke, HTTPS local CA, CSRF, suspend/restore, Redis restart, and Designs backup/restore."
+      ],
+      "existingLimitations": [
+        "Finding A07 remains OPEN: historical docs/audit/h2-2026-11-27/integration.json FAILED RAM preflight with checks:[] and no resources created.",
+        "deploy/verify-hosting.cjs does not yet exercise Region Lab V2 create/save/run/compare/export via real HTTPS Chrome authentication or verify populated Region Lab backup/restore/rollback."
+      ],
+      "remainingPreparation": [
+        "Extend deploy/verify-hosting.cjs (or additive deploy/verify-stage9-rehearsal.cjs) to run real-auth Chrome Region Lab V2 create/save/run/compare/export + ordinary Designs regression + Redis/API restart + populated Region Lab pg_dump/pg_restore + migration rollback/reapply + strict isolated project teardown."
+      ],
+      "requiredEnvironment": "Quiet standalone Windows x64 laptop (>=2048 MiB free RAM after RAM reclaim from INV-04, AC online), Docker Desktop Linux engine, unique stressforge-s9-m7-* Compose project & loopback ports (5552/6392/5014/15443/15080/5553), installed Chrome.",
+      "executionModes": ["offline", "browser", "physical", "ownerAction"],
+      "governingContractCriteria": "REGION-LAB-STAGE9-SCOPE.md S9-M7 & A07: isolated HTTPS web/API/PG/Redis rehearsal creating/saving/running/comparing/exporting Region Lab V2 through real auth, recovery, populated Region Lab backup/restore, rollback/reapply, serial execution with >=2 GiB RAM headroom, task-owned cleanup only.",
+      "completionArtifact": "docs/REGION-LAB-STAGE9-M7-REHEARSAL-<date>.md + docs/audit/s9-m7-rehearsal-<date>/rehearsal-verification.json",
+      "assignedInvocationIds": ["INV-05"],
+      "assignedOfflineIds": ["OFF-04"],
+      "assignedManualIds": ["MAN-01"]
+    },
+    {
+      "gateId": "M7-G4",
+      "milestone": "S9-M7",
+      "title": "Final independent evidence reconciliation & honest release decision",
+      "existingEvidence": [
+        "M1, M2, M3a-M3e, and M4 V20 runtime/load audit packets exist with SHA-256 inventories."
+      ],
+      "existingLimitations": [
+        "Cannot close until M4-G1..M7-G3 have passed and final source/image digests are reconciled.",
+        "Public DNS/TLS/provider deployment remains out of scope unless separately authorized by owner (OD-03)."
+      ],
+      "remainingPreparation": [
+        "Reconcile every mandatory M1-M7 exit artifact against final committed source and image SHA-256 hashes, verify zero hidden failures/inconclusives, record explicit residual limitations (productionCalibrated:false, isolated-verification release label unless OD-03 Option B is authorized), and present Stage 9 closure recommendation."
+      ],
+      "requiredEnvironment": "Offline read-only source/audit verification only (zero live services or physical execution).",
+      "executionModes": ["offline", "ownerAction"],
+      "governingContractCriteria": "REGION-LAB-STAGE9-SCOPE.md S9-M7: independent final evidence review reconciling all mandatory checks with current source/image hashes, explicit residual limitations, zero hidden failures/inconclusives; mark Stage 9 COMPLETE only when all seven milestone exits are satisfied.",
+      "completionArtifact": "docs/REGION-LAB-STAGE9-CLOSURE-<date>.md + docs/audit/s9-closure-<date>/closure-verification.json",
+      "assignedInvocationIds": [],
+      "assignedOfflineIds": ["OFF-05"],
+      "assignedManualIds": []
+    }
+  ],
+  "standaloneInvocations": [
+    {
+      "id": "INV-01",
+      "order": 1,
+      "title": "M4 Controlled-Extension Numerical Acceptance Campaign",
+      "purpose": "Physically collect and independently verify controlled-fixture root and lifecycle telemetry for all 7 Stage 9 extension families (pool-healthy, pool-pressure, breaker-retry, autoscale-ramp, dns-no-fallback, dns-fallback, all-five) against exact V2 engine predictions.",
+      "gatesCovered": ["M4-G1"],
+      "evidenceClass": "physical_numerical_measurement",
+      "launcherStatus": "needs_implementation",
+      "readyToExecute": false,
+      "existingComponents": [
+        "calibration/region-lab/integrity-v20/ (qualified bounded-streaming V20 parent/child/power/verifier stack)",
+        "calibration/region-lab/monitoring-v19/ (qualified async monitoring/persistence stack)",
+        "calibration/region-lab/stage9-qualification/{exact-family-mapping-v3.mjs,lifecycle-projection-v3.mjs,reference-workload.mjs,analysis.mjs}"
+      ],
+      "preconditions": [
+        "OFF-01 complete: 7-family sufficient-sample acceptance protocol, V20-runtime integration, offline fault suite, inactive packet, and exact package review passed.",
+        "OD-01 resolved (zero-fitting baseline vs disjoint fit+heldout / 2-batch split).",
+        "Separate exact owner physical execution authorization issued for the reviewed packet SHA-256 and single-use receipt activated."
+      ],
+      "preparationStillRequired": [
+        "Finalize 7-family durations/sample-floor rules (ensuring >=1,000 successful roots per required percentile or prospectively declared low-success metric suite).",
+        "Integrate 7-family independent reference workloads + lifecycle-projection-v3.mjs into the V20 bounded-integrity / V19 async-monitoring runner.",
+        "Generate inactive packet, single-use receipt workflow, and standalone PowerShell launcher (following Run-WorkloadQualification.ps1 pattern); pass offline fault checks and exact review."
+      ],
+      "servicesProcessesPorts": {
+        "services": "None (no Docker, no PostgreSQL, no Redis, no Next.js, no Chrome)",
+        "processes": "Pinned Node v24.14.1 parent + Windows Job Object native broker shim + single serial ephemeral loopback child per cell",
+        "ports": "Ephemeral 127.0.0.1 loopback only per cell (zero fixed ports; never 3000/5001)"
+      },
+      "isolatedTestData": "Dedicated run directory under docs/audit/s9-m4-controlled-acceptance-<date>/ with fresh run ID, nonces, immutable arrival-plan hashes, and zero mutation of Stage 8 or consumed V20 directories.",
+      "expectedDurationMinutes": {
+        "min": 4,
+        "max": 8,
+        "basis": "V20 screen1 executed 14 cells (154s active HTTP) in 170.10s (2.84 min). 7 families x 1-2 repetitions at 20-30s active windows = 7-14 cells (~180-420s serial)."
+      },
+      "evidenceBasedResourceNeeds": {
+        "minimumAvailableRamMiB": 2048,
+        "minimumLogicalCpus": 4,
+        "acPowerRequired": true,
+        "workerJobCommitBytes": 268435456,
+        "workerJobProcessLimit": 32,
+        "estimatedPeakDiskMiB": 80,
+        "evidenceBasis": "V20 screen1 achieved 2,489.17 MiB min free RAM (+441.17 MiB margin above 2048) and 54.3 MB disk retention across 14 cells with Codex/apps closed."
+      },
+      "dependsOnInvocations": [],
+      "dependsOnOfflineTasks": ["OFF-01"],
+      "dependsOnOwnerDecisions": ["OD-01"],
+      "fixedCaseMatrixOrUnresolved": {
+        "fixedFamilies": [
+          "pool-healthy",
+          "pool-pressure",
+          "breaker-retry",
+          "autoscale-ramp",
+          "dns-no-fallback",
+          "dns-fallback",
+          "all-five"
+        ],
+        "unresolvedUntilOff01": [
+          "Exact per-family window durations (e.g. 20-30s) and prospective low-success metric rules for intentionally high-failure cells so zero cells end inconclusive by sample-floor neglect",
+          "Exact repetition count (1 vs 2) and fresh seeds (OD-01)",
+          "Final per-extension lifecycle tolerance table bound in the inactive packet"
+        ]
+      },
+      "consolidationRationale": "All 7 controlled-extension families share identical V20 host/containment/timing preconditions and fit within a single quiet standalone envelope (<=14 cells, ~4-8 min) under the zero-fitting default.",
+      "separationInvariants": [
+        "Strictly isolated from browser (INV-02), disruptive security/crash tests (INV-03), and Docker builds/rehearsals (INV-04/INV-05) so timing, RAM, and statistical provenance remain uncontaminated.",
+        "If OD-01 requires parameter fitting, fitting and held-out campaigns MUST never be combined into INV-01 (held-out requires a separate INV-01B invocation after freezing fitted parameters offline)."
+      ],
+      "successRules": "All required families/cells execute serially to completion, pass all host/power/gap/generator-lag/cleanup gates, pass all prospective root and extension lifecycle accuracy thresholds, and verify byte-for-byte via the matching offline saved-run verifier.",
+      "failureRules": "Any host-gate breach, generator lag violation, cleanup failure, or accuracy threshold miss fails the campaign immediately (fail-fast); attempt is consumed, all evidence preserved, zero automatic retry.",
+      "invalidityRules": "RAM < 2048 MiB, AC offline, resource gap > 1000 ms, power gap > 2000 ms, power helper > 1000 ms, generator p99 > 5 ms or max > 50 ms, missing/late/duplicate roots, unverified Job closure, or tampered pins invalidate the run.",
+      "cleanupRules": "Every cell verifies 0 active processes in owned Windows Job Object, closed scope, joined shim exit 0, and closed sockets/handles before advancing; no owner processes touched.",
+      "requiredArtifacts": [
+        "Saved run directory (original receipt bytes, intents, raw root/lifecycle traces, native closures, host resource/power journals, manifest SHA-256)",
+        "Owner console transcript",
+        "Independent offline result-verification.json and Markdown report"
+      ],
+      "verificationMethod": "Offline saved-run verifier recomputing all hashes, raw replays, lifecycle projections, accuracy deltas, host coverage, and Job closures without re-executing workloads.",
+      "authorizationBoundary": "NOT AUTHORIZED BY THIS PLAN. Requires exact inactive packet review + separate explicit owner physical execution authorization binding packet SHA-256, run ID, and one-attempt receipt.",
+      "unlocks": [
+        "Closes M4-G1 (controlled-extension numerical acceptance)",
+        "Unblocks M4 closure once M4-G2 passes in INV-03/INV-05"
+      ]
+    },
+    {
+      "id": "INV-02",
+      "order": 2,
+      "title": "M5 Measured Canvas Performance + Full Accessibility, Responsive & State Browser Suite",
+      "purpose": "Phase A (quiet host first): collect objective frame-time and input-latency measurements on preregistered representative and 36-node/120-edge regional graphs verifying zero simulator runs during drag/pan. Phase B (immediately after Phase A closes its context): run complete M5 keyboard, touch, contrast, ARIA live-region, reduced-motion, real Back/Forward traversal, and error/loading/empty/offline/forbidden/failed/cancelled/stale browser journeys across desktop/tablet/mobile and light/dark themes.",
+      "gatesCovered": ["M5-G1", "M5-G2"],
+      "evidenceClass": "browser_performance_and_a11y",
+      "launcherStatus": "needs_implementation",
+      "readyToExecute": false,
+      "existingComponents": [
+        "web/tests/browser/region-lab-stage9-workflows.spec.ts (5 mocked-API functional journeys)",
+        "web/tests/region-lab-m5-frame.test.cjs (unit frame-coalescer tests)",
+        "docs/REGION-LAB-STAGE9-BROWSER-FUNCTIONAL-PLAN-2026-12-09.md"
+      ],
+      "preconditions": [
+        "OFF-02 complete: preregistered representative + 36-node/120-edge fixtures, objective frame/input-latency thresholds, expanded Playwright perf + a11y specs, and standalone PowerShell launcher reviewed offline.",
+        "Owner closes Codex/IDE/Docker/unused apps and connects AC power."
+      ],
+      "preparationStillRequired": [
+        "Register exact representative and 36-node/120-edge graph fixtures and objective frame/input-latency thresholds before collection.",
+        "Add automated WCAG contrast, keyboard-only full workflow, real Back/Forward traversal, and complete UI error/state journeys.",
+        "Build standalone PowerShell launcher enforcing >=2048 MiB RAM preflight, isolated Next.js server on dedicated port (e.g. 3027), serial Phase A -> Phase B execution (1 worker, 0 retries), and verified server/browser teardown."
+      ],
+      "servicesProcessesPorts": {
+        "services": "Isolated Next.js production/audit server + installed Chrome only (NO Docker, NO PostgreSQL, NO Redis)",
+        "processes": "1 Node Next.js server (768 MiB heap cap) + 1 serial Playwright Chrome browser (1 worker, 0 retries)",
+        "ports": "127.0.0.1:3027 (isolated Next.js; never 3000/5001)"
+      },
+      "isolatedTestData": "Mocked API/auth browser fixtures and isolated .next-m5-audit build directory; dedicated output under docs/audit/s9-m5-perf-a11y-<date>/ (zero owner DB/files touched).",
+      "expectedDurationMinutes": {
+        "min": 4,
+        "max": 7,
+        "basis": "Prior 5-journey Chrome run completed in <1 min; adding 36-node/120-edge measured gesture trials (Phase A) + expanded multi-viewport a11y/state journeys (Phase B) totals ~4-7 min serially."
+      },
+      "evidenceBasedResourceNeeds": {
+        "minimumAvailableRamMiB": 2048,
+        "minimumLogicalCpus": 4,
+        "acPowerRequired": true,
+        "workerJobCommitBytes": 268435456,
+        "workerJobProcessLimit": 32,
+        "estimatedPeakDiskMiB": 40,
+        "evidenceBasis": "M4/M5 checkpoint showed 673-852 MiB free RAM was insufficient while agents ran; running standalone without Docker/PG/Codex keeps >2 GiB starting headroom for Next.js + single Chrome."
+      },
+      "dependsOnInvocations": [],
+      "dependsOnOfflineTasks": ["OFF-02"],
+      "dependsOnOwnerDecisions": [],
+      "fixedCaseMatrixOrUnresolved": {
+        "fixedPhases": [
+          "Phase A: Representative fixture + max 36-node/120-edge fixture pointer drag, pan, zoom, property edit, result render timing (quiet host, zero simulator runs during drag)",
+          "Phase B: Desktop 1440x900, Tablet 768x1024, Mobile 390x844 in light & dark themes — keyboard-only workflow, touch workflow, ARIA/contrast/reduced-motion/no-color-only, real Back/Forward traversal, empty/loading/offline/forbidden/failed/cancelled/stale states"
+        ],
+        "unresolvedUntilOff02": [
+          "Exact preregistered frame-time / input-latency pass thresholds (e.g. p95/p99 frame duration and pointer-to-paint latency) calibrated to this declared 8 GiB laptop before measuring"
+        ]
+      },
+      "consolidationRationale": "Phase A and Phase B reuse the same isolated Next.js + Chrome setup with zero Docker/DB overhead. Running Phase A FIRST on a fresh quiet host and persisting/closing its context before Phase B prevents any Phase B interference with measured timings while eliminating a redundant standalone launch.",
+      "separationInvariants": [
+        "Strictly separated from INV-01 (no browser/Next.js during V20 physical numerical measurement) and from INV-03/INV-04/INV-05 (no Docker/PG/Redis RAM competition during canvas frame timing).",
+        "Phase A measured timing results are finalized and closed BEFORE Phase B begins; mocked API/auth here never substitutes for INV-03/INV-05 real-backend security/auth acceptance."
+      ],
+      "successRules": "Phase A passes >=2048 MiB RAM preflight, zero simulator executions during drag, and all preregistered timing thresholds with 0 retries; Phase B passes 100% assertions with 0 page/console errors and 0 unintended page overflow; teardown verified.",
+      "failureRules": "Any threshold miss, pageerror, failed assertion, or leaked process fails the run; preserve all traces/screenshots/metrics; zero hidden retries.",
+      "invalidityRules": "RAM < 2048 MiB at Phase A start, AC offline, background Docker/build interference, or unverified server/browser teardown invalidates Phase A performance evidence.",
+      "cleanupRules": "Explicitly stop task-owned Chrome process tree and Next.js server on port 3027, verify port 3027 FREE, and remove temporary build/profile dirs while preserving audit artifacts.",
+      "requiredArtifacts": [
+        "docs/audit/s9-m5-perf-a11y-<date>/perf-verification.json",
+        "docs/audit/s9-m5-perf-a11y-<date>/a11y-verification.json",
+        "Playwright raw output, screenshots (desktop/tablet/mobile, light/dark), and teardown-check.txt"
+      ],
+      "verificationMethod": "Offline review of JSON metrics against preregistered thresholds, screenshot/a11y report inspection, and complementary owner screen-reader spot-check (MAN-01).",
+      "authorizationBoundary": "NOT AUTHORIZED BY THIS PLAN. Requires OFF-02 preregistration review and owner authorization before standalone execution.",
+      "unlocks": [
+        "Closes M5-G1 and (with MAN-01) M5-G2, enabling S9-M5 closure"
+      ]
+    },
+    {
+      "id": "INV-03",
+      "order": 3,
+      "title": "M4 Real-Backend V2 Workflows + M6 Security, Durability, Recovery & Per-Job OS Containment Suite",
+      "purpose": "Execute full real-PostgreSQL/Redis/compiled-worker backend acceptance across three serial phases: Phase A (M4-G2 real-backend V2 workflow/compare/export/V1-compat E2E), Phase B (M6-G1 & M6-G2 multi-role auth/isolation/CSRF/abuse/adversarial-V2-admission + lease/cancel/crash/DB-outage/restart durability E2E), and Phase C (M6-G3 release-target per-job OS-enforced <=256 MiB memory / <=32 process / <=45s deadline containment + hang/OOM/abnormal-exit/parent-termination/non-reuse proof).",
+      "gatesCovered": ["M4-G2", "M6-G1", "M6-G2", "M6-G3"],
+      "evidenceClass": "disruptive_backend_security_and_containment",
+      "launcherStatus": "needs_implementation",
+      "readyToExecute": false,
+      "existingComponents": [
+        "nest-boilerplate/nest-boilerplate/test/region-lab.e2e-spec.ts (35 Stage 7 V1 E2E tests)",
+        "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-executor.ts"
+      ],
+      "preconditions": [
+        "OD-02 resolved (Linux release-target per-job OS containment mechanism selected).",
+        "OFF-03 complete: RegionExecutor OS containment implemented and unit-tested, region-lab.e2e-spec.ts expanded for V2 workflows/adversarial admission/multi-role isolation/DB outage, deliberate security & containment fault tests verified offline, and standalone launcher reviewed."
+      ],
+      "preparationStillRequired": [
+        "Implement per-job OS-enforced memory/process/deadline containment in RegionExecutor for the release target (closing A05).",
+        "Expand region-lab.e2e-spec.ts to cover V2 create/save/reopen/run/cancel/compare/JSON+PDF export, V1 compat, all 5 roles isolation, throttling, adversarial V2 admission, and DB outage recovery.",
+        "Build standalone PowerShell launcher managing dedicated disposable PostgreSQL + Redis containers (e.g. stressforge-s9-m6-* on isolated ports 5562/6396), running Phase A -> Phase B -> Phase C serially with clean teardown."
+      ],
+      "servicesProcessesPorts": {
+        "services": "Disposable isolated PostgreSQL 16 + Redis 7 + Linux verification/worker container (unique project stressforge-s9-m6-*); NO Chrome, NO Next.js, NO production image build",
+        "processes": "Serial Jest E2E runner (--runInBand) + isolated per-job OS-contained compute workers",
+        "ports": "127.0.0.1:5562 (PG), 127.0.0.1:6396 (Redis), ephemeral API port (never 3000/5001)"
+      },
+      "isolatedTestData": "Dedicated disposable database sf_s9_m6_e2e and ephemeral Docker volumes removed in finally block; zero touch on owner databases or stressforge-dev-* / sf-qa-p1-* containers.",
+      "expectedDurationMinutes": {
+        "min": 8,
+        "max": 14,
+        "basis": "Serial Jest E2E (35 existing + ~25 new V2/security/durability tests) plus deliberate hang/OOM/crash/parent-kill OS containment probes and Docker startup/teardown."
+      },
+      "evidenceBasedResourceNeeds": {
+        "minimumAvailableRamMiB": 2048,
+        "minimumLogicalCpus": 4,
+        "acPowerRequired": true,
+        "workerJobCommitBytes": 268435456,
+        "workerJobProcessLimit": 32,
+        "estimatedPeakDiskMiB": 50,
+        "evidenceBasis": "Disposable PG (512 MiB cap) + Redis (256 MiB cap) + serial Jest/worker container (<=1 GiB) stay safely inside 8 GiB when run standalone without Chrome or concurrent Docker builds."
+      },
+      "dependsOnInvocations": ["INV-01"],
+      "dependsOnOfflineTasks": ["OFF-03"],
+      "dependsOnOwnerDecisions": ["OD-02"],
+      "fixedCaseMatrixOrUnresolved": {
+        "fixedPhases": [
+          "Phase A (M4-G2): Full V2 real-backend CRUD/revisions/run/cancel/compare/JSON+PDF export + V1 compatibility",
+          "Phase B (M6-G1/G2): Guest/5-role A/B 404 isolation, suspension/logout, CSRF/CORS, throttling, secret redaction, adversarial V2 admission, lease fencing, cancel-vs-complete, DB outage, API restart",
+          "Phase C (M6-G3): OS-enforced <=256 MiB RSS/memory kill (native + V8 pressure), <=32 process/fork-bomb block, <=45s hang kill, abnormal exit, parent termination, single-slot non-reuse before worker exit, API responsiveness"
+        ],
+        "unresolvedUntilOff03": [
+          "Exact Linux OS containment mechanism chosen under OD-02 (cgroup v2 per-job container vs cgroup sub-hierarchy)"
+        ]
+      },
+      "consolidationRationale": "M4-G2 real-backend workflows and M6 security/durability/containment all require disposable PG+Redis+worker and have functional/correctness assertions rather than quiet-host statistical timing gates. Executing Phases A -> B -> C serially in one disposable stack avoids spinning up PG/Redis three times while keeping disruptive tests completely out of INV-01 and INV-02.",
+      "separationInvariants": [
+        "Strictly separated from INV-01 (M4 numerical measurement) and INV-02 (M5 measured canvas timing) so crashes, OOM kills, and DB restarts never corrupt latency evidence.",
+        "Strictly separated from INV-04/INV-05 so M6 code fixes do not waste M7 production image builds and build memory never competes with containment tests."
+      ],
+      "successRules": "100% pass across Phase A, Phase B, and Phase C assertions + negative/deliberate-fault security & containment verification, zero leaked worker processes or containers, API responsiveness maintained during worker hangs/OOMs.",
+      "failureRules": "Any failed test, leaked worker process, capacity reuse while worker lives, or teardown error fails the run; preserve full logs and stop for diagnosis.",
+      "invalidityRules": "Running with cooperative-only V8/heartbeat limits without OS enforcement, skipping negative fault checks, or dirtying owner ports/containers invalidates M6 acceptance.",
+      "cleanupRules": "Explicitly tear down ONLY project stressforge-s9-m6-* containers/volumes/networks, verify 0 lingering worker processes and ports 5562/6396 FREE.",
+      "requiredArtifacts": [
+        "docs/audit/s9-m6-backend-security-containment-<date>/m4-workflow-e2e.json",
+        "docs/audit/s9-m6-backend-security-containment-<date>/security-e2e.json",
+        "docs/audit/s9-m6-backend-security-containment-<date>/durability-e2e.json",
+        "docs/audit/s9-m6-backend-security-containment-<date>/os-containment.json",
+        "Raw Jest/containment logs and teardown-check.txt"
+      ],
+      "verificationMethod": "Offline audit of saved JSON results, raw test logs, deliberate-fault kill proofs, and zero-leak cleanup proof against M4-G2 and M6-G1..G3 checklists.",
+      "authorizationBoundary": "NOT AUTHORIZED BY THIS PLAN. Requires OFF-03 review, OD-02 resolution, and owner authorization for standalone execution.",
+      "unlocks": [
+        "Closes M6-G1, M6-G2, M6-G3 (enabling S9-M6 closure) and backend portion of M4-G2",
+        "Unblocks M7 production image build (INV-04)"
+      ]
+    },
+    {
+      "id": "INV-04",
+      "order": 4,
+      "title": "M7 Serial Production Release Image Builds & Immutable Manifest Verification",
+      "purpose": "Serially build all 4 immutable production/verification Docker images (stressforge-s9-test:rc, stressforge-s9-api:rc, stressforge-s9-web:rc, stressforge-s9-proxy:rc) on the final clean/selectively committed tree without touching frozen Stage 8 host dist/, run containerless deployment config/environment checks, and record exact immutable image IDs/digests.",
+      "gatesCovered": ["M7-G1"],
+      "evidenceClass": "serial_release_image_build",
+      "launcherStatus": "partial_needs_extension",
+      "readyToExecute": false,
+      "existingComponents": [
+        "deploy/compose.yml",
+        "deploy/environment.test.cjs",
+        "deploy/validate-environment.cjs",
+        "nest-boilerplate/nest-boilerplate/Dockerfile",
+        "web/Dockerfile",
+        "deploy/caddy/Dockerfile"
+      ],
+      "preconditions": [
+        "INV-01, INV-02, and INV-03 passed and reviewed.",
+        "OFF-04 complete: root .github/workflows CI checks, operational health/readiness endpoints, runbooks, and release manifest preparation reviewed.",
+        "Final selective release commit/tree reconciled (only under explicit owner commit authorization)."
+      ],
+      "preparationStillRequired": [
+        "Author serial PowerShell release-build wrapper enforcing one-at-a-time docker build, zero host dist/ mutation, deploy/environment.test.cjs execution, and immutable image-digest manifest output."
+      ],
+      "servicesProcessesPorts": {
+        "services": "Docker Desktop build engine only (zero running app/DB/Redis/proxy/Chrome containers)",
+        "processes": "Serial docker build invocations (1 image at a time) + node --test deploy/environment.test.cjs",
+        "ports": "None bound"
+      },
+      "isolatedTestData": "Dedicated release-candidate image tags stressforge-s9-*:rc; output manifest saved under docs/audit/s9-m7-build-<date>/image-manifest.json; frozen host dist/ untouched.",
+      "expectedDurationMinutes": {
+        "min": 10,
+        "max": 18,
+        "basis": "Serial Docker builds of NestJS verification + API, Next.js standalone web, and Caddy proxy on an 8 GiB Windows/WSL2 laptop."
+      },
+      "evidenceBasedResourceNeeds": {
+        "minimumAvailableRamMiB": 2048,
+        "minimumLogicalCpus": 4,
+        "acPowerRequired": true,
+        "workerJobCommitBytes": 268435456,
+        "workerJobProcessLimit": 32,
+        "estimatedPeakDiskMiB": 1500,
+        "evidenceBasis": "deploy/README.md explicitly warns: 'Do not compile images and run it concurrently on an 8 GB laptop.' Separating INV-04 from INV-05 prevents WSL2 build cache from triggering the historical h2-2026-11-27 RAM preflight failure."
+      },
+      "dependsOnInvocations": ["INV-01", "INV-02", "INV-03"],
+      "dependsOnOfflineTasks": ["OFF-04"],
+      "dependsOnOwnerDecisions": [],
+      "fixedCaseMatrixOrUnresolved": {
+        "fixedBuilds": [
+          "1. docker build --target verification -t stressforge-s9-test:rc nest-boilerplate/nest-boilerplate",
+          "2. docker build -t stressforge-s9-api:rc nest-boilerplate/nest-boilerplate",
+          "3. docker build --build-arg NEXT_PUBLIC_API_URL=https://localhost:15443/v1 -t stressforge-s9-web:rc web",
+          "4. docker build -t stressforge-s9-proxy:rc deploy/caddy",
+          "5. node --test deploy/environment.test.cjs + immutable image digest manifest capture"
+        ],
+        "unresolvedUntilOff04": [
+          "Owner authorization for clean/selective Git commit SHA to pin in the release manifest (per AGENTS.md no commit without explicit owner instruction)"
+        ]
+      },
+      "consolidationRationale": "All 4 serial image builds plus environment validation belong together in one build-only invocation, strictly separated from runtime rehearsal so the owner can reclaim WSL2 RAM headroom before INV-05.",
+      "separationInvariants": [
+        "NEVER run concurrently with INV-05 (whole-stack HTTPS rehearsal) on this 8 GiB laptop (explicitly required by deploy/README.md and h2-2026-11-27 RAM failure evidence).",
+        "NEVER overwrite frozen Stage 8 host dist/modules/region-lab/engine/regional-engine.js (Docker builds compile inside container layers only)."
+      ],
+      "successRules": "All 4 Docker builds exit 0, deploy/environment.test.cjs passes 100%, exact image SHA-256 digests are recorded in image-manifest.json, and Stage 8 frozen host dist/ pins verify unchanged.",
+      "failureRules": "Any build failure stops immediately without proceeding to INV-05; preserve build logs.",
+      "invalidityRules": "Stale cached images from an earlier dirty tree, missing digest pins, or modified Stage 8 host dist/ invalidate the build manifest.",
+      "cleanupRules": "No runtime containers created; keep only the 4 tagged RC images needed by INV-05; recommend brief quiet pause / RAM check before launching INV-05.",
+      "requiredArtifacts": [
+        "docs/audit/s9-m7-build-<date>/image-manifest.json",
+        "Per-image serial build logs + environment-test.log"
+      ],
+      "verificationMethod": "Offline verification of image-manifest.json digests, build exit codes, deploy/environment.test.cjs output, and unchanged Stage 8 host dist/ SHA-256.",
+      "authorizationBoundary": "NOT AUTHORIZED BY THIS PLAN. Requires OFF-04 review and owner authorization before standalone build execution.",
+      "unlocks": [
+        "Closes M7-G1 image build requirement and provides immutable RC images for INV-05"
+      ]
+    },
+    {
+      "id": "INV-05",
+      "order": 5,
+      "title": "M7 Isolated Whole-Stack HTTPS Production Rehearsal, Real-Auth Region Lab V2 Journey & Backup/Restore/Rollback",
+      "purpose": "Execute the full isolated HTTPS Compose rehearsal (unique project stressforge-s9-m7-*) using the immutable RC images from INV-04: validate config/roles/migrations from populated prior schema, verify Stage 9 operational health/readiness signals, sign in through real HTTPS auth in Chrome to create/save/run/compare/export a Region Lab V2 experiment + ordinary Designs smoke, verify CSRF/throttling/TLS/Redis+API restart recovery, perform populated Region Lab pg_dump/pg_restore + migration rollback-refusal/rollback/reapply on a disposable DB, run isolated Linux unit/HTTP regressions, and verify complete teardown.",
+      "gatesCovered": ["M4-G2", "M7-G2", "M7-G3"],
+      "evidenceClass": "isolated_whole_stack_rehearsal",
+      "launcherStatus": "partial_needs_extension",
+      "readyToExecute": false,
+      "existingComponents": [
+        "deploy/compose.yml",
+        "deploy/verify-hosting.cjs (H2 baseline covering HTTPS CA, roles, Designs worker smoke, Redis/API restart, Designs backup/restore, PG TLS, and Chrome login)"
+      ],
+      "preconditions": [
+        "INV-04 succeeded with pinned RC image digests.",
+        "OFF-04 extended deploy/verify-hosting.cjs (or additive verify-stage9-rehearsal.cjs) for Region Lab V2 real-auth Chrome workflow, operational health checks, populated prior-schema migration, and populated Region Lab backup/restore/rollback.",
+        "Owner reclaims quiet RAM headroom (>=2048 MiB free RAM, AC online, Codex/unused apps closed)."
+      ],
+      "preparationStillRequired": [
+        "Extend rehearsal harness to exercise Region Lab V2 create/save/run/compare/export via real HTTPS auth in Chrome, verify new M7 operational health/readiness signals, test migration from a populated prior schema, and verify populated Region Lab backup/restore and rollback refusal.",
+        "Wrap in standalone PowerShell launcher enforcing >=2048 MiB RAM preflight and pinning INV-04 RC image digests."
+      ],
+      "servicesProcessesPorts": {
+        "services": "Unique Compose project stressforge-s9-m7-* (postgres 16, redis 7, api UID 1000, web UID 1000, caddy HTTPS proxy UID 1000) + short-lived PG TLS container + installed Chrome",
+        "processes": "Node rehearsal orchestrator + Compose services + 1 headless Chrome + serial verification containers (never concurrent with Docker builds)",
+        "ports": "127.0.0.1:5552 (PG), 6392 (Redis), 5014 (API), 15443 (HTTPS), 15080 (HTTP), 5553 (PG TLS fixture) — never 3000/5001"
+      },
+      "isolatedTestData": "Unique disposable Compose project stressforge-s9-m7-<timestamp>, generated random credentials (never printed/logged), disposable stressforge / stressforge_restore / stressforge_regression DBs, and mkdtemp scratch removed in finally.",
+      "expectedDurationMinutes": {
+        "min": 8,
+        "max": 14,
+        "basis": "Compose startup, migrations, real-auth Chrome Region Lab V2 + Designs journeys, restart recovery, pg_dump/pg_restore/rollback, Linux Jest suites, PG TLS check, and teardown."
+      },
+      "evidenceBasedResourceNeeds": {
+        "minimumAvailableRamMiB": 2048,
+        "minimumLogicalCpus": 4,
+        "acPowerRequired": true,
+        "workerJobCommitBytes": 268435456,
+        "workerJobProcessLimit": 32,
+        "estimatedPeakDiskMiB": 150,
+        "evidenceBasis": "deploy/verify-hosting.cjs enforces hard os.freemem() >= 2 GiB preflight; historical h2-2026-11-27 failed when run with <2 GiB free RAM. Running standalone after INV-04 RAM reclaim satisfies the 2 GiB gate."
+      },
+      "dependsOnInvocations": ["INV-04"],
+      "dependsOnOfflineTasks": ["OFF-04"],
+      "dependsOnOwnerDecisions": ["OD-03"],
+      "fixedCaseMatrixOrUnresolved": {
+        "fixedChecks": [
+          "Compose config/validate + non-root UID 1000 runtime + sf_app least-privilege role enforcement",
+          "Populated prior-schema migration upgrade + operational health/readiness checks",
+          "HTTPS local CA + strict TLS rejection without CA + real PostgreSQL TLS CA/hostname check",
+          "Real-auth Chrome HTTPS journey: register/login, Region Lab V2 create/save/run/inspect/compare/JSON+PDF export + ordinary Designs smoke (0 pageerrors)",
+          "CSRF refusal, suspend/restore session cutoff, spoofed-header rate-limit enforcement, Redis & API restart recovery",
+          "Populated Region Lab + Designs pg_dump -> pg_restore into separate DB + migration rollback refusal on populated data + clean rollback/reapply",
+          "Isolated Linux Jest security/account/role/config regressions + strict project teardown"
+        ],
+        "unresolvedUntilOff04": [
+          "If owner chooses OD-03 Option B (live public hosting deployment), an additional separately authorized live DNS/TLS/provider deployment pass would follow INV-05"
+        ]
+      },
+      "consolidationRationale": "All M7 production-stack verification checks run serially against one isolated Compose stack using the already-built INV-04 images, avoiding redundant stack spin-ups while keeping image compilation strictly separate.",
+      "separationInvariants": [
+        "Strictly separated from INV-04 (no image building during rehearsal) and from INV-01/INV-02 (no Docker/PG/Redis during physical measurement or canvas frame timing).",
+        "Never reuses historical failed h2-2026-11-27 evidence as a pass."
+      ],
+      "successRules": "All rehearsal checks report PASS, real Chrome Region Lab V2 + Designs journeys pass with 0 pageerrors, populated Region Lab backup/restore/rollback verifies exact record counts, and own Compose project/volumes/ports are cleanly removed.",
+      "failureRules": "Any check failure, RAM preflight failure, or cleanup failure marks rehearsal FAILED; preserve integration JSON, logs, and screenshots; zero automatic retry.",
+      "invalidityRules": "Starting with <2048 MiB free RAM, running stale images not matching INV-04 digests, leaking credentials into logs, or leaving orphaned containers invalidates rehearsal.",
+      "cleanupRules": "Remove ONLY unique project stressforge-s9-m7-* containers, volumes, networks, and mkdtemp scratch; verify all 6 loopback ports FREE and owner 3000/5001/stressforge-dev-* untouched.",
+      "requiredArtifacts": [
+        "docs/audit/s9-m7-rehearsal-<date>/rehearsal-verification.json",
+        "Real-auth HTTPS Region Lab V2 + Designs screenshots (synthetic accounts only, zero secrets)",
+        "Linux unit/HTTP regression logs and teardown-check.txt"
+      ],
+      "verificationMethod": "Offline review in OFF-05 reconciling rehearsal-verification.json, INV-04 image digests, screenshots, and teardown proof against M4-G2 and M7-G1..G4.",
+      "authorizationBoundary": "NOT AUTHORIZED BY THIS PLAN. Requires INV-04 pass, OFF-04 review, and separate owner authorization for standalone rehearsal.",
+      "unlocks": [
+        "Closes M7-G2, M7-G3, and full real-auth M4-G2",
+        "Unblocks OFF-05 final independent evidence reconciliation and Stage 9 closure decision"
+      ]
+    }
+  ],
+  "offlineWorkstreams": [
+    {
+      "id": "OFF-01",
+      "milestone": "S9-M4",
+      "title": "M4 Controlled-Extension Acceptance Protocol, V20 Bridge, Offline Faults & Inactive Execution Packet",
+      "preparesForInvocation": "INV-01",
+      "requiresPhysicalExecution": false,
+      "description": "Design and freeze the 7-family controlled-extension acceptance protocol (resolving sample floors/durations/repetitions/lifecycle tolerances under OD-01), wire the 7 independent reference families + lifecycle-projection-v3.mjs comparator onto the qualified V20 bounded-integrity/V19 async-monitoring stack, prove offline tests + deliberate source faults, and assemble the inactive execution packet + standalone PowerShell launcher for exact review before requesting separate owner physical authorization."
+    },
+    {
+      "id": "OFF-02",
+      "milestone": "S9-M4 / S9-M5",
+      "title": "M4 UI Topology-Result Linkage + M5 Performance Fixture/Threshold Preregistration & Accessibility Suite",
+      "preparesForInvocation": "INV-02",
+      "requiresPhysicalExecution": false,
+      "description": "Verify/complete canvas topology-to-result linkage, close any remaining ARIA/contrast/keyboard/error-state gaps in web/, preregister representative and 36-node/120-edge performance fixtures and objective frame/input-latency thresholds, extend Playwright specs for Phase A (perf) + Phase B (full a11y/Back-Forward/states), and create the standalone INV-02 PowerShell launcher + offline unit/fault checks."
+    },
+    {
+      "id": "OFF-03",
+      "milestone": "S9-M4 / S9-M6",
+      "title": "M6 Per-Job OS Containment Implementation (A05) + Expanded V2 Workflow, Security & Durability E2E Suite",
+      "preparesForInvocation": "INV-03",
+      "requiresPhysicalExecution": false,
+      "description": "Resolve OD-02 and implement true per-job OS-enforced <=256 MiB memory / <=32 process / <=45s deadline containment in RegionExecutor, expand region-lab.e2e-spec.ts for V2 workflows, 5-role owner isolation, adversarial V2 admission, DB outage/restart durability, and deliberate security/containment fault proofs, and create the standalone INV-03 PowerShell launcher."
+    },
+    {
+      "id": "OFF-04",
+      "milestone": "S9-M7",
+      "title": "M7 Operational Health Signals, Root CI Workflows, Runbooks, Release Manifest Prep & Extended Rehearsal Harness",
+      "preparesForInvocation": "INV-04 / INV-05",
+      "requiresPhysicalExecution": false,
+      "description": "Add safe Region Lab operational health/readiness checks, add root .github/workflows CI configuration (A08), finalize Stage 9 operations/backup/restore/rollback runbooks, extend deploy/verify-hosting.cjs for Region Lab V2 real-auth Chrome + populated backup/restore/rollback (A07), author standalone INV-04 build and INV-05 rehearsal launchers, and prepare selective commit/manifest plan for owner approval."
+    },
+    {
+      "id": "OFF-05",
+      "milestone": "S9-M7",
+      "title": "Final Independent M1-M7 Evidence Reconciliation & Stage 9 Closure Decision",
+      "preparesForInvocation": null,
+      "requiresPhysicalExecution": false,
+      "description": "Read-only reconciliation of all M1-M7 exit artifacts against final source/image SHA-256 pins, confirming zero hidden failures/inconclusives and honest residual limitations (productionCalibrated:false; isolated-verification release label unless OD-03 Option B is separately executed)."
+    }
+  ],
+  "manualAndBrowserSessions": [
+    {
+      "id": "MAN-01",
+      "gatesCovered": ["M5-G2", "M7-G3"],
+      "title": "Owner Screen-Reader & Visual Accessibility Spot-Check",
+      "when": "After INV-02 (and reviewing INV-05 screenshots)",
+      "durationMinutes": "10-15",
+      "description": "Brief owner/manual spot-check with Windows Narrator or NVDA verifying live status/error announcements, focus visibility, keyboard-only traversal, and dark/light visual clarity alongside INV-02 automated ARIA/contrast output."
+    }
+  ],
+  "unresolvedOwnerDecisions": [
+    {
+      "id": "OD-01",
+      "gate": "M4-G1",
+      "question": "Controlled-extension acceptance fitting & repetition budget for INV-01",
+      "baselineAssumption": "Zero parameter fitting (exact constant-demand controlled fixtures as drafted in M4 qualification foundation) with 1-2 repetitions per family (7-14 cells total), fitting cleanly in 1 standalone invocation (INV-01).",
+      "alternatives": [
+        {
+          "option": "Baseline (zero fitting, 7-14 cells)",
+          "invocationDelta": 0,
+          "impact": "INV-01 runs once (~4-8 min); retains 5 total planned standalone invocations."
+        },
+        {
+          "option": "Disjoint parameter fitting + separate held-out campaign",
+          "invocationDelta": 1,
+          "impact": "Adds INV-01B (+1 standalone invocation -> 6 total) because fitting and held-out identities must NEVER be combined in a single run."
+        },
+        {
+          "option": "High repetition count (>=3 reps across 7 long-window families, >=21 cells)",
+          "invocationDelta": 1,
+          "impact": "Splits cleanly into two predeclared disjoint family batches (INV-01A + INV-01B -> 6 total) to preserve quiet-host duration/retention headroom on 8 GiB RAM."
+        }
+      ],
+      "maxConditionalDelta": 1
+    },
+    {
+      "id": "OD-02",
+      "gate": "M6-G3",
+      "question": "Per-job OS-enforced worker memory/process containment mechanism for release target (closing A05)",
+      "baselineAssumption": "Linux release-target per-job OS containment (cgroup v2 / isolated worker container with 256 MiB physical memory + 32 PIDs + kill-on-close, avoiding Node/V8 RLIMIT_AS virtual-memory breakage), verified in INV-03 Phase C and re-verified inside INV-05.",
+      "alternatives": [
+        {
+          "option": "Recommended: Linux container release-target per-job OS containment only (matches deploy/compose.yml)",
+          "invocationDelta": 0,
+          "impact": "Verified inside INV-03 Phase C; retains 5 total planned standalone invocations."
+        },
+        {
+          "option": "Dual-target: Both Linux container containment AND Windows-native Job Object production RegionExecutor verified separately",
+          "invocationDelta": 0,
+          "impact": "Increases OFF-03 implementation scope; can still verify serially in INV-03 Phase C (+0 invocations) unless owner requires separate host runs."
+        }
+      ],
+      "maxConditionalDelta": 0
+    },
+    {
+      "id": "OD-03",
+      "gate": "M7-G3 / M7-G4",
+      "question": "Release acceptance scope: isolated verification vs live public hosting deployment",
+      "baselineAssumption": "Isolated-verification release readiness via INV-05 (local HTTPS CA, isolated Compose stack), explicitly labeled 'release-ready under isolated verification, not deployed production acceptance' per REGION-LAB-STAGE9-SCOPE.md S9-M7.",
+      "alternatives": [
+        {
+          "option": "Baseline: Isolated-verification release readiness (zero paid provider/DNS/OAuth activation)",
+          "invocationDelta": 0,
+          "impact": "INV-05 closes M7-G3; retains 5 total planned standalone invocations."
+        },
+        {
+          "option": "Owner-authorized live public hosting deployment (DNS, ACME TLS, managed DB/SMTP, Google OAuth secret rotation)",
+          "invocationDelta": 1,
+          "impact": "Adds +1 separately authorized live deployment/DNS/TLS smoke pass (+external provider configuration) -> 6-7 total invocations."
+        }
+      ],
+      "maxConditionalDelta": 1
+    }
+  ],
+  "honestRunCount": {
+    "completedDoNotRepeatStandaloneCount": 2,
+    "completedDoNotRepeatStandaloneIds": [
+      "stage8-v6-20261206",
+      "s9-m4-workload-v20-20261213-screen1"
+    ],
+    "plannedRemainingStandaloneBaseline": 5,
+    "plannedRemainingStandaloneIds": [
+      "INV-01",
+      "INV-02",
+      "INV-03",
+      "INV-04",
+      "INV-05"
+    ],
+    "conditionalStandaloneRange": {
+      "min": 5,
+      "max": 7,
+      "conditionalBreakdown": "+1 if OD-01 requires disjoint fit/held-out or 2-batch M4 split; +1 if OD-03 adds live public hosting deployment"
+    },
+    "offlineWorkstreamCount": 5,
+    "manualExploratorySessionCount": 1,
+    "guaranteedTotalPromised": false,
+    "failureRemediationPolicy": "Not a guaranteed total: any failed or invalidated standalone invocation consumes its attempt, preserves failed evidence, stops for offline root-cause diagnosis and reviewed remediation, and requires a separately authorized fresh attempt (zero automatic retry, partial resume, splicing, or best-run selection)."
+  },
+  "recommendedNextTask": {
+    "id": "OFF-01",
+    "type": "source_only",
+    "title": "Prepare and offline-verify M4 controlled-extension acceptance protocol, 7-family V20 integration, fault checks, and inactive execution packet",
+    "proceedSufficient": true,
+    "physicalExecutionAuthorizedByProceed": false,
+    "note": "Replying 'Proceed' authorizes ONLY source-only preparation, offline tests, fault checks, and inactive packet assembly for OFF-01. It does NOT authorize activating a receipt or running INV-01 physically; INV-01 will require its own exact reviewed packet SHA-256 authorization afterward."
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "protocolVersion": "stage9-m5-perf-a11y-v1",
+  "measuredUtc": "2026-12-13T12:17:41.104Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "thresholds": {
+    "representative": {
+      "fixtureId": "m5-representative-v2",
+      "expectedNodes": 6,
+      "expectedEdges": 3,
+      "dragSteps": 48,
+      "panSteps": 48,
+      "frameDeltaP50MaxMs": 20,
+      "frameDeltaP95MaxMs": 33.4,
+      "inputToPaintP95MaxMs": 40,
+      "maxUndoActionsPerDrag": 1,
+      "maxSimulationRequestsDuringGesture": 0,
+      "maxWorkspaceRerendersDuringDrag": 0
+    },
+    "maxSupported": {
+      "fixtureId": "m5-max-36n-120e-v2",
+      "expectedNodes": 36,
+      "expectedEdges": 120,
+      "dragSteps": 48,
+      "panSteps": 48,
+      "frameDeltaP50MaxMs": 25,
+      "frameDeltaP95MaxMs": 50,
+      "inputToPaintP95MaxMs": 60,
+      "maxUndoActionsPerDrag": 1,
+      "maxSimulationRequestsDuringGesture": 0,
+      "maxWorkspaceRerendersDuringDrag": 0
+    }
+  },
+  "results": {
+    "representative": {
+      "nodes": 6,
+      "edges": 3,
+      "drag": {
+        "samples": 79,
+        "frameDeltaP50Ms": 10,
+        "frameDeltaP95Ms": 10.2,
+        "inputToPaintP95Ms": 0,
+        "workspaceRerendersDuringDrag": 0,
+        "undoActions": 1
+      },
+      "pan": {
+        "samples": 51,
+        "frameDeltaP50Ms": 10,
+        "frameDeltaP95Ms": 10.2,
+        "inputToPaintP95Ms": 0
+      },
+      "simulationRequestsDuringGesture": 0,
+      "pageErrors": []
+    },
+    "maxSupported": {
+      "nodes": 36,
+      "edges": 120,
+      "drag": {
+        "samples": 70,
+        "frameDeltaP50Ms": 10,
+        "frameDeltaP95Ms": 19.9,
+        "inputToPaintP95Ms": 0,
+        "workspaceRerendersDuringDrag": 0,
+        "undoActions": 1
+      },
+      "pan": {
+        "samples": 49,
+        "frameDeltaP50Ms": 10,
+        "frameDeltaP95Ms": 10.3,
+        "inputToPaintP95Ms": 0
+      },
+      "simulationRequestsDuringGesture": 0,
+      "pageErrors": []
+    }
+  },
+  "passed": true
+}

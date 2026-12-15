@@ -1,0 +1,98 @@
+{
+  "status": "TEST_CORRECTIONS_VERIFIED_INACTIVE_V8_PENDING_EXACT_REVIEW",
+  "date": "2026-12-15",
+  "packetSha256": "4e7c52712d486f9994a6f85a6a636c426429b331fd2b67c36f5c0f31ae06619a",
+  "inactiveReceiptSha256": "9eab5892fa94e43c1ded439dbbdac3ec40075ed19e6c3fd8d72f3da251de4487",
+  "sourcePins": 472,
+  "toolPins": 6,
+  "nativeBinarySha256": "5c7402ea32472d310f7dc0f9f6448d397ecc40b35d139f1e2015f65d5c895e20",
+  "verification": {
+    "backendFocusedTests": 44,
+    "suites": 4,
+    "newContractRegressions": 17,
+    "testTypecheckExit": 0,
+    "readinessTests": 27,
+    "unsafeProtocolMutationsRejected": 21,
+    "lifecycleRunnerTests": 7,
+    "lifecycleChecks": 56,
+    "lifecycleFaultsDetected": 6,
+    "containmentSourceFaultsDetected": 11,
+    "jsSyntax": 6,
+    "powershellSyntax": 3,
+    "ps5ReviewOnlyLauncherPassed": true,
+    "missingActiveReceiptRejected": true
+  },
+  "preservation": {
+    "v7PacketSha256": "2d057c77b2c8f93b8915f20b80364613eece40965a8730162bc364fac67ccdb0",
+    "v7PinsUnchanged": 469,
+    "approvedTestChanges": [
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/off03-preparation.spec.ts",
+        "priorSha256": "f7ac0846edb5356e975e8a5f32c9ba0ebea9aa4798ca8182797c5bd0d68aa0a6",
+        "currentSha256": "af7fc25912d7f592b39428302efff68914cc3d7e36505b932f59bc97ca6cf333",
+        "archived": true
+      },
+      {
+        "path": "nest-boilerplate/nest-boilerplate/test/region-lab-m6.fixture.ts",
+        "priorSha256": "4af8be8b967a663d68423af7ab9ccddf215bc03c97f13aee988f318f87cb0911",
+        "currentSha256": "7123ccc80a83e9dd7d31fa131637180a66759f1d6b3c5aad23693ad696f37d0b",
+        "archived": true
+      },
+      {
+        "path": "nest-boilerplate/nest-boilerplate/test/region-lab-s9-m6.e2e-spec.ts",
+        "priorSha256": "388245d6ecca0b308c041756f50420737f0880f4c5f4e373c90b2e75186346c4",
+        "currentSha256": "3f264ca8b9c158f38a0862b8496feb4541c74d3f47b233b8429e2e270f70fe88",
+        "archived": true
+      }
+    ],
+    "historicalRunInventories": [
+      {
+        "inventory": "docs\\audit\\s9-m6-inv03-v6-run1-result-20261215\\artifact-inventory.json",
+        "sha256": "1165e1b6e709d678de9557f4e90b09b8d40c0a67e5d92924410227baa47f4316",
+        "verifiedFiles": 7
+      },
+      {
+        "inventory": "docs\\audit\\s9-m6-inv03-v7-run1-result-20261215\\artifact-inventory.json",
+        "sha256": "0ca485e556df471d445d7004d1c3e6ecb6fd289d27153d06032e9f19f8e009fa",
+        "verifiedFiles": 46
+      }
+    ],
+    "frozenDllSha256": "5c7402ea32472d310f7dc0f9f6448d397ecc40b35d139f1e2015f65d5c895e20",
+    "nativeSourceUnchanged": true,
+    "backendProductionCodeUnchanged": true,
+    "safetyRulesIdentical": true,
+    "frozenBaselines": 4,
+    "syntaxChecks": 6
+  },
+  "fixes": [
+    "Six validation calls now send raw scenario bodies.",
+    "Four adversaries pass transport DTO first and hit distinct real policy guard messages/reasons.",
+    "Oversize fixture stays below actual JSON-parser allowance and above 90 KiB policy limit; parser exercised in-memory without listening socket.",
+    "Untrusted profile fixture maintains graph profile references so profile trust is genuinely exercised.",
+    "Storm fixture uses admitted 20000 raw RPS and excessive expanded work, not DTO-invalid 50000 RPS.",
+    "Test-local ThrottlerStorageService reset runs at case boundaries only; actual guard still allows six and blocks seventh, then repeats after reset.",
+    "Exact installed throttler guard/storage implementation hashes added to tool inventory."
+  ],
+  "initialFailures": [
+    "Initial regression run exposed storm raw baselineRps=50000 exceeding DTO maximum 20000; corrected test-only fixture to 20000 with excessive expanded work; original 3-failure output retained.",
+    "Additional JSON-parser regression initially could not resolve direct express under pnpm; resolved the actual parser through @nestjs/platform-express without installing or changing dependencies; initial output retained."
+  ],
+  "authority": {
+    "inactiveReceiptStatus": "INACTIVE",
+    "attemptsAuthorized": 0,
+    "ownerAuthorization": null,
+    "activeReceiptExists": false,
+    "attemptExists": false,
+    "runExists": false,
+    "dllRebuilt": false,
+    "dllLoaded": false,
+    "physicalExecution": false
+  },
+  "remaining": {
+    "stage8": "COMPLETE",
+    "m4g2": "OPEN",
+    "m6": "OPEN",
+    "stage9": "INCOMPLETE",
+    "next": "Exact inactive V8 review before separate owner execution authorization"
+  }
+}

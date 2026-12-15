@@ -1,0 +1,33 @@
+{
+  "format": "stressforge-stage9-m4-qualification-foundation-draft1",
+  "status": "INCOMPLETE_NON_EXECUTABLE",
+  "executionAuthorized": false,
+  "acceptance": false,
+  "productionCalibrated": false,
+  "sourceInventory": [
+    {
+      "path": "calibration/region-lab/stage9-qualification/analysis.mjs",
+      "sha256": "ac265d5b9fa3d10b70c4322cae74e3d2e04d2744a7f879507f868bd6e1dc290a"
+    },
+    {
+      "path": "calibration/region-lab/stage9-qualification/analysis.test.mjs",
+      "sha256": "b86841ed9926d0d64dc6e2d327a9fd44d79fd755c09c102ad3822cfd8b05eb57"
+    }
+  ],
+  "offline": {
+    "testsPassed": 12,
+    "testsFailed": 0,
+    "deliberateFaultsDetected": 8,
+    "deliberateFaultsTotal": 8,
+    "productionSourceUnchangedDuringFaults": true
+  },
+  "missing": [
+    "Independent physical reference collector and bounded ownership/cleanup lifecycle",
+    "Actual versioned scenario/prediction adapter with exact model import closure",
+    "Qualified monotonic clock and dispatch/resource/power observations",
+    "Extension-specific lifecycle metrics and expected-event comparisons",
+    "Exact matrix, repetitions and total execution budget",
+    "Raw artifact provenance, all-case aggregation and execution ledger/activation binding",
+    "Final source/package byte inventory and review before owner authorization"
+  ]
+}

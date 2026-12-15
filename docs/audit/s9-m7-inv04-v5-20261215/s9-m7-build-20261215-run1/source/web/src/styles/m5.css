@@ -1,0 +1,133 @@
+.ed.m5-editor {
+  display: grid;
+  height: min(650px, calc(100dvh - 310px));
+  min-height: 500px;
+  grid-template-columns: 208px minmax(0, 1fr) 276px;
+}
+.m5-canvas:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+.m5-canvas .cv-empty {
+  pointer-events: none;
+}
+.m5-editor .pal-item {
+  touch-action: none;
+}
+.m5-editor .pal-item .cp {
+  display: block;
+}
+.m5-editor .ed-props .input {
+  min-width: 0;
+}
+.m5-editor .ed-props .row > input {
+  width: 110px;
+  max-width: 100%;
+}
+.m5-editor .ed-props .row {
+  flex-wrap: wrap;
+}
+.m5-editor .pal-group .eyebrow {
+  font-weight: 600;
+  margin: 0 6px 5px;
+}
+.m5-editor .cv-node:focus-visible {
+  outline: none;
+}
+.m5-editor .cv-node:focus-visible .cv-node-body {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.m5-live {
+  padding: 10px 14px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+.m5-minimap {
+  padding: 0;
+}
+.m5-minimap svg {
+  width: 100%;
+  height: 100%;
+}
+.m5-editor .cv-tools .btn {
+  flex-shrink: 0;
+}
+.m5-editor .cv-zoom {
+  font-size: 11px;
+  min-width: 35px;
+  text-align: center;
+}
+.m5-workspace {
+  min-width: 0;
+}
+.m5-workspace .ed-narrow {
+  padding: 28px;
+}
+.m5-editor .cv-glyph {
+  color: var(--ink-2);
+}
+.m5-editor .cv-edge {
+  stroke: var(--ink-3);
+  stroke-width: 1.6;
+}
+@media (max-width: 1200px) {
+  .ed.m5-editor {
+  display: grid;
+    grid-template-columns: 168px minmax(0, 1fr) 248px;
+  }
+  .m5-editor .pal-item .txt {
+    display: block;
+  }
+  .m5-editor .ed-palette .hint {
+    display: block;
+  }
+  .m5-editor .props-sec {
+    padding: 12px;
+  }
+  .m5-editor .cv-mini {
+    width: 130px;
+    height: 84px;
+  }
+}
+@media (max-width: 899px) {
+  .ed.m5-editor {
+  display: grid;
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m5-editor * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (min-width: 900px) {
+  .m5-workspace .ed-narrow { display: none; }
+}
+/* M6 interactive edges/ports retain the prototype canvas geometry. */
+.m5-editor .m6-edge-hit {pointer-events:stroke;cursor:pointer;}
+.m5-editor .cv-edge.is-sel, .m5-editor [data-edge]:focus-visible .cv-edge {stroke:var(--accent);stroke-width:3;}
+.m5-editor [data-edge]:focus-visible {outline:none;}
+.m5-editor .cv-port {fill:var(--surface);stroke:var(--accent);stroke-width:2;cursor:crosshair;pointer-events:all;}
+.m6-link-preview {fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4;}
+.m6-connect-hint {position:absolute;bottom:12px;left:12px;right:12px;margin:0;padding:8px;background:var(--surface);color:var(--ink);font-size:11px;pointer-events:none;}
+.m5-editor .ed-props select {width:100%;min-width:0;}
+
+/* Keep the twelve-type inventory discoverable within the independently scrolling palette. */
+.m9-palette-note { position:sticky; top:-12px; z-index:2; margin:0; padding:8px 0; background:var(--surface); color:var(--ink-3); border-bottom:1px solid var(--line-soft); font-size:11px; }
+
+/* Preserve the full load-state legend beside the properties panel. */
+.m5-editor .cv-legend { max-width:calc(100% - 208px); flex-wrap:wrap; gap:4px 12px; }
+@media (max-width:1200px) { .m5-editor .pal-item { grid-template-columns:32px minmax(0,1fr); justify-items:stretch; } .m5-editor .pal-group .eyebrow { display:block; } }
+
+@media (max-width:1200px) { .m5-editor .cv-legend { max-width:calc(100% - 166px); } }
+
+/* Component-anchored notes: a count marker beside a component (docs/COMPONENT-NOTES-SCOPE.md). The number is the signal, not colour. */
+.cv-notes-marker { cursor: pointer; outline: none; }
+.cv-notes-marker-body { fill: var(--accent); stroke: var(--surface); stroke-width: 1.5; }
+.cv-notes-marker-count { font: 700 12px var(--font-mono); fill: #fff; pointer-events: none; }
+.cv-notes-marker:hover .cv-notes-marker-body { fill: var(--ink-2); }
+.cv-notes-marker:focus-visible .cv-notes-marker-body { stroke: var(--ink); stroke-width: 2.5; }

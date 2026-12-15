@@ -1,0 +1,87 @@
+{
+  "scope": "EXACT_SOURCE_ONLY_REVIEW_V4_INV03_ENGINEERING_PACKET",
+  "date": "2026-12-13",
+  "reviewer": "Antigravity (solo, no subagents)",
+  "verdict": "CHANGES_REQUIRED",
+  "packet": {
+    "path": "docs/audit/s9-m6-inv03-v4-20261213/m6-containment-protocol.proposed.json",
+    "sha256": "b19c7509370d8a784cad365173048086c74749c6aefea112ddb1d2c109cbd0d8",
+    "pinsVerified": 468,
+    "baselinesVerified": 4,
+    "v3PinsPreserved": 465,
+    "v3PacketSha256": "d207c4bbc65f5597c8de995d4c8a6db02769dfb18be4489b1cdf9d75d0c1e7e6",
+    "inactiveReceiptSha256": "ef0edf57f6bf27dd7c6a3dfbbfdbcfa4d625568a597b161cc327a2ab3f2fd5e1",
+    "ownedHostTreeSourceSha256": "9ee52d5c647b99ad605768106bf93b1830ac0fd8b7c9211f9ae9b7d68496f484"
+  },
+  "authorityState": {
+    "receiptActive": false,
+    "nativeBuilt": false,
+    "nativeLoaded": false,
+    "nativeQualified": false,
+    "physicalExecutionOccurred": false,
+    "stage8Complete": true,
+    "m4G2Open": true,
+    "m6Open": true,
+    "stage9Complete": false,
+    "productionCalibrated": false
+  },
+  "independentOfflineVerification": {
+    "readinessChecksPassed": 22,
+    "unsafePacketMutationsRejected": 17,
+    "ps5LifecycleChecksPassed": 42,
+    "lifecycleFaultsDetected": 4,
+    "containmentFaultsDetected": 11,
+    "jsSyntaxChecksPassed": 6,
+    "ps5ParserChecksPassed": 3,
+    "defaultReviewOnlyLauncherPassed": true,
+    "nativePendingActivationGateRejected": true,
+    "v4PacketDirectoryUntouched": true
+  },
+  "findings": [
+    {
+      "id": "V4-F1",
+      "severity": "P1",
+      "title": "Swallowed Invoke-Docker timeout/deadline exceptions in pg_isready loops renew workload budget by +120 s via $cleanupMode (violating V3-R6 & R2) and sleep 30 s past $deadline; DB-outage wait also uncapped",
+      "locations": [
+        "docs/audit/s9-m6-inv03-v4-20261213/Run-M6BackendAndContainment.ps1:110-111",
+        "docs/audit/s9-m6-inv03-v4-20261213/Run-M6BackendAndContainment.ps1:114",
+        "docs/audit/s9-m6-inv03-v4-20261213/Run-M6BackendAndContainment.ps1:132",
+        "docs/audit/s9-m6-inv03-v4-20261213/HostTrees.ps1:4-9,21-22,52,61-63"
+      ],
+      "evidence": [
+        "docs/audit/s9-m6-inv03-v4-review-20261213/repro-f1a.json",
+        "docs/audit/s9-m6-inv03-v4-review-20261213/review-probes.json"
+      ],
+      "reproducedOffline": true
+    },
+    {
+      "id": "V4-F2",
+      "severity": "P2",
+      "title": "Clear-OwnedHostTrees runs only before Remove-Owned in finally, leaving cleanup-phase failed-Resume host trees unkilled and undisposed until PowerShell exit",
+      "locations": [
+        "docs/audit/s9-m6-inv03-v4-20261213/Run-M6BackendAndContainment.ps1:161-166",
+        "docs/audit/s9-m6-inv03-v4-20261213/HostTrees.ps1:25-27,67-70"
+      ],
+      "evidence": [
+        "docs/audit/s9-m6-inv03-v4-review-20261213/review-probes.json"
+      ],
+      "reproducedOffline": true
+    },
+    {
+      "id": "V4-F3",
+      "severity": "P2",
+      "title": "OwnedHostTree.cs edge-case races/validations, Run-Jest finally HasExited accounting rethrow, and under-specified native-build-plan.inactive.json compiler/output/qualification contract",
+      "locations": [
+        "docs/audit/s9-m6-inv03-v4-20261213/OwnedHostTree.cs:255,271,284,295",
+        "docs/audit/s9-m6-inv03-v4-20261213/Run-M6BackendAndContainment.ps1:118",
+        "docs/audit/s9-m6-inv03-v4-20261213/native-build-plan.inactive.json:9-23"
+      ],
+      "evidence": [
+        "docs/ANTIGRAVITY-STAGE9-INV03-V4-PACKET-REVIEW-2026-12-13.md"
+      ],
+      "reproducedOffline": false,
+      "sourceInspectionConfirmed": true
+    }
+  ],
+  "nextTask": "Remediate V4-F1 (P1), V4-F2 (P2), and V4-F3 (P2), expand lifecycle regressions to cover pg_isready deadline expiry and cleanup-phase Resume failure, tighten native-build-plan.inactive.json with rooted toolchain/output/qualification criteria, and freeze a fresh inactive V5 engineering packet for narrow re-review BEFORE approving native build/freeze."
+}

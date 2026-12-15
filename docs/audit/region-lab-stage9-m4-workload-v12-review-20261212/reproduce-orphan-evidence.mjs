@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {workloadCellsV12} from '../../../calibration/region-lab/stage9-qualification/workload-contract-v12.mjs';
+import {workloadFixtureV12,driveV12} from '../../../calibration/region-lab/stage9-qualification/workload-fixture-v12.mjs';
+import {runWorkloadCellV12} from '../../../calibration/region-lab/stage9-qualification/workload-session-v12.mjs';
+import {replayWorkloadCaptureV12,evaluateWorkloadCellV12} from '../../../calibration/region-lab/stage9-qualification/workload-evaluation-v12.mjs';
+const cell = workloadCellsV12.find(c => c.mode === 'orphan-after-intermediate-exit');
+const fixture = workloadFixtureV12(cell);
+const profile = fixture.spawner.profile;
+const emit = fixture.w.kernel.emit;
+fixture.w.kernel.emit = (bytes, ...rest) => {
+  const message = JSON.parse(bytes);
+  if (message.kind !== 'intermediate-closed') return emit(bytes, ...rest);
+  const {reportedLeafPid, ...heartbeat} = message;
+  return emit(Buffer.from(JSON.stringify({...heartbeat, kind: 'heartbeat'}) + '\n'), ...rest);
+};
+const capture = await driveV12(runWorkloadCellV12({...fixture, cell, persist: async () => ({durable: true})}), fixture.clock);
+const result = JSON.parse(JSON.stringify(capture));
+assert.equal(result.orphanAt, null);
+assert.equal(result.controls.some(x => x.message.kind === 'intermediate-closed'), false);
+assert.equal(evaluateWorkloadCellV12(cell, result, profile).sourceChecksPass, false);
+result.orphanAt = result.startParentMs;
+assert.equal(replayWorkloadCaptureV12(result, profile, 'INJECTED_TEST_NOT_PHYSICAL').rawReplay, true);
+assert.equal(evaluateWorkloadCellV12(cell, result, profile).sourceChecksPass, true);
+console.log(JSON.stringify({finding:'R3', scope:'OFFLINE_INJECTED_FIXTURE', closeEventCaptured:false, rawReplay:true, sourceChecksPass:true}));

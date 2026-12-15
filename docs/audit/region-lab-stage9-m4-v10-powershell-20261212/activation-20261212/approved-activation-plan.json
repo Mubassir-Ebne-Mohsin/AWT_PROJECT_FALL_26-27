@@ -1,0 +1,28 @@
+{
+  "status": "NOT_AUTHORIZED",
+  "packetSha256": "da2c73801216915c40f6530033d610533ac8cca47b7303ac182c8917424a2a33",
+  "runId": "s9-m4-bootstrap-v10-20261212-screen2",
+  "receiptTemplateSha256": "ca84c86857d0455b9680d444ccc29dee2b5c0f200019cf394c77aa81b60d54ac",
+  "activeReceiptPath": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-stage9-m4-v10-powershell-20261212\\receipt.active.json",
+  "outputRoot": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-stage9-m4-v10-powershell-20261212\\runs",
+  "launcherPath": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-stage9-m4-v10-powershell-20261212\\Run-StandaloneBootstrap.ps1",
+  "launcherSha256": "21cc21a06fd7a5c0ee9013e167591574bf0e8c5b8aa2eb17809ecc61f34fc317",
+  "attemptConsumed": "Frozen CLI creates exclusive attempt record before embedded host checks, including failed checks. Advisory PowerShell RAM/CPU checks do not invoke the measured CLI and do not consume its ledger.",
+  "forbidden": [
+    "rebuild",
+    "automatic retry",
+    "gate changes",
+    "workload child",
+    "old receipt or ledger reuse",
+    "14-cell runtime/load campaign",
+    "18-cell diagnostic",
+    "full numerical campaign"
+  ],
+  "steps": [
+    "Owner approves this exact fresh packet/activation plan.",
+    "Create only the new active receipt from this inactive template; preserve the consumed screen1.",
+    "Owner closes Codex/unused apps, plugs into AC and invokes the standalone PowerShell launcher once with -Execute.",
+    "Launcher performs advisory checks, then invokes the unchanged measured CLI once.",
+    "Preserve raw outputs and return them for review."
+  ]
+}

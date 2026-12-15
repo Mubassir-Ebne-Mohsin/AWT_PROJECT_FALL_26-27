@@ -1,0 +1,495 @@
+{
+  "format": "S9_M4_V22_RUN1_SAVED_EVIDENCE_REVIEW",
+  "reviewedUtc": "2026-12-13T09:24:34.516Z",
+  "verdict": "FAILED_OR_INCOMPLETE_ATTEMPT_CONSUMED",
+  "runId": "s9-m4-controlled-acceptance-v22-20261213-run1",
+  "packetSha256": "fc7a78233bec6001ee5ee2c551af24fe74fca3da6f09b15fbde291df0c41cda5",
+  "packetPinsVerified": 51,
+  "activeReceiptSha256": "f0f15385e2687776e916260b5eb5844298f473484567f581fb5fbed673b7b53a",
+  "inactiveReceiptSha256": "ff2fa9ce7abd5b3db3f6bcc0cfe7fc03e192b882a5bf247f66c8b3e7d01c8a9f",
+  "preservedBaselines": {
+    "stage8ProtocolSha256": "1baef7141c80251dcfbb3cca6d9f6b4f877a0ccb99e4ec682d4fc5048fcfc0c0",
+    "v20QualifiedPacketSha256": "50643b7d7995e9fcf9b2d38360a94537dd61c7deb996bd3502b05d9350f651fb",
+    "v21FailedEvidenceFilesVerified": 13,
+    "v21FailedEvidenceFilesExpected": 13
+  },
+  "attemptConsumed": true,
+  "attempts": 1,
+  "manualInvocations": 1,
+  "strictFullVerifierRejected": true,
+  "strictFullVerifierError": "ACCEPTANCE_MANIFEST_MISSING:case-7-intent.json",
+  "manifestHashesVerified": 41,
+  "manifestTotalBytes": 47735602,
+  "monitoringDurableFiles": 25,
+  "monitoringReplays": 7,
+  "casesExecuted": 7,
+  "cellsPassed": 6,
+  "cellsRequired": 14,
+  "aggregateRequiredPassed": 22,
+  "aggregateRequiredTotal": 22,
+  "lifecyclePassedAcrossExecuted": 134,
+  "lifecycleTotalAcrossExecuted": 136,
+  "hostMetrics": {
+    "resourceSamples": 2194,
+    "powerSamples": 174,
+    "allPowerOnline": true,
+    "minimumAvailableMiB": 3152.13671875,
+    "maximumAvailableMiB": 3321.6328125,
+    "minimumRamMarginMiB": 1104.13671875,
+    "minimumLogicalCpus": 12,
+    "maxResourceGapMs": 309.088,
+    "maxPowerGapMs": 1018.0033,
+    "maxPowerHelperMs": 43.9748,
+    "hostElapsedMs": 161889.8847,
+    "hostCoverageAcrossExecutedWindows": {
+      "consistent": true,
+      "sampledNotContinuous": true
+    },
+    "hostFailureField": "CELL_FAILED:all-five-rep1"
+  },
+  "timingAndSchedulerAcrossExecuted": {
+    "worstGeneratorP99Ms": 0.4859,
+    "worstGeneratorMaxMs": 7.2649,
+    "maxWakeupRegistrations": 8401,
+    "totalFallbackWakeups": 0,
+    "allNativeJobClosuresVerified": true
+  },
+  "cells": [
+    {
+      "index": 0,
+      "cellId": "pool-healthy-rep1",
+      "family": "pool-healthy",
+      "metricTier": "FULL_WITH_PERCENTILES",
+      "sourceChecksPass": true,
+      "failures": [],
+      "aggregateChecksPassed": 4,
+      "aggregateChecksRequired": 4,
+      "lifecycleChecksPassed": 12,
+      "lifecycleChecksTotal": 12,
+      "metrics": {
+        "throughputRps": 100,
+        "errorRate": 0,
+        "p50Ms": 6.3321,
+        "p95Ms": 6.6812,
+        "generatorP99Ms": 0.2993,
+        "generatorMaxMs": 6.8276
+      },
+      "durationParentMs": 23204.36,
+      "nativeJobClosure": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true,
+        "forceUsed": false,
+        "shimExitCode": 0
+      },
+      "scheduler": {
+        "executed": 18904,
+        "immediateDrains": 2101,
+        "wakeupRegistrations": 8401,
+        "fallbackWakeups": 0
+      },
+      "rawFileSha256": "258afe48133565f4a6a274b921205c7df8985db8ba7c7a43ff407825901f4fc7",
+      "rawFileBytes": 5170038
+    },
+    {
+      "index": 1,
+      "cellId": "pool-pressure-rep1",
+      "family": "pool-pressure",
+      "metricTier": "SATURATED_LOW_SUCCESS_RATES_AND_LIFECYCLE",
+      "sourceChecksPass": true,
+      "failures": [],
+      "aggregateChecksPassed": 2,
+      "aggregateChecksRequired": 2,
+      "lifecycleChecksPassed": 12,
+      "lifecycleChecksTotal": 12,
+      "metrics": {
+        "throughputRps": 24.95,
+        "errorRate": 0.7338666666666667,
+        "p50Ms": 132.01,
+        "p95Ms": 140.5667,
+        "generatorP99Ms": 0.4859,
+        "generatorMaxMs": 6.9605
+      },
+      "durationParentMs": 22647.19,
+      "nativeJobClosure": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true,
+        "forceUsed": false,
+        "shimExitCode": 0
+      },
+      "scheduler": {
+        "executed": 15476,
+        "immediateDrains": 2231,
+        "wakeupRegistrations": 7447,
+        "fallbackWakeups": 0
+      },
+      "rawFileSha256": "6f8e24e4af967e38c186fa5c6f208e25cc10ff4253969d443c8f6eba20328564",
+      "rawFileBytes": 4345324
+    },
+    {
+      "index": 2,
+      "cellId": "breaker-retry-rep1",
+      "family": "breaker-retry",
+      "metricTier": "SATURATED_LOW_SUCCESS_RATES_AND_LIFECYCLE",
+      "sourceChecksPass": true,
+      "failures": [],
+      "aggregateChecksPassed": 2,
+      "aggregateChecksRequired": 2,
+      "lifecycleChecksPassed": 24,
+      "lifecycleChecksTotal": 24,
+      "metrics": {
+        "throughputRps": 20.3,
+        "errorRate": 0.7834666666666666,
+        "p50Ms": 121.967,
+        "p95Ms": 222.5796,
+        "generatorP99Ms": 0.4671,
+        "generatorMaxMs": 7.2649
+      },
+      "durationParentMs": 22664.34,
+      "nativeJobClosure": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true,
+        "forceUsed": false,
+        "shimExitCode": 0
+      },
+      "scheduler": {
+        "executed": 12011,
+        "immediateDrains": 2216,
+        "wakeupRegistrations": 7349,
+        "fallbackWakeups": 0
+      },
+      "rawFileSha256": "77b43f82e4ddca5c2bac41c0b5ace98af6ccfc94cc11e6684a9dc518b2f91389",
+      "rawFileBytes": 4556590
+    },
+    {
+      "index": 3,
+      "cellId": "autoscale-ramp-rep1",
+      "family": "autoscale-ramp",
+      "metricTier": "FULL_WITH_PERCENTILES",
+      "sourceChecksPass": true,
+      "failures": [],
+      "aggregateChecksPassed": 4,
+      "aggregateChecksRequired": 4,
+      "lifecycleChecksPassed": 17,
+      "lifecycleChecksTotal": 17,
+      "metrics": {
+        "throughputRps": 100,
+        "errorRate": 0,
+        "p50Ms": 25.3674,
+        "p95Ms": 25.9498,
+        "generatorP99Ms": 0.461,
+        "generatorMaxMs": 5.5649
+      },
+      "durationParentMs": 22633.71,
+      "nativeJobClosure": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true,
+        "forceUsed": false,
+        "shimExitCode": 0
+      },
+      "scheduler": {
+        "executed": 18027,
+        "immediateDrains": 2048,
+        "wakeupRegistrations": 7765,
+        "fallbackWakeups": 0
+      },
+      "rawFileSha256": "a424ed3b174212aceac8f96b4e64e443bbf2a93bb90a3d2b6529fb479efef0be",
+      "rawFileBytes": 4951144
+    },
+    {
+      "index": 4,
+      "cellId": "dns-no-fallback-rep1",
+      "family": "dns-no-fallback",
+      "metricTier": "FULL_WITH_PERCENTILES",
+      "sourceChecksPass": true,
+      "failures": [],
+      "aggregateChecksPassed": 4,
+      "aggregateChecksRequired": 4,
+      "lifecycleChecksPassed": 18,
+      "lifecycleChecksTotal": 18,
+      "metrics": {
+        "throughputRps": 84.85,
+        "errorRate": 0.1515,
+        "p50Ms": 6.376,
+        "p95Ms": 6.7321,
+        "generatorP99Ms": 0.2947,
+        "generatorMaxMs": 4.1489
+      },
+      "durationParentMs": 22645.42,
+      "nativeJobClosure": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true,
+        "forceUsed": false,
+        "shimExitCode": 0
+      },
+      "scheduler": {
+        "executed": 17140,
+        "immediateDrains": 2095,
+        "wakeupRegistrations": 7828,
+        "fallbackWakeups": 0
+      },
+      "rawFileSha256": "85130e2ee185285039e4b97d8ad394d867c21baa4300029871b9c10e97eaee7d",
+      "rawFileBytes": 6084444
+    },
+    {
+      "index": 5,
+      "cellId": "dns-fallback-rep1",
+      "family": "dns-fallback",
+      "metricTier": "FULL_WITH_PERCENTILES",
+      "sourceChecksPass": true,
+      "failures": [],
+      "aggregateChecksPassed": 4,
+      "aggregateChecksRequired": 4,
+      "lifecycleChecksPassed": 18,
+      "lifecycleChecksTotal": 18,
+      "metrics": {
+        "throughputRps": 96.95,
+        "errorRate": 0.0305,
+        "p50Ms": 6.3553,
+        "p95Ms": 6.6996,
+        "generatorP99Ms": 0.2324,
+        "generatorMaxMs": 5.5703
+      },
+      "durationParentMs": 22731.79,
+      "nativeJobClosure": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true,
+        "forceUsed": false,
+        "shimExitCode": 0
+      },
+      "scheduler": {
+        "executed": 18596,
+        "immediateDrains": 2095,
+        "wakeupRegistrations": 8316,
+        "fallbackWakeups": 0
+      },
+      "rawFileSha256": "ca28d9e40628e8cf40408461ebd5418263cbcb4e5c1a543c9870dcb16d29256e",
+      "rawFileBytes": 6576885
+    },
+    {
+      "index": 6,
+      "cellId": "all-five-rep1",
+      "family": "all-five",
+      "metricTier": "SATURATED_LOW_SUCCESS_RATES_AND_LIFECYCLE",
+      "sourceChecksPass": false,
+      "failures": [
+        "LIFECYCLE_TOLERANCE:retry.endTokens",
+        "LIFECYCLE_TOLERANCE:dns.cacheMisses"
+      ],
+      "aggregateChecksPassed": 2,
+      "aggregateChecksRequired": 2,
+      "lifecycleChecksPassed": 33,
+      "lifecycleChecksTotal": 35,
+      "metrics": {
+        "throughputRps": 20.05,
+        "errorRate": 0.7995,
+        "p50Ms": 153.4726,
+        "p95Ms": 159.9696,
+        "generatorP99Ms": 0.3186,
+        "generatorMaxMs": 4.8521
+      },
+      "durationParentMs": 22760.76,
+      "nativeJobClosure": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true,
+        "forceUsed": false,
+        "shimExitCode": 0
+      },
+      "scheduler": {
+        "executed": 13435,
+        "immediateDrains": 2241,
+        "wakeupRegistrations": 5685,
+        "fallbackWakeups": 0
+      },
+      "rawFileSha256": "e1081ad60d2145dc59abdcabcacdca5ec02de30bf101fbf8e994921c97e635a1",
+      "rawFileBytes": 6012192
+    }
+  ],
+  "cell6RootCauseDiagnosis": {
+    "cellId": "all-five-rep1",
+    "aggregateChecksPassed": "2/2 (throughput 20.05 vs 19.60 RPS; errorRate 0.7995 vs 0.8040)",
+    "lifecycleChecksPassed": "33/35",
+    "failingChecks": [
+      "LIFECYCLE_TOLERANCE:dns.cacheMisses",
+      "LIFECYCLE_TOLERANCE:retry.endTokens"
+    ],
+    "hostRamOrAcBlocker": false,
+    "nativeContainmentClean": true,
+    "simulatorAccuracyDefectFound": false,
+    "finding1DnsCacheMissesAliasing": {
+      "observed": {
+        "cacheMisses": 11,
+        "coalescedWaiters": 6,
+        "upstreamLookups": 5
+      },
+      "predicted": {
+        "cacheMisses": 5,
+        "coalescedWaiters": 0,
+        "upstreamLookups": 5
+      },
+      "tolerance": 5,
+      "acrossAllThreeDnsFamiliesUpstreamLookups": {
+        "dns-no-fallback-rep1": {
+          "observed": 5,
+          "predicted": 5,
+          "rawMissesObs": 10,
+          "coalescedObs": 5
+        },
+        "dns-fallback-rep1": {
+          "observed": 5,
+          "predicted": 5,
+          "rawMissesObs": 10,
+          "coalescedObs": 5
+        },
+        "all-five-rep1": {
+          "observed": 5,
+          "predicted": 5,
+          "rawMissesObs": 11,
+          "coalescedObs": 6
+        }
+      },
+      "cell6RawDnsMissEvents": [
+        {
+          "id": "r400_a1",
+          "atMs": 4005.385,
+          "coalesced": false
+        },
+        {
+          "id": "r401_a1",
+          "atMs": 4015.19,
+          "coalesced": true
+        },
+        {
+          "id": "r802_a1",
+          "atMs": 8025.118,
+          "coalesced": false
+        },
+        {
+          "id": "r803_a1",
+          "atMs": 8035.179,
+          "coalesced": true
+        },
+        {
+          "id": "r1204_a1",
+          "atMs": 12045.122,
+          "coalesced": false
+        },
+        {
+          "id": "r1205_a1",
+          "atMs": 12055.268,
+          "coalesced": true
+        },
+        {
+          "id": "r1606_a1",
+          "atMs": 16065.168,
+          "coalesced": false
+        },
+        {
+          "id": "r1605_a2",
+          "atMs": 16065.244,
+          "coalesced": true
+        },
+        {
+          "id": "r1607_a1",
+          "atMs": 16075.172,
+          "coalesced": true
+        },
+        {
+          "id": "r2008_a1",
+          "atMs": 20085.176,
+          "coalesced": false
+        },
+        {
+          "id": "r2009_a1",
+          "atMs": 20095.112,
+          "coalesced": true
+        }
+      ],
+      "explanation": "All 3 DNS families configure arrivalPeriod = 10.0 ms and dns lookupLatencyMs = 10.0 ms. On the ideal discrete clock, each 10.0 ms lookup finishes before the next 10.0 ms arrival (0 coalesced waiters, 5 misses). On the real OS clock, each 10.0 ms lookup takes ~10.05-10.2 ms, so the next arrival lands ~0.1-0.2 ms before lookup completion and coalesces (+5 coalesced waiters in all 3 families, plus 1 retry r1605_a2 at 16065.244 ms in all-five-rep1). Upstream cache refreshes (cacheMisses - coalescedWaiters) were exactly 5 vs 5 across all 3 DNS families (0% error)."
+    },
+    "finding2RetryEndTokensPhaseSensitivity": {
+      "observed": {
+        "firstAttempts": 2000,
+        "retriesRequested": 1165,
+        "retriesGranted": 371,
+        "retriesSuppressedByBudget": 794,
+        "amplificationRatio": 1.1855,
+        "minTokensObserved": 2.220446049250313e-16,
+        "endTokens": 10,
+        "breakerOpenCycleMs": 720,
+        "lastBreakerTransitions": [
+          [
+            20245,
+            2
+          ],
+          [
+            20295,
+            0
+          ],
+          [
+            20465,
+            1
+          ],
+          [
+            20965,
+            2
+          ]
+        ]
+      },
+      "predicted": {
+        "firstAttempts": 2000,
+        "retriesRequested": 1153,
+        "retriesGranted": 380,
+        "retriesSuppressedByBudget": 773,
+        "amplificationRatio": 1.19,
+        "minTokensObserved": 0,
+        "endTokens": 2.9999999999999996,
+        "breakerOpenCycleMs": 720,
+        "lastBreakerTransitions": [
+          [
+            20115,
+            1
+          ],
+          [
+            20615,
+            2
+          ],
+          [
+            20665,
+            0
+          ],
+          [
+            20835,
+            1
+          ]
+        ]
+      },
+      "tolerance": 2,
+      "explanation": "In all-five-rep1, the circuit breaker oscillates with an identical 720 ms period in both simulator and physical run (20835-20115=720 ms predicted vs 20465-19745=720 ms physical). During each 500 ms OPEN window, CIRCUIT_OPEN failures consume 0 retry tokens while 50 arrivals deposit +10 tokens, refilling the bucket from 0 to burstAllowance=10. A 350 ms phase shift accumulated during the DNS outage places t=21000 ms at the end of a 500 ms OPEN window physically (endTokens=10) versus 165 ms into an OPEN window in the simulator (endTokens=3.0), while cumulative retry counters match within <3% (retriesGranted 371 vs 380, retriesSuppressedByBudget 794 vs 773, amplificationRatio 1.1855 vs 1.1900, minTokensObserved ~0 vs 0)."
+    }
+  },
+  "controlledExtensionAccepted": false,
+  "acceptance": false,
+  "productionCalibrated": false,
+  "stage9Complete": false
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "args": [
+      "docs/audit/s9-m6-backend-containment-prep-20261213/verify-m6-protocol.mjs",
+      "--verify-only",
+      "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\s9-m6-backend-containment-prep-20261213\\m6-containment-protocol.proposed.json"
+    ],
+    "exit": 0,
+    "output": "{\"protocolSha256\":\"fe054bfe0eb8b92adf476073f4b41ba670dbc3de437eec3f959aaf82da474da5\",\"verified\":true,\"pins\":461,\"baselines\":4,\"sourceOnly\":true,\"executionAuthorized\":false}\n"
+  },
+  {
+    "args": [
+      "--test",
+      "docs/audit/s9-m6-backend-containment-prep-20261213/readiness.test.mjs"
+    ],
+    "exit": 0,
+    "output": "✔ complete inactive INV-03 source and baseline inventory verifies without live work (498.1001ms)\n✔ reject unsafe protocol mutation: memory (3.0578ms)\n✔ reject unsafe protocol mutation: swap (1.1321ms)\n✔ reject unsafe protocol mutation: pids (1.6048ms)\n✔ reject unsafe protocol mutation: wall (1.0087ms)\n✔ reject unsafe protocol mutation: RAM (0.923ms)\n✔ reject unsafe protocol mutation: retry (0.9339ms)\n✔ reject unsafe protocol mutation: parent exit omitted (0.8481ms)\n✔ reject unsafe protocol mutation: fake Redis (0.944ms)\n✔ reject unsafe protocol mutation: fake DB outage (1.0264ms)\n✔ reject unsafe protocol mutation: scope (0.9954ms)\n✔ reject unsafe protocol mutation: owner port (0.987ms)\n✔ reject unsafe protocol mutation: source omitted (12.1502ms)\n✔ reject unsafe protocol mutation: source hash (85.5433ms)\n✔ reject unsafe protocol mutation: tool omitted (323.0622ms)\n✔ reject unsafe protocol mutation: image changed (1.0858ms)\n✔ no active receipt, attempt or run created during preparation (1.0407ms)\n✔ launcher uses owned labels/IDs, deadlines, immutable receipt and review-only boundary (3.5792ms)\n✔ isolated compiler cannot delete or overwrite existing directories (0.4052ms)\n✔ release compute has no Docker socket or delegated host cgroup privilege (0.2712ms)\nℹ tests 20\nℹ suites 0\nℹ pass 20\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1070.5163\n"
+  }
+]

@@ -1,0 +1,76 @@
+{
+  "source": "docs/audit/region-lab-stage9-m4-supervision-20261210/m4-lifecycle-diagnosis-final.json",
+  "sourceSha256": "4f80eafdf641460513eafe3b78898cbfe49031426f22f48ff135635f1f9a35ef",
+  "failures": [
+    {
+      "family": "dns-no-fallback",
+      "metric": "dns.authoritativeAnswerChanges",
+      "observed": 2,
+      "predicted": 4,
+      "status": "fail"
+    },
+    {
+      "family": "dns-fallback",
+      "metric": "dns.authoritativeAnswerChanges",
+      "observed": 2,
+      "predicted": 4,
+      "status": "fail"
+    },
+    {
+      "family": "all-five",
+      "metric": "breaker.rejectedOpenCalls",
+      "observed": 320,
+      "predicted": 324,
+      "status": "fail"
+    },
+    {
+      "family": "all-five",
+      "metric": "retry.retriesRequested",
+      "observed": 519,
+      "predicted": 534,
+      "status": "fail"
+    },
+    {
+      "family": "all-five",
+      "metric": "retry.retriesGranted",
+      "observed": 184,
+      "predicted": 192,
+      "status": "fail"
+    },
+    {
+      "family": "all-five",
+      "metric": "retry.retriesSuppressedByBudget",
+      "observed": 335,
+      "predicted": 342,
+      "status": "fail"
+    },
+    {
+      "family": "all-five",
+      "metric": "retry.retriesSuppressedByPolicy",
+      "observed": 489,
+      "predicted": 482,
+      "status": "fail"
+    },
+    {
+      "family": "all-five",
+      "metric": "dns.totalResolutions",
+      "observed": 1184,
+      "predicted": 1192,
+      "status": "fail"
+    },
+    {
+      "family": "all-five",
+      "metric": "dns.cacheHits",
+      "observed": 1182,
+      "predicted": 1190,
+      "status": "fail"
+    },
+    {
+      "family": "all-five",
+      "metric": "dns.authoritativeAnswerChanges",
+      "observed": 2,
+      "predicted": 4,
+      "status": "fail"
+    }
+  ]
+}

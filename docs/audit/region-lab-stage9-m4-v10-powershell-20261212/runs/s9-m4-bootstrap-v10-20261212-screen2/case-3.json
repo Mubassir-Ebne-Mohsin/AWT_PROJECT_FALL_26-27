@@ -1,0 +1,148 @@
+{
+  "format": "S9_M4_BOOTSTRAP_V10_CASE",
+  "name": "parent-eof",
+  "profileSha256": "68ed90c43f31bd134024929548bb852c266184b667424b8122ce4d7f677efc2a",
+  "runId": "s9-m4-bootstrap-v10-20261212-screen2-3",
+  "startParentMs": 2468.2641,
+  "endParentMs": 2530.4804,
+  "passed": true,
+  "error": null,
+  "result": {
+    "kind": "EXPECTED_NATIVE_REFUSAL_NOT_CLEAN_RELEASE",
+    "frames": [
+      {
+        "v": 8,
+        "ch": "shim",
+        "seq": 0,
+        "nativeMs": 18.3719,
+        "kind": "ready",
+        "pid": 21324,
+        "creationFileTime": "134415312703872842",
+        "protocolVersion": 8,
+        "imageSha256": "e4eeed9716aaeecbbe8ec5f0e3ddc26d20d512a39095361fdd583feb6a62129f",
+        "clockDomain": "NATIVE_STOPWATCH_ELAPSED_MS"
+      },
+      {
+        "v": 8,
+        "ch": "shim",
+        "seq": 1,
+        "nativeMs": 25.293200000000002,
+        "kind": "fault",
+        "code": "PARENT_LOST",
+        "raw": "PARENT_LOST"
+      }
+    ],
+    "join": {
+      "joined": true,
+      "exit": {
+        "code": 3,
+        "signal": null
+      },
+      "stdoutEnd": true,
+      "stderrEnd": true,
+      "closed": true,
+      "requestedKill": false,
+      "faults": []
+    }
+  },
+  "processJoin": {
+    "joined": true,
+    "exit": {
+      "code": 3,
+      "signal": null
+    },
+    "stdoutEnd": true,
+    "stderrEnd": true,
+    "closed": true,
+    "requestedKill": false,
+    "faults": []
+  },
+  "processEvidence": {
+    "mode": "PHYSICAL_CAPTURE_NOT_QUALIFIED",
+    "spawned": true,
+    "identity": {
+      "pid": 21324,
+      "creationFileTime": "134415312703872842"
+    },
+    "identityProvenance": "PINNED_SHIM_SELF_ATTESTATION_OVER_PRIVATE_STDOUT_MATCHED_TO_HELD_CHILD_PID",
+    "exit": {
+      "code": 3,
+      "signal": null
+    },
+    "stdoutEnd": true,
+    "stderrEnd": true,
+    "closed": true,
+    "requestedKill": false,
+    "faults": [],
+    "subscriptions": 0,
+    "raw": [
+      {
+        "channel": "stdout",
+        "receivedParentMs": 2525.7327,
+        "b64": "eyJ2Ijo4LCJjaCI6InNoaW0iLCJzZXEiOjAsIm5hdGl2ZU1zIjoxOC4zNzE5LCJraW5kIjoicmVhZHkiLCJwaWQiOjIxMzI0LCJjcmVhdGlvbkZpbGVUaW1lIjoiMTM0NDE1MzEyNzAzODcyODQyIiwicHJvdG9jb2xWZXJzaW9uIjo4LCJpbWFnZVNoYTI1NiI6ImU0ZWVlZDk3MTZhYWVlY2JiZThlYzVmMGUzZGRjMjZkMjBkNTEyYTM5MDk1MzYxZmRkNTgzZmViNmE2MjEyOWYiLCJjbG9ja0RvbWFpbiI6Ik5BVElWRV9TVE9QV0FUQ0hfRUxBUFNFRF9NUyJ9Cg=="
+      },
+      {
+        "channel": "stdout",
+        "receivedParentMs": 2526.6381,
+        "b64": "eyJ2Ijo4LCJjaCI6InNoaW0iLCJzZXEiOjEsIm5hdGl2ZU1zIjoyNS4yOTMyMDAwMDAwMDAwMDIsImtpbmQiOiJmYXVsdCIsImNvZGUiOiJQQVJFTlRfTE9TVCIsInJhdyI6IlBBUkVOVF9MT1NUIn0K"
+      }
+    ],
+    "rawBytes": 373,
+    "capture": {
+      "format": "S9_M4_BOOTSTRAP_V10_TRANSCRIPT",
+      "mode": "PHYSICAL_CAPTURE_NOT_QUALIFIED",
+      "overflow": false,
+      "events": [
+        {
+          "seq": 0,
+          "kind": "spawn",
+          "parentMs": 2471.7996,
+          "pid": 21324
+        },
+        {
+          "seq": 1,
+          "kind": "stdout",
+          "parentMs": 2525.7291,
+          "b64": "eyJ2Ijo4LCJjaCI6InNoaW0iLCJzZXEiOjAsIm5hdGl2ZU1zIjoxOC4zNzE5LCJraW5kIjoicmVhZHkiLCJwaWQiOjIxMzI0LCJjcmVhdGlvbkZpbGVUaW1lIjoiMTM0NDE1MzEyNzAzODcyODQyIiwicHJvdG9jb2xWZXJzaW9uIjo4LCJpbWFnZVNoYTI1NiI6ImU0ZWVlZDk3MTZhYWVlY2JiZThlYzVmMGUzZGRjMjZkMjBkNTEyYTM5MDk1MzYxZmRkNTgzZmViNmE2MjEyOWYiLCJjbG9ja0RvbWFpbiI6Ik5BVElWRV9TVE9QV0FUQ0hfRUxBUFNFRF9NUyJ9Cg=="
+        },
+        {
+          "seq": 2,
+          "kind": "stdinEnd",
+          "parentMs": 2526.069
+        },
+        {
+          "seq": 3,
+          "kind": "stdout",
+          "parentMs": 2526.6353,
+          "b64": "eyJ2Ijo4LCJjaCI6InNoaW0iLCJzZXEiOjEsIm5hdGl2ZU1zIjoyNS4yOTMyMDAwMDAwMDAwMDIsImtpbmQiOiJmYXVsdCIsImNvZGUiOiJQQVJFTlRfTE9TVCIsInJhdyI6IlBBUkVOVF9MT1NUIn0K"
+        },
+        {
+          "seq": 4,
+          "kind": "stdoutEnd",
+          "parentMs": 2528.7766
+        },
+        {
+          "seq": 5,
+          "kind": "stderrEnd",
+          "parentMs": 2528.8369
+        },
+        {
+          "seq": 6,
+          "kind": "exit",
+          "parentMs": 2530.3211,
+          "code": 3,
+          "signal": null
+        },
+        {
+          "seq": 7,
+          "kind": "close",
+          "parentMs": 2530.3379
+        }
+      ],
+      "sha256": "9a08cf04d52b582620ec854605f372417ed22fe2ed2ce6093488e637e5b42c71"
+    },
+    "physicalQualified": false
+  },
+  "physicalQualified": false,
+  "numericalAcceptance": false
+}

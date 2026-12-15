@@ -1,0 +1,54 @@
+{
+  "status": "SOURCE_CORRECTIONS_PREPARED_NATIVE_BUILD_FREEZE_PENDING",
+  "packetSha256": "b19c7509370d8a784cad365173048086c74749c6aefea112ddb1d2c109cbd0d8",
+  "inactiveReceiptSha256": "ef0edf57f6bf27dd7c6a3dfbbfdbcfa4d625568a597b161cc327a2ab3f2fd5e1",
+  "sourcePins": 468,
+  "nativeState": {
+    "frozen": false,
+    "qualified": false,
+    "binaryPath": null,
+    "binarySha256": null,
+    "sourcePath": "docs/audit/s9-m6-inv03-v4-20261213/OwnedHostTree.cs",
+    "sourceSha256": "9ee52d5c647b99ad605768106bf93b1830ac0fd8b7c9211f9ae9b7d68496f484",
+    "nativeBuildAuthorized": false
+  },
+  "checks": {
+    "lifecycle": {
+      "passed": 42,
+      "fault": "none",
+      "nativeLoaded": false,
+      "nativeCompiled": false,
+      "realChildrenStarted": false,
+      "physicalExecution": false,
+      "allTreesVerified": true,
+      "scope": "INJECTED_NATIVE_JOB_AND_PROCESS_MODEL_ONLY"
+    },
+    "lifecycleFaultsDetected": 4,
+    "readinessTests": 22,
+    "unsafePacketMutationsRejected": 17,
+    "containmentFaults": 11,
+    "jsSyntax": 6,
+    "powershellDefaultReviewOnly": true,
+    "nativePendingActivationRejected": true
+  },
+  "preservation": {
+    "v3ProtocolSha256": "d207c4bbc65f5597c8de995d4c8a6db02769dfb18be4489b1cdf9d75d0c1e7e6",
+    "v3PinsUnchanged": 465,
+    "backendSourcesAndTestsUnchanged": true,
+    "frozenBaselinesUnchanged": 4
+  },
+  "authority": {
+    "activeReceiptExists": false,
+    "attemptExists": false,
+    "runExists": false,
+    "nativeCompiled": false,
+    "nativeLoaded": false,
+    "physicalExecution": false
+  },
+  "limitations": [
+    "OwnedHostTree.cs has not been compiled, loaded or ABI/OS-qualified. Fake process models are not native evidence.",
+    "Packet is deliberately unactivatable until separately approved build/freeze and native qualification produce a fresh executable registration.",
+    "Retains original RAM/CPU/AC, Linux 256 MiB/32-task/zero-swap, job and invocation time limits.",
+    "Native library uses Windows 10+ JOB_LIST and an independent watchdog; actual OS behavior remains pending."
+  ]
+}

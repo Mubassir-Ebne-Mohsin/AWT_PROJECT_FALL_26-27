@@ -1,0 +1,78 @@
+{
+  "format": "S9_M4_V21_RUN1_SAVED_EVIDENCE_REVIEW",
+  "reviewedUtc": "2026-12-13T08:54:01.812Z",
+  "verdict": "FAILED_OR_INCOMPLETE_ATTEMPT_CONSUMED",
+  "runId": "s9-m4-controlled-acceptance-v21-20261213-run1",
+  "packetSha256": "abe8ae5b105c23a675498bf8e8dd79bd9dadcb2cc20ff8c56176f3441f52258f",
+  "activeReceiptSha256": "7c0a4984589f50dbf830381fd5d5ea6ef90030a78f9bd39ee8cd329399b1df6a",
+  "attemptConsumed": true,
+  "attempts": 1,
+  "manualInvocations": 1,
+  "strictFullVerifierRejected": true,
+  "strictFullVerifierError": "ACCEPTANCE_MANIFEST_MISSING:cell-0-raw.json",
+  "manifestHashesVerified": 10,
+  "monitoringWritesCount": 7,
+  "casesExecuted": 1,
+  "cellsPassed": 0,
+  "cellsRequired": 14,
+  "hostMetrics": {
+    "resourceSamples": 73,
+    "powerSamples": 6,
+    "minimumAvailableMiB": 2674.84765625,
+    "minimumRamMarginMiB": 626.84765625,
+    "minimumLogicalCpus": 12,
+    "allPowerOnline": true,
+    "hostElapsedMs": 4934.7302,
+    "hostFailureField": "CELL_FAILED:pool-healthy-rep1"
+  },
+  "cell0ClosureAndDiagnosis": {
+    "cellId": "pool-healthy-rep1",
+    "reason": "CHILD_FATAL",
+    "faults": [
+      "CHILD_FATAL:CHILD_LOOPBACK_CLOSURE_UNVERIFIED"
+    ],
+    "forceUsed": true,
+    "nativeJobProof": {
+      "verified": true,
+      "activeProcesses": 0,
+      "rootExited": true,
+      "readersJoined": true,
+      "scopeClosed": true
+    },
+    "lastSnapshot": {
+      "verified": true,
+      "kernelMembership": true,
+      "activeProcesses": 0,
+      "rootExited": true,
+      "pendingLaunches": 0,
+      "pendingCommands": 0,
+      "root": {
+        "pid": 14196,
+        "creationFileTime": "134416255632898652"
+      }
+    },
+    "processJoin": {
+      "joined": true,
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "stdoutEnd": true,
+      "stderrEnd": true,
+      "closed": true,
+      "requestedKill": false,
+      "faults": []
+    },
+    "capturingParentMs": 1757.598,
+    "fatalParentMs": 5484.9125,
+    "captureToFatalMs": 3727.3145000000004,
+    "rootCauseCategory": "PRECISION_WAKEUP_V18_MAX_REGISTRATIONS_EXHAUSTED",
+    "rootCauseDetail": "createPhysicalPrecisionSchedulerV21 wrapped frozen precision-wakeup-v18 (PRECISION_LIMITS_V18.maxRegistrations=4096, sized for V18 2000-request HTTP test). Pool-healthy reference cell schedules ~1,100 internal timer/transfer transitions per second (~22,000+ over 22s), exhausting maxRegistrations=4096 at 3.727s, triggering WAKEUP_REGISTRATION_LIMIT -> scheduler fatal -> provider fault -> CHILD_LOOPBACK_CLOSURE_UNVERIFIED.",
+    "hostRamOrAcBlocker": false,
+    "nativeContainmentClean": true
+  },
+  "controlledExtensionAccepted": false,
+  "acceptance": false,
+  "productionCalibrated": false,
+  "stage9Complete": false
+}

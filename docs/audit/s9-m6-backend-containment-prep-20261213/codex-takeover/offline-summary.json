@@ -1,0 +1,143 @@
+{
+  "task": "OFF-03",
+  "status": "SOURCE_PREPARED_PENDING_PACKET_REVIEW_AND_SEPARATE_EXECUTION_AUTHORIZATION",
+  "protocolSha256": "fe054bfe0eb8b92adf476073f4b41ba670dbc3de437eec3f959aaf82da474da5",
+  "sourcePins": 461,
+  "baselines": [
+    {
+      "path": "calibration/region-lab/protocol.v6.proposed.json",
+      "sha256": "1baef7141c80251dcfbb3cca6d9f6b4f877a0ccb99e4ec682d4fc5048fcfc0c0"
+    },
+    {
+      "path": "docs/audit/s9-m4-workload-v20-20261213/runtime-qualification.proposed.json",
+      "sha256": "50643b7d7995e9fcf9b2d38360a94537dd61c7deb996bd3502b05d9350f651fb"
+    },
+    {
+      "path": "docs/audit/s9-m4-controlled-acceptance-v23-20261213/acceptance-campaign.proposed.json",
+      "sha256": "e024c10304ae257406913a2d326264072b6fc57b296702a1d41373b9425e3837"
+    },
+    {
+      "path": "docs/audit/s9-m5-perf-a11y-prep-20261213/m5-perf-protocol.proposed.json",
+      "sha256": "21e8b1c65efe579a8e2e70ccbb62c96cd39a33b732fe8d3036761f5359f86267"
+    }
+  ],
+  "verification": {
+    "unitTests": 23,
+    "unitSuites": 3,
+    "typecheckExit": 0,
+    "readinessTests": 20,
+    "protocolMutationsRejected": 15,
+    "syntaxChecks": 8,
+    "sourceFaults": {
+      "baselinePassed": true,
+      "sourceFilesNeverMutated": true,
+      "totalFaults": 11,
+      "detectedFaults": 11,
+      "results": [
+        {
+          "name": "memory cap",
+          "syntaxValid": true,
+          "detected": true
+        },
+        {
+          "name": "PID cap",
+          "syntaxValid": true,
+          "detected": true
+        },
+        {
+          "name": "swap evidence",
+          "syntaxValid": true,
+          "detected": true
+        },
+        {
+          "name": "private namespace",
+          "syntaxValid": true,
+          "detected": true
+        },
+        {
+          "name": "dedicated worker",
+          "syntaxValid": true,
+          "detected": true
+        },
+        {
+          "name": "dirty baseline",
+          "syntaxValid": true,
+          "detected": true
+        },
+        {
+          "name": "protected processes",
+          "syntaxValid": true,
+          "detected": true
+        },
+        {
+          "name": "false empty",
+          "syntaxValid": true,
+          "detected": true
+        },
+        {
+          "name": "unknown membership",
+          "syntaxValid": true,
+          "detected": true
+        },
+        {
+          "name": "process group kill",
+          "syntaxValid": true,
+          "detected": true
+        },
+        {
+          "name": "quarantine bypass",
+          "syntaxValid": true,
+          "detected": true
+        }
+      ],
+      "physicalRun": false
+    },
+    "portableBundle": {
+      "bundleImported": true,
+      "schemaVersion": 2,
+      "inputHash": "92e11253b506fd4e74edaa4051d4f5bd3212fbd6c42eb6ca906bd9a173af18e2",
+      "processNetworkAndEnvironmentFileAccessBlocked": true
+    },
+    "powershellSyntax": true,
+    "reviewOnlyLauncher": true
+  },
+  "initialIssues": [
+    "Initial new fixture test mistook canonical frozen snapshot for JavaScript Object.freeze; corrected task-owned assertion, production unchanged.",
+    "Initial offline mutation anchor ambiguity corrected; original evidence retained.",
+    "Repeated fault check exercised baseline/fault probes but refused to overwrite existing faults.json (EEXIST); retained original 11/11 evidence and repeat log."
+  ],
+  "scope": {
+    "liveServicesStarted": false,
+    "nativeCompiledOrExecuted": false,
+    "receiptActivated": false,
+    "attemptConsumed": false,
+    "stage8": "COMPLETE",
+    "stage9": "INCOMPLETE",
+    "m4g2": "OPEN_PHYSICAL_WORKFLOWS_PENDING",
+    "m6": "SOURCE_PREPARED_NOT_CLOSED",
+    "plannedInvocationsRemaining": [
+      "INV-03",
+      "INV-04",
+      "INV-05"
+    ],
+    "manual": "MAN-01_OPEN"
+  },
+  "limits": {
+    "availableMiB": 2048,
+    "logicalCpus": 4,
+    "ac": "Online",
+    "containerPhysicalMemoryMiB": 256,
+    "swapMiB": 0,
+    "tasks": 32,
+    "jobWallMs": 45000,
+    "executionBudgetSeconds": 900,
+    "cleanupAfterBudgetSeconds": 120
+  },
+  "limitations": [
+    "256 MiB/32-task release envelope includes serial dispatcher; no per-child RSS claim.",
+    "Host E2E phases use real JWT/AuthGuard/PostgreSQL/Redis with disposable signed test credentials; HTTPS/login/browser release rehearsal remains INV-05.",
+    "Linux cgroup/namespace/OOM/PID/parent-exit assertions are prepared, not yet physically verified.",
+    "Headless worker inherited API HTTP healthcheck disabled; release readiness/monitoring still M7.",
+    "Portable import/fixture admission probe does not execute a simulation job or prove Linux ABI/runtime behavior."
+  ]
+}

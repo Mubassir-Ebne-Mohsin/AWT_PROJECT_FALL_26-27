@@ -1,0 +1,52 @@
+{
+  "verdict": "CHANGES_REQUIRED",
+  "findings": [
+    {
+      "id": "R1",
+      "priority": "P1",
+      "topic": "Draft validator/canonical version shape"
+    },
+    {
+      "id": "R2",
+      "priority": "P1",
+      "topic": "Pool setup acquisition expiry and zero-queue outcome"
+    },
+    {
+      "id": "R3",
+      "priority": "P1",
+      "topic": "Aggregate result byte bound"
+    },
+    {
+      "id": "R4",
+      "priority": "P2",
+      "topic": "Admission expansion accounting"
+    },
+    {
+      "id": "R5",
+      "priority": "P2",
+      "topic": "Overlapping retry jitter strategy"
+    }
+  ],
+  "originalStructuralChecksPassed": 12,
+  "originalValidFixturesPassed": 7,
+  "originalInvalidFixturesRejected": 7,
+  "adversarialInvalidInputsAccepted": 8,
+  "canonicalPoolShapeRejected": true,
+  "timelineSizeExampleBytes": 3217447,
+  "priorAuditPinsUnchanged": 59,
+  "planningPinsUnchanged": 3,
+  "originalReviewInputs": {
+    "docs/REGION-LAB-STAGE9-M2-CONTRACTS-2026-12-07.md": "bd54f4393824232844307e81d42355aa1ada79ce286b7c180d5c01431085650e",
+    "docs/audit/region-lab-stage9-m2-contracts-20261207/verify-m2-contracts.mjs": "11bb381a7523714b7b2398de4931ee65a25ce8f475536ef84dead04fcaf5d67d",
+    "docs/audit/region-lab-stage9-m2-contracts-20261207/draft-v2-examples.json": "fe23b640d5ac1b25f4877387c8ff0bcf23647e327115517e6c3d24844b2e9ac8",
+    "docs/audit/region-lab-stage9-m2-contracts-20261207/consistency-review.json": "4347887b021f64c7b71981fe40bbad70b8825578a395233747ac84b0f908a106"
+  },
+  "stage8": "COMPLETE_CONTROLLED_SCOPE",
+  "stage9": "INCOMPLETE",
+  "M2": "PARTIAL_CHANGES_REQUIRED",
+  "sourceOnly": true,
+  "implementationEdits": 0,
+  "originalTestEdits": 0,
+  "physicalMeasurements": 0,
+  "reviewReportSha256": "67b1599660708ef6d05585b726b2170ba6e678427ab7817ddbbc7e0f3e9fe3e6"
+}

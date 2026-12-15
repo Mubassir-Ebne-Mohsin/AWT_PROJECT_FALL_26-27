@@ -1,0 +1,104 @@
+{
+  "task": "OFF-03 / INV-03 R1–R5 corrections",
+  "status": "CORRECTED_SOURCE_ONLY_PENDING_EXACT_PACKET_REVIEW",
+  "packetSha256": "d207c4bbc65f5597c8de995d4c8a6db02769dfb18be4489b1cdf9d75d0c1e7e6",
+  "inactiveReceiptSha256": "66c63496588ca42e6c61b3848ab92ec5a471d6ccb8687cd86d1488dfda61b6f7",
+  "pins": 465,
+  "baselines": [
+    {
+      "path": "calibration/region-lab/protocol.v6.proposed.json",
+      "sha256": "1baef7141c80251dcfbb3cca6d9f6b4f877a0ccb99e4ec682d4fc5048fcfc0c0"
+    },
+    {
+      "path": "docs/audit/s9-m4-workload-v20-20261213/runtime-qualification.proposed.json",
+      "sha256": "50643b7d7995e9fcf9b2d38360a94537dd61c7deb996bd3502b05d9350f651fb"
+    },
+    {
+      "path": "docs/audit/s9-m4-controlled-acceptance-v23-20261213/acceptance-campaign.proposed.json",
+      "sha256": "e024c10304ae257406913a2d326264072b6fc57b296702a1d41373b9425e3837"
+    },
+    {
+      "path": "docs/audit/s9-m5-perf-a11y-prep-20261213/m5-perf-protocol.proposed.json",
+      "sha256": "21e8b1c65efe579a8e2e70ccbb62c96cd39a33b732fe8d3036761f5359f86267"
+    }
+  ],
+  "scope": {
+    "physicalExecution": false,
+    "nativeBuild": false,
+    "servicesStarted": false,
+    "qualificationAttemptConsumed": false,
+    "onlyProcessProbes": "Node argv/JSON serializers; no real Worker or simulation"
+  },
+  "verification": {
+    "backendUnits": 27,
+    "backendSuites": 4,
+    "typescriptExit": 0,
+    "powershellChecks": 37,
+    "powershellVersion": "5.1.26100.10248",
+    "launcherFaults": [
+      {
+        "id": "R1",
+        "detected": true,
+        "log": "regression-output\\131dafac-a26a-4a4f-8d86-fa5e470b0087-R1\\runner.log"
+      },
+      {
+        "id": "R2",
+        "detected": true,
+        "log": "regression-output\\131dafac-a26a-4a4f-8d86-fa5e470b0087-R2\\runner.log"
+      },
+      {
+        "id": "R3",
+        "detected": true,
+        "log": "regression-output\\131dafac-a26a-4a4f-8d86-fa5e470b0087-R3\\runner.log"
+      },
+      {
+        "id": "R5",
+        "detected": true,
+        "log": "regression-output\\131dafac-a26a-4a4f-8d86-fa5e470b0087-R5\\runner.log"
+      }
+    ],
+    "comparisonFaultDetected": true,
+    "containmentFaults": 11,
+    "readinessTests": 20,
+    "protocolMutations": 15,
+    "jsSyntax": 6,
+    "powershellReviewOnly": true
+  },
+  "preservation": {
+    "priorProtocolSha256": "fe054bfe0eb8b92adf476073f4b41ba670dbc3de437eec3f959aaf82da474da5",
+    "priorPinsUnchanged": 460,
+    "approvedChangedPins": [
+      {
+        "path": "nest-boilerplate/nest-boilerplate/test/region-lab-s9-m6.e2e-spec.ts",
+        "sha256": "37a186c25f60bd9dbcaa6ececacb8dfddd9e43d05a5e9685b4f97850efcfa478"
+      }
+    ],
+    "priorE2ePreserved": true,
+    "backendComparisonContractUnchanged": true,
+    "syntaxChecks": 6
+  },
+  "authority": {
+    "inactive": true,
+    "ownerAuthorization": null,
+    "activeReceiptExists": false,
+    "attemptExists": false,
+    "runExists": false
+  },
+  "initialFailures": [
+    "Initial serializer regression exposed PS5 losing fast-process ExitCode; launcher now caches the process handle before waiting.",
+    "Initial harness observations required correcting PS5 array assignment and fake void WaitForExit overload behavior; preserved baseline1–baseline4 outputs.",
+    "A first edit command stopped after writing the V3 launcher due to a const reassignment; the approved E2E correction was then completed separately. No historical packet was overwritten."
+  ],
+  "remaining": {
+    "stage8": "COMPLETE",
+    "stage9": "INCOMPLETE",
+    "m4g2": "OPEN",
+    "m6": "OPEN",
+    "plannedInvocations": [
+      "INV-03",
+      "INV-04",
+      "INV-05"
+    ],
+    "manual": "MAN-01"
+  }
+}

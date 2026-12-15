@@ -1,0 +1,130 @@
+{
+  "format": "SF_STAGE9_OFF05_RECONCILIATION_V1",
+  "generatedAt": "2026-12-15",
+  "stage8": {
+    "status": "COMPLETE",
+    "verified": true,
+    "protocolSha256": "1baef7141c80251dcfbb3cca6d9f6b4f877a0ccb99e4ec682d4fc5048fcfc0c0",
+    "sourceManifestSha256": "3cefca0d3a1ad49d20bb5c9260a6784105b60d2e9ffa30a959cffb119ee42183",
+    "sourceCount": 17,
+    "productionCalibrated": false
+  },
+  "sourceImageReconciliation": {
+    "liveVerificationSourceFiles": 1231,
+    "liveImageContextFiles": 1189,
+    "liveImageSourceHash": "e42a248519ffb32e80b11fd4a066c87b5731c2efe480bca5cb6f0f90687ecd81",
+    "inv04V6ImageSourceHash": "e42a248519ffb32e80b11fd4a066c87b5731c2efe480bca5cb6f0f90687ecd81",
+    "zeroApplicationImageDrift": true,
+    "inv04BuildVerified": true,
+    "inv05SavedVerified": true,
+    "inv05ChecksPassed": 19,
+    "inv04ToInv05NonImageHarnessDeltas": [
+      "deploy/compose.yml",
+      "deploy/stage9/adapter-fixture.cjs",
+      "deploy/stage9/fault-live-adapters.cjs",
+      "deploy/stage9/live-adapters.cjs",
+      "deploy/stage9/live-adapters.test.cjs",
+      "deploy/stage9/live-probes.test.cjs",
+      "deploy/stage9/rehearsal-browser.cjs",
+      "deploy/stage9/rehearsal-context.cjs",
+      "deploy/stage9/rehearsal-plan.cjs",
+      "deploy/stage9/rehearsal-probe.cjs"
+    ],
+    "inv05ToLiveDeltas": [],
+    "boundImages": {
+      "sourceManifestSha256": "e42a248519ffb32e80b11fd4a066c87b5731c2efe480bca5cb6f0f90687ecd81",
+      "verificationSourceManifestSha256": "aa04bca37ea6f093414bfbeafa10366d77a4eb4368107cc567a620e492303fac",
+      "identityKind": "LOCAL_IMAGE_CONFIG_ID",
+      "packetSha256": "f82010c97261e6e11c2c4388ab3859ace5cf3e31631f8e45141fd1812cb56037",
+      "productionCalibrated": false,
+      "releaseScope": "ISOLATED_VERIFICATION_ONLY",
+      "cleanGitCommitRecorded": false,
+      "api": {
+        "imageId": "sha256:f9f27a341adb108ae8f55e61659eb06981f8a4a9f6f7b1bddca2a82b9d217ea8",
+        "repoDigests": [
+          "stressforge-s9-m7-api@sha256:f9f27a341adb108ae8f55e61659eb06981f8a4a9f6f7b1bddca2a82b9d217ea8"
+        ],
+        "sourceManifestSha256": "e42a248519ffb32e80b11fd4a066c87b5731c2efe480bca5cb6f0f90687ecd81",
+        "user": "node"
+      },
+      "web": {
+        "imageId": "sha256:7250a91f6624f142bde69fd72061fccd30d70e77d02b73a3cd802b20f776971d",
+        "repoDigests": [
+          "stressforge-s9-m7-web@sha256:7250a91f6624f142bde69fd72061fccd30d70e77d02b73a3cd802b20f776971d"
+        ],
+        "sourceManifestSha256": "e42a248519ffb32e80b11fd4a066c87b5731c2efe480bca5cb6f0f90687ecd81",
+        "user": "node"
+      },
+      "proxy": {
+        "imageId": "sha256:cd5fe614a58493d97d94a9968c650781ca4b250b560c21bdafa7381038e570f5",
+        "repoDigests": [
+          "stressforge-s9-m7-proxy@sha256:cd5fe614a58493d97d94a9968c650781ca4b250b560c21bdafa7381038e570f5"
+        ],
+        "sourceManifestSha256": "e42a248519ffb32e80b11fd4a066c87b5731c2efe480bca5cb6f0f90687ecd81",
+        "user": "1000:1000"
+      }
+    }
+  },
+  "completedStandaloneRuns": {
+    "v20RuntimeLoad": {
+      "packetSha256": "50643b7d7995e9fcf9b2d38360a94537dd61c7deb996bd3502b05d9350f651fb",
+      "verificationSha256": "97df05cf1c10b56a876d6691794734de1f4fdbee53ca018496f46ae95d42b04b",
+      "status": "RUNTIME_LOAD_QUALIFIED"
+    },
+    "inv01M4ControlledAcceptance": {
+      "packetSha256": "e024c10304ae257406913a2d326264072b6fc57b296702a1d41373b9425e3837",
+      "verificationSha256": "b63deaa3ba595c3f68c489214842f7652488178084adc8d7ed4c0d42ad210067",
+      "status": "CONTROLLED_EXTENSION_ACCEPTED_NOT_PRODUCTION_CALIBRATED"
+    },
+    "inv02M5PerfAndA11y": {
+      "protocolSha256": "21e8b1c65efe579a8e2e70ccbb62c96cd39a33b732fe8d3036761f5359f86267",
+      "verificationFile": "docs/audit/s9-m5-perf-a11y-run5-result-20261213/result-verification.json",
+      "verificationSha256": "968415b472934286607f57c24202f214454438f19df9ad2392ef4c9a596cecbf",
+      "status": "INV02_ACCEPTED_M5_G1_CLOSED_M5_G2_AUTOMATED_CLOSED"
+    },
+    "inv03M6BackendAndContainment": {
+      "packetSha256": "aef94b4c263996153f59784b8ae6fd0eddd8ba19da1075758c159fe47b505765",
+      "verificationSha256": "e3bdf330d2be4e2c0f9f27a1db5979aa122ea8b5562d93feb61427cdc9586e21",
+      "status": "INV03_ACCEPTED_FOR_REGISTERED_BACKEND_AND_CONTAINMENT_SCOPE"
+    },
+    "inv04M7SerialBuilds": {
+      "packetSha256": "f82010c97261e6e11c2c4388ab3859ace5cf3e31631f8e45141fd1812cb56037",
+      "verificationSha256": "e5e422c60cd345c726ebced6772b4402d4fdddf63ef47ab8d44fd16e43370113",
+      "status": "INV04_BUILDS_ACCEPTED_FOR_INV05_BINDING"
+    },
+    "inv05M7IsolatedRehearsal": {
+      "packetSha256": "177035871e781d8f5dfae7faa7894e71206e4c087e67a3eb1254b8d694c8b6f5",
+      "verificationSha256": "cd82c206b4cc7272568f7a6619fb8645cb6cde656b56611b2d929ecf1872dd53",
+      "status": "ACCEPTED_INV05_ISOLATED_REHEARSAL_ONLY",
+      "checksPassed": 19
+    }
+  },
+  "offlineCiParityOnCurrentTree": {
+    "workflowFile": ".github/workflows/stage9-release.yml",
+    "workflowSha256": "e043bb918f87d65a3ad087bda28457045ffdff5344e53fcefda0ff71e611a4a7",
+    "workflowJobs": [
+      "offline-contracts",
+      "serial-production-builds"
+    ],
+    "backendTscTestConfig": "PASS",
+    "backendOfflineContractAndReadinessJest": "6/6 suites, 66/66 tests PASS",
+    "webTscNoEmit": "PASS",
+    "webUnitTests": "662/662 PASS",
+    "webRouteRegistryCheck": "53/53 routes PASS",
+    "stage9ReleaseTools": "24/24 syntax, 103/103 tests, 9/9 adapter faults, 6/6 readiness faults PASS"
+  },
+  "pinnedDocsPreserved": {
+    "operationsRunbookSha256": "ab75810c94e358c109c3915d1d7378268485f7a4b5648d81d254e851519350e4",
+    "operationsRunbookIntact": true,
+    "man01GuideSha256": "acc1f64e6ef508dfd4a859386c567b0c6206acca8bf479bedae636a408bc78ac",
+    "man01GuideIntact": true,
+    "inv05V4ActiveExists": false
+  },
+  "remainingClosureBlockers": [
+    "MAN-01 human/owner Narrator or NVDA manual accessibility walkthrough (docs/REGION-LAB-STAGE9-MANUAL-ACCESSIBILITY-2026-12-15.md) — NOT EXECUTED; automated INV-02 complements but does not replace MAN-01",
+    "Owner final sign-off and selective commit/clean-release decision (uncommitted Stage 9 tree preserved)"
+  ],
+  "productionCalibrated": false,
+  "stage9Complete": false,
+  "releaseScopeLabel": "ISOLATED_VERIFICATION_PENDING_MAN01_AND_OWNER_SIGNOFF"
+}

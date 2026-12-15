@@ -1,0 +1,132 @@
+{
+  "status": "FAILED_OR_INCOMPLETE",
+  "runtimeQualified": false,
+  "officialVerifierError": "HOST_RESOURCE_GAP",
+  "cellsExecuted": 14,
+  "individualCellsPassing": 14,
+  "rawCaseReplayAndLineageChecksReachedByFrozenVerifier": 14,
+  "overheadPairs": [
+    {
+      "a": "overhead-1-A",
+      "b": "overhead-2-B",
+      "timerDelta": 0.0727999999999156,
+      "responseDelta": 0.006499999999505235,
+      "pass": true
+    },
+    {
+      "a": "overhead-4-A",
+      "b": "overhead-3-B",
+      "timerDelta": 0.4675999999999476,
+      "responseDelta": 0.001099999995858525,
+      "pass": true
+    },
+    {
+      "a": "overhead-5-A",
+      "b": "overhead-6-B",
+      "timerDelta": 0.0286999999989348,
+      "responseDelta": 0.005699999999706051,
+      "pass": true
+    }
+  ],
+  "manifestFilesVerified": 61,
+  "packetPinsVerified": 346,
+  "minimumAvailableMiB": 2910.83203125,
+  "marginAbove2048MiB": 862.83203125,
+  "elapsedMs": 169502.7586,
+  "resourceSamples": 2456,
+  "powerSamples": 190,
+  "gaps": [
+    {
+      "resourceIndex": 2144,
+      "gapMs": 1331.6824999999953,
+      "before": {
+        "availableMiB": 3070.75,
+        "cpus": 12,
+        "observedParentMs": 147515.1101
+      },
+      "after": {
+        "availableMiB": 3105.953125,
+        "cpus": 12,
+        "observedParentMs": 148846.7926
+      },
+      "overlappingCases": [
+        {
+          "caseId": "overhead-5-A",
+          "startParentMs": 127058.0004,
+          "endParentMs": 147592.4313,
+          "beforeCaseEndMs": 77.32120000000577,
+          "afterCaseEndMs": 1254.3612999999896
+        }
+      ]
+    }
+  ],
+  "allPerCaseCoverageViolations": [
+    {
+      "caseId": "overhead-5-A",
+      "kind": "HOST_RESOURCE_GAP",
+      "gapMs": 1331.6824999999953
+    },
+    {
+      "caseId": "overhead-5-A",
+      "kind": "HOST_POWER_GAP",
+      "gapMs": 2205.8055999999924
+    }
+  ],
+  "affectedCase": {
+    "cellId": "overhead-5-A",
+    "startParentMs": 127058.0004,
+    "endParentMs": 147592.4313,
+    "endedParentMs": 147541.1142,
+    "lastRpc": {
+      "request": {
+        "v": 6,
+        "kind": "request",
+        "runId": "s9-m4-workload-v18-20261213-screen2-12",
+        "nonce": "00f3d9931659d8653513f12746ab9438",
+        "jobKey": "s9-m4-workload-v18-20261213-screen2-12:00f3d9931659d8653513f12746ab9438",
+        "profileSha256": "3da2edc4935bd02768d59158b6a71251e860f1330721f51ca8c6d2bda6dc7f69",
+        "requestId": 93,
+        "method": "release",
+        "requestedMs": 147578.3789,
+        "deadlineMs": 152541.1142,
+        "jobId": "0634808eb278931bcba6226d80a88a304c3117b1376c9d5b675bdc9734c843c5",
+        "root": {
+          "pid": 13756,
+          "creationFileTime": "134416137988093572"
+        },
+        "payload": {}
+      },
+      "reply": {
+        "v": 6,
+        "kind": "reply",
+        "runId": "s9-m4-workload-v18-20261213-screen2-12",
+        "nonce": "00f3d9931659d8653513f12746ab9438",
+        "jobKey": "s9-m4-workload-v18-20261213-screen2-12:00f3d9931659d8653513f12746ab9438",
+        "profileSha256": "3da2edc4935bd02768d59158b6a71251e860f1330721f51ca8c6d2bda6dc7f69",
+        "requestId": 93,
+        "method": "release",
+        "observedMs": 147581.0024,
+        "clockDomain": "PARENT_MONOTONIC_MS_MAPPED",
+        "ok": true,
+        "body": {
+          "released": true,
+          "scopeClosed": true,
+          "brokerResourcesClosed": true
+        }
+      },
+      "receivedParentMs": 147581.0024
+    },
+    "terminalPersisted": true,
+    "closureVerified": true,
+    "terminalArtifactBytes": 4211434,
+    "cellArtifactBytes": 4212040
+  },
+  "possibleSourcePath": "endParentMs is recorded before synchronous terminal persistence; raw replay and case JSON persistence also precede the next post-cell power/resource read. Exact stall attribution is not timestamped.",
+  "causeAttributionProven": false,
+  "qualificationGateUnchanged": true,
+  "attemptConsumed": true,
+  "newPhysicalRun": false,
+  "acceptance": false,
+  "productionCalibrated": false,
+  "stage9Complete": false
+}

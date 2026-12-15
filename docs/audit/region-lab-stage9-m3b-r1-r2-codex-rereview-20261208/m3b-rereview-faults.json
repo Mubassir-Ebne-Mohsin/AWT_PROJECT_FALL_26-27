@@ -1,0 +1,37 @@
+{
+  "method": "Read-time TS loader faults in isolated offline Node processes; no source/test edits",
+  "results": [
+    {
+      "fault": "cancel",
+      "status": 1,
+      "signal": null,
+      "error": null,
+      "assertionKilled": true,
+      "stderr": "node:assert:152\r\n  throw new AssertionError(obj);\r\n  ^\r\n\r\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\r\n\r\n0 !== 8\r\n\r\n    at Object.<anonymous> (C:\\Users\\mubas\\.codex\\visualizations\\2026\\10\\22\\01a16359-aa40-7850-81b4-7b0b3f49cda9\\m3b-rereview.cjs:12:8)\r\n    at Module._compile (node:internal/modules/cjs/loader:1812:14)\r\n    at Object..js (node:internal/modules/cjs/loader:1943:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1533:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1335:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47 {\r\n  generatedMessage: true,\r\n  code: 'ERR_ASSERTION',\r\n  actual: 0,\r\n  expected: 8,\r\n  operator: 'strictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v24.14.1\r\n"
+    },
+    {
+      "fault": "stale",
+      "status": 1,
+      "signal": null,
+      "error": null,
+      "assertionKilled": true,
+      "stderr": "node:assert:152\r\n  throw new AssertionError(obj);\r\n  ^\r\n\r\nAssertionError [ERR_ASSERTION]: stale detach must not release a current epoch reservation\r\n+ actual - expected\r\n\r\n+ {\r\n+   complete: [Function: complete],\r\n+   detach: [Function: detach],\r\n+   epoch: 4,\r\n+   isProbe: true\r\n+ }\r\n- null\r\n\r\n    at Object.<anonymous> (C:\\Users\\mubas\\.codex\\visualizations\\2026\\10\\22\\01a16359-aa40-7850-81b4-7b0b3f49cda9\\m3b-rereview.cjs:20:236)\r\n    at Module._compile (node:internal/modules/cjs/loader:1812:14)\r\n    at Object..js (node:internal/modules/cjs/loader:1943:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1533:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1335:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47 {\r\n  generatedMessage: false,\r\n  code: 'ERR_ASSERTION',\r\n  actual: {\r\n    epoch: 4,\r\n    isProbe: true,\r\n    complete: [Function: complete],\r\n    detach: [Function: detach]\r\n  },\r\n  expected: null,\r\n  operator: 'strictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v24.14.1\r\n"
+    },
+    {
+      "fault": "uncounted",
+      "status": 1,
+      "signal": null,
+      "error": null,
+      "assertionKilled": true,
+      "stderr": "node:internal/assert/utils:77\r\n    throw err;\r\n    ^\r\n\r\nAssertionError [ERR_ASSERTION]: uncounted executed probes must permit bounded reopening\r\n    at Object.<anonymous> (C:\\Users\\mubas\\.codex\\visualizations\\2026\\10\\22\\01a16359-aa40-7850-81b4-7b0b3f49cda9\\m3b-rereview.cjs:20:563)\r\n    at Module._compile (node:internal/modules/cjs/loader:1812:14)\r\n    at Object..js (node:internal/modules/cjs/loader:1943:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1533:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1335:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47 {\r\n  generatedMessage: false,\r\n  code: 'ERR_ASSERTION',\r\n  actual: null,\r\n  expected: true,\r\n  operator: '==',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v24.14.1\r\n"
+    },
+    {
+      "fault": "timeline",
+      "status": 1,
+      "signal": null,
+      "error": null,
+      "assertionKilled": true,
+      "stderr": "node:assert:152\r\n  throw new AssertionError(obj);\r\n  ^\r\n\r\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\r\n\r\ntrue !== false\r\n\r\n    at Object.<anonymous> (C:\\Users\\mubas\\.codex\\visualizations\\2026\\10\\22\\01a16359-aa40-7850-81b4-7b0b3f49cda9\\m3b-rereview.cjs:12:173)\r\n    at Module._compile (node:internal/modules/cjs/loader:1812:14)\r\n    at Object..js (node:internal/modules/cjs/loader:1943:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1533:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1335:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47 {\r\n  generatedMessage: true,\r\n  code: 'ERR_ASSERTION',\r\n  actual: true,\r\n  expected: false,\r\n  operator: 'strictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v24.14.1\r\n"
+    }
+  ]
+}

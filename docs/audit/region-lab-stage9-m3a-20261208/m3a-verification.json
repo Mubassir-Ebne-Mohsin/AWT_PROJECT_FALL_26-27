@@ -1,0 +1,235 @@
+{
+  "format": "stressforge-stage9-m3a-verification-v2",
+  "generatedAt": "2026-12-08",
+  "milestone": "Stage 9 M3a — Connection Pools ONLY (R1-R3 Review Corrections)",
+  "status": "IN_PROGRESS_AWAITING_CODEX_NARROW_REREVIEW",
+  "reviewAddressed": "docs/CODEX-STAGE9-M3A-REVIEW-2026-12-08.md",
+  "stageStatuses": {
+    "stage8": "COMPLETE (frozen controlled scope; productionCalibrated: false)",
+    "stage9M1": "COMPLETE",
+    "stage9M2": "COMPLETE",
+    "stage9M3a": "IN PROGRESS (R1-R3 fixed; awaiting Codex narrow re-review)",
+    "stage9M3bToM3e": "NOT STARTED (explicitly disabled / rejected with EXTENSION_NOT_IMPLEMENTED)",
+    "stage9": "INCOMPLETE"
+  },
+  "contractPins": {
+    "docs/REGION-LAB-STAGE9-M2-CONTRACTS-V2-2026-12-07.md": {
+      "bytes": 70950,
+      "sha256": "01863bd82a5d0d0e670b1d8343abbda896f1e2c08b03ca5a28936f9f5324eee9"
+    },
+    "docs/REGION-LAB-STAGE9-M2-R4-CORRECTION-V3-2026-12-07.md": {
+      "bytes": 6492,
+      "sha256": "ebbb50c5147cf8b3d5e3bb607fe2d0c39b685e26f1d19fe47f4d6c284b8c3192"
+    }
+  },
+  "preservedPins": {
+    "stage8ProtocolSha256": "1baef7141c80251dcfbb3cca6d9f6b4f877a0ccb99e4ec682d4fc5048fcfc0c0",
+    "stage8SourceManifestSha256": "3cefca0d3a1ad49d20bb5c9260a6784105b60d2e9ffa30a959cffb119ee42183",
+    "stage8VerifyProtocol": "PASS (verified: true, approvalAuthorized: false)",
+    "nest-boilerplate/nest-boilerplate/dist/modules/region-lab/engine/regional-engine.js": {
+      "bytes": 11227,
+      "sha256": "ef637eddbef20e20cace9ff30a822f2e11cefc30dfe92b9c92cf9a138941e98e"
+    },
+    "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/regional-engine.ts": {
+      "bytes": 11403,
+      "sha256": "405f78f69c463b5c344aac0972e5b7c7e204a77ddbe6a48a3f2a9a9170d8590d"
+    },
+    "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/regional-scenario.ts": {
+      "bytes": 10544,
+      "sha256": "1d2db49441b4e87f95b1f2885b5f6c3e0f0e1a5ad1d571370054f7882a2df6a3"
+    }
+  },
+  "m3aFiles": {
+    "created": {
+      "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/scenario-v2.ts": {
+        "bytes": 39161,
+        "sha256": "21fe4b5e8ed25495903a3d4d4e50648859f5264efce05c40f081e7b8a8f6968f"
+      },
+      "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/connection-pool.ts": {
+        "bytes": 18760,
+        "sha256": "2023fdf29a9e34d3d2066cddf9557ff3359e8192764cfab6a5bf20b7556e0b09"
+      },
+      "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/regional-engine-v2.ts": {
+        "bytes": 47498,
+        "sha256": "de66b015246b3a57863a762b3fab76ed41d75dfd543beb9f4a830f3595d1b920"
+      },
+      "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/connection-pool.spec.ts": {
+        "bytes": 49665,
+        "sha256": "975d2046e8bf2410ca807b978498fff99cb9338a32e5481dcbae14b2e7a99a30"
+      },
+      "web/tests/region-lab-m3a-pool.test.cjs": {
+        "bytes": 20564,
+        "sha256": "9fd42eb4293df5013fee0bcd9a7f6d522c21c31ac6ff424199cde073ae0719d2"
+      }
+    },
+    "modified": {
+      "nest-boilerplate/nest-boilerplate/src/modules/region-lab/region.dto.ts": {
+        "bytes": 2861,
+        "sha256": "7c979420c66e76711adf8b6da10a3dec9390927eef745aa90268a21020607687",
+        "r1Fix": "Connected CreateRegionDto, PatchRegionDto, and ValidateRegionDto to strict version-discriminated V1/V2 schema with explicit M3b-M3e EXTENSION_NOT_IMPLEMENTED rejection"
+      },
+      "nest-boilerplate/nest-boilerplate/src/modules/region-lab/region-policy.ts": {
+        "bytes": 10024,
+        "sha256": "43a79c600dfc9b7c83522794becdae3003b5408c41056ba05c52f7c6fd704bd1"
+      },
+      "nest-boilerplate/nest-boilerplate/src/modules/region-lab/results/result-codec.ts": {
+        "bytes": 12858,
+        "sha256": "bc6082839af06615578801ab01eca7340d5bd766e65f6e1ff9883e1dcf7be5f9"
+      },
+      "nest-boilerplate/nest-boilerplate/src/modules/region-lab/results/region-result.dto.ts": {
+        "bytes": 2820,
+        "sha256": "ea680e7a141369bcbf2b850286386d73672cf38fcfa2f32f894886063383aeaf"
+      },
+      "nest-boilerplate/nest-boilerplate/src/modules/region-lab/results/region-results.service.ts": {
+        "bytes": 17921,
+        "sha256": "d33821de16d99c8300236830d0d5f3bb6e2a699c683d0b11b423883e8810791a"
+      },
+      "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-compute.worker.ts": {
+        "bytes": 3663,
+        "sha256": "92008b7ee06f9f1acf94ee2e96e9e3b664e06a2f1cfb82ee81bb4c5d20ae0e47"
+      },
+      "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-result.ts": {
+        "bytes": 20025,
+        "sha256": "9a53b569da33ebe153253a021d540f81db04e29565f99ec2f2fa30a1a7fe1e53",
+        "r2Fix": "Enforced exact unique poolId bijection, strict key sets, peak/occupancy bounds, measured call conservation, complete endState & postDrainState, and nonnegative monotonic wait/lease quantile & empty-sample rules"
+      },
+      "nest-boilerplate/nest-boilerplate/test/region-lab.e2e-spec.ts": {
+        "bytes": 43972,
+        "sha256": "515195f0cb353e8f69796c991d60e121caff4a5772e58c10ca7da4eed5e1ff60",
+        "ownerApprovedObsoleteAssertionUpdate": "line 423 profile catalog count 11 -> 12 for sf_region_connection_pool"
+      },
+      "web/src/lib/region-lab/contract.ts": {
+        "bytes": 47503,
+        "sha256": "fe36294796aa2b35b79e829f749d8a9b07179952d8ba4fff221f673869480c4c"
+      },
+      "web/src/lib/region-lab/editor-model.ts": {
+        "bytes": 55130,
+        "sha256": "82c916d18dd050e92df2810abcfdb7d4f147ace051d7a65f4e4cc4b43165cd53"
+      },
+      "web/src/components/region-lab/regional-canvas.tsx": {
+        "bytes": 36518,
+        "sha256": "690faf4e535c6de469131668ea626b0484704b000a7e01fc7c4142f798944d34"
+      },
+      "web/src/components/region-lab/properties-panel.tsx": {
+        "bytes": 46636,
+        "sha256": "cea149d506666aed9ca1df6c4ecd6334624cd386cd5dd678f364fd54dfdc2d4a"
+      },
+      "web/src/components/region-lab/region-lab.tsx": {
+        "bytes": 65140,
+        "sha256": "b0a2958ef62a378e95527d05c6ac6c39c6165a3ac48e83a591a8ed1e0b3858f1"
+      },
+      "web/src/styles/region-lab.css": {
+        "bytes": 19514,
+        "sha256": "6c724ae905040db62c2eaea0a601ec90fa9c620f96b762c22b4fc4d5c5dd2892"
+      },
+      "web/tests/region-lab-m2-editor.test.cjs": {
+        "bytes": 56613,
+        "sha256": "5ccd582fbba12925976c8268ac65172062b3634feef31c1f95a535c1f15527ef",
+        "ownerApprovedObsoleteAssertionUpdate": "lines 59-63 VERSION_CONTRACT_MISMATCH; lines 115-135 V1_POOL_NODE_FORBIDDEN and 4 remaining M3b-M3e placeholders"
+      },
+      "web/tests/browser/region-lab-m2-editor.spec.ts": {
+        "bytes": 30465,
+        "sha256": "5c059191261b5a875974f0dfa4fd9e89e7d2d5d8d28756dfd862bd7d40cc7e05",
+        "ownerApprovedObsoleteAssertionUpdate": "lines 106-111 disabled M3b-M3e palette tray count 5 -> 4"
+      }
+    }
+  },
+  "checks": {
+    "backendTypecheck": {
+      "command": "pnpm --dir nest-boilerplate/nest-boilerplate exec tsc -p tsconfig.build.json --noEmit",
+      "exitCode": 0
+    },
+    "backendEslint": {
+      "command": "pnpm --dir nest-boilerplate/nest-boilerplate exec eslint --max-warnings 0 src/modules/region-lab/{region.dto.ts,region-policy.ts,engine/v2/scenario-v2.ts,engine/v2/connection-pool.ts,engine/v2/regional-engine-v2.ts,results/result-codec.ts,results/region-result.dto.ts,results/region-results.service.ts,worker/region-compute.worker.ts,worker/region-result.ts}",
+      "exitCode": 0
+    },
+    "backendJest": {
+      "command": "pnpm --dir nest-boilerplate/nest-boilerplate test -- --runInBand src/modules/region-lab/",
+      "exitCode": 0,
+      "suitesPassed": 8,
+      "suitesTotal": 8,
+      "testsPassed": 170,
+      "testsTotal": 170,
+      "newM3aTests": 16
+    },
+    "webTypecheck": {
+      "command": "pnpm --dir web exec tsc --noEmit --incremental false",
+      "exitCode": 0
+    },
+    "webTests": {
+      "command": "pnpm --dir web test",
+      "exitCode": 0,
+      "testsPassed": 634,
+      "testsFailed": 0,
+      "testsSkipped": 0,
+      "newM3aTests": 6
+    },
+    "stage8FrozenManifest": {
+      "command": "node calibration/region-lab/v6-cli.mjs --verify-protocol",
+      "exitCode": 0,
+      "verified": true,
+      "sourceManifestSha256": "3cefca0d3a1ad49d20bb5c9260a6784105b60d2e9ffa30a959cffb119ee42183"
+    },
+    "codexR1R3CounterexampleReplay": {
+      "httpDto": "CreateRegionDto/PatchRegionDto/ValidateRegionDto accepted V2 with status 200; V1 controls all true",
+      "workerTelemetry": "cleanAccepted: true; 5/5 corruptions rejected; duplicateIds rejected",
+      "observationBudget": "failed-only maxObservations=1 rejected with BUDGET_EXCEEDED; normal failed-only reports storedObservations=200"
+    }
+  },
+  "faultEvidence": {
+    "baselineGate": "PASS",
+    "r1R3SourceMutations": [
+      {
+        "id": "M3A-R1-FAULT",
+        "target": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/region.dto.ts",
+        "description": "Disable M3b circuitBreakers DTO rejection in region.dto.ts",
+        "killedByTestAssertion": true,
+        "isCompileError": false,
+        "restoredByteIdentical": true
+      },
+      {
+        "id": "M3A-R2-FAULT-DUP",
+        "target": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-result.ts",
+        "description": "Disable duplicate poolId uniqueness guards in worker/region-result.ts",
+        "killedByTestAssertion": true,
+        "isCompileError": false,
+        "restoredByteIdentical": true
+      },
+      {
+        "id": "M3A-R2-FAULT-CALLS",
+        "target": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-result.ts",
+        "description": "Disable measured call conservation check in worker/region-result.ts",
+        "killedByTestAssertion": true,
+        "isCompileError": false,
+        "restoredByteIdentical": true
+      },
+      {
+        "id": "M3A-R3-FAULT",
+        "target": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/regional-engine-v2.ts",
+        "description": "Disable pool sample observation accounting in regional-engine-v2.ts",
+        "killedByTestAssertion": true,
+        "isCompileError": false,
+        "restoredByteIdentical": true
+      }
+    ],
+    "priorM3aSourceMutations": [
+      "M3A-FAULT-1 (maxWaitingRequests guard)",
+      "M3A-FAULT-2 (exact tie-break poolExpiry < ctxDeadlineMs)",
+      "M3A-FAULT-3 (computeMaxPoolVisits properties.maxDeliveryAttempts)",
+      "M3A-FAULT-4 (web contract M3b circuitBreakers gate)",
+      "M3A-FAULT-5 (web editor max-4 pool cap)"
+    ],
+    "inSuiteFaultHookProofs": [
+      "skipWaiterAdmissionBeforeSetup",
+      "releaseLeaseOnRootDeadline",
+      "skipIdleEvictGenCheck",
+      "skipPoolAdmissionEvents"
+    ]
+  },
+  "limitations": [
+    "Offline development and unit/contract/fault verification only; no live PostgreSQL E2E run, live browser Playwright run, Nest production dist rebuild (dist/modules/region-lab/engine/regional-engine.js stays frozen for Stage 8 manifest pin), or physical calibration/measurement was executed.",
+    "Connection pool profiles and telemetry are explicitly uncalibrated assumption models (productionCalibrated: false); physical qualification is deferred to M4 with separate authorization.",
+    "M3b circuit breakers, M3c retry budgets, M3d autoscaling controllers, and M3e DNS failover remain explicitly unimplemented and rejected (EXTENSION_NOT_IMPLEMENTED).",
+    "Independent Codex narrow re-review remains required before M3a can be marked COMPLETE."
+  ]
+}

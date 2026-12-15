@@ -1,0 +1,51 @@
+{
+    "failure":  "Release host resource gate failed; no retry",
+    "resourceSamples":  [
+                            {
+                                "ac":  "Online",
+                                "availableMiB":  2956,
+                                "observedAt":  "2026-12-15T08:47:48.0379009Z",
+                                "logicalCpus":  12
+                            },
+                            {
+                                "availableMiB":  2899,
+                                "observedAt":  "2026-12-15T08:47:48.4683232Z",
+                                "ac":  "Online"
+                            },
+                            {
+                                "availableMiB":  2845,
+                                "observedAt":  "2026-12-15T08:47:53.7038188Z",
+                                "ac":  "Online"
+                            },
+                            {
+                                "availableMiB":  1934,
+                                "observedAt":  "2026-12-15T08:47:59.0657237Z",
+                                "ac":  "Online"
+                            }
+                        ],
+    "cleanupErrors":  [
+
+                      ],
+    "stage9Complete":  false,
+    "hostDescendantsVerifiedEmpty":  true,
+    "records":  [
+                    {
+                        "id":  14308,
+                        "exitCode":  0,
+                        "outcome":  "completed",
+                        "rootExited":  true,
+                        "activeProcesses":  0,
+                        "verified":  true,
+                        "prefix":  "inv04-init"
+                    },
+                    {
+                        "id":  2656,
+                        "exitCode":  125,
+                        "outcome":  "terminated-or-failure-cleanup",
+                        "rootExited":  true,
+                        "activeProcesses":  0,
+                        "verified":  true,
+                        "prefix":  "inv04-api"
+                    }
+                ]
+}

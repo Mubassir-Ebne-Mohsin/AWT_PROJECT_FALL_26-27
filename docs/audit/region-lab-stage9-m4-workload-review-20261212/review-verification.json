@@ -1,0 +1,68 @@
+{
+  "verdict": "CHANGES_REQUIRED",
+  "scope": "SOLO_AUTHOR_SOURCE_REVIEW_NOT_INDEPENDENT",
+  "packetSha256": "2460bfd70fe5cc165ff7b1b4a9dd10f120d5a2f08a754fc0f55de9694f302f06",
+  "activationPlanSha256": "50b0322703d01c812cdded6a434c1054c50d9ac599837282cf8eeaca2cbbce61",
+  "pinsUnchanged": 162,
+  "previousPackageArtifactHashesUnchanged": 13,
+  "screen2HistoricalHashesUnchanged": 19,
+  "rerunOfflineTests": {
+    "files": 2,
+    "passed": 34,
+    "failed": 0,
+    "exitCode": 0
+  },
+  "priorCombinedTests": {
+    "passed": 206,
+    "evidence": "Prior hash-verified verification-final.json; full combined suite not rerun in this review."
+  },
+  "counterexamples": [
+    {
+      "id": "baseline",
+      "replay": {
+        "rawReplay": true,
+        "rootExitCodeKnown": false
+      },
+      "sourceChecksPass": true
+    },
+    {
+      "id": "R1-clock-probes-shifted-10000ms",
+      "replay": {
+        "rawReplay": true,
+        "rootExitCodeKnown": false
+      },
+      "sourceChecksPass": true
+    },
+    {
+      "id": "R2-wrong-case-context-and-profile",
+      "replay": {
+        "rawReplay": true,
+        "rootExitCodeKnown": false
+      },
+      "sourceChecksPass": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "R1",
+      "severity": "P1",
+      "file": "calibration/region-lab/stage9-qualification/workload-evaluation-v11.mjs",
+      "line": 25,
+      "title": "Probe parent timestamps are not bound to captured clock exchanges"
+    },
+    {
+      "id": "R2",
+      "severity": "P2",
+      "file": "calibration/region-lab/stage9-qualification/workload-evaluation-v11.mjs",
+      "line": 8,
+      "title": "Top-level case context/profile is not bound to the supplied native profile"
+    }
+  ],
+  "sourceOrTestEdits": 0,
+  "receiptActivated": false,
+  "runExists": false,
+  "invocationMarkerExists": false,
+  "physicalExperiments": 0,
+  "nativeExecuted": false,
+  "stage9Complete": false
+}

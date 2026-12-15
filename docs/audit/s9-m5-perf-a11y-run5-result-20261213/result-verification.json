@@ -1,0 +1,86 @@
+{
+  "scope": "S9_M5_INV02_RUN5_RESULT_VERIFICATION",
+  "verifiedUtc": "2026-12-13T12:26:40.948Z",
+  "invocationId": "INV-02",
+  "runId": "s9-m5-perf-a11y-run5",
+  "protocolSha256": "21e8b1c65efe579a8e2e70ccbb62c96cd39a33b732fe8d3036761f5359f86267",
+  "pinsVerified": 12,
+  "baselinesVerified": 3,
+  "artifactInventorySha256": "d5d31b5dda74a25201806ddb15a19dcb5d69bb0415bf4c242fc979edcbfae32b",
+  "allChecksPassed": true,
+  "status": "INV02_ACCEPTED_M5_G1_CLOSED_M5_G2_AUTOMATED_CLOSED",
+  "gatesClosed": [
+    "M5-G1",
+    "M5-G2 (automated Chrome/UI/a11y)"
+  ],
+  "remainingManualCheck": "MAN-01 (owner Windows Narrator/NVDA + visual spot-check)",
+  "sixtyFpsGuaranteed": false,
+  "productionCalibrated": false,
+  "stage9Complete": false,
+  "checks": {
+    "protocolVerified": true,
+    "preflightPassed": true,
+    "repDragPassed": true,
+    "repPanPassed": true,
+    "maxDragPassed": true,
+    "maxPanPassed": true,
+    "allSixViewportsPassed": true,
+    "allSevenUiStatesAndLinkagePassed": true,
+    "teardownClean": true,
+    "priorFailedRunsPreserved": true
+  },
+  "host": {
+    "port": 3027,
+    "freeRamMiB": 3736,
+    "timestampUtc": "2026-12-13T12:25:15.4665634Z",
+    "logicalCpus": 12,
+    "acOnline": true
+  },
+  "teardown": {
+    "stoppedUtc": "2026-12-13T12:25:39.4223387Z",
+    "port3027Free": true
+  },
+  "nextServerErrBytes": 0,
+  "perfSummary": {
+    "representative": {
+      "nodes": 6,
+      "edges": 3,
+      "drag": {
+        "samples": 84,
+        "frameDeltaP50Ms": 10,
+        "frameDeltaP95Ms": 10.4,
+        "inputToPaintP95Ms": 0,
+        "workspaceRerendersDuringDrag": 0,
+        "undoActions": 1
+      },
+      "pan": {
+        "samples": 51,
+        "frameDeltaP50Ms": 10,
+        "frameDeltaP95Ms": 10.2,
+        "inputToPaintP95Ms": 0
+      },
+      "simulationRequestsDuringGesture": 0,
+      "pageErrors": []
+    },
+    "maxSupported": {
+      "nodes": 36,
+      "edges": 120,
+      "drag": {
+        "samples": 69,
+        "frameDeltaP50Ms": 10,
+        "frameDeltaP95Ms": 20.1,
+        "inputToPaintP95Ms": 0,
+        "workspaceRerendersDuringDrag": 0,
+        "undoActions": 1
+      },
+      "pan": {
+        "samples": 49,
+        "frameDeltaP50Ms": 10,
+        "frameDeltaP95Ms": 10.3,
+        "inputToPaintP95Ms": 0
+      },
+      "simulationRequestsDuringGesture": 0,
+      "pageErrors": []
+    }
+  }
+}

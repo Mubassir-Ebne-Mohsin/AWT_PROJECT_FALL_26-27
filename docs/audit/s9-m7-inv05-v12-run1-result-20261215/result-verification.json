@@ -1,0 +1,358 @@
+{
+  "format": "SF_STAGE9_INV05_V12_RUN1_RESULT_VERIFICATION_V1",
+  "auditedAt": "2026-12-15",
+  "verdict": "ACCEPTED_INV05_ISOLATED_REHEARSAL_ONLY",
+  "packetPath": "docs/audit/s9-m7-inv05-v12-20261215/release-packet.proposed.json",
+  "packetSha256": "177035871e781d8f5dfae7faa7894e71206e4c087e67a3eb1254b8d694c8b6f5",
+  "activeReceiptSha256": "5b2039e702994b60898df8037c2613d04eaefa261412f5b86e5021db98cf3d42",
+  "attemptConsumed": true,
+  "verifySavedExitCode": 0,
+  "verifySaved": {
+    "checks": [
+      {
+        "id": "https-trusted-ca",
+        "passed": true
+      },
+      {
+        "id": "https-untrusted-ca-rejected",
+        "passed": true
+      },
+      {
+        "id": "pg-tls-trusted",
+        "passed": true
+      },
+      {
+        "id": "pg-tls-untrusted-rejected",
+        "passed": true
+      },
+      {
+        "id": "pg-tls-hostname-rejected",
+        "passed": true
+      },
+      {
+        "id": "proxy-csrf-and-forwarding",
+        "passed": true
+      },
+      {
+        "id": "least-privilege",
+        "passed": true
+      },
+      {
+        "id": "populated-prior-schema-migration",
+        "passed": true
+      },
+      {
+        "id": "populated-rollback-refused",
+        "passed": true
+      },
+      {
+        "id": "real-auth-region-v2-browser",
+        "passed": true
+      },
+      {
+        "id": "designs-browser-smoke",
+        "passed": true
+      },
+      {
+        "id": "zero-page-errors",
+        "passed": true
+      },
+      {
+        "id": "redis-revocation-survives-restart",
+        "passed": true
+      },
+      {
+        "id": "api-worker-restart-recovery",
+        "passed": true
+      },
+      {
+        "id": "backup-restored-and-compared",
+        "passed": true
+      },
+      {
+        "id": "safe-clone-rollback-reapply",
+        "passed": true
+      },
+      {
+        "id": "operations-ready",
+        "passed": true
+      },
+      {
+        "id": "operations-faults-rejected",
+        "passed": true
+      },
+      {
+        "id": "owned-teardown",
+        "passed": true
+      }
+    ],
+    "resourcesClean": true,
+    "cleanupComplete": true,
+    "hostCleanupPending": false,
+    "productionCalibrated": false,
+    "stage9Complete": false,
+    "status": "REHEARSAL_CHECKS_PASSED_REQUIRES_REVIEW",
+    "packetSha256": "177035871e781d8f5dfae7faa7894e71206e4c087e67a3eb1254b8d694c8b6f5",
+    "verified": true,
+    "scope": "INV05_ISOLATED_REHEARSAL_ONLY"
+  },
+  "checksPassedCount": 19,
+  "checksTotal": 19,
+  "boundImages": {
+    "sourceManifestSha256": "e42a248519ffb32e80b11fd4a066c87b5731c2efe480bca5cb6f0f90687ecd81",
+    "verificationSourceManifestSha256": "aa04bca37ea6f093414bfbeafa10366d77a4eb4368107cc567a620e492303fac",
+    "identityKind": "LOCAL_IMAGE_CONFIG_ID",
+    "packetSha256": "f82010c97261e6e11c2c4388ab3859ace5cf3e31631f8e45141fd1812cb56037",
+    "productionCalibrated": false,
+    "releaseScope": "ISOLATED_VERIFICATION_ONLY",
+    "cleanGitCommitRecorded": false,
+    "api": {
+      "imageId": "sha256:f9f27a341adb108ae8f55e61659eb06981f8a4a9f6f7b1bddca2a82b9d217ea8",
+      "repoDigests": [
+        "stressforge-s9-m7-api@sha256:f9f27a341adb108ae8f55e61659eb06981f8a4a9f6f7b1bddca2a82b9d217ea8"
+      ],
+      "sourceManifestSha256": "e42a248519ffb32e80b11fd4a066c87b5731c2efe480bca5cb6f0f90687ecd81",
+      "user": "node"
+    },
+    "web": {
+      "imageId": "sha256:7250a91f6624f142bde69fd72061fccd30d70e77d02b73a3cd802b20f776971d",
+      "repoDigests": [
+        "stressforge-s9-m7-web@sha256:7250a91f6624f142bde69fd72061fccd30d70e77d02b73a3cd802b20f776971d"
+      ],
+      "sourceManifestSha256": "e42a248519ffb32e80b11fd4a066c87b5731c2efe480bca5cb6f0f90687ecd81",
+      "user": "node"
+    },
+    "proxy": {
+      "imageId": "sha256:cd5fe614a58493d97d94a9968c650781ca4b250b560c21bdafa7381038e570f5",
+      "repoDigests": [
+        "stressforge-s9-m7-proxy@sha256:cd5fe614a58493d97d94a9968c650781ca4b250b560c21bdafa7381038e570f5"
+      ],
+      "sourceManifestSha256": "e42a248519ffb32e80b11fd4a066c87b5731c2efe480bca5cb6f0f90687ecd81",
+      "user": "1000:1000"
+    }
+  },
+  "host": {
+    "sampleCount": 27,
+    "startAvailableMiB": 2052,
+    "minAvailableMiB": 783,
+    "endAvailableMiB": 1293,
+    "logicalCpus": 12,
+    "acAlwaysOnline": true,
+    "elapsedSec": 132.1,
+    "treesVerified": 2,
+    "treeRecords": [
+      {
+        "id": 3624,
+        "exitCode": 0,
+        "outcome": "completed",
+        "rootExited": true,
+        "activeProcesses": 0,
+        "verified": true,
+        "prefix": "inv05-parent"
+      },
+      {
+        "id": 17368,
+        "exitCode": 0,
+        "outcome": "completed",
+        "rootExited": true,
+        "activeProcesses": 0,
+        "verified": true,
+        "prefix": "inv05-cleanup"
+      }
+    ],
+    "hostDescendantsVerifiedEmpty": true,
+    "cleanupErrors": []
+  },
+  "externalCleanup": {
+    "ownedContainers": 0,
+    "ownedVolumes": 0,
+    "ownedNetworks": 0,
+    "portsFree": true,
+    "errors": [],
+    "hostCleanupPending": true
+  },
+  "ownedCleanup": {
+    "ownedContainers": 0,
+    "ownedVolumes": 0,
+    "ownedNetworks": 0,
+    "portsFree": true,
+    "errors": [],
+    "hostCleanupPending": true
+  },
+  "artifactsVerified": {
+    "backupDumpBytes": 122330,
+    "backupDumpMagic": "PGDMP",
+    "backupDumpSha256": "56350c4284699d120cb33384a01b49dcf89eb841484d9dbe0efd0da73beb728e",
+    "backupDumpMatchesReceipt": true,
+    "restoredMatchesSource": true,
+    "regionRunJsonBytes": 44385,
+    "regionRunJsonValidObject": true,
+    "regionRunPdfBytes": 7609,
+    "regionRunPdfHeader": "%PDF-",
+    "regionV2PngBytes": 78877,
+    "regionV2PngValid": true,
+    "designsPngBytes": 169108,
+    "designsPngValid": true
+  },
+  "phaseProofs": {
+    "tlsAndProxy": {
+      "trustedHttps": true,
+      "untrustedHttpsRejected": true,
+      "postgresTls": {
+        "trusted": true,
+        "wrongCaRejected": true,
+        "wrongHostnameRejected": true
+      },
+      "hostileOriginRejected": true,
+      "secureCookies": true,
+      "forwardedHeaderThrottle": true
+    },
+    "migrationAndRoles": {
+      "populatedPriorSchemaSurvived": true,
+      "priorUserId": "8767dbe6-352d-4293-ad24-41195a521aa4",
+      "priorDesignId": "790f471b-d7ba-4263-8e46-7f090261aae9",
+      "leastPrivilege": true,
+      "retainedRollbackRefused": true,
+      "sourceDesignId": "e701c332-1eb8-45f0-9710-b36a255d1573"
+    },
+    "realAuthBrowser": {
+      "experimentId": "8e1fc3c0-915e-4bb1-b7c0-bf9960f9b2aa",
+      "runId": "9f3d2a31-3bdb-4060-b957-857a1528231d",
+      "firstRunId": "99e37648-7269-4ee4-b5f6-6a770acff8f6",
+      "cancelledRunId": "b2227799-0db9-40de-a3d6-2dabc718a863",
+      "cancelled": true,
+      "completedRuns": 2,
+      "schemaVersion": 2,
+      "savedRevision": 2,
+      "realLogin": true,
+      "canvasVisible": true,
+      "reopened": true,
+      "exports": [
+        "JSON",
+        "PDF"
+      ],
+      "comparison": true,
+      "pageErrors": [],
+      "designsSmoke": true,
+      "localCaBrowserException": true,
+      "strictTlsSeparatelyVerified": true
+    },
+    "restartRecovery": {
+      "revocationSurvivedRedis": true,
+      "queuedRunPreserved": true,
+      "requestReplayPreserved": true,
+      "singleRun": true
+    },
+    "populatedBackupRestore": {
+      "dumpSha256": "56350c4284699d120cb33384a01b49dcf89eb841484d9dbe0efd0da73beb728e",
+      "source": {
+        "users": {
+          "count": 2,
+          "digest": "1deef462355e44e3108592a5e81208d4404540b9812b72d3804e1c0054d94ee3"
+        },
+        "designs": {
+          "count": 2,
+          "digest": "8f92e9423ed1ee778fee6f1cccceef4b8a76b527c47f2c5a1fa0071e33a7a140"
+        },
+        "region_lab_experiments": {
+          "count": 2,
+          "digest": "681c5ed5ae4a7b801ff889a9cd1d4380f1392ceb9888e32313bcaee99720910b"
+        },
+        "region_lab_versions": {
+          "count": 3,
+          "digest": "46cf438c1ee22fd2c18b84b66c31ce3964dd71691a587d8d4e2d7e2749c6a9f7"
+        },
+        "region_lab_runs": {
+          "count": 4,
+          "digest": "193f1408ed78677152fb8010b188604e5cbb44e914dc017c883833cf02caf021"
+        },
+        "region_lab_requests": {
+          "count": 4,
+          "digest": "b0f34d3cf3b43fc04f5f2482b99b29e4799162f2ea5deb732011fef45a5a570a"
+        },
+        "region_lab_execution_slot": {
+          "count": 1,
+          "digest": "c83a39b639b815779a7d38aa427eb1577adc45bea4cbab1e90b690516cc6891d"
+        },
+        "migrations": {
+          "count": 26,
+          "digest": "7b8a3cc52ea18e75f70b7713c094844edcb34352d53093e45914ad667fb57e1e"
+        }
+      },
+      "restored": {
+        "users": {
+          "count": 2,
+          "digest": "1deef462355e44e3108592a5e81208d4404540b9812b72d3804e1c0054d94ee3"
+        },
+        "designs": {
+          "count": 2,
+          "digest": "8f92e9423ed1ee778fee6f1cccceef4b8a76b527c47f2c5a1fa0071e33a7a140"
+        },
+        "region_lab_experiments": {
+          "count": 2,
+          "digest": "681c5ed5ae4a7b801ff889a9cd1d4380f1392ceb9888e32313bcaee99720910b"
+        },
+        "region_lab_versions": {
+          "count": 3,
+          "digest": "46cf438c1ee22fd2c18b84b66c31ce3964dd71691a587d8d4e2d7e2749c6a9f7"
+        },
+        "region_lab_runs": {
+          "count": 4,
+          "digest": "193f1408ed78677152fb8010b188604e5cbb44e914dc017c883833cf02caf021"
+        },
+        "region_lab_requests": {
+          "count": 4,
+          "digest": "b0f34d3cf3b43fc04f5f2482b99b29e4799162f2ea5deb732011fef45a5a570a"
+        },
+        "region_lab_execution_slot": {
+          "count": 1,
+          "digest": "c83a39b639b815779a7d38aa427eb1577adc45bea4cbab1e90b690516cc6891d"
+        },
+        "migrations": {
+          "count": 26,
+          "digest": "7b8a3cc52ea18e75f70b7713c094844edcb34352d53093e45914ad667fb57e1e"
+        }
+      },
+      "emptyRollbackReapply": true
+    },
+    "operationsVerification": {
+      "good": {
+        "format": "SF_OPERATIONS_V1",
+        "checkedAt": 1797349293847,
+        "dependencies": {
+          "postgres": "up",
+          "redis": "up"
+        },
+        "migrations": "current",
+        "dispatcher": "idle",
+        "queue": {
+          "queued": 0,
+          "running": 0,
+          "failedLastHour": 0
+        },
+        "backup": "verified-fresh",
+        "ready": true,
+        "productionCalibrated": false
+      },
+      "rejectedFaults": [
+        "stale-backup",
+        "unverified-backup",
+        "stale-worker",
+        "quarantined-worker"
+      ],
+      "separateCgroup": true
+    }
+  },
+  "preservation": {
+    "inv05V12InventoryPath": "docs/audit/s9-m7-inv05-v12-run1-result-20261215/artifact-inventory.json",
+    "inv05V12InventorySha256": "b1678643724890c6eba1a5b5dc50b1a7541cc620b1dd2c43218d0eda0ac66c01",
+    "inv05V12FileCount": 160,
+    "inv04V6PacketSha256": "f82010c97261e6e11c2c4388ab3859ace5cf3e31631f8e45141fd1812cb56037",
+    "inv04V6ManifestSha256": "592b5db9134ff9dad3dc9b906af1555b6a685d8f951ddf16312066a22d170d30",
+    "inv05V4ActiveExists": false,
+    "inv03SavedHashesVerified": 495,
+    "inv03SavedHashesTotal": 495
+  },
+  "productionCalibrated": false,
+  "stage9Complete": false
+}

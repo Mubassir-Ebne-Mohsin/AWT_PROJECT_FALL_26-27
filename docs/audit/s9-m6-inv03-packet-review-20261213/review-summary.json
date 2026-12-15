@@ -1,0 +1,61 @@
+{
+  "verdict": "CHANGES_REQUIRED",
+  "packetSha256": "fe054bfe0eb8b92adf476073f4b41ba670dbc3de437eec3f959aaf82da474da5",
+  "sourcePins": 461,
+  "baselineProtocols": 4,
+  "findings": [
+    {
+      "id": "R1",
+      "priority": "P1",
+      "file": "Run-M6BackendAndContainment.ps1",
+      "line": 44,
+      "title": "Empty argument lost before Redis startup",
+      "observed": "redis-server --save  --appendonly no; empty argument is absent",
+      "required": "Quote empty arguments explicitly and exercise native argv serialization with no Docker dependency."
+    },
+    {
+      "id": "R2",
+      "priority": "P1",
+      "file": "Run-M6BackendAndContainment.ps1",
+      "line": 135,
+      "title": "Failure cleanup never switches to its own bounded deadline",
+      "observed": "Only assignment is cleanupMode=false; fake slow owned client is killed after original budget even with future cleanupDeadline",
+      "required": "Enable bounded failure cleanup before owned-resource reconciliation; test slow cleanup after budget expiration."
+    },
+    {
+      "id": "R3",
+      "priority": "P1",
+      "file": "region-lab-s9-m6.e2e-spec.ts",
+      "line": 918,
+      "title": "PowerShell 5.1 handshake JSON fails Node parsing",
+      "observed": "Set-Content UTF8 emits EF BB BF; JSON.parse rejects both db-stopped and db-restarted payloads",
+      "required": "Use explicit BOM-free UTF-8 writer or robust bounded shared JSON reader; regress with actual PS5 writer and both handshake files."
+    },
+    {
+      "id": "R4",
+      "priority": "P1",
+      "file": "region-lab-s9-m6.e2e-spec.ts",
+      "line": 448,
+      "title": "Cross-policy comparison assertion contradicts backend contract",
+      "observed": "Actual methods and fixture admission return comparable=false, reasons=[extensions], policyExperimentDelta.allowed=true",
+      "required": "Correct task-owned expectation and add positive same-policy comparable case; preserve null numerical deltas across policy changes, obtain existing-test correction approval as AGENTS requires."
+    },
+    {
+      "id": "R5",
+      "priority": "P2",
+      "file": "Run-M6BackendAndContainment.ps1",
+      "line": 64,
+      "title": "Created container can escape ownership ledger on lost create reply",
+      "observed": "Injected daemon commit followed by client reply failure leaves owned.Count=0; finally only visits owned-map entries",
+      "required": "Record intended name/nonce before create and reconcile exact intended names/labels to immutable IDs after ambiguous responses; unknown state cannot become verified zero resources."
+    }
+  ],
+  "readinessTestsPassed": 20,
+  "receiptActive": false,
+  "attemptExists": false,
+  "runExists": false,
+  "registeredSourceChanged": false,
+  "physicalExecution": false,
+  "reviewMode": "SOLO_EXACT_PACKET_REVIEW",
+  "initialProbeNote": "Tool shell override did not select Windows PowerShell; initial probe ran 7.7.0 and was retained as pwsh7-*; explicit powershell.exe -NoProfile -File rerun confirmed 5.1.26100.10248 BOM behavior."
+}

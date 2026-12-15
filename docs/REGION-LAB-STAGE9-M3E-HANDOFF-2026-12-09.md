@@ -1,0 +1,13 @@
+# Region Lab Stage 9 M3e handoff — 2026-12-09
+
+M3e is **COMPLETE for development/source/offline scope**, under the owner's narrow obsolete-test approval and review waiver. Stage 9 remains INCOMPLETE; productionCalibrated:false and frozen Stage 8 scope remain unchanged.
+
+Implemented strict complete DNS policies/cohorts on both clients and server, eligibility/share/TTL/global-ID checks even when disabled, authoritative health thresholds, per-cohort/per-operation TTL caches, deterministic cohort/lookup streams, single-flight lookup coalescing, original-deadline cancellation and stale-answer handling with optional existing application fallback clocks. New lookups never reset deadlines or reroute already dispatched calls. DNS availability is an explicit assumption and the model does not claim public DNS/ISP accuracy.
+
+Typed undoable policy application and full cohort/property controls are in the editor. Recorded cohort views, counters/timelines, comparison identity, JSON and PDF reporting are integrated. Disabled DNS preserves numerical summaries, nodes, network routing counters and processed event counts. Display timelines cap at 64, retain drop counts and may be omitted for aggregate byte limits without losing numerical counters. Source digests include both new DNS modules. Limits are unchanged.
+
+Evidence: docs/audit/region-lab-stage9-m3e-20261209/verification.json. Backend 12 suites/207 tests; frontend 649 tests; both no-emit typechecks; scoped zero-warning lint; 9/9 syntax-valid in-memory faults killed after a passing baseline. The fault acceptance rule was not relaxed: all failures must be regression assertions. Sixteen all-five-feature paired analytical cases/32 sides cover warmup, two seeds, fallback opt-in and startup lag. These are analytical composition regressions, not physical measurements.
+
+The owner approved only obsolete DNS availability/placeholder updates; malformed DNS remains rejected by strict schema checks and valid-DNS coverage was added. Test baselines are retained. Full initial engineering issues and both resolved automatic-approval rejections are recorded in verification.json. Earlier audits and frozen sources remain intact.
+
+Next: S9-M4 workflow completion and a concrete consolidated controlled-extension execution package before requesting its required exact execution authorization. M5/M6/M7 are also owner-authorized to proceed sequentially. RAM observation for later planning: 673 MiB available; do not treat this as sufficient for a measured/performance campaign. Docker reports Linux available. No user services/data were changed. Source/docs are uncommitted; the sole Stage 9 implementation claim remains active while continuing the authorized work.

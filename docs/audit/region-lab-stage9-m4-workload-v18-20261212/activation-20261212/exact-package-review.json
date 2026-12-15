@@ -1,0 +1,63 @@
+{
+  "verdict": "EXACT_PACKAGE_VERIFIED",
+  "reviewType": "SOLO_SELF_REVIEW",
+  "verified": true,
+  "pins": 336,
+  "runtimeClosure": 20,
+  "nativeExecuted": false,
+  "receiptActivated": false,
+  "priorPinsPreserved": 307,
+  "consumedEvidenceHashesVerified": 41,
+  "driftChecks": [
+    {
+      "name": "p99",
+      "rejected": true,
+      "error": "WORKLOAD_PACKET_rules"
+    },
+    {
+      "name": "maximum",
+      "rejected": true,
+      "error": "WORKLOAD_PACKET_rules"
+    },
+    {
+      "name": "host RAM",
+      "rejected": true,
+      "error": "WORKLOAD_PACKET_limits"
+    },
+    {
+      "name": "coverage",
+      "rejected": true,
+      "error": "WORKLOAD_PACKET_cells"
+    },
+    {
+      "name": "native image",
+      "rejected": true,
+      "error": "WORKLOAD_PACKET_PINS"
+    },
+    {
+      "name": "child closure",
+      "rejected": true,
+      "error": "WORKLOAD_CHILD_CLOSURE"
+    },
+    {
+      "name": "attempt count",
+      "rejected": true,
+      "error": "WORKLOAD_PACKET_SCOPE"
+    },
+    {
+      "name": "automatic retry",
+      "rejected": true,
+      "error": "WORKLOAD_PACKET_SCOPE"
+    }
+  ],
+  "physicalGatesUnchanged": true,
+  "driverLimits": {
+    "lookaheadMs": 20,
+    "maxFutureMs": 30000,
+    "maxActive": 64,
+    "maxRegistrations": 4096,
+    "pollsPerWake": 25000,
+    "callbacksPerWake": 50000
+  },
+  "physicalExecutionPerformed": false
+}

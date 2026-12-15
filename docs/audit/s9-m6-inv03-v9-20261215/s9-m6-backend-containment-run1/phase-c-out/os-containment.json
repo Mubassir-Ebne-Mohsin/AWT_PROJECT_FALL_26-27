@@ -1,0 +1,62 @@
+{
+  "scope": "S9_M6_G3_LINUX_OS_CONTAINMENT_VERIFICATION",
+  "verifiedUtc": "2026-12-15T06:45:57.320Z",
+  "gate": "M6-G3",
+  "closesFinding": "A05",
+  "passed": true,
+  "releaseScope": "DEDICATED_SINGLE_SLOT_CONTAINER_INCLUDES_DISPATCHER",
+  "runtimeQualified": false,
+  "productionCalibrated": false,
+  "results": {
+    "kernelCgroup": {
+      "enforced": true,
+      "required": true,
+      "mode": "cgroup-container-enforced",
+      "platform": "linux",
+      "memoryMaxBytes": 268435456,
+      "swapMaxBytes": 0,
+      "pidsMax": 32,
+      "cgroupRoot": "/sys/fs/cgroup",
+      "reason": null
+    },
+    "failClosedVerified": true,
+    "legitimateJobSucceeded": true,
+    "nativeBufferOom": {
+      "code": "BUDGET_EXCEEDED",
+      "durationMs": 9795.79,
+      "cgroupOomKillsBefore": 0,
+      "cgroupOomKillsAfter": 1,
+      "kernelOomIncremented": true,
+      "passed": true
+    },
+    "forkBombContainment": {
+      "pidsBefore": 0,
+      "pidsAfter": 64,
+      "code": "DEADLINE_EXCEEDED",
+      "durationMs": 1128.35,
+      "zeroSurvivorsVerified": true,
+      "passed": true
+    },
+    "spinHangAndParentResponsiveness": {
+      "code": "DEADLINE_EXCEEDED",
+      "durationMs": 451.8,
+      "parentTimerSamples": 17,
+      "maxParentEventLoopLagMs": 1.12,
+      "passed": true
+    },
+    "grandchildZeroSurvivors": {
+      "escaped": {
+        "root": 124,
+        "descendant": 131,
+        "members": "1\n7\n124\n131\n"
+      },
+      "code": "WORKER_INTERRUPTED",
+      "zeroSurvivorsVerified": true,
+      "passed": true
+    },
+    "abnormalExit": {
+      "code": "WORKER_INTERRUPTED",
+      "passed": true
+    }
+  }
+}

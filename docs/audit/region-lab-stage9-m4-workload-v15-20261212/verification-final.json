@@ -1,0 +1,168 @@
+{
+  "tests": [
+    "contained-watchdog-v5.test.mjs",
+    "qualification-preparation-v5.test.mjs",
+    "native-job-wire-v6.test.mjs",
+    "windows-control-host-v7.test.mjs",
+    "windows-wire-v8.test.mjs",
+    "windows-wire-takeover-v8.test.mjs",
+    "private-bootstrap-v9.test.mjs",
+    "bootstrap-corrections-v10.test.mjs",
+    "workload-v15.test.mjs",
+    "workload-package-v15.test.mjs",
+    "workload-bindings-v15.test.mjs",
+    "workload-orphan-v15.test.mjs",
+    "workload-cleanup-v15.test.mjs",
+    "workload-lifecycle-v15.test.mjs"
+  ],
+  "passed": 235,
+  "faults": {
+    "scope": "INJECTED_BINDING_BEHAVIOR_ONLY",
+    "baselinePassed": true,
+    "baselineChecks": 29,
+    "total": 17,
+    "detected": 17,
+    "results": [
+      {
+        "id": "R1-exchange-anchor",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R1-rpc-deadline",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R1-arm-cutoff",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R2-canonical-identity",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R1-send-boundary",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R1-receive-boundary",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R1-reply-boundary",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R3-snapshot-arrival",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R3-close-event",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R3-close-time",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R3-snapshot-order",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R4-soft-deadline-leak",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R4-skip-forced-transition",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R4-reset-hard-deadline",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "lifecycle-retain",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "lifecycle-fatal-exit",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "lifecycle-clean-model",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      }
+    ],
+    "nativeExecuted": false
+  },
+  "syntaxFiles": [
+    "check-workload-v15.mjs",
+    "managed-wire-session-v15.mjs",
+    "prepare-workload-package-v15.mjs",
+    "private-spawner-v15.mjs",
+    "real-workload-collector-v15.mjs",
+    "real-workload-entry-v15.mjs",
+    "workload-authority-v15.mjs",
+    "workload-bindings-v15.test.mjs",
+    "workload-campaign-v15.mjs",
+    "workload-cleanup-v15.test.mjs",
+    "workload-cli-v15.mjs",
+    "workload-contract-v15.mjs",
+    "workload-evaluation-v15.mjs",
+    "workload-fixture-v15.mjs",
+    "workload-host-gate-v15.mjs",
+    "workload-host-power-v15.mjs",
+    "workload-lifecycle-v15.mjs",
+    "workload-lifecycle-v15.test.mjs",
+    "workload-orphan-v15.test.mjs",
+    "workload-package-v15.test.mjs",
+    "workload-session-v15.mjs",
+    "workload-v15.test.mjs"
+  ],
+  "preservedV14Pins": 225,
+  "preservedV14ResultHashes": 28,
+  "packet": {
+    "packetSha256": "c348a1c714581147720a4acdf929663fd47f231a26c78e864aae9506fddcf178",
+    "verified": true,
+    "pins": 249,
+    "runtimeClosure": 19,
+    "nativeExecuted": false,
+    "receiptActivated": false
+  },
+  "planSha256": "490e3653c627bc79d186a3db9baafe80e5f89ac696fc374b6aa918f8f5436c75",
+  "attemptsConsumed": 0,
+  "historicalTestScope": "Eight preserved boundary files and six current V15 files; historical inactive-receipt tests were not repeated against the consumed V14 registration."
+}

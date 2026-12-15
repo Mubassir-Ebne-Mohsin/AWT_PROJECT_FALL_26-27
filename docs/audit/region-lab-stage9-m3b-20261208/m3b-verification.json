@@ -1,0 +1,107 @@
+{
+  "format": "stressforge-stage9-m3b-verification-v1",
+  "date": "2026-12-08",
+  "milestone": "Stage 9 M3b (Circuit Breakers ONLY)",
+  "status": "IN_PROGRESS_AWAITING_CODEX_INDEPENDENT_REVIEW",
+  "author": "Antigravity (solo, no subagents)",
+  "contractPins": {
+    "contractsV2": {
+      "path": "docs/REGION-LAB-STAGE9-M2-CONTRACTS-V2-2026-12-07.md",
+      "sha256": "01863bd82a5d0d0e670b1d8343abbda896f1e2c08b03ca5a28936f9f5324eee9"
+    },
+    "r4AddendumV3": {
+      "path": "docs/REGION-LAB-STAGE9-M2-R4-CORRECTION-V3-2026-12-07.md",
+      "sha256": "ebbb50c5147cf8b3d5e3bb607fe2d0c39b685e26f1d19fe47f4d6c284b8c3192"
+    },
+    "ud05ReportingRule": "Carry breaker FSM state and rolling history continuously through warmup; report transition counters (transitionsToOpen, transitionsToHalfOpen, transitionsToClosed) and stateTimeline ONLY for actual transitions within [warmupMs, end); clip timeOpenMs/timeHalfOpenMs to [warmupMs, end); cap stateTimeline at 32 entries with droppedTimelineEntries and timelineTruncated."
+  },
+  "stage8Preserved": {
+    "protocolVerified": true,
+    "protocolSha256": "1baef7141c80251dcfbb3cca6d9f6b4f877a0ccb99e4ec682d4fc5048fcfc0c0",
+    "sourceManifestSha256": "3cefca0d3a1ad49d20bb5c9260a6784105b60d2e9ffa30a959cffb119ee42183",
+    "distRegionalEngineJsSha256": "ef637eddbef20e20cace9ff30a822f2e11cefc30dfe92b9c92cf9a138941e98e",
+    "v1RegionalEngineTsSha256": "405f78f69c463b5c344aac0972e5b7c7e204a77ddbe6a48a3f2a9a9170d8590d",
+    "m3aConnectionPoolTsSha256": "2023fdf29a9e34d3d2066cddf9557ff3359e8192764cfab6a5bf20b7556e0b09"
+  },
+  "sourceAndTestPins": {
+    "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/scenario-v2.ts": "48c9d22ce7fb16f6ea6ee54dfae7f28ca4f5609e286a6ee7c41a8b17c12f72e1",
+    "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/circuit-breaker.ts": "b24aaf60cca0d00416e3c88d6119c2fd695bc2623a2a27e73583e0e3d07cc5a4",
+    "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/regional-engine-v2.ts": "a8a558c58c1618b9ad16c32e5db6617b01b8937d890324b02e4b8ff9b611b500",
+    "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/circuit-breaker.spec.ts": "125e72cfe2de55d95cab79e28bb76a531cab55d8eb1daed7af2dfc23e3b66407",
+    "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/connection-pool.spec.ts": "7c0c24830e0bb789ea86a45ca45022505d0e1fd9c031cbff3274ef6543081808",
+    "nest-boilerplate/nest-boilerplate/src/modules/region-lab/region.dto.ts": "89b90b7ff323b0e1e2d67d0d57194503633c05af599d555e57ad35faff8ea64c",
+    "nest-boilerplate/nest-boilerplate/src/modules/region-lab/region-policy.ts": "0581ed31939490eb41b371ace3c970ce385533e5c38dd4a8510baa9e2f4f379e",
+    "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-result.ts": "cb36bec74c9c427167a52ee981aa29ebb9ffe181de4c19947af21e89ac8c28a4",
+    "nest-boilerplate/nest-boilerplate/src/modules/region-lab/results/region-result.dto.ts": "7dfce9a512809bd9376a26f47d197f1181df4c7b667c59e0a812fc9ca7488b9b",
+    "nest-boilerplate/nest-boilerplate/src/modules/region-lab/results/region-results.service.ts": "d028af62e2c3a3edbde08e2b05ce8953cff19226ea146721324e0b97c9a195f0",
+    "web/src/lib/region-lab/contract.ts": "672206b594430e5ec2100e6ad77c1009285282e6ce3a0494862b9387125c439f",
+    "web/src/lib/region-lab/editor-model.ts": "166f2a074efea5313a89328866dd3328ddd468a1b2e896a61952fcf6a4cb503f",
+    "web/src/components/region-lab/regional-canvas.tsx": "9f627e31b90658bca1133ea912bd006e71556ec3734099f113aecdde21acf6ed",
+    "web/src/components/region-lab/properties-panel.tsx": "ee0948ba4078c6bfe46f461d012c22f96b1371b909853d2fd36e9609459fda88",
+    "web/src/components/region-lab/region-lab.tsx": "981876156adcd965c1b4876418e0645312ecdac55db973a50789ee4211a6d436",
+    "web/src/styles/region-lab.css": "812f0040d0b5dc106037960b50e04f7429732792485c8d3d40f317e152e38b6c",
+    "web/tests/region-lab-m3b-breaker.test.cjs": "ead1fb81aa437a20267555dffbd38c61b6ff83bcbcce7c5a7266fbe06ba20307",
+    "web/tests/region-lab-m3a-pool.test.cjs": "ce90f3002bf02d8f973e51d5b549a58244067717796475d18150779f924cfc16",
+    "web/tests/region-lab-m2-editor.test.cjs": "1a07a463196dbcbec14063534c31d7c6a3354a49bf3f6ecae71d7c083e52b1e0",
+    "web/tests/browser/region-lab-m2-editor.spec.ts": "2d516e644d1a582b5df98aae45e40324445deb7ca768b38109e3db11448f602f"
+  },
+  "ownerApprovedPreM3bTestUpdates": [
+    "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/connection-pool.spec.ts (narrowed EXTENSION_NOT_IMPLEMENTED loop from M3b-M3e to M3c-M3e; DTO incomplete circuitBreakers check retained)",
+    "web/tests/region-lab-m2-editor.test.cjs (M3_EXTENSION_PLACEHOLDERS.length 4 -> 3 for M3c-M3e)",
+    "web/tests/browser/region-lab-m2-editor.spec.ts (.rl-palette-extensions button count 4 -> 3 for M3c-M3e)",
+    "web/tests/region-lab-m3a-pool.test.cjs (narrowed EXTENSION_NOT_IMPLEMENTED loop & M3_EXTENSION_PLACEHOLDERS to M3c-M3e; SSR 'Unavailable until M3' count 8 -> 6)"
+  ],
+  "verification": {
+    "backendTscBuildNoEmit": { "exitCode": 0 },
+    "webTscNoEmitIncrementalFalse": { "exitCode": 0 },
+    "backendEslintMaxWarnings0": { "exitCode": 0, "files": 9, "errors": 0, "warnings": 0 },
+    "webEslintMaxWarnings0": { "exitCode": 0, "files": 5, "errors": 0, "warnings": 0 },
+    "backendJestRegionLab": { "exitCode": 0, "suitesPassed": 9, "suitesTotal": 9, "testsPassed": 179, "testsFailed": 0 },
+    "webUnitTests": { "exitCode": 0, "testsPassed": 638, "testsFailed": 0, "cancelled": 0, "skipped": 0, "note": "web files unchanged since prior verified 638/638 pass" },
+    "stage8ProtocolCheck": { "exitCode": 0, "verified": true }
+  },
+  "faultChecks": {
+    "baselineGated": true,
+    "allDetected": true,
+    "count": 13,
+    "results": [
+      { "id": "F1_UD05_WARMUP_LEAK", "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/circuit-breaker.ts", "suite": "backend", "exitCode": 1, "isCompileError": false, "detected": true, "restoredByteIdentical": true },
+      { "id": "F2_STALE_EPOCH_IGNORED", "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/circuit-breaker.ts", "suite": "backend", "exitCode": 1, "isCompileError": false, "detected": true, "restoredByteIdentical": true },
+      { "id": "F3_TIMELINE_CAP_REMOVED", "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/circuit-breaker.ts", "suite": "backend", "exitCode": 1, "isCompileError": false, "detected": true, "restoredByteIdentical": true },
+      { "id": "F4_R4_ADMISSION_SKIPPED", "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/scenario-v2.ts", "suite": "backend", "exitCode": 1, "isCompileError": false, "detected": true, "restoredByteIdentical": true },
+      { "id": "F5_CIRCUIT_OPEN_RETRYABLE", "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/regional-engine-v2.ts", "suite": "backend", "exitCode": 1, "isCompileError": false, "detected": true, "restoredByteIdentical": true },
+      { "id": "F6_WORKER_BREAKER_BYPASS", "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-result.ts", "suite": "backend", "exitCode": 1, "isCompileError": false, "detected": true, "restoredByteIdentical": true },
+      { "id": "F7_WEB_OVERLAP_BYPASS", "file": "web/src/lib/region-lab/contract.ts", "suite": "web", "exitCode": 1, "isCompileError": false, "detected": true, "restoredByteIdentical": true },
+      { "id": "F8_WEB_M3C_GATE_BYPASS", "file": "web/src/lib/region-lab/contract.ts", "suite": "web", "exitCode": 1, "isCompileError": false, "detected": true, "restoredByteIdentical": true },
+      { "id": "F9_R1_DETACH_NOOP", "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/circuit-breaker.ts", "suite": "backend", "exitCode": 1, "isCompileError": false, "detected": true, "restoredByteIdentical": true },
+      { "id": "F10_R1_STALE_DETACH_BYPASS", "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/circuit-breaker.ts", "suite": "backend", "exitCode": 1, "isCompileError": false, "detected": true, "restoredByteIdentical": true },
+      { "id": "F11_R1_UNCOUNTED_PROBE_REOPEN_BYPASS", "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/circuit-breaker.ts", "suite": "backend", "exitCode": 1, "isCompileError": false, "detected": true, "restoredByteIdentical": true },
+      { "id": "F12_R2_TIMELINE_COUNTER_BYPASS", "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-result.ts", "suite": "backend", "exitCode": 1, "isCompileError": false, "detected": true, "restoredByteIdentical": true },
+      { "id": "F13_R2_ADJACENCY_BYPASS", "file": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-result.ts", "suite": "backend", "exitCode": 1, "isCompileError": false, "detected": true, "restoredByteIdentical": true }
+    ]
+  },
+  "r1R2ReviewFixes": {
+    "reviewReport": "docs/CODEX-STAGE9-M3B-REVIEW-2026-12-08.md",
+    "r1CancellationPolicy": "Pre-forward abandonment (handle.detach(), invoked on parent call completion before forward transit starts or inside forward() guard) releases an unused HALF_OPEN probe reservation in the active epoch without fabricating probesSucceeded or probesFailed, preserving halfOpenMaxProbes concurrency/per-cycle caps, one-shot safety, stale-epoch immunity, and zero downstream work after cancellation. Executed downstream probes returning uncounted non-null errors never fabricate probesSucceeded and trigger bounded HALF_OPEN -> OPEN reopening when halfOpenSuccessesToClose becomes unreachable within halfOpenMaxProbes.",
+    "r2TimelineValidation": "validateRegionResult enforces per-state recorded timeline code counts against transitionsToOpen/transitionsToHalfOpen/transitionsToClosed (exact equality when droppedTimelineEntries === 0; <= bounds and exact 32-entry length when capped; global FSM transition-count bounds across warmup carry-over and budget-omitted runs) plus strict legal adjacent transitions (0->1, 1->2, 2->0, 2->1) and initial OPEN(1) check when warmupMs === 0 while permitting any warmup-carried state when warmupMs > 0.",
+    "updatedFiles": [
+      "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/circuit-breaker.ts",
+      "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/regional-engine-v2.ts",
+      "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-result.ts",
+      "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/circuit-breaker.spec.ts"
+    ]
+  },
+  "initialFailuresRecordedAndFixed": [
+    "TS2367 control-flow narrowing on c.state === 'done' inside dispatch loop in regional-engine-v2.ts -> simplified to if (c.ctx.done) break.",
+    "TS2554 in circuit-breaker.spec.ts passing 2nd message argument to Jest expect() -> wrapped corruption assertion with explicit label object.",
+    "Initial circuit-breaker.spec.ts test expectation checked rejectedOpenCalls === 99 instead of 100 (forgetting root 0's own retry attempt rejected with CIRCUIT_OPEN) and indexed circuitBreakers[1] alphabetically instead of looking up by breakerId -> fixed to exact 100 and lookup by breakerId.",
+    "Web ESLint unused destructured _label warning in web/src/lib/region-lab/contract.ts -> replaced with shallow copy + delete copy.label.",
+    "Initial mutation F4_R4_ADMISSION_SKIPPED went undetected because adversarial baselineRps=2 already exceeded 2,000,000 events on V1 alone (~3.05M) -> tightened test to baselineRps=1 where disabled breakers PASS (~1.53M <= 2M) and enabled 16@500ms breakers REJECT (~2.74M > 2M), making F4 detect 100%."
+  ],
+  "limitations": [
+    "Offline source/unit/SSR/fault verification only; live browser E2E, live PostgreSQL persistence, physical measurements, and M4 controlled qualification are NOT claimed here.",
+    "Circuit breaker behavior is an uncalibrated discrete-event assumption model; Stage 8 controlled fixture calibration does not extend to M3a connection pools or M3b circuit breakers.",
+    "M3c (retryBudgets), M3d (autoscaleControllers), and M3e (dnsFailover) remain disabled and explicitly rejected (EXTENSION_NOT_IMPLEMENTED).",
+    "M3b remains IN PROGRESS until Codex independent review closes it."
+  ]
+}

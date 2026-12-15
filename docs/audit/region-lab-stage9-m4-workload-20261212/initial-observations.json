@@ -1,0 +1,20 @@
+{
+  "scope": "Observed development failures, retained as notes; not fabricated raw logs",
+  "observations": [
+    {
+      "stage": "First fixture load",
+      "outcome": "SyntaxError in new offline fixture; missing closing object brace corrected."
+    },
+    {
+      "stage": "Initial integration suite",
+      "outcome": "7 passed / 16 failed. Cancelled timers remained in reported Set, empty no-hello raw stream was wrongly rejected, and survivor fixture did not preserve its simulated survivor. Corrected task-owned source/fixture."
+    },
+    {
+      "stage": "First fault campaign",
+      "outcome": "F6 snapshot fault escaped: structuredClone retained the shared snapshot/RPC object. Strengthened the new test to replace only snapshot body, preserving the independent RPC record."
+    }
+  ],
+  "finalTests": 206,
+  "finalPass": 206,
+  "finalFaultsDetected": 8
+}

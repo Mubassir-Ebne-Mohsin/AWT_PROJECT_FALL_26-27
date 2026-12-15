@@ -1,0 +1,25 @@
+{
+  "rootDir": "../",
+  "testEnvironment": "node",
+  "testMatch": [
+    "<rootDir>/src/modules/region-lab/engine/occupied-cpu.spec.ts"
+  ],
+  "moduleNameMapper": {
+    "^@/(.*)$": "<rootDir>/src/$1"
+  },
+  "transform": {
+    "^.+\\.tsx?$": [
+      "ts-jest",
+      {
+        "tsconfig": {
+          "module": "CommonJS",
+          "moduleResolution": "node",
+          "target": "ES2022",
+          "esModuleInterop": true,
+          "isolatedModules": true
+        },
+        "diagnostics": false
+      }
+    ]
+  }
+}

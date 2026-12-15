@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-08",
+  "verdict": "CHANGES_REQUIRED",
+  "findings": [
+    {
+      "id": "R1",
+      "priority": "P1",
+      "title": "V1-only HTTP DTOs reject valid V2 pool scenarios"
+    },
+    {
+      "id": "R2",
+      "priority": "P2",
+      "title": "Worker validator accepts invalid and duplicate pool telemetry"
+    },
+    {
+      "id": "R3",
+      "priority": "P2",
+      "title": "Pool observations bypass observation accounting"
+    }
+  ],
+  "checks": {
+    "submittedPins": 25,
+    "submittedPinFailures": 0,
+    "backendSuites": 8,
+    "backendTestsPassed": 167,
+    "webTestsPassed": 634,
+    "backendTypecheckExit": 0,
+    "webTypecheckExit": 0,
+    "stage8ProtocolVerified": true,
+    "stage8SourceCount": 17,
+    "stage8Manifest": "3cefca0d3a1ad49d20bb5c9260a6784105b60d2e9ffa30a959cffb119ee42183"
+  },
+  "status": {
+    "stage8": "COMPLETE (frozen controlled scope)",
+    "productionCalibrated": false,
+    "stage9M1": "COMPLETE",
+    "stage9M2": "COMPLETE",
+    "stage9M3a": "IN_PROGRESS_CHANGES_REQUIRED",
+    "stage9": "INCOMPLETE"
+  },
+  "noImplementationOrTestEdits": true,
+  "noPhysicalOrLiveServices": true,
+  "noCommitOrPush": true
+}

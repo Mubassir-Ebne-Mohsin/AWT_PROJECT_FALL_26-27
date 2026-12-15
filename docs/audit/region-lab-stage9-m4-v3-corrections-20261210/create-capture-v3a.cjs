@@ -1,0 +1,10 @@
+const fs=require('fs'),path=require('path');
+const b='C:/ADVANCED WEB TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/stage9-qualification';
+let s=fs.readFileSync(path.join(b,'async-root-capture.mjs'),'utf8');const nl=s.includes('\r\n')?'\r\n':'\n';
+s='/** V3: one-ahead open-loop publication; original scheduled times remain immutable. */'+nl+s;
+const start="for(const arrival of plan.arrivals){const row=rows.get(arrival.id),deadline=arrival.scheduledMs+arrival.deadlineMs;at(arrival.scheduledMs,()=>{";
+if(!s.includes(start))throw Error('START_GUARD');
+s=s.replace(start,"const publish=index=>{if(closed||index>=plan.arrivals.length)return;const arrival=plan.arrivals[index],row=rows.get(arrival.id),deadline=arrival.scheduledMs+arrival.deadlineMs;at(Math.max(arrival.scheduledMs,wall()),()=>{");
+s=s.replace("if(now>=deadline){note('MISSED_PUBLICATION:'+arrival.id);return;}","if(now>=deadline){note('MISSED_PUBLICATION:'+arrival.id);publish(index+1);return;}");
+s=s.replace('  },3);}'+nl+'  at(stopMs','   publish(index+1);'+nl+'  },3);};publish(0);'+nl+'  at(stopMs');
+if(!s.includes('};publish(0);'))throw Error('END_GUARD');const dest=path.join(b,'async-root-capture-v3.mjs');if(fs.existsSync(dest))throw Error('EXISTS');fs.writeFileSync(dest,s);

@@ -1,0 +1,36 @@
+{
+  "scope": "SOURCE_ONLY_CORRECTION_NOT_REBUILD",
+  "original": {
+    "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\native\\WindowsWireShimV8.cs",
+    "sha256": "ae477201e8ca80edeffe1d348ee2dc5173f00af447ee0559318c5fc85cf9b391"
+  },
+  "candidate": {
+    "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\native\\WindowsWireShimV8Build2.cs",
+    "sha256": "c2b946551bd8f6b1e9e1141a6951862c736180d61a9daed2a97074e8414e39b7"
+  },
+  "changes": [
+    {
+      "reason": "Compiler CS0266: native Snapshot returns IDictionary; retain concrete Dictionary return contract through an explicit snapshot copy",
+      "before": "var p=kernel.Snapshot();",
+      "after": "var p=new Dictionary<string,object>(kernel.Snapshot());"
+    },
+    {
+      "reason": "With approved /checked+ compiler policy, length-prefix byte casts must remain in range at valid lengths256/512",
+      "before": "memory.WriteByte((byte)(n>>24));memory.WriteByte((byte)(n>>16));memory.WriteByte((byte)(n>>8));memory.WriteByte((byte)n);",
+      "after": "for(int shift=24;shift>=0;shift-=8)memory.WriteByte((byte)((n>>shift)&255));"
+    }
+  ],
+  "exactlyTheseChanges": true,
+  "original96PinsUnchanged": true,
+  "prefixArithmetic": {
+    "kind": "JAVASCRIPT_ARITHMETIC_MODEL_NOT_C_SHARP_EXECUTION",
+    "range": [
+      0,
+      16384
+    ],
+    "vectors": 16385,
+    "passed": true
+  },
+  "compiled": false,
+  "targetExecuted": false
+}
