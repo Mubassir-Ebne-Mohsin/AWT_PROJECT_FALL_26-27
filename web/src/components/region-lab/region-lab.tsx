@@ -1,12 +1,42 @@
 "use client";
+import { classifyRevisionRecovery } from "@/lib/region-lab/revision-recovery";
+import { useDraftProtection } from "@/lib/region-lab/use-draft-protection";
+import { confirmDraftNavigation } from "@/lib/draft-navigation";
+import { DnsControls } from "@/components/region-lab/dns-controls";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { AutoscalingControls } from "@/components/region-lab/autoscaling-controls";
+import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/components/auth/auth-provider";
+import { RegionPropertiesPanel } from "@/components/region-lab/properties-panel";
+import { RegionalCanvas } from "@/components/region-lab/regional-canvas";
 import { ThemeSelect } from "@/components/shell/theme-select";
 import { api } from "@/lib/api/client";
+import {
+  canonicalJsonStringify,
+  M3C_RETRY_LIMITS,
+  REGION_LAB_LIMITS,
+  RETRY_JITTER_STRATEGIES,
+  type Region,
+  type RegionLabRetryBudget,
+  type RegionLabScenario,
+  type RetryBudgetScope,
+  type RetryJitterStrategy,
+} from "@/lib/region-lab/contract";
+import { normalizeRegionalLayout } from "@/lib/region-lab/layout";
+import {
+  buildTopologyResultLinkage,
+  classifyRegionLabUiState,
+  formatVerdictBadge,
+} from "@/lib/region-lab/result-linkage";
+import {
+  canSaveOrRun,
+  createInitialEditorState,
+  getSaveRunBlockReason,
+  regionLabEditorReducer,
+} from "@/lib/region-lab/editor-model";
 import seed from "@/lib/region-lab-starter.json";
 import "@/styles/region-lab.css";
 const base = "/region-lab";
@@ -38,7 +68,13 @@ function Diagram({ scenario }: { scenario: any }) {
             .map((n: any) => (
               <div className="rl-node" key={n.id}>
                 <span aria-hidden="true">
-                  {n.type === "client" ? "◎" : n.type === "db" ? "▤" : "◇"}
+                  {n.type === "client"
+                    ? "◎"
+                    : n.type === "db"
+                      ? "▤"
+                      : n.type === "connection_pool"
+                        ? "⊞"
+                        : "◇"}
                 </span>
                 <div>
                   <b>{n.label || n.id}</b>
@@ -51,6 +87,7 @@ function Diagram({ scenario }: { scenario: any }) {
                           "queue",
                           "storage",
                           "external",
+                          "connection_pool",
                         ].includes(n.type)
                         ? " · single resource"
                         : ` · ${n.replicas} replica${n.replicas === 1 ? "" : "s"}`
@@ -68,7 +105,70 @@ function Diagram({ scenario }: { scenario: any }) {
     </div>
   );
 }
+function formatPoolRows(rows: any[]) {
+  return rows.map((p) => ({
+    Pool: p.poolId,
+    Region: p.region,
+    "Target DB": p.targetDbNodeId,
+    Calls: p.calls,
+    Immediate: p.acquiredImmediately,
+    "After wait": p.acquiredAfterWait,
+    "Queue full": p.queueRejections,
+    Timeouts: p.acquireTimeouts,
+    Cancelled: p.cancelledWhileWaiting,
+    "Setups (started/done)": `${p.setupsStarted} / ${p.setupsCompleted}`,
+    Evictions: p.evictions,
+    "Peak in-use": p.peakInUse,
+    "Peak waiting": p.peakWaiting,
+    "Occupancy (%)": Number(((p.leaseOccupancyRatio ?? 0) * 100).toFixed(2)),
+    "Wait mean/p95 (ms)":
+      p.acquireWaitMs?.meanMs === null || p.acquireWaitMs?.meanMs === undefined
+        ? "—"
+        : `${number(p.acquireWaitMs.meanMs)} / ${number(p.acquireWaitMs.p95Ms)}`,
+    "Lease mean/p95 (ms)":
+      p.leaseDurationMs?.meanMs === null || p.leaseDurationMs?.meanMs === undefined
+        ? "—"
+        : `${number(p.leaseDurationMs.meanMs)} / ${number(p.leaseDurationMs.p95Ms)}`,
+    "Post-drain unfinished (leases/setups)": p.postDrainState
+      ? `${p.postDrainState.unfinishedLeasesAtStop} / ${p.postDrainState.unfinishedSetupsAtStop}`
+      : "—",
+  }));
+}
+function formatBreakerRows(rows: any[]) {
+  return rows.map((cb) => ({
+    Breaker: cb.breakerId,
+    Edge: cb.edgeId,
+    Admitted: cb.admittedCalls,
+    "Rejected (open)": cb.rejectedOpenCalls,
+    "Probes (adm/ok/fail)": `${cb.probesAdmitted} / ${cb.probesSucceeded} / ${cb.probesFailed}`,
+    "Stale epoch": cb.staleEpochCompletions,
+    "Transitions (open/half/closed)": `${cb.transitionsToOpen} / ${cb.transitionsToHalfOpen} / ${cb.transitionsToClosed}`,
+    "Time open (ms)": number(cb.timeOpenMs),
+    "Time half-open (ms)": number(cb.timeHalfOpenMs),
+    Timeline: cb.timelineOmittedForBudget
+      ? `omitted for 2 MiB budget (${cb.droppedTimelineEntries} dropped)`
+      : cb.timelineTruncated
+        ? `${cb.stateTimeline?.length ?? 0} shown (+${cb.droppedTimelineEntries} truncated)`
+        : `${cb.stateTimeline?.length ?? 0} transitions`,
+  }));
+}
+function formatRetryBudgetRows(rows: any[]) {
+  return rows.map((rb) => ({
+    Budget: rb.budgetId,
+    Scope: rb.scopeKind === "global" ? "global" : `${rb.scopeKind}:${rb.scopeTarget}`,
+    "First attempts": rb.firstAttempts,
+    "Retries req/granted": `${rb.retriesRequested} / ${rb.retriesGranted}`,
+    "Suppressed (budget/deadline/policy)": `${rb.retriesSuppressedByBudget} / ${rb.retriesSuppressedByDeadline} / ${rb.retriesSuppressedByPolicy}`,
+    "Total attempts": (rb.firstAttempts ?? 0) + (rb.retriesGranted ?? 0),
+    Amplification: Number((rb.amplificationRatio ?? 1).toFixed(4)),
+    "Min tokens": Number((rb.minTokensObserved ?? 0).toFixed(4)),
+    "End tokens": Number((rb.endTokens ?? 0).toFixed(4)),
+  }));
+}
 function resultRows(view: string, rows: any[]) {
+  if (view === "pools") return formatPoolRows(rows);
+  if (view === "breakers") return formatBreakerRows(rows);
+  if (view === "retries") return formatRetryBudgetRows(rows);
   return view === "regions" || view === "operations"
     ? rows.map((r) => ({
         [view === "regions" ? "Region" : "Operation"]: r.region ?? r.operation,
@@ -148,10 +248,8 @@ function RegionLabWorkspace({
     [cursor, setCursor] = useState<string | null>(null),
     [name, setName] = useState("Regional capacity experiment"),
     [description, setDescription] = useState(""),
-    [draft, setDraft] = useState<any>(seed),
     [loaded, setLoaded] = useState(""),
-    [json, setJson] = useState(""),
-    [selected, setSelected] = useState(""),
+    [pendingDeleteNodeId, setPendingDeleteNodeId] = useState<string | null>(null),
     [side, setSide] = useState("baseline"),
     [repetition, setRepetition] = useState(0),
     [resultView, setResultView] = useState("regions"),
@@ -160,9 +258,49 @@ function RegionLabWorkspace({
     [rightSide, setRightSide] = useState("outage"),
     [comparison, setComparison] = useState<any>(null),
     [showProfiles, setShowProfiles] = useState(false);
+  const [pendingDnsEdits,setPendingDnsEdits]=useState("");
+  const [formEpoch,setFormEpoch]=useState(0);
+  const [revisionConflict,setRevisionConflict]=useState(false);
+  const [isOnline, setIsOnline] = useState(() => typeof navigator === "undefined" || navigator.onLine !== false);
+  const [selectedLinkedNodeId, setSelectedLinkedNodeId] = useState<string | null>(null);
+  const workspaceRenderCountRef = useRef(0);
+  workspaceRenderCountRef.current += 1;
+  const [editorState, dispatch] = useReducer(
+    regionLabEditorReducer,
+    seed as unknown as RegionLabScenario,
+    createInitialEditorState,
+  );
+  const draft: any = editorState.document;
+  const saveBlockReason = !isOnline
+    ? "Browser is offline. Reconnect before saving or running."
+    : pendingDnsEdits
+      ? "Apply or discard DNS edits before saving or running."
+      : getSaveRunBlockReason(editorState);
+  const saveRunAllowed = isOnline && canSaveOrRun(editorState) && !pendingDnsEdits;
   const requestId = useRef<{ revision: number; id: string } | null>(null),
     session = useRef(user?.id);
-  const alive=useRef(true);
+  const alive = useRef(true);
+  const skipLoadKeyRef = useRef<string | null>(null);
+  const owner = user?.id ?? "guest",
+    authed = status === "authed";
+  const latestLocalRef = useRef({
+    owner,
+    experimentId: id,
+    editVersion: editorState.editVersion,
+    name,
+    description,
+    pendingDnsEdits,
+  });
+  useEffect(() => {
+    latestLocalRef.current = {
+      owner,
+      experimentId: id,
+      editVersion: editorState.editVersion,
+      name,
+      description,
+      pendingDnsEdits,
+    };
+  }, [owner, id, editorState.editVersion, name, description, pendingDnsEdits]);
   useEffect(()=>{alive.current=true;return()=>{alive.current=false;};},[]);
   useEffect(() => {
     const changed = () => setVisible(!document.hidden);
@@ -171,19 +309,30 @@ function RegionLabWorkspace({
     return () => document.removeEventListener("visibilitychange", changed);
   }, []);
   useEffect(() => {
+    const onOnline = () => setIsOnline(true);
+    const onOffline = () => setIsOnline(false);
+    setIsOnline(typeof navigator === "undefined" || navigator.onLine !== false);
+    window.addEventListener("online", onOnline);
+    window.addEventListener("offline", onOffline);
+    return () => {
+      window.removeEventListener("online", onOnline);
+      window.removeEventListener("offline", onOffline);
+    };
+  }, []);
+  useEffect(() => {
     if (session.current !== user?.id) {
       session.current = user?.id;
+      skipLoadKeyRef.current = null;
       setComparison(null);
-      setDraft(seed);
+      setName("Regional capacity experiment");setDescription("");setPendingDnsEdits("");setRevisionConflict(false);setFormEpoch(v=>v+1);
+      dispatch({ type: "LOAD_SCENARIO", scenario: seed as unknown as RegionLabScenario });
       setLoaded("");
-      setJson("");
+      setPendingDeleteNodeId(null);
       setError("");
       requestId.current = null;
     }
   }, [user?.id]);
-  const go=(path:string)=>{if(alive.current)router.push(path);};
-  const owner = user?.id ?? "guest",
-    authed = status === "authed";
+  const go=(path:string,confirmedSavedAction=false)=>{if(alive.current&&(confirmedSavedAction||confirmDraftNavigation(path)))router.push(path);};
   const list = useQuery({
     queryKey: ["region", owner, "experiments", cursor],
     enabled: authed && view === "experiments",
@@ -266,15 +415,62 @@ function RegionLabWorkspace({
       ),
     retry: 1,
   });
+  const runExperiment = useQuery({
+    queryKey: ["region", owner, "run-experiment", run.data?.experimentId ?? ""],
+    enabled: authed && view === "run" && Boolean(run.data?.experimentId),
+    queryFn: ({ signal }) =>
+      api<any>(base + "/experiments/" + run.data.experimentId, { signal, scope: "local" }),
+    staleTime: Infinity,
+    retry: 1,
+  });
+  const runComponents = useQuery({
+    queryKey: ["region", owner, "run-components", id, side, repetition],
+    enabled:
+      authed &&
+      view === "run" &&
+      run.data?.status === "completed" &&
+      (run.data.availableSides ?? ["baseline"]).includes(side),
+    queryFn: ({ signal }) =>
+      api<any>(
+        base + `/runs/${id}/results?scenario=${side}&repetition=${repetition}&view=components`,
+        { signal, scope: "local" },
+      ),
+    retry: 1,
+  });
+  const topologyLinkage = useMemo(() => {
+    if (view !== "run" || !result.data || !runExperiment.data?.scenario) return null;
+    const payload = {
+      ...result.data,
+      components: runComponents.data?.items ?? (resultView === "components" ? result.data.items : []),
+      regions: resultView === "regions" ? result.data.items : [],
+    };
+    return buildTopologyResultLinkage(runExperiment.data.scenario as RegionLabScenario, payload);
+  }, [view, result.data, runExperiment.data, runComponents.data, resultView]);
+  useEffect(() => {
+    if (!topologyLinkage) {
+      setSelectedLinkedNodeId(null);
+      return;
+    }
+    setSelectedLinkedNodeId((prev) =>
+      prev && topologyLinkage.nodeById[prev]
+        ? prev
+        : topologyLinkage.derivedBottleneck?.nodeId ?? topologyLinkage.nodes[0]?.nodeId ?? null,
+    );
+  }, [topologyLinkage]);
   useEffect(() => {
     const e = experiment.data,
       key = e ? `${owner}:${e.id}:${e.revision}` : "";
     if (e && key !== loaded) {
-      setDraft(e.scenario);
+      if (skipLoadKeyRef.current === key) {
+        skipLoadKeyRef.current = null;
+        setLoaded(key);
+        return;
+      }
+      dispatch({ type: "LOAD_SCENARIO", scenario: e.scenario as RegionLabScenario });
       setName(e.name);
       setDescription(e.description);
       setLoaded(key);
-      setJson("");
+      setPendingDeleteNodeId(null);
     }
   }, [experiment.data, loaded, owner]);
   const action = async (fn: () => Promise<void>) => {
@@ -283,6 +479,7 @@ function RegionLabWorkspace({
     try {
       await fn();
     } catch (e) {
+      if((e as {code?:string})?.code === "CONFLICT" && view === "experiment")setRevisionConflict(true);
       setError(
         (e instanceof Error
           ? e.message
@@ -295,18 +492,17 @@ function RegionLabWorkspace({
       setBusy(false);
     }
   };
-  const current = () => (json ? JSON.parse(json) : draft);
   const update = (fn: (s: any) => void) => {
-    const s = structuredClone(draft);
-    fn(s);
-    setDraft(s);
-    setJson("");
+    dispatch({
+      type: "UPDATE_SCENARIO_PATCH",
+      updater: (s) => fn(s),
+    });
   };
   const create = () =>
     action(async () => {
       const e = await api<any>(base + "/experiments", {
         method: "POST",
-        body: { name, description, scenario: current() },
+        body: { name, description, scenario: draft },
         scope: "local",
       });
       await cache.invalidateQueries({ queryKey: ["region", owner] });
@@ -314,19 +510,50 @@ function RegionLabWorkspace({
     });
   const persist = () =>
     action(async () => {
-      const e = await api<any>(base + "/experiments/" + id, {
+      if (!saveRunAllowed) {
+        throw Error(saveBlockReason ?? "Resolve validation issues before saving.");
+      }
+      const submitted = {
+        owner,
+        experimentId: id,
+        editVersion: latestLocalRef.current.editVersion,
+        name,
+        description,
+        pendingDnsEdits,
+      };
+      const e = await api<any>(base + "/experiments/" + submitted.experimentId, {
         method: "PATCH",
         body: {
           expectedRevision: experiment.data.revision,
-          name,
-          description,
-          scenario: current(),
+          name: submitted.name,
+          description: submitted.description,
+          scenario: draft,
         },
         scope: "local",
       });
-      if(!alive.current)return;
-      cache.setQueryData(["region", owner, "experiment", id], e);
-      setError("Saved as revision " + e.revision);
+      if (!alive.current) return;
+      const currentLocal = latestLocalRef.current;
+      // Preserve strict session and experiment isolation if account or route changed during PATCH
+      if (currentLocal.owner !== submitted.owner) return;
+      if (currentLocal.experimentId !== submitted.experimentId) {
+        cache.setQueryData(["region", submitted.owner, "experiment", submitted.experimentId], e);
+        return;
+      }
+      setRevisionConflict(false);
+      const nextKey = `${submitted.owner}:${e.id}:${e.revision}`;
+      const hasNewerLocalEdits =
+        currentLocal.editVersion !== submitted.editVersion ||
+        currentLocal.name !== submitted.name ||
+        currentLocal.description !== submitted.description || currentLocal.pendingDnsEdits !== submitted.pendingDnsEdits;
+      // Never overwrite local draft, undo history, JSON buffer, name, or description on own save reply
+      skipLoadKeyRef.current = nextKey;
+      setLoaded(nextKey);
+      cache.setQueryData(["region", submitted.owner, "experiment", submitted.experimentId], e);
+      setError(
+        hasNewerLocalEdits
+          ? `Saved revision ${e.revision}. Newer local edits were kept unsaved.`
+          : "Saved as revision " + e.revision,
+      );
     });
   const submit = () =>
     action(async () => {
@@ -340,7 +567,7 @@ function RegionLabWorkspace({
       });
       requestId.current=null;
       if(accepted.run.retained===false){setError("The original accepted result expired. Click Run again to create a new request.");return;}
-      go(base + "/runs/" + accepted.run.id);
+      go(base + "/runs/" + accepted.run.id,true);
     });
   const download = (kind: "export" | "report") =>
     action(async () => {
@@ -376,29 +603,57 @@ function RegionLabWorkspace({
     result.error,
     profiles.error,
   ].find(Boolean);
-  const activeNode = draft.graph.nodes.find((n: any) => n.id === selected),
-    profile = draft.profiles.find((p: any) => p.id === activeNode?.profileId);
   const dirty =
     !!experiment.data &&
-    (name !== experiment.data.name ||
+    (!!pendingDnsEdits || editorState.jsonBuffer.dirty ||
+      name !== experiment.data.name ||
       description !== experiment.data.description ||
-      JSON.stringify(currentSafe()) !==
-        JSON.stringify(experiment.data.scenario));
-  function currentSafe() {
-    try {
-      return current();
-    } catch {
-      return null;
-    }
-  }
+      canonicalJsonStringify(draft) !==
+        canonicalJsonStringify(
+          normalizeRegionalLayout(experiment.data.scenario as RegionLabScenario).document,
+        ));
+  useDraftProtection(view === "experiment" && !!dirty,()=>requestId.current!==null);
+  const reloadLatest=(keepLocal:boolean)=>action(async()=>{
+    const submitted={...latestLocalRef.current};
+    const e=await api<any>(base+"/experiments/"+id,{scope:"local"});
+    const current=latestLocalRef.current;
+    const decision=classifyRevisionRecovery(submitted,current,keepLocal);
+    if(!alive.current||decision === "ignore")return;
+    const preserve=decision === "preserve";
+    const key=submitted.owner+":"+e.id+":"+e.revision;
+    skipLoadKeyRef.current=key;setLoaded(key);cache.setQueryData(["region",submitted.owner,"experiment",id],e);
+    if(!preserve){dispatch({type:"LOAD_SCENARIO",scenario:e.scenario as RegionLabScenario});setName(e.name);setDescription(e.description);setPendingDnsEdits("");setFormEpoch(v=>v+1);}
+    setRevisionConflict(false);requestId.current=null;
+    setError(preserve?"Latest saved revision loaded for comparison. Your local edits were kept; review them before saving.":"Local changes discarded. Loaded the latest saved revision.");
+  });
+  const requestDiscard=()=>{if(window.confirm("Discard all unsaved local changes and reload the latest saved revision?"))void reloadLatest(false);};
   if (view !== "intro" && !authed)
     return (
       <div className="rl">
         <p role="status">Checking your session…</p>
       </div>
     );
+  const queryStatus =
+    (queryError && typeof queryError === "object" && "status" in queryError
+      ? Number((queryError as { status?: unknown }).status)
+      : null) || null;
+  const uiState = classifyRegionLabUiState({
+    online: isOnline,
+    httpStatus: queryStatus,
+    errorMessage: error || (queryError instanceof Error ? queryError.message : null),
+    loading:
+      (view === "experiments" && list.isPending) ||
+      (view === "experiment" && experiment.isPending) ||
+      (view === "run" && (run.isPending || (run.data?.status === "completed" && result.isPending))),
+    empty:
+      (view === "experiments" && !list.isPending && !list.data?.items?.length) ||
+      (view === "experiment" && !history.isPending && !history.data?.items?.length),
+    runStatus: view === "run" ? run.data?.status ?? null : null,
+    isCurrentRevision: view === "run" ? result.data?.isCurrentRevision ?? null : null,
+    dirty: view === "experiment" ? dirty : false,
+  });
   return (
-    <div className="rl">
+    <div className="rl" data-rl-workspace-renders={workspaceRenderCountRef.current} data-rl-ui-state={uiState.kind}>
       <header className="rl-nav">
         <Link className="rl-brand" href={base}>
           <span aria-hidden="true">◈</span> REGION LAB{" "}
@@ -420,13 +675,23 @@ function RegionLabWorkspace({
         </nav>
       </header>
       <div className="rl-body">
+        {!isOnline && (
+          <div className="rl-notice rl-state-banner rl-state-offline" role="alert">
+            <span className="rl-state-tag">{uiState.symbol}</span>{" "}
+            {uiState.summary}
+          </div>
+        )}
         {(error || queryError) && (
-          <div className="rl-notice" role="status">
+          <div
+            className={`rl-notice rl-state-banner${uiState.kind === "forbidden" ? " rl-state-forbidden" : " rl-state-error"}`}
+            role={uiState.kind === "forbidden" || uiState.kind === "failed" ? "alert" : "status"}
+          >
+            <span className="rl-state-tag">{uiState.label}</span>{" "}
             {error ||
               (queryError instanceof Error
                 ? queryError.message
                 : "Could not load this view.")}{" "}
-            {queryError && (
+            {queryError && uiState.kind !== "forbidden" && (
               <button
                 onClick={() => {
                   void cache.invalidateQueries({ queryKey: ["region", owner] });
@@ -497,7 +762,7 @@ function RegionLabWorkspace({
                 cloud hardware. Region Lab models service pools, directed
                 bandwidth and propagation, explicit route candidates, detection
                 clocks, queues and ordered replica application. It does not
-                model database promotion, partitions, autoscaling or cold
+                model database promotion, partitions or cold
                 caches.
               </p>
               <p>
@@ -618,32 +883,41 @@ function RegionLabWorkspace({
                 <p className="rl-eyebrow">CONFIGURE / RUN / REFINE</p>
                 <h1>{experiment.data?.name ?? "Experiment"}</h1>
                 <p>
-                  Revision {experiment.data?.revision ?? "…"} · uncalibrated
-                  assumptions{dirty ? " · unsaved changes" : " · saved"}
+                  Revision {experiment.data?.revision ?? "…"} · schemaVersion{" "}
+                  {draft.schemaVersion} · uncalibrated assumptions
+                  {dirty ? " · unsaved changes" : " · saved"}
                 </p>
               </div>
               <div className="rl-actions">
                 <button
-                  disabled={busy || !experiment.data || !dirty || !name.trim()}
+                  disabled={busy || !experiment.data || !dirty || !name.trim() || !saveRunAllowed}
+                  title={!saveRunAllowed ? (saveBlockReason ?? undefined) : undefined}
                   onClick={persist}
                 >
                   Save revision
                 </button>
                 <button
                   className="rl-primary"
-                  disabled={busy || !experiment.data || dirty}
+                  disabled={busy || !experiment.data || dirty || !saveRunAllowed}
+                  title={!saveRunAllowed ? (saveBlockReason ?? undefined) : undefined}
                   onClick={submit}
                 >
                   Run saved revision
                 </button>
               </div>
             </div>
+            {revisionConflict&&<section className="rl-panel" role="alert"><h2>A newer saved revision exists</h2><p>Your local draft is intact. Load the latest saved revision before deciding which changes to keep.</p><div className="rl-actions"><button disabled={busy} onClick={()=>void reloadLatest(true)}>Load latest, keep local edits</button><button disabled={busy} onClick={requestDiscard}>Discard local changes and load latest</button></div></section>}
+            {dirty&&<p role="status">Unsaved changes. {pendingDnsEdits?"Apply or discard DNS edits first. ":""}<button disabled={busy} onClick={requestDiscard}>Discard local changes</button></p>}
             {experiment.isPending ? (
               <p role="status">Loading configuration…</p>
             ) : (
               experiment.data && (
                 <>
-                  <Diagram scenario={draft} />
+                  <RegionalCanvas
+                    state={editorState}
+                    dispatch={dispatch}
+                    onRequestDeleteNode={(nodeId) => setPendingDeleteNodeId(nodeId)}
+                  />
                   <div className="rl-editor">
                     <section className="rl-panel">
                       <h2>Workload & targets</h2>
@@ -679,7 +953,7 @@ function RegionLabWorkspace({
                           draft.workload.warmupSeconds,
                           (v) => update((s) => (s.workload.warmupSeconds = v)),
                           0,
-                          600,
+                          REGION_LAB_LIMITS.maxWarmupSeconds,
                         )}
                         {input(
                           "p95 target (ms)",
@@ -736,86 +1010,14 @@ function RegionLabWorkspace({
                         shares, never duplicated for each origin.
                       </p>
                     </section>
-                    <section className="rl-panel">
-                      <h2>Components</h2>
-                      <label>
-                        Deployment
-                        <select
-                          value={selected}
-                          onChange={(e) => setSelected(e.target.value)}
-                        >
-                          <option value="">Choose a component</option>
-                          {draft.graph.nodes.map((n: any) => (
-                            <option value={n.id} key={n.id}>
-                              {n.label} · {n.region}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-                      {activeNode && (
-                        <>
-                          <p>
-                            {activeNode.type} · {activeNode.region}
-                          </p>
-                          {activeNode.replicas &&
-                            ![
-                              "db",
-                              "replica",
-                              "queue",
-                              "storage",
-                              "external",
-                            ].includes(activeNode.type) &&
-                            input(
-                              "Replicas",
-                              activeNode.replicas,
-                              (v) =>
-                                update(
-                                  (s) =>
-                                    (s.graph.nodes.find(
-                                      (n: any) => n.id === selected,
-                                    ).replicas = v),
-                                ),
-                              1,
-                              100,
-                            )}
-                          {profile && (
-                            <>
-                              <p>
-                                Profile: {profile.label}. Editing this profile
-                                changes every deployment that references it.
-                              </p>
-                              <label>
-                                Service properties (JSON)
-                                <textarea
-                                  className="rl-code"
-                                  key={profile.id + ":" + loaded}
-                                  defaultValue={JSON.stringify(
-                                    profile.properties,
-                                    null,
-                                    2,
-                                  )}
-                                  onBlur={(e) => {
-                                    try {
-                                      const value = JSON.parse(e.target.value);
-                                      update(
-                                        (s) =>
-                                          (s.profiles.find(
-                                            (p: any) => p.id === profile.id,
-                                          ).properties = value),
-                                      );
-                                    } catch {
-                                      setError(
-                                        "Invalid service properties JSON. Correct it, then leave the field again. No changes were applied.",
-                                      );
-                                    }
-                                  }}
-                                />
-                              </label>
-                            </>
-                          )}
-                        </>
-                      )}
-                    </section>
+                    <details className="rl-inspector-fold" open><summary>Component and connection properties</summary><div className="rl-properties-scroll">
+                    <RegionPropertiesPanel
+                      state={editorState}
+                      dispatch={dispatch}
+                      pendingDeleteNodeId={pendingDeleteNodeId}
+                      onPendingDeleteNodeIdChange={setPendingDeleteNodeId}
+                    />
+                    </div></details>
                   </div>
                   <section className="rl-panel">
                     <h2>Outage plan</h2>
@@ -988,6 +1190,273 @@ function RegionLabWorkspace({
                       ))}
                     </details>
                   </section>
+                  <AutoscalingControls scenario={editorState.document} onCommand={dispatch} />
+                  <DnsControls key={owner+":"+id+":"+formEpoch+":"+JSON.stringify(editorState.document.schemaVersion===2?editorState.document.extensions?.dnsFailover??null:null)} scenario={editorState.document} onCommand={dispatch} onPendingEdit={setPendingDnsEdits}/>
+                  <section className="rl-panel" aria-label="Shared retry budgets">
+                    <div className="rl-retry-header">
+                      <div>
+                        <h2>Shared retry budgets (M3c · uncalibrated model)</h2>
+                        <p className="rl-caption">
+                          Token-bucket retry caps across global, regional, or per-operation scopes. Overlapping budgets
+                          require all matching buckets to have ≥ 1 token (atomic all-or-nothing deduction); the most
+                          specific scope owns deterministic backoff jitter (operation &gt; region &gt; global).
+                        </p>
+                      </div>
+                      {draft.schemaVersion === 2 && (
+                        <button
+                          type="button"
+                          disabled={
+                            (draft.extensions?.retryBudgets?.length ?? 0) >= M3C_RETRY_LIMITS.maxBudgets
+                          }
+                          onClick={() => dispatch({ type: "ADD_RETRY_BUDGET" })}
+                        >
+                          Add retry budget ({draft.extensions?.retryBudgets?.length ?? 0}/
+                          {M3C_RETRY_LIMITS.maxBudgets})
+                        </button>
+                      )}
+                    </div>
+                    {draft.schemaVersion === 1 ? (
+                      <div className="rl-actions">
+                        <p className="rl-caption">
+                          Draft is on <code>schemaVersion 1</code>. Upgrade explicitly to V2 to configure shared retry
+                          budgets, modeled busy-slot autoscaling and resolver-cohort DNS failover.
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => dispatch({ type: "UPGRADE_TO_V2" })}
+                        >
+                          Upgrade draft to V2
+                        </button>
+                      </div>
+                    ) : (draft.extensions?.retryBudgets?.length ?? 0) === 0 ? (
+                      <p className="rl-caption">
+                        No shared retry budgets configured. Add one to cap retry amplification and control retry jitter.
+                      </p>
+                    ) : (
+                      <div className="rl-retry-grid">
+                        {(draft.extensions.retryBudgets as RegionLabRetryBudget[]).map((rb) => (
+                          <div className="rl-retry-card" key={rb.id}>
+                            <div className="rl-breaker-header">
+                              <strong>
+                                {rb.label} <code>{rb.id}</code>
+                              </strong>
+                              <button
+                                type="button"
+                                className="rl-danger"
+                                onClick={() => dispatch({ type: "REMOVE_RETRY_BUDGET", id: rb.id })}
+                              >
+                                Remove budget
+                              </button>
+                            </div>
+                            <label className="rl-check">
+                              <input
+                                type="checkbox"
+                                checked={rb.enabled}
+                                onChange={(e) =>
+                                  dispatch({
+                                    type: "UPDATE_RETRY_BUDGET",
+                                    id: rb.id,
+                                    patch: { enabled: e.target.checked },
+                                  })
+                                }
+                              />
+                              Enabled (disabled budgets preserve exact V1/M3b numerical parity)
+                            </label>
+                            <div className="rl-fields">
+                              <label>
+                                Label
+                                <input
+                                  aria-label={`Retry budget label · ${rb.id}`}
+                                  type="text"
+                                  maxLength={80}
+                                  value={rb.label}
+                                  onChange={(e) =>
+                                    dispatch({
+                                      type: "UPDATE_RETRY_BUDGET",
+                                      id: rb.id,
+                                      patch: { label: e.target.value },
+                                    })
+                                  }
+                                />
+                              </label>
+                              <label>
+                                Scope kind
+                                <select
+                                  aria-label={`Scope kind · ${rb.id}`}
+                                  value={rb.scope.kind}
+                                  onChange={(e) => {
+                                    const kind = e.target.value as RetryBudgetScope["kind"];
+                                    const nextScope: RetryBudgetScope =
+                                      kind === "global"
+                                        ? { kind: "global" }
+                                        : kind === "region"
+                                          ? { kind: "region", region: draft.regions[0] as Region }
+                                          : {
+                                              kind: "operation",
+                                              operationId: draft.workload.operations[0]?.id ?? "read_item",
+                                            };
+                                    dispatch({
+                                      type: "UPDATE_RETRY_BUDGET",
+                                      id: rb.id,
+                                      patch: { scope: nextScope },
+                                    });
+                                  }}
+                                >
+                                  <option value="global">Global</option>
+                                  <option value="region">Region</option>
+                                  <option value="operation">Operation</option>
+                                </select>
+                              </label>
+                              {rb.scope.kind === "region" && (
+                                <label>
+                                  Target region
+                                  <select
+                                    aria-label={`Target region · ${rb.id}`}
+                                    value={rb.scope.region}
+                                    onChange={(e) =>
+                                      dispatch({
+                                        type: "UPDATE_RETRY_BUDGET",
+                                        id: rb.id,
+                                        patch: {
+                                          scope: { kind: "region", region: e.target.value as Region },
+                                        },
+                                      })
+                                    }
+                                  >
+                                    {draft.regions.map((r: Region) => (
+                                      <option key={r} value={r}>
+                                        {r}
+                                      </option>
+                                    ))}
+                                  </select>
+                                </label>
+                              )}
+                              {rb.scope.kind === "operation" && (
+                                <label>
+                                  Target operation
+                                  <select
+                                    aria-label={`Target operation · ${rb.id}`}
+                                    value={rb.scope.operationId}
+                                    onChange={(e) =>
+                                      dispatch({
+                                        type: "UPDATE_RETRY_BUDGET",
+                                        id: rb.id,
+                                        patch: {
+                                          scope: { kind: "operation", operationId: e.target.value },
+                                        },
+                                      })
+                                    }
+                                  >
+                                    {draft.workload.operations.map((op: any) => (
+                                      <option key={op.id} value={op.id}>
+                                        {op.label} ({op.id})
+                                      </option>
+                                    ))}
+                                  </select>
+                                </label>
+                              )}
+                              <label>
+                                Max retry ratio (0–1)
+                                <input
+                                  aria-label={`Max retry ratio · ${rb.id}`}
+                                  type="number"
+                                  min={M3C_RETRY_LIMITS.minMaxRetryRatio}
+                                  max={M3C_RETRY_LIMITS.maxMaxRetryRatio}
+                                  step={0.05}
+                                  value={rb.maxRetryRatio}
+                                  onChange={(e) =>
+                                    dispatch({
+                                      type: "UPDATE_RETRY_BUDGET",
+                                      id: rb.id,
+                                      patch: { maxRetryRatio: Number(e.target.value) },
+                                    })
+                                  }
+                                />
+                              </label>
+                              <label>
+                                Burst allowance (tokens)
+                                <input
+                                  aria-label={`Burst allowance · ${rb.id}`}
+                                  type="number"
+                                  min={M3C_RETRY_LIMITS.minBurstAllowance}
+                                  max={M3C_RETRY_LIMITS.maxBurstAllowance}
+                                  step={1}
+                                  value={rb.burstAllowance}
+                                  onChange={(e) => {
+                                    const nextBurst = Number(e.target.value);
+                                    dispatch({
+                                      type: "UPDATE_RETRY_BUDGET",
+                                      id: rb.id,
+                                      patch: {
+                                        burstAllowance: nextBurst,
+                                        ...(rb.initialTokens > nextBurst ? { initialTokens: nextBurst } : {}),
+                                      },
+                                    });
+                                  }}
+                                />
+                              </label>
+                              <label>
+                                Initial tokens
+                                <input
+                                  aria-label={`Initial tokens · ${rb.id}`}
+                                  type="number"
+                                  min={M3C_RETRY_LIMITS.minBurstAllowance}
+                                  max={rb.burstAllowance}
+                                  step={1}
+                                  value={rb.initialTokens}
+                                  onChange={(e) =>
+                                    dispatch({
+                                      type: "UPDATE_RETRY_BUDGET",
+                                      id: rb.id,
+                                      patch: { initialTokens: Number(e.target.value) },
+                                    })
+                                  }
+                                />
+                              </label>
+                              <label>
+                                Min retries / sec
+                                <input
+                                  aria-label={`Min retries per second · ${rb.id}`}
+                                  type="number"
+                                  min={M3C_RETRY_LIMITS.minRetriesPerSecond}
+                                  max={M3C_RETRY_LIMITS.maxRetriesPerSecond}
+                                  step={0.5}
+                                  value={rb.minRetriesPerSecond}
+                                  onChange={(e) =>
+                                    dispatch({
+                                      type: "UPDATE_RETRY_BUDGET",
+                                      id: rb.id,
+                                      patch: { minRetriesPerSecond: Number(e.target.value) },
+                                    })
+                                  }
+                                />
+                              </label>
+                              <label>
+                                Jitter strategy
+                                <select
+                                  aria-label={`Jitter strategy · ${rb.id}`}
+                                  value={rb.jitterStrategy}
+                                  onChange={(e) =>
+                                    dispatch({
+                                      type: "UPDATE_RETRY_BUDGET",
+                                      id: rb.id,
+                                      patch: { jitterStrategy: e.target.value as RetryJitterStrategy },
+                                    })
+                                  }
+                                >
+                                  {RETRY_JITTER_STRATEGIES.map((j) => (
+                                    <option key={j} value={j}>
+                                      {j}
+                                    </option>
+                                  ))}
+                                </select>
+                              </label>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </section>
                   <section className="rl-panel">
                     <details>
                       <summary>
@@ -1006,10 +1475,37 @@ function RegionLabWorkspace({
                           aria-label="Scenario JSON"
                           className="rl-code rl-code-large"
                           spellCheck={false}
-                          value={json || JSON.stringify(draft, null, 2)}
-                          onChange={(e) => setJson(e.target.value)}
+                          value={editorState.jsonBuffer.text}
+                          onChange={(e) =>
+                            dispatch({
+                              type: "SET_JSON_BUFFER_TEXT",
+                              text: e.target.value,
+                            })
+                          }
                         />
                       </label>
+                      {editorState.jsonBuffer.parseError && (
+                        <p className="rl-inline-notice rl-inline-notice-error" role="alert">
+                          JSON syntax error: {editorState.jsonBuffer.parseError}
+                        </p>
+                      )}
+                      {editorState.jsonBuffer.validationErrors.length > 0 && (
+                        <div className="rl-diagnostics" role="alert">
+                          <strong>JSON validation issues ({editorState.jsonBuffer.validationErrors.length})</strong>
+                          <ul>
+                            {editorState.jsonBuffer.validationErrors.slice(0, 6).map((issue, idx) => (
+                              <li key={`${issue.code}:${issue.path}:${idx}`}>
+                                <code>{issue.code}</code> ({issue.path}): {issue.message}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      {editorState.jsonBuffer.dirty && !editorState.jsonBuffer.parseError && (
+                        <p className="rl-inline-notice rl-inline-notice-warn" role="status">
+                          Unapplied JSON edits. Apply or discard them before saving or running.
+                        </p>
+                      )}
                       <label>
                         Import JSON
                         <input
@@ -1022,31 +1518,48 @@ function RegionLabWorkspace({
                                 if (file.size > 4 * 1024 * 1024)
                                   throw Error("Import is limited to 4 MiB");
                                 const parsed = JSON.parse(await file.text());
-                                setJson(
-                                  JSON.stringify(
+                                dispatch({
+                                  type: "SET_JSON_BUFFER_TEXT",
+                                  text: JSON.stringify(
                                     parsed.snapshot?.scenario ??
                                       parsed.scenario ??
                                       parsed,
                                     null,
                                     2,
                                   ),
-                                );
+                                });
                               });
                           }}
                         />
                       </label>
                       <div className="rl-actions">
                         <button
-                          disabled={busy}
+                          type="button"
+                          disabled={
+                            busy ||
+                            !editorState.jsonBuffer.dirty ||
+                            !!editorState.jsonBuffer.parseError
+                          }
+                          onClick={() => dispatch({ type: "APPLY_JSON_BUFFER" })}
+                        >
+                          Apply JSON to draft
+                        </button>
+                        <button
+                          type="button"
+                          disabled={busy || !!editorState.jsonBuffer.parseError}
                           onClick={() =>
                             void action(async () => {
+                              const candidate = editorState.jsonBuffer.dirty
+                                ? JSON.parse(editorState.jsonBuffer.text)
+                                : draft;
                               await api(base + "/validate", {
                                 method: "POST",
-                                body: current(),
+                                body: candidate,
                                 scope: "local",
                               });
-                              setDraft(current());
-                              setJson("");
+                              if (editorState.jsonBuffer.dirty) {
+                                dispatch({ type: "APPLY_JSON_BUFFER" });
+                              }
                               setError(
                                 "Scenario is valid within current admission limits. Save before running.",
                               );
@@ -1055,11 +1568,13 @@ function RegionLabWorkspace({
                         >
                           Validate scenario
                         </button>
-                        <button disabled={currentSafe()===null}
+                        <button
+                          type="button"
+                          disabled={!!editorState.jsonBuffer.parseError}
                           onClick={() =>
                             saveFile(
                               new Blob(
-                                [JSON.stringify(currentSafe(), null, 2)],
+                                [JSON.stringify(draft, null, 2)],
                                 { type: "application/json" },
                               ),
                               "region-draft.json",
@@ -1068,7 +1583,11 @@ function RegionLabWorkspace({
                         >
                           Export draft JSON
                         </button>
-                        <button onClick={() => setJson("")}>
+                        <button
+                          type="button"
+                          disabled={!editorState.jsonBuffer.dirty}
+                          onClick={() => dispatch({ type: "DISCARD_JSON_BUFFER" })}
+                        >
                           Discard JSON edits
                         </button>
                       </div>
@@ -1150,7 +1669,7 @@ function RegionLabWorkspace({
                                 `/experiments/${id}?expectedRevision=${experiment.data.revision}`,
                               { method: "DELETE", scope: "local" },
                             );
-                            go(base + "/experiments");
+                            go(base + "/experiments",true);
                           });
                       }}
                     >
@@ -1207,9 +1726,14 @@ function RegionLabWorkspace({
                 )}
               </div>
             </div>
+            {run.data?.status === "cancelled" && (
+              <div className="rl-notice rl-state-banner rl-state-cancelled" role="status">
+                <span className="rl-state-tag">CANCELLED</span> This simulation run was cancelled before completion. No partial metrics are presented as a passing result.
+              </div>
+            )}
             {run.data?.failure && (
-              <div className="rl-notice">
-                {run.data.failure.code}: {run.data.failure.message}
+              <div className="rl-notice rl-state-banner rl-state-error" role="alert">
+                <span className="rl-state-tag">FAILED</span> {run.data.failure.code}: {run.data.failure.message}
               </div>
             )}
             {run.data?.retained === false && (
@@ -1280,7 +1804,23 @@ function RegionLabWorkspace({
                         setResultCursor(null);
                       }}
                     >
-                      {["regions", "components", "timeline", "operations"].map(
+                      {(result.data?.wireVersion === "region-lab-result-v3" ||
+                      (result.data?.extensions?.connectionPools?.length ?? 0) > 0 ||
+                      (result.data?.extensions?.circuitBreakers?.length ?? 0) > 0 ||
+                      (result.data?.extensions?.retryBudgets?.length ?? 0) > 0
+                        ? [
+                            "regions",
+                            "components",
+                            "timeline",
+                            "operations",
+                            "pools",
+                            "breakers",
+                            "retries",
+                            "autoscaling",
+                            "dns",
+                          ]
+                        : ["regions", "components", "timeline", "operations"]
+                      ).map(
                         (v) => (
                           <option value={v} key={v}>
                             {v}
@@ -1292,9 +1832,23 @@ function RegionLabWorkspace({
                 </section>
                 {result.data && (
                   <>
-                    {result.data.isCurrentRevision===false&&<div className="rl-notice" role="status">Earlier revision: this run describes revision {result.data.experimentRevision}; the experiment is now revision {result.data.currentRevision}. Run the saved current revision to assess changes.</div>}<div className="rl-metrics">
+                    {result.data.isCurrentRevision===false&&<div className="rl-notice rl-state-banner rl-state-stale" role="status"><span className="rl-state-tag">STALE REVISION</span> Earlier revision: this run describes revision {result.data.experimentRevision}; the experiment is now revision {result.data.currentRevision}. Run the saved current revision to assess changes.</div>}
+                    <div className="rl-metrics">
+                      {(() => {
+                        const badge = formatVerdictBadge(result.data.summary.verdict);
+                        return (
+                          <section key="Verdict" aria-label={badge.ariaLabel}>
+                            <span>Verdict</span>
+                            <strong>
+                              <span className={`rl-verdict-badge rl-verdict-${badge.tone}`}>
+                                {badge.symbol}
+                              </span>{" "}
+                              <small className="rl-verdict-detail">{badge.label}</small>
+                            </strong>
+                          </section>
+                        );
+                      })()}
                       {[
-                        ["Verdict", result.data.summary.verdict],
                         [
                           "p95 latency",
                           result.data.summary.latency.p95Ms === null
@@ -1321,6 +1875,92 @@ function RegionLabWorkspace({
                         </section>
                       ))}
                     </div>
+                    {topologyLinkage && (
+                      <section className="rl-panel rl-linkage" aria-label="Topology and result linkage">
+                        <div className="rl-linkage-header">
+                          <div>
+                            <h2>Topology &amp; result linkage</h2>
+                            <p className="rl-caption">{topologyLinkage.derivedNotice}</p>
+                          </div>
+                          <div className="rl-linkage-legend">
+                            <span className="rl-pill rl-provenance-recorded">Recorded telemetry</span>
+                            <span className="rl-pill rl-provenance-derived">Derived indicator</span>
+                          </div>
+                        </div>
+                        {topologyLinkage.derivedBottleneck && (
+                          <div className="rl-linkage-bottleneck" role="status">
+                            <div>
+                              <span className="rl-pill rl-provenance-derived">Derived bottleneck</span>{" "}
+                              <strong>{topologyLinkage.derivedBottleneck.label}</strong> (
+                              {topologyLinkage.derivedBottleneck.type} in {topologyLinkage.derivedBottleneck.region}) —{" "}
+                              {topologyLinkage.derivedBottleneck.basis}
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => setSelectedLinkedNodeId(topologyLinkage.derivedBottleneck!.nodeId)}
+                            >
+                              Focus bottleneck
+                            </button>
+                          </div>
+                        )}
+                        <div className="rl-linkage-picker" role="list" aria-label="Topology components">
+                          {topologyLinkage.nodes.map((n) => (
+                            <button
+                              key={n.nodeId}
+                              type="button"
+                              aria-pressed={selectedLinkedNodeId === n.nodeId}
+                              className={`rl-linkage-chip${selectedLinkedNodeId === n.nodeId ? " rl-linkage-chip-active" : ""}${n.isDerivedBottleneck ? " rl-linkage-chip-bottleneck" : ""}`}
+                              onClick={() => setSelectedLinkedNodeId(n.nodeId)}
+                            >
+                              {n.label} ({n.region})
+                              {n.isDerivedBottleneck ? " · Bottleneck (derived)" : ""}
+                            </button>
+                          ))}
+                        </div>
+                        {selectedLinkedNodeId && topologyLinkage.nodeById[selectedLinkedNodeId] && (() => {
+                          const linked = topologyLinkage.nodeById[selectedLinkedNodeId];
+                          const regRec = topologyLinkage.regionById[linked.region];
+                          return (
+                            <div className="rl-linkage-detail" aria-live="polite">
+                              <h3>
+                                {linked.label} <small>({linked.type} · {linked.region} · {linked.incomingEdgeCount} in / {linked.outgoingEdgeCount} out)</small>
+                              </h3>
+                              <div className="rl-linkage-grid">
+                                <div>
+                                  <span className="rl-pill rl-provenance-recorded">Recorded telemetry</span>
+                                  {linked.recorded ? (
+                                    <ul>
+                                      <li>Utilization: {linked.recorded.utilizationRatio === null ? "n/a" : `${number(linked.recorded.utilizationRatio * 100)}%`}</li>
+                                      <li>Error rate: {linked.recorded.errorRateRatio === null ? "n/a" : `${number(linked.recorded.errorRateRatio * 100)}%`}</li>
+                                      <li>p95 latency: {linked.recorded.p95Ms === null ? "n/a" : `${number(linked.recorded.p95Ms)} ms`}</li>
+                                      <li>Queue wait: {linked.recorded.queueWaitMs === null ? "n/a" : `${number(linked.recorded.queueWaitMs)} ms`}</li>
+                                      <li>Requests: {linked.recorded.requests === null ? "n/a" : number(linked.recorded.requests, 0)}</li>
+                                    </ul>
+                                  ) : (
+                                    <p className="rl-caption">No per-component recorded row for this node in the active view.</p>
+                                  )}
+                                  {regRec && (
+                                    <p className="rl-caption">
+                                      Region {regRec.region} recorded verdict: <strong>{regRec.verdict.toUpperCase()}</strong>
+                                      {regRec.p95Ms !== null ? ` · p95 ${number(regRec.p95Ms)} ms` : ""}
+                                    </p>
+                                  )}
+                                </div>
+                                <div>
+                                  <span className="rl-pill rl-provenance-derived">Derived indicator &amp; attached V2 policies</span>
+                                  <ul>
+                                    <li>Bottleneck status: {linked.isDerivedBottleneck ? "Highest derived stress score" : "Not top derived bottleneck"}</li>
+                                    <li>Derived basis: {linked.derivedStressReason ?? "No recorded stress metrics"}</li>
+                                    <li>Linked pools: {linked.attachedExtensions.pools.length} · breakers: {linked.attachedExtensions.breakers.length} · autoscalers: {linked.attachedExtensions.autoscalers.length} · retry budgets: {linked.attachedExtensions.retryBudgets.length}</li>
+                                    {linked.attachedExtensions.dnsRelevant && <li>DNS resolver failover telemetry applies to this node&apos;s path.</li>}
+                                  </ul>
+                                </div>
+                              </div>
+                            </div>
+                          );
+                        })()}
+                      </section>
+                    )}
                     <section className="rl-panel">
                       <p className="rl-caption">
                         Uncalibrated · repetition {repetition} · seed{" "}
@@ -1412,6 +2052,42 @@ function RegionLabWorkspace({
                         <p>No captured distribution for this run.</p>
                       )}
                     </section>
+                    {(result.data.extensions?.connectionPools?.length ?? 0) > 0 && (
+                      <section className="rl-panel" aria-label="Connection pool telemetry">
+                        <h2>Connection pools (M3a · uncalibrated model)</h2>
+                        <p className="rl-caption">
+                          Modeled connection acquisition waits, connection setup counts, active lease occupancy,
+                          acquire timeouts, queue rejections, idle evictions, and post-drain state. Uncalibrated
+                          assumption model — not physical hardware measurement.
+                        </p>
+                        <JsonTable rows={formatPoolRows(result.data.extensions.connectionPools)} />
+                      </section>
+                    )}
+                    {(result.data.extensions?.circuitBreakers?.length ?? 0) > 0 && (
+                      <section className="rl-panel" aria-label="Circuit breaker telemetry">
+                        <h2>Circuit breakers (M3b · uncalibrated model)</h2>
+                        <p className="rl-caption">
+                          Modeled rolling-window failure tripping, open-state short-circuiting, half-open probe
+                          outcomes, stale-epoch completions, and measurement-window transition timelines (UD-05).
+                          Uncalibrated assumption model — not production calibration.
+                        </p>
+                        <JsonTable rows={formatBreakerRows(result.data.extensions.circuitBreakers)} />
+                      </section>
+                    )}
+                    {result.data.extensions?.dnsFailover && <section className="rl-panel"><h3>Recorded DNS resolver results</h3><JsonTable rows={result.data.extensions.dnsFailover.perCohort}/><details><summary>DNS counters and bounded timeline</summary><pre>{JSON.stringify(result.data.extensions.dnsFailover,null,2)}</pre></details></section>}
+                    {(result.data.extensions?.autoscaleControllers?.length ?? 0) > 0 && <section className="rl-panel" aria-label="Recorded autoscaling results"><h3>Recorded autoscaling · busy-slot model</h3><JsonTable rows={result.data.extensions.autoscaleControllers.map((a:any)=>({controller:a.controllerId,target:a.targetNodeId,evaluations:a.evaluations,scaleUp:a.scaleUpDecisions,scaleDown:a.scaleDownDecisions,started:a.replicasStarted,ready:a.endReplicas.ready,starting:a.endReplicas.starting,draining:a.endReplicas.draining,forced:a.replicasForceTerminated,aborted:a.callsAbortedOnForceDrain}))}/><details><summary>Replica lifecycle timeline and counters</summary><pre>{JSON.stringify(result.data.extensions.autoscaleControllers,null,2)}</pre></details></section>}
+                    {(result.data.extensions?.retryBudgets?.length ?? 0) > 0 && (
+                      <section className="rl-panel" aria-label="Retry budget telemetry">
+                        <h2>Shared retry budgets (M3c · uncalibrated model)</h2>
+                        <p className="rl-caption">
+                          Modeled token-bucket retry budgets, budget/deadline/policy suppression counts, amplification
+                          ratios, and measurement-window token bounds (UD-05: warmup carries state, counters and token
+                          bounds cover [warmupMs, end) only). Uncalibrated assumption model — not production
+                          calibration.
+                        </p>
+                        <JsonTable rows={formatRetryBudgetRows(result.data.extensions.retryBudgets)} />
+                      </section>
+                    )}
                     <section className="rl-panel">
                       <h2>Recorded network activity</h2>
                       <p>
@@ -1482,7 +2158,10 @@ function RegionLabWorkspace({
                           {comparison.comparable
                             ? "Comparable foundation and seed."
                             : "Deltas withheld: " +
-                              comparison.reasons.join(", ")}
+                              comparison.reasons.join(", ") +
+                              (comparison.policyExperimentDelta?.allowed
+                                ? " (policy experiment delta: only V2 extensions differ)"
+                                : "")}
                         </p>
                         <JsonTable rows={comparison.items} />
                         <p>{comparison.note}</p>
