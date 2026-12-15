@@ -420,7 +420,7 @@ describe("Region Lab private persistence and isolated execution", () => {
   });
   it("authenticates operator profiles and treats custom provenance as assumptions", async () => {
     const r = await http.get("/v1/region-lab/profiles").set(auth()).expect(200);
-    expect(r.body.data.items).toHaveLength(11);
+    expect(r.body.data.items).toHaveLength(12);
     const s = scenario(),
       p = profiles().find((p) => p.component === "app")!;
     s.profiles[0] = p;

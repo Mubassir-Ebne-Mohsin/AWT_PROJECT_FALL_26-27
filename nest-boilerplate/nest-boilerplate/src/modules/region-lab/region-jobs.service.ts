@@ -29,7 +29,20 @@ export class RegionJobs implements OnApplicationBootstrap, OnModuleDestroy {
     private readonly store: RegionStore,
     private readonly executor: RegionExecutor,
   ) {}
+  /** Read-only operator observation; does not claim or mutate a lease. */
+  operationalState(): "idle" | "running" | "deferred" | "stopped" | "quarantined" {
+    if (this.closed) return "stopped";
+    if (this.executor.isQuarantined?.()) return "quarantined";
+    if (Date.now() < this.backoff) return "deferred";
+    return this.active ? "running" : "idle";
+  }
   onApplicationBootstrap() {
+    if (process.env.REGION_LAB_DISPATCH_ENABLED === "false") {
+      this.logger.log(
+        "Region Lab in-process dispatch disabled (REGION_LAB_DISPATCH_ENABLED=false); dedicated OS-contained region-worker handles compute jobs",
+      );
+      return;
+    }
     this.timer = setInterval(() => {
       void this.tick();
     }, REGION_POLICY.pollMs);
@@ -37,7 +50,13 @@ export class RegionJobs implements OnApplicationBootstrap, OnModuleDestroy {
     void this.tick();
   }
   async tick() {
-    if (this.closed || this.ticking || Date.now() < this.backoff) return;
+    if (
+      this.closed ||
+      this.ticking ||
+      this.executor.isQuarantined?.() ||
+      Date.now() < this.backoff
+    )
+      return;
     this.ticking = true;
     try {
       if (this.active) {
@@ -52,8 +71,9 @@ export class RegionJobs implements OnApplicationBootstrap, OnModuleDestroy {
         .run(row.id, row.lease_token, row.snapshot, controller.signal)
         .then(
           (result) => this.store.finish(row.id, row.lease_token, { result }),
-          (error) =>
-            this.store.finish(
+          (error) => {
+            if (this.executor.isQuarantined?.()) throw error; // Keep durable lease fenced until container teardown.
+            return this.store.finish(
               row.id,
               row.lease_token,
               error instanceof RegionExecutionError &&
@@ -71,7 +91,8 @@ export class RegionJobs implements OnApplicationBootstrap, OnModuleDestroy {
                         "Isolated execution did not complete; submit a new request to retry",
                     },
                   },
-            ),
+            );
+          },
         )
         .then(() => undefined)
         .catch(() => {

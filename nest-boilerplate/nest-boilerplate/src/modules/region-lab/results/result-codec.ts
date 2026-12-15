@@ -6,6 +6,19 @@ import {
 } from "hdr-histogram-js";
 import { inflateSync, deflateSync } from "node:zlib";
 export const RESULT_FORMAT = "region-lab-result-v2";
+export const RESULT_FORMAT_V3 = "region-lab-result-v3";
+export const V1_FAILURE_KEYS = [
+  "QUEUE_FULL",
+  "RATE_LIMITED",
+  "DEADLINE",
+  "UNAVAILABLE",
+] as const;
+export const V2_FAILURE_KEYS = [
+  ...V1_FAILURE_KEYS,
+  "POOL_QUEUE_FULL",
+  "POOL_TIMEOUT",
+  "CIRCUIT_OPEN",
+] as const;
 const MAX_TICKS = 60_000_000;
 export function histogram(samples: readonly number[]) {
   if (!samples.length) return null;
@@ -134,7 +147,12 @@ type Bucket = {
   failures: Record<string, number>;
   samples: number[];
 };
-export function createCapture(durationMs: number) {
+export function createCapture(
+  durationMs: number,
+  wireVersion: typeof RESULT_FORMAT | typeof RESULT_FORMAT_V3 = RESULT_FORMAT,
+) {
+  const failureKeys =
+    wireVersion === RESULT_FORMAT_V3 ? V2_FAILURE_KEYS : V1_FAILURE_KEYS;
   const width = Math.ceil(durationMs / 60),
     executions: Array<{
       histograms: Record<string, ReturnType<typeof histogram>>;
@@ -159,12 +177,7 @@ export function createCapture(durationMs: number) {
           successfulRequests: 0,
           failedRequests: 0,
           unresolvedRequests: 0,
-          failures: {
-            QUEUE_FULL: 0,
-            RATE_LIMITED: 0,
-            DEADLINE: 0,
-            UNAVAILABLE: 0,
-          },
+          failures: Object.fromEntries(failureKeys.map((k) => [k, 0])),
           samples: [],
         });
       const b = buckets.get(i)!;
@@ -202,10 +215,13 @@ export function createCapture(durationMs: number) {
 }
 export function validateTelemetry(result: any, durationMs?: number) {
   if (
-    result.wireVersion !== RESULT_FORMAT ||
+    (result.wireVersion !== RESULT_FORMAT &&
+      result.wireVersion !== RESULT_FORMAT_V3) ||
     !Array.isArray(result.telemetry?.executions)
   )
     throw Error("Invalid recorded result format");
+  const expectedFailureKeys =
+    result.wireVersion === RESULT_FORMAT_V3 ? V2_FAILURE_KEYS : V1_FAILURE_KEYS;
   const sides = result.repetitions.flatMap((r: any) =>
     [r.baseline, r.outage].filter(Boolean),
   );
@@ -287,12 +303,9 @@ export function validateTelemetry(result: any, durationMs?: number) {
       success = 0,
       failed = 0,
       attempts = 0;
-    const reasons: Record<string, number> = {
-      QUEUE_FULL: 0,
-      RATE_LIMITED: 0,
-      DEADLINE: 0,
-      UNAVAILABLE: 0,
-    };
+    const reasons: Record<string, number> = Object.fromEntries(
+      expectedFailureKeys.map((k) => [k, 0]),
+    );
     for (const b of telemetry.buckets) {
       if (
         !Number.isFinite(b.startMs) ||

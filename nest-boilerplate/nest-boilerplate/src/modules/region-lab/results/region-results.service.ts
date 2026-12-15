@@ -6,11 +6,15 @@ import { z } from "zod";
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import { RegionStore } from "@/modules/region-lab/region-store.service";
 import { hash } from "@/modules/region-lab/region-policy";
-import { adaptRegionalScenario } from "@/modules/region-lab/engine/regional-scenario";
 import { canonical } from "@/modules/region-lab/engine/regional-engine";
+import {
+  adaptVersionedRegionalScenario,
+  canonicalV2,
+} from "@/modules/region-lab/engine/v2/scenario-v2";
 import { AppException } from "@/common/errors";
 import {
   RESULT_FORMAT,
+  RESULT_FORMAT_V3,
   validateTelemetry,
   distributionPlot,
 } from "@/modules/region-lab/results/result-codec";
@@ -18,7 +22,17 @@ const selection = z.strictObject({
   scenario: z.enum(["baseline", "outage"]).default("baseline"),
   repetition: z.coerce.number().int().min(0).max(4).default(0),
   view: z
-    .enum(["regions", "components", "timeline", "operations"])
+    .enum([
+      "regions",
+      "components",
+      "timeline",
+      "operations",
+      "pools",
+      "breakers",
+      "retries",
+      "autoscaling",
+      "dns",
+    ])
     .default("regions"),
   cursor: z.string().max(1024).optional(),
   limit: z.coerce.number().int().min(1).max(120).default(60),
@@ -40,7 +54,10 @@ export class RegionResults {
     if (!row) throw new AppException("NOT_FOUND", "Region Lab run not found");
     if (completed && row.status !== "completed")
       throw conflict("REGION_RESULT_NOT_COMPLETED");
-    if (row.result?.wireVersion === RESULT_FORMAT)
+    if (
+      row.result?.wireVersion === RESULT_FORMAT ||
+      row.result?.wireVersion === RESULT_FORMAT_V3
+    )
       validateTelemetry(
         row.result,
         row.snapshot.scenario.workload.durationSeconds * 1000,
@@ -142,7 +159,13 @@ export class RegionResults {
             }))
           : q.view === "components"
             ? value.nodes
-            : (telemetry?.buckets ?? []);
+            : q.view === "pools"
+              ? (value.extensions?.connectionPools ?? [])
+              : q.view === "breakers"
+                ? (value.extensions?.circuitBreakers ?? [])
+                : q.view === "retries"
+                  ? (value.extensions?.retryBudgets ?? [])
+                  : q.view === "dns" ? (value.extensions?.dnsFailover?.perCohort ?? []) : q.view === "autoscaling" ? (value.extensions?.autoscaleControllers ?? []) : (telemetry?.buckets ?? []);
     const scope = hash([owner, id, q.scenario, q.repetition, q.view]);
     let offset = 0;
     if (q.cursor) {
@@ -192,6 +215,7 @@ export class RegionResults {
               JSON.stringify({ scope, offset: offset + q.limit }),
             ).toString("base64url")
           : null,
+      ...(value.extensions ? { extensions: value.extensions } : {}),
     });
   }
   async versionExport(owner: string, id: string, revision: string) {
@@ -205,12 +229,22 @@ export class RegionResults {
       [id, rev],
     );
     if (!v) throw new AppException("NOT_FOUND", "Region Lab version not found");
-    return { format: "stressforge-region-version-v1", experimentId: id, ...v };
+    const isV2 = v.snapshot?.scenario?.schemaVersion === 2;
+    return {
+      format: isV2
+        ? "stressforge-region-version-v2"
+        : "stressforge-region-version-v1",
+      experimentId: id,
+      ...v,
+    };
   }
   async export(owner: string, id: string) {
     const row = await this.retained(owner, id);
+    const isV2 = row.snapshot?.scenario?.schemaVersion === 2;
     return {
-      format: "stressforge-region-export-v1",
+      format: isV2
+        ? "stressforge-region-export-v2"
+        : "stressforge-region-export-v1",
       run: {
         id: row.id,
         experimentId: row.experiment_id,
@@ -229,9 +263,28 @@ export class RegionResults {
     };
   }
   foundation(row: any) {
-    const { input } = adaptRegionalScenario(row.snapshot.scenario);
-    canonical(input);
-    const { outage: _outage, ...base } = input;
+    const adapted = adaptVersionedRegionalScenario(row.snapshot.scenario);
+    if (adapted.schemaVersion === 2) canonicalV2(adapted.input);
+    else canonical(adapted.input);
+    const { outage: _outage, ...base } = adapted.input;
+    const poolNodes =
+      adapted.schemaVersion === 2
+        ? adapted.input.nodes.filter((n) => n.type === "connection_pool")
+        : [];
+    const activeBreakers =
+      adapted.schemaVersion === 2
+        ? adapted.input.circuitBreakers.filter((b) => b.enabled)
+        : [];
+    const activeRetryBudgets =
+      adapted.schemaVersion === 2
+        ? adapted.input.retryBudgets.filter((b) => b.enabled)
+        : [];
+    const activeAutoscalers = adapted.schemaVersion === 2 ? adapted.input.autoscaleControllers.filter(a=>a.enabled) : [];
+    const activeDns = adapted.schemaVersion === 2 && adapted.input.dnsFailover?.enabled ? adapted.input.dnsFailover : null;
+    const hasExtensions =
+      poolNodes.length > 0 ||
+      activeBreakers.length > 0 ||
+      activeRetryBudgets.length > 0 || activeAutoscalers.length > 0 || activeDns !== null;
     return {
       engine: row.snapshot.engineDigest,
       profiles: hash(
@@ -247,6 +300,19 @@ export class RegionResults {
       targets: hash([base.targets, base.regionalTargets]),
       routing: hash(base.routing),
       seed: base.seed,
+      ...(adapted.schemaVersion === 2
+        ? {
+            extensions: hasExtensions
+              ? hash({
+                  connectionPools: poolNodes,
+                  circuitBreakers: activeBreakers,
+                  retryBudgets: activeRetryBudgets,
+                  autoscaleControllers: activeAutoscalers,
+                  dnsFailover: activeDns,
+                })
+              : null,
+          }
+        : {}),
     };
   }
   async compare(owner: string, id: string, raw: Record<string, unknown>) {
@@ -265,11 +331,16 @@ export class RegionResults {
       right = this.select(b, q.right, q.repetition),
       af = this.foundation(a),
       bf = this.foundation(b);
-    const reasons = Object.keys(af).filter(
+    const keys = Object.keys(af).filter(
+      (k) => k !== "extensions" || ("extensions" in af && "extensions" in bf),
+    );
+    const reasons = keys.filter(
       (k) => hash((af as any)[k]) !== hash((bf as any)[k]),
     );
     if (left.seed !== right.seed) reasons.push("repetition_seed");
     const comparable = reasons.length === 0;
+    const isPolicyExperimentDelta =
+      reasons.length === 1 && reasons[0] === "extensions";
     const rows = [
       "offeredRequests",
       "successfulRequests",
@@ -291,6 +362,14 @@ export class RegionResults {
     return {
       comparable,
       reasons,
+      ...(isPolicyExperimentDelta
+        ? {
+            policyExperimentDelta: {
+              allowed: true,
+              changedDimensions: ["extensions"],
+            },
+          }
+        : {}),
       calibration: "uncalibrated",
       left: {
         runId: id,
@@ -435,6 +514,32 @@ export class RegionResults {
             line("Network " + JSON.stringify(link));
           for (const n of rep[side].nodes)
             line("Component " + n.id + ": " + JSON.stringify(n));
+          if (rep[side].extensions?.connectionPools?.length) {
+            line(
+              "Connection pools (Uncalibrated assumption / controlled model)",
+              true,
+            );
+            for (const pool of rep[side].extensions.connectionPools)
+              line("Pool " + pool.poolId + ": " + JSON.stringify(pool));
+          }
+          if (rep[side].extensions?.circuitBreakers?.length) {
+            line(
+              "Circuit breakers (Uncalibrated assumption / controlled model)",
+              true,
+            );
+            for (const cb of rep[side].extensions.circuitBreakers)
+              line("Breaker " + cb.breakerId + ": " + JSON.stringify(cb));
+          }
+          if(rep[side].extensions?.dnsFailover){const d=rep[side].extensions.dnsFailover;line("DNS resolver cohort model - uncalibrated",true);line("Resolutions " + d.totalResolutions + " | hits " + d.cacheHits + " | misses " + d.cacheMisses + " | stale " + d.requestsSentToStaleAnswer);}
+          if (rep[side].extensions?.autoscaleControllers?.length) { line("Modeled autoscaling - uncalibrated busy-slot model", true); for(const a of rep[side].extensions.autoscaleControllers) line(a.controllerId + ": " + a.targetNodeId + " | ready " + a.endReplicas.ready + " | starting " + a.endReplicas.starting + " | draining " + a.endReplicas.draining + " | forced " + a.replicasForceTerminated); }
+          if (rep[side].extensions?.retryBudgets?.length) {
+            line(
+              "Shared retry budgets (Uncalibrated assumption / controlled model)",
+              true,
+            );
+            for (const rb of rep[side].extensions.retryBudgets)
+              line("Retry budget " + rb.budgetId + ": " + JSON.stringify(rb));
+          }
           for (const p of rep[side].regional?.phases ?? [])
             line("Phase " + JSON.stringify(p));
           for (const warning of [

@@ -6,10 +6,12 @@ import {
   type FrozenRegionSnapshot,
 } from "@/modules/region-lab/region-policy";
 import { simulateRegionLabScenario } from "@/modules/region-lab/engine/regional-scenario";
+import { simulateRegionLabScenarioV2 } from "@/modules/region-lab/engine/v2/regional-engine-v2";
 import { FoundationError } from "@/modules/region-lab/engine/engine";
 import {
   createCapture,
   RESULT_FORMAT,
+  RESULT_FORMAT_V3,
 } from "@/modules/region-lab/results/result-codec";
 process.once("message", (raw: any) => {
   const send = (message: unknown) => process.send?.(message);
@@ -57,10 +59,13 @@ process.once("message", (raw: any) => {
       return memory.heapUsed;
     };
     guard();
+    const isV2 = snapshot.scenario.schemaVersion === 2;
+    const wireVersion = isV2 ? RESULT_FORMAT_V3 : RESULT_FORMAT;
     const capture = createCapture(
       snapshot.scenario.workload.durationSeconds * 1000,
+      wireVersion,
     );
-    const native = simulateRegionLabScenario(snapshot.scenario, {
+    const runOpts = {
       onSamples: capture.onSamples,
       onRootEvent: capture.onRootEvent,
       limits: snapshot.budgets,
@@ -69,7 +74,10 @@ process.once("message", (raw: any) => {
         guard();
         return performance.now();
       },
-    });
+    };
+    const native = isV2
+      ? simulateRegionLabScenarioV2(snapshot.scenario, runOpts)
+      : simulateRegionLabScenario(snapshot.scenario, runOpts);
     for (const rep of native.repetitions)
       for (const side of [rep.baseline, rep.outage])
         if (side)
@@ -80,7 +88,7 @@ process.once("message", (raw: any) => {
           );
     const result = {
       ...native,
-      wireVersion: RESULT_FORMAT,
+      wireVersion,
       telemetry: { executions: capture.executions },
     };
     if (
