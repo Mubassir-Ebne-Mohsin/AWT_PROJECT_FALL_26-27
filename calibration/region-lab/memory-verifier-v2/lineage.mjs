@@ -1,0 +1,15 @@
+/** Offline lineage checks. Original authority bytes and derived JSON copies have different roles. */
+import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
+export const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
+const sha=value=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
+export function verifyPinnedInventory({inventoryBytes,expectedSha256,readFile}){
+ assert.ok(sha(expectedSha256),'INVENTORY_TRUST_HASH');assert.equal(digest(inventoryBytes),expectedSha256,'INVENTORY_ROOT_HASH');const inventory=JSON.parse(inventoryBytes);assert.ok(Array.isArray(inventory.files)&&inventory.files.length>0&&inventory.files.length<=512,'INVENTORY_FILES');const seen=new Set();
+ for(const x of inventory.files){assert.ok(typeof x.path==='string'&&x.path.length>0&&!seen.has(x.path.toLowerCase())&&sha(x.sha256),'INVENTORY_ENTRY');seen.add(x.path.toLowerCase());assert.equal(digest(readFile(x.path)),x.sha256,'INVENTORY_FILE_HASH:'+x.path);}
+ return {files:inventory.files.length};
+}
+export function verifyReceiptLineageV2({originalReceiptBytes,savedReceiptBytes,expectedOriginalSha256,packet,packetSha256,registration,attempt}){
+ assert.ok(sha(expectedOriginalSha256)&&sha(packetSha256),'RECEIPT_TRUST_HASH');assert.ok(originalReceiptBytes.length<=65536&&savedReceiptBytes.length<=65536,'RECEIPT_BYTES');const originalSha256=digest(originalReceiptBytes);assert.equal(originalSha256,expectedOriginalSha256,'ORIGINAL_RECEIPT_HASH');const original=JSON.parse(originalReceiptBytes),saved=JSON.parse(savedReceiptBytes);
+ assert.deepStrictEqual(saved,original,'SAVED_RECEIPT_CONTENT');assert.equal(registration.receiptSha256,originalSha256,'REGISTRATION_ORIGINAL_RECEIPT_HASH');assert.equal(attempt.receiptSha256,originalSha256,'ATTEMPT_ORIGINAL_RECEIPT_HASH');
+ for(const x of [registration,attempt,original])assert.equal(x.packetSha256,packetSha256,'RECEIPT_PACKET');assert.equal(original.runId,packet.runId,'RECEIPT_RUN');assert.equal(original.format,'SF_MEMORY_DIAGNOSTIC_V1_OWNER_RECEIPT','RECEIPT_FORMAT');assert.equal(original.mode,'ENGINEERING_ONLY','RECEIPT_MODE');assert.equal(original.status,'ACTIVE','RECEIPT_STATUS');assert.equal(original.engineeringRulesApproved,true,'RECEIPT_OWNER_APPROVAL');assert.equal(original.attemptsAuthorized,1,'RECEIPT_ATTEMPTS');assert.equal(original.automaticRetry,false,'RECEIPT_RETRY');assert.equal(original.rebuild,false,'RECEIPT_REBUILD');assert.equal(original.rulesSha256,digest(JSON.stringify(packet.rules)),'RECEIPT_RULES');assert.ok(typeof original.ownerAuthorization==='string'&&original.ownerAuthorization.length>=20,'RECEIPT_OWNER_TEXT');assert.equal(attempt.format,'SF_MEMORY_DIAGNOSTIC_V1_ATTEMPT','ATTEMPT_FORMAT');assert.equal(attempt.runId,packet.runId,'ATTEMPT_RUN');assert.equal(attempt.mode,'ENGINEERING_ONLY','ATTEMPT_MODE');assert.equal(attempt.attemptConsumed,true,'ATTEMPT_CONSUMED');assert.equal(attempt.attempt,1,'ATTEMPT_COUNT');
+ return {verified:true,originalReceiptSha256:originalSha256,savedReceiptSha256:digest(savedReceiptBytes),receiptContentsEqual:true,serializationDiffers:digest(savedReceiptBytes)!==originalSha256};
+}

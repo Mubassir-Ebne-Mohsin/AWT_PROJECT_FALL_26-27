@@ -1,0 +1,10 @@
+import fs from 'node:fs';import {fileURLToPath} from 'node:url';
+import {hashV14,verifyWorkloadPacketV14} from './workload-authority-v14.mjs';import {runPhysicalWorkloadCampaignV14,verifyWorkloadRunV14} from './workload-campaign-v14.mjs';
+if(process.argv[1]===fileURLToPath(import.meta.url))try{
+  const [mode,...a]=process.argv.slice(2);let result;
+  if(mode==='--verify-packet'&&a.length===1){const bytes=fs.readFileSync(a[0]);result={packetSha256:hashV14(bytes),...verifyWorkloadPacketV14(JSON.parse(bytes))};}
+  else if(mode==='--verify-run'&&a.length===1)result=verifyWorkloadRunV14(a[0]);
+  else if(mode==='--measure'&&a.length===3){const [packetPath,packetSha256,receiptPath]=a;result=await runPhysicalWorkloadCampaignV14({packetPath,packetSha256,receiptPath});}
+  else throw Error('USAGE: --verify-packet PATH | --verify-run DIRECTORY | --measure PACKET SHA256 ACTIVE_RECEIPT');
+  console.log(JSON.stringify(result));if(result.runtimeQualified===false)process.exitCode=2;
+}catch(e){console.error(JSON.stringify({error:e.message}));process.exitCode=2;}
