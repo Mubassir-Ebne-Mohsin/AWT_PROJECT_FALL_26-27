@@ -46,7 +46,9 @@ services:
       context: ../nest-boilerplate/nest-boilerplate
     # This intentional fixed per-project name forbids accidental --scale api=2.
     container_name: ${COMPOSE_PROJECT_NAME:-stressforge-hosted}-api
-    environment: *api-env
+    environment:
+      <<: *api-env
+      REGION_LAB_DISPATCH_ENABLED: 'false'
     restart: unless-stopped
     init: true
     read_only: true
@@ -60,6 +62,32 @@ services:
     depends_on:
       postgres: {condition: service_healthy}
       redis: {condition: service_healthy}
+  region-worker:
+    image: ${API_IMAGE:?Set the reviewed API release image}
+    container_name: ${COMPOSE_PROJECT_NAME:-stressforge-hosted}-region-worker
+    # Headless dispatcher: inherited API HTTP healthcheck is inapplicable.
+    healthcheck:
+      disable: true
+    command: [node, --max-old-space-size=64, dist/script/region-worker.js]
+    environment:
+      <<: *api-env
+      REGION_LAB_DISPATCH_ENABLED: 'true'
+      REGION_LAB_REQUIRE_OS_CONTAINMENT: 'true'
+      REGION_LAB_WORKER_ISOLATED: 'true'
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs: ['/tmp:size=16m,noexec,nosuid,nodev']
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    memswap_limit: 256m
+    pids_limit: 32
+    cpus: 1
+    stop_grace_period: 15s
+    networks: [data]
+    depends_on:
+      postgres: {condition: service_healthy}
   migrate:
     image: ${API_IMAGE:?Set the reviewed API release image}
     profiles: [tools]
