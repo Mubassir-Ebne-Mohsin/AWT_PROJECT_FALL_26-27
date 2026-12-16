@@ -707,7 +707,7 @@ function RegionalCanvasInner({
             className={loadFlowPressed ? "rl-tool-active" : ""}
             aria-pressed={loadFlowPressed}
             onClick={() => setLoadFlowEnabled((v) => !v)}
-            title="Toggle illustrative load-flow motion arrows (L)"
+            title="Toggle illustrative load-flow arrows and labels (L)"
           >
             Load flow (L)
           </button>
@@ -991,7 +991,7 @@ function RegionalCanvasInner({
                   markerHeight="6"
                   orient="auto-start-reverse"
                 >
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--rl-accent)" />
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--rl-edge)" />
                 </marker>
                 <marker
                   id="rl-arrow-async"
@@ -1002,7 +1002,7 @@ function RegionalCanvasInner({
                   markerHeight="6"
                   orient="auto-start-reverse"
                 >
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#f5b961" />
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--rl-edge-async)" />
                 </marker>
                 <marker
                   id="rl-arrow-route"
@@ -1024,7 +1024,7 @@ function RegionalCanvasInner({
                   markerHeight="5"
                   orient="auto-start-reverse"
                 >
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#7aa8ff" />
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--rl-edge-replica)" />
                 </marker>
               </defs>
 
@@ -1042,7 +1042,7 @@ function RegionalCanvasInner({
                     fill="none"
                     className={animateRoute ? "rl-edge-flow" : undefined}
                     style={animateRoute ? ({ "--rl-flow-dur": flowDurationSec(rps) } as CSSProperties) : undefined}
-                    stroke={animateRoute ? "var(--rl-accent)" : "var(--rl-muted)"}
+                    stroke="var(--rl-edge)"
                     strokeWidth={item.kind === "primary" ? 1.5 : 1.2}
                     strokeDasharray={animateRoute ? "4 3" : item.kind === "primary" ? "3 4" : "2 6"}
                     opacity={animateRoute ? 0.8 : item.kind === "primary" ? 0.65 : 0.4}
@@ -1063,7 +1063,7 @@ function RegionalCanvasInner({
                     fill="none"
                     className={activeLoadFlow ? "rl-edge-flow" : undefined}
                     style={activeLoadFlow ? ({ "--rl-flow-dur": flowDurationSec(baselineRps * 0.25) } as CSSProperties) : undefined}
-                    stroke="#7aa8ff"
+                    stroke="var(--rl-edge-replica)"
                     strokeWidth={1.75}
                     strokeDasharray={activeLoadFlow ? "9 5" : "8 3 2 3"}
                     opacity={0.85}
@@ -1093,7 +1093,7 @@ function RegionalCanvasInner({
                 const midY = (a.y + b.y + NODE_H) / 2;
                 const flowRps = edgeFlowRates.edgeRps.get(edge.id) ?? 0;
                 const animateEdge = activeLoadFlow && flowRps > 0;
-                const edgeStroke = isSelected ? "#ffffff" : isAsync ? "#f5b961" : "var(--rl-accent)";
+                const edgeStroke = isSelected ? "var(--rl-accent)" : isAsync ? "var(--rl-edge-async)" : "var(--rl-edge)";
                 return (
                   <g
                     key={edge.id}
@@ -1143,8 +1143,8 @@ function RegionalCanvasInner({
                           width={48}
                           height={20}
                           rx={10}
-                          fill={activeBreakerCount > 0 ? "#1b2838" : "#252a32"}
-                          stroke={activeBreakerCount > 0 ? "#f5b961" : "var(--rl-muted)"}
+                          fill={activeBreakerCount > 0 ? "var(--rl-raised)" : "var(--rl-panel)"}
+                          stroke={activeBreakerCount > 0 ? "var(--rl-edge-async)" : "var(--rl-muted)"}
                           strokeWidth={1.25}
                         />
                         <text
@@ -1153,7 +1153,7 @@ function RegionalCanvasInner({
                           textAnchor="middle"
                           fontSize={10}
                           fontFamily="var(--font-jetbrains), monospace"
-                          fill={activeBreakerCount > 0 ? "#f5b961" : "var(--rl-muted)"}
+                          fill={activeBreakerCount > 0 ? "var(--rl-edge-async)" : "var(--rl-muted)"}
                         >
                           {activeBreakerCount > 0
                             ? `CB×${activeBreakerCount}`

@@ -1,0 +1,63 @@
+{
+  "contract": "Owner-supplied dark Claude Desktop references. Region Lab uses sampled charcoal surfaces, warm neutral text, restrained terracotta focus/action accent; no glass, decorative gradients/glow, hover movement or flow animation. All numerical behavior and layout mechanics retained. Light theme is complementary, not sampled.",
+  "targetViewports": [
+    "1440x1000",
+    "390x844"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Keyboard tabs/focus, touch alternatives and selection verified in Chrome. 18 token contrast pairs verified (text >=4.5, checked control/selection/edge pairs >=3); visible verdict/status words retained. This is not a manual screen-reader audit or complete WCAG certification."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "Actual editor screenshots at 1440x1000 and 390x844 in dark/light. No document horizontal overflow. Existing mobile/tablet/panel/touch workflows passed."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "Mocked held configuration request: visible Loading configuration text; loading-dark.png."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "Dashboard search with no matches: empty-dark.png and empty-light.png."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "Mocked HTTP500 and failed-run states: error-dark/light and state-failed-dark/light screenshots."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "Synthetic completed results with no distribution/rows and stale revision: results-pass-dark/light. Missing data remains explicit."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "Seven unchanged browser journeys passed save/reload, revision handling, editing, tabs, drag and dashboard. Completed PASS card uses a neutral surface."
+    },
+    "permission": {
+      "status": "pass",
+      "evidence": "Mocked403 shows forbidden banner, permission-dark/light screenshots; presentation test only, not real auth verification."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1440x1000",
+      "artifact": "editor-dark-1440.png",
+      "observation": "Charcoal canvas and panels; sober nav; neutral connectors, restrained selection. Visually inspected."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "editor-light-390.png",
+      "observation": "Warm paper light theme, wrapped controls, no document overflow. Visually inspected."
+    },
+    {
+      "viewport": "1440x1000",
+      "artifact": "results-pass-dark.png",
+      "observation": "Neutral verdict panels, subdued badges, explicit missing data and stale status. Visually inspected."
+    },
+    {
+      "viewport": "1440x1000",
+      "artifact": "dashboard-dark.png",
+      "observation": "Dashboard and topology previews use matching neutral surfaces. Visually inspected."
+    }
+  ]
+}

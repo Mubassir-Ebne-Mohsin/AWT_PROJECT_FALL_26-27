@@ -137,7 +137,7 @@ export function RegionTopologyPreview({
             markerHeight="7"
             orient="auto-start-reverse"
           >
-            <path d="M0 1 L10 5 L0 9 z" fill="var(--rl-accent)" />
+            <path d="M0 1 L10 5 L0 9 z" fill="var(--rl-edge)" />
           </marker>
           <marker
             id={asyncMarker}
@@ -148,7 +148,7 @@ export function RegionTopologyPreview({
             markerHeight="7"
             orient="auto-start-reverse"
           >
-            <path d="M0 1 L10 5 L0 9 z" fill="#f5b961" />
+            <path d="M0 1 L10 5 L0 9 z" fill="var(--rl-edge-async)" />
           </marker>
           <marker
             id={routeMarker}
@@ -176,7 +176,7 @@ export function RegionTopologyPreview({
               stroke="var(--rl-line)"
               strokeWidth={1.6}
             />
-            <circle cx={lane.x + 18} cy={lane.y + 18} r={4} fill="var(--rl-accent)" />
+            <circle cx={lane.x + 18} cy={lane.y + 18} r={4} fill="var(--rl-edge)" />
             <text
               x={lane.x + 29}
               y={lane.y + 22}
@@ -208,7 +208,7 @@ export function RegionTopologyPreview({
             key={rp.key}
             d={curvedPath(rp.from, rp.to, 28)}
             fill="none"
-            stroke="#7aa8ff"
+            stroke="var(--rl-edge-replica)"
             strokeWidth={2}
             strokeDasharray="7 4"
             opacity={0.85}
@@ -225,7 +225,7 @@ export function RegionTopologyPreview({
               key={e.id}
               d={edgePath(from, to)}
               fill="none"
-              stroke={isAsync ? "#f5b961" : "var(--rl-accent)"}
+              stroke={isAsync ? "var(--rl-edge-async)" : "var(--rl-edge)"}
               strokeWidth={2.5}
               strokeDasharray={isAsync ? "7 5" : undefined}
               markerEnd={isAsync ? `url(#${asyncMarker})` : `url(#${syncMarker})`}
@@ -244,7 +244,7 @@ export function RegionTopologyPreview({
                 height={NODE_H}
                 rx={10}
                 fill="var(--rl-panel)"
-                stroke={isOutage ? "#f5b961" : isPool ? "var(--rl-accent)" : "var(--rl-line)"}
+                stroke={isOutage ? "var(--rl-edge-async)" : isPool ? "var(--rl-accent)" : "var(--rl-line)"}
                 strokeWidth={isOutage ? 2.4 : 1.8}
                 strokeDasharray={isPool ? "5 3" : undefined}
               />
