@@ -1,0 +1,32 @@
+Error: Cannot find module '@playwright/test'
+Require stack:
+- C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\docs\audit\dashboard-whole-card-20261216\baseline-dashboard.spec.ts
+- C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\node_modules\.pnpm\playwright@1.64.1\node_modules\playwright\lib\common\index.js
+- C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\node_modules\.pnpm\playwright@1.64.1\node_modules\playwright\lib\program.js
+- C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\node_modules\.pnpm\@playwright+test@1.64.1\node_modules\@playwright\test\cli.js
+
+   at baseline-dashboard.spec.ts:1
+
+> 1 | import { test, expect } from "@playwright/test";
+    | ^
+  2 | const preview = { nodes: [{ id: "clients", type: "client", label: "Saved clients", x: -240, y: 0 }, { id: "app", type: "app", label: "Saved app", x: 100, y: 0 }], edges: [{ id: "edge1", from: "clients", to: "app" }] };
+  3 |
+  4 | test("Dashboard cards show saved thumbnails without changing links or delete confirmation", async ({ page, context }, info) => {
+    at Object.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\docs\audit\dashboard-whole-card-20261216\baseline-dashboard.spec.ts:1:1)
+Error: Cannot find module '@playwright/test'
+Require stack:
+- C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\docs\audit\dashboard-whole-card-20261216\whole-card.spec.ts
+- C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\node_modules\.pnpm\playwright@1.64.1\node_modules\playwright\lib\common\index.js
+- C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\node_modules\.pnpm\playwright@1.64.1\node_modules\playwright\lib\program.js
+- C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\node_modules\.pnpm\@playwright+test@1.64.1\node_modules\@playwright\test\cli.js
+
+   at whole-card.spec.ts:1
+
+> 1 | import { test, expect } from "@playwright/test";
+    | ^
+  2 | const preview = { nodes: [{ id: "clients", type: "client", label: "Saved clients", x: -240, y: 0 }, { id: "app", type: "app", label: "Saved app", x: 100, y: 0 }], edges: [{ id: "edge1", from: "clients", to: "app" }] };
+  3 |
+  4 | test("Whole card activates one native link without underline and Delete stays independent", async ({ page, context }, info) => {
+    at Object.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\docs\audit\dashboard-whole-card-20261216\whole-card.spec.ts:1:1)
+Error: No tests found
+

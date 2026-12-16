@@ -4,3 +4,30 @@
 .dashboard-preview .gallery-preview-empty { height: 100%; display: grid; align-content: center; text-align: center; gap: 5px; color: var(--ink-3); font-size: 11px; }
 .dashboard-preview .gallery-preview-empty span { font-size: 10px; }
 .dashboard-design-card .m4-design-link .h3 { overflow-wrap: anywhere; }
+
+/* A single native link covers the card; Delete remains a separate top-layer button. */
+.dashboard-design-card { position: relative; isolation: isolate; }
+.dashboard-design-card .m4-design-link,
+.dashboard-design-card .m4-design-link:hover,
+.dashboard-design-card .m4-design-link:focus-visible {
+  text-decoration: none !important;
+  background: transparent;
+}
+.dashboard-design-card .m4-design-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: pointer;
+  border-radius: var(--r-lg);
+}
+.dashboard-design-card:has(.m4-design-link:hover) { border-color: var(--accent-line); }
+.dashboard-design-card .m4-design-link:focus-visible { outline: none; }
+.dashboard-design-card .m4-design-link:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+.dashboard-design-card .m4-card-footer button {
+  position: relative;
+  z-index: 2;
+}

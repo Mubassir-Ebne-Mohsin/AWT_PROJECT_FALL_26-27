@@ -1,0 +1,68 @@
+
+Running 2 tests using 1 worker
+
+(node:4508) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 ..\docs\audit\dashboard-whole-card-20261216\baseline-dashboard.spec.ts:4:5 › Dashboard cards show saved thumbnails without changing links or delete confirmation (8.7s)
+(node:31060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 ..\docs\audit\dashboard-whole-card-20261216\whole-card.spec.ts:4:5 › Whole card activates one native link without underline and Delete stays independent (7.0s)
+
+
+  1) ..\docs\audit\dashboard-whole-card-20261216\baseline-dashboard.spec.ts:4:5 › Dashboard cards show saved thumbnails without changing links or delete confirmation 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.dashboard-design-card')
+    Expected: 3
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('.dashboard-design-card') with timeout 5000ms
+      - waiting for locator('.dashboard-design-card')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      18 |  });
+      19 |  await page.goto("/dashboard");
+    > 20 |  await expect(page.locator(".dashboard-design-card")).toHaveCount(3);
+         |                                                       ^
+      21 |  await expect(page.getByRole("img", { name: /Saved architecture for My saved architecture/ })).toBeVisible();
+      22 |  await expect(page.locator(".dashboard-preview").filter({ hasText: "Empty canvas" })).toBeVisible();
+      23 |  await expect(page.locator(".dashboard-preview").filter({ hasText: "Diagram preview unavailable" })).toBeVisible();
+        at C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\docs\audit\dashboard-whole-card-20261216\baseline-dashboard.spec.ts:20:55
+
+    Error Context: ..\docs\audit\dashboard-whole-card-20261216\results\baseline-dashboard-Dashboa-b4372-inks-or-delete-confirmation\error-context.md
+
+  2) ..\docs\audit\dashboard-whole-card-20261216\whole-card.spec.ts:4:5 › Whole card activates one native link without underline and Delete stays independent 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.dashboard-design-card')
+    Expected: 3
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('.dashboard-design-card') with timeout 5000ms
+      - waiting for locator('.dashboard-design-card')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      18 |  });
+      19 |  await page.goto("/dashboard");
+    > 20 |  await expect(page.locator(".dashboard-design-card")).toHaveCount(3);
+         |                                                       ^
+      21 |  await expect(page.getByRole("img", { name: /Saved architecture for My saved architecture/ })).toBeVisible();
+      22 |  await expect(page.locator(".dashboard-preview").filter({ hasText: "Empty canvas" })).toBeVisible();
+      23 |  await expect(page.locator(".dashboard-preview").filter({ hasText: "Diagram preview unavailable" })).toBeVisible();
+        at C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\docs\audit\dashboard-whole-card-20261216\whole-card.spec.ts:20:55
+
+    Error Context: ..\docs\audit\dashboard-whole-card-20261216\results\whole-card-Whole-card-acti-b889c-nd-Delete-stays-independent\error-context.md
+
+  2 failed
+    ..\docs\audit\dashboard-whole-card-20261216\baseline-dashboard.spec.ts:4:5 › Dashboard cards show saved thumbnails without changing links or delete confirmation 
+    ..\docs\audit\dashboard-whole-card-20261216\whole-card.spec.ts:4:5 › Whole card activates one native link without underline and Delete stays independent 
