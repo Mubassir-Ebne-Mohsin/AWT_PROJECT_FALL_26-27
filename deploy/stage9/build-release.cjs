@@ -6,7 +6,8 @@ function loadConsumedInv04(file) { const { packet:p, sha256:packetSha256 } = con
 function initBuild(file) {
   const { p, packetSha256, run, source } = loadConsumedInv04(file);
   fs.mkdirSync(run);
-  snapshot(root, source, p.sourcePins);
+  if (p.sourcePolicy === 'CANDIDATE_SOURCE_V2') require('./candidate-manifest.cjs').snapshotCandidate(root, source, p.sourcePins);
+  else snapshot(root, source, p.sourcePins);
   return { initialized:true, runId:p.runId, packetSha256, sourcePins:p.sourcePins.length };
 }
 async function runBuildStep(file, stepName, deps = {}) {

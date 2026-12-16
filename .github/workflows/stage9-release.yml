@@ -32,6 +32,7 @@ jobs:
           node node_modules/jest/bin/jest.js --config test/jest-off03-unit.json --runInBand --runTestsByPath src/modules/region-lab/off03-preparation.spec.ts src/modules/region-lab/off03-comparison.spec.ts src/modules/region-lab/off03-lease-fixture.spec.ts src/modules/region-lab/worker/region-containment.spec.ts src/modules/region-lab/worker/region-release-containment.spec.ts src/modules/operations/readiness.spec.ts
       - name: Release-tool offline tests
         run: |
+          node --test deploy/environment.test.cjs
           node --test deploy/stage9/*.test.cjs
           node deploy/stage9/fault-readiness.cjs
       - name: Web frozen dependencies
