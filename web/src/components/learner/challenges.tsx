@@ -66,23 +66,17 @@ export function LearnerChallenge() {
     }
   }
   return (
-    <div className="page stack lg">
+    <div className="page stack lg challenge-detail-page">
       <Crumbs resolved={resolveRoute(`/challenges/${id}`)} />
+      <header className="challenge-detail-heading">
+        <div className="challenge-detail-title">
+          <span className="eyebrow">Challenge brief</span>
       <h1 className="h1">
         {q.data?.title ?? resolveRoute(`/challenges/${id}`).title}
       </h1>
-      {q.data && (
-        <>
-          <ChallengeBrief key={id} challenge={q.data} />
-        </>
-      )}
-      {!uuid(id) && <p>This challenge is unavailable.</p>}
-      <Notice error={q.error} />
-      {q.isError && (
-        <button className="btn" onClick={() => void q.refetch()}>
-          Try again
-        </button>
-      )}
+        </div>
+        <div className="challenge-detail-actions">
+          <Link className="btn btn-ghost" href="/progress">My progress</Link>
       {user ? (
         q.data && (
           <button
@@ -101,7 +95,21 @@ export function LearnerChallenge() {
           Log in to start
         </Link>
       )}
+        </div>
+      </header>
       {message && <p role="alert">{message}</p>}
+      {q.data && (
+        <>
+          <ChallengeBrief key={id} challenge={q.data} />
+        </>
+      )}
+      {!uuid(id) && <p>This challenge is unavailable.</p>}
+      <Notice error={q.error} />
+      {q.isError && (
+        <button className="btn" onClick={() => void q.refetch()}>
+          Try again
+        </button>
+      )}
       {user && attemptId && uuid(attemptId) && (
         <Attempt
           key={`${user.id}:${attemptId}`}
@@ -109,7 +117,6 @@ export function LearnerChallenge() {
           challengeId={id}
         />
       )}
-      <Link href="/progress">My progress</Link>
     </div>
   );
 }

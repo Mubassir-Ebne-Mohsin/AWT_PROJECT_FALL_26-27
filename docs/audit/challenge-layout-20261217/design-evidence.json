@@ -1,0 +1,53 @@
+{
+  "contract": "Challenge detail: primary action beside title; balanced mission/architecture first row; explicit rules and compact resources/hints second row; full traffic/targets/hint semantics retained; no simulator/attempt grading changes.",
+  "targetViewports": [
+    "1920x1000",
+    "390x844"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Keyboard focus on start action, sequential hint buttons, named progress link; all rule text remains visible. Standalone Allowed changes uses h2 alongside sibling panels. Manual screen-reader audit not repeated."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "Measured at1920,1440,1024,390,320 in dark/light; action in viewport before mission, desktop top panels aligned, mobile single column, no document horizontal overflow."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "Held challenge fetch: heading remains, no speculative mission or active attempt CTA; pending snapshot. Attempt request separately shows disabled Opening button."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "Legacy fixture with no preview/rules/learning: explicit unavailable diagram and original grading fallback; start action remains reachable."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "503 attempt creation displays alert near heading and re-enables action; existing retry journeys pass."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "Hints remain sequentially revealed, with all three accessible; existing original briefing journey and layout checks exercise each reveal."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "Existing attempt/progress/submission and account-switch browser journeys pass with synthetic API data."
+    },
+    "permission": {
+      "status": "pass",
+      "evidence": "Mocked403 hides private briefing and shows alert; permission screenshot retained."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1920x1000",
+      "artifact": "layout-final\\challenge-layout-compact-challenge-detail-layout-dark\\challenge-dark-1920.png",
+      "observation": "Visually reviewed balanced mission/architecture and lower rules/help. Header action visible; full expanded brief ends at roughly831px."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "layout-final\\challenge-layout-compact-challenge-detail-layout-dark\\challenge-dark-390.png",
+      "observation": "Visually reviewed wrapped title/actions, stacked content and two-column traffic facts; inner page scroll provides remaining panels."
+    }
+  ]
+}

@@ -13,7 +13,7 @@ export function ChallengeBrief({ challenge: c }: { challenge: Challenge }) {
     c.preview?.nodes.find((n) => n.id === id)?.label ?? id;
   return (
     <div className="challenge-brief">
-      <section className="panel stack r2-pad">
+      <section className="panel stack r2-pad challenge-mission">
         <h2 className="h3">Your mission</h2>
         <p>{c.summary}</p>
         {learning && (
@@ -62,7 +62,30 @@ export function ChallengeBrief({ challenge: c }: { challenge: Challenge }) {
             </div>
           </dl>
         )}
-        <h3 className="h3">Allowed changes</h3>
+      </section>
+        <section className="panel r2-pad challenge-architecture">
+          <h2 className="h3">Starting architecture</h2>
+          <div className="challenge-detail-preview">
+            <GalleryPreview
+              graph={c.preview}
+              title={`${c.title} — starting design`}
+              context="saved"
+            />
+          </div>
+          <p className="hint">
+            Frozen starting snapshot, not a reference solution.
+          </p>
+          {c.baseline && (
+            <p className="hint">
+              Starter{" "}
+              {c.baseline.passes ? "already meets" : "does not yet meet"} the
+              request targets · p95 {c.baseline.p95.toFixed(2)} ms ·{" "}
+              {(c.baseline.errorRate * 100).toFixed(2)}% errors
+            </p>
+          )}
+        </section>
+      <section className="panel stack r2-pad challenge-rules">
+        <h2 className="h3">Allowed changes</h2>
         {c.rules ? (
           <>
             <p className="hint">
@@ -107,31 +130,9 @@ export function ChallengeBrief({ challenge: c }: { challenge: Challenge }) {
           frozen challenge traffic even if you changed your design’s traffic.
         </p>
       </section>
-      <aside className="stack">
-        <section className="panel r2-pad">
-          <h2 className="h3">Starting architecture</h2>
-          <div className="challenge-detail-preview">
-            <GalleryPreview
-              graph={c.preview}
-              title={`${c.title} — starting design`}
-              context="saved"
-            />
-          </div>
-          <p className="hint">
-            Frozen starting snapshot, not a reference solution.
-          </p>
-          {c.baseline && (
-            <p className="hint">
-              Starter{" "}
-              {c.baseline.passes ? "already meets" : "does not yet meet"} the
-              request targets · p95 {c.baseline.p95.toFixed(2)} ms ·{" "}
-              {(c.baseline.errorRate * 100).toFixed(2)}% errors
-            </p>
-          )}
-        </section>
-        {learning && (
-          <>
-            <section className="panel stack r2-pad">
+      {learning && (
+        <aside className="challenge-support">
+            <section className="panel stack r2-pad challenge-resources">
               <h2 className="h3">Before you start</h2>
               {learning.topics
                 .filter((id) => Object.hasOwn(LEARN_TOPICS, id))
@@ -141,7 +142,7 @@ export function ChallengeBrief({ challenge: c }: { challenge: Challenge }) {
                   </Link>
                 ))}
             </section>
-            <section className="panel stack r2-pad">
+            <section className="panel stack r2-pad challenge-hints">
               <h2 className="h3">A nudge, not the answer</h2>
               <p className="hint">Hints have no hidden score penalty.</p>
               {learning.hints.slice(0, hints).map((h, i) => (
@@ -157,9 +158,8 @@ export function ChallengeBrief({ challenge: c }: { challenge: Challenge }) {
                 <p className="hint">All three hints are open.</p>
               )}
             </section>
-          </>
-        )}
-      </aside>
+        </aside>
+      )}
     </div>
   );
 }
