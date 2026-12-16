@@ -1,7 +1,7 @@
 "use client";
 
 import { createFrameCoalescer } from "@/lib/region-lab/frame-coalescer";
-import type { CSSProperties, Dispatch, DragEvent, PointerEvent as ReactPointerEvent, WheelEvent as ReactWheelEvent } from "react";
+import type { CSSProperties, Dispatch, DragEvent, PointerEvent as ReactPointerEvent, ReactNode, WheelEvent as ReactWheelEvent } from "react";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { edgePath, fit, NODE_H, NODE_W, snap, world, zoomAt } from "@/lib/canvas/geometry";
 import type { TopologyResultLinkage } from "@/lib/region-lab/result-linkage";
@@ -61,6 +61,14 @@ const PALETTE_LABELS: Record<RegionLabNodeType, string> = {
   connection_pool: "Connection pool",
 };
 
+const PALETTE_GROUPS: ReadonlyArray<{ label: string; types: ReadonlyArray<RegionLabNodeType> }> = [
+  { label: "Entry", types: ["client"] },
+  { label: "Edge", types: ["cdn"] },
+  { label: "Routing", types: ["lb", "gateway"] },
+  { label: "Compute", types: ["app", "worker"] },
+  { label: "Data", types: ["cache", "queue", "db", "replica", "storage", "external"] },
+];
+
 function isEditableElement(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
   const tag = target.tagName;
@@ -79,21 +87,45 @@ function curvedOverlayPath(a: { x: number; y: number }, b: { x: number; y: numbe
   return `M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}`;
 }
 
+function formatFlowRate(rps: number): string {
+  if (rps >= 1000) return `${Math.round(rps).toLocaleString("en-US")}/s`;
+  if (rps >= 10) return `${Math.round(rps)}/s`;
+  if (rps >= 1) return `${rps.toFixed(1)}/s`;
+  return `${rps.toFixed(2)}/s`;
+}
+
+function flowDurationSec(rps: number): string {
+  const norm = Math.min(1, Math.max(0, Math.log10(Math.max(1, rps)) / 4));
+  return `${(1.85 - norm * 1.45).toFixed(2)}s`;
+}
+
 export interface RegionalCanvasProps {
   state: RegionLabEditorState;
   dispatch: Dispatch<RegionLabCommand>;
   onRequestDeleteNode: (nodeId: string) => void;
   resultLinkage?: TopologyResultLinkage | null;
+  inspector?: ReactNode;
+  isLoadActive?: boolean;
+  onBaselineRpsChange?: (rps: number) => void;
 }
 
 type LocalCanvasPreview =
   | { kind: "viewport"; viewport: { x: number; y: number; k: number } }
   | { kind: "gesture"; gesture: RegionLabEditorState["viewState"]["activeGesture"] };
 
-function RegionalCanvasInner({ state, dispatch, onRequestDeleteNode, resultLinkage }: RegionalCanvasProps) {
+function RegionalCanvasInner({
+  state,
+  dispatch,
+  onRequestDeleteNode,
+  resultLinkage,
+  inspector,
+  isLoadActive = false,
+  onBaselineRpsChange,
+}: RegionalCanvasProps) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [paletteVisible,setPaletteVisible]=useState(true);
   const [paletteWidth,setPaletteWidth]=useState(244);
+  const [loadFlowEnabled, setLoadFlowEnabled] = useState(true);
   const [localViewport, setLocalViewport] = useState<{ x: number; y: number; k: number } | null>(null);
   const [localGesture, setLocalGesture] = useState<RegionLabEditorState["viewState"]["activeGesture"]>(null);
   const [liveAnnouncement, setLiveAnnouncement] = useState("");
@@ -233,6 +265,11 @@ function RegionalCanvasInner({ state, dispatch, onRequestDeleteNode, resultLinka
       if (!mod && e.key.toLowerCase() === "f" && selection) {
         e.preventDefault();
         handleFocusSelected();
+        return;
+      }
+      if (!mod && !e.altKey && e.key.toLowerCase() === "l") {
+        e.preventDefault();
+        setLoadFlowEnabled((v) => !v);
         return;
       }
       if (e.key === "Delete" || e.key === "Backspace") {
@@ -503,6 +540,78 @@ function RegionalCanvasInner({ state, dispatch, onRequestDeleteNode, resultLinka
     return items;
   }, [doc.graph.nodes, nodeMap, overlays.replicaLinks]);
 
+  const baselineRps = Math.max(0, doc.workload?.baselineRps ?? 0);
+  const loadFlowPressed = loadFlowEnabled || isLoadActive;
+  const activeLoadFlow = loadFlowPressed && baselineRps > 0;
+
+  const edgeFlowRates = useMemo(() => {
+    const routeRps = new Map<string, number>();
+    const edgeRps = new Map<string, number>();
+    if (!activeLoadFlow) return { routeRps, edgeRps };
+
+    const regionShare = new Map<Region, number>();
+    for (const rs of doc.workload?.regionalShares ?? []) {
+      regionShare.set(rs.region, rs.shareBps / 10000);
+    }
+    const opShare = new Map<string, number>();
+    for (const op of doc.workload?.operations ?? []) {
+      opShare.set(op.id, op.shareBps / 10000);
+    }
+
+    let frontier = new Map<string, number>();
+    const defaultRegionShare = 1 / Math.max(1, doc.regions.length);
+    const defaultOpShare = 1 / Math.max(1, doc.workload?.operations?.length ?? 1);
+    for (const route of doc.routing) {
+      const rps =
+        baselineRps *
+        (regionShare.get(route.originRegion) ?? defaultRegionShare) *
+        (opShare.get(route.operationId) ?? defaultOpShare);
+      if (rps <= 0) continue;
+      const client = clientByRegion.get(route.originRegion);
+      if (client) {
+        const rKey = `p:${client.id}:${route.primaryEntryNodeId}`;
+        routeRps.set(rKey, (routeRps.get(rKey) ?? 0) + rps);
+      }
+      const fKey = `${route.primaryEntryNodeId}\0${route.operationId}`;
+      frontier.set(fKey, (frontier.get(fKey) ?? 0) + rps);
+    }
+
+    const outgoingByNode = new Map<string, typeof doc.graph.edges>();
+    for (const edge of doc.graph.edges) {
+      const list = outgoingByNode.get(edge.from);
+      if (list) list.push(edge);
+      else outgoingByNode.set(edge.from, [edge]);
+    }
+
+    for (let hop = 0; hop < 12 && frontier.size > 0; hop++) {
+      const next = new Map<string, number>();
+      for (const [key, incoming] of frontier) {
+        if (incoming <= 0.001) continue;
+        const sep = key.indexOf("\0");
+        const nodeId = key.slice(0, sep);
+        const opId = key.slice(sep + 1);
+        const outgoing = (outgoingByNode.get(nodeId) ?? []).filter((e) => e.operationIds.includes(opId));
+        if (outgoing.length === 0) continue;
+
+        const weighted = outgoing.filter((e) => e.dispatch === "weighted_one");
+        const totalWeight = weighted.reduce((acc, e) => acc + Math.max(1, e.weight), 0);
+        for (const e of outgoing) {
+          const share =
+            e.dispatch === "weighted_one" && totalWeight > 0
+              ? incoming * (Math.max(1, e.weight) / totalWeight)
+              : incoming;
+          if (share <= 0.001) continue;
+          edgeRps.set(e.id, (edgeRps.get(e.id) ?? 0) + share);
+          const nKey = `${e.to}\0${opId}`;
+          next.set(nKey, (next.get(nKey) ?? 0) + share);
+        }
+      }
+      frontier = next;
+    }
+
+    return { routeRps, edgeRps };
+  }, [activeLoadFlow, baselineRps, clientByRegion, doc.graph.edges, doc.regions.length, doc.routing, doc.workload]);
+
   const connectFromNode = connectFromNodeId ? nodeMap.get(connectFromNodeId) : null;
   const atNodeLimit = doc.graph.nodes.length >= REGION_LAB_LIMITS.maxNodes;
 
@@ -550,6 +659,35 @@ function RegionalCanvasInner({ state, dispatch, onRequestDeleteNode, resultLinka
         <div className="rl-canvas-toolbar-group">
           <button
             type="button"
+            disabled={!selection || selection.kind !== "node" || atNodeLimit || nodeMap.get(selection.id)?.type === "client" || nodeMap.get(selection.id)?.type === "db"}
+            onClick={() => {
+              if (selection?.kind === "node") dispatch({ type: "DUPLICATE_NODE", id: selection.id });
+            }}
+            title="Duplicate selected component"
+          >
+            Duplicate
+          </button>
+          <button
+            type="button"
+            disabled={
+              !selection ||
+              (selection.kind !== "node" && selection.kind !== "edge") ||
+              (selection.kind === "node" && nodeMap.get(selection.id)?.type === "client")
+            }
+            onClick={() => {
+              if (!selection) return;
+              if (selection.kind === "node") onRequestDeleteNode(selection.id);
+              else if (selection.kind === "edge") dispatch({ type: "DISCONNECT_EDGE", id: selection.id });
+            }}
+            title="Delete selected item (Del)"
+          >
+            Delete
+          </button>
+        </div>
+
+        <div className="rl-canvas-toolbar-group">
+          <button
+            type="button"
             className={overlays.routingArrows ? "rl-tool-active" : ""}
             aria-pressed={overlays.routingArrows}
             onClick={() => dispatch({ type: "TOGGLE_OVERLAY", overlay: "routingArrows" })}
@@ -563,6 +701,15 @@ function RegionalCanvasInner({ state, dispatch, onRequestDeleteNode, resultLinka
             onClick={() => dispatch({ type: "TOGGLE_OVERLAY", overlay: "replicaLinks" })}
           >
             Replica links
+          </button>
+          <button
+            type="button"
+            className={loadFlowPressed ? "rl-tool-active" : ""}
+            aria-pressed={loadFlowPressed}
+            onClick={() => setLoadFlowEnabled((v) => !v)}
+            title="Toggle illustrative load-flow motion arrows (L)"
+          >
+            Load flow (L)
           </button>
         </div>
 
@@ -593,13 +740,22 @@ function RegionalCanvasInner({ state, dispatch, onRequestDeleteNode, resultLinka
           </button>
         </div>
 
+        <div className="rl-canvas-toolbar-group rl-canvas-panel-inline">
+          <button type="button" aria-expanded={paletteVisible} aria-controls="region-lab-palette" onClick={()=>setPaletteVisible(v=>!v)}>
+            {paletteVisible ? "Hide components" : "Show components"}
+          </button>
+          <label className="rl-palette-width">
+            Palette width
+            <input aria-label="Palette width" type="range" min={180} max={360} step={4} value={paletteWidth} disabled={!paletteVisible} onChange={e=>setPaletteWidth(Number(e.currentTarget.value))}/>
+          </label>
+        </div>
+
         <span className="rl-canvas-quota" aria-live="polite">
           {doc.graph.nodes.length}/{REGION_LAB_LIMITS.maxNodes} nodes · {doc.graph.edges.length}/
           {REGION_LAB_LIMITS.maxEdges} edges
         </span>
       </div>
 
-      <div className="rl-canvas-panel-controls"><button type="button" aria-expanded={paletteVisible} aria-controls="region-lab-palette" onClick={()=>setPaletteVisible(v=>!v)}>{paletteVisible?"Hide components":"Show components"}</button><label className="rl-palette-width">Palette width<input aria-label="Palette width" type="range" min={180} max={360} step={4} value={paletteWidth} disabled={!paletteVisible} onChange={e=>setPaletteWidth(Number(e.currentTarget.value))}/></label></div>
       {mode === "connect_request" && (
         <div className="rl-connect-banner" role="status">
           {connectFromNode ? (
@@ -616,58 +772,64 @@ function RegionalCanvasInner({ state, dispatch, onRequestDeleteNode, resultLinka
         </div>
       )}
 
-      <div className="rl-canvas-main" data-palette-hidden={!paletteVisible} style={{"--rl-palette-width":paletteWidth+"px"} as CSSProperties}>
+      <div className="rl-canvas-main" data-palette-hidden={!paletteVisible} data-has-inspector={Boolean(inspector)} style={{"--rl-palette-width":paletteWidth+"px"} as CSSProperties}>
         <aside id="region-lab-palette" className="rl-palette" aria-label="Component palette" hidden={!paletteVisible}>
-          <h3>Add component</h3>
-          <label className="rl-palette-region">
-            Target region
-            <select value={addRegion} onChange={(e) => setAddRegion(e.target.value as Region)}>
-              {REGIONS.map((r) => (
-                <option key={r} value={r}>
-                  {r}
-                  {doc.regions.includes(r) ? "" : " (activate)"}
-                </option>
-              ))}
-            </select>
-          </label>
-          <p className="rl-palette-hint">Click to add or drag onto a region lane.</p>
+          <div className="rl-palette-top">
+            <label className="rl-palette-region">
+              Target region
+              <select value={addRegion} onChange={(e) => setAddRegion(e.target.value as Region)}>
+                {REGIONS.map((r) => (
+                  <option key={r} value={r}>
+                    {r}
+                    {doc.regions.includes(r) ? "" : " (activate)"}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <p className="rl-palette-hint">{V1_NODE_TYPES.length} types · Click or drag onto a lane.</p>
+          </div>
 
           <div className="rl-palette-list">
-            {V1_NODE_TYPES.map((type) => {
-              const isClient = type === "client";
-              const isSecondDb = type === "db" && hasPrimaryDb;
-              const isReplicaWithoutDb = type === "replica" && !hasPrimaryDb;
-              const disabled = atNodeLimit || isClient || isSecondDb || isReplicaWithoutDb;
-              const reason = isClient
-                ? "Auto-created per active region"
-                : isSecondDb
-                  ? "Single primary DB per scenario"
-                  : isReplicaWithoutDb
-                    ? "Requires a primary DB first"
-                    : atNodeLimit
-                      ? "36-node limit reached"
-                      : undefined;
-              return (
-                <button
-                  key={type}
-                  type="button"
-                  className="rl-palette-item"
-                  draggable={!disabled}
-                  disabled={disabled}
-                  title={reason ?? `Add ${PALETTE_LABELS[type]} (${type})`}
-                  onDragStart={(e) => handlePaletteDragStart(e, type)}
-                  onClick={() => handlePaletteClick(type)}
-                >
-                  <span className="rl-palette-icon" aria-hidden="true">
-                    {PALETTE_ICONS[type]}
-                  </span>
-                  <span>
-                    <b>{PALETTE_LABELS[type]}</b>
-                    <small>{reason ?? type}</small>
-                  </span>
-                </button>
-              );
-            })}
+            {PALETTE_GROUPS.map((group) => (
+              <div key={group.label} className="rl-palette-group">
+                <h4 className="rl-palette-group-label">{group.label}</h4>
+                {group.types.map((type) => {
+                  const isClient = type === "client";
+                  const isSecondDb = type === "db" && hasPrimaryDb;
+                  const isReplicaWithoutDb = type === "replica" && !hasPrimaryDb;
+                  const disabled = atNodeLimit || isClient || isSecondDb || isReplicaWithoutDb;
+                  const reason = isClient
+                    ? "Auto-created per active region"
+                    : isSecondDb
+                      ? "Single primary DB per scenario"
+                      : isReplicaWithoutDb
+                        ? "Requires a primary DB first"
+                        : atNodeLimit
+                          ? "36-node limit reached"
+                          : undefined;
+                  return (
+                    <button
+                      key={type}
+                      type="button"
+                      className="rl-palette-item"
+                      draggable={!disabled}
+                      disabled={disabled}
+                      title={reason ?? `Add ${PALETTE_LABELS[type]} (${type})`}
+                      onDragStart={(e) => handlePaletteDragStart(e, type)}
+                      onClick={() => handlePaletteClick(type)}
+                    >
+                      <span className="rl-palette-icon" aria-hidden="true">
+                        {PALETTE_ICONS[type]}
+                      </span>
+                      <span>
+                        <b>{PALETTE_LABELS[type]}</b>
+                        <small>{reason ?? type}</small>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
           </div>
 
           <div className="rl-palette-v2" aria-label="Stage 9 M3a connection pools, M3b circuit breakers, and M3c retry budgets">
@@ -764,6 +926,7 @@ function RegionalCanvasInner({ state, dispatch, onRequestDeleteNode, resultLinka
         <div
           ref={stageRef}
           className={`rl-stage${mode === "connect_request" ? " rl-stage-connect" : ""}`}
+          data-rl-dragging={effectiveGesture ? "true" : undefined}
           role="application"
           aria-label="Regional topology stage. Drag background to pan, wheel to zoom, drag components to reposition or move between regions."
           onDragOver={handleStageDragOver}
@@ -870,15 +1033,19 @@ function RegionalCanvasInner({ state, dispatch, onRequestDeleteNode, resultLinka
                 const a = nodeDisplayPos(item.from);
                 const b = nodeDisplayPos(item.to);
                 const d = curvedOverlayPath(a, b, item.kind === "primary" ? 26 : -28);
+                const rps = item.kind === "primary" ? (edgeFlowRates.routeRps.get(item.key) ?? 0) : 0;
+                const animateRoute = activeLoadFlow && item.kind === "primary" && rps > 0;
                 return (
                   <path
                     key={item.key}
                     d={d}
                     fill="none"
-                    stroke="var(--rl-muted)"
+                    className={animateRoute ? "rl-edge-flow" : undefined}
+                    style={animateRoute ? ({ "--rl-flow-dur": flowDurationSec(rps) } as CSSProperties) : undefined}
+                    stroke={animateRoute ? "var(--rl-accent)" : "var(--rl-muted)"}
                     strokeWidth={item.kind === "primary" ? 1.5 : 1.2}
-                    strokeDasharray={item.kind === "primary" ? "3 4" : "2 6"}
-                    opacity={item.kind === "primary" ? 0.65 : 0.4}
+                    strokeDasharray={animateRoute ? "4 3" : item.kind === "primary" ? "3 4" : "2 6"}
+                    opacity={animateRoute ? 0.8 : item.kind === "primary" ? 0.65 : 0.4}
                     markerEnd="url(#rl-arrow-route)"
                   />
                 );
@@ -894,9 +1061,11 @@ function RegionalCanvasInner({ state, dispatch, onRequestDeleteNode, resultLinka
                     key={item.key}
                     d={d}
                     fill="none"
+                    className={activeLoadFlow ? "rl-edge-flow" : undefined}
+                    style={activeLoadFlow ? ({ "--rl-flow-dur": flowDurationSec(baselineRps * 0.25) } as CSSProperties) : undefined}
                     stroke="#7aa8ff"
                     strokeWidth={1.75}
-                    strokeDasharray="8 3 2 3"
+                    strokeDasharray={activeLoadFlow ? "9 5" : "8 3 2 3"}
                     opacity={0.85}
                     markerEnd="url(#rl-arrow-replica)"
                   />
@@ -922,6 +1091,9 @@ function RegionalCanvasInner({ state, dispatch, onRequestDeleteNode, resultLinka
                 const activeBreakerCount = edgeBreakers.filter((cb) => cb.enabled).length;
                 const midX = (a.x + b.x + NODE_W) / 2;
                 const midY = (a.y + b.y + NODE_H) / 2;
+                const flowRps = edgeFlowRates.edgeRps.get(edge.id) ?? 0;
+                const animateEdge = activeLoadFlow && flowRps > 0;
+                const edgeStroke = isSelected ? "#ffffff" : isAsync ? "#f5b961" : "var(--rl-accent)";
                 return (
                   <g
                     key={edge.id}
@@ -934,14 +1106,35 @@ function RegionalCanvasInner({ state, dispatch, onRequestDeleteNode, resultLinka
                     }}
                   >
                     <path d={d} fill="none" stroke="transparent" strokeWidth={16} />
+                    {animateEdge && (
+                      <path
+                        d={d}
+                        fill="none"
+                        stroke={edgeStroke}
+                        strokeWidth={isSelected ? 3 : 2}
+                        opacity={0.22}
+                      />
+                    )}
                     <path
                       d={d}
                       fill="none"
-                      stroke={isSelected ? "#ffffff" : isAsync ? "#f5b961" : "var(--rl-accent)"}
+                      className={animateEdge ? "rl-edge-flow" : undefined}
+                      style={animateEdge ? ({ "--rl-flow-dur": flowDurationSec(flowRps) } as CSSProperties) : undefined}
+                      stroke={edgeStroke}
                       strokeWidth={isSelected ? 3 : 2}
-                      strokeDasharray={isAsync ? "6 4" : undefined}
+                      strokeDasharray={animateEdge ? "7 7" : isAsync ? "6 4" : undefined}
                       markerEnd={isAsync ? "url(#rl-arrow-async)" : "url(#rl-arrow-sync)"}
                     />
+                    {animateEdge && edgeBreakers.length === 0 && (
+                      <text
+                        x={midX}
+                        y={midY - 8}
+                        textAnchor="middle"
+                        className="rl-edge-flow-label"
+                      >
+                        {formatFlowRate(flowRps)}
+                      </text>
+                    )}
                     {edgeBreakers.length > 0 && (
                       <g transform={`translate(${midX}, ${midY})`}>
                         <rect
@@ -1078,7 +1271,32 @@ function RegionalCanvasInner({ state, dispatch, onRequestDeleteNode, resultLinka
             })}
           </div>
         </div>
+        {inspector && <div className="rl-inspector-dock">{inspector}</div>}
       </div>
+
+      {onBaselineRpsChange && (
+        <div className="rl-load-bar" role="region" aria-label="Illustrative baseline traffic load preview">
+          <label className="rl-load-slider-label">
+            <span>TOTAL BASELINE TRAFFIC</span>
+            <input
+              type="range"
+              aria-label="Total baseline traffic (requests per second)"
+              min={0}
+              max={Math.max(10000, Math.ceil((doc.workload.baselineRps || 0) / 1000) * 1000)}
+              step={50}
+              value={doc.workload.baselineRps}
+              onChange={(e) => onBaselineRpsChange(Number(e.currentTarget.value))}
+            />
+            <strong>{Math.round(doc.workload.baselineRps).toLocaleString("en-US")} rps</strong>
+          </label>
+          <span className={`rl-load-pill${activeLoadFlow ? " rl-load-pill-on" : ""}`}>
+            {isLoadActive ? "SIMULATION ACTIVE" : activeLoadFlow ? "LOAD FLOW ON" : "LOAD FLOW OFF"}
+          </span>
+          <span className="rl-load-honesty">
+            Illustrative flow from configured baseline load — not measured traffic.
+          </span>
+        </div>
+      )}
 
       <div className="rl-canvas-legend">
         <span>
@@ -1088,13 +1306,16 @@ function RegionalCanvasInner({ state, dispatch, onRequestDeleteNode, resultLinka
           <i className="rl-swatch rl-swatch-async" /> Async (queue)
         </span>
         <span>
-          <i className="rl-swatch rl-swatch-route" /> Client routing (separate from request edges)
+          <i className="rl-swatch rl-swatch-route" /> Client routing
         </span>
         <span>
-          <i className="rl-swatch rl-swatch-replica" /> Replica association
+          <i className="rl-swatch rl-swatch-replica" /> Replica link
         </span>
         <span>
-          <i className="rl-swatch rl-swatch-breaker" /> Circuit breaker (edge policy)
+          <i className="rl-swatch rl-swatch-breaker" /> Circuit breaker
+        </span>
+        <span className="rl-canvas-shortcuts">
+          Drag to pan · Wheel to zoom · F fit · L load flow · Del delete · Ctrl+Z undo
         </span>
       </div>
       <div className="rl-sr-only" role="status" aria-live="polite" aria-atomic="true">

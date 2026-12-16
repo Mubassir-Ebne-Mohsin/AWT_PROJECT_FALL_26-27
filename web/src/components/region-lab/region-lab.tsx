@@ -12,6 +12,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/components/auth/auth-provider";
 import { RegionPropertiesPanel } from "@/components/region-lab/properties-panel";
 import { RegionalCanvas } from "@/components/region-lab/regional-canvas";
+import { RegionTopologyPreview } from "@/components/region-lab/region-topology-preview";
 import { ThemeSelect } from "@/components/shell/theme-select";
 import { api } from "@/lib/api/client";
 import {
@@ -243,6 +244,7 @@ function RegionLabWorkspace({
     cache = useQueryClient();
   const [historyCursor, setHistoryCursor] = useState<string | null>(null);
   const [error, setError] = useState(""),
+    [notice, setNotice] = useState(""),
     [busy, setBusy] = useState(false),
     [visible, setVisible] = useState(true),
     [cursor, setCursor] = useState<string | null>(null),
@@ -259,12 +261,23 @@ function RegionLabWorkspace({
     [comparison, setComparison] = useState<any>(null),
     [showProfiles, setShowProfiles] = useState(false);
   const [pendingDnsEdits,setPendingDnsEdits]=useState("");
+  const [studioTab, setStudioTab] = useState<"canvas" | "workload" | "policies" | "runs" | "json">("canvas");
+  const [expSearch, setExpSearch] = useState("");
+  const [expSort, setExpSort] = useState<"updated" | "name" | "revision">("updated");
+  const [expSchema, setExpSchema] = useState<"all" | "v2" | "v1">("all");
+  const createNameInputRef = useRef<HTMLInputElement | null>(null);
   const [formEpoch,setFormEpoch]=useState(0);
   const [revisionConflict,setRevisionConflict]=useState(false);
   const [isOnline, setIsOnline] = useState(() => typeof navigator === "undefined" || navigator.onLine !== false);
   const [selectedLinkedNodeId, setSelectedLinkedNodeId] = useState<string | null>(null);
   const workspaceRenderCountRef = useRef(0);
   workspaceRenderCountRef.current += 1;
+  const workspaceElementRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (workspaceElementRef.current) {
+      workspaceElementRef.current.dataset.rlWorkspaceRenders = String(workspaceRenderCountRef.current);
+    }
+  });
   const [editorState, dispatch] = useReducer(
     regionLabEditorReducer,
     seed as unknown as RegionLabScenario,
@@ -328,7 +341,7 @@ function RegionLabWorkspace({
       dispatch({ type: "LOAD_SCENARIO", scenario: seed as unknown as RegionLabScenario });
       setLoaded("");
       setPendingDeleteNodeId(null);
-      setError("");
+      setError("");setNotice("");
       requestId.current = null;
     }
   }, [user?.id]);
@@ -345,6 +358,43 @@ function RegionLabWorkspace({
       ),
     retry: 1,
   });
+  const experimentItems: any[] = list.data?.items ?? [];
+  const previewTargets = experimentItems
+    .filter((e: any) => !e.scenario)
+    .map((e: any) => `${e.id}:${e.revision}`);
+  const previewKey = previewTargets.join(",");
+  const previews = useQuery({
+    queryKey: ["region", owner, "experiment-previews", previewKey],
+    enabled: authed && view === "experiments" && previewTargets.length > 0,
+    queryFn: async ({ signal }) => {
+      const settled = await Promise.allSettled(
+        experimentItems
+          .filter((e: any) => !e.scenario)
+          .map(async (e: any) => {
+            const detail = await api<any>(base + "/experiments/" + e.id, {
+              signal,
+              scope: "local",
+            });
+            return [`${e.id}:${e.revision}`, detail?.scenario as RegionLabScenario] as const;
+          }),
+      );
+      const map: Record<string, RegionLabScenario> = {};
+      for (const item of settled) {
+        if (item.status === "fulfilled" && item.value[1]) {
+          map[item.value[0]] = item.value[1];
+        }
+      }
+      return map;
+    },
+    staleTime: 60_000,
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
+    retry: 0,
+  });
+  const starterPreview = useMemo(
+    () => normalizeRegionalLayout(seed as unknown as RegionLabScenario).document,
+    [],
+  );
   const experiment = useQuery({
     queryKey: ["region", owner, "experiment", id],
     enabled: authed && view === "experiment",
@@ -474,7 +524,7 @@ function RegionLabWorkspace({
     }
   }, [experiment.data, loaded, owner]);
   const action = async (fn: () => Promise<void>) => {
-    setError("");
+    setError("");setNotice("");
     setBusy(true);
     try {
       await fn();
@@ -549,7 +599,7 @@ function RegionLabWorkspace({
       skipLoadKeyRef.current = nextKey;
       setLoaded(nextKey);
       cache.setQueryData(["region", submitted.owner, "experiment", submitted.experimentId], e);
-      setError(
+      setNotice(
         hasNewerLocalEdits
           ? `Saved revision ${e.revision}. Newer local edits were kept unsaved.`
           : "Saved as revision " + e.revision,
@@ -624,7 +674,7 @@ function RegionLabWorkspace({
     skipLoadKeyRef.current=key;setLoaded(key);cache.setQueryData(["region",submitted.owner,"experiment",id],e);
     if(!preserve){dispatch({type:"LOAD_SCENARIO",scenario:e.scenario as RegionLabScenario});setName(e.name);setDescription(e.description);setPendingDnsEdits("");setFormEpoch(v=>v+1);}
     setRevisionConflict(false);requestId.current=null;
-    setError(preserve?"Latest saved revision loaded for comparison. Your local edits were kept; review them before saving.":"Local changes discarded. Loaded the latest saved revision.");
+    setNotice(preserve?"Latest saved revision loaded for comparison. Your local edits were kept; review them before saving.":"Local changes discarded. Loaded the latest saved revision.");
   });
   const requestDiscard=()=>{if(window.confirm("Discard all unsaved local changes and reload the latest saved revision?"))void reloadLatest(false);};
   if (view !== "intro" && !authed)
@@ -653,16 +703,41 @@ function RegionLabWorkspace({
     dirty: view === "experiment" ? dirty : false,
   });
   return (
-    <div className="rl" data-rl-workspace-renders={workspaceRenderCountRef.current} data-rl-ui-state={uiState.kind}>
-      <header className="rl-nav">
+    <div
+      className={`rl${view === "experiment" && studioTab === "canvas" ? " rl-studio-locked" : ""}`}
+      ref={workspaceElementRef}
+      data-rl-workspace-renders={0}
+      data-rl-ui-state={uiState.kind}
+    >
+      <header className={`rl-nav${view !== "intro" ? " rl-nav-studio" : ""}`}>
         <Link className="rl-brand" href={base}>
           <span aria-hidden="true">◈</span> REGION LAB{" "}
           <small>by STRESSFORGE</small>
         </Link>
         <nav aria-label="Region Lab">
-          <Link href="/dashboard">StressForge</Link>
-          <Link href={base + "/experiments"}>Experiments</Link>
-          <Link href={base + "#guide"}>Guide</Link>
+          <Link href="/dashboard" className="rl-nav-sf">
+            <svg className="rl-sf-logo" width="15" height="17" viewBox="0 0 30 32" aria-hidden="true">
+              <path
+                d="m15 2 13 7-13 7L2 9Zm-13 14 13 7 13-7M2 23l13 7 13-7"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <span>StressForge</span>
+          </Link>
+          <Link
+            href={base + "/experiments"}
+            className="rl-nav-link"
+            aria-current={view === "experiments" || view === "experiment" || view === "run" ? "page" : undefined}
+          >
+            Experiments
+          </Link>
+          <Link href={base + "#guide"} className="rl-nav-link">
+            Guide
+          </Link>
           <ThemeSelect />
           {!authed && (
             <Link
@@ -674,13 +749,14 @@ function RegionLabWorkspace({
           )}
         </nav>
       </header>
-      <div className="rl-body">
+      <div className={`rl-body${view === "experiment" ? " rl-body-studio" : view === "run" ? " rl-body-run" : view === "experiments" ? " rl-body-dash" : ""}`}>
         {!isOnline && (
           <div className="rl-notice rl-state-banner rl-state-offline" role="alert">
             <span className="rl-state-tag">{uiState.symbol}</span>{" "}
             {uiState.summary}
           </div>
         )}
+        {notice && <div className="rl-notice" role="status">{notice}</div>}
         {(error || queryError) && (
           <div
             className={`rl-notice rl-state-banner${uiState.kind === "forbidden" ? " rl-state-forbidden" : " rl-state-error"}`}
@@ -781,111 +857,334 @@ function RegionLabWorkspace({
               </Link>
             </section>
           </>
-        ) : view === "experiments" ? (
-          <>
-            <div className="rl-title">
-              <div>
-                <p className="rl-eyebrow">PRIVATE WORKSPACE</p>
-                <h1>Your experiments</h1>
-                <p>
-                  Saved configurations and recorded runs belong to your account.
-                </p>
-              </div>
-              <button onClick={() => setShowProfiles(!showProfiles)}>
-                Profile catalog
-              </button>
-            </div>
-            {showProfiles && (
-              <section className="rl-panel">
-                <h2>Operator assumptions</h2>
-                <p>
-                  These profiles are uncalibrated. Custom profiles record your
-                  own assumptions.
-                </p>
-                <JsonTable rows={profiles.data?.items ?? []} />
-              </section>
-            )}
-            <div className="rl-split">
-              <section className="rl-panel">
-                <h2>Create an experiment</h2>
-                <label>
-                  Name
-                  <input
-                    maxLength={100}
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                  />
-                </label>
-                <label>
-                  Description
-                  <textarea
-                    maxLength={2000}
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
-                  />
-                </label>
-                <p>
-                  Starts with two regions and a shared primary. All values can
-                  be edited before the first test.
-                </p>
-                <button
-                  className="rl-primary"
-                  disabled={busy || !name.trim()}
-                  onClick={create}
-                >
-                  Create private experiment
-                </button>
-              </section>
-              <section className="rl-panel">
-                <h2>Recent experiments</h2>
-                {list.isPending ? (
-                  <p role="status">Loading experiments…</p>
-                ) : !list.data?.items.length ? (
-                  <p>
-                    No experiments yet. Start with the configuration on the
-                    left.
+        ) : view === "experiments" ? (() => {
+          const enriched = experimentItems.map((e: any) => {
+            const previewScenario = previews.data?.[`${e.id}:${e.revision}`] ?? null;
+            const rawScenario = (e.scenario ?? previewScenario ?? null) as RegionLabScenario | null;
+            const scenario = rawScenario ? normalizeRegionalLayout(rawScenario).document : null;
+            return {
+              ...e,
+              scenario,
+              previewLoading: !rawScenario && Boolean(previews.isPending),
+            };
+          });
+          const totalRevisions = enriched.reduce((sum, e) => sum + (Number(e.revision) || 0), 0);
+          const totalNodes = enriched.reduce((sum, e) => sum + (e.scenario?.graph?.nodes?.length ?? 0), 0);
+          const totalEdges = enriched.reduce((sum, e) => sum + (e.scenario?.graph?.edges?.length ?? 0), 0);
+          const v2Count = enriched.filter((e) => e.scenario?.schemaVersion === 2).length;
+          const loadedPreviews = enriched.filter((e) => e.scenario).length;
+          const firstName = (user?.displayName ?? "").trim().split(/\s+/)[0];
+          const needle = expSearch.trim().toLowerCase();
+          const filtered = enriched
+            .filter((e) => {
+              if (expSchema === "v2" && e.scenario?.schemaVersion !== 2) return false;
+              if (expSchema === "v1" && e.scenario && e.scenario.schemaVersion !== 1) return false;
+              if (!needle) return true;
+              return (
+                String(e.name ?? "").toLowerCase().includes(needle) ||
+                String(e.description ?? "").toLowerCase().includes(needle)
+              );
+            })
+            .sort((a, b) => {
+              if (expSort === "name") return String(a.name).localeCompare(String(b.name));
+              if (expSort === "revision") return (Number(b.revision) || 0) - (Number(a.revision) || 0);
+              return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
+            });
+
+          return (
+            <div className="rl-dash-shell">
+              <div className="rl-dash-head">
+                <div className="rl-dash-title">
+                  <p className="rl-eyebrow">REGION LAB DASHBOARD · PRIVATE WORKSPACE</p>
+                  <h1>Your experiments</h1>
+                  <p className="rl-dash-lede">
+                    {firstName ? `Welcome, ${firstName}. ` : ""}
+                    Saved regional architectures, revision history, and simulation structures belonging to your account.
                   </p>
-                ) : (
-                  list.data.items.map((e: any) => (
-                    <Link
-                      className="rl-list-item"
-                      href={base + "/experiments/" + e.id}
-                      key={e.id}
-                    >
-                      <span>
-                        <b>{e.name}</b>
-                        <small>
-                          Revision {e.revision} ·{" "}
-                          {new Date(e.updatedAt).toLocaleDateString()}
-                        </small>
-                      </span>
-                      <span aria-hidden="true">↗</span>
-                    </Link>
-                  ))
-                )}
-                <div className="rl-actions">
-                  {cursor && (
-                    <button onClick={() => setCursor(null)}>Newest</button>
-                  )}
-                  {list.data?.nextCursor && (
-                    <button onClick={() => setCursor(list.data.nextCursor)}>
-                      Older experiments
-                    </button>
-                  )}
                 </div>
-              </section>
+                <div className="rl-actions rl-dash-actions">
+                  <button
+                    type="button"
+                    onClick={() => setShowProfiles(!showProfiles)}
+                    aria-expanded={showProfiles}
+                  >
+                    Profile catalog
+                  </button>
+                  <button
+                    type="button"
+                    className="rl-primary"
+                    onClick={() => createNameInputRef.current?.focus()}
+                  >
+                    + New experiment
+                  </button>
+                </div>
+              </div>
+
+              <div className="rl-dash-readouts" aria-label="Region Lab workspace summary">
+                <section className="rl-dash-readout">
+                  <span>EXPERIMENTS</span>
+                  <strong>{list.isPending ? "—" : enriched.length}</strong>
+                  <small>Owned by your account</small>
+                </section>
+                <section className="rl-dash-readout">
+                  <span>SAVED REVISIONS</span>
+                  <strong>{list.isPending ? "—" : totalRevisions}</strong>
+                  <small>Immutable version snapshots</small>
+                </section>
+                <section className="rl-dash-readout">
+                  <span>TOPOLOGY SCALE</span>
+                  <strong>
+                    {loadedPreviews > 0 ? `${totalNodes} · ${totalEdges}` : "—"}
+                  </strong>
+                  <small>Components · edges across previews</small>
+                </section>
+                <section className="rl-dash-readout">
+                  <span>V2 POLICY SCENARIOS</span>
+                  <strong>{loadedPreviews > 0 ? v2Count : "—"}</strong>
+                  <small>Pools, breakers, retries &amp; scaling</small>
+                </section>
+              </div>
+
+              {showProfiles && (
+                <section className="rl-panel rl-dash-card">
+                  <div className="rl-dash-section-head">
+                    <div>
+                      <h2>Operator assumptions</h2>
+                      <p className="rl-dash-sub">
+                        These profiles are uncalibrated. Custom profiles record your own assumptions.
+                      </p>
+                    </div>
+                    <button type="button" onClick={() => setShowProfiles(false)}>
+                      Close catalog
+                    </button>
+                  </div>
+                  <JsonTable rows={profiles.data?.items ?? []} />
+                </section>
+              )}
+
+              <div className="rl-dash-layout">
+                <section className="rl-panel rl-dash-card rl-dash-create">
+                  <div className="rl-dash-create-head">
+                    <h2>Create an experiment</h2>
+                    <span className="rl-exp-tag">Starter blueprint</span>
+                  </div>
+                  <div className="rl-dash-starter-preview">
+                    <RegionTopologyPreview
+                      scenario={starterPreview}
+                      title="Starter two-region blueprint"
+                    />
+                  </div>
+                  <label>
+                    Name
+                    <input
+                      ref={createNameInputRef}
+                      maxLength={100}
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                    />
+                  </label>
+                  <label>
+                    Description
+                    <textarea
+                      maxLength={2000}
+                      placeholder="Optional goals, outage assumptions, or traffic notes"
+                      value={description}
+                      onChange={(e) => setDescription(e.target.value)}
+                    />
+                  </label>
+                  <p className="rl-dash-sub">
+                    Starts with two regions (<code>us-east</code>, <code>eu-west</code>) and a shared primary DB. Everything can be edited before the first run.
+                  </p>
+                  <button
+                    className="rl-primary rl-dash-create-btn"
+                    disabled={busy || !name.trim()}
+                    onClick={create}
+                  >
+                    Create private experiment
+                  </button>
+                </section>
+
+                <section className="rl-dash-gallery" aria-label="Recent experiments">
+                  <div className="rl-dash-toolbar">
+                    <div className="rl-dash-toolbar-title">
+                      <h2>Recent experiments</h2>
+                      {!list.isPending && (
+                        <span className="rl-dash-count">
+                          {filtered.length}
+                          {filtered.length !== enriched.length ? ` of ${enriched.length}` : ""}{" "}
+                          {filtered.length === 1 ? "experiment" : "experiments"}
+                        </span>
+                      )}
+                    </div>
+                    <div className="rl-dash-filters">
+                      <input
+                        type="search"
+                        aria-label="Search experiments"
+                        className="rl-dash-search"
+                        placeholder="Filter by name or description…"
+                        value={expSearch}
+                        onChange={(e) => setExpSearch(e.target.value)}
+                      />
+                      <select
+                        aria-label="Sort experiments"
+                        className="rl-dash-sort"
+                        value={expSort}
+                        onChange={(e) => setExpSort(e.target.value as "updated" | "name" | "revision")}
+                      >
+                        <option value="updated">Recently updated</option>
+                        <option value="name">Name (A–Z)</option>
+                        <option value="revision">Highest revision</option>
+                      </select>
+                      <div className="rl-dash-schema-pills" role="group" aria-label="Filter by schema version">
+                        {(["all", "v2", "v1"] as const).map((mode) => (
+                          <button
+                            key={mode}
+                            type="button"
+                            className={`rl-run-view-pill${expSchema === mode ? " rl-run-view-pill-active" : ""}`}
+                            aria-pressed={expSchema === mode}
+                            onClick={() => setExpSchema(mode)}
+                          >
+                            {mode === "all" ? "All" : mode.toUpperCase()}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {list.isPending ? (
+                    <div className="rl-panel rl-dash-card">
+                      <p role="status">Loading experiments…</p>
+                    </div>
+                  ) : !enriched.length ? (
+                    <div className="rl-panel rl-dash-card rl-dash-empty">
+                      <h3>Your first regional experiment starts here</h3>
+                      <p>
+                        No experiments yet. Start with the starter blueprint on the left to launch a two-region architecture.
+                      </p>
+                    </div>
+                  ) : !filtered.length ? (
+                    <div className="rl-panel rl-dash-card rl-dash-empty">
+                      <h3>No matching experiments</h3>
+                      <p>Try clearing your search or schema filter.</p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setExpSearch("");
+                          setExpSchema("all");
+                        }}
+                      >
+                        Clear filters
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="rl-exp-grid">
+                      {filtered.map((e: any) => {
+                        const sc = e.scenario as RegionLabScenario | null;
+                        const nodeCount = sc?.graph?.nodes?.length ?? null;
+                        const edgeCount = sc?.graph?.edges?.length ?? null;
+                        const regions = sc?.regions ?? [];
+                        const isV2 = sc?.schemaVersion === 2;
+                        const rps = sc?.workload?.baselineRps;
+                        return (
+                          <article className="rl-exp-card" key={e.id}>
+                            <Link
+                              className="rl-exp-card-link"
+                              href={base + "/experiments/" + e.id}
+                            >
+                              <div className="rl-exp-preview-wrap">
+                                <RegionTopologyPreview
+                                  scenario={sc}
+                                  title={e.name}
+                                  loading={e.previewLoading}
+                                />
+                              </div>
+                              <div className="rl-exp-card-body">
+                                <div className="rl-exp-card-tags">
+                                  {regions.map((r) => (
+                                    <span key={r} className="rl-exp-region-pill">
+                                      <i className="rl-exp-region-dot" />
+                                      {r}
+                                    </span>
+                                  ))}
+                                  {sc && (
+                                    <span className={`rl-exp-tag${isV2 ? " rl-exp-tag-v2" : ""}`}>
+                                      {isV2 ? "V2 Policies" : "V1"}
+                                    </span>
+                                  )}
+                                  {typeof rps === "number" && (
+                                    <span className="rl-exp-tag">
+                                      {Math.round(rps).toLocaleString("en-US")} rps
+                                    </span>
+                                  )}
+                                </div>
+                                <h3 className="rl-exp-card-title">{e.name}</h3>
+                                {e.description && (
+                                  <p className="rl-exp-card-desc" title={e.description}>
+                                    {e.description}
+                                  </p>
+                                )}
+                                <p className="rl-exp-card-meta">
+                                  {nodeCount !== null && edgeCount !== null
+                                    ? `${nodeCount} components · ${edgeCount} edges · `
+                                    : ""}
+                                  Revision {e.revision} ·{" "}
+                                  {new Date(e.updatedAt).toLocaleDateString()}
+                                </p>
+                              </div>
+                              <div className="rl-exp-card-footer">
+                                <span className="rl-exp-card-engine">
+                                  {e.calibration ?? "uncalibrated"}
+                                </span>
+                                <span className="rl-exp-card-open">
+                                  Open studio <span aria-hidden="true">↗</span>
+                                </span>
+                              </div>
+                            </Link>
+                          </article>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {(cursor || list.data?.nextCursor) && (
+                    <div className="rl-actions rl-dash-pager">
+                      {cursor && (
+                        <button onClick={() => setCursor(null)}>Newest</button>
+                      )}
+                      {list.data?.nextCursor && (
+                        <button onClick={() => setCursor(list.data.nextCursor)}>
+                          Older experiments
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </section>
+              </div>
             </div>
-          </>
-        ) : view === "experiment" ? (
+          );
+        })() : view === "experiment" ? (
           <>
-            <div className="rl-title">
-              <div>
-                <p className="rl-eyebrow">CONFIGURE / RUN / REFINE</p>
+            <div className="rl-studio-header">
+              <div className="rl-studio-title">
                 <h1>{experiment.data?.name ?? "Experiment"}</h1>
-                <p>
+                <p className="rl-studio-meta">
                   Revision {experiment.data?.revision ?? "…"} · schemaVersion{" "}
                   {draft.schemaVersion} · uncalibrated assumptions
                   {dirty ? " · unsaved changes" : " · saved"}
+                  {dirty && (
+                    <span role="status" className="rl-studio-dirty">
+                      {" "}
+                      {pendingDnsEdits ? "Apply or discard DNS edits first. " : ""}
+                      <button
+                        type="button"
+                        className="rl-btn-compact"
+                        disabled={busy}
+                        onClick={requestDiscard}
+                      >
+                        Discard local changes
+                      </button>
+                    </span>
+                  )}
                 </p>
               </div>
               <div className="rl-actions">
@@ -907,18 +1206,113 @@ function RegionLabWorkspace({
               </div>
             </div>
             {revisionConflict&&<section className="rl-panel" role="alert"><h2>A newer saved revision exists</h2><p>Your local draft is intact. Load the latest saved revision before deciding which changes to keep.</p><div className="rl-actions"><button disabled={busy} onClick={()=>void reloadLatest(true)}>Load latest, keep local edits</button><button disabled={busy} onClick={requestDiscard}>Discard local changes and load latest</button></div></section>}
-            {dirty&&<p role="status">Unsaved changes. {pendingDnsEdits?"Apply or discard DNS edits first. ":""}<button disabled={busy} onClick={requestDiscard}>Discard local changes</button></p>}
             {experiment.isPending ? (
               <p role="status">Loading configuration…</p>
             ) : (
               experiment.data && (
                 <>
-                  <RegionalCanvas
-                    state={editorState}
-                    dispatch={dispatch}
-                    onRequestDeleteNode={(nodeId) => setPendingDeleteNodeId(nodeId)}
-                  />
-                  <div className="rl-editor">
+                  {(() => {
+                    const policyCount =
+                      (draft.extensions?.autoscaleControllers?.length ?? 0) +
+                      (draft.extensions?.retryBudgets?.length ?? 0) +
+                      (draft.extensions?.dnsFailover?.enabled ? 1 : 0);
+                    const runCount = history.data?.items?.length ?? 0;
+                    const tabs: ReadonlyArray<{
+                      id: "canvas" | "workload" | "policies" | "runs" | "json";
+                      label: string;
+                      badge?: string;
+                      warn?: boolean;
+                    }> = [
+                      { id: "canvas", label: "Edit" },
+                      { id: "workload", label: "Workload & Outage", badge: draft.outage ? "Outage" : undefined },
+                      {
+                        id: "policies",
+                        label: "Policies (V2)",
+                        badge: pendingDnsEdits ? "Unapplied" : policyCount > 0 ? String(policyCount) : undefined,
+                        warn: Boolean(pendingDnsEdits),
+                      },
+                      { id: "runs", label: "Runs", badge: runCount > 0 ? String(runCount) : undefined },
+                      {
+                        id: "json",
+                        label: "Scenario JSON",
+                        badge: editorState.jsonBuffer.dirty ? "Unapplied" : undefined,
+                        warn: editorState.jsonBuffer.dirty,
+                      },
+                    ];
+                    return (
+                      <div
+                        className="rl-studio-tabs"
+                        role="tablist"
+                        aria-label="Experiment workspace sections"
+                        onKeyDown={(e) => {
+                          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+                          e.preventDefault();
+                          const idx = tabs.findIndex((t) => t.id === studioTab);
+                          const next = tabs[(idx + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+                          setStudioTab(next.id);
+                          document.getElementById(`rl-tab-${next.id}`)?.focus();
+                        }}
+                      >
+                        {tabs.map((t) => (
+                          <button
+                            key={t.id}
+                            id={`rl-tab-${t.id}`}
+                            type="button"
+                            role="tab"
+                            aria-selected={studioTab === t.id}
+                            aria-controls={`rl-tabpanel-${t.id}`}
+                            tabIndex={studioTab === t.id ? 0 : -1}
+                            className={`rl-studio-tab${studioTab === t.id ? " rl-studio-tab-active" : ""}`}
+                            onClick={() => setStudioTab(t.id)}
+                          >
+                            <span>{t.label}</span>
+                            {t.badge && (
+                              <span className={`rl-tab-badge${t.warn ? " rl-tab-badge-warn" : ""}`}>
+                                {t.badge}
+                              </span>
+                            )}
+                          </button>
+                        ))}
+                      </div>
+                    );
+                  })()}
+
+                  <div
+                    id="rl-tabpanel-canvas"
+                    className="rl-tabpanel-canvas"
+                    role="tabpanel"
+                    aria-labelledby="rl-tab-canvas"
+                    hidden={studioTab !== "canvas"}
+                  >
+                    <RegionalCanvas
+                      state={editorState}
+                      dispatch={dispatch}
+                      onRequestDeleteNode={(nodeId) => setPendingDeleteNodeId(nodeId)}
+                      isLoadActive={busy}
+                      onBaselineRpsChange={(rps) => update((s) => (s.workload.baselineRps = rps))}
+                      inspector={
+                        <details className="rl-inspector-fold" open>
+                          <summary>Component and connection properties</summary>
+                          <div className="rl-properties-scroll">
+                            <RegionPropertiesPanel
+                              state={editorState}
+                              dispatch={dispatch}
+                              pendingDeleteNodeId={pendingDeleteNodeId}
+                              onPendingDeleteNodeIdChange={setPendingDeleteNodeId}
+                            />
+                          </div>
+                        </details>
+                      }
+                    />
+                  </div>
+
+                  <div
+                    id="rl-tabpanel-workload"
+                    role="tabpanel"
+                    aria-labelledby="rl-tab-workload"
+                    hidden={studioTab !== "workload"}
+                    className="rl-studio-grid"
+                  >
                     <section className="rl-panel">
                       <h2>Workload & targets</h2>
                       <label>
@@ -1010,15 +1404,6 @@ function RegionLabWorkspace({
                         shares, never duplicated for each origin.
                       </p>
                     </section>
-                    <details className="rl-inspector-fold" open><summary>Component and connection properties</summary><div className="rl-properties-scroll">
-                    <RegionPropertiesPanel
-                      state={editorState}
-                      dispatch={dispatch}
-                      pendingDeleteNodeId={pendingDeleteNodeId}
-                      onPendingDeleteNodeIdChange={setPendingDeleteNodeId}
-                    />
-                    </div></details>
-                  </div>
                   <section className="rl-panel">
                     <h2>Outage plan</h2>
                     <label className="rl-check">
@@ -1190,6 +1575,15 @@ function RegionLabWorkspace({
                       ))}
                     </details>
                   </section>
+                  </div>
+
+                  <div
+                    id="rl-tabpanel-policies"
+                    role="tabpanel"
+                    aria-labelledby="rl-tab-policies"
+                    hidden={studioTab !== "policies"}
+                    className="rl-studio-stack"
+                  >
                   <AutoscalingControls scenario={editorState.document} onCommand={dispatch} />
                   <DnsControls key={owner+":"+id+":"+formEpoch+":"+JSON.stringify(editorState.document.schemaVersion===2?editorState.document.extensions?.dnsFailover??null:null)} scenario={editorState.document} onCommand={dispatch} onPendingEdit={setPendingDnsEdits}/>
                   <section className="rl-panel" aria-label="Shared retry budgets">
@@ -1457,8 +1851,16 @@ function RegionLabWorkspace({
                       </div>
                     )}
                   </section>
+                  </div>
+
+                  <div
+                    id="rl-tabpanel-json"
+                    role="tabpanel"
+                    aria-labelledby="rl-tab-json"
+                    hidden={studioTab !== "json"}
+                  >
                   <section className="rl-panel">
-                    <details>
+                    <details open>
                       <summary>
                         Complete scenario · routing, network, profiles and
                         outages
@@ -1560,7 +1962,7 @@ function RegionLabWorkspace({
                               if (editorState.jsonBuffer.dirty) {
                                 dispatch({ type: "APPLY_JSON_BUFFER" });
                               }
-                              setError(
+                              setNotice(
                                 "Scenario is valid within current admission limits. Save before running.",
                               );
                             })
@@ -1593,6 +1995,14 @@ function RegionLabWorkspace({
                       </div>
                     </details>
                   </section>
+                  </div>
+
+                  <div
+                    id="rl-tabpanel-runs"
+                    role="tabpanel"
+                    aria-labelledby="rl-tab-runs"
+                    hidden={studioTab !== "runs"}
+                  >
                   <section className="rl-panel">
                     <h2>Recorded runs</h2>
                     {history.data?.items.length ? (
@@ -1676,25 +2086,37 @@ function RegionLabWorkspace({
                       Delete experiment
                     </button>
                   </section>
+                  </div>
                 </>
               )
             )}
           </>
         ) : (
-          <>
-            <div className="rl-title">
-              <div>
-                <p className="rl-eyebrow">RECORDED EVIDENCE</p>
-                <h1>Run inspection</h1>
-                <code className="rl-hash">{id}</code>
-                <p>
-                  {run.data?.status ?? "Loading status…"}
-                  {!visible ? " · polling paused while hidden" : ""}
-                </p>
+          <div className="rl-run-shell">
+            <div className="rl-run-topbar">
+              <div className="rl-run-heading">
+                <div className="rl-run-eyebrow-row">
+                  <span className="rl-eyebrow">RECORDED EVIDENCE</span>
+                  <span
+                    className={`rl-run-status rl-run-status-${run.data?.status ?? "loading"}`}
+                  >
+                    {run.data?.status ?? "Loading status…"}
+                  </span>
+                  {!visible && (
+                    <span className="rl-run-paused">polling paused while hidden</span>
+                  )}
+                </div>
+                <div className="rl-run-title-row">
+                  <h1>Run inspection</h1>
+                  <code className="rl-hash rl-run-id">{id}</code>
+                </div>
               </div>
-              <div className="rl-actions">
+              <div className="rl-actions rl-run-actions">
                 {run.data?.experimentId && (
-                  <Link href={base + "/experiments/" + run.data.experimentId}>
+                  <Link
+                    className="rl-run-back"
+                    href={base + "/experiments/" + run.data.experimentId}
+                  >
                     Back to experiment
                   </Link>
                 )}
@@ -1740,7 +2162,7 @@ function RegionLabWorkspace({
               <p>This result expired. No computation was repeated.</p>
             )}
             {run.data && !terminal(run.data.status) && (
-              <section className="rl-panel">
+              <section className="rl-panel rl-run-card">
                 <p role="status">
                   {run.data.status === "queued"
                     ? "Waiting for an execution slot…"
@@ -1749,428 +2171,524 @@ function RegionLabWorkspace({
                 <p>No partial metrics are shown as a completed result.</p>
               </section>
             )}
-            {run.data?.status === "completed" && (
-              <>
-                {result.isFetching && (
-                  <p role="status">Loading recorded results…</p>
-                )}
-                <section className="rl-panel rl-controls">
-                  <label>
-                    Scenario
-                    <select
-                      aria-label="Scenario"
-                      value={side}
-                      onChange={(e) => {
-                        setSide(e.target.value);
-                        setResultCursor(null);
-                      }}
-                    >
-                      {(run.data.availableSides ?? ["baseline"]).map(
-                        (s: string) => (
-                          <option key={s} value={s}>
-                            {s}
-                          </option>
-                        ),
-                      )}
-                    </select>
-                  </label>
-                  <label>
-                    Repetition
-                    <select
-                      aria-label="Repetition"
-                      value={repetition}
-                      onChange={(e) => {
-                        setRepetition(Number(e.target.value));
-                        setResultCursor(null);
-                      }}
-                    >
-                      {Array.from(
-                        { length: run.data.repetitions ?? 1 },
-                        (_, i) => (
-                          <option key={i} value={i}>
-                            Repetition {i}
-                          </option>
-                        ),
-                      )}
-                    </select>
-                  </label>
-                  <label>
-                    Recorded view
-                    <select
-                      aria-label="Recorded view"
-                      value={resultView}
-                      onChange={(e) => {
-                        setResultView(e.target.value);
-                        setResultCursor(null);
-                      }}
-                    >
-                      {(result.data?.wireVersion === "region-lab-result-v3" ||
-                      (result.data?.extensions?.connectionPools?.length ?? 0) > 0 ||
-                      (result.data?.extensions?.circuitBreakers?.length ?? 0) > 0 ||
-                      (result.data?.extensions?.retryBudgets?.length ?? 0) > 0
-                        ? [
-                            "regions",
-                            "components",
-                            "timeline",
-                            "operations",
-                            "pools",
-                            "breakers",
-                            "retries",
-                            "autoscaling",
-                            "dns",
-                          ]
-                        : ["regions", "components", "timeline", "operations"]
-                      ).map(
-                        (v) => (
-                          <option value={v} key={v}>
-                            {v}
-                          </option>
-                        ),
-                      )}
-                    </select>
-                  </label>
-                </section>
-                {result.data && (
-                  <>
-                    {result.data.isCurrentRevision===false&&<div className="rl-notice rl-state-banner rl-state-stale" role="status"><span className="rl-state-tag">STALE REVISION</span> Earlier revision: this run describes revision {result.data.experimentRevision}; the experiment is now revision {result.data.currentRevision}. Run the saved current revision to assess changes.</div>}
-                    <div className="rl-metrics">
-                      {(() => {
-                        const badge = formatVerdictBadge(result.data.summary.verdict);
-                        return (
-                          <section key="Verdict" aria-label={badge.ariaLabel}>
-                            <span>Verdict</span>
-                            <strong>
-                              <span className={`rl-verdict-badge rl-verdict-${badge.tone}`}>
-                                {badge.symbol}
-                              </span>{" "}
-                              <small className="rl-verdict-detail">{badge.label}</small>
-                            </strong>
-                          </section>
-                        );
-                      })()}
-                      {[
-                        [
-                          "p95 latency",
-                          result.data.summary.latency.p95Ms === null
-                            ? "Insufficient samples"
-                            : number(result.data.summary.latency.p95Ms) + " ms",
-                        ],
-                        [
-                          "Error rate",
-                          result.data.summary.errorRateRatio === null
-                            ? "No requests"
-                            : number(result.data.summary.errorRateRatio * 100) +
-                              "%",
-                        ],
-                        [
-                          "Successful / offered",
-                          number(result.data.summary.successfulRequests, 0) +
-                            " / " +
-                            number(result.data.summary.offeredRequests, 0),
-                        ],
-                      ].map(([label, value]) => (
-                        <section key={label}>
-                          <span>{label}</span>
-                          <strong>{value}</strong>
-                        </section>
+            {run.data?.status === "completed" && (() => {
+              const availableViews =
+                result.data?.wireVersion === "region-lab-result-v3" ||
+                (result.data?.extensions?.connectionPools?.length ?? 0) > 0 ||
+                (result.data?.extensions?.circuitBreakers?.length ?? 0) > 0 ||
+                (result.data?.extensions?.retryBudgets?.length ?? 0) > 0
+                  ? [
+                      "regions",
+                      "components",
+                      "timeline",
+                      "operations",
+                      "pools",
+                      "breakers",
+                      "retries",
+                      "autoscaling",
+                      "dns",
+                    ]
+                  : ["regions", "components", "timeline", "operations"];
+
+              return (
+                <>
+                  {result.isFetching && (
+                    <p className="rl-run-fetching" role="status">
+                      Loading recorded results…
+                    </p>
+                  )}
+                  <section className="rl-run-controls rl-controls" aria-label="Recorded run filters">
+                    <div className="rl-run-selects">
+                      <label>
+                        Scenario
+                        <select
+                          aria-label="Scenario"
+                          value={side}
+                          onChange={(e) => {
+                            setSide(e.target.value);
+                            setResultCursor(null);
+                          }}
+                        >
+                          {(run.data.availableSides ?? ["baseline"]).map(
+                            (s: string) => (
+                              <option key={s} value={s}>
+                                {s}
+                              </option>
+                            ),
+                          )}
+                        </select>
+                      </label>
+                      <label>
+                        Repetition
+                        <select
+                          aria-label="Repetition"
+                          value={repetition}
+                          onChange={(e) => {
+                            setRepetition(Number(e.target.value));
+                            setResultCursor(null);
+                          }}
+                        >
+                          {Array.from(
+                            { length: run.data.repetitions ?? 1 },
+                            (_, i) => (
+                              <option key={i} value={i}>
+                                Repetition {i}
+                              </option>
+                            ),
+                          )}
+                        </select>
+                      </label>
+                      <label>
+                        Recorded view
+                        <select
+                          aria-label="Recorded view"
+                          value={resultView}
+                          onChange={(e) => {
+                            setResultView(e.target.value);
+                            setResultCursor(null);
+                          }}
+                        >
+                          {availableViews.map((v) => (
+                            <option value={v} key={v}>
+                              {v}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    </div>
+                    <div className="rl-run-view-pills" role="group" aria-label="Quick view switcher">
+                      {availableViews.map((v) => (
+                        <button
+                          key={v}
+                          type="button"
+                          className={`rl-run-view-pill${resultView === v ? " rl-run-view-pill-active" : ""}`}
+                          aria-pressed={resultView === v}
+                          onClick={() => {
+                            setResultView(v);
+                            setResultCursor(null);
+                          }}
+                        >
+                          {v}
+                        </button>
                       ))}
                     </div>
-                    {topologyLinkage && (
-                      <section className="rl-panel rl-linkage" aria-label="Topology and result linkage">
-                        <div className="rl-linkage-header">
-                          <div>
-                            <h2>Topology &amp; result linkage</h2>
-                            <p className="rl-caption">{topologyLinkage.derivedNotice}</p>
-                          </div>
-                          <div className="rl-linkage-legend">
-                            <span className="rl-pill rl-provenance-recorded">Recorded telemetry</span>
-                            <span className="rl-pill rl-provenance-derived">Derived indicator</span>
-                          </div>
+                  </section>
+
+                  {result.data && (
+                    <>
+                      {result.data.isCurrentRevision === false && (
+                        <div className="rl-notice rl-state-banner rl-state-stale" role="status">
+                          <span className="rl-state-tag">STALE REVISION</span> Earlier revision: this run describes revision {result.data.experimentRevision}; the experiment is now revision {result.data.currentRevision}. Run the saved current revision to assess changes.
                         </div>
-                        {topologyLinkage.derivedBottleneck && (
-                          <div className="rl-linkage-bottleneck" role="status">
-                            <div>
-                              <span className="rl-pill rl-provenance-derived">Derived bottleneck</span>{" "}
-                              <strong>{topologyLinkage.derivedBottleneck.label}</strong> (
-                              {topologyLinkage.derivedBottleneck.type} in {topologyLinkage.derivedBottleneck.region}) —{" "}
-                              {topologyLinkage.derivedBottleneck.basis}
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() => setSelectedLinkedNodeId(topologyLinkage.derivedBottleneck!.nodeId)}
-                            >
-                              Focus bottleneck
-                            </button>
-                          </div>
-                        )}
-                        <div className="rl-linkage-picker" role="list" aria-label="Topology components">
-                          {topologyLinkage.nodes.map((n) => (
-                            <button
-                              key={n.nodeId}
-                              type="button"
-                              aria-pressed={selectedLinkedNodeId === n.nodeId}
-                              className={`rl-linkage-chip${selectedLinkedNodeId === n.nodeId ? " rl-linkage-chip-active" : ""}${n.isDerivedBottleneck ? " rl-linkage-chip-bottleneck" : ""}`}
-                              onClick={() => setSelectedLinkedNodeId(n.nodeId)}
-                            >
-                              {n.label} ({n.region})
-                              {n.isDerivedBottleneck ? " · Bottleneck (derived)" : ""}
-                            </button>
-                          ))}
-                        </div>
-                        {selectedLinkedNodeId && topologyLinkage.nodeById[selectedLinkedNodeId] && (() => {
-                          const linked = topologyLinkage.nodeById[selectedLinkedNodeId];
-                          const regRec = topologyLinkage.regionById[linked.region];
+                      )}
+
+                      <div className="rl-metrics rl-run-metrics">
+                        {(() => {
+                          const badge = formatVerdictBadge(result.data.summary.verdict);
                           return (
-                            <div className="rl-linkage-detail" aria-live="polite">
-                              <h3>
-                                {linked.label} <small>({linked.type} · {linked.region} · {linked.incomingEdgeCount} in / {linked.outgoingEdgeCount} out)</small>
-                              </h3>
-                              <div className="rl-linkage-grid">
-                                <div>
-                                  <span className="rl-pill rl-provenance-recorded">Recorded telemetry</span>
-                                  {linked.recorded ? (
-                                    <ul>
-                                      <li>Utilization: {linked.recorded.utilizationRatio === null ? "n/a" : `${number(linked.recorded.utilizationRatio * 100)}%`}</li>
-                                      <li>Error rate: {linked.recorded.errorRateRatio === null ? "n/a" : `${number(linked.recorded.errorRateRatio * 100)}%`}</li>
-                                      <li>p95 latency: {linked.recorded.p95Ms === null ? "n/a" : `${number(linked.recorded.p95Ms)} ms`}</li>
-                                      <li>Queue wait: {linked.recorded.queueWaitMs === null ? "n/a" : `${number(linked.recorded.queueWaitMs)} ms`}</li>
-                                      <li>Requests: {linked.recorded.requests === null ? "n/a" : number(linked.recorded.requests, 0)}</li>
-                                    </ul>
-                                  ) : (
-                                    <p className="rl-caption">No per-component recorded row for this node in the active view.</p>
-                                  )}
-                                  {regRec && (
-                                    <p className="rl-caption">
-                                      Region {regRec.region} recorded verdict: <strong>{regRec.verdict.toUpperCase()}</strong>
-                                      {regRec.p95Ms !== null ? ` · p95 ${number(regRec.p95Ms)} ms` : ""}
-                                    </p>
-                                  )}
-                                </div>
-                                <div>
-                                  <span className="rl-pill rl-provenance-derived">Derived indicator &amp; attached V2 policies</span>
-                                  <ul>
-                                    <li>Bottleneck status: {linked.isDerivedBottleneck ? "Highest derived stress score" : "Not top derived bottleneck"}</li>
-                                    <li>Derived basis: {linked.derivedStressReason ?? "No recorded stress metrics"}</li>
-                                    <li>Linked pools: {linked.attachedExtensions.pools.length} · breakers: {linked.attachedExtensions.breakers.length} · autoscalers: {linked.attachedExtensions.autoscalers.length} · retry budgets: {linked.attachedExtensions.retryBudgets.length}</li>
-                                    {linked.attachedExtensions.dnsRelevant && <li>DNS resolver failover telemetry applies to this node&apos;s path.</li>}
-                                  </ul>
-                                </div>
-                              </div>
-                            </div>
+                            <section
+                              key="Verdict"
+                              className={`rl-metric-verdict rl-metric-verdict-${badge.tone}`}
+                              aria-label={badge.ariaLabel}
+                            >
+                              <span>Verdict</span>
+                              <strong>
+                                <span className={`rl-verdict-badge rl-verdict-${badge.tone}`}>
+                                  {badge.symbol}
+                                </span>
+                                <small className="rl-verdict-detail">{badge.label}</small>
+                              </strong>
+                            </section>
                           );
                         })()}
-                      </section>
-                    )}
-                    <section className="rl-panel">
-                      <p className="rl-caption">
-                        Uncalibrated · repetition {repetition} · seed{" "}
-                        {result.data.seed} · {result.data.wireVersion} ·
-                        recorded revision {result.data.experimentRevision}
-                      </p>
-                      <p className="rl-hash">Input {result.data.inputHash}</p>
-                      <p>
-                        Targets: p95 ≤ {result.data.targets.p95Ms} ms · errors ≤{" "}
-                        {number(result.data.targets.errorBudgetRatio * 100)}%.
-                        Regional overrides appear in their rows.
-                      </p>
-                      <p>{result.data.timelineAccounting}</p>
-                      <JsonTable
-                        rows={resultRows(resultView, result.data.items)}
-                      />
-                      <div className="rl-actions">
-                        {resultCursor && (
-                          <button onClick={() => setResultCursor(null)}>
-                            First page
-                          </button>
-                        )}
-                        {result.data.nextCursor && (
-                          <button
-                            onClick={() =>
-                              setResultCursor(result.data.nextCursor)
-                            }
-                          >
-                            Next page
-                          </button>
-                        )}
+                        {[
+                          [
+                            "p95 latency",
+                            result.data.summary.latency.p95Ms === null
+                              ? "Insufficient samples"
+                              : number(result.data.summary.latency.p95Ms) + " ms",
+                            `Target ≤ ${result.data.targets.p95Ms} ms`,
+                          ],
+                          [
+                            "Error rate",
+                            result.data.summary.errorRateRatio === null
+                              ? "No requests"
+                              : number(result.data.summary.errorRateRatio * 100) + "%",
+                            `Budget ≤ ${number(result.data.targets.errorBudgetRatio * 100)}%`,
+                          ],
+                          [
+                            "Successful / offered",
+                            number(result.data.summary.successfulRequests, 0) +
+                              " / " +
+                              number(result.data.summary.offeredRequests, 0),
+                            `Repetition ${repetition} · seed ${result.data.seed}`,
+                          ],
+                        ].map(([label, value, sub]) => (
+                          <section key={label} className="rl-metric-kpi">
+                            <span>{label}</span>
+                            <strong>{value}</strong>
+                            <small className="rl-metric-sub">{sub}</small>
+                          </section>
+                        ))}
                       </div>
-                      <details>
-                        <summary>
-                          Distribution, provenance and limitations
-                        </summary>
-                        <p>
-                          {result.data.distributionStatus}. p95 requires 1,000
-                          successful requests; p99 requires 10,000.
-                        </p>
-                        <p>
-                          {result.data.distribution
-                            ? `${result.data.distribution.count} captured observations · HDR v2, 3 significant digits, microsecond ticks`
-                            : "No captured distribution is available for this recorded run."}
-                        </p>
-                        <pre>
-                          {JSON.stringify(
-                            {
-                              provenance: result.data.provenance,
-                              warnings: result.data.warnings,
-                              limitations: result.data.limitations,
-                            },
-                            null,
-                            2,
-                          )}
-                        </pre>
-                      </details>
-                    </section>
-                    <section className="rl-panel">
-                      <h2>Recorded latency distribution</h2>
-                      {result.data.distributionPlot?.length ? (
-                        <figure>
-                          <div
-                            className="rl-histogram"
-                            role="img"
-                            aria-label="Counts of successful requests by recorded latency bucket"
-                          >
-                            {result.data.distributionPlot.map(
-                              (b: any, i: number) => (
-                                <div
-                                  key={i}
-                                  style={{
-                                    height: `${b.count ? Math.max(0.5, (100 * b.count) / Math.max(...result.data.distributionPlot.map((x: any) => x.count))) : 0}%`,
-                                  }}
-                                  title={`${number(b.fromMs)}–${number(b.toMs)} ms: ${b.count} requests`}
-                                />
-                              ),
+
+                      <div className="rl-run-workspace">
+                        <div className="rl-run-main">
+                          <section className="rl-panel rl-run-card">
+                            <div className="rl-run-card-head">
+                              <div>
+                                <h2>Recorded telemetry · {resultView}</h2>
+                                <p className="rl-caption rl-run-meta-line">
+                                  Uncalibrated · repetition {repetition} · seed{" "}
+                                  {result.data.seed} · {result.data.wireVersion} ·
+                                  recorded revision {result.data.experimentRevision}
+                                </p>
+                              </div>
+                              <p className="rl-run-targets-pill">
+                                Targets: p95 ≤ {result.data.targets.p95Ms} ms · errors ≤{" "}
+                                {number(result.data.targets.errorBudgetRatio * 100)}%
+                              </p>
+                            </div>
+                            <JsonTable
+                              rows={resultRows(resultView, result.data.items)}
+                            />
+                            {(resultCursor || result.data.nextCursor) && (
+                              <div className="rl-actions rl-run-pager">
+                                {resultCursor && (
+                                  <button onClick={() => setResultCursor(null)}>
+                                    First page
+                                  </button>
+                                )}
+                                {result.data.nextCursor && (
+                                  <button
+                                    onClick={() =>
+                                      setResultCursor(result.data.nextCursor)
+                                    }
+                                  >
+                                    Next page
+                                  </button>
+                                )}
+                              </div>
                             )}
+                            <p className="rl-run-accounting">{result.data.timelineAccounting}</p>
+                            <details className="rl-run-details">
+                              <summary>
+                                Distribution, provenance and limitations
+                              </summary>
+                              <p className="rl-hash">Input {result.data.inputHash}</p>
+                              <p>
+                                Regional overrides appear in their rows.{" "}
+                                {result.data.distributionStatus}. p95 requires 1,000
+                                successful requests; p99 requires 10,000.
+                              </p>
+                              <p>
+                                {result.data.distribution
+                                  ? `${result.data.distribution.count} captured observations · HDR v2, 3 significant digits, microsecond ticks`
+                                  : "No captured distribution is available for this recorded run."}
+                              </p>
+                              <pre>
+                                {JSON.stringify(
+                                  {
+                                    provenance: result.data.provenance,
+                                    warnings: result.data.warnings,
+                                    limitations: result.data.limitations,
+                                  },
+                                  null,
+                                  2,
+                                )}
+                              </pre>
+                            </details>
+                          </section>
+
+                          <section className="rl-panel rl-run-card">
+                            <div className="rl-run-card-head">
+                              <h2>Recorded latency distribution</h2>
+                              {result.data.distribution && (
+                                <span className="rl-run-meta-badge">
+                                  {number(result.data.distribution.count, 0)} observations
+                                </span>
+                              )}
+                            </div>
+                            {result.data.distributionPlot?.length ? (
+                              <figure>
+                                <div
+                                  className="rl-histogram rl-run-histogram"
+                                  role="img"
+                                  aria-label="Counts of successful requests by recorded latency bucket"
+                                >
+                                  {result.data.distributionPlot.map(
+                                    (b: any, i: number) => (
+                                      <div
+                                        key={i}
+                                        style={{
+                                          height: `${b.count ? Math.max(2, (100 * b.count) / Math.max(...result.data.distributionPlot.map((x: any) => x.count))) : 0}%`,
+                                        }}
+                                        title={`${number(b.fromMs)}–${number(b.toMs)} ms: ${b.count} requests`}
+                                      />
+                                    ),
+                                  )}
+                                </div>
+                                <figcaption>
+                                  {result.data.distribution.count} observations ·
+                                  bucket ranges from 0 to{" "}
+                                  {number(result.data.distributionPlot.at(-1).toMs)}{" "}
+                                  ms. Hover bars for counts; JSON contains the full
+                                  HDR distribution.
+                                </figcaption>
+                              </figure>
+                            ) : (
+                              <p>No captured distribution for this run.</p>
+                            )}
+                          </section>
+
+                          {(result.data.extensions?.connectionPools?.length ?? 0) > 0 && (
+                            <section className="rl-panel rl-run-card" aria-label="Connection pool telemetry">
+                              <h2>Connection pools (M3a · uncalibrated model)</h2>
+                              <p className="rl-caption">
+                                Modeled connection acquisition waits, connection setup counts, active lease occupancy,
+                                acquire timeouts, queue rejections, idle evictions, and post-drain state. Uncalibrated
+                                assumption model — not physical hardware measurement.
+                              </p>
+                              <JsonTable rows={formatPoolRows(result.data.extensions.connectionPools)} />
+                            </section>
+                          )}
+                          {(result.data.extensions?.circuitBreakers?.length ?? 0) > 0 && (
+                            <section className="rl-panel rl-run-card" aria-label="Circuit breaker telemetry">
+                              <h2>Circuit breakers (M3b · uncalibrated model)</h2>
+                              <p className="rl-caption">
+                                Modeled rolling-window failure tripping, open-state short-circuiting, half-open probe
+                                outcomes, stale-epoch completions, and measurement-window transition timelines (UD-05).
+                                Uncalibrated assumption model — not production calibration.
+                              </p>
+                              <JsonTable rows={formatBreakerRows(result.data.extensions.circuitBreakers)} />
+                            </section>
+                          )}
+                          {result.data.extensions?.dnsFailover && (
+                            <section className="rl-panel rl-run-card">
+                              <h3>Recorded DNS resolver results</h3>
+                              <JsonTable rows={result.data.extensions.dnsFailover.perCohort} />
+                              <details className="rl-run-details">
+                                <summary>DNS counters and bounded timeline</summary>
+                                <pre>{JSON.stringify(result.data.extensions.dnsFailover, null, 2)}</pre>
+                              </details>
+                            </section>
+                          )}
+                          {(result.data.extensions?.autoscaleControllers?.length ?? 0) > 0 && (
+                            <section className="rl-panel rl-run-card" aria-label="Recorded autoscaling results">
+                              <h3>Recorded autoscaling · busy-slot model</h3>
+                              <JsonTable
+                                rows={result.data.extensions.autoscaleControllers.map((a: any) => ({
+                                  controller: a.controllerId,
+                                  target: a.targetNodeId,
+                                  evaluations: a.evaluations,
+                                  scaleUp: a.scaleUpDecisions,
+                                  scaleDown: a.scaleDownDecisions,
+                                  started: a.replicasStarted,
+                                  ready: a.endReplicas.ready,
+                                  starting: a.endReplicas.starting,
+                                  draining: a.endReplicas.draining,
+                                  forced: a.replicasForceTerminated,
+                                  aborted: a.callsAbortedOnForceDrain,
+                                }))}
+                              />
+                              <details className="rl-run-details">
+                                <summary>Replica lifecycle timeline and counters</summary>
+                                <pre>{JSON.stringify(result.data.extensions.autoscaleControllers, null, 2)}</pre>
+                              </details>
+                            </section>
+                          )}
+                          {(result.data.extensions?.retryBudgets?.length ?? 0) > 0 && (
+                            <section className="rl-panel rl-run-card" aria-label="Retry budget telemetry">
+                              <h2>Shared retry budgets (M3c · uncalibrated model)</h2>
+                              <p className="rl-caption">
+                                Modeled token-bucket retry budgets, budget/deadline/policy suppression counts, amplification
+                                ratios, and measurement-window token bounds (UD-05: warmup carries state, counters and token
+                                bounds cover [warmupMs, end) only). Uncalibrated assumption model — not production
+                                calibration.
+                              </p>
+                              <JsonTable rows={formatRetryBudgetRows(result.data.extensions.retryBudgets)} />
+                            </section>
+                          )}
+
+                          <div className="rl-run-subgrid">
+                            <section className="rl-panel rl-run-card">
+                              <h2>Recorded network activity</h2>
+                              <p className="rl-run-subnote">
+                                {number(result.data.reroutedRoots, 0)} original requests
+                                used a route different from their baseline entry.
+                              </p>
+                              <JsonTable rows={result.data.links} />
+                            </section>
+                            <section className="rl-panel rl-run-card">
+                              <h2>Outage phases</h2>
+                              <JsonTable rows={result.data.phases} />
+                            </section>
                           </div>
-                          <figcaption>
-                            {result.data.distribution.count} observations ·
-                            bucket ranges from 0 to{" "}
-                            {number(result.data.distributionPlot.at(-1).toMs)}{" "}
-                            ms. Hover bars for counts; JSON contains the full
-                            HDR distribution.
-                          </figcaption>
-                        </figure>
-                      ) : (
-                        <p>No captured distribution for this run.</p>
-                      )}
-                    </section>
-                    {(result.data.extensions?.connectionPools?.length ?? 0) > 0 && (
-                      <section className="rl-panel" aria-label="Connection pool telemetry">
-                        <h2>Connection pools (M3a · uncalibrated model)</h2>
-                        <p className="rl-caption">
-                          Modeled connection acquisition waits, connection setup counts, active lease occupancy,
-                          acquire timeouts, queue rejections, idle evictions, and post-drain state. Uncalibrated
-                          assumption model — not physical hardware measurement.
-                        </p>
-                        <JsonTable rows={formatPoolRows(result.data.extensions.connectionPools)} />
-                      </section>
-                    )}
-                    {(result.data.extensions?.circuitBreakers?.length ?? 0) > 0 && (
-                      <section className="rl-panel" aria-label="Circuit breaker telemetry">
-                        <h2>Circuit breakers (M3b · uncalibrated model)</h2>
-                        <p className="rl-caption">
-                          Modeled rolling-window failure tripping, open-state short-circuiting, half-open probe
-                          outcomes, stale-epoch completions, and measurement-window transition timelines (UD-05).
-                          Uncalibrated assumption model — not production calibration.
-                        </p>
-                        <JsonTable rows={formatBreakerRows(result.data.extensions.circuitBreakers)} />
-                      </section>
-                    )}
-                    {result.data.extensions?.dnsFailover && <section className="rl-panel"><h3>Recorded DNS resolver results</h3><JsonTable rows={result.data.extensions.dnsFailover.perCohort}/><details><summary>DNS counters and bounded timeline</summary><pre>{JSON.stringify(result.data.extensions.dnsFailover,null,2)}</pre></details></section>}
-                    {(result.data.extensions?.autoscaleControllers?.length ?? 0) > 0 && <section className="rl-panel" aria-label="Recorded autoscaling results"><h3>Recorded autoscaling · busy-slot model</h3><JsonTable rows={result.data.extensions.autoscaleControllers.map((a:any)=>({controller:a.controllerId,target:a.targetNodeId,evaluations:a.evaluations,scaleUp:a.scaleUpDecisions,scaleDown:a.scaleDownDecisions,started:a.replicasStarted,ready:a.endReplicas.ready,starting:a.endReplicas.starting,draining:a.endReplicas.draining,forced:a.replicasForceTerminated,aborted:a.callsAbortedOnForceDrain}))}/><details><summary>Replica lifecycle timeline and counters</summary><pre>{JSON.stringify(result.data.extensions.autoscaleControllers,null,2)}</pre></details></section>}
-                    {(result.data.extensions?.retryBudgets?.length ?? 0) > 0 && (
-                      <section className="rl-panel" aria-label="Retry budget telemetry">
-                        <h2>Shared retry budgets (M3c · uncalibrated model)</h2>
-                        <p className="rl-caption">
-                          Modeled token-bucket retry budgets, budget/deadline/policy suppression counts, amplification
-                          ratios, and measurement-window token bounds (UD-05: warmup carries state, counters and token
-                          bounds cover [warmupMs, end) only). Uncalibrated assumption model — not production
-                          calibration.
-                        </p>
-                        <JsonTable rows={formatRetryBudgetRows(result.data.extensions.retryBudgets)} />
-                      </section>
-                    )}
-                    <section className="rl-panel">
-                      <h2>Recorded network activity</h2>
-                      <p>
-                        {number(result.data.reroutedRoots, 0)} original requests
-                        used a route different from their baseline entry.
-                      </p>
-                      <JsonTable rows={result.data.links} />
-                    </section>
-                    <section className="rl-panel">
-                      <h2>Outage phases</h2>
-                      <JsonTable rows={result.data.phases} />
-                    </section>
-                  </>
-                )}
-                <section className="rl-panel">
-                  <h2>Compare recorded sides</h2>
-                  <p>
-                    Leave the second run empty to compare this run’s paired
-                    sides. Only matching foundations and repetition seeds
-                    receive deltas.
-                  </p>
-                  <div className="rl-fields">
-                    <label>
-                      Other run UUID
-                      <input
-                        value={otherId}
-                        placeholder="Same run"
-                        onChange={(e) => setOtherId(e.target.value)}
-                      />
-                    </label>
-                    <label>
-                      Right scenario
-                      <select
-                        value={rightSide}
-                        onChange={(e) => setRightSide(e.target.value)}
-                      >
-                        <option value="outage">Outage</option>
-                        <option value="baseline">Baseline</option>
-                      </select>
-                    </label>
-                  </div>
-                  <button
-                    disabled={busy}
-                    onClick={() =>
-                      void action(async () => {
-                        setComparison(null);
-                        setComparison(
-                          await api(
-                            base +
-                              `/runs/${id}/compare?otherId=${encodeURIComponent(otherId || id!)}&left=${side}&right=${rightSide}&repetition=${repetition}`,
-                            { scope: "local" },
-                          ),
-                        );
-                      })
-                    }
-                  >
-                    Compare saved results
-                  </button>
-                  {comparison &&
-                    comparison.left.runId===id &&
-                    comparison.left.scenario === side &&
-                    comparison.left.repetition === repetition &&
-                    comparison.right.scenario === rightSide &&
-                    comparison.right.runId.toLowerCase() ===
-                      (otherId || id!).toLowerCase() && (
-                      <>
-                        <p>
-                          {comparison.comparable
-                            ? "Comparable foundation and seed."
-                            : "Deltas withheld: " +
-                              comparison.reasons.join(", ") +
-                              (comparison.policyExperimentDelta?.allowed
-                                ? " (policy experiment delta: only V2 extensions differ)"
-                                : "")}
-                        </p>
-                        <JsonTable rows={comparison.items} />
-                        <p>{comparison.note}</p>
-                      </>
-                    )}
-                </section>
-              </>
-            )}
-          </>
+                        </div>
+
+                        <div className="rl-run-side">
+                          {topologyLinkage && (
+                            <section className="rl-panel rl-run-card rl-linkage" aria-label="Topology and result linkage">
+                              <div className="rl-linkage-header">
+                                <div>
+                                  <h2>Topology &amp; result linkage</h2>
+                                  <p className="rl-caption">{topologyLinkage.derivedNotice}</p>
+                                </div>
+                                <div className="rl-linkage-legend">
+                                  <span className="rl-pill rl-provenance-recorded">Recorded telemetry</span>
+                                  <span className="rl-pill rl-provenance-derived">Derived indicator</span>
+                                </div>
+                              </div>
+                              {topologyLinkage.derivedBottleneck && (
+                                <div className="rl-linkage-bottleneck" role="status">
+                                  <div className="rl-linkage-bottleneck-copy">
+                                    <span className="rl-pill rl-provenance-derived">Derived bottleneck</span>{" "}
+                                    <strong>{topologyLinkage.derivedBottleneck.label}</strong> (
+                                    {topologyLinkage.derivedBottleneck.type} in {topologyLinkage.derivedBottleneck.region}) —{" "}
+                                    {topologyLinkage.derivedBottleneck.basis}
+                                  </div>
+                                  <button
+                                    type="button"
+                                    onClick={() => setSelectedLinkedNodeId(topologyLinkage.derivedBottleneck!.nodeId)}
+                                  >
+                                    Focus bottleneck
+                                  </button>
+                                </div>
+                              )}
+                              <div className="rl-linkage-picker" role="list" aria-label="Topology components">
+                                {topologyLinkage.nodes.map((n) => (
+                                  <button
+                                    key={n.nodeId}
+                                    type="button"
+                                    aria-pressed={selectedLinkedNodeId === n.nodeId}
+                                    className={`rl-linkage-chip${selectedLinkedNodeId === n.nodeId ? " rl-linkage-chip-active" : ""}${n.isDerivedBottleneck ? " rl-linkage-chip-bottleneck" : ""}`}
+                                    onClick={() => setSelectedLinkedNodeId(n.nodeId)}
+                                  >
+                                    {n.label} ({n.region})
+                                    {n.isDerivedBottleneck ? " · Bottleneck (derived)" : ""}
+                                  </button>
+                                ))}
+                              </div>
+                              {selectedLinkedNodeId && topologyLinkage.nodeById[selectedLinkedNodeId] && (() => {
+                                const linked = topologyLinkage.nodeById[selectedLinkedNodeId];
+                                const regRec = topologyLinkage.regionById[linked.region];
+                                return (
+                                  <div className="rl-linkage-detail" aria-live="polite">
+                                    <h3>
+                                      {linked.label} <small>({linked.type} · {linked.region} · {linked.incomingEdgeCount} in / {linked.outgoingEdgeCount} out)</small>
+                                    </h3>
+                                    <div className="rl-linkage-grid">
+                                      <div>
+                                        <span className="rl-pill rl-provenance-recorded">Recorded telemetry</span>
+                                        {linked.recorded ? (
+                                          <ul className="rl-linkage-stats">
+                                            <li><span>Utilization</span><strong>{linked.recorded.utilizationRatio === null ? "n/a" : `${number(linked.recorded.utilizationRatio * 100)}%`}</strong></li>
+                                            <li><span>Error rate</span><strong>{linked.recorded.errorRateRatio === null ? "n/a" : `${number(linked.recorded.errorRateRatio * 100)}%`}</strong></li>
+                                            <li><span>p95 latency</span><strong>{linked.recorded.p95Ms === null ? "n/a" : `${number(linked.recorded.p95Ms)} ms`}</strong></li>
+                                            <li><span>Queue wait</span><strong>{linked.recorded.queueWaitMs === null ? "n/a" : `${number(linked.recorded.queueWaitMs)} ms`}</strong></li>
+                                            <li><span>Requests</span><strong>{linked.recorded.requests === null ? "n/a" : number(linked.recorded.requests, 0)}</strong></li>
+                                          </ul>
+                                        ) : (
+                                          <p className="rl-caption">No per-component recorded row for this node in the active view.</p>
+                                        )}
+                                        {regRec && (
+                                          <p className="rl-caption rl-linkage-region-verdict">
+                                            Region {regRec.region} recorded verdict: <strong>{regRec.verdict.toUpperCase()}</strong>
+                                            {regRec.p95Ms !== null ? ` · p95 ${number(regRec.p95Ms)} ms` : ""}
+                                          </p>
+                                        )}
+                                      </div>
+                                      <div>
+                                        <span className="rl-pill rl-provenance-derived">Derived indicator &amp; attached V2 policies</span>
+                                        <ul className="rl-linkage-notes">
+                                          <li>Bottleneck status: {linked.isDerivedBottleneck ? "Highest derived stress score" : "Not top derived bottleneck"}</li>
+                                          <li>Derived basis: {linked.derivedStressReason ?? "No recorded stress metrics"}</li>
+                                          <li>Linked pools: {linked.attachedExtensions.pools.length} · breakers: {linked.attachedExtensions.breakers.length} · autoscalers: {linked.attachedExtensions.autoscalers.length} · retry budgets: {linked.attachedExtensions.retryBudgets.length}</li>
+                                          {linked.attachedExtensions.dnsRelevant && <li>DNS resolver failover telemetry applies to this node&apos;s path.</li>}
+                                        </ul>
+                                      </div>
+                                    </div>
+                                  </div>
+                                );
+                              })()}
+                            </section>
+                          )}
+
+                          <section className="rl-panel rl-run-card rl-run-compare">
+                            <h2>Compare recorded sides</h2>
+                            <p className="rl-run-subnote">
+                              Leave the second run empty to compare this run’s paired
+                              sides. Only matching foundations and repetition seeds
+                              receive deltas.
+                            </p>
+                            <div className="rl-run-compare-row">
+                              <label>
+                                Other run UUID
+                                <input
+                                  value={otherId}
+                                  placeholder="Same run"
+                                  onChange={(e) => setOtherId(e.target.value)}
+                                />
+                              </label>
+                              <label>
+                                Right scenario
+                                <select
+                                  value={rightSide}
+                                  onChange={(e) => setRightSide(e.target.value)}
+                                >
+                                  <option value="outage">Outage</option>
+                                  <option value="baseline">Baseline</option>
+                                </select>
+                              </label>
+                              <button
+                                className="rl-run-compare-btn"
+                                disabled={busy}
+                                onClick={() =>
+                                  void action(async () => {
+                                    setComparison(null);
+                                    setComparison(
+                                      await api(
+                                        base +
+                                          `/runs/${id}/compare?otherId=${encodeURIComponent(otherId || id!)}&left=${side}&right=${rightSide}&repetition=${repetition}`,
+                                        { scope: "local" },
+                                      ),
+                                    );
+                                  })
+                                }
+                              >
+                                Compare saved results
+                              </button>
+                            </div>
+                            {comparison &&
+                              comparison.left.runId === id &&
+                              comparison.left.scenario === side &&
+                              comparison.left.repetition === repetition &&
+                              comparison.right.scenario === rightSide &&
+                              comparison.right.runId.toLowerCase() ===
+                                (otherId || id!).toLowerCase() && (
+                                <div className="rl-run-compare-result">
+                                  <p className="rl-run-subnote">
+                                    {comparison.comparable
+                                      ? "Comparable foundation and seed."
+                                      : "Deltas withheld: " +
+                                        comparison.reasons.join(", ") +
+                                        (comparison.policyExperimentDelta?.allowed
+                                          ? " (policy experiment delta: only V2 extensions differ)"
+                                          : "")}
+                                  </p>
+                                  <JsonTable rows={comparison.items} />
+                                  <p className="rl-run-subnote">{comparison.note}</p>
+                                </div>
+                              )}
+                          </section>
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </>
+              );
+            })()}
+          </div>
         )}
       </div>
       <footer className="rl-footer">

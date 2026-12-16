@@ -15,6 +15,7 @@ async function regionBrowserJourney(page, settings) {
   const created=await creation;assert.equal(created.status(),201);const experiment=(await created.json()).data;assert.match(experiment.id,/^[a-f0-9-]{36}$/);
   await page.waitForURL('**/region-lab/experiments/'+experiment.id);
   await expect(page.getByRole('region',{name:'Interactive regional architecture canvas'})).toBeVisible();
+  await page.getByRole('tab',{name:'Policies (V2)'}).click();
   await page.getByRole('button',{name:'Upgrade draft to V2',exact:true}).click();
   const saved=page.waitForResponse(r=>r.request().method()==='PATCH'&&new URL(r.url()).pathname==='/v1/region-lab/experiments/'+experiment.id);
   await page.getByRole('button',{name:'Save revision',exact:true}).click();
