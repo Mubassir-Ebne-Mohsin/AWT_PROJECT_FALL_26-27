@@ -1,0 +1,42 @@
+'use strict';
+// Versioned (v2) preparation attribution recorder + validator. The stage/progress contract differs from v1,
+// so recorder and validator are versioned together. Evidence stays bounded: <=1200 rows, <=1 MiB, scalar progress only.
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict');
+const LIMITS=Object.freeze({minimumAvailableMiB:2048,intervalMs:500,maximumRows:1200,maximumBytes:1048576});
+const STAGES=new Set(['helper.start','packet.before-read','packet.after-read','packet.after-parse','binding.verify','inventory.verify','target.hash','inventory.final','verification.before','verification.after','snapshot.before','snapshot.after','helper.complete','helper.failure']);
+const COUNTERS=['activeHashes','pendingHashes','peakActiveHashes','readCalls','bytesRead','opened','closed','closeFailures','filesBinding','filesInventory','filesTarget','filesSnapshot','inventoryLines','allocatedBuffers','scratchBytes'];
+const MONOTONIC=['peakActiveHashes','readCalls','bytesRead','opened','closed','closeFailures','filesBinding','filesInventory','filesTarget','filesSnapshot','inventoryLines'];
+const PHASES=new Set(['idle','closed','none','source.before-open','source.after-open','source.before-read','source.after-read','source.before-close','source.complete']);
+const KINDS=new Set(['none','binding','inventory','target','snapshot']);
+function cleanProgress(p){assert.ok(p&&typeof p==='object'&&!Array.isArray(p),'PROGRESS_OBJECT');const allowed=new Set([...COUNTERS,'phase','lastKind','failed']);assert.ok(Object.keys(p).length===allowed.size&&Object.keys(p).every(k=>allowed.has(k)),'PROGRESS_KEYS');const out={};for(const key of COUNTERS){assert.ok(Number.isSafeInteger(p[key])&&p[key]>=0,'PROGRESS_COUNTER:'+key);out[key]=p[key];}assert.ok(PHASES.has(p.phase),'PROGRESS_PHASE');assert.ok(KINDS.has(p.lastKind),'PROGRESS_KIND');assert.equal(typeof p.failed,'boolean');out.phase=p.phase;out.lastKind=p.lastKind;out.failed=p.failed;return Object.freeze(out);}
+function createAttribution({directory,expectedDirectory,assertOwned,requestStop,fsImpl=fs,freeBytes=()=>os.freemem(),usage=()=>process.memoryUsage(),now=()=>performance.now(),pid=process.pid,parentPid=process.ppid,setIntervalImpl=setInterval,clearIntervalImpl=clearInterval}){
+ assert.equal(typeof assertOwned,'function');assert.equal(typeof requestStop,'function');assertOwned();assert.equal(path.resolve(directory),path.resolve(expectedDirectory));assert.equal(fsImpl.realpathSync(directory).toLowerCase(),path.resolve(directory).toLowerCase(),'HELPER_OUTPUT_REPARSE');
+ for(const id of [pid,parentPid])assert.ok(Number.isSafeInteger(id)&&id>0,'HELPER_PID_REQUIRED');
+ const floor=2048*1048576,file=path.join(directory,'memory-prepare-'+pid+'.jsonl'),fd=fsImpl.openSync(file,'wx');
+ let count=0,bytes=0,failed=null,closed=false,stage='helper.start',timer,progress=null;const start=now();let previous=-1;
+ function stop(code){if(failed)return;failed=code;const sentinel=path.join(directory,'resource-stop.json');try{if(!fsImpl.existsSync(sentinel))fsImpl.writeFileSync(sentinel,JSON.stringify({reason:code,role:'prepare',pid,parentPid}),{flag:'wx'});}finally{requestStop(code);}}
+ function sample(next){if(closed)throw Error('HELPER_RECORDER_CLOSED');if(failed)throw Error(failed);try{if(next!==undefined){assert.ok(STAGES.has(next),'HELPER_STAGE');stage=next;}const availableBytes=freeBytes(),m=usage(),elapsedMs=now()-start;
+  for(const value of [availableBytes,elapsedMs,m.rss,m.heapUsed,m.heapTotal,m.external,m.arrayBuffers])assert.ok(Number.isFinite(value)&&value>=0,'HELPER_MEMORY_VALUE');assert.ok(elapsedMs>=previous,'HELPER_CLOCK');
+  const row={schema:'PREPARE_ATTRIBUTION_V2',sequence:count+1,role:'prepare',pid,parentPid,stage,elapsedMs,availableBytes,availableMiB:availableBytes/1048576,requiredAvailableMiB:2048,underFloor:availableBytes<floor,rssBytes:m.rss,heapUsedBytes:m.heapUsed,heapTotalBytes:m.heapTotal,externalBytes:m.external,arrayBuffersBytes:m.arrayBuffers,progress};
+  const text=JSON.stringify(row)+'\n',length=Buffer.byteLength(text);assert.ok(count+1<=1200&&bytes+length<=1048576,'HELPER_EVIDENCE_LIMIT');assert.equal(fsImpl.writeSync(fd,text),length,'HELPER_SHORT_WRITE');count++;bytes+=length;previous=elapsedMs;if(row.underFloor){stop('PREPARE_MEMORY_FLOOR');throw Error('PREPARE_MEMORY_FLOOR');}return row;
+ }catch(e){stop(failed||'PREPARE_MEMORY_OBSERVER_FAILED');throw e;}}
+ // Cheap synchronous gate used by the hash pool: checks the floor on every call, but writes a row only when the 500 ms interval elapsed.
+ function observe(){if(closed)throw Error('HELPER_RECORDER_CLOSED');if(failed)throw Error(failed);let low;try{const a=freeBytes();assert.ok(Number.isFinite(a)&&a>=0,'HELPER_MEMORY_VALUE');low=a<floor;const t=now()-start;assert.ok(t>=previous,'HELPER_CLOCK');if(low||previous<0||t-previous>=500)sample();}catch(e){stop(failed||'PREPARE_MEMORY_OBSERVER_FAILED');throw e;}if(low){stop('PREPARE_MEMORY_FLOOR');throw Error('PREPARE_MEMORY_FLOOR');}}
+ function setProgress(value){if(closed)throw Error('HELPER_RECORDER_CLOSED');if(failed)throw Error(failed);try{progress=cleanProgress(value);}catch(e){stop('PREPARE_MEMORY_OBSERVER_FAILED');throw e;}}
+ function close(){if(closed)return;closed=true;if(timer!==undefined)clearIntervalImpl(timer);try{fsImpl.closeSync(fd);}catch(e){stop('PREPARE_MEMORY_OBSERVER_FAILED');throw e;}}
+ try{sample('helper.start');timer=setIntervalImpl(()=>{try{sample();}catch{}},500);timer.unref?.();}catch(e){close();throw e;}
+ return {file,checkpoint:sample,observe,setProgress,assertHealthy(){if(failed)throw Error(failed);},close,get closed(){return closed;},summary(){return {pid,parentPid,samples:count,bytes,failed,requiredAvailableMiB:2048,intervalMs:500,progress};}};
+}
+const ORDER=['verification.before','packet.before-read','packet.after-read','packet.after-parse','binding.verify','inventory.verify','target.hash','inventory.final','verification.after','snapshot.before','snapshot.after','helper.complete'];
+function validateHelperRows(rows,{pid,parentPid,requireComplete=true,expectedTargets}={}){
+ assert.ok(rows.length>0&&rows.length<=1200,'HELPER_ROWS_REQUIRED');let previous=-1;const last={};for(const k of MONOTONIC)last[k]=0;
+ for(const [i,r] of rows.entries()){assert.equal(r.schema,'PREPARE_ATTRIBUTION_V2');assert.equal(r.sequence,i+1);assert.equal(r.role,'prepare');assert.equal(r.pid,pid);assert.equal(r.parentPid,parentPid);assert.ok(STAGES.has(r.stage),'HELPER_STAGE');assert.ok(Number.isFinite(r.elapsedMs)&&r.elapsedMs>=previous);previous=r.elapsedMs;
+  assert.equal(r.requiredAvailableMiB,2048);assert.ok(Number.isFinite(r.availableBytes)&&r.availableBytes>=2048*1048576,'HELPER_MEMORY_FLOOR');assert.equal(r.availableMiB,r.availableBytes/1048576);assert.equal(r.underFloor,false);
+  for(const k of ['rssBytes','heapUsedBytes','heapTotalBytes','externalBytes','arrayBuffersBytes'])assert.ok(Number.isFinite(r[k])&&r[k]>=0);
+  if(r.progress!==null){const p=cleanProgress(r.progress);assert.equal(p.failed,false,'PROGRESS_FAILED');for(const k of MONOTONIC){assert.ok(p[k]>=last[k],'PROGRESS_REGRESSED:'+k);last[k]=p[k];}assert.ok(p.peakActiveHashes<=8&&p.activeHashes<=8,'PROGRESS_CONCURRENCY');assert.equal(p.allocatedBuffers,8);assert.equal(p.scratchBytes,524288);assert.ok(p.opened-p.closed>=0&&p.opened-p.closed<=8,'PROGRESS_HANDLES');}}
+ assert.equal(rows[0].stage,'helper.start');assert.equal(rows[0].progress,null);
+ if(requireComplete){assert.ok(Number.isSafeInteger(expectedTargets)&&expectedTargets>0,'EXPECTED_TARGETS_REQUIRED');assert.equal(rows.at(-1).stage,'helper.complete');let cursor=0;for(const stage of ORDER){while(cursor<rows.length&&rows[cursor].stage!==stage)cursor++;assert.ok(cursor<rows.length,'HELPER_STAGE_MISSING:'+stage);cursor++;}
+  const f=cleanProgress(rows.at(-1).progress);assert.equal(f.failed,false);assert.equal(f.activeHashes,0,'PROGRESS_PENDING_WORK');assert.equal(f.pendingHashes,0,'PROGRESS_PENDING_WORK');assert.equal(f.opened,f.closed,'PROGRESS_HANDLES');assert.equal(f.closeFailures,0);assert.equal(f.filesTarget,expectedTargets,'PROGRESS_TARGET_COUNT');assert.equal(f.inventoryLines,expectedTargets,'PROGRESS_INVENTORY_LINES');assert.ok(f.filesInventory>=1,'PROGRESS_INVENTORY_HASH');assert.ok(f.peakActiveHashes>=1&&f.peakActiveHashes<=8);
+  const targetRow=rows.find(r=>r.stage==='target.hash');assert.ok(targetRow,'HELPER_STAGE_MISSING:target.hash');}
+ return true;}
+module.exports={LIMITS,STAGES,ORDER,createAttribution,validateHelperRows,cleanProgress};

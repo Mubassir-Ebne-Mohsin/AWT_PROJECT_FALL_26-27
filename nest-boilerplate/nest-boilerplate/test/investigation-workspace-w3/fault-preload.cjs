@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');const original=fs.readFileSync,name=process.env.SF_IW3_FAULT;
+const faults={receipt:{file:'common.cjs',from:"assert.equal(a.authorized,true,'OWNER_AUTHORIZATION_REQUIRED');",to:''},redisOwner:{file:'common.cjs',from:"assert.equal(info.Config.Labels['sf.iw3.run'],RUN);",to:''},browserModel:{file:'common.cjs',from:'function browserPolicy(url,method){',to:'function browserPolicy(url,method){return {allowed:true};'},secretSnapshot:{file:'common.cjs',from:'function sourceAllowed(rel){',to:"function sourceAllowed(rel){if(rel==='.env')return true;"},nonzeroExit:{file:'driver.cjs',from:'!allowed.includes(code)',to:'false'}};
+faults.buildDocker={file:'check.cjs',from:'function preflight(p,phase,deps={}){',to:"function preflight(p,phase,deps={}){phase='rehearsal';"};
+faults.buildBinding={file:'check.cjs',from:"assert.equal(receipt[key],binding[key],'BUILD_BINDING_MISMATCH');",to:''};
+faults.cleanupBinding={file:'check.cjs',from:'function validateCleanupAuthority(receipt,l,sha){',to:"function validateCleanupAuthority(receipt,l,sha){assert.ok(receipt.buildManifestSha256,'BROKEN_BUILD_CANNOT_CLEAN');"};
+faults.manifestRetention={file:'driver.cjs',from:'async function build(dir){',to:"async function build(dir){S.read(path.join(S.audit,'packet.json'));"};
+faults.controlBulk={file:'check.cjs',from:"return {format:'WORKSPACE_W3_LEAN_CONTROL'",to:"return {...p,format:'WORKSPACE_W3_LEAN_CONTROL'"};
+faults.compilerGate={file:'compiler-memory.cjs',from:"if(row.underFloor)stop('COMPILER_OBSERVED_MEMORY_FLOOR');",to:''};
+const fault=faults[name];if(!fault)throw Error('UNKNOWN_FAULT');const target=path.join(__dirname,fault.file);
+fs.readFileSync=function(file,...args){const value=original.call(this,file,...args);if(typeof file==='string'&&path.resolve(file)===target){const text=Buffer.isBuffer(value)?value.toString('utf8'):value;const changed=text.replace(fault.from,fault.to);if(changed===text)throw Error('FAULT_NOT_APPLIED');new vm.Script(changed,{filename:target});console.log('FAULT_APPLIED:'+name);return Buffer.isBuffer(value)?Buffer.from(changed):changed;}return value;};

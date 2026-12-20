@@ -1,0 +1,82 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+const S=require('./common.cjs'),D=require('./driver.cjs'),C=require('./check.cjs');
+
+test('REHEARSAL_MINIMUM_MIB is exactly 768',()=>{assert.equal(S.REHEARSAL_MINIMUM_MIB,768);});
+
+test('backend.cjs uses local memory-parent.cjs with 768MiB floor, checks S.pgDataDir(), and never loads memory-r3.cjs',()=>{
+  const src=fs.readFileSync(path.join(__dirname,'backend.cjs'),'utf8');
+  assert.ok(src.includes("require('./memory-parent.cjs')"),'backend must use ./memory-parent.cjs');
+  assert.ok(!src.includes('memory-r3.cjs'),'backend must not use frozen memory-r3.cjs (hardcoded 2048 MiB)');
+  assert.ok(src.includes('minimumAvailableMiB:S.REHEARSAL_MINIMUM_MIB'),'backend must pass S.REHEARSAL_MINIMUM_MIB');
+  assert.ok(src.includes('S.pgDataDir()'));
+  assert.ok(src.includes('sf_iw13r4_fixture'));
+  assert.ok(src.includes('iw13r4.backend.start'));
+  assert.ok(src.includes('iw13r4.backend.closed'));
+});
+
+test('driver.cjs uses 768MiB parent recorder, forbids build mode, uses S.pgDataDir() with R5 low-memory PG options, and points next start read-only to W13 build with SF_W13_PHASE=build',()=>{
+  const src=fs.readFileSync(path.join(__dirname,'driver.cjs'),'utf8');
+  assert.ok(src.includes('minimumAvailableMiB:S.REHEARSAL_MINIMUM_MIB'));
+  assert.ok(src.includes("assert.equal(mode,'runtime','MODE_REJECTED')"));
+  assert.ok(!src.includes('async function build('));
+  assert.ok(src.includes('S.pgClusterRoot()'));
+  assert.ok(src.includes('S.pgDataDir()'));
+  assert.ok(src.includes('if(!cleanProcesses||(api&&!apiClean)||!pgStopped||!redisStopped)'));
+  const pgOpts=D.pgStartOptions();
+  for(const s of ['127.0.0.1','55449','shared_buffers=16MB','max_connections=8','work_mem=1MB','maintenance_work_mem=16MB'])assert.ok(pgOpts.includes(s),'MISSING_PG_OPT:'+s);
+  const spec=D.nextStartSpec();
+  assert.equal(spec.cwd,path.join(S.W13_BUILD_RUN,'source/web'));
+  assert.ok(spec.args.includes('--max-old-space-size=384'));
+  assert.ok(spec.args.includes('start'));
+  assert.ok(spec.args.includes(path.join(S.W13_BUILD_RUN,'source/web')));
+  assert.equal(spec.env.SF_W13_PHASE,'build');
+  assert.equal(spec.env.NODE_ENV,'production');
+  assert.equal(spec.env.NEXT_PUBLIC_API_URL,'http://127.0.0.1:55448/v1');
+});
+
+test('W13 binding assertSnapshot passes read-only for SF_W13_PHASE=build and fails closed for rehearsal',()=>{
+  const w13Binding=require('../investigation-workspace-w13/binding.cjs');
+  const project=path.join(S.W13_BUILD_RUN,'source/web');
+  assert.equal(w13Binding.assertSnapshot(project,'build'),true);
+  assert.throws(()=>w13Binding.assertSnapshot(project,'rehearsal'));
+});
+
+test('verifyBuild passes read-only against the sealed W13 build and matches pinned hashes',async()=>{
+  const binding=await C.verifyBuild();
+  assert.equal(binding.buildManifestSha256,S.W13_BUILD_MANIFEST_SHA256);
+  assert.equal(binding.buildEvidenceSha256,S.W13_BUILD_EVIDENCE_SHA256);
+});
+
+test('memory() validates both parent and host logs at 768MiB and rejects 767.99MiB in either role',()=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'sf-iw13r4-mem-'));
+  const memDir=path.join(dir,'rehearsal-memory');
+  fs.mkdirSync(memDir);
+  try{
+    const writeLog=(role,pid,avail)=>fs.writeFileSync(path.join(memDir,`memory-${role}-${pid}.jsonl`),JSON.stringify({sequence:1,role,pid,availableMiB:avail,requiredAvailableMiB:768,underFloor:false})+'\n');
+    writeLog('parent',101,768);
+    writeLog('host',202,768);
+    C.memory(dir,'rehearsal');
+    fs.writeFileSync(path.join(memDir,'memory-host-202.jsonl'),JSON.stringify({sequence:1,role:'host',pid:202,availableMiB:767.99,requiredAvailableMiB:768,underFloor:false})+'\n');
+    assert.throws(()=>C.memory(dir,'rehearsal'),/MEMORY_FLOOR/);
+  }finally{
+    for(const n of fs.readdirSync(memDir))fs.unlinkSync(path.join(memDir,n));
+    fs.rmdirSync(memDir);
+    fs.rmdirSync(dir);
+  }
+});
+
+test('cleanup.cjs requires cleanup authority and verifies Redis identity before removal',()=>{
+  const src=fs.readFileSync(path.join(__dirname,'cleanup.cjs'),'utf8');
+  assert.ok(src.includes('assertCleanupAuthority()'));
+  assert.ok(src.includes('S.verifyRedis'));
+});
+
+test('driver.cjs runtime() verifies derived W13 build before and after and checks empty model ledger',()=>{
+  const src=D.runtime.toString();
+  assert.ok(src.indexOf('verifyDerivedBuild()')>=0);
+  assert.ok(src.indexOf('verifyDerivedBuild()')!==src.lastIndexOf('verifyDerivedBuild()'));
+  assert.ok(src.includes('nextStartSpec()'));
+  assert.ok(src.includes('ai_investigation_model_requests'));
+  assert.ok(src.includes('S.SCOPE'));
+});
