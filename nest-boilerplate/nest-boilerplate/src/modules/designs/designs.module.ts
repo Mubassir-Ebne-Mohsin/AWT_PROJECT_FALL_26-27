@@ -19,7 +19,7 @@ import { SimulationModule } from "@/modules/simulation/simulation.module";
 @Module({
   imports: [SimulationModule],
   providers: [DesignsService, RunsService, FixesService, LadderService, WhatIfService, DesignVersionsService, DesignNotesService, DesignLibraryService, ReportService, DesignSharesService],
-  exports: [DesignsService, ReportService],
+  exports: [DesignsService, RunsService, ReportService],
   controllers: [DesignsController, DesignCatalogController, DesignLibraryController, SharesController],
 })
 export class DesignsModule {}

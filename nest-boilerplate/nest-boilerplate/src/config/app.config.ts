@@ -1,4 +1,5 @@
 import { z, ZodError } from "zod";
+import { validInvestigationGeminiCredentials } from "./investigation-gemini.settings";
 import * as dotenv from "dotenv";
 import { fromZodError } from "zod-validation-error";
 
@@ -51,6 +52,11 @@ export const envSchema = z
     AUTH_THROTTLE_LIMIT: z.coerce.number().int().positive().default(10),
 
     // M10 did not pass its quality/resource gate. Enabling is an explicit local experiment.
+    // Server-only Gemini settings. No model/key discovery or live enablement by default.
+    AI_INVESTIGATION_LIVE_ENABLED: z.enum(["true", "false"]).default("false").transform(v => v === "true"),
+    GEMINI_API_KEY: z.string().max(256).default(""),
+    GEMINI_INVESTIGATION_MODEL: z.string().max(87).default(""),
+    AI_INVESTIGATION_ENABLED: z.enum(["true", "false"]).default("false").transform(v => v === "true"),
     AI_ENABLED: z.enum(["true", "false"]).default("false").transform(v => v === "true"),
     OLLAMA_BASE_URL: z.enum(["http://127.0.0.1:11434", "http://localhost:11434"]).default("http://127.0.0.1:11434"),
     OLLAMA_MODEL: z.enum(["qwen2.5:1.5b", "llama3.2:3b"]).default("qwen2.5:1.5b"),
@@ -90,6 +96,9 @@ export const envSchema = z
     MAIL_HOURLY_LIMIT: z.coerce.number().int().min(1).max(1000).default(10),
   })
   .superRefine((envs, ctx) => {
+    if (envs.AI_ENABLED && envs.AI_INVESTIGATION_ENABLED && envs.AI_INVESTIGATION_LIVE_ENABLED && !validInvestigationGeminiCredentials(envs.GEMINI_API_KEY, envs.GEMINI_INVESTIGATION_MODEL)) {
+      ctx.addIssue({ code: "custom", path: ["AI_INVESTIGATION_LIVE_ENABLED"], message: "requires valid server-only GEMINI_API_KEY and GEMINI_INVESTIGATION_MODEL" });
+    }
     if (envs.DB_TLS_CA_FILE && !envs.DB_TLS) ctx.addIssue({ code: "custom", path: ["DB_TLS_CA_FILE"], message: "requires DB_TLS=true" });
     if (envs.GOOGLE_AUTH_ENABLED || envs.GITHUB_AUTH_ENABLED) {
       try {

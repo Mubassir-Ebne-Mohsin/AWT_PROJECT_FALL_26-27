@@ -1,3 +1,4 @@
+import { investigationCreateSchema, investigationPlanRequestSchema, investigationExecuteSchema, investigationRecordSchema, investigationListSchema } from "./investigation-lifecycle.schema";
 import { socialRegistrationSchema,socialPasswordProofSchema,socialProofRequestSchema,socialReauthRequestSchema,socialPasswordRequestSchema,socialDeleteRequestSchema } from "@/common/contracts/phase3/social.schema";
 import { providerAvailabilitySchema,identitiesSchema,pendingSocialSchema,completionSchema,proofSchema,socialSessionSchema } from "@/common/contracts/phase3/social.schema";
 import {
@@ -67,6 +68,8 @@ import { savedReplyInputSchema,savedReplyEditSchema,savedReplyDeleteSchema,saved
 import { progressActivitySchema, progressDaySchema } from "@/common/contracts/phase3/progress.schema";
 export function phase3OpenApi() {
   const models = {
+    InvestigationCreate: investigationCreateSchema, InvestigationPlanRequest: investigationPlanRequestSchema,
+    InvestigationExecute: investigationExecuteSchema, InvestigationRecord: investigationRecordSchema, InvestigationList: investigationListSchema,
     SocialRegistrationRequest:socialRegistrationSchema, SocialPasswordProofRequest:socialPasswordProofSchema, SocialProofRequest:socialProofRequestSchema, SocialReauthRequest:socialReauthRequestSchema, SocialPasswordRequest:socialPasswordRequestSchema, SocialDeleteRequest:socialDeleteRequestSchema,
     SocialProviders:providerAvailabilitySchema, SocialIdentities:identitiesSchema, SocialPending:pendingSocialSchema, SocialCompletion:completionSchema, SocialProof:proofSchema, SocialSession:socialSessionSchema, SocialRedirect:z.strictObject({url:z.string()}), SocialMutation:z.strictObject({disconnected:z.boolean()}), SocialInput:z.record(z.string(),z.unknown()),
     ProgressActivity: progressActivitySchema, ProgressActivityDay: progressDaySchema,
@@ -302,6 +305,11 @@ export function phase3OpenApi() {
       },
 
       "/v1/ai/readiness": { get: operation("aiReadiness", "AiReadiness") },
+      "/v1/ai/investigations": { get: operation("listInvestigations", "InvestigationList"), post: operation("createInvestigation", "InvestigationRecord", "InvestigationCreate") },
+      "/v1/ai/investigations/{id}": { parameters: [parameter], get: operation("getInvestigation", "InvestigationRecord") },
+      "/v1/ai/investigations/{id}/plan": { parameters: [parameter], post: operation("saveInvestigationPlan", "InvestigationRecord", "InvestigationPlanRequest") },
+      "/v1/ai/investigations/{id}/execute": { parameters: [parameter], post: operation("executeInvestigation", "InvestigationRecord", "InvestigationExecute") },
+      "/v1/ai/investigations/{id}/cancel": { parameters: [parameter], post: operation("cancelInvestigation", "InvestigationRecord") },
       "/v1/ai/tasks/readiness": { get: operation("getAiTasksReadiness", "AiTasksReadiness") },
       "/v1/ai/tasks/describe": { post: operation("describeDesignWithAi", "AiDescribePrepared", "AiDescribeRequest") },
       "/v1/ai/tasks/fix-intent": { post: operation("interpretFixGoalWithAi", "AiFixIntent", "AiFixIntentRequest") },
