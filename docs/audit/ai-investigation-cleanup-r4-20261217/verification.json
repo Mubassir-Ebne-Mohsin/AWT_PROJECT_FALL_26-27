@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-17",
+  "scope": "CLEANUP_R4_ONLY",
+  "status": "TARGETED_CORRECTIONS_VERIFIED",
+  "originalRun": {
+    "runId": "investigation-i1-185db6f471ca494b89a3dfaf46799a75",
+    "status": "INTEGRATION_PASSED",
+    "passed": 12,
+    "total": 12,
+    "dispatches": 8,
+    "wrapperFailurePreserved": "OWNED_HOST_CLEANUP_UNVERIFIED",
+    "filesPreserved": 47
+  },
+  "corrections": [
+    "Shared launched host filename used in durable host receipt",
+    "Explicit captured runner ID passed to process identity guard"
+  ],
+  "targetedTests": {
+    "nodePassed": 4,
+    "powershellPassed": 14,
+    "originalStaleHostDetected": true,
+    "staleParentMutationDetected": true,
+    "powershellSyntaxPassed": 4
+  },
+  "integrity": {
+    "sourceRuntimePins": 962,
+    "nativePins": 68,
+    "priorI1Pins": 24,
+    "historicalClosurePins": 5,
+    "originalEvidenceBytesUnchanged": true
+  },
+  "supplementalCleanup": {
+    "removed": true,
+    "matchingProcesses": 0,
+    "entriesChecked": 1477,
+    "recordedHostPidsAbsent": [
+      10296,
+      18780
+    ],
+    "runId": "investigation-i1-185db6f471ca494b89a3dfaf46799a75",
+    "originalRunEvidenceModified": false,
+    "reparsePoints": 0,
+    "postgresStopExitCode": 0,
+    "target": "C:\\Users\\mubas\\AppData\\Local\\Temp\\stressforge-investigation-i1-185db6f471ca494b89a3dfaf46799a75",
+    "markerVerified": true
+  },
+  "fullIntegrationRerun": false,
+  "existingTestsModified": false,
+  "featureComplete": false,
+  "providerActivated": false,
+  "liveModelRequests": 0,
+  "productionCalibrated": false,
+  "limitations": [
+    "New R4 full launcher was not executed; only targeted cleanup regressions were run.",
+    "Original passing integration uses isolated PostgreSQL and FakeRedis, not full-stack/live-model qualification.",
+    "The original R3 wrapper failure is retained, with supplemental cleanup verification recorded separately."
+  ]
+}

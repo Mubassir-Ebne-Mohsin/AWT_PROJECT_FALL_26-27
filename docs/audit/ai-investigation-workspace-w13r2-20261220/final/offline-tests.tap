@@ -1,0 +1,184 @@
+TAP version 13
+# Subtest: sanitized environment has no credential or inherited Node preload passthrough
+ok 1 - sanitized environment has no credential or inherited Node preload passthrough
+  ---
+  duration_ms: 1.0657
+  type: 'test'
+  ...
+# Subtest: real backend uses only isolated W13-R2 database/cache and disables all model-facing features
+ok 2 - real backend uses only isolated W13-R2 database/cache and disables all model-facing features
+  ---
+  duration_ms: 0.4909
+  type: 'test'
+  ...
+# Subtest: receipt must authorize exact packet, run, one attempt and no live calls
+ok 3 - receipt must authorize exact packet, run, one attempt and no live calls
+  ---
+  duration_ms: 1.5449
+  type: 'test'
+  ...
+# Subtest: Redis removal identity rejects wrong owner, image, name and malformed IDs
+ok 4 - Redis removal identity rejects wrong owner, image, name and malformed IDs
+  ---
+  duration_ms: 1.9013
+  type: 'test'
+  ...
+# Subtest: Redis plan is bounded, digest pinned, loopback-only and never pulls
+ok 5 - Redis plan is bounded, digest pinned, loopback-only and never pulls
+  ---
+  duration_ms: 0.3179
+  type: 'test'
+  ...
+# Subtest: streaming hash detects changed files
+ok 6 - streaming hash detects changed files
+  ---
+  duration_ms: 16.637
+  type: 'test'
+  ...
+# Subtest: command success waits for actual exit with direct file handles and closes evidence
+ok 7 - command success waits for actual exit with direct file handles and closes evidence
+  ---
+  duration_ms: 8.9924
+  type: 'test'
+  ...
+# Subtest: command deadline fails even when kill races a zero exit
+ok 8 - command deadline fails even when kill races a zero exit
+  ---
+  duration_ms: 107.464
+  type: 'test'
+  ...
+# Subtest: nonzero and failed spawn cannot become command success
+ok 9 - nonzero and failed spawn cannot become command success
+  ---
+  duration_ms: 14.3936
+  type: 'test'
+  ...
+# Subtest: resource observer enforces 768MiB Rehearsal floor and rejects unreviewed floors
+ok 10 - resource observer enforces 768MiB Rehearsal floor and rejects unreviewed floors
+  ---
+  duration_ms: 10.5725
+  type: 'test'
+  ...
+# Subtest: browser rehearsal uses actual routes/auth and forbids inference rather than fake replies
+ok 11 - browser rehearsal uses actual routes/auth and forbids inference rather than fake replies
+  ---
+  duration_ms: 0.9748
+  type: 'test'
+  ...
+# Subtest: PowerShell launcher is Rehearsal-only with 768MiB floor and safe review-only guard
+ok 12 - PowerShell launcher is Rehearsal-only with 768MiB floor and safe review-only guard
+  ---
+  duration_ms: 0.6232
+  type: 'test'
+  ...
+# Subtest: browser policy permits reads/manual review but refuses model dispatch and external services
+ok 13 - browser policy permits reads/manual review but refuses model dispatch and external services
+  ---
+  duration_ms: 0.3826
+  type: 'test'
+  ...
+# Subtest: integrity verification checks every file with at most eight in-flight hashes
+ok 14 - integrity verification checks every file with at most eight in-flight hashes
+  ---
+  duration_ms: 24.4968
+  type: 'test'
+  ...
+# Subtest: rehearsal preflight checks 768MiB RAM before Docker and verifies exact Redis image and absence
+ok 15 - rehearsal preflight checks 768MiB RAM before Docker and verifies exact Redis image and absence
+  ---
+  duration_ms: 0.9136
+  type: 'test'
+  ...
+# Subtest: rehearsal phase rejects build and requires exact sealed W13 build bindings
+ok 16 - rehearsal phase rejects build and requires exact sealed W13 build bindings
+  ---
+  duration_ms: 1.3796
+  type: 'test'
+  ...
+# Subtest: cleanup authority retains receipt and consumed-ledger checks
+ok 17 - cleanup authority retains receipt and consumed-ledger checks
+  ---
+  duration_ms: 0.3288
+  type: 'test'
+  ...
+# Subtest: phase memory validation enforces 768MiB default and rejects low/mislabelled/discontinuous observations
+ok 18 - phase memory validation enforces 768MiB default and rejects low/mislabelled/discontinuous observations
+  ---
+  duration_ms: 0.2981
+  type: 'test'
+  ...
+# Subtest: one-attempt ledger writes never overwrite prior evidence
+ok 19 - one-attempt ledger writes never overwrite prior evidence
+  ---
+  duration_ms: 3.3297
+  type: 'test'
+  ...
+# Subtest: rehearsal host validation requires clean exit, >=2 records, empty Job and temp cleanup
+ok 20 - rehearsal host validation requires clean exit, >=2 records, empty Job and temp cleanup
+  ---
+  duration_ms: 6.2894
+  type: 'test'
+  ...
+# Subtest: lean control projection contains no pin or source arrays and stays small with 768MiB floor
+ok 21 - lean control projection contains no pin or source arrays and stays small with 768MiB floor
+  ---
+  duration_ms: 0.8475
+  type: 'test'
+  ...
+# Subtest: REHEARSAL_MINIMUM_MIB is exactly 768
+ok 22 - REHEARSAL_MINIMUM_MIB is exactly 768
+  ---
+  duration_ms: 0.8914
+  type: 'test'
+  ...
+# Subtest: backend.cjs uses local memory-parent.cjs with 768MiB floor and never loads frozen memory-r3.cjs
+ok 23 - backend.cjs uses local memory-parent.cjs with 768MiB floor and never loads frozen memory-r3.cjs
+  ---
+  duration_ms: 0.6607
+  type: 'test'
+  ...
+# Subtest: driver.cjs uses 768MiB parent recorder, forbids build mode, and points next start read-only to W13 build with SF_W13_PHASE=build
+ok 24 - driver.cjs uses 768MiB parent recorder, forbids build mode, and points next start read-only to W13 build with SF_W13_PHASE=build
+  ---
+  duration_ms: 3.8045
+  type: 'test'
+  ...
+# Subtest: W13 binding assertSnapshot passes read-only for SF_W13_PHASE=build and fails closed for rehearsal
+ok 25 - W13 binding assertSnapshot passes read-only for SF_W13_PHASE=build and fails closed for rehearsal
+  ---
+  duration_ms: 27.7363
+  type: 'test'
+  ...
+# Subtest: verifyBuild passes read-only against the sealed W13 build and matches pinned hashes
+ok 26 - verifyBuild passes read-only against the sealed W13 build and matches pinned hashes
+  ---
+  duration_ms: 1236.9426
+  type: 'test'
+  ...
+# Subtest: memory() validates both parent and host logs at 768MiB and rejects 767.99MiB in either role
+ok 27 - memory() validates both parent and host logs at 768MiB and rejects 767.99MiB in either role
+  ---
+  duration_ms: 10.6664
+  type: 'test'
+  ...
+# Subtest: cleanup.cjs requires cleanup authority and verifies Redis identity before removal
+ok 28 - cleanup.cjs requires cleanup authority and verifies Redis identity before removal
+  ---
+  duration_ms: 0.4882
+  type: 'test'
+  ...
+# Subtest: driver.cjs runtime() verifies derived W13 build before and after and checks empty model ledger
+ok 29 - driver.cjs runtime() verifies derived W13 build before and after and checks empty model ledger
+  ---
+  duration_ms: 0.178
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1399.6966

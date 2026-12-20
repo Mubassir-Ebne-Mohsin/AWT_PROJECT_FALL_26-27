@@ -1,0 +1,59 @@
+{
+  "verdict": "ACCEPTED_SOURCE_ONLY",
+  "reviewType": "SOLO_OFFLINE_PACKET_REVIEW",
+  "packetSha256": "578ee382ed183b71daf5deded556e0f0b52fab435d9e5fc02d2466414a88171f",
+  "runId": "investigation-workspace-w13r7-20261220-screen1",
+  "pins": 65129,
+  "packetBytes": 4685,
+  "phases": [
+    "rehearsal"
+  ],
+  "offlineTests": 44,
+  "syntaxValidFaultsDetected": 25,
+  "jsSyntaxChecks": 14,
+  "powershellOfflineChecks": 16,
+  "reviewOnlyLauncher": {
+    "verified": true,
+    "packetSha256": "578ee382ed183b71daf5deded556e0f0b52fab435d9e5fc02d2466414a88171f",
+    "pins": 65129,
+    "runId": "investigation-workspace-w13r7-20261220-screen1",
+    "phases": [
+      "rehearsal"
+    ],
+    "reusedBuild": {
+      "packetSha256": "bfe23fcb3e257dee55d4c2e004d4f7ae56f66fa232164efbd544c36ebc1d7f74",
+      "runId": "investigation-workspace-w13-20261220-screen1",
+      "buildManifestSha256": "2e1e74b3684c8a80b0663734551ae855fa67221cc81a6dec444e8ceb34324c06",
+      "buildEvidenceSha256": "54d79ab32e3eb2a0f9c1fd4a47eef83460f66dd1e8b9073ab6bf32a446bd1462"
+    },
+    "rehearsalMinimumAvailableMiB": 768,
+    "rehearsalAttemptConsumed": false,
+    "liveModelCallsAuthorized": false
+  },
+  "inactiveApprovalExit": 2,
+  "inactiveApprovalReason": "OWNER_AUTHORIZATION_REQUIRED",
+  "unchangedSafetyAndBuildFieldsCompared": 15,
+  "reusedBuild": {
+    "packetSha256": "bfe23fcb3e257dee55d4c2e004d4f7ae56f66fa232164efbd544c36ebc1d7f74",
+    "runId": "investigation-workspace-w13-20261220-screen1",
+    "buildManifestSha256": "2e1e74b3684c8a80b0663734551ae855fa67221cc81a6dec444e8ceb34324c06",
+    "buildEvidenceSha256": "54d79ab32e3eb2a0f9c1fd4a47eef83460f66dd1e8b9073ab6bf32a446bd1462"
+  },
+  "r5SavedChecksVerified": 12,
+  "r6SealedFilesVerified": 60,
+  "receiptActive": false,
+  "attemptConsumed": false,
+  "runs": 0,
+  "rebuild": false,
+  "physicalExecution": false,
+  "liveModelCalls": 0,
+  "limitations": [
+    "Rehearsal-only packet reusing sealed W13 production Build read-only; zero rebuild performed.",
+    "Sets the fixture runtime environment after consumed-phase verification, because lazy W13 common-module imports sanitize it; retains the R6 host-PG PS5 exit-code handling.",
+    "Rehearsal-phase RAM floor remains owner-requested 768 MiB.",
+    "HTTP loopback rehearsal with development backend cookie policy, not HTTPS production deployment.",
+    "Existing frozen Win32 Job containment is reused; this invocation does not build or qualify native binaries.",
+    "PostgreSQL is fresh native Windows; Redis requires the existing Docker Linux engine and exact local immutable image; no pull.",
+    "No API process restart, live model calls, or full accessibility certification is claimed."
+  ]
+}

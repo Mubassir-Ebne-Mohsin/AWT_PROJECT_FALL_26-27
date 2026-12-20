@@ -1,0 +1,32 @@
+C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\css-bridge.cjs:4
+function wire(config,{loaderPath,snapshotRoot,nextVersion,loaderVersion}){assert.equal(nextVersion,'16.4.6','NEXT_VERSION_BINDING');assert.equal(loaderVersion,'4.3.3','TAILWIND_VERSION_BINDING');assert.ok(path.isAbsolute(loaderPath)&&path.isAbsolute(snapshotRoot));assert.ok(Array.isArray(config.module?.rules),'CSS_RULES_REQUIRED');for(const rule of config.module.rules){if(!rule||typeof rule!=='object')continue;for(const file of ['/tmp/NEXTJS_CSS_DETECTION_FILE.css','/tmp/NEXTJS_CSS_DETECTION_FILE.scss','/tmp/NEXTJS_CSS_DETECTION_FILE.sass','/tmp/NEXTJS_CSS_DETECTION_FILE.less','/tmp/NEXTJS_CSS_DETECTION_FILE.styl'])}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^
+
+SyntaxError: Unexpected token '}'
+    at new Script (node:vm:117:7)
+    at fs.readFileSync (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\fault-preload.cjs:4:453)
+    at defaultLoadImpl (node:internal/modules/cjs/loader:1148:17)
+    at loadSource (node:internal/modules/cjs/loader:1838:20)
+    at Object..js (node:internal/modules/cjs/loader:1936:44)
+    at Module.load (node:internal/modules/cjs/loader:1533:32)
+    at Module._load (node:internal/modules/cjs/loader:1335:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1556:12)
+    at require (node:internal/modules/helpers:152:16)
+
+Node.js v24.14.1
+✖ C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\policy.test.cjs (69.3466ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 80.3814
+
+✖ failing tests:
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\policy.test.cjs:1:1
+✖ C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\policy.test.cjs (69.3466ms)
+  'test failed'

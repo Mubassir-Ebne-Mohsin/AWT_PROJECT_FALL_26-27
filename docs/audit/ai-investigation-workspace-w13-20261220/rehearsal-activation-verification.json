@@ -1,0 +1,32 @@
+{
+  "status": "REHEARSAL_RECEIPT_ACTIVE_ATTEMPT_UNUSED",
+  "activatedAt": "2026-12-20T11:56:57Z",
+  "packetSha256": "bfe23fcb3e257dee55d4c2e004d4f7ae56f66fa232164efbd544c36ebc1d7f74",
+  "runId": "investigation-workspace-w13-20261220-screen1",
+  "buildManifestSha256": "2e1e74b3684c8a80b0663734551ae855fa67221cc81a6dec444e8ceb34324c06",
+  "buildEvidenceSha256": "54d79ab32e3eb2a0f9c1fd4a47eef83460f66dd1e8b9073ab6bf32a446bd1462",
+  "rehearsalMinimumAvailableMiB": 2048,
+  "archivedInactiveRehearsalReceipt": {
+    "path": "docs/audit/ai-investigation-workspace-w13-20261220/approval.rehearsal.inactive.archive.json",
+    "sha256": "5c899c2afcef2f4aaa44db65917a329dc329c78388f2a4bedcf22b5377219d0f"
+  },
+  "activeRehearsalReceipt": {
+    "path": "docs/audit/ai-investigation-workspace-w13-20261220/approval.rehearsal.json",
+    "sha256": "743e469cefa8919be74994e598045e6800d31e77521c7dc8eb9f0449bb13cab4",
+    "authorized": true,
+    "phase": "rehearsal",
+    "attemptsAuthorized": 1,
+    "liveModelCallsAuthorized": false
+  },
+  "checks": {
+    "approvalRehearsalExit": 0,
+    "approvalRehearsalOutput": {
+      "activeReceiptVerified": true,
+      "phase": "rehearsal"
+    },
+    "attemptRehearsalExists": false
+  },
+  "physicalExecutionOccurred": false,
+  "liveModelCalls": 0,
+  "ownerCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File docs\\audit\\ai-investigation-workspace-w13-20261220\\Run-BrowserRehearsal.ps1 -Execute"
+}

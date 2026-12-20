@@ -1,0 +1,51 @@
+FAULT_APPLIED:nonzeroExit
+✔ snapshot allowlist excludes secrets, owner caches, traversal and arbitrary files (1.8081ms)
+✔ sanitized environment has no credential or inherited Node preload passthrough (0.2716ms)
+✔ real backend uses only isolated database/cache and disables all model-facing features (1.1901ms)
+✔ receipt must authorize exact packet, run, one attempt and no live calls (1.4198ms)
+✔ Redis removal identity rejects wrong owner, image, name and malformed IDs (0.617ms)
+✔ Redis plan is bounded, digest pinned, loopback-only and never pulls (0.1793ms)
+✔ snapshot config preserves original settings and adds only explicit bundler root (207.8413ms)
+✔ streaming hash detects changed files and walk rejects undeclared links (24.2995ms)
+✔ command success waits for actual exit with direct file handles and closes evidence (8.8931ms)
+✔ command deadline fails even when kill races a zero exit (108.2545ms)
+✖ nonzero and failed spawn cannot become command success (7.0237ms)
+✔ resource observer preserves 2048MiB boundary and reports a low sample (8.0332ms)
+✔ browser rehearsal uses actual routes/auth and forbids inference rather than fake replies (2.2652ms)
+✔ PowerShell review mode returns before native, Docker, preflight or consumption (1.8932ms)
+✔ browser policy permits reads/manual review but refuses model dispatch and external services (0.4248ms)
+✔ integrity verification checks every file with at most eight in-flight hashes (26.868ms)
+✔ build preflight never invokes Docker even when Docker is unavailable (0.5583ms)
+✔ rehearsal alone checks the exact Redis image and absence (0.3573ms)
+✔ low memory and CPU errors report the actual observation before any Docker query (0.2456ms)
+✔ Docker and image failures are explicit and never trigger a pull (0.1305ms)
+✔ phase receipts cannot cross-authorize and rehearsal requires the exact sealed build (0.544ms)
+✔ cleanup authority retains receipt/consumed-ledger checks without depending on intact build output (0.3153ms)
+✔ phase memory validation rejects low/mislabelled or discontinuous observations (0.3013ms)
+✔ one-attempt ledger writes never overwrite prior evidence (3.3589ms)
+✔ each phase verifies its own native process proof and failed builds cannot qualify (5.6055ms)
+✔ failed, resource-invalid or incomplete build results cannot qualify the rehearsal (0.52ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 25
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 498.9957
+
+✖ failing tests:
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-workspace-w2\policy.test.cjs:16:1
+✖ nonzero and failed spawn cannot become command success (7.0237ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w2\policy.test.cjs:16:131)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }

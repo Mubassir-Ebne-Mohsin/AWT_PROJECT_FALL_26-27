@@ -1,0 +1,46 @@
+{
+  "status": "BUILD_ONLY_RECEIPT_ACTIVE_ATTEMPT_UNUSED",
+  "activatedAt": "2026-12-20T10:45:21Z",
+  "packetSha256": "9a9d99a4130b77803fc8bad81ee67f93f864af9dd4876f3ef8264a96881b37f4",
+  "runId": "investigation-workspace-w9-20261220-screen1",
+  "compilerProfile": "WEBPACK_SERIAL_TAILWIND_V2",
+  "pinsVerified": 64413,
+  "archivedInactiveBuildReceipt": {
+    "path": "docs/audit/ai-investigation-workspace-w9-20261220/approval.build.inactive.archive.json",
+    "sha256": "616891fddad5b48be02fce80ec86bffb8faf7a7090e9906b70b7a03df140af07"
+  },
+  "activeBuildReceipt": {
+    "path": "docs/audit/ai-investigation-workspace-w9-20261220/approval.build.json",
+    "sha256": "cb99d7c94f704c1c1ced1a66af3cbf48a4ccd2d68558c71d52352ed54509e925",
+    "authorized": true,
+    "phase": "build",
+    "attemptsAuthorized": 1,
+    "liveModelCallsAuthorized": false
+  },
+  "rehearsalReceiptUnchanged": {
+    "path": "docs/audit/ai-investigation-workspace-w9-20261220/approval.rehearsal.json",
+    "sha256": "7e81251ebfc5ee5d47ac1bc119691ffefd451e361e68a8e56e6a88a3f83c8b1a",
+    "authorized": false,
+    "phase": "rehearsal",
+    "buildManifestSha256": null,
+    "buildEvidenceSha256": null,
+    "liveModelCallsAuthorized": false
+  },
+  "checks": {
+    "approvalBuildExit": 0,
+    "approvalBuildOutput": {
+      "activeReceiptVerified": true,
+      "phase": "build"
+    },
+    "approvalRehearsalExit": 2,
+    "approvalRehearsalError": "OWNER_AUTHORIZATION_REQUIRED",
+    "attemptBuildExists": false,
+    "attemptRehearsalExists": false,
+    "runsDirExists": false
+  },
+  "physicalExecutionOccurred": false,
+  "preflightOccurred": false,
+  "nativeLoadingOccurred": false,
+  "liveModelCalls": 0,
+  "ownerCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File docs\\audit\\ai-investigation-workspace-w9-20261220\\Run-NextBuild.ps1 -Execute"
+}

@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-17",
+  "scope": "I2_FAILED_ATTEMPT_REVIEW_AND_DRIVER_R2",
+  "status": "CORRECTED_OFFLINE_FRESH_PACKET_INACTIVE",
+  "oldRun": {
+    "id": "investigation-i2-94c5d8e62f684a8c9784c92f44343512",
+    "packetSha256": "aeca77f0a51f9acd4e970787208529998024ab4195ebeca9ccab670a5e954954",
+    "attemptConsumed": true,
+    "testsAttempted": 1,
+    "passed": 0,
+    "failureCode": "28000",
+    "failureMessage": "no PostgreSQL user name specified in startup packet",
+    "resourceFailure": false,
+    "minimumObservedAvailableMiB": 2556.89453125,
+    "cleanup": {
+      "hostProcessesStopped": true,
+      "postgresStopped": true,
+      "browserStopped": true,
+      "clusterDirectoryRemoved": true
+    },
+    "tempDirectoryAbsent": true,
+    "sealedFilesVerified": 21,
+    "allRunFilesUnchanged": 22,
+    "browserStarted": false,
+    "migrationsApplied": false
+  },
+  "fix": {
+    "directPgUses": "user",
+    "typeOrmKeeps": "username",
+    "nativeDriverTimeoutsTopLevel": true,
+    "connectFailureEndInFinally": true,
+    "applicationSourceChanged": false,
+    "existingTestsModified": false
+  },
+  "newPacket": {
+    "sha256": "892eb01f56d236ef8f0ab317a3d2cc1cc54f8ce320265341f6d52fe117ae031b",
+    "pins": 1163,
+    "runId": "investigation-i2-e24609268e9b494db97e8bcad1560ded",
+    "executionAuthorized": false,
+    "attemptConsumed": false,
+    "liveModelCallsAuthorized": false,
+    "compiledRuntimeReused": true
+  },
+  "tests": {
+    "driverAndApproval": 8,
+    "harnessGuards": 7,
+    "oldBugReproducedOffline": true,
+    "noPhysicalConnections": true
+  },
+  "originalPassingEvidenceUnchanged": 47,
+  "noNewPhysicalRun": true,
+  "noCommitOrPush": true,
+  "limitations": [
+    "Corrected connection settings are verified through the real pg configuration parser and fakes, not a new live connection.",
+    "Migrations, registered HTTP and physical browser journeys remain unqualified.",
+    "The old consumed authorization cannot activate a fresh attempt; a separate exact owner authorization is required."
+  ]
+}

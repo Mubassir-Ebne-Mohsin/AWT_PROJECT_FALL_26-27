@@ -1,0 +1,60 @@
+{
+  "scope": "BUILDER_CURSOR_COMPANION",
+  "artwork": "original inline SVG helmet, wrench, screwdriver, sleeves and two tiny gloved hands, based on supplied visual references",
+  "gesture": {
+    "delayVisibleMs": 20000,
+    "durationMs": 2400,
+    "repetitionsPerMount": 1,
+    "pausesCountdownInBackground": true,
+    "reducedMotion": "no gesture scheduled",
+    "cleanup": "countdown/end timers and visibility listener removed"
+  },
+  "tests": {
+    "passed": 22,
+    "failed": 0,
+    "newBuilderCases": 3
+  },
+  "typecheck": "PASS",
+  "faults": [
+    {
+      "fault": "early",
+      "detected": true,
+      "exit": 1
+    },
+    {
+      "fault": "leak",
+      "detected": true,
+      "exit": 1
+    }
+  ],
+  "browser": {
+    "scope": "isolated actual component preview, not an authenticated full-page journey",
+    "desktopDarkWidth": 1440,
+    "mobileLightWidth": 390,
+    "mobileOverflow": false,
+    "helmetAndHandsInsideViewport": true,
+    "realTimerGestureObserved": true,
+    "observerWaitMs": 17704,
+    "observerWaitNote": "observer attached after mount; exact 20-second boundary tested with fake clock",
+    "scratchTransform": "matrix(0.802118, 0.597166, -0.597166, 0.802118, 0, 0)",
+    "consoleErrors": 0
+  },
+  "initialTestIssue": "new fake performance object omitted methods needed by React; corrected to replace now only; initial failure log preserved",
+  "priorTestsModified": false,
+  "committed": false,
+  "liveModelCalls": 0,
+  "files": [
+    {
+      "path": "web/src/components/creation/eye-tracker.tsx",
+      "sha256": "7dcec949b74e3fcb87fdee796922aeefeab7d1215344a47260666db36634a64c"
+    },
+    {
+      "path": "web/src/styles/eye-tracker.css",
+      "sha256": "89becead49918546e23878e133d8feff47e82c5db3abe0271b7d6e4a5201abde"
+    },
+    {
+      "path": "web/tests/eye-tracker-builder.test.cjs",
+      "sha256": "f93fff6b698bc687f62ad3e39b6b9294711db57ad4b7d76fb0296ce0294841cc"
+    }
+  ]
+}

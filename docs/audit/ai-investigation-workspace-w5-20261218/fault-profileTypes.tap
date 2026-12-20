@@ -1,0 +1,86 @@
+✔ streamed inventory checks all targets with no more than eight active hashes (14.6268ms)
+✔ wrong inventory digest rejects before reading target files (4.959ms)
+✔ changed pinned target is rejected (9.9337ms)
+✔ count mismatches and truncated final records reject (18.118ms)
+✔ duplicate and unsorted inventory records reject (13.3641ms)
+✔ malformed records, secret paths, long lines and oversized counts reject (21.1471ms)
+✔ mid-verification observer failure aborts remaining work (4.947ms)
+✔ actual helper projects only snapshot inputs after full verification (4.9264ms)
+✔ saved acceptance requires actual helper/start/parent PID linkage and complete parse stages (3.3739ms)
+✔ helper command deadline is passed prospectively without extending compiler or phase limits (1.6795ms)
+FAULT_APPLIED:profileTypes
+✔ snapshot allowlist excludes secrets, owner caches, traversal and arbitrary files (2.7936ms)
+✔ sanitized environment has no credential or inherited Node preload passthrough (0.5111ms)
+✔ real backend uses only isolated database/cache and disables all model-facing features (0.351ms)
+✔ receipt must authorize exact packet, run, one attempt and no live calls (1.8994ms)
+✔ Redis removal identity rejects wrong owner, image, name and malformed IDs (1.1889ms)
+✔ Redis plan is bounded, digest pinned, loopback-only and never pulls (0.286ms)
+✔ snapshot config uses exact reviewed profile while preserving all source text (281.6388ms)
+✔ streaming hash detects changed files and walk rejects undeclared links (48.2281ms)
+✔ command success waits for actual exit with direct file handles and closes evidence (7.436ms)
+✔ command deadline fails even when kill races a zero exit (108.0064ms)
+✔ nonzero and failed spawn cannot become command success (9.6341ms)
+✔ resource observer preserves 2048MiB boundary and reports a low sample (6.4933ms)
+✔ browser rehearsal uses actual routes/auth and forbids inference rather than fake replies (1.2064ms)
+✔ PowerShell review mode returns before native, Docker, preflight or consumption (2.2387ms)
+✔ browser policy permits reads/manual review but refuses model dispatch and external services (0.4961ms)
+✔ integrity verification checks every file with at most eight in-flight hashes (40.829ms)
+✔ build preflight never invokes Docker even when Docker is unavailable (0.4035ms)
+✔ rehearsal alone checks the exact Redis image and absence (0.2832ms)
+✔ low memory and CPU errors report the actual observation before any Docker query (0.2337ms)
+✔ Docker and image failures are explicit and never trigger a pull (0.1254ms)
+✔ phase receipts cannot cross-authorize and rehearsal requires the exact sealed build (0.7765ms)
+✔ cleanup authority retains receipt/consumed-ledger checks without depending on intact build output (0.4341ms)
+✔ phase memory validation rejects low/mislabelled or discontinuous observations (0.3273ms)
+✔ one-attempt ledger writes never overwrite prior evidence (3.141ms)
+✔ each phase verifies its own native process proof and failed builds cannot qualify (4.7633ms)
+✔ failed, resource-invalid or incomplete build results cannot qualify the rehearsal (0.4523ms)
+✔ PowerShell uses only the verified lean control file, never ConvertFrom-Json on the pin manifest (2.5362ms)
+✔ lean control projection contains no pin or source arrays and stays small (0.6236ms)
+✔ short-lived preparation ends before compilation and final verification follows compiler exit (10.2938ms)
+✔ preserved W2 implementation reproduces large manifest retention under the same guard (6.8051ms)
+✔ compiler sampler writes bounded process memory and closes on normal exit without a service (0.8574ms)
+✔ compiler sampler preserves the exact memory floor and reports low memory (0.6642ms)
+✔ compiler rows reject wrong PID, broken sequence and invalid allocation evidence (1.1389ms)
+✔ long-lived build controller has no pin-array parsing and retains original compiler/typecheck flags (0.3992ms)
+✔ installed Node accepts reviewed preload paths containing Windows spaces (80.0549ms)
+FAULT_APPLIED:profileTypes
+✖ actual derived config disables only build cache, retains CSS and security headers and typecheck (268.2663ms)
+✔ profile refuses cache enablement, ignored type errors, extra workers and a compiler switch (1.0542ms)
+✔ derivation refuses prior skipped checks or incompatible compiler hooks and ambiguous exports (19.54ms)
+✔ finished TypeScript evidence is mandatory and skip/error-only logs cannot qualify (0.8864ms)
+✔ snapshot profile identity, config source pin and derived byte hashes are bound (5.6974ms)
+✔ actual build orchestration validates profile before compilation and TypeScript before finalization (4.1311ms)
+✔ installed Next success marker and stdout spinner are checked without running a build (2.15ms)
+✔ profile descriptor binds the exact compiler, cache, typecheck, worker and heap identity (0.3226ms)
+ℹ tests 53
+ℹ suites 0
+ℹ pass 52
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 759.3464
+
+✖ failing tests:
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-workspace-w5\profile.test.cjs:5:1
+✖ actual derived config disables only build cache, retains CSS and security headers and typecheck (268.2663ms)
+  AssertionError [ERR_ASSERTION]: PROFILE_TYPECHECK_REQUIRED
+  
+  true !== false
+  
+      at Object.validate (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w5\profile.cjs:4:193)
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w5\profile.test.cjs:5:246)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

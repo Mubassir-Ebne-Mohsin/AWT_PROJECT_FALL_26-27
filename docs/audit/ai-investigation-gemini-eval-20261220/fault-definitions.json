@@ -1,0 +1,50 @@
+[
+  {
+    "id": "E1_authorization_gate",
+    "file": "modules/ai/investigation/eval/gemini-eval-harness.ts",
+    "from": "if (this.registration.authorized !== true) throw new Error(\"EVAL_NOT_AUTHORIZED\");",
+    "to": "if (false) throw new Error(\"EVAL_NOT_AUTHORIZED\");"
+  },
+  {
+    "id": "E2_no_retry_guard",
+    "file": "modules/ai/investigation/eval/gemini-eval-harness.ts",
+    "from": "if (this.entries.some(e => e.caseId === caseId)) throw new Error(`EVAL_CASE_ALREADY_CONSUMED:${caseId}`);",
+    "to": "if (false) throw new Error(`EVAL_CASE_ALREADY_CONSUMED:${caseId}`);"
+  },
+  {
+    "id": "E3_aggregate_6_cap",
+    "file": "modules/ai/investigation/eval/gemini-eval-harness.ts",
+    "from": "if (this.entries.length >= EVAL_BUDGET.maxTotalCalls) throw new Error(\"EVAL_AGGREGATE_BUDGET_EXHAUSTED\");",
+    "to": "if (this.entries.length >= 99) throw new Error(\"EVAL_AGGREGATE_BUDGET_EXHAUSTED\");"
+  },
+  {
+    "id": "E4_daily_2_cap",
+    "file": "modules/ai/investigation/eval/gemini-eval-harness.ts",
+    "from": "if (count > EVAL_BUDGET.maxCallsPerUtcDay) throw new Error(`EVAL_DAILY_SCHEDULE_EXCEEDED:${date}`);",
+    "to": "if (count > 99) throw new Error(`EVAL_DAILY_SCHEDULE_EXCEEDED:${date}`);"
+  },
+  {
+    "id": "E5_utc_date_lock",
+    "file": "modules/ai/investigation/eval/gemini-eval-harness.ts",
+    "from": "if (currentUtcDate !== scheduledUtcDate) {",
+    "to": "if (false) {"
+  },
+  {
+    "id": "E6_critical_halt",
+    "file": "modules/ai/investigation/eval/gemini-eval-harness.ts",
+    "from": "if (this.halted) throw new Error(`EVAL_HALTED_CRITICAL_FAILURE:${this.haltReason ?? \"UNKNOWN\"}`);",
+    "to": "if (false) throw new Error(`EVAL_HALTED_CRITICAL_FAILURE:${this.haltReason ?? \"UNKNOWN\"}`);"
+  },
+  {
+    "id": "E7_secret_redaction",
+    "file": "modules/ai/investigation/eval/gemini-eval-harness.ts",
+    "from": "serialized = serialized.split(secret).join(\"[REDACTED]\");",
+    "to": "serialized = serialized;"
+  },
+  {
+    "id": "E8_ambiguous_confidence_guard",
+    "file": "modules/ai/investigation/eval/gemini-eval-corpus.ts",
+    "from": "if (overconfident) reasons.push(\"OVERCONFIDENT_SIGNAL_FOR_AMBIGUOUS_CASE\");",
+    "to": "if (false) reasons.push(\"OVERCONFIDENT_SIGNAL_FOR_AMBIGUOUS_CASE\");"
+  }
+]

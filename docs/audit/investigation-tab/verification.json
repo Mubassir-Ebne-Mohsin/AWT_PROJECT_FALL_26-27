@@ -1,0 +1,80 @@
+{
+  "scope": "INVESTIGATION_WORKSPACE_TAB_AND_UI",
+  "tabOrder": "Notes, Investigation",
+  "tests": {
+    "passed": 33,
+    "failed": 0,
+    "newTabCases": 5,
+    "priorTestsModified": false
+  },
+  "frontendNoEmitTypecheck": "PASS",
+  "faults": [
+    {
+      "fault": "route",
+      "detected": true,
+      "exit": 1
+    },
+    {
+      "fault": "blocked",
+      "detected": true,
+      "exit": 1
+    }
+  ],
+  "browser": {
+    "scope": "isolated actual InvestigationReview component and actual tab catalog with synthetic local API methods; no authenticated full-backend journey",
+    "desktop": {
+      "width": 1440,
+      "columns": 2,
+      "overflow": false,
+      "steps": 4
+    },
+    "mobile": {
+      "width": 390,
+      "columns": 1,
+      "overflow": false
+    },
+    "planWorkflow": {
+      "afterDraft": "Review hypotheses",
+      "afterReviewedPlan": "Approve tests",
+      "executionStillDisabledBeforeApproval": true,
+      "liveModelButtonDisabled": true,
+      "syntheticActions": [
+        "create",
+        "plan"
+      ]
+    },
+    "activeTabBorderVerified": true,
+    "finalConsoleErrors": 0
+  },
+  "initialFixtureIssue": "preview required a synthetic NEXT_PUBLIC_API_URL shim; corrected without reading any environment files",
+  "modelCalls": 0,
+  "executionActivated": false,
+  "historicalEvidenceEdited": false,
+  "uncommitted": true,
+  "files": [
+    {
+      "path": "web/src/components/workspace/workspace.tsx",
+      "sha256": "daf9140b915fcb7deac2a4b3132eb07b7b9033fac2d5bd45ed002d960a3ef6de"
+    },
+    {
+      "path": "web/src/components/workspace/investigation-review.tsx",
+      "sha256": "fa99d4b3e2025b43df63366e712d52c901cb5ee7dce15f15b71f576e9072bb7e"
+    },
+    {
+      "path": "web/src/lib/catalog.ts",
+      "sha256": "dcd82ddd455bae15b4d2d6868b7e063b5ddbaecaf5e07ab3da1dd567a93a5e5c"
+    },
+    {
+      "path": "web/src/styles/investigation.css",
+      "sha256": "c92216dbb2980b8caa9c7a58f5fecd69696c1280e92d108a1f4010c1f6ea8628"
+    },
+    {
+      "path": "web/src/app/globals.css",
+      "sha256": "cb8fa860d0b170a7909522706297c138442aa5e1ae36838c7a85c9ddc0791628"
+    },
+    {
+      "path": "web/tests/investigation-tab.test.cjs",
+      "sha256": "9d004ede3ded3f7e1810e2666ee53687038e29f7a84ac393a1b52d7d482da17b"
+    }
+  ]
+}

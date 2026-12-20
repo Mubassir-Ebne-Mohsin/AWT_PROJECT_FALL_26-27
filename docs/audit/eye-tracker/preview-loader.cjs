@@ -1,0 +1,1 @@
+module.exports=function(source){return require("C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\web\\node_modules\\.pnpm\\typescript@5.9.3\\node_modules\\typescript\\lib\\typescript.js").transpileModule(source,{compilerOptions:{target:9,module:99,jsx:4,esModuleInterop:true}}).outputText};

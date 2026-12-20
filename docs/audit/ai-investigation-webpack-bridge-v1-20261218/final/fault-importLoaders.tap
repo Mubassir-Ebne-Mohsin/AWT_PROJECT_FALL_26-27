@@ -1,0 +1,83 @@
+FAULT_APPLIED:importLoaders
+✖ nested CSS chain retains built-in rules, metadata, postcss and plugins (2.2824ms)
+✖ CSS Module and Lightning CSS chains keep their options and import counts (0.4754ms)
+✔ top-level CSS takeover, empty chains and missing built-in metadata reject (0.6769ms)
+✔ duplicate, Sass, dynamic and ambiguous chains reject before applying changes (0.7979ms)
+✔ unsupported versions, invalid import counts and cyclic rules reject (0.6279ms)
+✔ Webpack profile keeps typechecking, serial workers and header/Turbopack objects (0.4519ms)
+✔ profile rejects ownership failure, existing hooks and skipped typechecking (0.244ms)
+✔ profile schema accepts the proposal and preserves unchanged memory limits (138.0306ms)
+✔ worker success needs start, valid handshake, exit, close and raw memory (1.1594ms)
+✔ missing expected worker, handshake or close cannot pass (0.2941ms)
+✔ handshake parent/heap/recorder faults permanently reject success (0.2935ms)
+✔ abnormal exit is retained and cannot be repaired or accepted (0.2286ms)
+✔ unexpected close, duplicate PID and process errors reject (0.2399ms)
+✔ original deadline, backward clocks and missing handshake timeout stop (0.1585ms)
+✔ evidence I/O failures are stop conditions (0.1362ms)
+✔ worker raw memory rejects missing samples, wrong parent, skipped floor and invalid counters (0.5831ms)
+✔ snapshot copies cannot mutate worker truth (0.1274ms)
+✔ argument validation accepts reviewed space-containing preload and rejects lost/extra hooks (0.649ms)
+✔ fork guard joins actual EventEmitter exit/close and restores only after reconciliation (0.6067ms)
+✔ explicit child env dropping preload fails before fork (0.2049ms)
+✔ different executable, native spawn and untracked thread launch reject (0.3621ms)
+✔ closed or expired ledgers refuse launch before calling fork (0.2459ms)
+✔ runtime installs explicit owned recorder and fast worker exits reconcile before next poll (4.0087ms)
+✔ missing child recorder handshake stops on exit before close (1.1093ms)
+✔ missing child close or child completion prevents successful root completion (1.2717ms)
+✔ 2047 MiB recorder sample produces stop sentinel and cannot complete (0.4873ms)
+✔ slow missing handshake expires at original bounded handshake time (0.5454ms)
+✔ memory evidence write failure cannot become verified completion (0.337ms)
+✔ saved tree rejects absent evidence, wrong parent or run, false memory counts and missing journal events (11.1157ms)
+✔ empty compiler worker tree cannot be saved as a qualified root (0.4253ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 28
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 252.961
+
+✖ failing tests:
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\policy.test.cjs:5:1
+✖ nested CSS chain retains built-in rules, metadata, postcss and plugins (2.2824ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\policy.test.cjs:5:242)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\policy.test.cjs:6:1
+✖ CSS Module and Lightning CSS chains keep their options and import counts (0.4754ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\policy.test.cjs:6:329)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

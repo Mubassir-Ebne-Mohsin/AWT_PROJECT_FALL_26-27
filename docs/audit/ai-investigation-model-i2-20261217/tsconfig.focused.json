@@ -1,0 +1,18 @@
+{
+  "extends": "../../../nest-boilerplate/nest-boilerplate/tsconfig.build.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "incremental": false,
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "../../../nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation-model.ts",
+    "../../../nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/gemini-investigation.provider.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}

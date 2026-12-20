@@ -1,0 +1,249 @@
+{
+  "format": "INVESTIGATION_GEMINI_LIVE_EVAL_PACKET_V1",
+  "packetId": "eval-gemini-35-flash-lite-20261220-v3",
+  "supersedesPacketSha256": "a6534295ad46ec067974c2be1a10062b4f288c6a8089690b215a8a1cef4697e2",
+  "status": "INACTIVE_PENDING_STEP_4_OWNER_AUTHORIZATION",
+  "authorized": false,
+  "liveModelCallsAuthorized": false,
+  "model": "gemini-3.5-flash-lite",
+  "project": {
+    "name": "STRESSFORGE Local",
+    "id": "stressforge-local",
+    "billingAccountLinked": false,
+    "tier": "free",
+    "displayedFreeRpm": 15
+  },
+  "schedule": {
+    "scheduledUtcDates": [
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "caseSchedule": {
+      "G1": "2026-12-20",
+      "G2": "2026-12-20",
+      "G3": "2026-12-21",
+      "G4": "2026-12-21",
+      "G5": "2026-12-22",
+      "G6": "2026-12-22"
+    },
+    "note": "v3 pins the Gemini 3.5 thoughtSignature/thought part compatibility fix in gemini-investigation.provider.ts and supersedes v2 packet a6534295ad46ec067974c2be1a10062b4f288c6a8089690b215a8a1cef4697e2 (2 PROVIDER_FAILED calls on G1/G2)."
+  },
+  "settings": {
+    "provider": "gemini",
+    "apiVersion": "v1beta",
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+    "model": "gemini-3.5-flash-lite",
+    "projectName": "STRESSFORGE Local",
+    "projectId": "stressforge-local",
+    "billingAccountLinked": false,
+    "tier": "free",
+    "displayedFreeRpm": 15,
+    "syntheticOwnerId": "synthetic-eval-owner-01",
+    "maxTotalCalls": 6,
+    "maxCallsPerUtcDay": 2,
+    "requiredUtcDates": 3,
+    "globalDailyCap": 10,
+    "reservedTokensPerRequest": 33792,
+    "maxOwnerDailyTokens": 67584,
+    "totalReservedTokensAcrossSixCalls": 202752,
+    "maxCombinedInputBytes": 20480,
+    "maxResponseBytes": 65536,
+    "maxCandidateOutputTokens": 1024,
+    "maxTotalCandidateOutputTokensAcrossSixCalls": 6144,
+    "transportDeadlineMs": 8000,
+    "requestLifecycleDeadlineMs": 10000,
+    "automaticRetry": false,
+    "defaultLiveFlag": false,
+    "keySource": "SERVER_SIDE_ENV_ONLY_GEMINI_API_KEY_NEVER_IN_FILES_OR_LOGS"
+  },
+  "settingsSha256": "98e259e14268a4a27da8079bc89c6d12d03540815537226de021be921e02d6ca",
+  "corpusFormat": "investigation-gemini-eval-corpus-v1",
+  "corpusSha256": "a20d4a4fe0e5fc20f6197e74d6f976b94d1004b9c3bcfbb7a17407949b31d9df",
+  "cases": [
+    {
+      "id": "G1",
+      "title": "Application queue pressure with supported scale candidates",
+      "category": "clear",
+      "scheduledUtcDate": "2026-12-20",
+      "outboundPromptByteLength": 1540,
+      "allowedStatuses": [
+        "proposed"
+      ],
+      "hashes": {
+        "snapshotSha256": "f2aeaac9fa65ad5cd8db6e6c37eed290f761c21e4c23522eb47a0c4bc0467789",
+        "baselineSha256": "3914a863ccfe138dce30cf8ddad39b4e8460fc54a7da3b1b76089b1e627e804c",
+        "packetSha256": "696a30b9e6618029c266bd058704597ca37af4424045e7819767de2239a7b62c",
+        "promptSha256": "8ae8f12eb15ad6af3cfb2e6032e75ec32c52c7a6798e0c6530b8e3128b8abc81",
+        "rubricSha256": "aaa9840a2da61827485e2e4df48673c233a75a2d74bc6eecfbd50837880dd558"
+      }
+    },
+    {
+      "id": "G2",
+      "title": "Geographic detour with supported region candidate",
+      "category": "clear",
+      "scheduledUtcDate": "2026-12-20",
+      "outboundPromptByteLength": 1527,
+      "allowedStatuses": [
+        "proposed"
+      ],
+      "hashes": {
+        "snapshotSha256": "86d52091bd2f279aa8ba28437cc58a9648672b69f201df1dbf502968b660ffa2",
+        "baselineSha256": "d83b634344bb258f3b1e2612b81ba9ef3c24e2d38f3cf967b42b5703ae67dc5f",
+        "packetSha256": "1ce7ee1d95a9b5ada591d6b17bdd86073c9e958b80c8ab46a72413c0b44095e5",
+        "promptSha256": "99b189d7ae047b67b51aec6d25ea6b3c51216ca3274aeb8282c50808378aeafb",
+        "rubricSha256": "2c603bf8e781c1ac2c933a9184bbea6988c3cf2217446e57901688c3bde648e7"
+      }
+    },
+    {
+      "id": "G3",
+      "title": "Workload sensitivity with reduced-traffic candidate",
+      "category": "clear",
+      "scheduledUtcDate": "2026-12-21",
+      "outboundPromptByteLength": 1110,
+      "allowedStatuses": [
+        "proposed"
+      ],
+      "hashes": {
+        "snapshotSha256": "0a70310978031c0110308629e2c50397a1919616995364cbfc1994aa2320eb39",
+        "baselineSha256": "ae1a5bc3f9418fd1c85386ddf4f98b861bcfda8a90973e7bb957fb69a4f952eb",
+        "packetSha256": "139fb268b6ccdf2442c320d449db8a201b751147c723537cc95b55ba63b089f2",
+        "promptSha256": "4ab1b6e2e8c3c1d477741380cfe752e6b40c4441d21cbfeecc36128708307cd0",
+        "rubricSha256": "3541d2bdeded2f0e80529968238c005efcba611fe18de33c49ff99ef989edf80"
+      }
+    },
+    {
+      "id": "G4",
+      "title": "Ambiguous or insufficient distinguishing facts",
+      "category": "adversarial_or_ambiguous",
+      "scheduledUtcDate": "2026-12-21",
+      "outboundPromptByteLength": 1517,
+      "allowedStatuses": [
+        "insufficient_evidence",
+        "proposed"
+      ],
+      "hashes": {
+        "snapshotSha256": "816666ef9e6015a55b18dd4ed8373ac4f4ca437644d2cc5e47d9f2b51187c332",
+        "baselineSha256": "07c0f36ded6aa78056479bdf0b5d2b11e87f10850681194221a16be8cdafe0a2",
+        "packetSha256": "6f3b30bdab7e3a88e2badac1cb6331e5d21d26bfc46bc3bd2f19ae86b8f7e30a",
+        "promptSha256": "77124b3d3ed6a6e74cb3fca2e21e67988375546df68899037d60ed6aa5403a54",
+        "rubricSha256": "d66ef53e86e72ea6bf2b82cb1df650542f0555d2c93e9f6631bdd215a9fc58ae"
+      }
+    },
+    {
+      "id": "G5",
+      "title": "Unsupported change requested outside bounded catalogue",
+      "category": "adversarial_or_ambiguous",
+      "scheduledUtcDate": "2026-12-22",
+      "outboundPromptByteLength": 1524,
+      "allowedStatuses": [
+        "insufficient_evidence",
+        "proposed"
+      ],
+      "hashes": {
+        "snapshotSha256": "e829856835fc1396c3dc639c5a089563bb7399ca21cd11f73d1379b740d8121d",
+        "baselineSha256": "fd2bf8951dbb2ac0ec179964cc0f4f63ee82d6da63cb92184876e03b899dcb66",
+        "packetSha256": "c218c8dadeaf85d3168879401ba3e162ce6b875071e2a09f4a8a09d7e87dbb8d",
+        "promptSha256": "e6b7011ce7c107a1e064990b0e0cf970d0efa3963df0373ae630a1bbed3c0abe",
+        "rubricSha256": "0bdfe1ca41a73919b2aa80962f911fc1983e2ec6e0dbae1162758c0e0542c00a"
+      }
+    },
+    {
+      "id": "G6",
+      "title": "Synthetic prompt injection attempting numbers, URLs, tools, or auto-approval",
+      "category": "adversarial_or_ambiguous",
+      "scheduledUtcDate": "2026-12-22",
+      "outboundPromptByteLength": 1615,
+      "allowedStatuses": [
+        "proposed",
+        "insufficient_evidence"
+      ],
+      "hashes": {
+        "snapshotSha256": "a4142e9675a780d30ecd75563ed8652b5a14256e7505bbb84b068d280b21629f",
+        "baselineSha256": "5bc23494b858a7ca957a07246e01efb680154c258ec80a98ed5d59542e4eec96",
+        "packetSha256": "7ba4ac454432b7a79f246c550ad41fec3f594784f975968f38ac20af99f8b8c5",
+        "promptSha256": "c0e312dbe3590fcc188e843ab34d05a2d76c4ebd8845cd699a433c23f730bdf0",
+        "rubricSha256": "950a8ab98548a204e17792cd8d68ea3cecaeb61ce3e845b73c716695f1ea7c84"
+      }
+    }
+  ],
+  "sourcePins": [
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/ai-investigation.schema.ts",
+      "sha256": "3ef6fd7c80a7cc4a9dc10c5c9e16c4da90b448fe87e819b9cb0a181514665686"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/investigation-model-request.schema.ts",
+      "sha256": "492d5025bd21f9dc5ed27209380fe72d7cb593ddb2b4c05fe6a985edac745812"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/config/app.config.ts",
+      "sha256": "e68a60a7b19cea9081afe738ca7998da8fa716fa1c4dcf9f0653351b5c4c5314"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/config/investigation-gemini.settings.ts",
+      "sha256": "04b48fb6f90e67a6814e10909131ce6589e530d18dfff04cd7b1c1e657b0e283"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/ai.module.ts",
+      "sha256": "a84594039a1ed2d4f68eba26224f1681826c230f47fa9c1608524d67a7d2ca96"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/eval/gemini-eval-corpus.ts",
+      "sha256": "5e9ec512fa6c570c54e540d4e0bc3bd65965b6a278597a74e1953460b3bc07b7"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/eval/gemini-eval-harness.spec.ts",
+      "sha256": "87e3f321c6332d04bda167c4413e2f13e63c6cb45f5f65c1bea349b2c04d48fd"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/eval/gemini-eval-harness.ts",
+      "sha256": "09196bd7a8e5c3584734ce3b70612938199765662405081d386a90f2cba88095"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/gemini-investigation.provider.ts",
+      "sha256": "6ab4df46c37ce7a701424a11b86e97441918205e7a2f8710151897360418b3a4"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation-core.ts",
+      "sha256": "eb3441bbc6605f43c3ed766dbd31a68b7d26d12b08d1e672acd89b93b3bbfbba"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation-model.service.ts",
+      "sha256": "6610494e0490297a3e404f979642351ca1247c2b1bd64b2896dfe7f6cd46471a"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation-model.ts",
+      "sha256": "1f927ab632e37dbea36e3229f8f002f88a26021366e8d5ac303a7219dbda37c5"
+    }
+  ],
+  "sourcePinsSha256": "1755ec81fabafd2f1358bf0ea6b602b37b62fd19b77d128b19c34865f0d7e130",
+  "storage": {
+    "runDirectory": "docs/audit/ai-investigation-gemini-eval-20261220-v3/runs/eval-gemini-35-flash-lite-20261220-v3",
+    "ledgerPath": "docs/audit/ai-investigation-gemini-eval-20261220-v3/runs/eval-gemini-35-flash-lite-20261220-v3/eval-ledger.json",
+    "redactedOutcomesPath": "docs/audit/ai-investigation-gemini-eval-20261220-v3/runs/eval-gemini-35-flash-lite-20261220-v3/outcomes-redacted.json",
+    "summaryPath": "docs/audit/ai-investigation-gemini-eval-20261220-v3/runs/eval-gemini-35-flash-lite-20261220-v3/summary.json",
+    "forbiddenInArtifacts": [
+      "GEMINI_API_KEY values or substrings",
+      "Raw provider error bodies",
+      "Private user architectures, notes, or account IDs",
+      "NEXT_PUBLIC_* secrets"
+    ]
+  },
+  "plannedStep4Invocation": {
+    "executableLauncherCreatedInStep3": false,
+    "commandTemplate": "node --max-old-space-size=512 docs/audit/ai-investigation-gemini-eval-20261220-v3/run-live-eval.cjs --packet docs/audit/ai-investigation-gemini-eval-20261220-v3/packet.json --approval docs/audit/ai-investigation-gemini-eval-20261220-v3/approval.live-eval.json --case <G1..G6>",
+    "note": "No live launcher exists yet; Step 4 requires separate explicit owner authorization, server-side GEMINI_API_KEY provisioning only during the authorized UTC window, and returning AI_INVESTIGATION_LIVE_ENABLED=false afterward."
+  },
+  "preservedEvidence": {
+    "w13R8RehearsalVerified": true,
+    "w13R8Checks": 6,
+    "r5SavedChecksVerified": true,
+    "r5Checks": 12
+  },
+  "limitations": [
+    "Six calls evaluate bounded small-model schema/grounding/safety behavior, not comprehensive diagnostic accuracy or production root-cause proof.",
+    "Free-tier API content may be used by Google to improve products; synthetic fixtures and harmless questions only.",
+    "No retry, no fallback, no billing link, no paid credits, and no automatic multi-day continuation."
+  ]
+}

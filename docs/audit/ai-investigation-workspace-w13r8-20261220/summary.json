@@ -1,0 +1,26 @@
+{
+  "status": "SOURCE_FIX_AND_OFFLINE_REGRESSIONS_COMPLETE",
+  "fix": "Scope parent TEMP/TMP around awaited Playwright launchServer, then restore exact presence/values; retain existing profile ownership check and browser cleanup.",
+  "offlineTests": 57,
+  "newBrowserTempTests": 13,
+  "syntaxValidFaultsDetected": 32,
+  "syntaxChecks": 16,
+  "r7SealedFilesVerified": 66,
+  "w13SealedFilesVerified": 63,
+  "w13BuildArtifactsVerified": 638,
+  "r5SavedChecksVerified": 12,
+  "r7BrowserCasesStarted": false,
+  "r7MinimumParentAvailableMiB": 1135.27734375,
+  "r7MinimumHostAvailableMiB": 1146.5234375,
+  "rehearsalMinimumAvailableMiB": 768,
+  "gateChanges": false,
+  "packetPrepared": false,
+  "receiptActivated": false,
+  "rebuild": false,
+  "physicalExecution": false,
+  "liveModelCalls": 0,
+  "limitations": [
+    "Browser and filesystem operations in new regressions were faked. The actual installed Playwright profile-creation expression, Node tmpdir implementation and versioned browser entry path were exercised.",
+    "R7 infrastructure startup/cleanup succeeded but no browser check started. No complete workflow acceptance or future run success is claimed."
+  ]
+}

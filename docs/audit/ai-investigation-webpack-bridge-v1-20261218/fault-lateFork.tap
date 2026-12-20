@@ -1,0 +1,55 @@
+FAULT_APPLIED:lateFork
+✔ nested CSS chain retains built-in rules, metadata, postcss and plugins (1.5529ms)
+✔ CSS Module and Lightning CSS chains keep their options and import counts (0.4084ms)
+✔ top-level CSS takeover, empty chains and missing built-in metadata reject (2.3329ms)
+✔ duplicate, Sass, dynamic and ambiguous chains reject before applying changes (2.5743ms)
+✔ unsupported versions, invalid import counts and cyclic rules reject (3.6401ms)
+✔ Webpack profile keeps typechecking, serial workers and header/Turbopack objects (0.7251ms)
+✔ profile rejects ownership failure, existing hooks and skipped typechecking (0.4526ms)
+✔ profile schema accepts the proposal and preserves unchanged memory limits (163.9603ms)
+✔ worker success needs start, valid handshake, exit, close and raw memory (1.3339ms)
+✔ missing expected worker, handshake or close cannot pass (0.44ms)
+✔ handshake parent/heap/recorder faults permanently reject success (0.5276ms)
+✔ abnormal exit is retained and cannot be repaired or accepted (0.2037ms)
+✔ unexpected close, duplicate PID and process errors reject (0.3848ms)
+✔ original deadline, backward clocks and missing handshake timeout stop (0.3372ms)
+✔ evidence I/O failures are stop conditions (0.3413ms)
+✔ worker raw memory rejects missing samples, wrong parent, skipped floor and invalid counters (1.1318ms)
+✔ snapshot copies cannot mutate worker truth (0.2547ms)
+✔ argument validation accepts reviewed space-containing preload and rejects lost/extra hooks (0.9294ms)
+✔ fork guard joins actual EventEmitter exit/close and restores only after reconciliation (0.7964ms)
+✔ explicit child env dropping preload fails before fork (0.3467ms)
+✔ different executable, native spawn and untracked thread launch reject (0.5256ms)
+✖ closed or expired ledgers refuse launch before calling fork (0.5032ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 21
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 299.9973
+
+✖ failing tests:
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\policy.test.cjs:33:1
+✖ closed or expired ledgers refuse launch before calling fork (0.5032ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\policy.test.cjs:33:307)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

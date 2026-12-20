@@ -1,0 +1,14 @@
+{
+  "extends": "../../../nest-boilerplate/nest-boilerplate/tsconfig.test.json",
+  "compilerOptions": {
+    "incremental": false
+  },
+  "include": [
+    "../../../nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation-global-usage.spec.ts",
+    "../../../nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation-model.*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}

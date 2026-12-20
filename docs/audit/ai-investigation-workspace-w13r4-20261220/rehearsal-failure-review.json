@@ -1,0 +1,22 @@
+{
+  "scope": "W13R4_REHEARSAL_FAILURE_REVIEW",
+  "runId": "investigation-workspace-w13r4-20261220-screen1",
+  "packetSha256": "7372aa35c56e3b353d1d38bb50b455f88208a74cd0c00826d9a41780838c8b0b",
+  "attemptConsumed": true,
+  "sealedFilesVerified": 47,
+  "allSealedHashesMatch": true,
+  "nonAdminGuardPassed": true,
+  "failure": {
+    "step": "pg-init",
+    "executable": "C:\\\\Program Files\\\\PostgreSQL\\\\17\\\\bin\\\\initdb.exe",
+    "pid": 20704,
+    "exitCode": 3221225477,
+    "exitCodeHex": "0xC0000005",
+    "meaning": "Windows STATUS_ACCESS_VIOLATION",
+    "outputBytes": 0
+  },
+  "rootCause": "Even in a non-Admin shell (non-Admin guard passed), running initdb.exe inside OwnedHostTree.cs / Node child crashed with 0xC0000005. Owner direct PowerShell diagnostic (initdb.exe -D %TEMP%\\\\sf-pg-diag\\\\data ...) succeeded with EXIT=0, proving PostgreSQL 17 initdb.exe/pg_ctl.exe must be run directly from PowerShell outside OwnedHostTree.cs (matching proven R5).",
+  "reusedW13BuildIntact": true,
+  "liveModelCalls": 0,
+  "featureComplete": false
+}

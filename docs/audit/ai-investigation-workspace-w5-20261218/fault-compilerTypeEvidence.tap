@@ -1,0 +1,84 @@
+FAULT_APPLIED:compilerTypeEvidence
+✔ streamed inventory checks all targets with no more than eight active hashes (13.4797ms)
+✔ wrong inventory digest rejects before reading target files (3.357ms)
+✔ changed pinned target is rejected (4.087ms)
+✔ count mismatches and truncated final records reject (15.4139ms)
+✔ duplicate and unsorted inventory records reject (12.1102ms)
+✔ malformed records, secret paths, long lines and oversized counts reject (20.2264ms)
+✔ mid-verification observer failure aborts remaining work (5.1744ms)
+✔ actual helper projects only snapshot inputs after full verification (4.5133ms)
+✔ saved acceptance requires actual helper/start/parent PID linkage and complete parse stages (2.141ms)
+✔ helper command deadline is passed prospectively without extending compiler or phase limits (1.3943ms)
+FAULT_APPLIED:compilerTypeEvidence
+✔ snapshot allowlist excludes secrets, owner caches, traversal and arbitrary files (1.8011ms)
+✔ sanitized environment has no credential or inherited Node preload passthrough (0.3244ms)
+✔ real backend uses only isolated database/cache and disables all model-facing features (0.3068ms)
+✔ receipt must authorize exact packet, run, one attempt and no live calls (1.9068ms)
+✔ Redis removal identity rejects wrong owner, image, name and malformed IDs (1.1951ms)
+✔ Redis plan is bounded, digest pinned, loopback-only and never pulls (0.3456ms)
+✔ snapshot config uses exact reviewed profile while preserving all source text (245.3074ms)
+✔ streaming hash detects changed files and walk rejects undeclared links (23.0883ms)
+✔ command success waits for actual exit with direct file handles and closes evidence (19.9043ms)
+✔ command deadline fails even when kill races a zero exit (107.7099ms)
+✔ nonzero and failed spawn cannot become command success (10.1215ms)
+✔ resource observer preserves 2048MiB boundary and reports a low sample (5.5797ms)
+✔ browser rehearsal uses actual routes/auth and forbids inference rather than fake replies (1.1223ms)
+✔ PowerShell review mode returns before native, Docker, preflight or consumption (1.264ms)
+✔ browser policy permits reads/manual review but refuses model dispatch and external services (0.6656ms)
+✔ integrity verification checks every file with at most eight in-flight hashes (48.5531ms)
+✔ build preflight never invokes Docker even when Docker is unavailable (0.7ms)
+✔ rehearsal alone checks the exact Redis image and absence (0.4498ms)
+✔ low memory and CPU errors report the actual observation before any Docker query (0.2714ms)
+✔ Docker and image failures are explicit and never trigger a pull (0.1497ms)
+✔ phase receipts cannot cross-authorize and rehearsal requires the exact sealed build (0.5965ms)
+✔ cleanup authority retains receipt/consumed-ledger checks without depending on intact build output (0.3173ms)
+✔ phase memory validation rejects low/mislabelled or discontinuous observations (0.3188ms)
+✔ one-attempt ledger writes never overwrite prior evidence (2.5989ms)
+✔ each phase verifies its own native process proof and failed builds cannot qualify (5.7331ms)
+✔ failed, resource-invalid or incomplete build results cannot qualify the rehearsal (0.3856ms)
+✔ PowerShell uses only the verified lean control file, never ConvertFrom-Json on the pin manifest (2.4183ms)
+✔ lean control projection contains no pin or source arrays and stays small (0.5553ms)
+✔ short-lived preparation ends before compilation and final verification follows compiler exit (1.0044ms)
+✔ preserved W2 implementation reproduces large manifest retention under the same guard (1.2288ms)
+✔ compiler sampler writes bounded process memory and closes on normal exit without a service (0.7081ms)
+✔ compiler sampler preserves the exact memory floor and reports low memory (0.4095ms)
+✔ compiler rows reject wrong PID, broken sequence and invalid allocation evidence (1.101ms)
+✔ long-lived build controller has no pin-array parsing and retains original compiler/typecheck flags (0.2844ms)
+✔ installed Node accepts reviewed preload paths containing Windows spaces (71.9779ms)
+FAULT_APPLIED:compilerTypeEvidence
+✔ actual derived config disables only build cache, retains CSS and security headers and typecheck (545.3117ms)
+✔ profile refuses cache enablement, ignored type errors, extra workers and a compiler switch (1.4956ms)
+✔ derivation refuses prior skipped checks or incompatible compiler hooks and ambiguous exports (17.0576ms)
+✔ finished TypeScript evidence is mandatory and skip/error-only logs cannot qualify (0.7706ms)
+✔ snapshot profile identity, config source pin and derived byte hashes are bound (4.6863ms)
+✖ actual build orchestration validates profile before compilation and TypeScript before finalization (3.8932ms)
+✔ installed Next success marker and stdout spinner are checked without running a build (1.0541ms)
+✔ profile descriptor binds the exact compiler, cache, typecheck, worker and heap identity (0.1853ms)
+ℹ tests 53
+ℹ suites 0
+ℹ pass 52
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 700.3022
+
+✖ failing tests:
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-workspace-w5\profile.test.cjs:12:1
+✖ actual build orchestration validates profile before compilation and TypeScript before finalization (3.8932ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(skip.error)
+  
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w5\profile.test.cjs:12:462)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,8 @@
+{
+  "stage": "offline PowerShell test helper generation",
+  "observed": "PowerShell parse failure before any test command executed",
+  "reason": "JavaScript string replacement interpreted a dollar-apostrophe sequence in the inserted helper as a replacement token.",
+  "correction": "Rebuilt the task-owned offline helper from frozen R6 with function replacements; final16checks pass.",
+  "preserved": "initial-Test-LauncherOffline.ps1.txt",
+  "runtimeLauncherChanged": false
+}

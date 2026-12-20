@@ -1,0 +1,65 @@
+FAULT_APPLIED:memoryOpt
+✔ nested CSS chain retains built-in rules, metadata, postcss and plugins (1.4331ms)
+✔ CSS Module and Lightning CSS chains keep their options and import counts (0.385ms)
+✔ top-level CSS takeover, empty chains and missing built-in metadata reject (1.3689ms)
+✔ duplicate, Sass, dynamic and ambiguous chains reject before applying changes (0.9373ms)
+✔ unsupported versions, invalid import counts and cyclic rules reject (0.6429ms)
+✖ Webpack profile keeps typechecking, serial workers and header/Turbopack objects (0.4133ms)
+✔ profile rejects ownership failure, existing hooks and skipped typechecking (0.2896ms)
+✔ profile schema accepts the proposal and preserves unchanged memory limits (140.6935ms)
+✔ worker success needs start, valid handshake, exit, close and raw memory (1.1815ms)
+✔ missing expected worker, handshake or close cannot pass (0.2929ms)
+✔ handshake parent/heap/recorder faults permanently reject success (0.3393ms)
+✔ abnormal exit is retained and cannot be repaired or accepted (0.1908ms)
+✔ unexpected close, duplicate PID and process errors reject (0.2412ms)
+✔ original deadline, backward clocks and missing handshake timeout stop (0.1706ms)
+✔ evidence I/O failures are stop conditions (0.11ms)
+✔ worker raw memory rejects missing samples, wrong parent, skipped floor and invalid counters (0.5867ms)
+✔ snapshot copies cannot mutate worker truth (0.1134ms)
+✔ argument validation accepts reviewed space-containing preload and rejects lost/extra hooks (0.6576ms)
+✔ fork guard joins actual EventEmitter exit/close and restores only after reconciliation (0.6599ms)
+✔ explicit child env dropping preload fails before fork (0.2117ms)
+✔ different executable, native spawn and untracked thread launch reject (0.3781ms)
+✔ closed or expired ledgers refuse launch before calling fork (0.2929ms)
+✔ compiler arguments explicitly bind Webpack, exact heap and complete build (3.2953ms)
+✔ runtime installs explicit owned recorder and fast worker exits reconcile before next poll (4.94ms)
+✔ missing child recorder handshake stops on exit before close (1.1758ms)
+✔ missing child close or child completion prevents successful root completion (1.9711ms)
+✔ 2047 MiB recorder sample produces stop sentinel and cannot complete (0.5112ms)
+✔ slow missing handshake expires at original bounded handshake time (0.5881ms)
+✔ memory evidence write failure cannot become verified completion (0.4068ms)
+✔ saved tree rejects absent evidence, wrong parent or run, false memory counts and missing journal events (10.0787ms)
+✔ empty compiler worker tree cannot be saved as a qualified root (0.3322ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 30
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 256.8255
+
+✖ failing tests:
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\policy.test.cjs:10:1
+✖ Webpack profile keeps typechecking, serial workers and header/Turbopack objects (0.4133ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at Object.validate (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\profile.cjs:5:272)
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\policy.test.cjs:10:251)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

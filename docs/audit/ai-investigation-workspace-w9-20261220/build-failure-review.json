@@ -1,0 +1,146 @@
+{
+  "status": "CONSUMED_COMPILER_RAM_FLOOR_STOP",
+  "packetSha256": "9a9d99a4130b77803fc8bad81ee67f93f864af9dd4876f3ef8264a96881b37f4",
+  "runId": "investigation-workspace-w9-20261220-screen1",
+  "compilerProfile": "WEBPACK_SERIAL_TAILWIND_V2",
+  "attemptConsumed": true,
+  "sealedHashesVerified": 28,
+  "r5SavedChecksVerified": 12,
+  "preparation": {
+    "pid": 14184,
+    "parentPid": 4960,
+    "exitCode": 0,
+    "error": null,
+    "samples": 49,
+    "bytes": 33637,
+    "failed": null,
+    "requiredAvailableMiB": 2048,
+    "intervalMs": 500,
+    "minimumAvailableMiB": 2323.68359375,
+    "sampledPeakRssMiB": 105.82421875,
+    "progress": {
+      "activeHashes": 0,
+      "pendingHashes": 0,
+      "peakActiveHashes": 8,
+      "readCalls": 143614,
+      "bytesRead": 1132551832,
+      "opened": 65220,
+      "closed": 65220,
+      "closeFailures": 0,
+      "filesBinding": 52,
+      "filesInventory": 1,
+      "filesTarget": 64413,
+      "filesSnapshot": 754,
+      "inventoryLines": 64413,
+      "allocatedBuffers": 8,
+      "scratchBytes": 524288,
+      "phase": "closed",
+      "lastKind": "snapshot",
+      "failed": false
+    }
+  },
+  "compilerProgress": {
+    "stderrBytes": 0,
+    "cssBridgeErrorObserved": false,
+    "unreviewedSpawnErrorObserved": false,
+    "stdoutObservedLines": [
+      "Next.js 16.4.6 (webpack)",
+      "Running next.config.ts took 92ms",
+      "Experiments: cpus: 1, webpackBuildWorker, webpackMemoryOptimizations",
+      "Creating an optimized production build ..."
+    ],
+    "completedWorker": {
+      "pid": 18844,
+      "parentPid": 18792,
+      "status": "PASSED",
+      "samples": 2,
+      "memoryBytes": 582,
+      "sampledPeakRssMiB": 66.8828125,
+      "note": "Exact argv is not in worker-complete-18844.json; parentPid 18792 matches the child helper spawned by the Webpack build worker."
+    }
+  },
+  "observedResourceStop": {
+    "runId": "investigation-workspace-w9-20261220-screen1",
+    "pid": 8692,
+    "reason": "WORKER_MEMORY_FLOOR",
+    "parentTrigger": {
+      "sequence": 42,
+      "pid": 4960,
+      "elapsedMs": 20720.4316,
+      "availableMiB": 2020.3828125,
+      "requiredAvailableMiB": 2048,
+      "underFloor": true,
+      "rssMiB": 38.10546875
+    }
+  },
+  "memory": [
+    {
+      "file": "memory-compiler-18792.jsonl",
+      "samples": 12,
+      "minimumAvailableMiB": 2021.99609375,
+      "maxAvailableMiB": 2427.42578125,
+      "sampledPeakRssMiB": 448.4140625,
+      "underFloorCount": 1
+    },
+    {
+      "file": "memory-compiler-18844.jsonl",
+      "samples": 2,
+      "minimumAvailableMiB": 2331.265625,
+      "maxAvailableMiB": 2347.1171875,
+      "sampledPeakRssMiB": 66.8828125,
+      "underFloorCount": 0
+    },
+    {
+      "file": "memory-compiler-8692.jsonl",
+      "samples": 14,
+      "minimumAvailableMiB": 2036.60546875,
+      "maxAvailableMiB": 2498.9765625,
+      "sampledPeakRssMiB": 116.8984375,
+      "underFloorCount": 1
+    },
+    {
+      "file": "memory-parent-4960.jsonl",
+      "samples": 42,
+      "minimumAvailableMiB": 2020.3828125,
+      "maxAvailableMiB": 2474.5859375,
+      "sampledPeakRssMiB": 38.10546875,
+      "underFloorCount": 1
+    },
+    {
+      "file": "memory-prepare-14184.jsonl",
+      "samples": 49,
+      "minimumAvailableMiB": 2323.68359375,
+      "maxAvailableMiB": 2483.62890625,
+      "sampledPeakRssMiB": 105.82421875,
+      "underFloorCount": 0
+    }
+  ],
+  "cleanup": {
+    "proof": {
+      "hostDescendantsVerifiedEmpty": true,
+      "records": [
+        {
+          "id": 4960,
+          "exitCode": 125,
+          "outcome": "terminated-or-failure-cleanup",
+          "rootExited": true,
+          "activeProcesses": 0,
+          "verified": true,
+          "prefix": "build"
+        }
+      ]
+    },
+    "liveModelCalls": 0,
+    "failure": "RESOURCE_OR_OBSERVER_GATE",
+    "featureComplete": false,
+    "phase": "build",
+    "temporaryDataRemoved": true
+  },
+  "limitations": [
+    "No completed Next.js production build, typecheck completion marker, or CSS output parity is established.",
+    "Compilation stopped during active Webpack compilation when available system RAM dropped slightly below the unchanged 2048 MiB floor (starting headroom was ~2099.95 MiB preflight / 2274 MiB advisory 3/3).",
+    "Sampled per-process RSS (116.90 MiB root 8692, 448.41 MiB worker 18792, 38.11 MiB parent 4960) does not constitute a complete build peak or prove total host memory causality."
+  ],
+  "retryAuthorized": false,
+  "rehearsalActive": false
+}

@@ -1,0 +1,79 @@
+FAULT_APPLIED:wrongImportLoaders
+✔ W8 offline reproduction: frozen bridge-v1 rejects actual installed Client+App+Prod CSS config (163.7733ms)
+✖ installed Client+App+Prod: augments 4 CSS chains and preserves all 4 error-loader rules, Sass, font, assets and plugins (3.2159ms)
+✖ installed Server+App+Prod: preserves string ignore-loader and 4 error-loader rules, augments 2 CSS module chains (4.416ms)
+✔ installed Server+App+Dev: preserves flight-only object rule, ignore-loader string rule, and error-loader rules (1.2ms)
+✔ installed Client+Pages+customApp+Prod: preserves include, issuer, issuerLayer and customAppFile rule (3.3046ms)
+✖ installed Client+App+Prod+useLightningcss: augments 4 lightningcss-loader chains with importLoaders incremented (2.5258ms)
+✔ synthetic fail-closed rejections leave preceding valid chain completely unmutated (1.9619ms)
+✔ synthetic graph bounds, top-level override, cycles, zero chains, and version bindings reject cleanly (4.6519ms)
+✔ wire returns accurate classification counts and is idempotent-safe by rejecting a second run (1.2573ms)
+FAULT_APPLIED:wrongImportLoaders
+✔ profile-v2 descriptor preserves unchanged safety budgets and passes Next config schema (250.4088ms)
+✔ profile-v2 rejects ownership failure, existing webpack hook, typecheck bypass, and dev mode (176.3224ms)
+✔ config-derive-v2 derives from actual web/next.config.ts and wires css-bridge-v2 (not v1) (10.9094ms)
+✔ config-derive-v2 validates build log typechecking markers and rejects missing binding (1.322ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 10
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 570.2312
+
+✖ failing tests:
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v2\css-bridge-v2.test.cjs:143:1
+✖ installed Client+App+Prod: augments 4 CSS chains and preserves all 4 error-loader rules, Sass, font, assets and plugins (3.2159ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v2\css-bridge-v2.test.cjs:206:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v2\css-bridge-v2.test.cjs:223:1
+✖ installed Server+App+Prod: preserves string ignore-loader and 4 error-loader rules, augments 2 CSS module chains (4.416ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v2\css-bridge-v2.test.cjs:253:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v2\css-bridge-v2.test.cjs:322:1
+✖ installed Client+App+Prod+useLightningcss: augments 4 lightningcss-loader chains with importLoaders incremented (2.5258ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v2\css-bridge-v2.test.cjs:344:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

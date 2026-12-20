@@ -1,0 +1,20 @@
+{
+  "scope": "W13R5_REHEARSAL_FAILURE_REVIEW",
+  "runId": "investigation-workspace-w13r5-20261220-screen1",
+  "packetSha256": "69eae0501b00f86727225716d3a90ca3f8e4fe9d3b048cae3aaa9edd1e459ec4",
+  "attemptConsumed": true,
+  "sealedFilesVerified": 8,
+  "allSealedHashesMatch": true,
+  "initdbSucceeded": true,
+  "initdbStderrBytes": 0,
+  "failure": {
+    "step": "pg-init",
+    "pid": 25588,
+    "reportedExitCode": null,
+    "error": "PG_UTILITY_FAILED:pg-init:exit="
+  },
+  "rootCause": "Windows PowerShell 5.1 Start-Process -PassThru quirk: .ExitCode returns  unless .Handle is cached before WaitForExit(timeoutMs) and parameterless .WaitForExit() is called after timeout wait.",
+  "reusedW13BuildIntact": true,
+  "liveModelCalls": 0,
+  "featureComplete": false
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "F1_parent_gate_or",
+    "file": "config/investigation-gemini.settings.ts",
+    "from": "env.AI_ENABLED === true && env.AI_INVESTIGATION_ENABLED === true",
+    "to": "env.AI_ENABLED === true || env.AI_INVESTIGATION_ENABLED === true"
+  },
+  {
+    "id": "F2_ignore_live_gate",
+    "file": "config/investigation-gemini.settings.ts",
+    "from": "const liveEnabled = enabled && env.AI_INVESTIGATION_LIVE_ENABLED === true;",
+    "to": "const liveEnabled = enabled;"
+  },
+  {
+    "id": "F3_skip_credential_guard",
+    "file": "config/investigation-gemini.settings.ts",
+    "from": "if (liveEnabled && !validInvestigationGeminiCredentials",
+    "to": "if (false && liveEnabled && !validInvestigationGeminiCredentials"
+  },
+  {
+    "id": "F4_disconnect_provider",
+    "file": "modules/ai/ai.module.ts",
+    "from": "new GeminiInvestigationProvider(config.provider)",
+    "to": "new GeminiInvestigationProvider()"
+  },
+  {
+    "id": "F5_false_quality_claim",
+    "file": "modules/ai/investigation/investigation-model.service.ts",
+    "from": "qualityQualified: false",
+    "to": "qualityQualified: true"
+  },
+  {
+    "id": "F6_default_live_on",
+    "file": "config/app.config.ts",
+    "from": "AI_INVESTIGATION_LIVE_ENABLED: z.enum([\"true\", \"false\"]).default(\"false\")",
+    "to": "AI_INVESTIGATION_LIVE_ENABLED: z.enum([\"true\", \"false\"]).default(\"true\")"
+  }
+]

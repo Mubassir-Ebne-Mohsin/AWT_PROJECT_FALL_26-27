@@ -1,0 +1,56 @@
+FAULT_APPLIED:types
+✔ nested CSS chain retains built-in rules, metadata, postcss and plugins (10.1037ms)
+✔ CSS Module and Lightning CSS chains keep their options and import counts (0.41ms)
+✔ top-level CSS takeover, empty chains and missing built-in metadata reject (1.1128ms)
+✔ duplicate, Sass, dynamic and ambiguous chains reject before applying changes (1.4475ms)
+✔ unsupported versions, invalid import counts and cyclic rules reject (0.6027ms)
+✖ Webpack profile keeps typechecking, serial workers and header/Turbopack objects (0.8385ms)
+✔ profile rejects ownership failure, existing hooks and skipped typechecking (0.31ms)
+✔ profile schema accepts the proposal and preserves unchanged memory limits (194.0655ms)
+✔ worker success needs start, valid handshake, exit, close and raw memory (1.2472ms)
+✔ missing expected worker, handshake or close cannot pass (0.351ms)
+✔ handshake parent/heap/recorder faults permanently reject success (0.3517ms)
+✔ abnormal exit is retained and cannot be repaired or accepted (0.1884ms)
+✔ unexpected close, duplicate PID and process errors reject (0.2151ms)
+✔ original deadline, backward clocks and missing handshake timeout stop (0.2135ms)
+✔ evidence I/O failures are stop conditions (0.1945ms)
+✔ worker raw memory rejects missing samples, wrong parent, skipped floor and invalid counters (0.5921ms)
+✔ snapshot copies cannot mutate worker truth (0.1017ms)
+✔ argument validation accepts reviewed space-containing preload and rejects lost/extra hooks (0.7076ms)
+✔ fork guard joins actual EventEmitter exit/close and restores only after reconciliation (0.7045ms)
+✔ explicit child env dropping preload fails before fork (0.2264ms)
+✔ different executable, native spawn and untracked thread launch reject (0.3729ms)
+✔ closed or expired ledgers refuse launch before calling fork (0.2675ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 21
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 359.9736
+
+✖ failing tests:
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\policy.test.cjs:10:1
+✖ Webpack profile keeps typechecking, serial workers and header/Turbopack objects (0.8385ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at Object.validate (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\profile.cjs:5:77)
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\policy.test.cjs:10:251)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

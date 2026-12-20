@@ -1,0 +1,61 @@
+FAULT_APPLIED:receipt
+✔ snapshot allowlist excludes secrets, owner caches, traversal and arbitrary files (0.9789ms)
+✔ sanitized environment has no credential or inherited Node preload passthrough (0.1787ms)
+✔ real backend uses only isolated database/cache and disables all model-facing features (0.2101ms)
+✖ receipt must authorize exact packet, run, one attempt and no live calls (0.6144ms)
+✔ Redis removal identity rejects wrong owner, image, name and malformed IDs (1.0071ms)
+✔ Redis plan is bounded, digest pinned, loopback-only and never pulls (0.2167ms)
+✔ snapshot config preserves original settings and adds only explicit bundler root (208.7129ms)
+✔ streaming hash detects changed files and walk rejects undeclared links (14.2818ms)
+✔ command success waits for actual exit with direct file handles and closes evidence (5.7261ms)
+✔ command deadline fails even when kill races a zero exit (106.9918ms)
+✔ nonzero and failed spawn cannot become command success (5.93ms)
+✔ resource observer preserves 2048MiB boundary and reports a low sample (5.189ms)
+✔ browser rehearsal uses actual routes/auth and forbids inference rather than fake replies (1.3636ms)
+✔ PowerShell review mode returns before native, Docker, preflight or consumption (0.4627ms)
+✔ browser policy permits reads/manual review but refuses model dispatch and external services (0.3754ms)
+✔ integrity verification checks every file with at most eight in-flight hashes (24.8488ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 15
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 382.1986
+
+✖ failing tests:
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-workspace-w1\policy.test.cjs:9:1
+✖ receipt must authorize exact packet, run, one attempt and no live calls (0.6144ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w1\policy.test.cjs:9:381)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+✖ C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w1\policy.test.cjs (455.505ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 463.119
+
+✖ failing tests:
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-workspace-w1\policy.test.cjs:1:1
+✖ C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w1\policy.test.cjs (455.505ms)
+  'test failed'

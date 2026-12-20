@@ -1,0 +1,188 @@
+{
+  "kind": "legacy",
+  "samples": [
+    {
+      "phase": "before_loader",
+      "rssBytes": 48705536,
+      "heapUsedBytes": 4612248,
+      "availableBytes": 782766080
+    },
+    {
+      "phase": "modules_loaded",
+      "rssBytes": 304205824,
+      "heapUsedBytes": 126364392,
+      "availableBytes": 532746240
+    },
+    {
+      "phase": "orm_metadata_built",
+      "rssBytes": 304193536,
+      "heapUsedBytes": 97756600,
+      "availableBytes": 550154240
+    },
+    {
+      "phase": "actual_ai_module_compiled",
+      "rssBytes": 304205824,
+      "heapUsedBytes": 99830832,
+      "availableBytes": 541843456
+    },
+    {
+      "phase": "verified",
+      "rssBytes": 304250880,
+      "heapUsedBytes": 102861904,
+      "availableBytes": 542011392
+    }
+  ],
+  "metadataEntities": 19,
+  "migrations": 27,
+  "diCompiled": true,
+  "connected": false,
+  "workersStarted": 0,
+  "compiledWorker": false,
+  "result": {
+    "traffic": {
+      "preset": "custom",
+      "rps": 300,
+      "burst": 1.5,
+      "readRatio": 0.8,
+      "sloP95": 300,
+      "errorBudget": 0.01,
+      "durationMin": 10,
+      "shape": "steady"
+    },
+    "rps": 300,
+    "peakRps": 450,
+    "p50": 177.6241503616853,
+    "p95": 197.78847600007094,
+    "p99": 206.79938356176973,
+    "mean": 178.0041014106205,
+    "errorRate": 0,
+    "throughput": 300,
+    "sloMet": true,
+    "verdict": "pass",
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    "nodes": [
+      {
+        "id": "users",
+        "type": "client",
+        "label": "Users",
+        "region": "us-east",
+        "reads": 240,
+        "writes": 59.999999999999986,
+        "async": 0,
+        "peak": 450,
+        "cap": {
+          "kind": "unbounded"
+        },
+        "rho": 0,
+        "status": "idle",
+        "background": false,
+        "T": 0,
+        "S": 0,
+        "Wq": 0,
+        "servers": null,
+        "errors": 0,
+        "visit": 1,
+        "contribution": 0,
+        "satRps": {
+          "kind": "unbounded"
+        }
+      },
+      {
+        "id": "app",
+        "type": "app",
+        "label": "Application",
+        "region": "eu-west",
+        "reads": 240,
+        "writes": 59.999999999999986,
+        "async": 0,
+        "peak": 450,
+        "cap": {
+          "kind": "finite",
+          "value": 1200
+        },
+        "rho": 0.375,
+        "status": "ok",
+        "background": false,
+        "T": 22.002674976225258,
+        "S": 22,
+        "Wq": 0.0026749762252586623,
+        "servers": 26,
+        "errors": 0,
+        "visit": 1,
+        "contribution": 22.002674976225258,
+        "satRps": {
+          "kind": "finite",
+          "value": 800
+        }
+      },
+      {
+        "id": "db",
+        "type": "db",
+        "label": "Database",
+        "region": "us-east",
+        "reads": 240,
+        "writes": 59.999999999999986,
+        "async": 0,
+        "peak": 450,
+        "cap": {
+          "kind": "finite",
+          "value": 2000
+        },
+        "rho": 0.225,
+        "status": "ok",
+        "background": false,
+        "T": 6.001426434395236,
+        "S": 6,
+        "Wq": 0.0014264343952356648,
+        "servers": 12,
+        "errors": 0,
+        "visit": 1,
+        "contribution": 6.001426434395236,
+        "satRps": {
+          "kind": "finite",
+          "value": 1333.3333333333333
+        }
+      }
+    ],
+    "bottleneckId": null,
+    "maxRho": 0.375,
+    "queues": [],
+    "backgroundIssues": [],
+    "flows": [
+      {
+        "from": "users",
+        "to": "app",
+        "rps": 450
+      },
+      {
+        "from": "app",
+        "to": "db",
+        "rps": 450
+      }
+    ],
+    "crossRegion": [
+      {
+        "from": "users",
+        "to": "app",
+        "fromRegion": "us-east",
+        "toRegion": "eu-west",
+        "rtt": 75,
+        "flow": 450
+      },
+      {
+        "from": "app",
+        "to": "db",
+        "fromRegion": "eu-west",
+        "toRegion": "us-east",
+        "rtt": 75,
+        "flow": 450
+      }
+    ]
+  },
+  "fingerprint": "cb03d54d43309eb5424d9c1073cb6d665a3edf03d75a21ad779150c45e5c784d",
+  "compilerModules": 23
+}

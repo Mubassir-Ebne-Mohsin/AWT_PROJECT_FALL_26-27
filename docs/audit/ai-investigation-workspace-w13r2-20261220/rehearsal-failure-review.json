@@ -1,0 +1,38 @@
+{
+  "scope": "W13R2_REHEARSAL_FAILURE_REVIEW",
+  "runId": "investigation-workspace-w13r2-20261220-screen1",
+  "packetSha256": "afd9b94f65567a8fce4f9272c4e25455c70a0cb6cadfbfdfcb2d7a02be415811",
+  "attemptConsumed": true,
+  "sealedFilesVerified": 47,
+  "allSealedHashesMatch": true,
+  "memory": {
+    "samples": 29,
+    "minAvailableMiB": 1636.73828125,
+    "requiredAvailableMiB": 768,
+    "underFloor": false
+  },
+  "failure": {
+    "step": "pg-init",
+    "executable": "C:\\\\Program Files\\\\PostgreSQL\\\\17\\\\bin\\\\initdb.exe",
+    "pid": 16500,
+    "exitCode": 3221225477,
+    "exitCodeHex": "0xC0000005",
+    "meaning": "Windows STATUS_ACCESS_VIOLATION",
+    "outputBytes": 0
+  },
+  "rootCauses": [
+    "common.cjs sanitized process.env using case-sensitive retainedEnvironmentNames.has(key), deleting mixed-case Windows keys ComSpec and windir (and Path in PowerShell sessions) before safeEnvironment() ran.",
+    "driver.cjs initialized PostgreSQL inside the 173-char space-containing repo path instead of R5 short space-free %TEMP% cluster directory with low-memory PG flags.",
+    "driver.cjs finally block threw OWNED_RUNTIME_CLEANUP_UNVERIFIED because api had never started (apiClean: false), masking the earlier pg-init crash."
+  ],
+  "cleanup": {
+    "redisStopped": true,
+    "redisAbsent": true,
+    "pgStopped": true,
+    "hostDescendantsVerifiedEmpty": true,
+    "temporaryDataRemoved": true
+  },
+  "reusedW13BuildIntact": true,
+  "liveModelCalls": 0,
+  "featureComplete": false
+}

@@ -1,0 +1,2078 @@
+{
+  "scope": "ISOLATED_INVESTIGATION_SQL_HTTP_INTEGRATION",
+  "status": "INTEGRATION_PASSED",
+  "tests": [
+    {
+      "name": "fresh schema plus Investigation migration apply/rollback/reapply",
+      "status": "PASS"
+    },
+    {
+      "name": "JWT authentication, CSRF, strict inputs and no-store responses",
+      "status": "PASS"
+    },
+    {
+      "name": "create, freeze, reopen and owner-isolate the saved investigation",
+      "status": "PASS"
+    },
+    {
+      "name": "simultaneous create requests use one persisted owner/request key",
+      "status": "PASS"
+    },
+    {
+      "name": "real PostgreSQL rollback leaves the saved record unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "stale plans are refused before execution receipt consumption",
+      "status": "PASS"
+    },
+    {
+      "name": "real preview workers retain all results and separate RPS sensitivity",
+      "status": "PASS"
+    },
+    {
+      "name": "PostgreSQL one-running index rejects a second running row atomically",
+      "status": "PASS"
+    },
+    {
+      "name": "concurrent approval replay and cancellation retain every selected outcome",
+      "status": "PASS"
+    },
+    {
+      "name": "an owned real worker crash is retained while later approved tests complete",
+      "status": "PASS"
+    },
+    {
+      "name": "abrupt API-process loss and restart never redispatch a consumed receipt",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTP throttling rejects excessive requests",
+      "status": "PASS"
+    }
+  ],
+  "dispatches": 8,
+  "observations": [
+    {
+      "id": "64d7df53-28fc-4730-b7e0-c23c2871fe64",
+      "designId": "475b772e-4508-4b42-a7f6-c0497b1f82e8",
+      "requestId": "79331dea-2cd2-4d6b-89de-1cb59a472181",
+      "question": "Why is modeled latency high?",
+      "createdAt": "2026-12-17T05:24:49.026Z",
+      "updatedAt": "2026-12-17T05:24:49.425Z",
+      "status": "completed",
+      "proposalOrigin": "user_reviewed_not_model_generated",
+      "packet": {
+        "format": "investigation-evidence-v1",
+        "binding": {
+          "domain": "stressforge-v1",
+          "designId": "475b772e-4508-4b42-a7f6-c0497b1f82e8",
+          "runId": "d8c5eecd-1368-407a-9ddc-c32d489a5352",
+          "revision": 1,
+          "engineVersion": "reference-port-v1",
+          "inputHash": "cb03d54d43309eb5424d9c1073cb6d665a3edf03d75a21ad779150c45e5c784d"
+        },
+        "facts": [
+          {
+            "id": "fact_p95",
+            "kind": "p95",
+            "nodeId": null,
+            "value": 197.78847600007094,
+            "unit": "ms"
+          },
+          {
+            "id": "fact_errors",
+            "kind": "error_rate",
+            "nodeId": null,
+            "value": 0,
+            "unit": "ratio"
+          },
+          {
+            "id": "fact_utilization",
+            "kind": "max_utilization",
+            "nodeId": null,
+            "value": 0.375,
+            "unit": "ratio"
+          },
+          {
+            "id": "fact_node_0",
+            "kind": "node_utilization",
+            "nodeId": "users",
+            "value": 0,
+            "unit": "ratio"
+          },
+          {
+            "id": "fact_node_1",
+            "kind": "node_utilization",
+            "nodeId": "app",
+            "value": 0.375,
+            "unit": "ratio"
+          },
+          {
+            "id": "fact_node_2",
+            "kind": "node_utilization",
+            "nodeId": "db",
+            "value": 0.225,
+            "unit": "ratio"
+          }
+        ],
+        "candidates": [
+          {
+            "id": "candidate_0",
+            "change": {
+              "kind": "replicas",
+              "nodeId": "app",
+              "from": 2,
+              "to": 4
+            },
+            "comparison": "same_workload",
+            "snapshotHash": "d8fa7728baf79effa87e2c5cf7d79471ef4ecdf9f7a9fe67e5f6976bb45ef16f"
+          },
+          {
+            "id": "candidate_1",
+            "change": {
+              "kind": "capacity",
+              "nodeId": "app",
+              "from": 600,
+              "to": 1200
+            },
+            "comparison": "same_workload",
+            "snapshotHash": "077854eff37345e81f87d495bab1cecb609bb2383ae6412ee6f7ec59dfe9b782"
+          },
+          {
+            "id": "candidate_2",
+            "change": {
+              "kind": "region",
+              "nodeId": "app",
+              "from": "eu-west",
+              "to": "us-east"
+            },
+            "comparison": "same_workload",
+            "snapshotHash": "1567d6b21dd0b23c9745ee287cfe50fd8c3d0d0ae8b029130b7b0bc8d3a8d6ad"
+          },
+          {
+            "id": "candidate_3",
+            "change": {
+              "kind": "region",
+              "nodeId": "app",
+              "from": "eu-west",
+              "to": "ap-south"
+            },
+            "comparison": "same_workload",
+            "snapshotHash": "0607e4a7c2fc6e3eed1804aa519c027b023c494571c1702856f871307093726e"
+          },
+          {
+            "id": "candidate_4",
+            "change": {
+              "kind": "rps",
+              "from": 300,
+              "to": 150
+            },
+            "comparison": "changed_workload",
+            "snapshotHash": "05772cb6981d0967df93dca1539ac31158f1a2ff94c4ce036cd88db8c802043c"
+          }
+        ]
+      },
+      "plan": {
+        "revision": 1,
+        "hash": "fe01823a20cb9398570dc43798f787b7302ab8de5120fa7c409bf54bc7cb152e",
+        "question": "Why is modeled latency high?",
+        "packet": {
+          "format": "investigation-evidence-v1",
+          "binding": {
+            "domain": "stressforge-v1",
+            "designId": "475b772e-4508-4b42-a7f6-c0497b1f82e8",
+            "runId": "d8c5eecd-1368-407a-9ddc-c32d489a5352",
+            "revision": 1,
+            "engineVersion": "reference-port-v1",
+            "inputHash": "cb03d54d43309eb5424d9c1073cb6d665a3edf03d75a21ad779150c45e5c784d"
+          },
+          "facts": [
+            {
+              "id": "fact_p95",
+              "kind": "p95",
+              "nodeId": null,
+              "value": 197.78847600007094,
+              "unit": "ms"
+            },
+            {
+              "id": "fact_errors",
+              "kind": "error_rate",
+              "nodeId": null,
+              "value": 0,
+              "unit": "ratio"
+            },
+            {
+              "id": "fact_utilization",
+              "kind": "max_utilization",
+              "nodeId": null,
+              "value": 0.375,
+              "unit": "ratio"
+            },
+            {
+              "id": "fact_node_0",
+              "kind": "node_utilization",
+              "nodeId": "users",
+              "value": 0,
+              "unit": "ratio"
+            },
+            {
+              "id": "fact_node_1",
+              "kind": "node_utilization",
+              "nodeId": "app",
+              "value": 0.375,
+              "unit": "ratio"
+            },
+            {
+              "id": "fact_node_2",
+              "kind": "node_utilization",
+              "nodeId": "db",
+              "value": 0.225,
+              "unit": "ratio"
+            }
+          ],
+          "candidates": [
+            {
+              "id": "candidate_0",
+              "change": {
+                "kind": "replicas",
+                "nodeId": "app",
+                "from": 2,
+                "to": 4
+              },
+              "comparison": "same_workload",
+              "snapshotHash": "d8fa7728baf79effa87e2c5cf7d79471ef4ecdf9f7a9fe67e5f6976bb45ef16f"
+            },
+            {
+              "id": "candidate_1",
+              "change": {
+                "kind": "capacity",
+                "nodeId": "app",
+                "from": 600,
+                "to": 1200
+              },
+              "comparison": "same_workload",
+              "snapshotHash": "077854eff37345e81f87d495bab1cecb609bb2383ae6412ee6f7ec59dfe9b782"
+            },
+            {
+              "id": "candidate_2",
+              "change": {
+                "kind": "region",
+                "nodeId": "app",
+                "from": "eu-west",
+                "to": "us-east"
+              },
+              "comparison": "same_workload",
+              "snapshotHash": "1567d6b21dd0b23c9745ee287cfe50fd8c3d0d0ae8b029130b7b0bc8d3a8d6ad"
+            },
+            {
+              "id": "candidate_3",
+              "change": {
+                "kind": "region",
+                "nodeId": "app",
+                "from": "eu-west",
+                "to": "ap-south"
+              },
+              "comparison": "same_workload",
+              "snapshotHash": "0607e4a7c2fc6e3eed1804aa519c027b023c494571c1702856f871307093726e"
+            },
+            {
+              "id": "candidate_4",
+              "change": {
+                "kind": "rps",
+                "from": 300,
+                "to": 150
+              },
+              "comparison": "changed_workload",
+              "snapshotHash": "05772cb6981d0967df93dca1539ac31158f1a2ff94c4ce036cd88db8c802043c"
+            }
+          ]
+        },
+        "proposal": {
+          "status": "proposed",
+          "hypotheses": [
+            {
+              "id": "h0",
+              "statement": "A bounded hypothesis",
+              "evidenceIds": [
+                "fact_p95"
+              ],
+              "candidateId": "candidate_0",
+              "expectedSignal": "uncertain"
+            },
+            {
+              "id": "h1",
+              "statement": "A bounded hypothesis",
+              "evidenceIds": [
+                "fact_p95"
+              ],
+              "candidateId": "candidate_1",
+              "expectedSignal": "uncertain"
+            },
+            {
+              "id": "h2",
+              "statement": "A bounded hypothesis",
+              "evidenceIds": [
+                "fact_p95"
+              ],
+              "candidateId": "candidate_4",
+              "expectedSignal": "uncertain"
+            }
+          ],
+          "reason": "NONE"
+        }
+      },
+      "approval": {
+        "expectedPlanRevision": 1,
+        "planHash": "fe01823a20cb9398570dc43798f787b7302ab8de5120fa7c409bf54bc7cb152e",
+        "requestId": "3d969d53-e082-40c3-89b8-a8e3d3ccab57",
+        "candidateIds": [
+          "candidate_0",
+          "candidate_1",
+          "candidate_4"
+        ]
+      },
+      "deadlineAt": "2026-12-17T05:25:19.214Z",
+      "cancelRequested": false,
+      "outcomes": [
+        {
+          "candidateId": "candidate_0",
+          "snapshotHash": "d8fa7728baf79effa87e2c5cf7d79471ef4ecdf9f7a9fe67e5f6976bb45ef16f",
+          "comparison": "same_workload",
+          "state": "completed",
+          "reason": "NONE",
+          "startedAt": "2026-12-17T05:24:49.228Z",
+          "completedAt": "2026-12-17T05:24:49.390Z",
+          "summary": {
+            "traffic": {
+              "preset": "custom",
+              "rps": 300,
+              "burst": 1.5,
+              "readRatio": 0.8,
+              "sloP95": 300,
+              "errorBudget": 0.01,
+              "durationMin": 10,
+              "shape": "steady"
+            },
+            "rps": 300,
+            "peakRps": 450,
+            "p50": 177.62146983448068,
+            "p95": 197.78580921129145,
+            "p99": 206.79673305120764,
+            "mean": 178.00142652532054,
+            "errorRate": 0,
+            "throughput": 300,
+            "sloMet": true,
+            "verdict": "pass",
+            "validation": {
+              "ok": true,
+              "errors": [],
+              "warnings": []
+            },
+            "nodes": [
+              {
+                "id": "users",
+                "type": "client",
+                "label": "Users",
+                "region": "us-east",
+                "reads": 240,
+                "writes": 59.999999999999986,
+                "async": 0,
+                "peak": 450,
+                "cap": {
+                  "kind": "unbounded"
+                },
+                "rho": 0,
+                "status": "idle",
+                "background": false,
+                "T": 0,
+                "S": 0,
+                "Wq": 0,
+                "servers": null,
+                "errors": 0,
+                "visit": 1,
+                "contribution": 0,
+                "satRps": {
+                  "kind": "unbounded"
+                }
+              },
+              {
+                "id": "app",
+                "type": "app",
+                "label": "Application",
+                "region": "eu-west",
+                "reads": 240,
+                "writes": 59.999999999999986,
+                "async": 0,
+                "peak": 450,
+                "cap": {
+                  "kind": "finite",
+                  "value": 2400
+                },
+                "rho": 0.1875,
+                "status": "ok",
+                "background": false,
+                "T": 22.000000090925287,
+                "S": 22,
+                "Wq": 9.092528681588513e-8,
+                "servers": 52,
+                "errors": 0,
+                "visit": 1,
+                "contribution": 22.000000090925287,
+                "satRps": {
+                  "kind": "finite",
+                  "value": 1600
+                }
+              },
+              {
+                "id": "db",
+                "type": "db",
+                "label": "Database",
+                "region": "us-east",
+                "reads": 240,
+                "writes": 59.999999999999986,
+                "async": 0,
+                "peak": 450,
+                "cap": {
+                  "kind": "finite",
+                  "value": 2000
+                },
+                "rho": 0.225,
+                "status": "ok",
+                "background": false,
+                "T": 6.001426434395236,
+                "S": 6,
+                "Wq": 0.0014264343952356648,
+                "servers": 12,
+                "errors": 0,
+                "visit": 1,
+                "contribution": 6.001426434395236,
+                "satRps": {
+                  "kind": "finite",
+                  "value": 1333.3333333333333
+                }
+              }
+            ],
+            "bottleneckId": null,
+            "maxRho": 0.225,
+            "queues": [],
+            "backgroundIssues": [],
+            "flows": [
+              {
+                "from": "users",
+                "to": "app",
+                "rps": 450
+              },
+              {
+                "from": "app",
+                "to": "db",
+                "rps": 450
+              }
+            ],
+            "crossRegion": [
+              {
+                "from": "users",
+                "to": "app",
+                "fromRegion": "us-east",
+                "toRegion": "eu-west",
+                "rtt": 75,
+                "flow": 450
+              },
+              {
+                "from": "app",
+                "to": "db",
+                "fromRegion": "eu-west",
+                "toRegion": "us-east",
+                "rtt": 75,
+                "flow": 450
+              }
+            ]
+          },
+          "deltas": {
+            "p95": -0.00266678877949289,
+            "errorRate": 0,
+            "maxRho": -0.15
+          }
+        },
+        {
+          "candidateId": "candidate_1",
+          "snapshotHash": "077854eff37345e81f87d495bab1cecb609bb2383ae6412ee6f7ec59dfe9b782",
+          "comparison": "same_workload",
+          "state": "completed",
+          "reason": "NONE",
+          "startedAt": "2026-12-17T05:24:49.400Z",
+          "completedAt": "2026-12-17T05:24:49.407Z",
+          "summary": {
+            "traffic": {
+              "preset": "custom",
+              "rps": 300,
+              "burst": 1.5,
+              "readRatio": 0.8,
+              "sloP95": 300,
+              "errorBudget": 0.01,
+              "durationMin": 10,
+              "shape": "steady"
+            },
+            "rps": 300,
+            "peakRps": 450,
+            "p50": 177.62146983448068,
+            "p95": 197.78580921129145,
+            "p99": 206.79673305120764,
+            "mean": 178.00142652532054,
+            "errorRate": 0,
+            "throughput": 300,
+            "sloMet": true,
+            "verdict": "pass",
+            "validation": {
+              "ok": true,
+              "errors": [],
+              "warnings": []
+            },
+            "nodes": [
+              {
+                "id": "users",
+                "type": "client",
+                "label": "Users",
+                "region": "us-east",
+                "reads": 240,
+                "writes": 59.999999999999986,
+                "async": 0,
+                "peak": 450,
+                "cap": {
+                  "kind": "unbounded"
+                },
+                "rho": 0,
+                "status": "idle",
+                "background": false,
+                "T": 0,
+                "S": 0,
+                "Wq": 0,
+                "servers": null,
+                "errors": 0,
+                "visit": 1,
+                "contribution": 0,
+                "satRps": {
+                  "kind": "unbounded"
+                }
+              },
+              {
+                "id": "app",
+                "type": "app",
+                "label": "Application",
+                "region": "eu-west",
+                "reads": 240,
+                "writes": 59.999999999999986,
+                "async": 0,
+                "peak": 450,
+                "cap": {
+                  "kind": "finite",
+                  "value": 2400
+                },
+                "rho": 0.1875,
+                "status": "ok",
+                "background": false,
+                "T": 22.000000090925287,
+                "S": 22,
+                "Wq": 9.092528681588513e-8,
+                "servers": 52,
+                "errors": 0,
+                "visit": 1,
+                "contribution": 22.000000090925287,
+                "satRps": {
+                  "kind": "finite",
+                  "value": 1600
+                }
+              },
+              {
+                "id": "db",
+                "type": "db",
+                "label": "Database",
+                "region": "us-east",
+                "reads": 240,
+                "writes": 59.999999999999986,
+                "async": 0,
+                "peak": 450,
+                "cap": {
+                  "kind": "finite",
+                  "value": 2000
+                },
+                "rho": 0.225,
+                "status": "ok",
+                "background": false,
+                "T": 6.001426434395236,
+                "S": 6,
+                "Wq": 0.0014264343952356648,
+                "servers": 12,
+                "errors": 0,
+                "visit": 1,
+                "contribution": 6.001426434395236,
+                "satRps": {
+                  "kind": "finite",
+                  "value": 1333.3333333333333
+                }
+              }
+            ],
+            "bottleneckId": null,
+            "maxRho": 0.225,
+            "queues": [],
+            "backgroundIssues": [],
+            "flows": [
+              {
+                "from": "users",
+                "to": "app",
+                "rps": 450
+              },
+              {
+                "from": "app",
+                "to": "db",
+                "rps": 450
+              }
+            ],
+            "crossRegion": [
+              {
+                "from": "users",
+                "to": "app",
+                "fromRegion": "us-east",
+                "toRegion": "eu-west",
+                "rtt": 75,
+                "flow": 450
+              },
+              {
+                "from": "app",
+                "to": "db",
+                "fromRegion": "eu-west",
+                "toRegion": "us-east",
+                "rtt": 75,
+                "flow": 450
+              }
+            ]
+          },
+          "deltas": {
+            "p95": -0.00266678877949289,
+            "errorRate": 0,
+            "maxRho": -0.15
+          }
+        },
+        {
+          "candidateId": "candidate_4",
+          "snapshotHash": "05772cb6981d0967df93dca1539ac31158f1a2ff94c4ce036cd88db8c802043c",
+          "comparison": "changed_workload",
+          "state": "completed",
+          "reason": "NONE",
+          "startedAt": "2026-12-17T05:24:49.415Z",
+          "completedAt": "2026-12-17T05:24:49.421Z",
+          "summary": {
+            "traffic": {
+              "preset": "custom",
+              "rps": 150,
+              "burst": 1.5,
+              "readRatio": 0.8,
+              "sloP95": 300,
+              "errorBudget": 0.01,
+              "durationMin": 10,
+              "shape": "steady"
+            },
+            "rps": 150,
+            "peakRps": 225,
+            "p50": 177.62013843933238,
+            "p95": 197.78448482562746,
+            "p99": 206.79541683982407,
+            "mean": 178.00009793916135,
+            "errorRate": 0,
+            "throughput": 150,
+            "sloMet": true,
+            "verdict": "pass",
+            "validation": {
+              "ok": true,
+              "errors": [],
+              "warnings": []
+            },
+            "nodes": [
+              {
+                "id": "users",
+                "type": "client",
+                "label": "Users",
+                "region": "us-east",
+                "reads": 120,
+                "writes": 29.999999999999993,
+                "async": 0,
+                "peak": 225,
+                "cap": {
+                  "kind": "unbounded"
+                },
+                "rho": 0,
+                "status": "idle",
+                "background": false,
+                "T": 0,
+                "S": 0,
+                "Wq": 0,
+                "servers": null,
+                "errors": 0,
+                "visit": 1,
+                "contribution": 0,
+                "satRps": {
+                  "kind": "unbounded"
+                }
+              },
+              {
+                "id": "app",
+                "type": "app",
+                "label": "Application",
+                "region": "eu-west",
+                "reads": 120,
+                "writes": 29.999999999999993,
+                "async": 0,
+                "peak": 225,
+                "cap": {
+                  "kind": "finite",
+                  "value": 1200
+                },
+                "rho": 0.1875,
+                "status": "ok",
+                "background": false,
+                "T": 22.000025252065658,
+                "S": 22,
+                "Wq": 0.000025252065656848903,
+                "servers": 26,
+                "errors": 0,
+                "visit": 1,
+                "contribution": 22.000025252065658,
+                "satRps": {
+                  "kind": "finite",
+                  "value": 800
+                }
+              },
+              {
+                "id": "db",
+                "type": "db",
+                "label": "Database",
+                "region": "us-east",
+                "reads": 120,
+                "writes": 29.999999999999993,
+                "async": 0,
+                "peak": 225,
+                "cap": {
+                  "kind": "finite",
+                  "value": 2000
+                },
+                "rho": 0.1125,
+                "status": "ok",
+                "background": false,
+                "T": 6.0000726870957415,
+                "S": 6,
+                "Wq": 0.00007268709574183519,
+                "servers": 12,
+                "errors": 0,
+                "visit": 1,
+                "contribution": 6.0000726870957415,
+                "satRps": {
+                  "kind": "finite",
+                  "value": 1333.3333333333333
+                }
+              }
+            ],
+            "bottleneckId": null,
+            "maxRho": 0.1875,
+            "queues": [],
+            "backgroundIssues": [],
+            "flows": [
+              {
+                "from": "users",
+                "to": "app",
+                "rps": 225
+              },
+              {
+                "from": "app",
+                "to": "db",
+                "rps": 225
+              }
+            ],
+            "crossRegion": [
+              {
+                "from": "users",
+                "to": "app",
+                "fromRegion": "us-east",
+                "toRegion": "eu-west",
+                "rtt": 75,
+                "flow": 225
+              },
+              {
+                "from": "app",
+                "to": "db",
+                "fromRegion": "eu-west",
+                "toRegion": "us-east",
+                "rtt": 75,
+                "flow": 225
+              }
+            ]
+          },
+          "deltas": null
+        }
+      ]
+    },
+    {
+      "id": "8512c5a7-41a5-45ab-a06f-410420d4fe8e",
+      "designId": "ac09dcf4-0991-4cd6-bb70-5daec6e934c1",
+      "requestId": "ee0db737-5762-4ef0-8c17-e0f14f94d967",
+      "question": "Why is modeled latency high?",
+      "createdAt": "2026-12-17T05:24:49.479Z",
+      "updatedAt": "2026-12-17T05:24:49.630Z",
+      "status": "cancelled",
+      "proposalOrigin": "user_reviewed_not_model_generated",
+      "packet": {
+        "format": "investigation-evidence-v1",
+        "binding": {
+          "domain": "stressforge-v1",
+          "designId": "ac09dcf4-0991-4cd6-bb70-5daec6e934c1",
+          "runId": "f3238867-5f30-48ab-8c6b-876e06981ff2",
+          "revision": 1,
+          "engineVersion": "reference-port-v1",
+          "inputHash": "cb03d54d43309eb5424d9c1073cb6d665a3edf03d75a21ad779150c45e5c784d"
+        },
+        "facts": [
+          {
+            "id": "fact_p95",
+            "kind": "p95",
+            "nodeId": null,
+            "value": 197.78847600007094,
+            "unit": "ms"
+          },
+          {
+            "id": "fact_errors",
+            "kind": "error_rate",
+            "nodeId": null,
+            "value": 0,
+            "unit": "ratio"
+          },
+          {
+            "id": "fact_utilization",
+            "kind": "max_utilization",
+            "nodeId": null,
+            "value": 0.375,
+            "unit": "ratio"
+          },
+          {
+            "id": "fact_node_0",
+            "kind": "node_utilization",
+            "nodeId": "users",
+            "value": 0,
+            "unit": "ratio"
+          },
+          {
+            "id": "fact_node_1",
+            "kind": "node_utilization",
+            "nodeId": "app",
+            "value": 0.375,
+            "unit": "ratio"
+          },
+          {
+            "id": "fact_node_2",
+            "kind": "node_utilization",
+            "nodeId": "db",
+            "value": 0.225,
+            "unit": "ratio"
+          }
+        ],
+        "candidates": [
+          {
+            "id": "candidate_0",
+            "change": {
+              "kind": "replicas",
+              "nodeId": "app",
+              "from": 2,
+              "to": 4
+            },
+            "comparison": "same_workload",
+            "snapshotHash": "d8fa7728baf79effa87e2c5cf7d79471ef4ecdf9f7a9fe67e5f6976bb45ef16f"
+          },
+          {
+            "id": "candidate_1",
+            "change": {
+              "kind": "capacity",
+              "nodeId": "app",
+              "from": 600,
+              "to": 1200
+            },
+            "comparison": "same_workload",
+            "snapshotHash": "077854eff37345e81f87d495bab1cecb609bb2383ae6412ee6f7ec59dfe9b782"
+          },
+          {
+            "id": "candidate_2",
+            "change": {
+              "kind": "region",
+              "nodeId": "app",
+              "from": "eu-west",
+              "to": "us-east"
+            },
+            "comparison": "same_workload",
+            "snapshotHash": "1567d6b21dd0b23c9745ee287cfe50fd8c3d0d0ae8b029130b7b0bc8d3a8d6ad"
+          },
+          {
+            "id": "candidate_3",
+            "change": {
+              "kind": "region",
+              "nodeId": "app",
+              "from": "eu-west",
+              "to": "ap-south"
+            },
+            "comparison": "same_workload",
+            "snapshotHash": "0607e4a7c2fc6e3eed1804aa519c027b023c494571c1702856f871307093726e"
+          },
+          {
+            "id": "candidate_4",
+            "change": {
+              "kind": "rps",
+              "from": 300,
+              "to": 150
+            },
+            "comparison": "changed_workload",
+            "snapshotHash": "05772cb6981d0967df93dca1539ac31158f1a2ff94c4ce036cd88db8c802043c"
+          }
+        ]
+      },
+      "plan": {
+        "revision": 1,
+        "hash": "7c26e409c9f2985fb4da694402f403ba4ae0f4a8d1738460506ea2f8e0e91c77",
+        "question": "Why is modeled latency high?",
+        "packet": {
+          "format": "investigation-evidence-v1",
+          "binding": {
+            "domain": "stressforge-v1",
+            "designId": "ac09dcf4-0991-4cd6-bb70-5daec6e934c1",
+            "runId": "f3238867-5f30-48ab-8c6b-876e06981ff2",
+            "revision": 1,
+            "engineVersion": "reference-port-v1",
+            "inputHash": "cb03d54d43309eb5424d9c1073cb6d665a3edf03d75a21ad779150c45e5c784d"
+          },
+          "facts": [
+            {
+              "id": "fact_p95",
+              "kind": "p95",
+              "nodeId": null,
+              "value": 197.78847600007094,
+              "unit": "ms"
+            },
+            {
+              "id": "fact_errors",
+              "kind": "error_rate",
+              "nodeId": null,
+              "value": 0,
+              "unit": "ratio"
+            },
+            {
+              "id": "fact_utilization",
+              "kind": "max_utilization",
+              "nodeId": null,
+              "value": 0.375,
+              "unit": "ratio"
+            },
+            {
+              "id": "fact_node_0",
+              "kind": "node_utilization",
+              "nodeId": "users",
+              "value": 0,
+              "unit": "ratio"
+            },
+            {
+              "id": "fact_node_1",
+              "kind": "node_utilization",
+              "nodeId": "app",
+              "value": 0.375,
+              "unit": "ratio"
+            },
+            {
+              "id": "fact_node_2",
+              "kind": "node_utilization",
+              "nodeId": "db",
+              "value": 0.225,
+              "unit": "ratio"
+            }
+          ],
+          "candidates": [
+            {
+              "id": "candidate_0",
+              "change": {
+                "kind": "replicas",
+                "nodeId": "app",
+                "from": 2,
+                "to": 4
+              },
+              "comparison": "same_workload",
+              "snapshotHash": "d8fa7728baf79effa87e2c5cf7d79471ef4ecdf9f7a9fe67e5f6976bb45ef16f"
+            },
+            {
+              "id": "candidate_1",
+              "change": {
+                "kind": "capacity",
+                "nodeId": "app",
+                "from": 600,
+                "to": 1200
+              },
+              "comparison": "same_workload",
+              "snapshotHash": "077854eff37345e81f87d495bab1cecb609bb2383ae6412ee6f7ec59dfe9b782"
+            },
+            {
+              "id": "candidate_2",
+              "change": {
+                "kind": "region",
+                "nodeId": "app",
+                "from": "eu-west",
+                "to": "us-east"
+              },
+              "comparison": "same_workload",
+              "snapshotHash": "1567d6b21dd0b23c9745ee287cfe50fd8c3d0d0ae8b029130b7b0bc8d3a8d6ad"
+            },
+            {
+              "id": "candidate_3",
+              "change": {
+                "kind": "region",
+                "nodeId": "app",
+                "from": "eu-west",
+                "to": "ap-south"
+              },
+              "comparison": "same_workload",
+              "snapshotHash": "0607e4a7c2fc6e3eed1804aa519c027b023c494571c1702856f871307093726e"
+            },
+            {
+              "id": "candidate_4",
+              "change": {
+                "kind": "rps",
+                "from": 300,
+                "to": 150
+              },
+              "comparison": "changed_workload",
+              "snapshotHash": "05772cb6981d0967df93dca1539ac31158f1a2ff94c4ce036cd88db8c802043c"
+            }
+          ]
+        },
+        "proposal": {
+          "status": "proposed",
+          "hypotheses": [
+            {
+              "id": "h0",
+              "statement": "A bounded hypothesis",
+              "evidenceIds": [
+                "fact_p95"
+              ],
+              "candidateId": "candidate_0",
+              "expectedSignal": "uncertain"
+            },
+            {
+              "id": "h1",
+              "statement": "A bounded hypothesis",
+              "evidenceIds": [
+                "fact_p95"
+              ],
+              "candidateId": "candidate_1",
+              "expectedSignal": "uncertain"
+            },
+            {
+              "id": "h2",
+              "statement": "A bounded hypothesis",
+              "evidenceIds": [
+                "fact_p95"
+              ],
+              "candidateId": "candidate_4",
+              "expectedSignal": "uncertain"
+            }
+          ],
+          "reason": "NONE"
+        }
+      },
+      "approval": {
+        "expectedPlanRevision": 1,
+        "planHash": "7c26e409c9f2985fb4da694402f403ba4ae0f4a8d1738460506ea2f8e0e91c77",
+        "requestId": "fc3347f3-01e8-4884-b942-75619371c017",
+        "candidateIds": [
+          "candidate_0",
+          "candidate_1",
+          "candidate_4"
+        ]
+      },
+      "deadlineAt": "2026-12-17T05:25:19.556Z",
+      "cancelRequested": true,
+      "outcomes": [
+        {
+          "candidateId": "candidate_0",
+          "snapshotHash": "d8fa7728baf79effa87e2c5cf7d79471ef4ecdf9f7a9fe67e5f6976bb45ef16f",
+          "comparison": "same_workload",
+          "state": "cancelled",
+          "reason": "CANCELLED",
+          "startedAt": "2026-12-17T05:24:49.564Z",
+          "completedAt": "2026-12-17T05:24:49.626Z",
+          "summary": null,
+          "deltas": null
+        },
+        {
+          "candidateId": "candidate_1",
+          "snapshotHash": "077854eff37345e81f87d495bab1cecb609bb2383ae6412ee6f7ec59dfe9b782",
+          "comparison": "same_workload",
+          "state": "cancelled",
+          "reason": "CANCELLED",
+          "startedAt": null,
+          "completedAt": "2026-12-17T05:24:49.630Z",
+          "summary": null,
+          "deltas": null
+        },
+        {
+          "candidateId": "candidate_4",
+          "snapshotHash": "05772cb6981d0967df93dca1539ac31158f1a2ff94c4ce036cd88db8c802043c",
+          "comparison": "changed_workload",
+          "state": "cancelled",
+          "reason": "CANCELLED",
+          "startedAt": null,
+          "completedAt": "2026-12-17T05:24:49.630Z",
+          "summary": null,
+          "deltas": null
+        }
+      ]
+    },
+    {
+      "id": "b4423b17-0f5e-4a8e-9ef4-814606d1de77",
+      "designId": "e6e0d75d-cb4a-4c54-9770-fced2a96b226",
+      "requestId": "59883b41-30cd-4bd1-932b-c7673e5a12c7",
+      "question": "Why is modeled latency high?",
+      "createdAt": "2026-12-17T05:24:49.658Z",
+      "updatedAt": "2026-12-17T05:24:49.943Z",
+      "status": "partial",
+      "proposalOrigin": "user_reviewed_not_model_generated",
+      "packet": {
+        "format": "investigation-evidence-v1",
+        "binding": {
+          "domain": "stressforge-v1",
+          "designId": "e6e0d75d-cb4a-4c54-9770-fced2a96b226",
+          "runId": "2b56f68a-c846-4588-b7da-78df6ed25e30",
+          "revision": 1,
+          "engineVersion": "reference-port-v1",
+          "inputHash": "cb03d54d43309eb5424d9c1073cb6d665a3edf03d75a21ad779150c45e5c784d"
+        },
+        "facts": [
+          {
+            "id": "fact_p95",
+            "kind": "p95",
+            "nodeId": null,
+            "value": 197.78847600007094,
+            "unit": "ms"
+          },
+          {
+            "id": "fact_errors",
+            "kind": "error_rate",
+            "nodeId": null,
+            "value": 0,
+            "unit": "ratio"
+          },
+          {
+            "id": "fact_utilization",
+            "kind": "max_utilization",
+            "nodeId": null,
+            "value": 0.375,
+            "unit": "ratio"
+          },
+          {
+            "id": "fact_node_0",
+            "kind": "node_utilization",
+            "nodeId": "users",
+            "value": 0,
+            "unit": "ratio"
+          },
+          {
+            "id": "fact_node_1",
+            "kind": "node_utilization",
+            "nodeId": "app",
+            "value": 0.375,
+            "unit": "ratio"
+          },
+          {
+            "id": "fact_node_2",
+            "kind": "node_utilization",
+            "nodeId": "db",
+            "value": 0.225,
+            "unit": "ratio"
+          }
+        ],
+        "candidates": [
+          {
+            "id": "candidate_0",
+            "change": {
+              "kind": "replicas",
+              "nodeId": "app",
+              "from": 2,
+              "to": 4
+            },
+            "comparison": "same_workload",
+            "snapshotHash": "d8fa7728baf79effa87e2c5cf7d79471ef4ecdf9f7a9fe67e5f6976bb45ef16f"
+          },
+          {
+            "id": "candidate_1",
+            "change": {
+              "kind": "capacity",
+              "nodeId": "app",
+              "from": 600,
+              "to": 1200
+            },
+            "comparison": "same_workload",
+            "snapshotHash": "077854eff37345e81f87d495bab1cecb609bb2383ae6412ee6f7ec59dfe9b782"
+          },
+          {
+            "id": "candidate_2",
+            "change": {
+              "kind": "region",
+              "nodeId": "app",
+              "from": "eu-west",
+              "to": "us-east"
+            },
+            "comparison": "same_workload",
+            "snapshotHash": "1567d6b21dd0b23c9745ee287cfe50fd8c3d0d0ae8b029130b7b0bc8d3a8d6ad"
+          },
+          {
+            "id": "candidate_3",
+            "change": {
+              "kind": "region",
+              "nodeId": "app",
+              "from": "eu-west",
+              "to": "ap-south"
+            },
+            "comparison": "same_workload",
+            "snapshotHash": "0607e4a7c2fc6e3eed1804aa519c027b023c494571c1702856f871307093726e"
+          },
+          {
+            "id": "candidate_4",
+            "change": {
+              "kind": "rps",
+              "from": 300,
+              "to": 150
+            },
+            "comparison": "changed_workload",
+            "snapshotHash": "05772cb6981d0967df93dca1539ac31158f1a2ff94c4ce036cd88db8c802043c"
+          }
+        ]
+      },
+      "plan": {
+        "revision": 1,
+        "hash": "dd498f8c203987e25a259ddbb1329a68d5e643fc1800bc5deb214d890a86e0fa",
+        "question": "Why is modeled latency high?",
+        "packet": {
+          "format": "investigation-evidence-v1",
+          "binding": {
+            "domain": "stressforge-v1",
+            "designId": "e6e0d75d-cb4a-4c54-9770-fced2a96b226",
+            "runId": "2b56f68a-c846-4588-b7da-78df6ed25e30",
+            "revision": 1,
+            "engineVersion": "reference-port-v1",
+            "inputHash": "cb03d54d43309eb5424d9c1073cb6d665a3edf03d75a21ad779150c45e5c784d"
+          },
+          "facts": [
+            {
+              "id": "fact_p95",
+              "kind": "p95",
+              "nodeId": null,
+              "value": 197.78847600007094,
+              "unit": "ms"
+            },
+            {
+              "id": "fact_errors",
+              "kind": "error_rate",
+              "nodeId": null,
+              "value": 0,
+              "unit": "ratio"
+            },
+            {
+              "id": "fact_utilization",
+              "kind": "max_utilization",
+              "nodeId": null,
+              "value": 0.375,
+              "unit": "ratio"
+            },
+            {
+              "id": "fact_node_0",
+              "kind": "node_utilization",
+              "nodeId": "users",
+              "value": 0,
+              "unit": "ratio"
+            },
+            {
+              "id": "fact_node_1",
+              "kind": "node_utilization",
+              "nodeId": "app",
+              "value": 0.375,
+              "unit": "ratio"
+            },
+            {
+              "id": "fact_node_2",
+              "kind": "node_utilization",
+              "nodeId": "db",
+              "value": 0.225,
+              "unit": "ratio"
+            }
+          ],
+          "candidates": [
+            {
+              "id": "candidate_0",
+              "change": {
+                "kind": "replicas",
+                "nodeId": "app",
+                "from": 2,
+                "to": 4
+              },
+              "comparison": "same_workload",
+              "snapshotHash": "d8fa7728baf79effa87e2c5cf7d79471ef4ecdf9f7a9fe67e5f6976bb45ef16f"
+            },
+            {
+              "id": "candidate_1",
+              "change": {
+                "kind": "capacity",
+                "nodeId": "app",
+                "from": 600,
+                "to": 1200
+              },
+              "comparison": "same_workload",
+              "snapshotHash": "077854eff37345e81f87d495bab1cecb609bb2383ae6412ee6f7ec59dfe9b782"
+            },
+            {
+              "id": "candidate_2",
+              "change": {
+                "kind": "region",
+                "nodeId": "app",
+                "from": "eu-west",
+                "to": "us-east"
+              },
+              "comparison": "same_workload",
+              "snapshotHash": "1567d6b21dd0b23c9745ee287cfe50fd8c3d0d0ae8b029130b7b0bc8d3a8d6ad"
+            },
+            {
+              "id": "candidate_3",
+              "change": {
+                "kind": "region",
+                "nodeId": "app",
+                "from": "eu-west",
+                "to": "ap-south"
+              },
+              "comparison": "same_workload",
+              "snapshotHash": "0607e4a7c2fc6e3eed1804aa519c027b023c494571c1702856f871307093726e"
+            },
+            {
+              "id": "candidate_4",
+              "change": {
+                "kind": "rps",
+                "from": 300,
+                "to": 150
+              },
+              "comparison": "changed_workload",
+              "snapshotHash": "05772cb6981d0967df93dca1539ac31158f1a2ff94c4ce036cd88db8c802043c"
+            }
+          ]
+        },
+        "proposal": {
+          "status": "proposed",
+          "hypotheses": [
+            {
+              "id": "h0",
+              "statement": "A bounded hypothesis",
+              "evidenceIds": [
+                "fact_p95"
+              ],
+              "candidateId": "candidate_0",
+              "expectedSignal": "uncertain"
+            },
+            {
+              "id": "h1",
+              "statement": "A bounded hypothesis",
+              "evidenceIds": [
+                "fact_p95"
+              ],
+              "candidateId": "candidate_1",
+              "expectedSignal": "uncertain"
+            },
+            {
+              "id": "h2",
+              "statement": "A bounded hypothesis",
+              "evidenceIds": [
+                "fact_p95"
+              ],
+              "candidateId": "candidate_4",
+              "expectedSignal": "uncertain"
+            }
+          ],
+          "reason": "NONE"
+        }
+      },
+      "approval": {
+        "expectedPlanRevision": 1,
+        "planHash": "dd498f8c203987e25a259ddbb1329a68d5e643fc1800bc5deb214d890a86e0fa",
+        "requestId": "78fe1a27-73d9-4df3-b0d7-f548ff7eb269",
+        "candidateIds": [
+          "candidate_0",
+          "candidate_1",
+          "candidate_4"
+        ]
+      },
+      "deadlineAt": "2026-12-17T05:25:19.731Z",
+      "cancelRequested": false,
+      "outcomes": [
+        {
+          "candidateId": "candidate_0",
+          "snapshotHash": "d8fa7728baf79effa87e2c5cf7d79471ef4ecdf9f7a9fe67e5f6976bb45ef16f",
+          "comparison": "same_workload",
+          "state": "failed",
+          "reason": "EXECUTOR_FAILED",
+          "startedAt": "2026-12-17T05:24:49.746Z",
+          "completedAt": "2026-12-17T05:24:49.756Z",
+          "summary": null,
+          "deltas": null
+        },
+        {
+          "candidateId": "candidate_1",
+          "snapshotHash": "077854eff37345e81f87d495bab1cecb609bb2383ae6412ee6f7ec59dfe9b782",
+          "comparison": "same_workload",
+          "state": "completed",
+          "reason": "NONE",
+          "startedAt": "2026-12-17T05:24:49.762Z",
+          "completedAt": "2026-12-17T05:24:49.926Z",
+          "summary": {
+            "traffic": {
+              "preset": "custom",
+              "rps": 300,
+              "burst": 1.5,
+              "readRatio": 0.8,
+              "sloP95": 300,
+              "errorBudget": 0.01,
+              "durationMin": 10,
+              "shape": "steady"
+            },
+            "rps": 300,
+            "peakRps": 450,
+            "p50": 177.62146983448068,
+            "p95": 197.78580921129145,
+            "p99": 206.79673305120764,
+            "mean": 178.00142652532054,
+            "errorRate": 0,
+            "throughput": 300,
+            "sloMet": true,
+            "verdict": "pass",
+            "validation": {
+              "ok": true,
+              "errors": [],
+              "warnings": []
+            },
+            "nodes": [
+              {
+                "id": "users",
+                "type": "client",
+                "label": "Users",
+                "region": "us-east",
+                "reads": 240,
+                "writes": 59.999999999999986,
+                "async": 0,
+                "peak": 450,
+                "cap": {
+                  "kind": "unbounded"
+                },
+                "rho": 0,
+                "status": "idle",
+                "background": false,
+                "T": 0,
+                "S": 0,
+                "Wq": 0,
+                "servers": null,
+                "errors": 0,
+                "visit": 1,
+                "contribution": 0,
+                "satRps": {
+                  "kind": "unbounded"
+                }
+              },
+              {
+                "id": "app",
+                "type": "app",
+                "label": "Application",
+                "region": "eu-west",
+                "reads": 240,
+                "writes": 59.999999999999986,
+                "async": 0,
+                "peak": 450,
+                "cap": {
+                  "kind": "finite",
+                  "value": 2400
+                },
+                "rho": 0.1875,
+                "status": "ok",
+                "background": false,
+                "T": 22.000000090925287,
+                "S": 22,
+                "Wq": 9.092528681588513e-8,
+                "servers": 52,
+                "errors": 0,
+                "visit": 1,
+                "contribution": 22.000000090925287,
+                "satRps": {
+                  "kind": "finite",
+                  "value": 1600
+                }
+              },
+              {
+                "id": "db",
+                "type": "db",
+                "label": "Database",
+                "region": "us-east",
+                "reads": 240,
+                "writes": 59.999999999999986,
+                "async": 0,
+                "peak": 450,
+                "cap": {
+                  "kind": "finite",
+                  "value": 2000
+                },
+                "rho": 0.225,
+                "status": "ok",
+                "background": false,
+                "T": 6.001426434395236,
+                "S": 6,
+                "Wq": 0.0014264343952356648,
+                "servers": 12,
+                "errors": 0,
+                "visit": 1,
+                "contribution": 6.001426434395236,
+                "satRps": {
+                  "kind": "finite",
+                  "value": 1333.3333333333333
+                }
+              }
+            ],
+            "bottleneckId": null,
+            "maxRho": 0.225,
+            "queues": [],
+            "backgroundIssues": [],
+            "flows": [
+              {
+                "from": "users",
+                "to": "app",
+                "rps": 450
+              },
+              {
+                "from": "app",
+                "to": "db",
+                "rps": 450
+              }
+            ],
+            "crossRegion": [
+              {
+                "from": "users",
+                "to": "app",
+                "fromRegion": "us-east",
+                "toRegion": "eu-west",
+                "rtt": 75,
+                "flow": 450
+              },
+              {
+                "from": "app",
+                "to": "db",
+                "fromRegion": "eu-west",
+                "toRegion": "us-east",
+                "rtt": 75,
+                "flow": 450
+              }
+            ]
+          },
+          "deltas": {
+            "p95": -0.00266678877949289,
+            "errorRate": 0,
+            "maxRho": -0.15
+          }
+        },
+        {
+          "candidateId": "candidate_4",
+          "snapshotHash": "05772cb6981d0967df93dca1539ac31158f1a2ff94c4ce036cd88db8c802043c",
+          "comparison": "changed_workload",
+          "state": "completed",
+          "reason": "NONE",
+          "startedAt": "2026-12-17T05:24:49.934Z",
+          "completedAt": "2026-12-17T05:24:49.940Z",
+          "summary": {
+            "traffic": {
+              "preset": "custom",
+              "rps": 150,
+              "burst": 1.5,
+              "readRatio": 0.8,
+              "sloP95": 300,
+              "errorBudget": 0.01,
+              "durationMin": 10,
+              "shape": "steady"
+            },
+            "rps": 150,
+            "peakRps": 225,
+            "p50": 177.62013843933238,
+            "p95": 197.78448482562746,
+            "p99": 206.79541683982407,
+            "mean": 178.00009793916135,
+            "errorRate": 0,
+            "throughput": 150,
+            "sloMet": true,
+            "verdict": "pass",
+            "validation": {
+              "ok": true,
+              "errors": [],
+              "warnings": []
+            },
+            "nodes": [
+              {
+                "id": "users",
+                "type": "client",
+                "label": "Users",
+                "region": "us-east",
+                "reads": 120,
+                "writes": 29.999999999999993,
+                "async": 0,
+                "peak": 225,
+                "cap": {
+                  "kind": "unbounded"
+                },
+                "rho": 0,
+                "status": "idle",
+                "background": false,
+                "T": 0,
+                "S": 0,
+                "Wq": 0,
+                "servers": null,
+                "errors": 0,
+                "visit": 1,
+                "contribution": 0,
+                "satRps": {
+                  "kind": "unbounded"
+                }
+              },
+              {
+                "id": "app",
+                "type": "app",
+                "label": "Application",
+                "region": "eu-west",
+                "reads": 120,
+                "writes": 29.999999999999993,
+                "async": 0,
+                "peak": 225,
+                "cap": {
+                  "kind": "finite",
+                  "value": 1200
+                },
+                "rho": 0.1875,
+                "status": "ok",
+                "background": false,
+                "T": 22.000025252065658,
+                "S": 22,
+                "Wq": 0.000025252065656848903,
+                "servers": 26,
+                "errors": 0,
+                "visit": 1,
+                "contribution": 22.000025252065658,
+                "satRps": {
+                  "kind": "finite",
+                  "value": 800
+                }
+              },
+              {
+                "id": "db",
+                "type": "db",
+                "label": "Database",
+                "region": "us-east",
+                "reads": 120,
+                "writes": 29.999999999999993,
+                "async": 0,
+                "peak": 225,
+                "cap": {
+                  "kind": "finite",
+                  "value": 2000
+                },
+                "rho": 0.1125,
+                "status": "ok",
+                "background": false,
+                "T": 6.0000726870957415,
+                "S": 6,
+                "Wq": 0.00007268709574183519,
+                "servers": 12,
+                "errors": 0,
+                "visit": 1,
+                "contribution": 6.0000726870957415,
+                "satRps": {
+                  "kind": "finite",
+                  "value": 1333.3333333333333
+                }
+              }
+            ],
+            "bottleneckId": null,
+            "maxRho": 0.1875,
+            "queues": [],
+            "backgroundIssues": [],
+            "flows": [
+              {
+                "from": "users",
+                "to": "app",
+                "rps": 225
+              },
+              {
+                "from": "app",
+                "to": "db",
+                "rps": 225
+              }
+            ],
+            "crossRegion": [
+              {
+                "from": "users",
+                "to": "app",
+                "fromRegion": "us-east",
+                "toRegion": "eu-west",
+                "rtt": 75,
+                "flow": 225
+              },
+              {
+                "from": "app",
+                "to": "db",
+                "fromRegion": "eu-west",
+                "toRegion": "us-east",
+                "rtt": 75,
+                "flow": 225
+              }
+            ]
+          },
+          "deltas": null
+        }
+      ]
+    },
+    {
+      "id": "a7624cae-0eb9-4919-ba87-77b2dc1ff3cf",
+      "designId": "b83cb396-2c6d-4ed8-9bfb-171faa85c90e",
+      "requestId": "4f5720d8-cf48-4733-b68e-c9b5eaa6d10b",
+      "question": "Why is modeled latency high?",
+      "createdAt": "2026-12-17T05:24:49.968Z",
+      "updatedAt": "2026-12-17T05:25:20.352Z",
+      "status": "interrupted",
+      "proposalOrigin": "user_reviewed_not_model_generated",
+      "packet": {
+        "format": "investigation-evidence-v1",
+        "binding": {
+          "domain": "stressforge-v1",
+          "designId": "b83cb396-2c6d-4ed8-9bfb-171faa85c90e",
+          "runId": "dcba455b-ebf4-4ecd-a7c6-478fb4921ddd",
+          "revision": 1,
+          "engineVersion": "reference-port-v1",
+          "inputHash": "cb03d54d43309eb5424d9c1073cb6d665a3edf03d75a21ad779150c45e5c784d"
+        },
+        "facts": [
+          {
+            "id": "fact_p95",
+            "kind": "p95",
+            "nodeId": null,
+            "value": 197.78847600007094,
+            "unit": "ms"
+          },
+          {
+            "id": "fact_errors",
+            "kind": "error_rate",
+            "nodeId": null,
+            "value": 0,
+            "unit": "ratio"
+          },
+          {
+            "id": "fact_utilization",
+            "kind": "max_utilization",
+            "nodeId": null,
+            "value": 0.375,
+            "unit": "ratio"
+          },
+          {
+            "id": "fact_node_0",
+            "kind": "node_utilization",
+            "nodeId": "users",
+            "value": 0,
+            "unit": "ratio"
+          },
+          {
+            "id": "fact_node_1",
+            "kind": "node_utilization",
+            "nodeId": "app",
+            "value": 0.375,
+            "unit": "ratio"
+          },
+          {
+            "id": "fact_node_2",
+            "kind": "node_utilization",
+            "nodeId": "db",
+            "value": 0.225,
+            "unit": "ratio"
+          }
+        ],
+        "candidates": [
+          {
+            "id": "candidate_0",
+            "change": {
+              "kind": "replicas",
+              "nodeId": "app",
+              "from": 2,
+              "to": 4
+            },
+            "comparison": "same_workload",
+            "snapshotHash": "d8fa7728baf79effa87e2c5cf7d79471ef4ecdf9f7a9fe67e5f6976bb45ef16f"
+          },
+          {
+            "id": "candidate_1",
+            "change": {
+              "kind": "capacity",
+              "nodeId": "app",
+              "from": 600,
+              "to": 1200
+            },
+            "comparison": "same_workload",
+            "snapshotHash": "077854eff37345e81f87d495bab1cecb609bb2383ae6412ee6f7ec59dfe9b782"
+          },
+          {
+            "id": "candidate_2",
+            "change": {
+              "kind": "region",
+              "nodeId": "app",
+              "from": "eu-west",
+              "to": "us-east"
+            },
+            "comparison": "same_workload",
+            "snapshotHash": "1567d6b21dd0b23c9745ee287cfe50fd8c3d0d0ae8b029130b7b0bc8d3a8d6ad"
+          },
+          {
+            "id": "candidate_3",
+            "change": {
+              "kind": "region",
+              "nodeId": "app",
+              "from": "eu-west",
+              "to": "ap-south"
+            },
+            "comparison": "same_workload",
+            "snapshotHash": "0607e4a7c2fc6e3eed1804aa519c027b023c494571c1702856f871307093726e"
+          },
+          {
+            "id": "candidate_4",
+            "change": {
+              "kind": "rps",
+              "from": 300,
+              "to": 150
+            },
+            "comparison": "changed_workload",
+            "snapshotHash": "05772cb6981d0967df93dca1539ac31158f1a2ff94c4ce036cd88db8c802043c"
+          }
+        ]
+      },
+      "plan": {
+        "revision": 1,
+        "hash": "78b6e75332bd9515d77ca35f46486d9cc80e600e6118b938d88cd407a948e3d6",
+        "question": "Why is modeled latency high?",
+        "packet": {
+          "format": "investigation-evidence-v1",
+          "binding": {
+            "domain": "stressforge-v1",
+            "designId": "b83cb396-2c6d-4ed8-9bfb-171faa85c90e",
+            "runId": "dcba455b-ebf4-4ecd-a7c6-478fb4921ddd",
+            "revision": 1,
+            "engineVersion": "reference-port-v1",
+            "inputHash": "cb03d54d43309eb5424d9c1073cb6d665a3edf03d75a21ad779150c45e5c784d"
+          },
+          "facts": [
+            {
+              "id": "fact_p95",
+              "kind": "p95",
+              "nodeId": null,
+              "value": 197.78847600007094,
+              "unit": "ms"
+            },
+            {
+              "id": "fact_errors",
+              "kind": "error_rate",
+              "nodeId": null,
+              "value": 0,
+              "unit": "ratio"
+            },
+            {
+              "id": "fact_utilization",
+              "kind": "max_utilization",
+              "nodeId": null,
+              "value": 0.375,
+              "unit": "ratio"
+            },
+            {
+              "id": "fact_node_0",
+              "kind": "node_utilization",
+              "nodeId": "users",
+              "value": 0,
+              "unit": "ratio"
+            },
+            {
+              "id": "fact_node_1",
+              "kind": "node_utilization",
+              "nodeId": "app",
+              "value": 0.375,
+              "unit": "ratio"
+            },
+            {
+              "id": "fact_node_2",
+              "kind": "node_utilization",
+              "nodeId": "db",
+              "value": 0.225,
+              "unit": "ratio"
+            }
+          ],
+          "candidates": [
+            {
+              "id": "candidate_0",
+              "change": {
+                "kind": "replicas",
+                "nodeId": "app",
+                "from": 2,
+                "to": 4
+              },
+              "comparison": "same_workload",
+              "snapshotHash": "d8fa7728baf79effa87e2c5cf7d79471ef4ecdf9f7a9fe67e5f6976bb45ef16f"
+            },
+            {
+              "id": "candidate_1",
+              "change": {
+                "kind": "capacity",
+                "nodeId": "app",
+                "from": 600,
+                "to": 1200
+              },
+              "comparison": "same_workload",
+              "snapshotHash": "077854eff37345e81f87d495bab1cecb609bb2383ae6412ee6f7ec59dfe9b782"
+            },
+            {
+              "id": "candidate_2",
+              "change": {
+                "kind": "region",
+                "nodeId": "app",
+                "from": "eu-west",
+                "to": "us-east"
+              },
+              "comparison": "same_workload",
+              "snapshotHash": "1567d6b21dd0b23c9745ee287cfe50fd8c3d0d0ae8b029130b7b0bc8d3a8d6ad"
+            },
+            {
+              "id": "candidate_3",
+              "change": {
+                "kind": "region",
+                "nodeId": "app",
+                "from": "eu-west",
+                "to": "ap-south"
+              },
+              "comparison": "same_workload",
+              "snapshotHash": "0607e4a7c2fc6e3eed1804aa519c027b023c494571c1702856f871307093726e"
+            },
+            {
+              "id": "candidate_4",
+              "change": {
+                "kind": "rps",
+                "from": 300,
+                "to": 150
+              },
+              "comparison": "changed_workload",
+              "snapshotHash": "05772cb6981d0967df93dca1539ac31158f1a2ff94c4ce036cd88db8c802043c"
+            }
+          ]
+        },
+        "proposal": {
+          "status": "proposed",
+          "hypotheses": [
+            {
+              "id": "h0",
+              "statement": "A bounded hypothesis",
+              "evidenceIds": [
+                "fact_p95"
+              ],
+              "candidateId": "candidate_0",
+              "expectedSignal": "uncertain"
+            },
+            {
+              "id": "h1",
+              "statement": "A bounded hypothesis",
+              "evidenceIds": [
+                "fact_p95"
+              ],
+              "candidateId": "candidate_1",
+              "expectedSignal": "uncertain"
+            },
+            {
+              "id": "h2",
+              "statement": "A bounded hypothesis",
+              "evidenceIds": [
+                "fact_p95"
+              ],
+              "candidateId": "candidate_4",
+              "expectedSignal": "uncertain"
+            }
+          ],
+          "reason": "NONE"
+        }
+      },
+      "approval": {
+        "expectedPlanRevision": 1,
+        "planHash": "78b6e75332bd9515d77ca35f46486d9cc80e600e6118b938d88cd407a948e3d6",
+        "requestId": "3886563b-6be4-48dc-9898-57eb39f23df5",
+        "candidateIds": [
+          "candidate_0",
+          "candidate_1",
+          "candidate_4"
+        ]
+      },
+      "deadlineAt": "2026-12-17T05:25:20.051Z",
+      "cancelRequested": false,
+      "outcomes": [
+        {
+          "candidateId": "candidate_0",
+          "snapshotHash": "d8fa7728baf79effa87e2c5cf7d79471ef4ecdf9f7a9fe67e5f6976bb45ef16f",
+          "comparison": "same_workload",
+          "state": "inconclusive",
+          "reason": "INTERRUPTED",
+          "startedAt": "2026-12-17T05:24:50.059Z",
+          "completedAt": "2026-12-17T05:25:20.352Z",
+          "summary": null,
+          "deltas": null
+        },
+        {
+          "candidateId": "candidate_1",
+          "snapshotHash": "077854eff37345e81f87d495bab1cecb609bb2383ae6412ee6f7ec59dfe9b782",
+          "comparison": "same_workload",
+          "state": "inconclusive",
+          "reason": "INTERRUPTED",
+          "startedAt": null,
+          "completedAt": "2026-12-17T05:25:20.352Z",
+          "summary": null,
+          "deltas": null
+        },
+        {
+          "candidateId": "candidate_4",
+          "snapshotHash": "05772cb6981d0967df93dca1539ac31158f1a2ff94c4ce036cd88db8c802043c",
+          "comparison": "changed_workload",
+          "state": "inconclusive",
+          "reason": "INTERRUPTED",
+          "startedAt": null,
+          "completedAt": "2026-12-17T05:25:20.352Z",
+          "summary": null,
+          "deltas": null
+        }
+      ]
+    }
+  ],
+  "resourceFailure": false,
+  "testFixturesOnly": true,
+  "productionCalibrated": false,
+  "featureComplete": false,
+  "redis": "EXISTING_IN_MEMORY_TEST_SUBSTITUTE",
+  "liveModelRequests": 0,
+  "memory": {
+    "file": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\ai-investigation-integration-20261217\\runs\\investigation-i1-185db6f471ca494b89a3dfaf46799a75\\memory-parent-2648.jsonl",
+    "samples": 93,
+    "bytes": 37007,
+    "triggered": false,
+    "failed": false,
+    "requiredAvailableMiB": 2048,
+    "intervalMs": 500
+  },
+  "stopReason": null,
+  "runtime": {
+    "compilerFree": true,
+    "loadedCompilerModules": 0
+  },
+  "revision": "R3_COMPILED_RUNTIME"
+}

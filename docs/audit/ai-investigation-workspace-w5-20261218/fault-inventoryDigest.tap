@@ -1,0 +1,101 @@
+FAULT_APPLIED:inventoryDigest
+✔ streamed inventory checks all targets with no more than eight active hashes (19.3821ms)
+✖ wrong inventory digest rejects before reading target files (6.9689ms)
+✔ changed pinned target is rejected (6.9933ms)
+✔ count mismatches and truncated final records reject (18.1909ms)
+✔ duplicate and unsorted inventory records reject (12.5156ms)
+✔ malformed records, secret paths, long lines and oversized counts reject (24.502ms)
+✔ mid-verification observer failure aborts remaining work (4.3465ms)
+✔ actual helper projects only snapshot inputs after full verification (4.8158ms)
+✔ saved acceptance requires actual helper/start/parent PID linkage and complete parse stages (3.5883ms)
+✔ helper command deadline is passed prospectively without extending compiler or phase limits (1.7647ms)
+✔ snapshot allowlist excludes secrets, owner caches, traversal and arbitrary files (2.594ms)
+✔ sanitized environment has no credential or inherited Node preload passthrough (0.3677ms)
+✔ real backend uses only isolated database/cache and disables all model-facing features (0.3833ms)
+✔ receipt must authorize exact packet, run, one attempt and no live calls (2.4429ms)
+✔ Redis removal identity rejects wrong owner, image, name and malformed IDs (1.129ms)
+✔ Redis plan is bounded, digest pinned, loopback-only and never pulls (0.3922ms)
+✔ snapshot config uses exact reviewed profile while preserving all source text (276.2123ms)
+✔ streaming hash detects changed files and walk rejects undeclared links (23.4778ms)
+✔ command success waits for actual exit with direct file handles and closes evidence (7.2865ms)
+✔ command deadline fails even when kill races a zero exit (109.952ms)
+✔ nonzero and failed spawn cannot become command success (9.5667ms)
+✔ resource observer preserves 2048MiB boundary and reports a low sample (6.0612ms)
+✔ browser rehearsal uses actual routes/auth and forbids inference rather than fake replies (0.9979ms)
+✔ PowerShell review mode returns before native, Docker, preflight or consumption (1.465ms)
+✔ browser policy permits reads/manual review but refuses model dispatch and external services (0.4554ms)
+✔ integrity verification checks every file with at most eight in-flight hashes (18.4462ms)
+✔ build preflight never invokes Docker even when Docker is unavailable (0.3018ms)
+✔ rehearsal alone checks the exact Redis image and absence (0.2373ms)
+✔ low memory and CPU errors report the actual observation before any Docker query (0.2132ms)
+✔ Docker and image failures are explicit and never trigger a pull (0.1179ms)
+✔ phase receipts cannot cross-authorize and rehearsal requires the exact sealed build (0.5803ms)
+✔ cleanup authority retains receipt/consumed-ledger checks without depending on intact build output (0.2972ms)
+✔ phase memory validation rejects low/mislabelled or discontinuous observations (0.2696ms)
+✔ one-attempt ledger writes never overwrite prior evidence (2.8522ms)
+✔ each phase verifies its own native process proof and failed builds cannot qualify (4.1663ms)
+✔ failed, resource-invalid or incomplete build results cannot qualify the rehearsal (0.6519ms)
+✔ PowerShell uses only the verified lean control file, never ConvertFrom-Json on the pin manifest (2.2886ms)
+✔ lean control projection contains no pin or source arrays and stays small (0.571ms)
+✔ short-lived preparation ends before compilation and final verification follows compiler exit (1.0356ms)
+✔ preserved W2 implementation reproduces large manifest retention under the same guard (1.7535ms)
+✔ compiler sampler writes bounded process memory and closes on normal exit without a service (0.722ms)
+✔ compiler sampler preserves the exact memory floor and reports low memory (0.4852ms)
+✔ compiler rows reject wrong PID, broken sequence and invalid allocation evidence (0.9976ms)
+✔ long-lived build controller has no pin-array parsing and retains original compiler/typecheck flags (0.2852ms)
+✔ installed Node accepts reviewed preload paths containing Windows spaces (72.6713ms)
+✔ actual derived config disables only build cache, retains CSS and security headers and typecheck (466.4032ms)
+✔ profile refuses cache enablement, ignored type errors, extra workers and a compiler switch (1.1349ms)
+✔ derivation refuses prior skipped checks or incompatible compiler hooks and ambiguous exports (16.6467ms)
+✔ finished TypeScript evidence is mandatory and skip/error-only logs cannot qualify (1.0012ms)
+✔ snapshot profile identity, config source pin and derived byte hashes are bound (3.3282ms)
+✔ actual build orchestration validates profile before compilation and TypeScript before finalization (0.9786ms)
+✔ installed Next success marker and stdout spinner are checked without running a build (1.0749ms)
+✔ profile descriptor binds the exact compiler, cache, typecheck, worker and heap identity (0.2651ms)
+ℹ tests 53
+ℹ suites 0
+ℹ pass 52
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 697.8064
+
+✖ failing tests:
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-workspace-w5\inventory.test.cjs:8:1
+✖ wrong inventory digest rejects before reading target files (6.9689ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /INVENTORY_DIGEST/. Input:
+  
+  'AssertionError [ERR_ASSERTION]: PIN_MISMATCH:a\n' +
+    '+ actual - expected\n' +
+    '\n' +
+    "+ 'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc'\n" +
+    "- 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'\n"
+  
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w5\inventory.test.cjs:8:91)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: AssertionError [ERR_ASSERTION]: PIN_MISMATCH:a
+    + actual - expected
+    
+    + 'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc'
+    - 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+    
+        at C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w5\inventory.cjs:5:405
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async Promise.all (index 0)
+        at async flush (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w5\inventory.cjs:5:285)
+        at async Object.verifyInventory (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w5\inventory.cjs:6:461)
+        at async fixture (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w5\inventory.test.cjs:4:97)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w5\inventory.test.cjs:8:91)
+        at async Test.run (node:internal/test_runner/test:1125:7),
+    expected: /INVENTORY_DIGEST/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

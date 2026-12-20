@@ -1,0 +1,72 @@
+{
+  "scope": "W5_CONSUMED_BUILD_EVIDENCE_REVIEW",
+  "sealedHashesVerified": 18,
+  "preparationEvidenceVerified": true,
+  "exactSnapshotProfileBytesVerified": true,
+  "cacheDisabledConfirmedByCompilerLog": true,
+  "compilerStarted": true,
+  "compilerErrorRecorded": false,
+  "trigger": {
+    "sequence": 28,
+    "role": "parent",
+    "pid": 10936,
+    "phase": "iw5.build.start",
+    "utc": "2026-12-18T06:40:35.672Z",
+    "elapsedMs": 13744.1932,
+    "availableBytes": 2128236544,
+    "availableMiB": 2029.64453125,
+    "requiredAvailableMiB": 2048,
+    "underFloor": true,
+    "rssBytes": 38797312,
+    "heapUsedBytes": 5705344,
+    "heapTotalBytes": 7155712,
+    "externalBytes": 2487978,
+    "arrayBuffersBytes": 282061
+  },
+  "stats": [
+    {
+      "name": "memory-compiler-21340.jsonl",
+      "samples": 2,
+      "minimumAvailableMiB": 2299.296875,
+      "sampledPeakRssMiB": 83.77734375,
+      "firstUtc": "2026-12-18T06:40:34.729Z",
+      "lastUtc": "2026-12-18T06:40:35.282Z"
+    },
+    {
+      "name": "memory-parent-10936.jsonl",
+      "samples": 28,
+      "minimumAvailableMiB": 2029.64453125,
+      "sampledPeakRssMiB": 37.421875,
+      "elapsedMs": 13744.1932,
+      "firstUtc": "2026-12-18T06:40:21.928Z",
+      "lastUtc": "2026-12-18T06:40:35.672Z"
+    },
+    {
+      "name": "memory-prepare-16028.jsonl",
+      "samples": 34,
+      "minimumAvailableMiB": 2125.140625,
+      "sampledPeakRssMiB": 134.69921875,
+      "elapsedMs": 12683.3131,
+      "lastStage": "helper.complete"
+    }
+  ],
+  "cleanupProof": {
+    "hostDescendantsVerifiedEmpty": true,
+    "records": [
+      {
+        "id": 10936,
+        "exitCode": 125,
+        "outcome": "terminated-or-failure-cleanup",
+        "rootExited": true,
+        "activeProcesses": 0,
+        "verified": true,
+        "prefix": "build"
+      }
+    ]
+  },
+  "qualifiedBuild": false,
+  "buildAttemptConsumed": true,
+  "rehearsalActivated": false,
+  "liveModelCalls": 0,
+  "limitation": "Only two compiler samples precede the parent trigger; no full peak or cache-saving comparison can be inferred."
+}

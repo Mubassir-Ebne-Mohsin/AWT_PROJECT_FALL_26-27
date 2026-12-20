@@ -1,0 +1,117 @@
+FAULT_APPLIED:manifestRetention
+✔ streamed inventory checks all targets with no more than eight active hashes (13.4387ms)
+✔ wrong inventory digest rejects before reading target files (3.3089ms)
+✔ changed pinned target is rejected (7.6879ms)
+✔ count mismatches and truncated final records reject (12.5163ms)
+✔ duplicate and unsorted inventory records reject (12.3368ms)
+✔ malformed records, secret paths, long lines and oversized counts reject (25.0178ms)
+✔ mid-verification observer failure aborts remaining work (3.8238ms)
+✔ actual helper projects only snapshot inputs after full verification (2.3346ms)
+✔ saved acceptance requires actual helper/start/parent PID linkage and complete parse stages (2.2312ms)
+✔ helper command deadline is passed prospectively without extending compiler or phase limits (1.4494ms)
+FAULT_APPLIED:manifestRetention
+✔ snapshot allowlist excludes secrets, owner caches, traversal and arbitrary files (2.4287ms)
+✔ sanitized environment has no credential or inherited Node preload passthrough (0.2342ms)
+✔ real backend uses only isolated database/cache and disables all model-facing features (0.2399ms)
+✔ receipt must authorize exact packet, run, one attempt and no live calls (1.4303ms)
+✔ Redis removal identity rejects wrong owner, image, name and malformed IDs (1.2652ms)
+✔ Redis plan is bounded, digest pinned, loopback-only and never pulls (0.4111ms)
+✔ snapshot config preserves original settings and adds only explicit bundler root (236.7611ms)
+✔ streaming hash detects changed files and walk rejects undeclared links (19.9362ms)
+✔ command success waits for actual exit with direct file handles and closes evidence (6.6278ms)
+✔ command deadline fails even when kill races a zero exit (108.7034ms)
+✔ nonzero and failed spawn cannot become command success (12.4861ms)
+✔ resource observer preserves 2048MiB boundary and reports a low sample (12.6857ms)
+✔ browser rehearsal uses actual routes/auth and forbids inference rather than fake replies (2.7662ms)
+✔ PowerShell review mode returns before native, Docker, preflight or consumption (0.7263ms)
+✔ browser policy permits reads/manual review but refuses model dispatch and external services (0.7918ms)
+✔ integrity verification checks every file with at most eight in-flight hashes (18.0203ms)
+✔ build preflight never invokes Docker even when Docker is unavailable (0.5434ms)
+✔ rehearsal alone checks the exact Redis image and absence (0.4535ms)
+✔ low memory and CPU errors report the actual observation before any Docker query (0.4895ms)
+✔ Docker and image failures are explicit and never trigger a pull (0.3741ms)
+✔ phase receipts cannot cross-authorize and rehearsal requires the exact sealed build (1.6274ms)
+✔ cleanup authority retains receipt/consumed-ledger checks without depending on intact build output (0.9065ms)
+✔ phase memory validation rejects low/mislabelled or discontinuous observations (7.2148ms)
+✔ one-attempt ledger writes never overwrite prior evidence (7.0939ms)
+✔ each phase verifies its own native process proof and failed builds cannot qualify (5.6563ms)
+✔ failed, resource-invalid or incomplete build results cannot qualify the rehearsal (0.6414ms)
+✔ PowerShell uses only the verified lean control file, never ConvertFrom-Json on the pin manifest (2.0166ms)
+✔ lean control projection contains no pin or source arrays and stays small (0.7499ms)
+✖ short-lived preparation ends before compilation and final verification follows compiler exit (1.4051ms)
+✔ preserved W2 implementation reproduces large manifest retention under the same guard (2.0549ms)
+✔ compiler sampler writes bounded process memory and closes on normal exit without a service (1.0847ms)
+✔ compiler sampler preserves the exact memory floor and reports low memory (0.5781ms)
+✔ compiler rows reject wrong PID, broken sequence and invalid allocation evidence (1.376ms)
+✖ long-lived build controller has no pin-array parsing and retains original compiler/typecheck flags (0.3536ms)
+✔ installed Node accepts reviewed preload paths containing Windows spaces (96.1947ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 43
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 711.4733
+
+✖ failing tests:
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-workspace-w4\policy.test.cjs:41:1
+✖ short-lived preparation ends before compilation and final verification follows compiler exit (1.4051ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + Error: LARGE_MANIFEST_RETAINED
+  +     at Object.read (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w4\policy.test.cjs:40:127)
+  +     at build (eval at simulateBuildSource (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w4\policy.test.cjs:40:230), <anonymous>:3:37)
+  +     at simulateBuildSource (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w4\policy.test.cjs:40:491)
+  +     at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w4\policy.test.cjs:41:125)
+  +     at Test.runInAsyncScope (node:async_hooks:228:14)
+  +     at Test.run (node:internal/test_runner/test:1118:25)
+  +     at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+  +     at Test.postRun (node:internal/test_runner/test:1247:19)
+  +     at Test.run (node:internal/test_runner/test:1175:12)
+  +     at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  - undefined
+  
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w4\policy.test.cjs:41:172)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: LARGE_MANIFEST_RETAINED
+        at Object.read (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w4\policy.test.cjs:40:127)
+        at build (eval at simulateBuildSource (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w4\policy.test.cjs:40:230), <anonymous>:3:37)
+        at simulateBuildSource (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w4\policy.test.cjs:40:491)
+        at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w4\policy.test.cjs:41:125)
+        at Test.runInAsyncScope (node:async_hooks:228:14)
+        at Test.run (node:internal/test_runner/test:1118:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+        at Test.postRun (node:internal/test_runner/test:1247:19)
+        at Test.run (node:internal/test_runner/test:1175:12)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:787:7),
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-workspace-w4\policy.test.cjs:46:1
+✖ long-lived build controller has no pin-array parsing and retains original compiler/typecheck flags (0.3536ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(!body.includes('S.read('))
+  
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w4\policy.test.cjs:46:149)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

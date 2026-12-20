@@ -1,0 +1,142 @@
+FAULT_APPLIED:missingPanel
+✖ actual Results workspace keeps report/compare links and Investigation closed with no dispatch (203.2079ms)
+✖ full workspace sends selected run/revision and requires separate plan review and execution approval (114.1157ms)
+✖ historical stale result blocks new draft inside Workspace (118.6826ms)
+✔ pending and failed runs never mount Investigation (123.0054ms)
+✖ switching completed run unmounts private review and aborts old requests (95.6945ms)
+✖ switching account clears the private review even for the same design/run (99.6407ms)
+✖ leaving Results removes review and returning does not restore consent or dispatch (119.115ms)
+✖ unsaved workspace edit blocks creating an investigation without sending draft data (131.0977ms)
+✖ saved investigation can be reopened and cancelled from the actual workspace without execution (109.0067ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 1
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4100.3935
+
+✖ failing tests:
+
+test at web\tests\investigation-workspace.test.cjs:52:1
+✖ actual Results workspace keeps report/compare links and Investigation closed with no dispatch (203.2079ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(container.querySelector('[aria-label="Investigation review"]'))
+  
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:52:210)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at web\tests\investigation-workspace.test.cjs:53:1
+✖ full workspace sends selected run/revision and requires separate plan review and execution approval (114.1157ms)
+  AssertionError [ERR_ASSERTION]: Missing button: Open investigation
+      at button (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:35:108)
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:53:145)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at web\tests\investigation-workspace.test.cjs:54:1
+✖ historical stale result blocks new draft inside Workspace (118.6826ms)
+  AssertionError [ERR_ASSERTION]: Missing button: Open investigation
+      at button (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:35:108)
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:54:157)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at web\tests\investigation-workspace.test.cjs:56:1
+✖ switching completed run unmounts private review and aborts old requests (95.6945ms)
+  AssertionError [ERR_ASSERTION]: Missing button: Open investigation
+      at button (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:35:108)
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:56:117)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at web\tests\investigation-workspace.test.cjs:57:1
+✖ switching account clears the private review even for the same design/run (99.6407ms)
+  AssertionError [ERR_ASSERTION]: Missing button: Open investigation
+      at button (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:35:108)
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:57:118)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at web\tests\investigation-workspace.test.cjs:58:1
+✖ leaving Results removes review and returning does not restore consent or dispatch (119.115ms)
+  AssertionError [ERR_ASSERTION]: Missing button: Open investigation
+      at button (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:35:108)
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:58:127)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at web\tests\investigation-workspace.test.cjs:59:1
+✖ unsaved workspace edit blocks creating an investigation without sending draft data (131.0977ms)
+  AssertionError [ERR_ASSERTION]: Missing button: Open investigation
+      at button (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:35:108)
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:59:233)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at web\tests\investigation-workspace.test.cjs:60:1
+✖ saved investigation can be reopened and cancelled from the actual workspace without execution (109.0067ms)
+  AssertionError [ERR_ASSERTION]: Missing button: Open investigation
+      at button (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:35:108)
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:60:139)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

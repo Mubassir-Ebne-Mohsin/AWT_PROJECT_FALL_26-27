@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-17",
+  "scope": "I2_SOURCE_ONLY_MODEL_ADAPTER_AND_VALIDATION",
+  "status": "OFFLINE_DEVELOPMENT_VERIFIED",
+  "featureComplete": false,
+  "providerRegistered": false,
+  "defaultEnabled": false,
+  "liveModelRequests": 0,
+  "existingApplicationOrTestsModified": false,
+  "newTests": {
+    "suites": 2,
+    "passed": 55,
+    "diagnostics": true
+  },
+  "faults": {
+    "baseline": 7,
+    "detected": 7,
+    "sourceFilesMutated": false
+  },
+  "typecheck": {
+    "focusedProductionSettings": "PASS",
+    "wholeApplication": "INCOMPLETE_PROCESS_HEAP_EXHAUSTED_512_MiB"
+  },
+  "existingSuiteRerun": "INCOMPLETE_PROCESS_HEAP_EXHAUSTED_512_MiB",
+  "pinsPreserved": {
+    "priorSourceRuntime": 962,
+    "native": 68,
+    "originalPassingRun": 47,
+    "historicalClosure": 5
+  },
+  "files": [
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation-model.ts",
+      "sha256": "1f927ab632e37dbea36e3229f8f002f88a26021366e8d5ac303a7219dbda37c5"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/gemini-investigation.provider.ts",
+      "sha256": "d78866348e01b14a13ee32dad1bc68be93ecf2ff6861128cdccc8e44225c251f"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation-model.spec.ts",
+      "sha256": "446eb6f311dd4da3546bdf9ce105978e24d08908bfbb1c15a6123cff624a599a"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/gemini-investigation.provider.spec.ts",
+      "sha256": "3f2e097a4b869e99816541c4bf7d5238f470f6f57ce8b24df9a0a8de244646c4"
+    },
+    {
+      "path": "docs/audit/ai-investigation-model-i2-20261217/fault-check.cjs",
+      "sha256": "f71e31dbcfbcb60d00a3f29ad22a354cbb2b6a4869cc4dd12ee00b6b0a9956a8"
+    },
+    {
+      "path": "docs/audit/ai-investigation-model-i2-20261217/tsconfig.focused.json",
+      "sha256": "a6bd2bd48f463b247468af6c951f6b4661315505a0fff495e9fec1d2828e3ede"
+    }
+  ],
+  "fullSqlHttpIntegrationRerun": false,
+  "modelActivationAuthorized": false,
+  "productionCalibrated": false,
+  "limitations": [
+    "Only injected model transports were tested; real-model quality, API entitlement and spend controls are not qualified.",
+    "Adapter is not registered in AiModule or connected to persistence/HTTP/UI; existing plans remain explicitly user-reviewed, not model-generated.",
+    "Owner-bound durable admission and quotas are required before any live request; per-call size/time/token limits do not establish a monetary budget.",
+    "Lexical/reference checks do not establish truth of arbitrary prose or eliminate prompt injection; hypotheses remain unreviewed.",
+    "User question is transmitted as data when eventually enabled; opaque IDs and hashes are omitted but question text is not automatically scrubbed for secrets.",
+    "Strict native API envelope subset/model compatibility still requires separate live qualification.",
+    "Initial provider-test file creation used wrong folder and failed; initial result retained, corrected 55-test run passes."
+  ]
+}

@@ -1,0 +1,48 @@
+﻿{
+    "status":  "SOURCE_ONLY_INTEGRATION_COMPLETE_NOT_EXECUTED",
+    "regressions":  49,
+    "syntaxValidFaultsDetected":  23,
+    "syntaxChecks":  8,
+    "initialRun":  {
+                       "regressions":  44,
+                       "faultsDetected":  16,
+                       "note":  "Seven mutants survived: orchestration checks masked pool-level deadline/observer, stage checkpoints masked floor immediacy, later close masked premature-success path, weak validator mutation, and redundant concurrency guard."
+                   },
+    "intermediateRun":  {
+                            "regressions":  49,
+                            "faultsDetected":  21,
+                            "survivors":  [
+                                              "observerBypass",
+                                              "prematureSuccess"
+                                          ],
+                            "reason":  "Floor trigger fired before target hashing so stage checkpoints caught it; premature-success test used unverified packet so the coverage assertion rejected first."
+                        },
+    "finalRun":  {
+                     "regressions":  49,
+                     "faultsDetected":  23
+                 },
+    "w7SealedFilesVerified":  13,
+    "w7CompilerSourcesVerified":  48,
+    "r5SavedChecksVerified":  12,
+    "versionedVerifierAgainstFrozenW7Packet":  {
+                                                   "verified":  true,
+                                                   "targets":  64290,
+                                                   "bindingFiles":  48,
+                                                   "peakActiveHashes":  8,
+                                                   "allocatedBuffers":  8,
+                                                   "scratchBytes":  524288,
+                                                   "opened":  64339,
+                                                   "closed":  64339,
+                                                   "evidenceRows":  181,
+                                                   "elapsedMs":  58548,
+                                                   "note":  "Injected constant free-memory reading; correctness only; no RSS, peak or savings measured."
+                                               },
+    "limitsChanged":  false,
+    "integratedIntoExecutableProfile":  false,
+    "newPacketPrepared":  false,
+    "activation":  false,
+    "physicalExecution":  false,
+    "liveModelCalls":  0,
+    "buildAttempt":  "W7_CONSUMED_NO_RETRY",
+    "rehearsal":  "INACTIVE"
+}

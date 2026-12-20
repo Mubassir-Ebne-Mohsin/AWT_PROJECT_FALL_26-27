@@ -1,0 +1,200 @@
+{
+  "status": "CORRECTED_REGRESSIONS_PASSED_FRESH_RUN_NOT_EXECUTED",
+  "regression": {
+    "directory": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\ai-investigation-startup-r2-20261217\\regressions\\ee5acbba-092c-4c82-b633-87116a911209",
+    "scope": "WINDOWS_POWERSHELL_51_PROCESS_FIXTURES_ONLY",
+    "results": [
+      {
+        "name": "original exited-parent/open-descendant drain hang reproduced beyond one-second budget",
+        "passed": true
+      },
+      {
+        "name": "R2 parent",
+        "passed": true,
+        "elapsedMs": 237.85940000000002
+      },
+      {
+        "name": "R2 linger",
+        "passed": true,
+        "elapsedMs": 1331.7142000000001
+      },
+      {
+        "name": "R2 overflow",
+        "passed": true,
+        "elapsedMs": 346.49780000000004
+      },
+      {
+        "name": "R2 nonzero",
+        "passed": true,
+        "elapsedMs": 204.3263
+      },
+      {
+        "name": "R2 environment",
+        "passed": true,
+        "elapsedMs": 221.6784
+      }
+    ],
+    "passed": 6,
+    "originalHangReproduced": true,
+    "postgresStarted": false,
+    "httpStarted": false,
+    "modelRequests": 0
+  },
+  "cleanup": {
+    "originalRun": "docs/audit/ai-investigation-integration-20261217/runs/investigation-i1-ccdd50d88bed480da2d0278f8e02508a",
+    "launcher": {
+      "outputDirectory": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\ai-investigation-integration-20261217\\runs\\investigation-i1-ccdd50d88bed480da2d0278f8e02508a",
+      "cleanup": {
+        "hostProcessesStopped": true,
+        "postgresStopped": true,
+        "clusterDirectoryRemoved": true
+      },
+      "failure": "HOST_INELIGIBLE_NO_TEST_EXECUTION",
+      "ownerServicesTouched": false,
+      "modelRequests": 0
+    },
+    "originalIntegrationResultPresent": false,
+    "temporaryDirectoryRemoved": true,
+    "scope": "ONLY_ORIGINAL_TEMPORARY_CLUSTER"
+  },
+  "preserved": [
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/investigation-lifecycle.schema.ts",
+      "unchanged": true
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/database/migrations/1797500000000-AiInvestigations.ts",
+      "unchanged": true
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/entities/investigation.entity.ts",
+      "unchanged": true
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/ai.module.ts",
+      "unchanged": true
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/designs/designs.module.ts",
+      "unchanged": true
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/config/app.config.ts",
+      "unchanged": true
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/openapi.ts",
+      "unchanged": true
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation-boundary.spec.ts",
+      "unchanged": true
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation-switch.spec.ts",
+      "unchanged": true
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation.controller.ts",
+      "unchanged": true
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation.runner.ts",
+      "unchanged": true
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation.service.spec.ts",
+      "unchanged": true
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation.service.ts",
+      "unchanged": true
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation.source.ts",
+      "unchanged": true
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation.store.ts",
+      "unchanged": true
+    },
+    {
+      "path": "docs/AI-INVESTIGATION-LIFECYCLE-I1-2026-12-17.md",
+      "unchanged": true
+    },
+    {
+      "path": "docs/audit/ai-investigation-lifecycle-20261217/check-faults.cjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/audit/ai-investigation-lifecycle-20261217/jest-offline.config.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/audit/ai-investigation-lifecycle-20261217/no-dotenv.cjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/audit/ai-investigation-lifecycle-20261217/final-tests.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/audit/ai-investigation-lifecycle-20261217/fault-results.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/audit/ai-investigation-lifecycle-20261217/typecheck.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/audit/ai-investigation-lifecycle-20261217/preserved-pins.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/audit/ai-investigation-lifecycle-20261217/regression-before-source-error-refinement.json",
+      "unchanged": true
+    }
+  ],
+  "historical": [
+    {
+      "path": "docs/audit/s9-m7-off05-reconciliation-20261215/reconciliation-verification.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/REGION-LAB-STAGE9-OFF05-RECONCILIATION-2026-12-15.md",
+      "unchanged": true
+    },
+    {
+      "path": "docs/audit/s9-m7-closure-20261215/man01-observation-record.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/REGION-LAB-STAGE9-MAN01-RECORD-2026-12-15.md",
+      "unchanged": true
+    },
+    {
+      "path": "docs/REGION-LAB-STAGE9-CLOSURE-2026-12-15.md",
+      "unchanged": true
+    }
+  ],
+  "sourceInventorySha256": "22ca4e748dff91a6033301fdd91d8789ff9df1c24e47fa6a457f1784d0c6619e",
+  "sourcePins": 377,
+  "nativePins": 68,
+  "preflight": {
+    "scope": "PREFLIGHT_WITHOUT_EXECUTE",
+    "exitCode": 1,
+    "signal": null,
+    "error": null,
+    "postgresStarted": false,
+    "httpStarted": false
+  },
+  "observedAvailableMiB": 568,
+  "requiredAvailableMiB": 2048,
+  "freshPostgresStarted": false,
+  "freshApiStarted": false,
+  "integrationAccepted": false,
+  "featureComplete": false,
+  "modelRequests": 0,
+  "report": "docs/AI-INVESTIGATION-STARTUP-R2-2026-12-17.md",
+  "launcher": "docs/audit/ai-investigation-startup-r2-20261217/Run-InvestigationIntegration.ps1"
+}

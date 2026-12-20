@@ -1,0 +1,100 @@
+{
+  "scope": "SOURCE_ONLY_GEMINI_READINESS",
+  "offlineTests": {
+    "passed": 72,
+    "newCases": 19,
+    "suites": 3
+  },
+  "backendNoEmitTypecheck": "PASS",
+  "faults": [
+    {
+      "id": "F1_parent_gate_or",
+      "syntaxValid": true,
+      "detected": true,
+      "exitCode": 1
+    },
+    {
+      "id": "F2_ignore_live_gate",
+      "syntaxValid": true,
+      "detected": true,
+      "exitCode": 1
+    },
+    {
+      "id": "F3_skip_credential_guard",
+      "syntaxValid": true,
+      "detected": true,
+      "exitCode": 1
+    },
+    {
+      "id": "F4_disconnect_provider",
+      "syntaxValid": true,
+      "detected": true,
+      "exitCode": 1
+    },
+    {
+      "id": "F5_false_quality_claim",
+      "syntaxValid": true,
+      "detected": true,
+      "exitCode": 1
+    },
+    {
+      "id": "F6_default_live_on",
+      "syntaxValid": true,
+      "detected": true,
+      "exitCode": 1
+    }
+  ],
+  "priorTests": [
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/gemini-investigation.provider.spec.ts",
+      "sha256": "3f2e097a4b869e99816541c4bf7d5238f470f6f57ce8b24df9a0a8de244646c4",
+      "unchanged": true
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation-model.service.spec.ts",
+      "sha256": "c6356802f4b77801efac8f90f86e97d4aecff4873f48352d1e6a460c710a34cf",
+      "unchanged": true
+    }
+  ],
+  "sourceInventory": [
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/config/app.config.ts",
+      "sha256": "e68a60a7b19cea9081afe738ca7998da8fa716fa1c4dcf9f0653351b5c4c5314"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/config/investigation-gemini.settings.ts",
+      "sha256": "cae513e5caf1780fe8f8be2c2b5e1d20e00b1013827a683a0231d07947799bb7"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/config/investigation-gemini.settings.spec.ts",
+      "sha256": "b1f2d958cef585f5efb063f4e351ec9025b501f807f91354dfac386710f2efa2"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/ai.module.ts",
+      "sha256": "a84594039a1ed2d4f68eba26224f1681826c230f47fa9c1608524d67a7d2ca96"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation-model.service.ts",
+      "sha256": "6610494e0490297a3e404f979642351ca1247c2b1bd64b2896dfe7f6cd46471a"
+    }
+  ],
+  "preservedW13R8": {
+    "verified": true,
+    "checks": 6,
+    "liveModelCalls": 0,
+    "method": "exported existing verifyRehearsal saved-evidence check; no historical current-source packet reacceptance"
+  },
+  "preservedR5": {
+    "verified": true,
+    "checks": 12
+  },
+  "liveModelCalls": 0,
+  "liveAuthorizationGranted": false,
+  "featureComplete": false,
+  "buildOrServicesStarted": false,
+  "initialFailures": [
+    "duplicated test creation path",
+    "full-program Jest transform heap exhaustion at 512 MiB (two logs)"
+  ],
+  "uncommitted": true
+}

@@ -1,0 +1,58 @@
+FAULT_APPLIED:buildDocker
+✔ snapshot allowlist excludes secrets, owner caches, traversal and arbitrary files (1.1285ms)
+✔ sanitized environment has no credential or inherited Node preload passthrough (0.1952ms)
+✔ real backend uses only isolated database/cache and disables all model-facing features (0.9385ms)
+✔ receipt must authorize exact packet, run, one attempt and no live calls (1.3599ms)
+✔ Redis removal identity rejects wrong owner, image, name and malformed IDs (0.625ms)
+✔ Redis plan is bounded, digest pinned, loopback-only and never pulls (0.1819ms)
+✔ snapshot config preserves original settings and adds only explicit bundler root (212.3662ms)
+✔ streaming hash detects changed files and walk rejects undeclared links (20.6614ms)
+✔ command success waits for actual exit with direct file handles and closes evidence (5.3488ms)
+✔ command deadline fails even when kill races a zero exit (105.2945ms)
+✔ nonzero and failed spawn cannot become command success (6.151ms)
+✔ resource observer preserves 2048MiB boundary and reports a low sample (5.1385ms)
+✔ browser rehearsal uses actual routes/auth and forbids inference rather than fake replies (1.1607ms)
+✔ PowerShell review mode returns before native, Docker, preflight or consumption (1.0307ms)
+✔ browser policy permits reads/manual review but refuses model dispatch and external services (0.4135ms)
+✔ integrity verification checks every file with at most eight in-flight hashes (24.6484ms)
+✖ build preflight never invokes Docker even when Docker is unavailable (1.1952ms)
+✔ rehearsal alone checks the exact Redis image and absence (0.4339ms)
+✔ low memory and CPU errors report the actual observation before any Docker query (0.3891ms)
+✔ Docker and image failures are explicit and never trigger a pull (0.2228ms)
+✔ phase receipts cannot cross-authorize and rehearsal requires the exact sealed build (0.9437ms)
+✔ cleanup authority retains receipt/consumed-ledger checks without depending on intact build output (0.5306ms)
+✔ phase memory validation rejects low/mislabelled or discontinuous observations (0.5397ms)
+✔ one-attempt ledger writes never overwrite prior evidence (3.1229ms)
+✔ each phase verifies its own native process proof and failed builds cannot qualify (5.1353ms)
+✔ failed, resource-invalid or incomplete build results cannot qualify the rehearsal (0.409ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 25
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 500.5663
+
+✖ failing tests:
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-workspace-w2\policy.test.cjs:25:1
+✖ build preflight never invokes Docker even when Docker is unavailable (1.1952ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w2\policy.test.cjs:25:331)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

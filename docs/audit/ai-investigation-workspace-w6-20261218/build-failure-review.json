@@ -1,0 +1,86 @@
+{
+  "scope": "W6_CONSUMED_BUILD_REVIEW",
+  "sealedHashesVerified": 25,
+  "attemptConsumed": true,
+  "preparationExitCode": 0,
+  "compilerExitCode": 2,
+  "stop": {
+    "runId": "investigation-workspace-w6-20261218-screen1",
+    "pid": 22544,
+    "reason": "UNREVIEWED_WORKER_LAUNCH"
+  },
+  "stats": [
+    {
+      "name": "memory-compiler-1556.jsonl",
+      "samples": 4,
+      "minimumAvailableMiB": 2435.80078125,
+      "sampledPeakRssMiB": 99.19140625
+    },
+    {
+      "name": "memory-compiler-22544.jsonl",
+      "samples": 2,
+      "minimumAvailableMiB": 2446.4140625,
+      "sampledPeakRssMiB": 89.953125
+    },
+    {
+      "name": "memory-parent-13428.jsonl",
+      "samples": 29,
+      "minimumAvailableMiB": 2340.21875,
+      "sampledPeakRssMiB": 37.421875
+    },
+    {
+      "name": "memory-prepare-12212.jsonl",
+      "samples": 34,
+      "minimumAvailableMiB": 2342.0078125,
+      "sampledPeakRssMiB": 135.64453125
+    },
+    {
+      "name": "workers-1556.jsonl",
+      "samples": 2,
+      "minimumAvailableMiB": null,
+      "sampledPeakRssMiB": null,
+      "events": [
+        {
+          "sequence": 1,
+          "type": "start",
+          "parentPid": 1556,
+          "observedParentMs": 1797599012009,
+          "pid": 22544,
+          "kind": "fork"
+        },
+        {
+          "sequence": 2,
+          "type": "hello",
+          "parentPid": 1556,
+          "observedParentMs": 1797599012413,
+          "pid": 22544
+        }
+      ]
+    },
+    {
+      "name": "workers-22544.jsonl",
+      "samples": 0,
+      "minimumAvailableMiB": null,
+      "sampledPeakRssMiB": null
+    }
+  ],
+  "cleanupProof": {
+    "hostDescendantsVerifiedEmpty": true,
+    "records": [
+      {
+        "id": 13428,
+        "exitCode": 2,
+        "outcome": "completed",
+        "rootExited": true,
+        "activeProcesses": 0,
+        "verified": true,
+        "prefix": "build"
+      }
+    ]
+  },
+  "cause": "Installed spawn guard rejected an unreviewed launch from compiler worker22544.",
+  "unknown": "The current rejection does not record executable, arguments or originating source caller; no allowlist conclusion is supported.",
+  "qualifiedBuild": false,
+  "rehearsalActivated": false,
+  "liveModelCalls": 0
+}

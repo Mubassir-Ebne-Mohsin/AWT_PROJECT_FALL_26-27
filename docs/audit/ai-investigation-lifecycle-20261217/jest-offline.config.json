@@ -1,0 +1,27 @@
+{
+  "moduleFileExtensions": [
+    "js",
+    "json",
+    "ts"
+  ],
+  "rootDir": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\src",
+  "testRegex": ".*.spec.ts$",
+  "transform": {
+    "^.+.ts$": [
+      "ts-jest",
+      {
+        "tsconfig": "<rootDir>/../tsconfig.test.json",
+        "diagnostics": true
+      }
+    ]
+  },
+  "testEnvironment": "node",
+  "setupFiles": [
+    "<rootDir>/../test/setup-env.ts"
+  ],
+  "moduleNameMapper": {
+    "^dotenv$": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\ai-investigation-lifecycle-20261217\\no-dotenv.cjs",
+    "^@/src/(.*)$": "<rootDir>/$1",
+    "^@/(.*)$": "<rootDir>/$1"
+  }
+}
