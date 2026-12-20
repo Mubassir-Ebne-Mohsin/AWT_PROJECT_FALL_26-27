@@ -1,0 +1,60 @@
+const {test,beforeEach,afterEach}=require('node:test');
+const assert=require('node:assert/strict'),Module=require('node:module');
+const {JSDOM}=require('jsdom');
+const dom=new JSDOM('<!doctype html><html><body></body></html>',{url:'http://127.0.0.1:55445'});
+for(const name of ['window','document','HTMLElement','Element','Node','Event','MouseEvent','location','navigator'])Object.defineProperty(global,name,{configurable:true,value:dom.window[name]});
+global.IS_REACT_ACT_ENVIRONMENT=true;
+require.extensions['.css']=m=>{m.exports=new Proxy({},{get:(_t,k)=>k==='__esModule'?false:String(k)});};
+const React=require('react'),{act}=React,{createRoot}=require('react-dom/client');
+const uuid=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
+const auth={user:{id:uuid(1),email:'fixture@example.test',displayName:'Workspace fixture',role:'user'}};
+let search=new URLSearchParams(),navigation=[];
+const router={push:url=>navigation.push(url),replace:url=>navigation.push(url),refresh:()=>{}};
+const originalLoad=Module._load;
+Module._load=function(name,...args){
+ if(name==='next/navigation')return {useRouter:()=>router,useSearchParams:()=>search,usePathname:()=>'/designs/'+uuid(2)+'/results'};
+ if(name==='next/link')return {__esModule:true,default:({children,prefetch,...props})=>React.createElement('a',props,children)};
+ if(name==='@/components/auth/auth-provider')return {useAuth:()=>auth};
+ return originalLoad.call(this,name,...args);
+};
+const designs=require('../src/lib/api/designs.ts'),ai=require('../src/lib/api/ai.ts');
+const api=require('../src/lib/api/investigation.ts').investigationApi;
+const {QueryClient,QueryClientProvider}=require('@tanstack/react-query');
+const {DraftProvider,useDrafts}=require('../src/components/workspace/draft-provider.tsx');
+const {UiProvider}=require('../src/components/shell/ui-provider.tsx');
+function DraftCapture(){drafts=useDrafts();return null;}
+const {Workspace}=require('../src/components/workspace/workspace.tsx');
+const {EditorSession}=require('../src/lib/editor-session.ts');
+const {explainView}=require('../src/lib/explain-store.ts');
+const traffic={rps:100,readPct:80,burst:1.2,durationMin:10,sloP95:300,errorBudget:0.01,shape:'steady'};
+function fixtureDesign(){return {id:uuid(2),name:'Investigation workspace fixture',description:'',schemaVersion:1,revision:1,source:'blank',templateId:null,graph:{nodes:[],edges:[]},traffic,createdAt:'2026-12-17T00:00:00Z',updatedAt:'2026-12-17T00:00:00Z'};}
+function fixtureRun(id=uuid(3),over={}){return {id,designId:uuid(2),kind:'simulation',status:'completed',designRevision:1,engineVersion:'reference-port-v1',createdAt:'2026-12-17T00:00:00Z',completedAt:'2026-12-17T00:00:01Z',snapshot:{graph:{nodes:[],edges:[]},traffic},inputHash:'a'.repeat(64),result:{kind:'simulation',summary:{verdict:'pass',p50:20,p95:40,p99:60,errorRate:0,throughput:100,rps:100,maxRho:0,bottleneckId:null,nodes:[],queues:[],backgroundIssues:[],crossRegion:[],warnings:[],traffic},timeline:[],paths:[]},...over};}
+let root,container,queries,design,runs,calls,record,drafts,requestSignals,external;
+function draft(){return {id:uuid(6),designId:design.id,question:'Why latency?',status:'draft',proposalOrigin:'user_reviewed_not_model_generated',packet:{binding:{designId:design.id,runId:uuid(3),revision:1,engineVersion:'reference-port-v1',inputHash:'a'.repeat(64)},facts:[{id:'fact_p95',kind:'p95',nodeId:null,value:40,unit:'ms'}],candidates:[{id:'c0',change:{kind:'replicas',nodeId:'app',from:1,to:2},comparison:'same_workload',snapshotHash:'b'.repeat(64)}]},plan:null,outcomes:[]};}
+const flush=async()=>{await act(async()=>{await new Promise(r=>setTimeout(r,10));});};
+const button=name=>{const b=[...container.querySelectorAll('button')].find(b=>b.textContent===name);assert.ok(b,'Missing button: '+name);return b;};
+async function click(b){await act(async()=>b.click());await flush();}
+function tree(tab='results'){return React.createElement(QueryClientProvider,{client:queries},React.createElement(DraftProvider,null,React.createElement(UiProvider,null,React.createElement(React.Fragment,null,React.createElement(DraftCapture),React.createElement(Workspace,{id:design.id,tab})))));}
+async function render(tab='results'){if(!root){container=document.createElement('div');document.body.append(container);root=createRoot(container);}await act(async()=>root.render(tree(tab)));for(let i=0;i<5;i++)await flush();}
+beforeEach(()=>{design=fixtureDesign();runs=new Map([[uuid(3),fixtureRun()],[uuid(4),fixtureRun(uuid(4))]]);calls=[];requestSignals=[];external=[];auth.user={id:uuid(1),email:'fixture@example.test',displayName:'Workspace fixture',role:'user'};search=new URLSearchParams('run='+uuid(3));navigation=[];queries=new QueryClient({defaultOptions:{queries:{retry:false,gcTime:0},mutations:{retry:false}}});record=draft();drafts=null;
+ global.fetch=async(...args)=>{external.push(String(args[0]));throw Error('UNEXPECTED_NETWORK');};
+ designs.fetchDesign=async()=>structuredClone(design);designs.fetchRun=async(_id,id)=>structuredClone(runs.get(id));designs.saveDesign=async()=>{calls.push('UNEXPECTED_DESIGN_SAVE');throw Error('UNEXPECTED_DESIGN_SAVE');};
+ require('../src/lib/ai-describe.ts').fetchAiTasksReadiness=async()=>({tasks:[]});require('../src/lib/api/report.ts').fetchReport=async()=>({run:null});require('../src/lib/api/notes.ts').fetchNotes=async()=>[];
+ ai.fetchAiReadiness=async()=>({enabled:false,ready:false,reason:'DISABLED'});
+ api.readiness=async signal=>{requestSignals.push(signal);calls.push('readiness');return {reviewEnabled:true,liveModelEnabled:false,reason:'DISABLED'};};
+ api.list=async()=>({data:[{id:record.id,designId:design.id,question:record.question,status:record.status}]});
+ api.create=async body=>{calls.push({create:body});return structuredClone(record);};api.get=async()=>structuredClone(record);api.latestModel=async()=>null;
+ api.plan=async(_id,proposal)=>{calls.push({plan:proposal});record.status='planned';record.plan={revision:1,hash:'c'.repeat(64),proposal};return structuredClone(record);};
+ api.execute=async(_id,body)=>{calls.push({execute:body});record.status='partial';record.outcomes=[{candidateId:'c0',comparison:'same_workload',state:'failed',reason:'EXECUTOR_FAILED',summary:null,deltas:null}];return structuredClone(record);};
+ api.cancel=async()=>{calls.push('cancel');record.status='cancelled';return structuredClone(record);};api.requestModel=async()=>{calls.push('FORBIDDEN_MODEL');throw Error('LIVE_MODEL_DISABLED');};
+});
+afterEach(async()=>{if(root)await act(async()=>root.unmount());root=null;queries.clear();document.body.innerHTML='';assert.equal(calls.includes('FORBIDDEN_MODEL'),false);assert.equal(calls.includes('UNEXPECTED_DESIGN_SAVE'),false);assert.deepEqual(external,[]);});
+test('actual Results workspace keeps report/compare links and Investigation closed with no dispatch',async()=>{await render();assert.ok(container.querySelector('[aria-label="Recorded model results"]'));assert.ok(container.querySelector('[aria-label="Investigation review"]'));assert.match(container.querySelector('[data-testid="results-report-link"]').href,new RegExp('run='+uuid(3)));assert.match(container.querySelector('[data-testid="results-compare-link"]').href,/\/history$/);assert.deepEqual(calls,[]);await click(button('Open investigation'));assert.deepEqual(calls,['readiness']);assert.match(container.textContent,/Live model calls are disabled/);assert.equal(explainView.get(),null);});
+test('full workspace sends selected run/revision and requires separate plan review and execution approval',async()=>{await render();await click(button('Open investigation'));await click(button('Save investigation draft'));assert.equal(calls.find(x=>x.create).create.runId,uuid(3));const group=container.querySelector('fieldset');await click(group.querySelector('input[type=checkbox]'));const review=[...container.querySelectorAll('label')].find(l=>l.textContent.includes('I reviewed these hypotheses')).querySelector('input');await click(review);await click(button('Save reviewed plan'));assert.equal(calls.filter(x=>x.execute).length,0);assert.equal(button('Run approved experiments').disabled,true);const approve=[...container.querySelectorAll('label')].find(l=>l.textContent.includes('I approve these selected')).querySelector('input');await click(approve);await click(button('Run approved experiments'));assert.equal(calls.filter(x=>x.execute).length,1);assert.match(container.querySelector('[aria-label="Every experiment outcome"]').textContent,/EXECUTOR_FAILED/);assert.equal(button('Ask model for hypotheses').disabled,true);});
+test('historical stale result blocks new draft inside Workspace',async()=>{design.revision=2;design.traffic={...traffic,rps:200};await render();await click(button('Open investigation'));assert.equal(button('Save investigation draft').disabled,true);assert.match(container.textContent,/Save your changes|current recorded result/);});
+test('pending and failed runs never mount Investigation',async()=>{runs.set(uuid(3),fixtureRun(uuid(3),{status:'pending',result:null}));await render();assert.equal(container.querySelector('[aria-label="Investigation review"]'),null);await act(async()=>queries.setQueryData(['run',auth.user.id,design.id,uuid(3)],fixtureRun(uuid(3),{status:'failed',result:null,failure:{code:'FIXTURE',message:'Failed fixture'}})));await flush();assert.equal(container.querySelector('[aria-label="Investigation review"]'),null);assert.deepEqual(calls,[]);});
+test('switching completed run unmounts private review and aborts old requests',async()=>{await render();await click(button('Open investigation'));await click(button('Save investigation draft'));assert.match(container.textContent,/Saved question: Why latency/);const oldSignal=requestSignals[0];queries.setQueryData(['run',auth.user.id,design.id,uuid(4)],structuredClone(runs.get(uuid(4))));search=new URLSearchParams('run='+uuid(4));await render();assert.equal(oldSignal.aborted,true);assert.equal(container.querySelector('textarea'),null);assert.equal(button('Open investigation').getAttribute('aria-expanded'),'false');await click(button('Open investigation'));await click(button('Save investigation draft'));assert.equal(calls.filter(x=>x.create).at(-1).create.runId,uuid(4));});
+test('switching account clears the private review even for the same design/run',async()=>{await render();await click(button('Open investigation'));await click(button('Save investigation draft'));const oldSignal=requestSignals[0];auth.user={...auth.user,id:uuid(9)};await render();assert.equal(oldSignal.aborted,true);assert.equal(container.querySelector('textarea'),null);assert.equal(button('Open investigation').getAttribute('aria-expanded'),'false');});
+test('leaving Results removes review and returning does not restore consent or dispatch',async()=>{await render();await click(button('Open investigation'));await click(button('Save investigation draft'));await render('notes');assert.equal(container.querySelector('[aria-label="Investigation review"]'),null);await render();assert.equal(button('Open investigation').getAttribute('aria-expanded'),'false');assert.equal(calls.filter(x=>x.execute).length,0);});
+test('unsaved workspace edit blocks creating an investigation without sending draft data',async()=>{await render();await act(async()=>drafts.get(auth.user.id+':'+design.id).rename('Unsaved private title'));await flush();await click(button('Open investigation'));assert.equal(button('Save investigation draft').disabled,true);assert.equal(calls.filter(x=>x.create).length,0);});
+test('saved investigation can be reopened and cancelled from the actual workspace without execution',async()=>{await render();await click(button('Open investigation'));const select=container.querySelector('[aria-label="Investigation review"] select');await act(async()=>{select.value=record.id;select.dispatchEvent(new Event('change',{bubbles:true}));});await flush();assert.match(container.textContent,/Saved question: Why latency/);await click(button('Cancel investigation'));assert.match(container.textContent,/Status: cancelled/);assert.equal(calls.filter(x=>x.execute).length,0);});

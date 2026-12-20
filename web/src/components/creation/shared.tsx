@@ -28,14 +28,16 @@ export function CreationPage({
   title,
   intro,
   children,
+  headerAside,
 }: {
   path: string;
   title: string;
   intro: string;
   children: ReactNode;
+  headerAside?: ReactNode;
 }) {
   return (
-    <div className="page stack lg">
+    <div className={"page stack lg" + (headerAside ? " creation-page-with-companion" : "")}>
       <Crumbs resolved={resolveRoute(path)} />
       <div className="page-head">
         <div className="stack">
@@ -43,6 +45,7 @@ export function CreationPage({
           <h1 className="h1">{title}</h1>
           <p className="lede">{intro}</p>
         </div>
+        {headerAside}
       </div>
       {children}
       <p className="hint">

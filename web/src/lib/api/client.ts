@@ -63,6 +63,8 @@ interface RequestOptions {
   envelope?: boolean;
   binary?: boolean;
   signal?: AbortSignal;
+  /** Bounded override for explicitly approved long-running operations. Default remains 15 seconds. */
+  timeoutMs?: number;
 }
 
 const FALLBACK_CODE: Record<number, ApiErrorCode> = {
@@ -83,7 +85,9 @@ async function send(path: string, opts: RequestOptions, token: string | null): P
   if (opts.body !== undefined) headers["Content-Type"] = "application/json";
   if (token && opts.auth !== false) headers.Authorization = `Bearer ${token}`;
 
-  const timeout = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
+  const timeoutMs = opts.timeoutMs ?? REQUEST_TIMEOUT_MS;
+  if (!Number.isInteger(timeoutMs) || timeoutMs < 1000 || timeoutMs > 45000) throw new RangeError("Invalid request timeout");
+  const timeout = AbortSignal.timeout(timeoutMs);
   const signal = opts.signal ? AbortSignal.any([opts.signal, timeout]) : timeout;
   try {
     return await fetch(`${API_URL}${path}`, {

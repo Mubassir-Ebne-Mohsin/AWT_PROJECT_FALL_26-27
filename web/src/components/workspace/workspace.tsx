@@ -3,7 +3,7 @@ import { ImproveTab } from "@/components/workspace/improve-tab";
 import { PublishPanel } from "@/components/gallery/publish-panel";
 import { designExportFilename, designExportText } from "@/lib/design-export";
 import { AttemptWorkspaceContext } from "@/components/learner/attempt-workspace-context";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -13,6 +13,7 @@ import { ValidationPanel } from "@/components/canvas/validation-panel";
 import { CanvasEditor } from "@/components/canvas/canvas-editor";
 import { TrafficTab } from "@/components/workspace/traffic-tab";
 import { QuickPdf } from "@/components/report/quick-pdf";
+import { InvestigationReview } from "@/components/workspace/investigation-review";
 import { RunResults } from "@/components/workspace/run-results";
 import { LimitsTab } from "@/components/workspace/limits-tab";
 import { workspaceHref } from "@/lib/run-links";
@@ -34,7 +35,7 @@ import { WS_TABS } from "@/lib/catalog";
 import { Design, Graph, fetchDesign, fetchRun, deleteDesign } from "@/lib/api/designs";
 import { useActiveView } from "@/lib/use-active-view";
 import { EditorSession } from "@/lib/editor-session";
-const LIVE_TABS = ["edit", "traffic", "results", "limits", "improve", "history", "notes"];
+const LIVE_TABS = ["edit", "traffic", "results", "limits", "improve", "history", "notes", "investigation"];
 export function Workspace({ id, tab }: { id: string; tab: string }) {
   const { user } = useAuth();
   const design = useQuery({
@@ -63,6 +64,10 @@ function LoadedWorkspace({ initial, tab }: { initial: Design; tab: string }) {
     queries = useQueryClient(),
     search = useSearchParams();
   const isActive = useActiveView();
+  const workspaceNav = useRef<HTMLElement>(null);
+  useEffect(() => {
+    workspaceNav.current?.querySelector<HTMLAnchorElement>('[aria-current="page"]')?.scrollIntoView?.({ block: "nearest", inline: "nearest", behavior: "auto" });
+  }, [tab]);
   const [session] = useState(() => {
     const key = user!.id + ":" + initial.id;
     let value = drafts.get(key);
@@ -447,7 +452,7 @@ function LoadedWorkspace({ initial, tab }: { initial: Design; tab: string }) {
             </button>
           </div>
         </div>
-        <nav className="tabs" aria-label="Design workspace">
+        <nav ref={workspaceNav} className="tabs" aria-label="Design workspace">
           {WS_TABS.map((t) => (
             <Link
               key={t.id}
@@ -564,7 +569,7 @@ function LoadedWorkspace({ initial, tab }: { initial: Design; tab: string }) {
             focusNode={search.get("node") ?? undefined}
             live={live}
           />
-        ) : tab === "history" || tab === "notes" ? null : (
+        ) : tab === "history" || tab === "notes" || tab === "investigation" ? null : (
           <ValidationPanel session={session} />
         )}
         {state.design.description && (
@@ -589,7 +594,16 @@ function LoadedWorkspace({ initial, tab }: { initial: Design; tab: string }) {
             </button>
           </div>
         )}
-        {tab === "notes" ? (
+        {tab === "investigation" ? (
+          displayedRun?.status === "completed" && displayedRun.result.kind === "simulation" ? (
+            <div className="investigation-workspace stack lg">
+              <div className="investigation-context"><div><span className="eyebrow">Selected simulation</span><p>Saved revision {displayedRun.designRevision} <span aria-hidden="true">·</span> Run {displayedRun.id.slice(0, 8)}</p></div><Link className="btn btn-ghost btn-sm" href={workspaceHref(initial.id, "results", selection)}>View model results</Link></div>
+              <InvestigationReview key={user!.id + ":" + initial.id + ":" + displayedRun.id} designId={initial.id} runId={displayedRun.id} revision={displayedRun.designRevision} blocked={session.dirty || session.isRunStale(displayedRun)} expanded />
+            </div>
+          ) : (
+            <section className="panel panel-b investigation-empty" aria-label="Investigation requires a completed result"><span className="eyebrow">Investigation</span><h2 className="h2">Start with a completed simulation</h2><p className="lede">Run your saved design, then return here to investigate its recorded results. Hypotheses and experiments will stay linked to that exact run.</p><Link className="btn" href={workspaceHref(initial.id, "results", selection)}>Go to results</Link></section>
+          )
+        ) : tab === "notes" ? (
           <NotesTab designId={initial.id} currentRevision={state.saved.revision} components={state.saved.graph.nodes.map((n) => ({ id: n.id, label: n.label }))} />
         ) : tab === "history" ? (
           <HistoryTab
@@ -650,6 +664,7 @@ function LoadedWorkspace({ initial, tab }: { initial: Design; tab: string }) {
               onAsk={tab === "results" ? openConceptHelp : undefined}
               currentNodeIds={state.design.graph.nodes.map((n) => n.id)}
             />
+            {tab === "results" && displayedRun?.status === "completed" && displayedRun.result.kind === "simulation" && <InvestigationReview key={user!.id + ":" + initial.id + ":" + displayedRun.id} designId={initial.id} runId={displayedRun.id} revision={displayedRun.designRevision} blocked={session.dirty || session.isRunStale(displayedRun)} />}
             {tab === "results" && displayedRun?.status === "completed" && displayedRun.result.kind === "simulation" && (
               <section className="panel stack" style={{ padding: 16 }} aria-label="Report and PDF" data-testid="results-report-panel">
                 <h2 className="h3">Save or share this result</h2>

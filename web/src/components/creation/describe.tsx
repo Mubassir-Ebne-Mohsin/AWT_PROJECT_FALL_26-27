@@ -1,4 +1,5 @@
 "use client";
+import { EyeTracker } from "@/components/creation/eye-tracker";
 import { useQuery } from "@tanstack/react-query";
 import { AI_DESCRIBE_MAX, AI_DESCRIBE_NOTICE, describeUnavailableText, fetchAiTasksReadiness } from "@/lib/ai-describe";
 import {
@@ -29,6 +30,7 @@ export function DescribeDesign() {
     <CreationPage
       path="/new/describe"
       title="Describe your system"
+      headerAside={<EyeTracker size={100} shape="Cube" within=".page" follow={45} bounce={10} />}
       intro="Describe your tools and traffic, then review every assumption before saving."
     >
       <div className="note accent">

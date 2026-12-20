@@ -100,6 +100,7 @@ export const WS_TABS: WorkspaceTab[] = [
       "Exported into the report",
     ],
   },
+  { id: "investigation", label: "Investigation", icon: "search", phase: 3, fid: "S", desc: "Investigate a saved simulation with reviewed hypotheses and bounded experiments.", planned: ["Review recorded evidence", "Approve exact tests", "Inspect every outcome"] },
 ];
 
 export const titleCase = (s: string) =>

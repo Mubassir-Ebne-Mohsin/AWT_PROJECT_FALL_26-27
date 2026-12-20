@@ -13,6 +13,7 @@ import { Archivo, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import { AppShell } from "@/components/shell/app-shell";
 import { Providers } from "@/components/providers";
 import "./globals.css";
+import "@/styles/investigation.css";
 
 // Archivo's width axis drives the prototype's wide display headings (font-stretch).
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
