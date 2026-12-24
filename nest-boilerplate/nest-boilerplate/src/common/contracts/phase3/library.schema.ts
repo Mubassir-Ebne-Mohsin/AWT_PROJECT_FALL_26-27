@@ -15,7 +15,7 @@ export const libraryQuerySchema = z.strictObject({
   sort: z.enum(LIBRARY_SORTS).default("updated"),
   verdict: z.enum(["pass", "strained", "fail", "none"]).optional(),
   archived: z.enum(["active", "archived", "all"]).default("active"),
-  page: z.coerce.number().int().min(1).default(1),
+  page: z.coerce.number().int().min(1).max(1000).default(1),
   pageSize: z.coerce.number().int().min(1).max(50).default(20),
 });
 

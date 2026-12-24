@@ -27,6 +27,8 @@ export const socialCompletion = () =>
   api<S["SocialCompletion"]>("/auth/oauth/completion", {
     ...local,
     auth: false,
+    method: "POST",
+    body: {},
   });
 export async function finishSocial(body: unknown) {
   const session = await api<AuthSession & { next: string }>(

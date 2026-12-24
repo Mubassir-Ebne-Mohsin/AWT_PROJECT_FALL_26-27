@@ -25,6 +25,10 @@ describe("R1 Roles (isolated Postgres, no AI involved)", () => {
     const res = await http.post("/v1/auth/register").send({ email, password: "R1-roles-2026!", displayName: name }).expect(201);
     return { id: res.body.data.user.id, email, token: res.body.data.accessToken };
   }
+  async function login(a: Account): Promise<Account> {
+    const res = await http.post("/v1/auth/login").send({ email: a.email, password: "R1-roles-2026!" }).expect(200);
+    return { ...a, token: res.body.data.accessToken };
+  }
   /** A fresh Admin, made by the server-side path so it does not depend on any other account. */
   async function makeAdmin(name = "admin") {
     const account = await register(name);
@@ -118,7 +122,8 @@ describe("R1 Roles (isolated Postgres, no AI involved)", () => {
     expect((await revoke(admin, subject.id, "instructor").expect(200)).body.data.roles).toEqual(["user", "reviewer"]);
     await revoke(admin, subject.id, "instructor").expect(200);
     expect((await audit(admin)).filter((e) => e.target.email === subject.email && e.action === "revoke")).toHaveLength(1);
-    expect(await myRoles(subject)).toEqual(["user", "reviewer"]);
+    await http.get("/v1/account/roles").set(as(subject)).expect(401);
+    expect(await myRoles(await login(subject))).toEqual(["user", "reviewer"]);
   });
 
   it("stops a revoked Admin at once even with a valid token, and never removes the last Admin", async () => {
@@ -127,15 +132,19 @@ describe("R1 Roles (isolated Postgres, no AI involved)", () => {
     const y = await makeAdmin("y");
     await http.get("/v1/admin/audit").set(as(y)).expect(200);
     await revoke(x, y.id, "admin").expect(200);
-    await http.get("/v1/admin/audit").set(as(y)).expect(403); // the same token, refused at once
+    await http.get("/v1/admin/audit").set(as(y)).expect(401); // pre-revocation token terminated immediately
+    const yFresh = await login(y);
+    await http.get("/v1/admin/audit").set(as(yFresh)).expect(403); // new session lacks the removed permission
     const refusal = await revoke(x, x.id, "admin").expect(409);
     expect(refusal.body.error.details).toMatchObject({ reason: "LAST_ADMIN" });
     expect(await myRoles(x)).toEqual(["user", "admin"]);
     await grant(x, y.id, { role: "admin" }).expect(200);
-    await revoke(y, x.id, "admin").expect(200); // two admins: one may step down
-    await http.get("/v1/admin/audit").set(as(x)).expect(403);
-    await revoke(y, y.id, "admin").expect(409);
-    expect(await myRoles(y)).toEqual(["user", "admin"]);
+    await revoke(yFresh, x.id, "admin").expect(200); // two admins: one may step down
+    await http.get("/v1/admin/audit").set(as(x)).expect(401);
+    const xFresh = await login(x);
+    await http.get("/v1/admin/audit").set(as(xFresh)).expect(403);
+    await revoke(yFresh, y.id, "admin").expect(409);
+    expect(await myRoles(yFresh)).toEqual(["user", "admin"]);
   });
 
   it("lets an Admin grant themselves a role, audited, but gives no one a way to escalate themselves", async () => {
@@ -156,7 +165,9 @@ describe("R1 Roles (isolated Postgres, no AI involved)", () => {
     await http.get("/v1/admin/audit").set(as(legacy)).expect(200);
     expect((await revoke(admin, legacy.id, "admin").expect(200)).body.data.roles).toEqual(["user"]);
     expect((await db.query("SELECT role FROM users WHERE id = $1", [legacy.id]))[0].role).toBe("user");
-    await http.get("/v1/admin/audit").set(as(legacy)).expect(403);
+    await http.get("/v1/admin/audit").set(as(legacy)).expect(401);
+    const legacyFresh = await login(legacy);
+    await http.get("/v1/admin/audit").set(as(legacyFresh)).expect(403);
   });
 
   it("refuses bad input: User cannot be granted or revoked, unknown roles and fields, missing or unknown accounts", async () => {

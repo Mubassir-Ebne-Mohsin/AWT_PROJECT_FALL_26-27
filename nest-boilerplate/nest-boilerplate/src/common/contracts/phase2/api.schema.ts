@@ -54,7 +54,7 @@ export const designSummarySchema = z.strictObject({
   latestRun: latestRun.nullable(),
   preview: topologyPreviewSchema.optional(),
 });
-export const listQuerySchema = z.strictObject({ page: z.number().int().min(1).default(1), pageSize: z.number().int().min(1).max(50).default(20) });
+export const listQuerySchema = z.strictObject({ page: z.number().int().min(1).max(1000).default(1), pageSize: z.number().int().min(1).max(50).default(20) });
 export const designListSchema = z.strictObject({
   data: z.array(designSummarySchema).max(50),
   meta: z.strictObject({ page: z.number().int().positive(), pageSize: z.number().int().min(1).max(50), total: z.number().int().nonnegative() }),

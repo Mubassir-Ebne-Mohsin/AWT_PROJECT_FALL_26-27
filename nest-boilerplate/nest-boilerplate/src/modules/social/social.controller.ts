@@ -166,18 +166,20 @@ export class SocialController {
   }
   @Public()
   @Header("Cache-Control", "no-store")
-  @Get("oauth/completion")
+  @Post("oauth/completion")
+  @HttpCode(200)
   async completion(
     @Req() req: Request,
     @Res({ passthrough: true }) res: Response,
   ) {
+    this.origin(req);
     const token = req.cookies?.[COMPLETE],
       b = this.browser(req),
       c = await this.flow.store.read<Completion>("completion", token);
     if (c.binding !== digest(b))
       throw new AppException("FORBIDDEN", "Completion browser changed");
     await this.flow.store.read("completion", token, true);
-    res.clearCookie(COMPLETE, options());
+    res.clearCookie(COMPLETE, cookieOptions());
     return {
       kind: c.kind,
       next: c.next,

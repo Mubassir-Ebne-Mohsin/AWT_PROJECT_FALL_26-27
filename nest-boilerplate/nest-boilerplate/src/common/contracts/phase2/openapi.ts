@@ -26,7 +26,7 @@ export function phase2OpenApi() {
   (templates.responses as Record<string, unknown>)["200"] = { description: "Six source templates", content: json({ type: "object", required: ["data"], properties: { data: { type: "array", minItems: 6, maxItems: 6, items: ref("Template") } } }) };
   const list = operation("listDesigns", "DesignList", 200);
   list.parameters = ["page", "pageSize"].map(name => ({
-    name, in: "query", schema: { type: "integer", minimum: 1, maximum: name === "pageSize" ? 50 : undefined, default: name === "pageSize" ? 20 : 1 },
+    name, in: "query", schema: { type: "integer", minimum: 1, maximum: name === "pageSize" ? 50 : 1000, default: name === "pageSize" ? 20 : 1 },
   }));
   return {
     openapi: "3.1.0", info: { title: "StressForge Phase 2 contract", version: "1.0.0",

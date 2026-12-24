@@ -163,22 +163,43 @@ export class AccountRolesService {
     const parsed = grantableRoleSchema.safeParse(rawRole);
     if (!parsed.success) throw new AppException("VALIDATION_FAILED", "Invalid role");
     const role = parsed.data;
-    return this.db.transaction(async (m) => {
+    const { result, cutoff } = await this.db.transaction(async (m) => {
       await m.query(LOCK);
       const target = await this.requireUser(targetId, m);
       const before = await this.rolesOf(targetId, m);
+      let cutoff: Date | string | null = target.sessionsRevokedAt ?? null;
       if (before.includes(role)) {
         if (role === AccountRole.ADMIN && target.accountStatus !== "suspended" && (await this.activeAdminCount(m)) <= 1)
           throw new AppException("CONFLICT", "The last admin cannot be removed", { reason: "LAST_ADMIN" });
         await m.query("DELETE FROM user_roles WHERE user_id = $1 AND role = $2", [targetId, role]);
         // Decision 3: removing a role ends the account's sessions, so it has to sign in again and cannot keep refreshing.
-        await m.query("UPDATE users SET sessions_revoked_at = clock_timestamp() WHERE id = $1", [targetId]);
+        const updated = (await m.query(
+          `UPDATE users SET sessions_revoked_at = clock_timestamp() WHERE id = $1 RETURNING sessions_revoked_at AS "sessionsRevokedAt"`,
+          [targetId],
+        )) as unknown[];
+        const rows = (Array.isArray(updated[0]) ? updated[0] : updated) as Array<{ sessionsRevokedAt?: Date | string | null }>;
+        cutoff = rows[0]?.sessionsRevokedAt ?? cutoff;
         // The legacy column is read through, so it must not keep an admin the table no longer has.
         if (role === AccountRole.ADMIN) await m.query("UPDATE users SET role = 'user' WHERE id = $1 AND role = 'admin'", [targetId]);
         await this.audit(m, "revoke", role, actor, target);
       }
-      return roleChangeSchema.parse({ userId: targetId, roles: await this.rolesOf(targetId, m) });
+      return {
+        result: roleChangeSchema.parse({ userId: targetId, roles: await this.rolesOf(targetId, m) }),
+        cutoff,
+      };
     });
+    if (cutoff && this.tokens) {
+      try {
+        await this.tokens.endSessions(
+          targetId,
+          Math.floor(new Date(cutoff).getTime() / 1000),
+          appConfig.env.JWT_ACCESS_TTL_SECONDS,
+        );
+      } catch {
+        throw new AppException("UNAVAILABLE", "The role was revoked, but live sessions could not be ended yet. Please retry.");
+      }
+    }
+    return result;
   }
 
   /**

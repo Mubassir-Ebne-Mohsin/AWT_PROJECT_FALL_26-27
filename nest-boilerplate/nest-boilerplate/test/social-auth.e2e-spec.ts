@@ -143,7 +143,7 @@ describe("Social authentication controlled providers / isolated PostgreSQL", () 
       .get(`/v1/auth/${s.x.i.provider}/callback`)
       .query({ state, code: s.x.code })
       .expect(303);
-    return (await s.a.get("/v1/auth/oauth/completion").expect(200)).body.data
+    return (await s.a.post("/v1/auth/oauth/completion").set("Origin", origin).send({}).expect(200)).body.data
       .proof as string;
   }
   it("migrates up/down safely before enrollment and preserves existing password hashes", async () => {
@@ -210,7 +210,7 @@ describe("Social authentication controlled providers / isolated PostgreSQL", () 
       expect(
         (await callback(s.a, s.x, "//evil.example")).headers.location,
       ).toMatch(/\/auth\/complete\?oauth=1$/);
-      const complete = (await s.a.get("/v1/auth/oauth/completion").expect(200))
+      const complete = (await s.a.post("/v1/auth/oauth/completion").set("Origin", origin).send({}).expect(200))
         .body.data;
       expect(complete).toMatchObject({ kind: "login", next: "/dashboard" });
       const refreshed = (await s.a.post("/v1/auth/refresh").expect(200)).body
@@ -517,7 +517,7 @@ describe("Social authentication controlled providers / isolated PostgreSQL", () 
       .expect(403);
     await a.a.post("/v1/auth/logout").set(bearer(a.token)).expect(204);
     await callback(a.a, a.x);
-    await a.a.get("/v1/auth/oauth/completion").expect(200);
+    await a.a.post("/v1/auth/oauth/completion").set("Origin", origin).send({}).expect(200);
     const session = (await a.a.post("/v1/auth/refresh").expect(200)).body.data;
     await a.a
       .post("/v1/auth/oauth/password")

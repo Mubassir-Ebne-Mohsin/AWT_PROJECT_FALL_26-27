@@ -91,9 +91,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["socialCompletion"];
+        get?: never;
         put?: never;
-        post?: never;
+        post: operations["socialCompletion"];
         delete?: never;
         options?: never;
         head?: never;

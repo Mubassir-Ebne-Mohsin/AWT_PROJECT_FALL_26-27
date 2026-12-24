@@ -248,7 +248,7 @@ export function phase3OpenApi() {
       "/v1/auth/providers": {get:{...operation("socialProviders","SocialProviders"),security:[]}},
       "/v1/auth/oauth/identities": {get:operation("socialIdentities","SocialIdentities")},
       "/v1/auth/oauth/pending": {get:{...operation("socialPending","SocialPending"),security:[]}},
-      "/v1/auth/oauth/completion": {get:{...operation("socialCompletion","SocialCompletion"),security:[]}},
+      "/v1/auth/oauth/completion": {post:{...operation("socialCompletion","SocialCompletion"),security:[]}},
       "/v1/auth/oauth/register": {post:{...withStatus(operation("socialRegister","SocialSession","SocialRegistrationRequest"),"201"),security:[]}},
       "/v1/auth/reauthenticate": {post:operation("socialPasswordReauth","SocialProof","SocialPasswordProofRequest")},
       "/v1/auth/oauth/password": {post:operation("socialSetPassword","SocialSession","SocialPasswordRequest")},
