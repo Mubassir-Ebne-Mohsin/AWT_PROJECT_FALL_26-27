@@ -1,0 +1,133 @@
+{
+  "format": "RL_SV_CAMPAIGN_PACKET_R1",
+  "id": "rl-sv-p1-campaign-r1",
+  "status": "INACTIVE_PREPARED",
+  "version": "RL-SV-P1-R2-OFFLINE-1",
+  "campaignVersion": "RL-SV-P1-CAMPAIGN-1",
+  "rulesSha256": "475226cd4881c90c97ff921abd71318a04dc5f9d9f173744768bd8418784e005",
+  "prerequisite": {
+    "screen5PacketPath": "docs/audit/region-lab-service-variability-r3-eng-v5/packet.json",
+    "screen5PacketSha256": "c182036bf7b18cbe0f3906824763ae68a9ace1e1e72adb75b9f9b838c3f0f9ac",
+    "screen5ResultPath": "docs/audit/region-lab-service-variability-r3-eng-v5/runs/screen5-20261225T083225Z/run-result.json",
+    "screen5ResultSha256": "875d594d69c90dad079e132c65e8aa95015e654d7e0fed130f19cd6cb641d89d",
+    "screen5Status": "PASS"
+  },
+  "cellOrder": [
+    "fit/C",
+    "fit/V",
+    "heldout/C/0.20/1",
+    "heldout/C/0.20/2",
+    "heldout/C/0.20/3",
+    "heldout/C/0.50/1",
+    "heldout/C/0.50/2",
+    "heldout/C/0.50/3",
+    "heldout/C/0.80/1",
+    "heldout/C/0.80/2",
+    "heldout/C/0.80/3",
+    "heldout/V/0.20/1",
+    "heldout/V/0.20/2",
+    "heldout/V/0.20/3",
+    "heldout/V/0.50/1",
+    "heldout/V/0.50/2",
+    "heldout/V/0.50/3",
+    "heldout/V/0.80/1",
+    "heldout/V/0.80/2",
+    "heldout/V/0.80/3"
+  ],
+  "batchSchedule": {
+    "fit": [
+      "fit/C",
+      "fit/V"
+    ],
+    "heldout-1": [
+      "heldout/C/0.20/1",
+      "heldout/C/0.20/2",
+      "heldout/C/0.20/3",
+      "heldout/C/0.50/1",
+      "heldout/C/0.50/2",
+      "heldout/C/0.50/3"
+    ],
+    "heldout-2": [
+      "heldout/C/0.80/1",
+      "heldout/C/0.80/2",
+      "heldout/C/0.80/3",
+      "heldout/V/0.20/1",
+      "heldout/V/0.20/2",
+      "heldout/V/0.20/3"
+    ],
+    "heldout-3": [
+      "heldout/V/0.50/1",
+      "heldout/V/0.50/2",
+      "heldout/V/0.50/3",
+      "heldout/V/0.80/1",
+      "heldout/V/0.80/2",
+      "heldout/V/0.80/3"
+    ]
+  },
+  "predictionSeeds": [
+    314159,
+    271828,
+    161803
+  ],
+  "timingStrategy": {
+    "mode": "hybrid-setTimeout-plus-monotonic-hrtime-spin",
+    "spinWindowMs": 18
+  },
+  "v6Host": {
+    "dllPath": "C:\\Users\\mubas\\AppData\\Local\\Temp\\stressforge-rl-v6-build-v2-b1ba893f9bd095d43b6228838d7f3e0f\\stressforge-owned-host-v6.dll",
+    "dllSha256": "dc936f9380819f0596fdeda6b623e98dce80e39054e4d141599f21b0a5e3a77a",
+    "qualPacketSha256": "78821455f3786ed9d38cfc70d68173c8de692de4aa9172dbcae198b0a5e17886",
+    "qualResultSha256": "c50286fddae5f7470c821431e1bfa15dd1d152791f33143bcf0ee3cf3ce59311",
+    "jobLimits": {
+      "flags": 8968,
+      "jobCommitBytes": 268435456,
+      "processCommitBytes": 268435456,
+      "activeProcessLimit": 2
+    },
+    "ioContract": "exclusive-stdout-stderr-files-nul-stdin"
+  },
+  "runtime": {
+    "nodeExe": "C:\\Program Files\\nodejs\\node.exe",
+    "nodeVersion": "v24.14.1",
+    "nodeSha256": "58e74bf02fc5bbacc41dcb8bef089961cd5bddd37830b87784e4fc624d145d1f"
+  },
+  "powerHelper": {
+    "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\native\\timing-r2-win32-power-status-v2.exe",
+    "sha256": "78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a91"
+  },
+  "sources": {
+    "campaignWorker": "calibration/region-lab/pilots/service-variability-campaign-r1/campaign-worker.mjs",
+    "campaignWorkerSha256": "3311dcca52a6305559c706529cb52cae3f8eacfe621d5335afc81a1f9e3c20f3",
+    "campaignEvaluator": "calibration/region-lab/pilots/service-variability-campaign-r1/campaign-evaluator.mjs",
+    "campaignEvaluatorSha256": "80c8749c1c9ffd93fe207e2846c58c403bb0cb781a33cd897f41feb28daa37df",
+    "campaignCli": "calibration/region-lab/pilots/service-variability-campaign-r1/campaign-cli.mjs",
+    "campaignCliSha256": "5d597a15b32e015ff892bf518694e486ab8d4b9c2d275ad54420380c1966bc03"
+  },
+  "harness": {
+    "path": "docs/audit/region-lab-service-variability-campaign-r1/Run-CalibrationCampaign-r1.ps1",
+    "sha256": "2ac60723a871176944bd6ccaeee70a84d8b6b5a56b2b8307599a848ada102268"
+  },
+  "workingDirectoryRoot": "C:\\Users\\mubas\\AppData\\Local\\Temp\\stressforge-rl-campaign-r1-f4b8e21c9d0347a6b2e5c8f10a7d392b",
+  "workingDirectoryExistsAtReview": false,
+  "limits": {
+    "minAvailableBeforeMiB": 2048,
+    "minAvailableDuringMiB": 1536,
+    "minCpus": 4,
+    "acRequired": true,
+    "monitorIntervalMs": 500,
+    "monitorMaxGapMs": 1000,
+    "handshakeMaxRttMs": 50,
+    "cellWallTimeoutMs": 360000,
+    "cleanupTimeoutMs": 30000,
+    "maxTotalArtifactBytes": 67108864,
+    "automaticRetry": false
+  },
+  "authorization": {
+    "authorized": false,
+    "physicalExecutionAuthorized": false,
+    "attemptsAuthorized": 0
+  },
+  "productionCalibrated": false,
+  "protectedInventorySha256": "b16a18017f82ce3d29f203dcadc18d254e29cc54c15f21b00d567800682a794c",
+  "protectedFilesCount": 224
+}

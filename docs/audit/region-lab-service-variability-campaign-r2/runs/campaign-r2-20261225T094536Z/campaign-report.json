@@ -1,0 +1,1048 @@
+{
+  "version": "RL-SV-P1-R2-OFFLINE-1",
+  "campaignVersion": "RL-SV-P1-CAMPAIGN-2",
+  "provenance": "PHYSICAL_V6_CAMPAIGN",
+  "rulesSha256": "475226cd4881c90c97ff921abd71318a04dc5f9d9f173744768bd8418784e005",
+  "totalCells": 20,
+  "totalPredictions": 108,
+  "fitCHash": "c04a6fe31c20231856a933483905f92fce4654bfb934653892b6a76fa1015ee1",
+  "fitVHash": "0e546211b28a8ce545a39f0ad20f24cd182d9255e0a8556b8a1d95e4a91eec7f",
+  "engineeringValid": true,
+  "engineeringFailures": [],
+  "numericalAccepted": false,
+  "numericalReasons": [
+    "CELL:heldout/C/0.80/2",
+    "CELL:heldout/V/0.20/1",
+    "CELL:heldout/V/0.80/3"
+  ],
+  "valueDecision": "INPUT_PROFILE_IMPROVEMENT_DEMONSTRATED",
+  "candidateDImprovedOverM": true,
+  "improvement": {
+    "meanMedianP95ErrorM": 0.2179694690230259,
+    "meanMedianP95ErrorD": 0.06061840542401161,
+    "relativeReduction": 0.7218949713658843
+  },
+  "cells": [
+    {
+      "cellId": "heldout/C/0.20/1",
+      "planHash": "5729cb222f88a1ac3a8eda62180b60b508380ee6269815dede03dfdf725f8cd3",
+      "captureHash": "bbbc6cdbed7c891d8ffcc601d5f92ae68efa235d4a969db07bcfd90c2f71fd69",
+      "engineeringFailures": [],
+      "measured": {
+        "offered": 1494,
+        "successes": 1494,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 7.904761904761905,
+        "windowCompletionRps": 7.904761904761905,
+        "errorRate": 0,
+        "p50Ms": 25.042294152008253,
+        "p95Ms": 46.2561524818957,
+        "timerP99Ms": 1.356799771398073,
+        "timerMaxMs": 8.29921539479983
+      },
+      "comparisonsM": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.02264894233802674
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.014378335693845454
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.013023048139491775
+        }
+      ],
+      "comparisonsD": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.02264894233802674
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.014378335693845454
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.013023048139491775
+        }
+      ]
+    },
+    {
+      "cellId": "heldout/C/0.20/2",
+      "planHash": "1d18cacc136b87cf30f49339924fbbb433f34fd5a95afee2b2f1d8d822d7ffc5",
+      "captureHash": "c6a1cb6cc19946d78ae55a169c09e001458d458fb218c4c5b42d92399a3682ba",
+      "engineeringFailures": [],
+      "measured": {
+        "offered": 1488,
+        "successes": 1488,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 7.873015873015873,
+        "windowCompletionRps": 7.873015873015873,
+        "errorRate": 0,
+        "p50Ms": 25.043911825010582,
+        "p95Ms": 47.862486416852335,
+        "timerP99Ms": 1.5020852003071923,
+        "timerMaxMs": 5.846155364041806
+      },
+      "comparisonsM": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.011672628115251833
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.019665661296167567
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.046147415247912105
+        }
+      ],
+      "comparisonsD": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.011672628115251833
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.019665661296167567
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.046147415247912105
+        }
+      ]
+    },
+    {
+      "cellId": "heldout/C/0.20/3",
+      "planHash": "18540d8397520e89332f769600397d348485d2bf9273780b5090678f66e2f6e1",
+      "captureHash": "da60f047551a52555b56af339be523e8f6e1288af3bb1c621c8d34f7bbf7b540",
+      "engineeringFailures": [],
+      "measured": {
+        "offered": 1519,
+        "successes": 1519,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 8.037037037037036,
+        "windowCompletionRps": 8.042328042328043,
+        "errorRate": 0,
+        "p50Ms": 25.037567909792415,
+        "p95Ms": 47.35990410852537,
+        "timerP99Ms": 1.3640307254099753,
+        "timerMaxMs": 8.837889658345375
+      },
+      "comparisonsM": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.0011845187895586724
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.009262373870818488
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.036025151639653454
+        }
+      ],
+      "comparisonsD": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.0011845187895586724
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.009262373870818488
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.036025151639653454
+        }
+      ]
+    },
+    {
+      "cellId": "heldout/C/0.50/1",
+      "planHash": "56e56d41f8718f2d91411b5c4b91ee00c0583a5de827b2469bd568b3ca979c33",
+      "captureHash": "b0312a8d1dcacc2377d663f7d9e36cc11d34d3c2d0316f70adda1fe1eb41a001",
+      "engineeringFailures": [],
+      "measured": {
+        "offered": 3750,
+        "successes": 3750,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 19.841269841269842,
+        "windowCompletionRps": 19.835978835978835,
+        "errorRate": 0,
+        "p50Ms": 26.230801677302225,
+        "p95Ms": 76.46797303260246,
+        "timerP99Ms": 1.2192869679856813,
+        "timerMaxMs": 7.989480055257445
+      },
+      "comparisonsM": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.015746291581912562
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.014642539931405562
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.0069268512032100256
+        }
+      ],
+      "comparisonsD": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.015746291581912562
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.014642539931405562
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.0069268512032100256
+        }
+      ]
+    },
+    {
+      "cellId": "heldout/C/0.50/2",
+      "planHash": "84f386d1af577f8e7d3ecc7c0696591b47b855b30556da781fcb2083e9cc166d",
+      "captureHash": "b7b07dc282e068e68aaa7f9cdc16d0959118ea3c76c9dcc85dd6d21c4bc1d2ee",
+      "engineeringFailures": [],
+      "measured": {
+        "offered": 3830,
+        "successes": 3830,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 20.264550264550266,
+        "windowCompletionRps": 20.264550264550266,
+        "errorRate": 0,
+        "p50Ms": 26.986295274749864,
+        "p95Ms": 75.89161039917963,
+        "timerP99Ms": 1.1127946058404632,
+        "timerMaxMs": 7.9272399695982685
+      },
+      "comparisonsM": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.023460427629708902
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.007159193385446547
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.014574007569652287
+        }
+      ],
+      "comparisonsD": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.023460427629708902
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.007159193385446547
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.014574007569652287
+        }
+      ]
+    },
+    {
+      "cellId": "heldout/C/0.50/3",
+      "planHash": "cadb9401a8288257bb5344913c434825a203ab64076af660260c6a7078e8692a",
+      "captureHash": "7a811db8dbbdd8f93242e5ca9f22ac15dc19cce9dac79faa932871cfc6fdee72",
+      "engineeringFailures": [],
+      "measured": {
+        "offered": 3725,
+        "successes": 3725,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 19.70899470899471,
+        "windowCompletionRps": 19.70899470899471,
+        "errorRate": 0,
+        "p50Ms": 26.985541621688753,
+        "p95Ms": 78.51748658064753,
+        "timerP99Ms": 1.3269838226406137,
+        "timerMaxMs": 7.817629515862791
+      },
+      "comparisonsM": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.010767366414964435
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.04036296925263166
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.019356596131946915
+        }
+      ],
+      "comparisonsD": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.010767366414964435
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.04036296925263166
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.019356596131946915
+        }
+      ]
+    },
+    {
+      "cellId": "heldout/C/0.80/1",
+      "planHash": "e1fb4f8e5efc02caec3926136222a9ebec4ac45e60694729febb39b60569168a",
+      "captureHash": "8645429a891c1dae960566bffe002f5ce7ba47b92e4439c6cf3c5ca507965b9b",
+      "engineeringFailures": [],
+      "measured": {
+        "offered": 6163,
+        "successes": 6163,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 32.60846560846561,
+        "windowCompletionRps": 32.6031746031746,
+        "errorRate": 0,
+        "p50Ms": 55.777097893020255,
+        "p95Ms": 188.33611332763394,
+        "timerP99Ms": 1.0221283506716645,
+        "timerMaxMs": 9.571533644243125
+      },
+      "comparisonsM": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.08082226828327199
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.06722270284531531
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.025327390272049877
+        }
+      ],
+      "comparisonsD": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.08082226828327199
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.06722270284531531
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.025327390272049877
+        }
+      ]
+    },
+    {
+      "cellId": "heldout/C/0.80/2",
+      "planHash": "c626a15e33361f9d38d13a3cb3b714dfb2548a4b2db0b2c52433325ab1acd2bc",
+      "captureHash": "491f0ffbcc4c88d25a0a2b05aba3ea54ddb9db2534864f517f4d58f0a2305029",
+      "engineeringFailures": [],
+      "measured": {
+        "offered": 5943,
+        "successes": 5943,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 31.444444444444443,
+        "windowCompletionRps": 31.444444444444443,
+        "errorRate": 0,
+        "p50Ms": 52.04620486994099,
+        "p95Ms": 171.5840416707215,
+        "timerP99Ms": 1.1323737437196542,
+        "timerMaxMs": 7.642362971935654
+      },
+      "comparisonsM": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.18634497255325522
+        },
+        {
+          "status": "FAIL",
+          "reasons": [
+            "P50"
+          ],
+          "p95RelativeError": 0.17141765604648573
+        },
+        {
+          "status": "FAIL",
+          "reasons": [
+            "P50"
+          ],
+          "p95RelativeError": 0.06983172383441424
+        }
+      ],
+      "comparisonsD": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.18634497255325522
+        },
+        {
+          "status": "FAIL",
+          "reasons": [
+            "P50"
+          ],
+          "p95RelativeError": 0.17141765604648573
+        },
+        {
+          "status": "FAIL",
+          "reasons": [
+            "P50"
+          ],
+          "p95RelativeError": 0.06983172383441424
+        }
+      ]
+    },
+    {
+      "cellId": "heldout/C/0.80/3",
+      "planHash": "7b84148c475020699eb5c26781c1495d7fe3db912633aa26b0c120092ce18d43",
+      "captureHash": "d06b67fad361ebdce08be3c9ef7c6f8b4f0c0f7799f7b0ffa9cc646271513acd",
+      "engineeringFailures": [],
+      "measured": {
+        "offered": 6029,
+        "successes": 6029,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 31.8994708994709,
+        "windowCompletionRps": 31.92063492063492,
+        "errorRate": 0,
+        "p50Ms": 54.71011558995451,
+        "p95Ms": 181.18170377478236,
+        "timerP99Ms": 1.1049362676567398,
+        "timerMaxMs": 10.629462862727465
+      },
+      "comparisonsM": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.12350121985529497
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.10936464180040821
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.013159978400718846
+        }
+      ],
+      "comparisonsD": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.12350121985529497
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.10936464180040821
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.013159978400718846
+        }
+      ]
+    },
+    {
+      "cellId": "heldout/V/0.20/1",
+      "planHash": "5c4b8714c3d48d901216f1e6e932d9bf9ae5797d7e7d5496e0cf031dfd250492",
+      "captureHash": "2b837e0bf0d547090ec8c0e465d27bd119d8c648f23dec69e6d55c84cb26bdb5",
+      "engineeringFailures": [],
+      "measured": {
+        "offered": 1526,
+        "successes": 1526,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 8.031578947368422,
+        "windowCompletionRps": 8.031578947368422,
+        "errorRate": 0,
+        "p50Ms": 24.070713680179324,
+        "p95Ms": 75.06471246661386,
+        "timerP99Ms": 1.7431484938861104,
+        "timerMaxMs": 6.893579700314149
+      },
+      "comparisonsM": [
+        {
+          "status": "FAIL",
+          "reasons": [
+            "P95"
+          ],
+          "p95RelativeError": 0.3667618668784413
+        },
+        {
+          "status": "FAIL",
+          "reasons": [
+            "P95"
+          ],
+          "p95RelativeError": 0.3732315799724826
+        },
+        {
+          "status": "FAIL",
+          "reasons": [
+            "P95"
+          ],
+          "p95RelativeError": 0.3903696754160017
+        }
+      ],
+      "comparisonsD": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.13809778661831265
+        },
+        {
+          "status": "FAIL",
+          "reasons": [
+            "P95"
+          ],
+          "p95RelativeError": 0.2048716860453258
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.12182662699526227
+        }
+      ]
+    },
+    {
+      "cellId": "heldout/V/0.20/2",
+      "planHash": "652de307d747c0849f3b3a4297244592c544e0931995073c05bcb61767d584c7",
+      "captureHash": "78a395ddfd5e533acced6c699acd7eaa78e26f6d78e5e42e57a1c0ea6fb8929d",
+      "engineeringFailures": [],
+      "measured": {
+        "offered": 1462,
+        "successes": 1462,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 7.6947368421052635,
+        "windowCompletionRps": 7.6947368421052635,
+        "errorRate": 0,
+        "p50Ms": 23.457331758749206,
+        "p95Ms": 71.648512893531,
+        "timerP99Ms": 1.5778383478027536,
+        "timerMaxMs": 7.070855294994544
+      },
+      "comparisonsM": [
+        {
+          "status": "FAIL",
+          "reasons": [
+            "P95"
+          ],
+          "p95RelativeError": 0.33656908614000164
+        },
+        {
+          "status": "FAIL",
+          "reasons": [
+            "P95"
+          ],
+          "p95RelativeError": 0.34334727501696216
+        },
+        {
+          "status": "FAIL",
+          "reasons": [
+            "P95"
+          ],
+          "p95RelativeError": 0.3613025144872471
+        }
+      ],
+      "comparisonsD": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.0970023073894684
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.1669599849230085
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.07995533922116004
+        }
+      ]
+    },
+    {
+      "cellId": "heldout/V/0.20/3",
+      "planHash": "9a93213abe1e314288d21dac88cbbdd7d7c461cefcdbf966d0a4a49a979d87a8",
+      "captureHash": "991556d9a62858e6a9c54114fe1f6ff413b9286bbad6fa3bcc98616cc9acaf77",
+      "engineeringFailures": [],
+      "measured": {
+        "offered": 1538,
+        "successes": 1538,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 8.094736842105263,
+        "windowCompletionRps": 8.1,
+        "errorRate": 0,
+        "p50Ms": 23.826464731188025,
+        "p95Ms": 70.80326707239146,
+        "timerP99Ms": 1.4682306134782266,
+        "timerMaxMs": 7.226546517737006
+      },
+      "comparisonsM": [
+        {
+          "status": "FAIL",
+          "reasons": [
+            "P95"
+          ],
+          "p95RelativeError": 0.3286490814461277
+        },
+        {
+          "status": "FAIL",
+          "reasons": [
+            "P95"
+          ],
+          "p95RelativeError": 0.3355081879990662
+        },
+        {
+          "status": "FAIL",
+          "reasons": [
+            "P95"
+          ],
+          "p95RelativeError": 0.35367777620998625
+        }
+      ],
+      "comparisonsD": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.08622236660796004
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.1570151953574941
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.06897189259587996
+        }
+      ]
+    },
+    {
+      "cellId": "heldout/V/0.50/1",
+      "planHash": "1a43a99e4c23760a6d5772b7b229a4642d845ed84f0846a544dd830d2665fed7",
+      "captureHash": "7c6ad13a9bd455c932da9978ff5f0ce9ea203bd646d0f55586a17d8d9ede2b86",
+      "engineeringFailures": [],
+      "measured": {
+        "offered": 3730,
+        "successes": 3730,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 19.63157894736842,
+        "windowCompletionRps": 19.642105263157895,
+        "errorRate": 0,
+        "p50Ms": 30.310970113423537,
+        "p95Ms": 107.04398585250237,
+        "timerP99Ms": 0.17196001826960128,
+        "timerMaxMs": 1.1398884594887022
+      },
+      "comparisonsM": [
+        {
+          "status": "FAIL",
+          "reasons": [
+            "P95"
+          ],
+          "p95RelativeError": 0.27116616070681965
+        },
+        {
+          "status": "FAIL",
+          "reasons": [
+            "P50",
+            "P95"
+          ],
+          "p95RelativeError": 0.29441799883825776
+        },
+        {
+          "status": "FAIL",
+          "reasons": [
+            "P95"
+          ],
+          "p95RelativeError": 0.2788296082184069
+        }
+      ],
+      "comparisonsD": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.0020971512708988916
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.03005740277988255
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.051295966123109805
+        }
+      ]
+    },
+    {
+      "cellId": "heldout/V/0.50/2",
+      "planHash": "1898b4da9ff9e4529b0f24120f7b7f036c63b1144b27198dc5489f622217fc1c",
+      "captureHash": "61dc93f061e249a87d3b97faa5bec1bc17186455e13d85b6a50e4ebc9a54217a",
+      "engineeringFailures": [],
+      "measured": {
+        "offered": 3765,
+        "successes": 3765,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 19.81578947368421,
+        "windowCompletionRps": 19.810526315789474,
+        "errorRate": 0,
+        "p50Ms": 31.249549125001067,
+        "p95Ms": 103.3562034717761,
+        "timerP99Ms": 0.19765378992451588,
+        "timerMaxMs": 2.8045029025815893
+      },
+      "comparisonsM": [
+        {
+          "status": "FAIL",
+          "reasons": [
+            "P50",
+            "P95"
+          ],
+          "p95RelativeError": 0.24516113632764497
+        },
+        {
+          "status": "FAIL",
+          "reasons": [
+            "P50",
+            "P95"
+          ],
+          "p95RelativeError": 0.2692426074767474
+        },
+        {
+          "status": "FAIL",
+          "reasons": [
+            "P50",
+            "P95"
+          ],
+          "p95RelativeError": 0.2530980180962923
+        }
+      ],
+      "comparisonsD": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.037852297978101274
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.004550459159638096
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.017445902913207554
+        }
+      ]
+    },
+    {
+      "cellId": "heldout/V/0.50/3",
+      "planHash": "446d37d733a8648f9b68835b551129b0f44d486542681bbdf9aef6e291990b66",
+      "captureHash": "546a256405932ff1de475770d8e927abd056d7be2f86d36809c03aa0817e88b5",
+      "engineeringFailures": [],
+      "measured": {
+        "offered": 3843,
+        "successes": 3843,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 20.226315789473684,
+        "windowCompletionRps": 20.210526315789473,
+        "errorRate": 0,
+        "p50Ms": 32.392750506900484,
+        "p95Ms": 112.62679215584649,
+        "timerP99Ms": 0.16935988783370703,
+        "timerMaxMs": 1.0782348824795918
+      },
+      "comparisonsM": [
+        {
+          "status": "FAIL",
+          "reasons": [
+            "P50",
+            "P95"
+          ],
+          "p95RelativeError": 0.30729378251163936
+        },
+        {
+          "status": "FAIL",
+          "reasons": [
+            "P50",
+            "P95"
+          ],
+          "p95RelativeError": 0.32939304845310596
+        },
+        {
+          "status": "FAIL",
+          "reasons": [
+            "P50",
+            "P95"
+          ],
+          "p95RelativeError": 0.31457735999182385
+        }
+      ],
+      "comparisonsD": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.047575881100803456
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.07813656353720452
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.09832235086651077
+        }
+      ]
+    },
+    {
+      "cellId": "heldout/V/0.80/1",
+      "planHash": "841a1bc64dbe6fd06312f2e550bde2e03cc60a2e6b03b044eb89c1d40ffabe73",
+      "captureHash": "3f38e9066e6eb65ed08c54c5a578377b8d99787b9664bdebc81a59e330db97f2",
+      "engineeringFailures": [],
+      "measured": {
+        "offered": 6008,
+        "successes": 6008,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 31.621052631578948,
+        "windowCompletionRps": 31.610526315789475,
+        "errorRate": 0,
+        "p50Ms": 62.20188923922251,
+        "p95Ms": 243.82341760967392,
+        "timerP99Ms": 0.12626237243557625,
+        "timerMaxMs": 1.119458308625326
+      },
+      "comparisonsM": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.1633017302100591
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.17283009753751724
+        },
+        {
+          "status": "FAIL",
+          "reasons": [
+            "P95"
+          ],
+          "p95RelativeError": 0.24522629518710576
+        }
+      ],
+      "comparisonsD": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.004246843161893141
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.1359779615054962
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.023168119366435785
+        }
+      ]
+    },
+    {
+      "cellId": "heldout/V/0.80/2",
+      "planHash": "bdea320efc0b983d2523427b4278d2b39cc89f9a66e6e37eb1e0c4f8881bf50c",
+      "captureHash": "91d1cd1732ea9c9766262dd86b367abe6138753dc998f5f1b2c75dc0c3b7a194",
+      "engineeringFailures": [],
+      "measured": {
+        "offered": 6058,
+        "successes": 6058,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 31.88421052631579,
+        "windowCompletionRps": 31.9,
+        "errorRate": 0,
+        "p50Ms": 67.19740891274705,
+        "p95Ms": 262.86371828831034,
+        "timerP99Ms": 0.13327525653949124,
+        "timerMaxMs": 1.250947889086092
+      },
+      "comparisonsM": [
+        {
+          "status": "FAIL",
+          "reasons": [
+            "P50",
+            "P95"
+          ],
+          "p95RelativeError": 0.22390722851858613
+        },
+        {
+          "status": "FAIL",
+          "reasons": [
+            "P95"
+          ],
+          "p95RelativeError": 0.23274541699567777
+        },
+        {
+          "status": "FAIL",
+          "reasons": [
+            "P95"
+          ],
+          "p95RelativeError": 0.29989766017252967
+        }
+      ],
+      "comparisonsD": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.06849488770109981
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.05369440372805539
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.09392407169357005
+        }
+      ]
+    },
+    {
+      "cellId": "heldout/V/0.80/3",
+      "planHash": "89993bf0da921e8303243f3c6d6fb5bad4d77f09ec61914b604ec58f8c0de216",
+      "captureHash": "4d4ae36fccc0ed23022cd6196610dc09ef03c10a149afde067a5832cd28e0a3a",
+      "engineeringFailures": [],
+      "measured": {
+        "offered": 6007,
+        "successes": 6007,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 31.61578947368421,
+        "windowCompletionRps": 31.605263157894736,
+        "errorRate": 0,
+        "p50Ms": 61.307020688647754,
+        "p95Ms": 213.58800026163226,
+        "timerP99Ms": 0.16580549682839774,
+        "timerMaxMs": 8.472339540743226
+      },
+      "comparisonsM": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.04485911475181792
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.05573631329843747
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.1383808828025558
+        }
+      ],
+      "comparisonsD": [
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.1464075562462394
+        },
+        {
+          "status": "FAIL",
+          "reasons": [
+            "P95"
+          ],
+          "p95RelativeError": 0.29678647004634867
+        },
+        {
+          "status": "PASS",
+          "reasons": [],
+          "p95RelativeError": 0.11511174445386198
+        }
+      ]
+    }
+  ],
+  "releaseAccepted": false,
+  "productionCalibrated": false,
+  "reportHash": "d7677df56e18e2796005ec6be6e5c23e9b64146a0d380fe8e5949b7aa0a0a87a"
+}
