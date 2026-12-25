@@ -1,5 +1,69 @@
 # STRESSFORGE handoff log
 
+**2026-12-25 Region Lab 20-cell `campaign-r2` (`e1f8e008...`, `campaign-r2-20261225T094536Z`) COMPLETE — `engineeringValid: true` (20/20), `INPUT_PROFILE_IMPROVEMENT_DEMONSTRATED` (`72.2%` `p95` error cut), `numericalAccepted: false` (15/18 all-3-seed).**
+- **Final batch `heldout-3` (standalone PS5.1):** PASS 6/6 (`22m 11s`, `29,411/29,411`, `timerP99: 0.126–0.198 ms`, `3078–3174 MiB` free RAM, `heldout3TempDirAbsent: true`).
+- **Campaign verdict (`campaign-report.json` `cb3395f6...`, `reportHash: d7677df5...`):** `totalCells: 20`, `totalPredictions: 108`, `engineeringValid: true`, `engineeringFailures: []`, `valueDecision: INPUT_PROFILE_IMPROVEMENT_DEMONSTRATED` (`M: 21.80%` → `D: 6.06%`, `72.2%` reduction), `numericalAccepted: false` (`C/0.80/2` `P50`, `V/0.20/1` `P95`, `V/0.80/3` `P95`; `D` passed `50/54` vs `M` `28/54`), `releaseAccepted: false`, `productionCalibrated: false`.
+- **Size & preservation:** `totalRunMiB: 61.023 / 64.00 MiB`, `packetShaMatch: true`, **224/224** protected, `r1` intact, V5 & V6 intact, `v6CopiedToNative: false`.
+- **Report:** `docs/REGION-LAB-CALIBRATION-PILOT-CAMPAIGN-FINAL-RESULT-R2-2026-12-25.md`.
+- **Next:** Owner choice on committing/pushing checkpoint (note `runs/` is 61 MiB) and retaining as verified pilot evidence vs scoping a longer-window follow-up. Zero commits/pushes; claim released.
+
+
+**2026-12-25 Region Lab `campaign-r2` (`e1f8e008...`) batch `heldout-2` PASS (6/6, `21m 36s`, `22,661/22,661`, `failures: []`; `14/20` cells complete).**
+- **Run ID:** `campaign-r2-20261225T094536Z` (`attemptConsumed: true`, `automaticRetry: false`, `releaseAccepted: false`, `productionCalibrated: false`; prior pre-ledger `PRELAUNCH_RAM_BELOW_2048:1851.15` left attempt unused).
+- **Results (`heldout/C/0.80/*`, `heldout/V/0.20/*`):** `0` failed, `0` unresolved, `timerP99: 1.022–1.743 ms`, `timerMax: 6.894–10.629 ms`, `rtt: 0.057–1.737 ms`, `maxGap: 594–612 ms`, `peakJobCommit: 3.52–3.53 MiB`.
+- **Host & cleanup:** `prelaunch: 2563.07 MiB`, `minDuring: 2270.75 MiB`, `12` CPUs, AC `Online`, `activeAfter: 0`, `pidsAfter: 0`, `heldout2TempDirAbsent: true`, `totalRunMiB: 34.918` (projected `heldout-3` cumulative: `60.96–61.76 MiB` vs `64 MiB` cap, ~2.2–3.0 MiB headroom).
+- **Preservation:** `packetShaMatch: true`, **224/224** protected, `r1` intact, V5 & V6 intact, `v6CopiedToNative: false`.
+- **Report:** `docs/REGION-LAB-CALIBRATION-PILOT-CAMPAIGN-HELDOUT2-RESULT-R2-2026-12-25.md`.
+- **Next:** Separate owner authorization for final batch `heldout-3` (~21.5 min, completes 20/20 + 108-prediction evaluation). Zero commits/pushes; claim released.
+
+
+**2026-12-25 Region Lab `campaign-r2` (`e1f8e008...`) batch `heldout-1` PASS (6/6, `21m 34s`, `15,806/15,806`, `failures: []`; `8/20` cells complete).**
+- **Run ID:** `campaign-r2-20261225T094536Z` (`attemptConsumed: true`, `automaticRetry: false`, `releaseAccepted: false`, `productionCalibrated: false`).
+- **Results (`heldout/C/0.20..0.50/*`):** `0` failed, `0` unresolved, `timerP99: 1.113–1.502 ms`, `timerMax: 5.846–8.838 ms`, `rtt: 0.075–2.202 ms`, `maxGap: 589–620 ms`, `peakJobCommit: 3.52–3.53 MiB`.
+- **Host & cleanup:** `prelaunch: 2569.441 MiB`, `minDuring: 2346.746 MiB`, `12` CPUs, AC `Online`, `activeAfter: 0`, `pidsAfter: 0`, `heldout1TempDirAbsent: true`, `totalRunMiB: 15.557` (projected ~34.6 MiB after `heldout-2`, ~59.2–62.0 MiB after `heldout-3` vs `64 MiB` cap).
+- **Preservation:** `packetShaMatch: true`, **224/224** protected, `r1` intact, V5 & V6 intact, `v6CopiedToNative: false`.
+- **Report:** `docs/REGION-LAB-CALIBRATION-PILOT-CAMPAIGN-HELDOUT1-RESULT-R2-2026-12-25.md`.
+- **Next:** Separate owner authorization for `heldout-2` (~21.5 min) or `heldout-2`+`heldout-3` (~43 min). Zero commits/pushes; claim released.
+
+
+**2026-12-25 Region Lab `campaign-r2` (`e1f8e008...`) batch `fit` PASS (`8m 55s`, `failures: []`); `fit-C.json` & `fit-V.json` frozen.**
+- **Run ID:** `campaign-r2-20261225T094536Z` (`attemptConsumed: true`, `automaticRetry: false`, `releaseAccepted: false`, `productionCalibrated: false`).
+- **Results:** `fit/C` `1172/1172` (`mean: 20.15 ms`, `cv: 0.032`, `stub: 5.04 ms`, `total/hold: 25.19 ms`, `timerP99: 1.23 ms`, `timerMax: 7.38 ms`, `rtt: 1.94 ms`, `maxGap: 611 ms`, `fitHash: c04a6fe3...`); `fit/V` `1217/1217` (`mean: 20.24 ms`, `cv: 0.724`, `stub: 5.04 ms`, `total/hold: 25.28 ms`, `timerP99: 1.43 ms`, `timerMax: 9.10 ms`, `rtt: 0.079 ms`, `maxGap: 600 ms`, `fitHash: 0e546211...`).
+- **Host & cleanup:** `prelaunch: 2643.961 MiB`, `minDuring: 2342.238 MiB`, `12` CPUs, AC `Online`, V6 `0x2308` peak `3.52 MiB`, `activeAfter: 0`, `pidsAfter: 0`, `fitTempDirAbsent: true`.
+- **Preservation:** `packetShaMatch: true`, **224/224** protected, `r1` intact, V5 & V6 intact, `v6CopiedToNative: false`.
+- **Report:** `docs/REGION-LAB-CALIBRATION-PILOT-CAMPAIGN-FIT-RESULT-R2-2026-12-25.md`.
+- **Next:** Separate owner authorization for `heldout-1` (~21.5 min) or `heldout-1..3` (~64 min) against `campaign-r2-20261225T094536Z`. Zero commits/pushes; claim released.
+
+
+**2026-12-25 Region Lab `campaign-r2` (`RL-SV-P1-CAMPAIGN-2`, `e1f8e008...`) PREPARED & VERIFIED OFFLINE (INACTIVE; ZERO physical execution/DLL loading).**
+- **Supersedes:** consumed `r1` (`1c8e6b23...`, `attempt.fit.json` `27a9eb02...`, `batch-fit-result.json` `57abd11d...`).
+- **Fixes:** `CELL_WALL_BUDGET_MS = 300000` (matching `OwnedHostTreeV6.cs:257`), removed extra `phase` key from `Run-CalibrationCampaign-r2.ps1` `monitor.ndjson` lines to satisfy strict `monitorSchema`, and added offline `V6_CONTRACT_PARITY` test parsing actual C# constants, PS5.1 env/BOM/monitor output, packet limits, and inactive receipt.
+- **Packet identity:** `e1f8e00855f6adecd53b01d238b3fb881572691eb65490f16931378560c6f2d6`, inactive receipt `a5e18ecc0a5130dc3c80a50263c68bcec60fce025492e3b5953a417d80883837` (`authorized: false`, `attemptExists: false`, `runsExists: false`, `workingDirectoryExists: false`, `productionCalibrated: false`).
+- **Verification:** JS syntax **5/5**, PS1 AST `3339` tokens / `0` errors (NOT executed), `review.tap` **6/6 PASS** (incl. **8/8** faults & `V6_CONTRACT_PARITY`), **224/224** protected files + `r1` evidence + V5 & V6 intact, `v6CopiedToNative: false`.
+- **Report:** `docs/REGION-LAB-CALIBRATION-PILOT-CAMPAIGN-PACKET-REVIEW-R2.md`.
+- **Next:** Separate owner authorization (Option A `fit`-only ~9 min or Option B full 4-batch ~73 min). Zero commits/pushes; claim released.
+
+
+**2026-12-25 Region Lab campaign `r1` (`1c8e6b23...`) batch `fit` CONSUMED & FAILED (`Invalid owned launch contract` — `cellWallTimeoutMs = 360000` > V6 `MaximumWorkMs = 300000`); do NOT retry.**
+- **Run ID:** `campaign-r1-20261225T084637Z` (`326.414 ms`, `attemptConsumed: true`, `automaticRetry: false`, `cells: []`, `productionCalibrated: false`).
+- **Host preflight PASS:** `prelaunchAvailableMiB: 2839.078`, `12` CPUs, AC `Online`, `fitTempDirAbsent: true` (empty parent `tempRoot` remains).
+- **Root cause:** `OwnedHostTreeV6.cs:257,366` enforces `MaximumWorkMs = 300000`; `r1` passed `CELL_WALL_BUDGET_MS = 360000`, so `CreateSuspended` threw before starting any worker (`fit/*` = `265,000 ms`, `35 s` margin; `heldout/*` ≈ `213,000 ms`, `~87 s` margin).
+- **Evidence & preservation:** `attempt.fit.json` (`27a9eb02...`), `batch-fit-result.json` (`57abd11d...`), `packetShaMatch: true`, **224/224** protected files, V5 & V6 intact, `v6CopiedToNative: false`.
+- **Report:** `docs/REGION-LAB-CALIBRATION-PILOT-CAMPAIGN-FIT-RESULT-R1-2026-12-25.md`.
+- **Next:** Owner approval to prepare fresh additive inactive `campaign-r2` packet with `CELL_WALL_BUDGET_MS = 300000` and offline V6 ceiling test. Zero commits/pushes; claim released.
+
+
+**2026-12-25 Region Lab 20-cell numerical calibration campaign packet (`RL-SV-P1-CAMPAIGN-1`, `1c8e6b23...`) PREPARED & VERIFIED OFFLINE (INACTIVE; ZERO physical execution/DLL loading).**
+- **Added (uncommitted; frozen R1/R2/R3 `screen1`–`screen5`, V5, V6 build/qual, Stage 8/9, and `STRESSFORGE_UPGRADE_ANALYSIS.md` untouched):**
+  - `calibration/region-lab/pilots/service-variability-campaign-r1/{campaign-worker.mjs,campaign-evaluator.mjs,campaign-cli.mjs,campaign.test.mjs}`
+  - `docs/audit/region-lab-service-variability-campaign-r1/{Run-CalibrationCampaign-r1.ps1,packet-builder.mjs,packet.json,approval.campaign.json,run1.tap,review.tap,offline-verification.json}`
+  - `docs/REGION-LAB-CALIBRATION-PILOT-CAMPAIGN-PACKET-REVIEW-R1.md`
+- **Packet identity:** `1c8e6b236a59f0a49cf1b57db06c68dbdfa9e0e81876363a924c90d94f5a767f`, inactive receipt `9dac77c53c32525dbfb50bf3da59d4eb793c5a610fb36fe46d76c5f0a79d0096` (`authorized: false`, `physicalExecutionAuthorized: false`, `attemptsAuthorized: 0`, `attemptExists: false`, `runsExists: false`, `productionCalibrated: false`). Pins `screen5` PASS (`c182036b...`/`875d594d...`), V6 DLL (`dc936f93...`), `node.exe` (`58e74bf0...`), power helper (`78a85817...`), and `R2_RULES_SHA256` (`475226cd...`).
+- **Verification:** JS syntax **5/5 PASS**, PS1 AST `3367` tokens / `0` errors (NOT executed), `review.tap` **5/5 PASS** (`run1.tap` 4/5 retained — test fixture omitted `type: 'capture'`; end-to-end 20-cell offline dry-run + 108 predictions, hybrid 18 ms spin `< 2 ms` under 16 ms coarse timer, **8/8** behavioral deliberate faults `C_F01`–`C_F08`), **224/224** protected files intact, V5 & V6 intact, `v6CopiedToNative: false`.
+- **Report:** `docs/REGION-LAB-CALIBRATION-PILOT-CAMPAIGN-PACKET-REVIEW-R1.md`.
+- **Next:** Separate owner authorization (Option A `fit`-only ~9 min or Option B full 4-batch ~73 min) before activating `approval.campaign.json`. Zero commits/pushes; claim released.
+
+
 **2026-12-25 Region Lab R3-v5 `screen5` (`c182036b...`) PHYSICAL ENGINEERING QUALIFICATION PASS — 4/4 `engineeringValid: true`, `failures: []`.**
 - **Run ID:** `screen5-20261225T083225Z` (`2m 26.4s`, `exitCode: 0`, `stderrBytes: 0`, `attemptConsumed: true`, `automaticRetry: false`).
 - **Results (unchanged R1/R2/R3 rules):** `eng/C/low` `155/155` (`p50: 25.04 ms`, `timerP99: 2.70 ms`, `timerMax: 4.49 ms`), `eng/V/low` `158/158` (`p50: 22.07 ms`, `timerP99: 1.22 ms`, `timerMax: 1.39 ms`), `eng/V/stress` `1009/1009` (`p50: 72.29 ms`, `timerP99: 1.17 ms`, `timerMax: 8.02 ms`), `eng/V/deadline` `524/239/124` (`p50: 1927.08 ms`, `timerP99: 1.03 ms`, `timerMax: 5.00 ms`). All 4: `failures: []`, `rtt: 77.4–1867.7 µs`, `maxMonitorGap: 595–620 ms`, `earlyWakeups: 0`.
