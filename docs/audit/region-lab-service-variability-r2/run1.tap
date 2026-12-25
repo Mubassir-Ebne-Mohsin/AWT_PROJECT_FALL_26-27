@@ -1,0 +1,324 @@
+TAP version 13
+# Subtest: all 20 cells and independent seed identities are fixed and disjoint
+ok 1 - all 20 cells and independent seed identities are fixed and disjoint
+  ---
+  duration_ms: 26.9223
+  type: 'test'
+  ...
+# Subtest: generated stream verification rejects rehashed arrival or seed edits
+ok 2 - generated stream verification rejects rehashed arrival or seed edits
+  ---
+  duration_ms: 85.9438
+  type: 'test'
+  ...
+# Subtest: target duration populations are bounded, variable, stable and not production RNG imports
+ok 3 - target duration populations are bounded, variable, stable and not production RNG imports
+  ---
+  duration_ms: 10.1305
+  type: 'test'
+  ...
+# Subtest: schemas reject unknown fields, nonfinite numbers and tampered hashes
+ok 4 - schemas reject unknown fields, nonfinite numbers and tampered hashes
+  ---
+  duration_ms: 9.1733
+  type: 'test'
+  ...
+# Subtest: raw rows decode with strict fields, byte and population budgets
+ok 5 - raw rows decode with strict fields, byte and population budgets
+  ---
+  duration_ms: 136.1203
+  type: 'test'
+  ...
+# Subtest: nearest-rank quantiles use actual observations and preserve all errors
+ok 6 - nearest-rank quantiles use actual observations and preserve all errors
+  ---
+  duration_ms: 0.3022
+  type: 'test'
+  ...
+# Subtest: independent reference matches hand-computed FIFO occupancy
+ok 7 - independent reference matches hand-computed FIFO occupancy
+  ---
+  duration_ms: 2.1955
+  type: 'test'
+  ...
+# Subtest: timeout retains processing slot, removes queued work, and never duplicates terminals
+ok 8 - timeout retains processing slot, removes queued work, and never duplicates terminals
+  ---
+  duration_ms: 2.0759
+  type: 'test'
+  ...
+# Subtest: finite queue rejects new roots without allocating a service slot
+ok 9 - finite queue rejects new roots without allocating a service slot
+  ---
+  duration_ms: 2.5518
+  type: 'test'
+  ...
+# Subtest: deadline wins same-time service completion at occupied-slot boundary
+ok 10 - deadline wins same-time service completion at occupied-slot boundary
+  ---
+  duration_ms: 1.5924
+  type: 'test'
+  ...
+# Subtest: injected early wakeup rearms instead of dispatching early
+ok 11 - injected early wakeup rearms instead of dispatching early
+  ---
+  duration_ms: 1.1973
+  type: 'test'
+  ...
+# Subtest: injected backward clock is rejected
+ok 12 - injected backward clock is rejected
+  ---
+  duration_ms: 1.0268
+  type: 'test'
+  ...
+# Subtest: late generator trips unchanged lateness gates while retaining every root
+ok 13 - late generator trips unchanged lateness gates while retaining every root
+  ---
+  duration_ms: 71.6996
+  type: 'test'
+  ...
+# Subtest: missing, duplicate, early and overlapping roots are rejected
+ok 14 - missing, duplicate, early and overlapping roots are rejected
+  ---
+  duration_ms: 39.6863
+  type: 'test'
+  ...
+# Subtest: resource pressure and monitoring gaps fail without lowering floors
+ok 15 - resource pressure and monitoring gaps fail without lowering floors
+  ---
+  duration_ms: 59.0045
+  type: 'test'
+  ...
+# Subtest: synthetic captures can never assert physical provenance
+ok 16 - synthetic captures can never assert physical provenance
+  ---
+  duration_ms: 56.7885
+  type: 'test'
+  ...
+# Subtest: fits use exclusive service occupancy, not queued end-to-end time
+ok 17 - fits use exclusive service occupancy, not queued end-to-end time
+  ---
+  duration_ms: 0.9099
+  type: 'test'
+  ...
+# Subtest: held-out input, rehashed fit tampering and insufficient samples cannot fit
+ok 18 - held-out input, rehashed fit tampering and insufficient samples cannot fit
+  ---
+  duration_ms: 263.3328
+  type: 'test'
+  ...
+# Subtest: scenario keeps graph/profile identity and mean-only/distribution distinction explicit
+ok 19 - scenario keeps graph/profile identity and mean-only/distribution distinction explicit
+  ---
+  duration_ms: 114.7973
+  type: 'test'
+  ...
+# Subtest: absolute comparisons enforce tolerances, floors and zero-denominator handling
+ok 20 - absolute comparisons enforce tolerances, floors and zero-denominator handling
+  ---
+  duration_ms: 0.4658
+  type: 'test'
+  ...
+# Subtest: campaign requires all cells and all seeds, preserves failures and blocks splicing
+ok 21 - campaign requires all cells and all seeds, preserves failures and blocks splicing
+  ---
+  duration_ms: 5.7257
+  type: 'test'
+  ...
+# Subtest: no-material-gap and insufficient improvement are distinct honest decisions
+ok 22 - no-material-gap and insufficient improvement are distinct honest decisions
+  ---
+  duration_ms: 2.0547
+  type: 'test'
+  ...
+# Subtest: baseline source and historical anchors remain unchanged
+ok 23 - baseline source and historical anchors remain unchanged
+  ---
+  duration_ms: 218.2211
+  type: 'test'
+  ...
+# Subtest: minimal pilot graph passes the actual unchanged V2 adapter and preserves all controls
+ok 24 - minimal pilot graph passes the actual unchanged V2 adapter and preserves all controls
+  ---
+  duration_ms: 622.83
+  type: 'test'
+  ...
+# Subtest: actual unchanged V2 numerical predictions are deterministic and constant controls identical
+not ok 25 - actual unchanged V2 numerical predictions are deterministic and constant controls identical
+  ---
+  duration_ms: 540.2605
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\pilots\\service-variability-r2\\pilot.test.mjs:187:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'repetitions')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    Object.estimateRegionalEventsV2 (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\src\modules\region-lab\engine\v2\scenario-v2.ts:1119:34)
+    predict (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-r2/adapter.mjs:40:27)
+    TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-r2/pilot.test.mjs:189:11)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: actual V2 lognormal projection and V1 dispatch remain independently usable
+not ok 26 - actual V2 lognormal projection and V1 dispatch remain independently usable
+  ---
+  duration_ms: 345.0799
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\pilots\\service-variability-r2\\pilot.test.mjs:193:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'repetitions')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    Object.estimateRegionalEventsV2 (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\src\modules\region-lab\engine\v2\scenario-v2.ts:1119:34)
+    predict (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-r2/adapter.mjs:40:27)
+    TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-r2/pilot.test.mjs:195:11)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: adapter cannot bypass source binding or increase execution budgets
+ok 27 - adapter cannot bypass source binding or increase execution budgets
+  ---
+  duration_ms: 1.1582
+  type: 'test'
+  ...
+# Subtest: held-out rates and duration include stub service exactly once without lowering sample floor
+ok 28 - held-out rates and duration include stub service exactly once without lowering sample floor
+  ---
+  duration_ms: 532.6401
+  type: 'test'
+  ...
+# Subtest: stub timing is separately fitted and cannot be folded into the app or altered after fitting
+ok 29 - stub timing is separately fitted and cannot be folded into the app or altered after fitting
+  ---
+  duration_ms: 7.9266
+  type: 'test'
+  ...
+# Subtest: stub work retains its own slot after parent deadline while app can accept another root
+ok 30 - stub work retains its own slot after parent deadline while app can accept another root
+  ---
+  duration_ms: 4.583
+  type: 'test'
+  ...
+# Subtest: collector rejects omitted, overlapping and early stub accounting
+ok 31 - collector rejects omitted, overlapping and early stub accounting
+  ---
+  duration_ms: 53.3323
+  type: 'test'
+  ...
+# Subtest: actual kernel accounts for positive stub once in a hand-computed single-root case
+not ok 32 - actual kernel accounts for positive stub once in a hand-computed single-root case
+  ---
+  duration_ms: 20.1417
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\pilots\\service-variability-r2\\pilot.test.mjs:243:1'
+  failureType: 'testCodeFailure'
+  error: 'Too small: expected number to be >=10'
+  code: 'INVALID_INPUT'
+  name: 'FoundationError'
+  stack: |-
+    Object.adaptRegionalScenarioV2 (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\src\modules\region-lab\engine\v2\scenario-v2.ts:790:15)
+    TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-r2/pilot.test.mjs:247:49)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: baseline-gated deliberate fault F01_ROOT_OMISSION
+ok 33 - baseline-gated deliberate fault F01_ROOT_OMISSION
+  ---
+  duration_ms: 60.589
+  type: 'test'
+  ...
+# Subtest: baseline-gated deliberate fault F02_GENERATOR_LAG
+ok 34 - baseline-gated deliberate fault F02_GENERATOR_LAG
+  ---
+  duration_ms: 71.6226
+  type: 'test'
+  ...
+# Subtest: baseline-gated deliberate fault F03_RESOURCE_FLOOR
+ok 35 - baseline-gated deliberate fault F03_RESOURCE_FLOOR
+  ---
+  duration_ms: 55.9377
+  type: 'test'
+  ...
+# Subtest: baseline-gated deliberate fault F04_MONITOR_GAP
+ok 36 - baseline-gated deliberate fault F04_MONITOR_GAP
+  ---
+  duration_ms: 46.4303
+  type: 'test'
+  ...
+# Subtest: baseline-gated deliberate fault F05_WRONG_PERCENTILE
+ok 37 - baseline-gated deliberate fault F05_WRONG_PERCENTILE
+  ---
+  duration_ms: 4.4066
+  type: 'test'
+  ...
+# Subtest: baseline-gated deliberate fault F06_RESPONSE_AS_SERVICE
+ok 38 - baseline-gated deliberate fault F06_RESPONSE_AS_SERVICE
+  ---
+  duration_ms: 81.2643
+  type: 'test'
+  ...
+# Subtest: baseline-gated deliberate fault F07_HELDOUT_REFIT
+ok 39 - baseline-gated deliberate fault F07_HELDOUT_REFIT
+  ---
+  duration_ms: 367.0884
+  type: 'test'
+  ...
+# Subtest: baseline-gated deliberate fault F08_REDUCED_P95_GATE
+ok 40 - baseline-gated deliberate fault F08_REDUCED_P95_GATE
+  ---
+  duration_ms: 4.2962
+  type: 'test'
+  ...
+# Subtest: baseline-gated deliberate fault F09_SOURCE_HASH_BYPASS
+ok 41 - baseline-gated deliberate fault F09_SOURCE_HASH_BYPASS
+  ---
+  duration_ms: 352.0235
+  type: 'test'
+  ...
+# Subtest: baseline-gated deliberate fault F10_STUB_DOUBLE_COUNT
+ok 42 - baseline-gated deliberate fault F10_STUB_DOUBLE_COUNT
+  ---
+  duration_ms: 36.9997
+  type: 'test'
+  ...
+# Subtest: baseline-gated deliberate fault F11_STUB_OMISSION
+ok 43 - baseline-gated deliberate fault F11_STUB_OMISSION
+  ---
+  duration_ms: 29.0269
+  type: 'test'
+  ...
+# Subtest: baseline-gated deliberate fault F12_WRONG_LOAD_DENOMINATOR
+ok 44 - baseline-gated deliberate fault F12_WRONG_LOAD_DENOMINATOR
+  ---
+  duration_ms: 22.7881
+  type: 'test'
+  ...
+# Subtest: baseline-gated deliberate fault F13_PREMATURE_APP_RELEASE
+ok 45 - baseline-gated deliberate fault F13_PREMATURE_APP_RELEASE
+  ---
+  duration_ms: 5.5929
+  type: 'test'
+  ...
+1..45
+# tests 45
+# suites 0
+# pass 42
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5834.1979

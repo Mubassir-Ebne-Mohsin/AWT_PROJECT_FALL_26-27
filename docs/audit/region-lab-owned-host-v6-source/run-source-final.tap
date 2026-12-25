@@ -1,0 +1,232 @@
+TAP version 13
+# Subtest: C\# structural checks pass without compiling or loading it
+ok 1 - C\# structural checks pass without compiling or loading it
+  ---
+  duration_ms: 2.1064
+  type: 'test'
+  ...
+# Subtest: memory policy is committed bytes, not physical RAM, with two active processes
+ok 2 - memory policy is committed bytes, not physical RAM, with two active processes
+  ---
+  duration_ms: 0.0975
+  type: 'test'
+  ...
+# Subtest: requests require explicit local owned paths and complete allowlisted environment
+ok 3 - requests require explicit local owned paths and complete allowlisted environment
+  ---
+  duration_ms: 1.136
+  type: 'test'
+  ...
+# Subtest: inherited options, duplicate environment names and temporary escape are refused
+ok 4 - inherited options, duplicate environment names and temporary escape are refused
+  ---
+  duration_ms: 0.2522
+  type: 'test'
+  ...
+# Subtest: Windows argument quotation retains spaces, quotes and trailing backslashes
+ok 5 - Windows argument quotation retains spaces, quotes and trailing backslashes
+  ---
+  duration_ms: 0.1555
+  type: 'test'
+  ...
+# Subtest: fake creation reads limits before atomic suspended launch and before resume
+ok 6 - fake creation reads limits before atomic suspended launch and before resume
+  ---
+  duration_ms: 0.3995
+  type: 'test'
+  ...
+# Subtest: limit-setting failure never creates or resumes a root
+ok 7 - limit-setting failure never creates or resumes a root
+  ---
+  duration_ms: 0.3809
+  type: 'test'
+  ...
+# Subtest: each readback mismatch fails before creation, including larger limits
+ok 8 - each readback mismatch fails before creation, including larger limits
+  ---
+  duration_ms: 0.3532
+  type: 'test'
+  ...
+# Subtest: membership failure kills/closes the suspended tree and never resumes
+ok 9 - membership failure kills/closes the suspended tree and never resumes
+  ---
+  duration_ms: 0.2531
+  type: 'test'
+  ...
+# Subtest: resume rechecks readback, membership and root exit rather than trusting creation
+ok 10 - resume rechecks readback, membership and root exit rather than trusting creation
+  ---
+  duration_ms: 0.3684
+  type: 'test'
+  ...
+# Subtest: expired or regressed fake clock refuses resume
+ok 11 - expired or regressed fake clock refuses resume
+  ---
+  duration_ms: 0.2603
+  type: 'test'
+  ...
+# Subtest: root exit alone cannot prove zero descendants
+ok 12 - root exit alone cannot prove zero descendants
+  ---
+  duration_ms: 0.2763
+  type: 'test'
+  ...
+# Subtest: successful fake cleanup terminates, waits, proves emptiness and then closes
+ok 13 - successful fake cleanup terminates, waits, proves emptiness and then closes
+  ---
+  duration_ms: 0.162
+  type: 'test'
+  ...
+# Subtest: timeout, query and termination failures never become verified cleanup
+ok 14 - timeout, query and termination failures never become verified cleanup
+  ---
+  duration_ms: 0.249
+  type: 'test'
+  ...
+# Subtest: cleanup is bounded and handle-close failure is not accepted
+ok 15 - cleanup is bounded and handle-close failure is not accepted
+  ---
+  duration_ms: 0.5491
+  type: 'test'
+  ...
+# Subtest: fake watchdog cannot fire early and cannot certify native behavior
+ok 16 - fake watchdog cannot fire early and cannot certify native behavior
+  ---
+  duration_ms: 0.1841
+  type: 'test'
+  ...
+# Subtest: inactive build plan cannot silently authorize compilation, loading or execution
+ok 17 - inactive build plan cannot silently authorize compilation, loading or execution
+  ---
+  duration_ms: 0.7097
+  type: 'test'
+  ...
+# Subtest: baseline-gated source fault S01_NO_JOB_MEMORY_FLAG
+ok 18 - baseline-gated source fault S01_NO_JOB_MEMORY_FLAG
+  ---
+  duration_ms: 1.1521
+  type: 'test'
+  ...
+# Subtest: baseline-gated source fault S02_ENLARGED_JOB_CAP
+ok 19 - baseline-gated source fault S02_ENLARGED_JOB_CAP
+  ---
+  duration_ms: 0.5783
+  type: 'test'
+  ...
+# Subtest: baseline-gated source fault S03_ENLARGED_PROCESS_COUNT
+ok 20 - baseline-gated source fault S03_ENLARGED_PROCESS_COUNT
+  ---
+  duration_ms: 0.7998
+  type: 'test'
+  ...
+# Subtest: baseline-gated source fault S04_UNSUSPENDED_CREATE
+ok 21 - baseline-gated source fault S04_UNSUSPENDED_CREATE
+  ---
+  duration_ms: 0.8963
+  type: 'test'
+  ...
+# Subtest: baseline-gated source fault S05_NO_ATOMIC_JOB_LIST
+ok 22 - baseline-gated source fault S05_NO_ATOMIC_JOB_LIST
+  ---
+  duration_ms: 0.4897
+  type: 'test'
+  ...
+# Subtest: baseline-gated source fault S06_NO_PRECREATE_READBACK
+ok 23 - baseline-gated source fault S06_NO_PRECREATE_READBACK
+  ---
+  duration_ms: 0.4731
+  type: 'test'
+  ...
+# Subtest: baseline-gated source fault S07_NO_RESUME_READBACK
+ok 24 - baseline-gated source fault S07_NO_RESUME_READBACK
+  ---
+  duration_ms: 0.7216
+  type: 'test'
+  ...
+# Subtest: baseline-gated source fault S08_IGNORED_MEMBERSHIP
+ok 25 - baseline-gated source fault S08_IGNORED_MEMBERSHIP
+  ---
+  duration_ms: 0.68
+  type: 'test'
+  ...
+# Subtest: baseline-gated source fault S09_INHERITED_ENVIRONMENT
+ok 26 - baseline-gated source fault S09_INHERITED_ENVIRONMENT
+  ---
+  duration_ms: 0.7088
+  type: 'test'
+  ...
+# Subtest: baseline-gated source fault S10_UNVERIFIED_CLOSE
+ok 27 - baseline-gated source fault S10_UNVERIFIED_CLOSE
+  ---
+  duration_ms: 0.6699
+  type: 'test'
+  ...
+# Subtest: baseline-gated source fault S11_DESCENDANT_LIST_IGNORED
+ok 28 - baseline-gated source fault S11_DESCENDANT_LIST_IGNORED
+  ---
+  duration_ms: 0.5662
+  type: 'test'
+  ...
+# Subtest: baseline-gated source fault S12_UNBOUNDED_CLEANUP
+ok 29 - baseline-gated source fault S12_UNBOUNDED_CLEANUP
+  ---
+  duration_ms: 0.8929
+  type: 'test'
+  ...
+# Subtest: baseline-gated source fault S13_IMAGE_HASH_IGNORED
+ok 30 - baseline-gated source fault S13_IMAGE_HASH_IGNORED
+  ---
+  duration_ms: 0.5641
+  type: 'test'
+  ...
+# Subtest: baseline-gated source fault S14_ENV_ALLOWLIST_EXPANDED
+ok 31 - baseline-gated source fault S14_ENV_ALLOWLIST_EXPANDED
+  ---
+  duration_ms: 0.8362
+  type: 'test'
+  ...
+# Subtest: baseline-gated source fault S15_NON_MONOTONIC_CLOCK
+ok 32 - baseline-gated source fault S15_NON_MONOTONIC_CLOCK
+  ---
+  duration_ms: 0.7103
+  type: 'test'
+  ...
+# Subtest: baseline-gated source fault S16_SWALLOWED_RESUME_FAILURE
+ok 33 - baseline-gated source fault S16_SWALLOWED_RESUME_FAILURE
+  ---
+  duration_ms: 0.7799
+  type: 'test'
+  ...
+# Subtest: baseline-gated source fault S17_EARLY_TIMER_KILL
+ok 34 - baseline-gated source fault S17_EARLY_TIMER_KILL
+  ---
+  duration_ms: 0.5429
+  type: 'test'
+  ...
+# Subtest: baseline-gated fake fault M01 skipped limit readback
+ok 35 - baseline-gated fake fault M01 skipped limit readback
+  ---
+  duration_ms: 3.5932
+  type: 'test'
+  ...
+# Subtest: baseline-gated fake fault M02 ignored wait failure
+ok 36 - baseline-gated fake fault M02 ignored wait failure
+  ---
+  duration_ms: 3.7007
+  type: 'test'
+  ...
+# Subtest: baseline-gated fake fault M03 root-only cleanup proof
+ok 37 - baseline-gated fake fault M03 root-only cleanup proof
+  ---
+  duration_ms: 2.2056
+  type: 'test'
+  ...
+1..37
+# tests 37
+# suites 0
+# pass 37
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 127.8613

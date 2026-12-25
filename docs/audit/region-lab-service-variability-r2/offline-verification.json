@@ -1,0 +1,119 @@
+{
+  "format": "RL_SV_OFFLINE_CHECKPOINT_R2",
+  "head": "ba246e651c7b4adc1f2ebe364bd28dfeb5819f20",
+  "status": "ADAPTER_AND_PREDICTION_VERIFIED_OFFLINE",
+  "runtime": {
+    "node": "v24.14.1",
+    "typescript": "5.9.3",
+    "zod": "4.6.7"
+  },
+  "retainedRuns": [
+    {
+      "file": "run1.tap",
+      "tests": 45,
+      "passed": 42,
+      "failed": 3,
+      "exit": 1
+    },
+    {
+      "file": "run2.tap",
+      "tests": 45,
+      "passed": 44,
+      "failed": 1,
+      "exit": 1
+    },
+    {
+      "file": "run3.tap",
+      "tests": 46,
+      "passed": 46,
+      "failed": 0,
+      "exit": 0
+    }
+  ],
+  "pilotTests": {
+    "passed": 46,
+    "total": 46
+  },
+  "legacyRegressions": {
+    "suites": 5,
+    "tests": 152,
+    "passed": 152,
+    "existingTestsEdited": false
+  },
+  "predictionMatrix": {
+    "cells": 18,
+    "seeds": 3,
+    "candidates": 2,
+    "predictionsVerified": 108,
+    "scope": "OFFLINE_SYNTHETIC_FITS_ONLY"
+  },
+  "deliberateFaults": {
+    "baselineGated": true,
+    "detected": 13,
+    "total": 13,
+    "mode": "DISPOSABLE_IN_MEMORY_MODULE_COPIES"
+  },
+  "syntaxModules": 8,
+  "rules": {
+    "unchanged": true,
+    "count": 27,
+    "sha256": "475226cd4881c90c97ff921abd71318a04dc5f9d9f173744768bd8418784e005"
+  },
+  "preservation": {
+    "protected": 155,
+    "drift": 0,
+    "baselineHash": "aee8700807db15dd172c10ec3eeccd02932ec5fad88c7c581b42f90b8fd8af29",
+    "originalStageSourceAndSelectedEvidence": 140,
+    "additionalR1ProtectedFiles": 15
+  },
+  "physicalExecutions": 0,
+  "servicesStarted": 0,
+  "receiptsActivated": 0,
+  "physicalCollectorBound": false,
+  "colabConnected": false,
+  "runtimeQualified": false,
+  "acceptance": false,
+  "productionCalibrated": false,
+  "sourceFiles": [
+    {
+      "path": "adapter.mjs",
+      "sha256": "3c56ae9ed158dfb20ca02354754e8bfb790693ae30539f61de2692381533f2fb"
+    },
+    {
+      "path": "analysis.mjs",
+      "sha256": "6ab592cd22bb449a829c485bb9fec6ebb45c899dd36032bfe209fabb8ef0e48f"
+    },
+    {
+      "path": "baseline.json",
+      "sha256": "4f5d46a9f03a7ff36b56e7eb33cf55203a625985b737c9c41865cf2546baabc5"
+    },
+    {
+      "path": "binding.mjs",
+      "sha256": "99937af080cd890466231e3552231dfb78bab4573116d279528f316b143a9513"
+    },
+    {
+      "path": "collector.mjs",
+      "sha256": "7425d3a855cb3f3cae80d9d2d5086cea3533f6dec526e71ad0deb2a5194debdc"
+    },
+    {
+      "path": "contract.mjs",
+      "sha256": "9e97cf38471bd2086dcd467beea31aacad7cb0711500c04c174e57505523f583"
+    },
+    {
+      "path": "pilot.test.mjs",
+      "sha256": "dd6ad1323b15756a37a2c9f623c7e8e724579b165af616f45c9616d0863e7146"
+    },
+    {
+      "path": "plan.mjs",
+      "sha256": "e2d4724e0c55811846cfae4d2b69f59a972223f4f45ac2c676beacbd1151b49d"
+    },
+    {
+      "path": "README.md",
+      "sha256": "f7a108ac628826ad36552a1760e221ea1780069b8304a241b417756b4af49246"
+    },
+    {
+      "path": "reference.mjs",
+      "sha256": "fbd6ced3b93ee135a2b6d4b8889dccbf185600227e003a8eed8dae675dde6fff"
+    }
+  ]
+}

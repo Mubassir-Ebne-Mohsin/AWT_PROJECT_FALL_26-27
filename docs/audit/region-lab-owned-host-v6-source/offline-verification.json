@@ -1,0 +1,86 @@
+{
+  "format": "RL_SV_V6_SOURCE_OFFLINE_VERIFICATION_1",
+  "status": "SOURCE_CHECKS_PASSED_NATIVE_UNQUALIFIED",
+  "tests": 37,
+  "testsPassed": 37,
+  "sourceFaultsDetected": 17,
+  "fakeFaultsDetected": 3,
+  "syntaxChecks": 4,
+  "protectedFiles": 212,
+  "allProtectedHashesVerified": true,
+  "policyHash": "a7ee335adc602f172fe7957b555a667304958674bf33436a0192af9512b5d25a",
+  "buildPlanSha256": "071361ccdd11a1db4c416911dc7e8f976fce65fe3665155376263c37179e7cb8",
+  "sourceSha256": "18a5d4374f0e985149c532f774787b307c65792bd4cb849acda2236ebc3789db",
+  "structure": {
+    "sourceStructureChecked": true,
+    "compiled": false,
+    "nativeLoaded": false,
+    "nativeQualified": false,
+    "physicalExecuted": false,
+    "policy": {
+      "version": "RL-SV-OWNED-HOST-V6-SOURCE-1",
+      "jobCommitBytes": 268435456,
+      "processCommitBytes": 268435456,
+      "maxActiveProcesses": 2,
+      "requiredFlags": 8968,
+      "maxWorkMs": 300000,
+      "maxCleanupMs": 30000,
+      "requireSuspended": true,
+      "atomicJobList": true,
+      "breakaway": false,
+      "inheritedEnvironment": false,
+      "rssHardCapSupported": false,
+      "rssMonitoringRequired": true
+    }
+  },
+  "buildAuthorized": false,
+  "nativeCompiled": false,
+  "nativeLoaded": false,
+  "nativeQualified": false,
+  "physicalExecuted": false,
+  "productionCalibrated": false,
+  "stage8Stage9AcceptanceUnchanged": true,
+  "limitations": [
+    "Source patterns and fake interfaces only; no C# compilation or native behavior established.",
+    "Committed-memory caps are not RSS caps; no measured viability or hard wall-time guarantee.",
+    "Output path remains unbound pending exact build-only review."
+  ],
+  "candidatePins": [
+    {
+      "path": "calibration/region-lab/pilots/owned-host-v6-source/baseline.json",
+      "sha256": "25e4589ece2d6020d846671d0791b4d3d842704bdc75e4750298810ca7f05741"
+    },
+    {
+      "path": "calibration/region-lab/pilots/owned-host-v6-source/build-plan.json",
+      "sha256": "071361ccdd11a1db4c416911dc7e8f976fce65fe3665155376263c37179e7cb8"
+    },
+    {
+      "path": "calibration/region-lab/pilots/owned-host-v6-source/contract.mjs",
+      "sha256": "747b7225c6b76b4ef653e5ea2910453c75e74633441bbedc4323a30dcf29f71a"
+    },
+    {
+      "path": "calibration/region-lab/pilots/owned-host-v6-source/host-model.mjs",
+      "sha256": "c7792a646c41809881c3cbce3c6388a997bf5ba8b8046aa20eb89dc1447b8225"
+    },
+    {
+      "path": "calibration/region-lab/pilots/owned-host-v6-source/host.test.mjs",
+      "sha256": "9166b398ac5c08f1601c7dff033aef0fb09b28edef2fcea4c600cc230d75078e"
+    },
+    {
+      "path": "calibration/region-lab/pilots/owned-host-v6-source/OwnedHostTreeV6.cs",
+      "sha256": "18a5d4374f0e985149c532f774787b307c65792bd4cb849acda2236ebc3789db"
+    },
+    {
+      "path": "calibration/region-lab/pilots/owned-host-v6-source/README.md",
+      "sha256": "8cdd701d586f0e1ec1d7615310c88d47f53e5184245499c60dc18dad87daee50"
+    },
+    {
+      "path": "calibration/region-lab/pilots/owned-host-v6-source/source-check.mjs",
+      "sha256": "be40ca312d639959978c91e1981e8964025ec39fd49217fc3fd7b3e02a1437ac"
+    },
+    {
+      "path": "docs/REGION-LAB-OWNED-HOST-V6-SOURCE-REVIEW.md",
+      "sha256": "0a7e311c1bdcf1aed9ba939356c0c8c6377d4981e63eefbdd30800bfbdcfaa60"
+    }
+  ]
+}

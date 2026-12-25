@@ -1,0 +1,67 @@
+{
+  "format": "RL_SV_ENG_OFFLINE_VERIFICATION_R3_V2",
+  "version": "RL-SV-P1-R3-ENG-2",
+  "contractVersion": "RL-SV-P1-R3-ENG-1",
+  "head": "ba246e651c7b4adc1f2ebe364bd28dfeb5819f20",
+  "status": "ADAPTER_VERIFIED_OFFLINE_INACTIVE_SCREEN2_PENDING_CONTAINMENT_DECISION",
+  "packetId": "rl-sv-p1-r3-eng-screen2",
+  "packetSha256": "35aa5f3f20d97e4ed0b424396df0dacaceef831eb717089d6d4955d2d4708102",
+  "supersedesPacketSha256": "7485da1ea82eeda7325f7bd254b7f2d32450340ae28c2e2877265283f6367e66",
+  "inactiveReceiptSha256": "d9961c4db6678b540db88c3e9b780da453d69083b18a873d3e65a67e8f69b1e7",
+  "baselineHash": "59b56cf3748406bf3398fe7f0baf92f0af594debb505c68ac7203cf50561423f",
+  "sourcePinsSha256": "6d441597f7976d2b8d9ecd145d0d057f7037071f11730d412dd5348b99c31f44",
+  "sourcePinsCount": 18,
+  "rulesSha256": "475226cd4881c90c97ff921abd71318a04dc5f9d9f173744768bd8418784e005",
+  "rulesCount": 27,
+  "rulesEqualToR2": true,
+  "protectedFilesVerified": 190,
+  "frozenNativeHelpersVerified": 2,
+  "frozenNativeSourcesVerified": 2,
+  "retainedRuns": [
+    {
+      "file": "run1.tap",
+      "tests": 19,
+      "passed": 18,
+      "failed": 1,
+      "exit": 1,
+      "note": "End-to-end fake sampleHost did not advance fake clock between consecutive phases; fixed in v2.test.mjs only (strict > monitor clock preserved)."
+    },
+    {
+      "file": "run2.tap",
+      "tests": 19,
+      "passed": 19,
+      "failed": 0,
+      "exit": 0
+    }
+  ],
+  "deliberateFaults": {
+    "baselineGated": true,
+    "detected": 12,
+    "total": 12,
+    "mode": "DISPOSABLE_IN_MEMORY_MODULE_COPIES"
+  },
+  "syntaxChecks": {
+    "mjsModulesPassed": 5,
+    "packetBuilderPassed": true,
+    "powershellAstErrors": 0,
+    "powershellAstTokens": 357
+  },
+  "packetChecks": {
+    "verifyPacketStructure": true,
+    "inactiveReceiptRejectedCode": "RECEIPT_NOT_AUTHORIZED",
+    "attemptExists": false,
+    "runsExists": false
+  },
+  "osContainmentScope": "POWER_STATUS_V2_HELPER_VIA_BROKER_V5_ONLY_NODE_WORKER_OUTSIDE_BROKER_V5",
+  "nodeWorkerOsJobContainmentBound": false,
+  "launcherExecuted": false,
+  "receiptActivated": false,
+  "physicalExecutions": 0,
+  "servicesStarted": 0,
+  "nativeCompilations": 0,
+  "nativeHelpersLoaded": 0,
+  "engineeringValid": false,
+  "numericalAccepted": false,
+  "releaseAccepted": false,
+  "productionCalibrated": false
+}

@@ -1,0 +1,80 @@
+{
+  "format": "RL_SV_ENG_PACKET_R3_V4",
+  "id": "rl-sv-p1-r3-eng-screen4",
+  "version": "RL-SV-P1-R3-ENG-1",
+  "adapterVersion": "RL-SV-P1-R3-ENG-4",
+  "supersedes": {
+    "packetPath": "docs/audit/region-lab-service-variability-r3-eng-v3/packet.json",
+    "packetSha256": "572126d6d7647061ab2b81f7594bc73c2fb3877b62bcf6fa69a48502b5ad22d7",
+    "attemptPath": "docs/audit/region-lab-service-variability-r3-eng-v3/attempt.engineering.json",
+    "attemptSha256": "ebbe1f5ba17f4555cb500d53519cccc2c1b13be9a66a3f9536d0dfed9ea25842",
+    "runResultPath": "docs/audit/region-lab-service-variability-r3-eng-v3/runs/screen3-20261225T081614Z/run-result.json",
+    "runResultSha256": "9b2b5b04408765f343f8b6af77358990b3062dc509c12151768fdc1bbe8d29d7",
+    "stderrPath": "docs/audit/region-lab-service-variability-r3-eng-v3/runs/screen3-20261225T081614Z/eng_C_low/stderr.txt",
+    "stderrSha256": "2e60093b1f07f20e39b9b1882fb8446a2bb4200fab37880490c19be9bb0760f2",
+    "reason": "CONSUMED_FAILED_PS51_UTF8_BOM_IN_INPUT_JSON"
+  },
+  "rulesSha256": "475226cd4881c90c97ff921abd71318a04dc5f9d9f173744768bd8418784e005",
+  "caseOrder": [
+    "eng/C/low",
+    "eng/V/low",
+    "eng/V/stress",
+    "eng/V/deadline"
+  ],
+  "nodeWorkerOsJobContainmentBound": true,
+  "physicalRuntimeAdapterBound": true,
+  "encodingFix": "UTF8Encoding($false)_no_bom_plus_worker_bom_strip",
+  "v6Host": {
+    "dllPath": "C:\\Users\\mubas\\AppData\\Local\\Temp\\stressforge-rl-v6-build-v2-b1ba893f9bd095d43b6228838d7f3e0f\\stressforge-owned-host-v6.dll",
+    "dllSha256": "dc936f9380819f0596fdeda6b623e98dce80e39054e4d141599f21b0a5e3a77a",
+    "qualPacketSha256": "78821455f3786ed9d38cfc70d68173c8de692de4aa9172dbcae198b0a5e17886",
+    "qualResultSha256": "c50286fddae5f7470c821431e1bfa15dd1d152791f33143bcf0ee3cf3ce59311",
+    "jobLimits": {
+      "flags": 8968,
+      "jobCommitBytes": 268435456,
+      "processCommitBytes": 268435456,
+      "activeProcessLimit": 2
+    },
+    "ioContract": "exclusive-stdout-stderr-files-nul-stdin"
+  },
+  "runtime": {
+    "nodeExe": "C:\\Program Files\\nodejs\\node.exe",
+    "nodeVersion": "v24.14.1",
+    "nodeSha256": "58e74bf02fc5bbacc41dcb8bef089961cd5bddd37830b87784e4fc624d145d1f"
+  },
+  "powerHelper": {
+    "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\native\\timing-r2-win32-power-status-v2.exe",
+    "sha256": "78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a91"
+  },
+  "sources": {
+    "workerEntry": "calibration/region-lab/pilots/service-variability-r3-eng-v4/v4-worker-entry.mjs",
+    "workerEntrySha256": "5581a9b61e4a02f60b4fd0b1c8aad0d21a155a2e3128596bd0c3abd627c73408"
+  },
+  "harness": {
+    "path": "docs/audit/region-lab-service-variability-r3-eng-v4/Run-EngineeringQualification-v4.ps1",
+    "sha256": "d5b7a78fb19b923479ef2a462f0147d5f6e18961a3a3709b9471468c4e18389e"
+  },
+  "workingDirectory": "C:\\Users\\mubas\\AppData\\Local\\Temp\\stressforge-rl-r3-screen4-a65639530897a97d6925bbe115ae772c",
+  "workingDirectoryExistsAtReview": false,
+  "limits": {
+    "minAvailableBeforeMiB": 2048,
+    "minAvailableDuringMiB": 1536,
+    "minCpus": 4,
+    "acRequired": true,
+    "monitorIntervalMs": 500,
+    "monitorMaxGapMs": 1000,
+    "totalWorkTimeoutMs": 300000,
+    "caseWallTimeoutMs": 90000,
+    "cleanupTimeoutMs": 30000,
+    "maxTotalArtifactBytes": 67108864,
+    "automaticRetry": false
+  },
+  "authorization": {
+    "authorized": false,
+    "physicalExecutionAuthorized": false,
+    "attemptsAuthorized": 0
+  },
+  "productionCalibrated": false,
+  "protectedInventorySha256": "b16a18017f82ce3d29f203dcadc18d254e29cc54c15f21b00d567800682a794c",
+  "protectedFilesCount": 224
+}
