@@ -1,0 +1,66 @@
+TAP version 13
+# Subtest: BATCH_SCHEDULE covers CELL_ORDER exactly in 4 resumable batches
+ok 1 - BATCH_SCHEDULE covers CELL_ORDER exactly in 4 resumable batches
+  ---
+  duration_ms: 1.0712
+  type: 'test'
+  ...
+# Subtest: campaign-worker handles UTF-8 BOM and keeps timer lag < 2 ms with 18 ms hybrid spin under 16 ms coarse timer
+ok 2 - campaign-worker handles UTF-8 BOM and keeps timer lag < 2 ms with 18 ms hybrid spin under 16 ms coarse timer
+  ---
+  duration_ms: 56.9117
+  type: 'test'
+  ...
+# Subtest: End-to-end 20-cell offline dry-run passes evaluation and keeps productionCalibrated=false
+ok 3 - End-to-end 20-cell offline dry-run passes evaluation and keeps productionCalibrated=false
+  ---
+  duration_ms: 4416.3811
+  type: 'test'
+  ...
+# Subtest: CLI make-plan, collect-cell, and freeze-fits work offline with BOM-free JSON
+ok 4 - CLI make-plan, collect-cell, and freeze-fits work offline with BOM-free JSON
+  ---
+  duration_ms: 161.6293
+  type: 'test'
+  ...
+# Subtest: 8/8 baseline-gated behavioral deliberate faults (C_F01–C_F08)
+ok 5 - 8/8 baseline-gated behavioral deliberate faults (C_F01–C_F08)
+  ---
+  duration_ms: 4308.229
+  type: 'test'
+  ...
+# Subtest: V6_CONTRACT_PARITY: packet, evaluator, and PS5.1 launcher match compiled OwnedHostTreeV6.cs and strict monitorSchema
+not ok 6 - V6_CONTRACT_PARITY: packet, evaluator, and PS5.1 launcher match compiled OwnedHostTreeV6.cs and strict monitorSchema
+  ---
+  duration_ms: 6.1637
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\pilots\\service-variability-campaign-r2\\campaign.test.mjs:315:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-campaign-r2/campaign.test.mjs:366:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 5
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9313.3558

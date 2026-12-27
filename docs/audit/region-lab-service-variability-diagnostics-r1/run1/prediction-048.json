@@ -1,0 +1,456 @@
+{
+  "format": "RL_SV_FULL_PREDICTION_RECORD_1",
+  "origin": "OFFLINE_RECONSTRUCTION_NOT_ORIGINAL_CAPTURE",
+  "cellId": "heldout/C/0.80/3",
+  "candidate": "M",
+  "seed": 314159,
+  "planHash": "7b84148c475020699eb5c26781c1495d7fe3db912633aa26b0c120092ce18d43",
+  "fitHash": "c04a6fe31c20231856a933483905f92fce4654bfb934653892b6a76fa1015ee1",
+  "captureHash": "d06b67fad361ebdce08be3c9ef7c6f8b4f0c0f7799f7b0ffa9cc646271513acd",
+  "measurementMs": 189000,
+  "scenario": {
+    "schemaVersion": 2,
+    "engineContract": "region-lab-event-v2-draft",
+    "regions": [
+      "us-east"
+    ],
+    "profiles": [
+      {
+        "id": "pilot_mean",
+        "version": 1,
+        "label": "Experimental occupied-service profile",
+        "origin": "custom",
+        "provenance": "RL-SV pilot fit c04a6fe31c20231856a933483905f92fce4654bfb934653892b6a76fa1015ee1",
+        "component": "app",
+        "properties": {
+          "serviceTime": {
+            "kind": "constant",
+            "valueMs": 20.151343600681844
+          },
+          "serviceSlotsPerReplica": 1,
+          "waitingCapacity": 100
+        }
+      },
+      {
+        "id": "pilot_stub",
+        "version": 1,
+        "label": "Positive-demand stub, not a real database",
+        "origin": "custom",
+        "provenance": "Separately fitted acknowledgement c04a6fe31c20231856a933483905f92fce4654bfb934653892b6a76fa1015ee1",
+        "component": "db",
+        "properties": {
+          "readServiceTime": {
+            "kind": "lognormal",
+            "meanMs": 5.043285921502259,
+            "coefficientOfVariation": 0.03821610610860086
+          },
+          "writeServiceTime": {
+            "kind": "lognormal",
+            "meanMs": 5.043285921502259,
+            "coefficientOfVariation": 0.03821610610860086
+          },
+          "serviceSlotsPerReplica": 1,
+          "waitingCapacity": 100
+        }
+      }
+    ],
+    "graph": {
+      "nodes": [
+        {
+          "id": "users",
+          "label": "Synthetic arrivals",
+          "type": "client",
+          "region": "us-east",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "app",
+          "label": "Occupied slot",
+          "type": "app",
+          "region": "us-east",
+          "x": 100,
+          "y": 0,
+          "profileId": "pilot_mean",
+          "profileVersion": 1,
+          "replicas": 1
+        },
+        {
+          "id": "stub",
+          "label": "Acknowledgement stub",
+          "type": "db",
+          "region": "us-east",
+          "x": 200,
+          "y": 0,
+          "profileId": "pilot_stub",
+          "profileVersion": 1,
+          "replicas": 1
+        }
+      ],
+      "edges": [
+        {
+          "id": "app_stub",
+          "from": "app",
+          "to": "stub",
+          "operationIds": [
+            "read"
+          ],
+          "mode": "sync",
+          "dispatch": "all",
+          "weight": 1
+        }
+      ]
+    },
+    "network": [
+      {
+        "from": "us-east",
+        "to": "us-east",
+        "oneWayDelay": {
+          "kind": "constant",
+          "valueMs": 0
+        },
+        "bandwidthMbps": 10000,
+        "provenance": "Zero-byte zero-delay synthetic model"
+      }
+    ],
+    "routing": [
+      {
+        "originRegion": "us-east",
+        "operationId": "read",
+        "policy": "explicit",
+        "primaryEntryNodeId": "app",
+        "fallbackEntryNodeIds": [],
+        "detectionMs": 0,
+        "switchMs": 0,
+        "failbackMs": 0,
+        "returnOnRecovery": true
+      }
+    ],
+    "workload": {
+      "baselineRps": 31.752798718297985,
+      "arrival": "poisson",
+      "durationSeconds": 189,
+      "warmupSeconds": 20,
+      "drainSeconds": 5,
+      "regionalShares": [
+        {
+          "region": "us-east",
+          "shareBps": 10000
+        }
+      ],
+      "operations": [
+        {
+          "id": "read",
+          "label": "Read",
+          "kind": "read",
+          "shareBps": 10000,
+          "requestBytes": 0,
+          "responseBytes": 0,
+          "deadlineMs": 2000,
+          "idempotent": true,
+          "retry": {
+            "maxAttempts": 1,
+            "baseBackoffMs": 1,
+            "maxBackoffMs": 1,
+            "jitterRatio": 0
+          }
+        }
+      ],
+      "schedule": [
+        {
+          "atSeconds": 0,
+          "multiplier": 1
+        },
+        {
+          "atSeconds": 189,
+          "multiplier": 1
+        }
+      ]
+    },
+    "outage": null,
+    "targets": {
+      "p95Ms": 2000,
+      "errorBudgetRatio": 0.01,
+      "perRegion": []
+    },
+    "runOptions": {
+      "mode": "baseline",
+      "seed": 314159,
+      "repetitions": 1
+    },
+    "extensions": {
+      "circuitBreakers": [],
+      "retryBudgets": [],
+      "autoscaleControllers": [],
+      "dnsFailover": null
+    }
+  },
+  "scenarioHash": "75c8d1903490e481ca366420efaf2ddfc06ac4059c0a98ea607e19ebf7bc4466",
+  "inputHash": "7903851db47cf4424f77a912e1add20385f9d938641b7fa36bd921277f9af7d2",
+  "binding": {
+    "head": "ba246e651c7b4adc1f2ebe364bd28dfeb5819f20",
+    "baselineHash": "aee8700807db15dd172c10ec3eeccd02932ec5fad88c7c581b42f90b8fd8af29",
+    "node": "v24.14.1",
+    "typescript": "5.9.3",
+    "zod": "4.6.7"
+  },
+  "measured": {
+    "offered": 6029,
+    "successes": 6029,
+    "failures": 0,
+    "unresolved": 0,
+    "throughputRps": 31.8994708994709,
+    "windowCompletionRps": 31.92063492063492,
+    "errorRate": 0,
+    "p50Ms": 54.71011558995451,
+    "p95Ms": 181.18170377478236,
+    "timerP99Ms": 1.1049362676567398,
+    "timerMaxMs": 10.629462862727465
+  },
+  "prediction": {
+    "version": "RL-SV-P1-R2-OFFLINE-1",
+    "candidate": "M",
+    "seed": 314159,
+    "planHash": "7b84148c475020699eb5c26781c1495d7fe3db912633aa26b0c120092ce18d43",
+    "fitHash": "c04a6fe31c20231856a933483905f92fce4654bfb934653892b6a76fa1015ee1",
+    "scenarioHash": "75c8d1903490e481ca366420efaf2ddfc06ac4059c0a98ea607e19ebf7bc4466",
+    "inputHash": "7903851db47cf4424f77a912e1add20385f9d938641b7fa36bd921277f9af7d2",
+    "binding": {
+      "head": "ba246e651c7b4adc1f2ebe364bd28dfeb5819f20",
+      "baselineHash": "aee8700807db15dd172c10ec3eeccd02932ec5fad88c7c581b42f90b8fd8af29",
+      "node": "v24.14.1",
+      "typescript": "5.9.3",
+      "zod": "4.6.7"
+    },
+    "sourceVerified": true,
+    "scope": "OFFLINE_PREDICTION_ONLY",
+    "physicalProvenanceVerified": false,
+    "acceptance": false,
+    "productionCalibrated": false,
+    "metrics": {
+      "offered": 5971,
+      "successes": 5971,
+      "failures": 0,
+      "unresolved": 0,
+      "throughputRps": 31.59259259259259,
+      "errorRate": 0,
+      "p50Ms": 55.01780927761865,
+      "p95Ms": 203.5578652064287
+    },
+    "raw": {
+      "regional": {
+        "phases": [
+          {
+            "atMs": 0,
+            "phase": "healthy"
+          }
+        ],
+        "reroutedRoots": 0,
+        "attemptRoutes": {
+          "us-east>read>app": 5971
+        },
+        "links": [
+          {
+            "pair": "us-east>us-east",
+            "transfers": 26388,
+            "bytes": 0,
+            "pending": 0,
+            "activeSerializations": 0
+          }
+        ],
+        "abortedCalls": 0,
+        "storedObservations": 17913
+      },
+      "engineVersion": "region-lab-regions-v2",
+      "stage": "uncalibrated-regional-v2",
+      "inputHash": "935069c2956a4baa642cef1f9a2f5e61d0ebe30a5352ffc458f4353b2a5dce48",
+      "warmupOfferedRequests": 626,
+      "summary": {
+        "offeredRequests": 5971,
+        "successfulRequests": 5971,
+        "failedRequests": 0,
+        "unresolvedRequests": 0,
+        "attempts": 5971,
+        "failures": {
+          "QUEUE_FULL": 0,
+          "RATE_LIMITED": 0,
+          "DEADLINE": 0,
+          "UNAVAILABLE": 0,
+          "POOL_QUEUE_FULL": 0,
+          "POOL_TIMEOUT": 0,
+          "CIRCUIT_OPEN": 0
+        },
+        "errorRateRatio": 0,
+        "latency": {
+          "count": 5971,
+          "meanMs": 74.38532498666544,
+          "p50Ms": 55.01780927761865,
+          "p95Ms": 203.5578652064287,
+          "p99Ms": null
+        },
+        "verdict": "pass"
+      },
+      "origins": {
+        "us-east": {
+          "offeredRequests": 5971,
+          "successfulRequests": 5971,
+          "failedRequests": 0,
+          "unresolvedRequests": 0,
+          "attempts": 5971,
+          "failures": {
+            "QUEUE_FULL": 0,
+            "RATE_LIMITED": 0,
+            "DEADLINE": 0,
+            "UNAVAILABLE": 0,
+            "POOL_QUEUE_FULL": 0,
+            "POOL_TIMEOUT": 0,
+            "CIRCUIT_OPEN": 0
+          },
+          "errorRateRatio": 0,
+          "latency": {
+            "count": 5971,
+            "meanMs": 74.38532498666544,
+            "p50Ms": 55.01780927761865,
+            "p95Ms": 203.5578652064287,
+            "p99Ms": null
+          },
+          "verdict": "pass"
+        }
+      },
+      "operations": {
+        "read": {
+          "offeredRequests": 5971,
+          "successfulRequests": 5971,
+          "failedRequests": 0,
+          "unresolvedRequests": 0,
+          "attempts": 5971,
+          "failures": {
+            "QUEUE_FULL": 0,
+            "RATE_LIMITED": 0,
+            "DEADLINE": 0,
+            "UNAVAILABLE": 0,
+            "POOL_QUEUE_FULL": 0,
+            "POOL_TIMEOUT": 0,
+            "CIRCUIT_OPEN": 0
+          },
+          "errorRateRatio": 0,
+          "latency": {
+            "count": 5971,
+            "meanMs": 74.38532498666544,
+            "p50Ms": 55.01780927761865,
+            "p95Ms": 203.5578652064287,
+            "p99Ms": null
+          },
+          "verdict": "pass"
+        }
+      },
+      "nodes": [
+        {
+          "id": "app",
+          "type": "app",
+          "offeredCalls": 5971,
+          "completedCalls": 5971,
+          "failedCalls": 0,
+          "rejectedCalls": 0,
+          "rateLimitedCalls": 0,
+          "cacheHits": 0,
+          "cacheMisses": 0,
+          "cacheBypasses": 0,
+          "utilizationRatio": 0.7959337704838152,
+          "peakBusySlots": 1,
+          "peakQueueDepth": 15,
+          "lateCompletions": 0,
+          "queue": null,
+          "replication": null
+        },
+        {
+          "id": "stub",
+          "type": "db",
+          "offeredCalls": 5971,
+          "completedCalls": 5971,
+          "failedCalls": 0,
+          "rejectedCalls": 0,
+          "rateLimitedCalls": 0,
+          "cacheHits": 0,
+          "cacheMisses": 0,
+          "cacheBypasses": 0,
+          "utilizationRatio": 0.159272338239047,
+          "peakBusySlots": 1,
+          "peakQueueDepth": 0,
+          "lateCompletions": 0,
+          "queue": null,
+          "replication": null
+        },
+        {
+          "id": "users",
+          "type": "client",
+          "offeredCalls": 0,
+          "completedCalls": 0,
+          "failedCalls": 0,
+          "rejectedCalls": 0,
+          "rateLimitedCalls": 0,
+          "cacheHits": 0,
+          "cacheMisses": 0,
+          "cacheBypasses": 0,
+          "utilizationRatio": null,
+          "peakBusySlots": 0,
+          "peakQueueDepth": 0,
+          "lateCompletions": 0,
+          "queue": null,
+          "replication": null
+        }
+      ],
+      "extensions": {
+        "connectionPools": [],
+        "circuitBreakers": [],
+        "retryBudgets": [],
+        "autoscaleControllers": [],
+        "dnsFailover": null
+      },
+      "diagnostics": {
+        "processedEvents": 52777,
+        "peakPendingEvents": 92,
+        "estimatedEvents": 217007,
+        "remainingCalls": 0,
+        "remainingBackgroundWork": 0,
+        "pendingEvents": 0
+      },
+      "warnings": [],
+      "limitations": [
+        "Directed network matrix is an explicit measured or assumed input; no geographic accuracy inferred",
+        "Application-deployment outages only; connection pools are not outage targets and no DB promotion, network partition is modeled",
+        "Connection pool extension models bounded lease acquisition, setup, reuse, timeout and idle eviction; no PgBouncer protocol or SQL transaction semantics",
+        "Circuit breaker extension models rolling-window failure tripping, open-state short-circuiting and bounded half-open probes; no adaptive concurrency or production calibration",
+        "Autoscaling models past-only READY busy-slot utilization, bounded startup/drain and cooldown; no CPU/RAM or Kubernetes HPA equivalence",
+        "Shared retry budget extension models token-gated extra attempts with deterministic jitter precedence and zero timer overhead; uncalibrated model estimates",
+        "Uncalibrated V2 model estimates; Stage 8 controlled fixture calibration does not extend to M3a connection pools, M3b circuit breakers, M3c retry budgets, or M3d autoscaling"
+      ]
+    }
+  },
+  "provenance": {
+    "origin": "OFFLINE_RECONSTRUCTION_NOT_ORIGINAL_CAPTURE",
+    "repositoryCheckpoint": "4892ec608d79f80f3f0fef5836905103616f0d34",
+    "campaignRunId": "campaign-r2-20261225T094536Z",
+    "campaignPacketSha256": "e1f8e00855f6adecd53b01d238b3fb881572691eb65490f16931378560c6f2d6",
+    "historicalReportSha256": "cb3395f6a390a07fdc184d826299659fb55e8062d8b5ad081095d6e9a34abbdc",
+    "historicalReportHash": "d7677df56e18e2796005ec6be6e5c23e9b64146a0d380fe8e5949b7aa0a0a87a",
+    "baselineHash": "afa4272feb6f79479c6869ebac8024c90d64e16b6d9e3e8182bd0a774ff2a64b",
+    "sourcePinsHash": "4f0cdb7ab31cb8f3ea7cf2db843ce6572e17d93c0c5f0d2ae1ddc24ed9663f54",
+    "methodHash": "183e57b270c171f00d00b2540ba4228febea8f47b65e2a1cab939c9988f63c59",
+    "nodeVersion": "v24.14.1",
+    "nodeSha256": "58e74bf02fc5bbacc41dcb8bef089961cd5bddd37830b87784e4fc624d145d1f",
+    "loadedDependencyHash": "4797ae5fede153cafdcb8acf94255e61d782ae25cb9d8c9bdd8fa1942a4aca45",
+    "bindingIdentity": {
+      "head": "ba246e651c7b4adc1f2ebe364bd28dfeb5819f20",
+      "baselineHash": "aee8700807db15dd172c10ec3eeccd02932ec5fad88c7c581b42f90b8fd8af29",
+      "node": "v24.14.1",
+      "typescript": "5.9.3",
+      "zod": "4.6.7"
+    },
+    "physicalExecutionPerformed": false
+  },
+  "acceptance": false,
+  "physicalExecuted": false,
+  "productionCalibrated": false,
+  "recordHash": "78f7688b86c37558f8e384af9615fbf0da2c86628cf8dc8bbb5439fd7939fcef"
+}
