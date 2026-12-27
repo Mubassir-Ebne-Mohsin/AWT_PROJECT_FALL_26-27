@@ -1,0 +1,81 @@
+{
+  "format": "RL_SV_FOLLOWUP_EXEC_VERIFICATION_R2",
+  "packetId": "rl-sv-followup-offline-exec-r2",
+  "supersedesPacketId": "rl-sv-followup-offline-exec-r1",
+  "studyId": "screen-r1",
+  "boundStudyDirRel": "docs/audit/region-lab-calibration-followup-exec-r1/runs/screen-r1",
+  "verifiedAt": "2026-12-25T14:15:30.245Z",
+  "designSha256": "d6b1da79d4701c5bd333c842901c051d162605f1ed728b429783bee716e8a1c8",
+  "rulesSha256": "475226cd4881c90c97ff921abd71318a04dc5f9d9f173744768bd8418784e005",
+  "preservationSha256": "1707b0ecf2f6928404776e16f6c3f792318c8c5ce716cebb6afe36d9efeddb75",
+  "packetSha256": "2b195f2ebca1c02fff76485f88c8626120dd49877c04fa7f93a0910c714eebc4",
+  "pinnedFilesVerified": 17,
+  "receiptSha256": "8542fb13539cc5d99dcbef4647b0385cd957c73749c77a3a820e896640e1c187",
+  "receiptActive": false,
+  "attemptsAuthorized": 0,
+  "runsDirExists": false,
+  "bindingVerifyCachingAdded": false,
+  "protectedFilesVerified": 599,
+  "externalVerified": 1,
+  "pass3FollowupSourcesUnchanged": {
+    "contract.mjs": "7c1d17710bba914f02071837123ba72be50bb6df592e88838cde926fc8fa863f",
+    "builder.mjs": "9769abda0c148aa933f8e3999050a7cd7ff3e09383835d81bf527abddff531d7",
+    "planner.mjs": "de3ac00e5c60fd6d96aa6ed5ec15823b5569ae17d83d01c05cbeaab8486a328c",
+    "analysis.mjs": "a559fae1a1b0da594364d50b7d05016352116b711ffa8456d1fe0a1bbfd800c7",
+    "budget.mjs": "84fde14cd6218db1cd3f9b26c3837efd6bbb6df84a0627ea21d62497a9f053a1",
+    "followup.test.mjs": "49bbc109fcbcd1983d1f9a88142108aa0d5bf3bac9d8d222a5452c4adcad0235"
+  },
+  "execSourceSha256": {
+    "fs-store.mjs": "a3f5e7507d0be893880a4876ce3ea64ee39c0dbe720bbe041b4fb24d6d786bfa",
+    "receipt-gate.mjs": "319600af90025e699754edb1a0b4368d183f25fe53cf38fa6987bb34532eecb1",
+    "exec-controller.mjs": "30032e4d643d4ba7fb4d86c4b5f342b112729fa24f7dbe644050607707ec1fde",
+    "offline-executor.mjs": "a2e23ec22ab44954478e199af93ba4a56b237cb41b225550d935e9bb44c3fd8f",
+    "exec.test.mjs": "56e691de6525c851073ff95d3ad745b9866534925b0b49626af6eb1685c5396a"
+  },
+  "auditSha256": {
+    "run-offline-screen.mjs": "1eb0db5f7bc7b1113be0f3041a0afc139f09838bdcd0678b71446af436adcf67",
+    "build-packet.mjs": "a107ba7c79847bc13ba035cbc2609a6053cecfa9e53ed001c191ab0f1acf09ae",
+    "mutation-check.mjs": "5de48712329e3be3f65deccf6b2795c8d13e9d6a9c10e32b29a4c5fd6c415e18",
+    "packet-r1.json": "1071834f33452a81b0fab72727162703f1c2e15a8776ca45af383e642a5dfaac",
+    "approval-r1.json": "b16d667e70187ba1977b306d2133de61d999b35869ddbe467022193d11a08beb",
+    "review-run1.tap": "9754320574047369c71b803252de2b2ac9c9c3132762e942220f0a9727f47db4",
+    "review-run2.tap": "ac43c20278f43a2a1d9e3d08d243d13fb313e3f71e23903f8d612a705b08ffa6",
+    "review-r1.tap": "1b95188e5b733223f60dbb50b5380fe820993a46fbccc91bedcc1a9971bfa6fa",
+    "mutations-r1.json": "25be350cfe9bfc4cd9d9da4e60b469ac41240bb31f380e753c8db75d9b0eb5b1",
+    "verification-r1.json": "f12590d3be5fceb5bb9ff3bee026f9af0e7e3d3ace5233c2a4256e05e4a6c0e6",
+    "review-r2-run1.tap": "d8305bb152fd694e4292a5502e4791b4a65e1adb26cabb8dc6c1edde37e55dc5",
+    "review.tap": "e417a7fa8693226dab6ea9dac44d2da3f5e973697f550e8d475197e648d12c42",
+    "mutations.json": "ee2bcaee61831a09a839c4f3879116a1db2020574520bf12b63a80168138f7a6"
+  },
+  "tests": {
+    "execSuite": {
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "file": "docs/audit/region-lab-calibration-followup-exec-r1/review.tap"
+    },
+    "pass3FollowupSuite": {
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "reVerified": true
+    }
+  },
+  "mutations": {
+    "baselinePassed": true,
+    "run": 14,
+    "detected": 14,
+    "file": "docs/audit/region-lab-calibration-followup-exec-r1/mutations.json"
+  },
+  "junctionTestNote": "Real fs.symlinkSync junction returned EPERM inside Windows sandbox (review-r2-run1.tap); redirected-parent rejection verified via injected fsOps spy covering both realpathSync.native mismatch and isSymbolicLink()===true while real assertAncestorChainSafe runs on node:fs in Tests 1-8.",
+  "newPredictionsExecuted": 0,
+  "empiricalAnalysesExecuted": 0,
+  "physicalExecuted": false,
+  "nativeCompiled": false,
+  "nativeLoaded": false,
+  "authorized": false,
+  "numericalAccepted": false,
+  "releaseAccepted": false,
+  "productionCalibrated": false,
+  "historicalKnownLimitation": "calibration/region-lab/pilots/service-variability-campaign-r2/campaign.test.mjs:366 inactive-receipt assertion untouched and expected to fail after completed authorized campaign"
+}

@@ -1,0 +1,40 @@
+﻿TAP version 13
+# Subtest: 1. fs-store: atomic writes, exact byte accounting, immutability, tamper detection, lockfile, caps
+ok 1 - 1. fs-store: atomic writes, exact byte accounting, immutability, tamper detection, lockfile, caps
+  ---
+  duration_ms: 63.0278
+  type: 'test'
+  ...
+# Subtest: 2. fs-store: checkpoint immutability & traversal rejection
+ok 2 - 2. fs-store: checkpoint immutability & traversal rejection
+  ---
+  duration_ms: 11.1645
+  type: 'test'
+  ...
+# Subtest: 3. receipt-gate: packet pin PASS, inactive receipt fails closed, atomic single-slot attempt
+ok 3 - 3. receipt-gate: packet pin PASS, inactive receipt fails closed, atomic single-slot attempt
+  ---
+  duration_ms: 25.3341
+  type: 'test'
+  ...
+# Subtest: 4. CLI & old-space enforcement: fails closed before creating study dir or consuming attempt
+ok 4 - 4. CLI & old-space enforcement: fails closed before creating study dir or consuming attempt
+  ---
+  duration_ms: 544.7348
+  type: 'test'
+  ...
+# Subtest: 5. offline-executor end-to-end (real fs-store, real frozen fits, real V2 binding, fake fast engine): slot 1 stop/reserve + slot 2 resume/skip
+ok 5 - 5. offline-executor end-to-end (real fs-store, real frozen fits, real V2 binding, fake fast engine): slot 1 stop/reserve + slot 2 resume/skip
+  ---
+  duration_ms: 11485.6584
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12425.7104

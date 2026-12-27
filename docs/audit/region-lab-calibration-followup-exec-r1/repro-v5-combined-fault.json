@@ -1,0 +1,14 @@
+{
+  "format": "RL_SV_FOLLOWUP_REPRO_V5_COMBINED_FAULT",
+  "reproducedAt": "2026-12-26T06:32:20.429Z",
+  "baselinePacketId": "rl-sv-followup-offline-exec-r5",
+  "baselinePacketSha256": "036ac40e0291ced8079115a2f616596149cc27e373d38acd1321a5e0eea20294",
+  "faultInjected": "supervisor-ack +5001ms AND failFailureMarkerForTestOnly=IO_ERROR",
+  "reproduced": true,
+  "slot1Error": "SUPERVISOR_ACK_ALLOWANCE_EXCEEDED",
+  "ackRemained": true,
+  "failedMarkerExists": false,
+  "slot2Accepted": true,
+  "slot2Error": null,
+  "slot2SkippedAlreadyProcessed": 1
+}

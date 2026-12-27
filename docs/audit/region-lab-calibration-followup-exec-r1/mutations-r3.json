@@ -1,0 +1,116 @@
+﻿{
+  "format": "RL_SV_FOLLOWUP_EXEC_MUTATION_CHECK_R1",
+  "baselinePassed": true,
+  "mutationsRun": 18,
+  "mutationsDetected": 18,
+  "results": [
+    {
+      "id": "EM_01_FS_IMMUTABLE_RECORD_GUARD",
+      "file": "fs-store.mjs",
+      "detected": true,
+      "expectedHint": "RECORD_ALREADY_PERSISTED"
+    },
+    {
+      "id": "EM_02_FS_MAX_RECORD_BYTES_GUARD",
+      "file": "fs-store.mjs",
+      "detected": true,
+      "expectedHint": "RECORD_BYTES_EXCEEDED"
+    },
+    {
+      "id": "EM_03_FS_CUMULATIVE_CAP_GUARD",
+      "file": "fs-store.mjs",
+      "detected": true,
+      "expectedHint": "ARTIFACT_BUDGET_EXHAUSTED"
+    },
+    {
+      "id": "EM_04_FS_TAMPER_HASH_GUARD",
+      "file": "fs-store.mjs",
+      "detected": true,
+      "expectedHint": "getPersistedArtifact"
+    },
+    {
+      "id": "EM_05_FS_LOCK_EXCLUSION_GUARD",
+      "file": "fs-store.mjs",
+      "detected": true,
+      "expectedHint": "CONCURRENT_INVOCATION_LOCKED"
+    },
+    {
+      "id": "EM_06_RECEIPT_ACTIVE_GUARD",
+      "file": "receipt-gate.mjs",
+      "detected": true,
+      "expectedHint": "RECEIPT_NOT_AUTHORIZED"
+    },
+    {
+      "id": "EM_07_RECEIPT_PACKET_PIN_GUARD",
+      "file": "receipt-gate.mjs",
+      "detected": true,
+      "expectedHint": "RECEIPT_PACKET_MISMATCH"
+    },
+    {
+      "id": "EM_08_ATTEMPT_WX_GUARD",
+      "file": "receipt-gate.mjs",
+      "detected": true,
+      "expectedHint": "SLOT_ATTEMPT_ALREADY_CONSUMED"
+    },
+    {
+      "id": "EM_09_OLD_SPACE_256_GUARD",
+      "file": "offline-executor.mjs",
+      "detected": true,
+      "expectedHint": "NODE_OLD_SPACE_NOT_256"
+    },
+    {
+      "id": "EM_10_EXECUTOR_SKIP_PROCESSED_GUARD",
+      "file": "offline-executor.mjs",
+      "detected": true,
+      "expectedHint": "RETRY_NOT_ALLOWED"
+    },
+    {
+      "id": "EM_11_STUDY_DIR_RELOCATION_GUARD",
+      "file": "offline-executor.mjs",
+      "detected": true,
+      "expectedHint": "STUDY_DIR_RELOCATION_FORBIDDEN"
+    },
+    {
+      "id": "EM_12_CONSTRUCTION_ERROR_RETENTION_GUARD",
+      "file": "offline-executor.mjs",
+      "detected": true,
+      "expectedHint": "PROFILE_VALIDATION_FAILED"
+    },
+    {
+      "id": "EM_13_POST_FINALIZATION_WALL_GUARD",
+      "file": "exec-controller.mjs",
+      "detected": true,
+      "expectedHint": "INVOCATION_WALL_BUDGET_EXCEEDED"
+    },
+    {
+      "id": "EM_14_ANCESTOR_JUNCTION_GUARD",
+      "file": "fs-store.mjs",
+      "detected": true,
+      "expectedHint": "REPARSE_OR_SYMLINK_FORBIDDEN"
+    },
+    {
+      "id": "EM_15_PRE_PERSISTENCE_TIMING_REUSED",
+      "file": "exec-controller.mjs",
+      "detected": true,
+      "expectedHint": "priorElapsedMs"
+    },
+    {
+      "id": "EM_16_FINALIZATION_EVIDENCE_BYPASSED",
+      "file": "offline-executor.mjs",
+      "detected": true,
+      "expectedHint": "CONTINUATION_REQUIRES_SEALED_FINALIZATION"
+    },
+    {
+      "id": "EM_17_FAILED_FINALIZATION_ACCEPTED",
+      "file": "offline-executor.mjs",
+      "detected": true,
+      "expectedHint": "PRIOR_SLOT_FINALIZATION_FAILED"
+    },
+    {
+      "id": "EM_18_SEALED_BINDING_GUARD",
+      "file": "exec-controller.mjs",
+      "detected": true,
+      "expectedHint": "CONTINUATION_BINDING_MISMATCH"
+    }
+  ]
+}

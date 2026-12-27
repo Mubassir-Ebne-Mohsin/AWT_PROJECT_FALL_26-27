@@ -1,0 +1,69 @@
+{
+  "format": "RL_SV_FOLLOWUP_EXEC_VERIFICATION_R1",
+  "verifiedAt": "2026-12-25T14:01:07.868Z",
+  "designSha256": "d6b1da79d4701c5bd333c842901c051d162605f1ed728b429783bee716e8a1c8",
+  "rulesSha256": "475226cd4881c90c97ff921abd71318a04dc5f9d9f173744768bd8418784e005",
+  "preservationSha256": "1707b0ecf2f6928404776e16f6c3f792318c8c5ce716cebb6afe36d9efeddb75",
+  "packetSha256": "1071834f33452a81b0fab72727162703f1c2e15a8776ca45af383e642a5dfaac",
+  "pinnedFilesVerified": 17,
+  "receiptSha256": "b16d667e70187ba1977b306d2133de61d999b35869ddbe467022193d11a08beb",
+  "receiptActive": false,
+  "attemptsAuthorized": 0,
+  "runsDirExists": false,
+  "protectedFilesVerified": 599,
+  "externalVerified": 1,
+  "pass3FollowupSourcesUnchanged": {
+    "contract.mjs": "7c1d17710bba914f02071837123ba72be50bb6df592e88838cde926fc8fa863f",
+    "builder.mjs": "9769abda0c148aa933f8e3999050a7cd7ff3e09383835d81bf527abddff531d7",
+    "planner.mjs": "de3ac00e5c60fd6d96aa6ed5ec15823b5569ae17d83d01c05cbeaab8486a328c",
+    "analysis.mjs": "a559fae1a1b0da594364d50b7d05016352116b711ffa8456d1fe0a1bbfd800c7",
+    "budget.mjs": "84fde14cd6218db1cd3f9b26c3837efd6bbb6df84a0627ea21d62497a9f053a1",
+    "followup.test.mjs": "49bbc109fcbcd1983d1f9a88142108aa0d5bf3bac9d8d222a5452c4adcad0235"
+  },
+  "execSourceSha256": {
+    "fs-store.mjs": "15e4c0b5de2760dc3cb549ad0854ef9277d06ba301f3023c91b7cd26113d8098",
+    "receipt-gate.mjs": "1e0715a424f6fb198ff5ee53e009d414385c9b847cbfd132b0dc57c555cfd579",
+    "exec-controller.mjs": "453c8d58572eb28597cb2ea98791a1c5f0e5267c86c4d61c4af5769668943b09",
+    "offline-executor.mjs": "4f31633efafe7493b84fac577d19e09998e351293a57566fbb5f808b0a4bedef",
+    "exec.test.mjs": "144e57b4650a724a2fa20f6e8a70d5124a49e980ef284ec96bd0e7832d2d7b08"
+  },
+  "auditSha256": {
+    "run-offline-screen.mjs": "5ea82ffb4390844ff454530b30886e94f4917ae38d53b894112f474608e79429",
+    "build-packet.mjs": "f7cf2ab12bbbe807b8429aaa6939ce86a8ed6b97ec1dc1a293f55a2d03838169",
+    "mutation-check.mjs": "d631a94e4279178996822ce463184440e6949620a22aa2029d96ae4a517800b8",
+    "review-run1.tap": "9754320574047369c71b803252de2b2ac9c9c3132762e942220f0a9727f47db4",
+    "review-run2.tap": "ac43c20278f43a2a1d9e3d08d243d13fb313e3f71e23903f8d612a705b08ffa6",
+    "review.tap": "1b95188e5b733223f60dbb50b5380fe820993a46fbccc91bedcc1a9971bfa6fa",
+    "mutations.json": "25be350cfe9bfc4cd9d9da4e60b469ac41240bb31f380e753c8db75d9b0eb5b1"
+  },
+  "tests": {
+    "execSuite": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "file": "docs/audit/region-lab-calibration-followup-exec-r1/review.tap"
+    },
+    "pass3FollowupSuite": {
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "reVerified": true
+    }
+  },
+  "mutations": {
+    "baselinePassed": true,
+    "run": 10,
+    "detected": 10,
+    "file": "docs/audit/region-lab-calibration-followup-exec-r1/mutations.json"
+  },
+  "newPredictionsExecuted": 0,
+  "empiricalAnalysesExecuted": 0,
+  "physicalExecuted": false,
+  "nativeCompiled": false,
+  "nativeLoaded": false,
+  "authorized": false,
+  "numericalAccepted": false,
+  "releaseAccepted": false,
+  "productionCalibrated": false,
+  "historicalKnownLimitation": "calibration/region-lab/pilots/service-variability-campaign-r2/campaign.test.mjs:366 inactive-receipt assertion untouched and expected to fail after completed authorized campaign"
+}

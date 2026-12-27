@@ -1,0 +1,64 @@
+﻿TAP version 13
+# Subtest: 1. fs-store: atomic writes, exact byte accounting, immutability, tamper detection, lockfile, caps
+ok 1 - 1. fs-store: atomic writes, exact byte accounting, immutability, tamper detection, lockfile, caps
+  ---
+  duration_ms: 136.6607
+  type: 'test'
+  ...
+# Subtest: 2. fs-store: checkpoint immutability & traversal rejection
+ok 2 - 2. fs-store: checkpoint immutability & traversal rejection
+  ---
+  duration_ms: 46.5917
+  type: 'test'
+  ...
+# Subtest: 3. receipt-gate: packet pin PASS, inactive receipt fails closed, atomic single-slot attempt
+ok 3 - 3. receipt-gate: packet pin PASS, inactive receipt fails closed, atomic single-slot attempt
+  ---
+  duration_ms: 26.3579
+  type: 'test'
+  ...
+# Subtest: 4. CLI & old-space enforcement: fails closed before creating study dir or consuming attempt
+ok 4 - 4. CLI & old-space enforcement: fails closed before creating study dir or consuming attempt
+  ---
+  duration_ms: 682.3635
+  type: 'test'
+  ...
+# Subtest: 5. offline-executor end-to-end (real fs-store, real frozen fits, real V2 binding, fake fast engine): slot 1 stop/reserve + slot 2 resume/skip
+ok 5 - 5. offline-executor end-to-end (real fs-store, real frozen fits, real V2 binding, fake fast engine): slot 1 stop/reserve + slot 2 resume/skip
+  ---
+  duration_ms: 10677.6189
+  type: 'test'
+  ...
+# Subtest: 6. Gap 1: studyDir relocation & studyId binding rejected across CLI, executor, and receipt gate
+ok 6 - 6. Gap 1: studyDir relocation & studyId binding rejected across CLI, executor, and receipt gate
+  ---
+  duration_ms: 591.9872
+  type: 'test'
+  ...
+# Subtest: 7. Gap 2: admitted construction/profile/adaptation failure retained durably without retry
+ok 7 - 7. Gap 2: admitted construction/profile/adaptation failure retained durably without retry
+  ---
+  duration_ms: 4416.2468
+  type: 'test'
+  ...
+# Subtest: 8. Gap 3: slow checkpoint and summary persistence included in elapsed-time wall limits
+ok 8 - 8. Gap 3: slow checkpoint and summary persistence included in elapsed-time wall limits
+  ---
+  duration_ms: 4516.4263
+  type: 'test'
+  ...
+# Subtest: 9. Gap 4: redirected ancestor junction/symlink rejected before directory creation (fsOps spy)
+ok 9 - 9. Gap 4: redirected ancestor junction/symlink rejected before directory creation (fsOps spy)
+  ---
+  duration_ms: 10.42
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 21432.7528

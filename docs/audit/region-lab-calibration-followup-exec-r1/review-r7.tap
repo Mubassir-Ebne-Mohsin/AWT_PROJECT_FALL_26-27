@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: 1. fs-store: atomic writes, exact byte accounting, immutability, tamper detection, lockfile, caps
+ok 1 - 1. fs-store: atomic writes, exact byte accounting, immutability, tamper detection, lockfile, caps
+  ---
+  duration_ms: 153.1502
+  type: 'test'
+  ...
+# Subtest: 2. fs-store: provisional checkpoint & sealed finalization immutability + traversal rejection
+ok 2 - 2. fs-store: provisional checkpoint & sealed finalization immutability + traversal rejection
+  ---
+  duration_ms: 58.7766
+  type: 'test'
+  ...
+# Subtest: 3. receipt-gate: packet pin PASS (21 pins), inactive receipt & continuation templates fail closed, atomic single-slot attempt
+ok 3 - 3. receipt-gate: packet pin PASS (21 pins), inactive receipt & continuation templates fail closed, atomic single-slot attempt
+  ---
+  duration_ms: 30.0017
+  type: 'test'
+  ...
+# Subtest: 4. CLI & old-space enforcement: fails closed before creating study dir or consuming attempt
+ok 4 - 4. CLI & old-space enforcement: fails closed before creating study dir or consuming attempt
+  ---
+  duration_ms: 853.822
+  type: 'test'
+  ...
+# Subtest: 5. offline-executor end-to-end with verified proposal & owner-approved continuation receipt: slot 1 reserve stop + slot 2 resume/skip
+ok 5 - 5. offline-executor end-to-end with verified proposal & owner-approved continuation receipt: slot 1 reserve stop + slot 2 resume/skip
+  ---
+  duration_ms: 12217.2
+  type: 'test'
+  ...
+# Subtest: 6. Gap 1: studyDir relocation & studyId binding rejected across CLI, executor, and receipt gate
+ok 6 - 6. Gap 1: studyDir relocation & studyId binding rejected across CLI, executor, and receipt gate
+  ---
+  duration_ms: 508.7067
+  type: 'test'
+  ...
+# Subtest: 7. Gap 2: admitted construction/profile/adaptation failure retained durably without retry
+ok 7 - 7. Gap 2: admitted construction/profile/adaptation failure retained durably without retry
+  ---
+  duration_ms: 5237.3138
+  type: 'test'
+  ...
+# Subtest: 8. Gap 3: slow checkpoint and summary persistence included in elapsed-time wall limits
+ok 8 - 8. Gap 3: slow checkpoint and summary persistence included in elapsed-time wall limits
+  ---
+  duration_ms: 5003.91
+  type: 'test'
+  ...
+# Subtest: 9. Gap 4: redirected ancestor junction/symlink rejected before directory creation (fsOps spy)
+ok 9 - 9. Gap 4: redirected ancestor junction/symlink rejected before directory creation (fsOps spy)
+  ---
+  duration_ms: 14.8133
+  type: 'test'
+  ...
+# Subtest: 10. Conservative cumulative timing across Slots 1 -> 2 -> 3 via verified proposals & owner-approved receipts
+ok 10 - 10. Conservative cumulative timing across Slots 1 -> 2 -> 3 via verified proposals & owner-approved receipts
+  ---
+  duration_ms: 8389.027
+  type: 'test'
+  ...
+# Subtest: 11. Exact v5 combined faults: supervisor-ack +5001ms & worker commit-request +5001ms with IO_ERROR/BYTE_CAP ALL reject proposal & Slot 2
+ok 11 - 11. Exact v5 combined faults: supervisor-ack +5001ms & worker commit-request +5001ms with IO_ERROR/BYTE_CAP ALL reject proposal & Slot 2
+  ---
+  duration_ms: 12041.1722
+  type: 'test'
+  ...
+# Subtest: 12. Interruptions at every worker transition & tampered/mismatched/replayed/non-supervisor evidence ALL rejected
+ok 12 - 12. Interruptions at every worker transition & tampered/mismatched/replayed/non-supervisor evidence ALL rejected
+  ---
+  duration_ms: 22383.5154
+  type: 'test'
+  ...
+# Subtest: 13. Finalization & process-transcript byte cap: all terminal writes obey cumulative byte cap
+ok 13 - 13. Finalization & process-transcript byte cap: all terminal writes obey cumulative byte cap
+  ---
+  duration_ms: 90.6393
+  type: 'test'
+  ...
+# Subtest: 14. Owner-approved continuation receipt gates: missing, inactive, tampered, wrong bindings & audit-dir injection ALL reject before attempt consumption
+ok 14 - 14. Owner-approved continuation receipt gates: missing, inactive, tampered, wrong bindings & audit-dir injection ALL reject before attempt consumption
+  ---
+  duration_ms: 17116.6025
+  type: 'test'
+  ...
+# Subtest: 15. Completed-process evidence verifier: nonzero exit, signal, stderr, bad/conflicting stdout, post-ack overrun & missing transcript ALL rejected
+ok 15 - 15. Completed-process evidence verifier: nonzero exit, signal, stderr, bad/conflicting stdout, post-ack overrun & missing transcript ALL rejected
+  ---
+  duration_ms: 20474.2082
+  type: 'test'
+  ...
+# Subtest: 16. Final Slot 3 completion: 3-of-912 partial run is INCOMPLETE_STUDY; failed Slot 3 rejected
+ok 16 - 16. Final Slot 3 completion: 3-of-912 partial run is INCOMPLETE_STUDY; failed Slot 3 rejected
+  ---
+  duration_ms: 15600.5983
+  type: 'test'
+  ...
+# Subtest: 17. Live review rejects synthetic evidence; exact 912-of-912 complete fixture yields INACTIVE COMPLETE proposal
+ok 17 - 17. Live review rejects synthetic evidence; exact 912-of-912 complete fixture yields INACTIVE COMPLETE proposal
+  ---
+  duration_ms: 6096.0864
+  type: 'test'
+  ...
+# Subtest: 18. 912-role reconciliation rejects partial (911/912), missing-on-disk, duplicate, unexpected & aborted records
+ok 18 - 18. 912-role reconciliation rejects partial (911/912), missing-on-disk, duplicate, unexpected & aborted records
+  ---
+  duration_ms: 13662.4975
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 140375.9008
