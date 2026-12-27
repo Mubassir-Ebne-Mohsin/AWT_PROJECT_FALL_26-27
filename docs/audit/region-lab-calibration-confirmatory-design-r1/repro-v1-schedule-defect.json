@@ -1,0 +1,149 @@
+{
+  "format": "RL_SV_CONFIRMATORY_V1_SCHEDULE_DEFECT_REPRO_R1",
+  "reproducedAt": "2026-12-26T13:05:23.224Z",
+  "v1DesignSha256": "3239772757959c7e1b56165cb63228ec28fe4bca4b00b591af65e57ad30c6ac5",
+  "v1VerifierSha256": "3d644f7726fee515ab1cbc59caaa59fa500dc36dbd5d0dedfbad73f46fea3034",
+  "unmodifiedV1Counts": {
+    "fam": {
+      "early": {
+        "C": 3,
+        "V": 3
+      },
+      "middle": {
+        "C": 3,
+        "V": 3
+      },
+      "late": {
+        "C": 3,
+        "V": 3
+      }
+    },
+    "load": {
+      "early": {
+        "0.20": 2,
+        "0.50": 1,
+        "0.80": 3
+      },
+      "middle": {
+        "0.20": 3,
+        "0.50": 3,
+        "0.80": 0
+      },
+      "late": {
+        "0.20": 1,
+        "0.50": 2,
+        "0.80": 3
+      }
+    },
+    "pair": {
+      "early": {
+        "C/0.20": 1,
+        "V/0.80": 1,
+        "V/0.50": 1,
+        "C/0.80": 2,
+        "V/0.20": 1
+      },
+      "middle": {
+        "C/0.50": 2,
+        "V/0.20": 2,
+        "C/0.20": 1,
+        "V/0.50": 1
+      },
+      "late": {
+        "C/0.80": 1,
+        "V/0.50": 1,
+        "V/0.80": 2,
+        "C/0.20": 1,
+        "C/0.50": 1
+      }
+    }
+  },
+  "unmodifiedMiddle080Count": 0,
+  "mutatedHeldout1SwapPos0And5": [
+    "heldout/V/0.50/1",
+    "heldout/V/0.80/1",
+    "heldout/C/0.50/1",
+    "heldout/V/0.20/1",
+    "heldout/C/0.80/1",
+    "heldout/C/0.20/1"
+  ],
+  "swappedV1Counts": {
+    "fam": {
+      "early": {
+        "C": 2,
+        "V": 4
+      },
+      "middle": {
+        "C": 3,
+        "V": 3
+      },
+      "late": {
+        "C": 4,
+        "V": 2
+      }
+    },
+    "load": {
+      "early": {
+        "0.20": 1,
+        "0.50": 2,
+        "0.80": 3
+      },
+      "middle": {
+        "0.20": 3,
+        "0.50": 3,
+        "0.80": 0
+      },
+      "late": {
+        "0.20": 2,
+        "0.50": 1,
+        "0.80": 3
+      }
+    },
+    "pair": {
+      "early": {
+        "V/0.50": 2,
+        "V/0.80": 1,
+        "C/0.80": 2,
+        "V/0.20": 1
+      },
+      "middle": {
+        "C/0.50": 2,
+        "V/0.20": 2,
+        "C/0.20": 1,
+        "V/0.50": 1
+      },
+      "late": {
+        "C/0.80": 1,
+        "C/0.20": 2,
+        "V/0.80": 2,
+        "C/0.50": 1
+      }
+    }
+  },
+  "v1VerifierExitCodeOnSwappedDesign": 0,
+  "v1VerifierChecksPassedOnSwappedDesign": 20,
+  "v1VerifierChecks": [
+    "DESIGN_ONLY_FORMAT",
+    "ALL_AUTHORIZATIONS_FALSE_OR_ZERO",
+    "ALL_27_RULES_EXACT",
+    "PRIMARY_GATE_STRICT_AND_SEPARATE",
+    "SEED_COUNTS",
+    "SEED_DERIVATION_AND_UINT32",
+    "SEED_UNIQUE_AND_DISJOINT_FROM_PRIOR",
+    "PHYSICAL_COUNTS_AND_V6_CEILING",
+    "FIT_BATCH_EXACT_SET",
+    "FIT_BATCH_INTERLEAVED",
+    "HELDOUT_BATCH_EXACT_SET",
+    "HELDOUT_BATCH_BALANCED_INTERLEAVED",
+    "HELDOUT_POSITION_FAMILY_BALANCE",
+    "HELDOUT_NEVER_ENTERS_FIT",
+    "FIT_ABLATION_NON_OVERRIDING",
+    "SEED_PANEL_NON_OVERRIDING",
+    "DRIFT_PROBES_DEFERRED_NOT_RULED_OUT",
+    "RESOURCE_AND_64MIB_BOUNDS_UNCHANGED",
+    "WORK_TIME_ARITHMETIC",
+    "EVIDENCE_BASIS_HASHES_MATCH"
+  ],
+  "v1VerifierStderr": null,
+  "defectConfirmed": true
+}

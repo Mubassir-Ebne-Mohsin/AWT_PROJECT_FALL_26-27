@@ -1,0 +1,124 @@
+{
+  "format": "RL_SV_CONFIRMATORY_DESIGN_MUTATIONS_R1",
+  "revision": "R1-VERIFIER-HARDENING-V3",
+  "runAt": "2026-12-26T13:18:38.675Z",
+  "baselinePassed": true,
+  "baselineInvalidDesignCases": 45,
+  "mutationsTotal": 14,
+  "mutationsDetectedBehavioral": 14,
+  "allDetectedBehavioral": true,
+  "results": [
+    {
+      "id": "CM_01_RELAX_AGGREGATE_FAMILY_TO_GE2",
+      "syntaxOk": true,
+      "moduleLoaded": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "INVALID_DESIGN_WRONG_OR_MISSING_REJECTION:sched_01_v1_pos0_pos5_swap_2C4V:expected=HELDOUT_AGGREGATE_WINDOW_FAMILY_IMBALANCE:actual=HELDOUT_WITHIN_BATCH_WINDOW_FAMILY_IMBALANCE:hel"
+    },
+    {
+      "id": "CM_02_BYPASS_WITHIN_BATCH_WINDOW_FAMILY",
+      "syntaxOk": true,
+      "moduleLoaded": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "INVALID_DESIGN_WRONG_OR_MISSING_REJECTION:sched_06_within_batch_imbalance_with_valid_aggregates:expected=HELDOUT_WITHIN_BATCH_WINDOW_FAMILY_IMBALANCE:actual=null"
+    },
+    {
+      "id": "CM_03_BYPASS_AGGREGATE_LOAD_BALANCE",
+      "syntaxOk": true,
+      "moduleLoaded": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "INVALID_DESIGN_WRONG_OR_MISSING_REJECTION:sched_02_original_v1_zero_middle_080:expected=HELDOUT_AGGREGATE_WINDOW_LOAD_IMBALANCE:actual=HELDOUT_WINDOW_FAMILY_LOAD_PAIR_COVERAGE:earl"
+    },
+    {
+      "id": "CM_04_BYPASS_FAMILY_LOAD_PAIR_COVERAGE",
+      "syntaxOk": true,
+      "moduleLoaded": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "INVALID_DESIGN_WRONG_OR_MISSING_REJECTION:sched_05_duplicate_pair_with_valid_family_and_load:expected=HELDOUT_WINDOW_FAMILY_LOAD_PAIR_COVERAGE:actual=null"
+    },
+    {
+      "id": "CM_05_BYPASS_REPLICATE_MATCH",
+      "syntaxOk": true,
+      "moduleLoaded": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "INVALID_DESIGN_WRONG_OR_MISSING_REJECTION:sched_07f_cross_batch_replicate_swap:expected=HELDOUT_BATCH_REPLICATE_MISMATCH:actual=null"
+    },
+    {
+      "id": "CM_06_BYPASS_RECOMPUTED_WORK_TOTALS",
+      "syntaxOk": true,
+      "moduleLoaded": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "INVALID_DESIGN_WRONG_OR_MISSING_REJECTION:sched_08c_stale_declared_total_work:expected=RECOMPUTED_WORK_TOTALS:actual=null"
+    },
+    {
+      "id": "CM_07_ALLOW_AUTHORIZATION_ACTIVE",
+      "syntaxOk": true,
+      "moduleLoaded": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "INVALID_DESIGN_WRONG_OR_MISSING_REJECTION:authorization_active:expected=ALL_AUTHORIZATIONS_FALSE_OR_ZERO:actual=null"
+    },
+    {
+      "id": "CM_08_ALLOW_PRIOR_SEED_REUSE",
+      "syntaxOk": true,
+      "moduleLoaded": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "DIRECT_PRIOR_SEED:null"
+    },
+    {
+      "id": "CM_09_BYPASS_SEED_DUPLICATE_ID",
+      "syntaxOk": true,
+      "moduleLoaded": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "INVALID_DESIGN_WRONG_OR_MISSING_REJECTION:gap1_01_duplicate_heldout_seed_cell_id:expected=SEED_MAPPING_DUPLICATE_ID:actual=SEED_MAPPING_MISSING_ID:heldout:heldout/C/0.20/1"
+    },
+    {
+      "id": "CM_10_BYPASS_SEED_METADATA_CHECK",
+      "syntaxOk": true,
+      "moduleLoaded": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "INVALID_DESIGN_WRONG_OR_MISSING_REJECTION:gap1_06_swapped_heldout_seed_ids_keep_keys_and_seeds:expected=SEED_MAPPING_METADATA_MISMATCH:actual=SEED_MAPPING_KEY_MISMATCH:heldout:held"
+    },
+    {
+      "id": "CM_11_BYPASS_SEED_KEY_BINDING",
+      "syntaxOk": true,
+      "moduleLoaded": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "INVALID_DESIGN_WRONG_OR_MISSING_REJECTION:gap1_08_heldout_seed_wrong_key_for_id:expected=SEED_MAPPING_KEY_MISMATCH:actual=SEED_MAPPING_DUPLICATE_KEY:heldout:heldout-stream/C/0.20/2"
+    },
+    {
+      "id": "CM_12_BYPASS_DECLARED_MAX_EXACT_MATCH",
+      "syntaxOk": true,
+      "moduleLoaded": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "INVALID_DESIGN_WRONG_OR_MISSING_REJECTION:gap2_01_declared_max_understated_1ms:expected=DECLARED_MAX_CAPTURE_WORK_MISMATCH:actual=null"
+    },
+    {
+      "id": "CM_13_BYPASS_FIT_PHASE_CONSTANTS",
+      "syntaxOk": true,
+      "moduleLoaded": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "DIRECT_FIT_WARMUP:null"
+    },
+    {
+      "id": "CM_14_BYPASS_HELDOUT_PHASE_CONSTANTS",
+      "syntaxOk": true,
+      "moduleLoaded": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "DIRECT_HELDOUT_WARMUP:null"
+    }
+  ]
+}

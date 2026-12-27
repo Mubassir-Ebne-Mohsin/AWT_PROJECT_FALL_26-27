@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: 1. Deterministic 26-capture physical plan and 252-record unique offline plan
+ok 1 - 1. Deterministic 26-capture physical plan and 252-record unique offline plan
+  ---
+  duration_ms: 2.9045
+  type: 'test'
+  ...
+# Subtest: 2. Storage feasibility proves dual-copy > 64 MiB and Option C single-copy fits inside 64 MiB pending sign-off
+ok 2 - 2. Storage feasibility proves dual-copy > 64 MiB and Option C single-copy fits inside 64 MiB pending sign-off
+  ---
+  duration_ms: 917.0919
+  type: 'test'
+  ...
+# Subtest: 3. Locked 4x pooled fit enforces segment validity, sample floor, family and no held-out contamination
+ok 3 - 3. Locked 4x pooled fit enforces segment validity, sample floor, family and no held-out contamination
+  ---
+  duration_ms: 21.3406
+  type: 'test'
+  ...
+# Subtest: 4. Strict primary evaluator enforces 26/26, 54/54, parity, improvement, and blocks diagnostic override
+ok 4 - 4. Strict primary evaluator enforces 26/26, 54/54, parity, improvement, and blocks diagnostic override
+  ---
+  duration_ms: 9.5707
+  type: 'test'
+  ...
+# Subtest: 5. Diagnostics reconcile exact 252 records without double-counting and remain non-overriding
+ok 5 - 5. Diagnostics reconcile exact 252 records without double-counting and remain non-overriding
+  ---
+  duration_ms: 1.0947
+  type: 'test'
+  ...
+# Subtest: 6. Runner enforces preflight rejection before attempt consumption, cleanup, timing, bytes, receipts & no-retry
+ok 6 - 6. Runner enforces preflight rejection before attempt consumption, cleanup, timing, bytes, receipts & no-retry
+  ---
+  duration_ms: 193.0801
+  type: 'test'
+  ...
+# Subtest: 7. Offline slot skips retained records, stops on time/byte reserve, and enforces post-ack allowance
+ok 7 - 7. Offline slot skips retained records, stops on time/byte reserve, and enforces post-ack allowance
+  ---
+  duration_ms: 91.5684
+  type: 'test'
+  ...
+# Subtest: 8. Standalone workflow estimate distinguishes 26 captures, 6 logical batches & 6-7 invocations
+ok 8 - 8. Standalone workflow estimate distinguishes 26 captures, 6 logical batches & 6-7 invocations
+  ---
+  duration_ms: 0.2072
+  type: 'test'
+  ...
+# Subtest: 9. Primary evaluator rejects repeated seed, unregistered seed, missing 1 of 36 primary records, and identity mismatch
+ok 9 - 9. Primary evaluator rejects repeated seed, unregistered seed, missing 1 of 36 primary records, and identity mismatch
+  ---
+  duration_ms: 5.5039
+  type: 'test'
+  ...
+# Subtest: 10. Offline runner rejects forged/duplicate/tampered offline plans BEFORE attempt consumption
+ok 10 - 10. Offline runner rejects forged/duplicate/tampered offline plans BEFORE attempt consumption
+  ---
+  duration_ms: 25.881
+  type: 'test'
+  ...
+# Subtest: 11. Offline runner enforces heldout-3 -> offline-1 and offline-1 -> offline-2 continuation receipts before attempt consumption
+ok 11 - 11. Offline runner enforces heldout-3 -> offline-1 and offline-1 -> offline-2 continuation receipts before attempt consumption
+  ---
+  duration_ms: 87.3829
+  type: 'test'
+  ...
+# Subtest: 12. Option C schema bounds hold and admit all 26 physical captures (22ms floor) + 252 offline records inside 64 MiB
+ok 12 - 12. Option C schema bounds hold and admit all 26 physical captures (22ms floor) + 252 offline records inside 64 MiB
+  ---
+  duration_ms: 3845.8527
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5494.3972

@@ -1,0 +1,550 @@
+{
+  "authorization": {
+    "attemptsAuthorized": 0,
+    "authorized": false,
+    "authorizedOfflinePredictions": 0,
+    "authorizedPhysicalCaptures": 0,
+    "authorizedProbes": 0,
+    "automaticRetry": false,
+    "gateChangesAuthorized": false,
+    "nativeCompilationAuthorized": false,
+    "nativeLoadingAuthorized": false,
+    "optionCStoragePolicyApproved": false,
+    "productionPromotionAuthorized": false,
+    "releasePromotionAuthorized": false
+  },
+  "blockerReason": "OPTION_C_BOUND_PROVEN_PENDING_OWNER_SIGNOFF_AND_LIVE_WIRING",
+  "createdAt": "2026-12-26T15:58:38.243Z",
+  "designSha256": "a242cc97077bb4840dc33ecf03dbab3df6cfa9e94d6d3b1eb6a2da915b573bac",
+  "format": "RL_SV_CONFIRMATORY_EXEC_PACKET_R1",
+  "limits": {
+    "acRequired": true,
+    "automaticRetry": false,
+    "cleanupMaxMs": 30000,
+    "concurrency": 1,
+    "maxCumulativeStudyBytes": 67108864,
+    "maxFullRecordBytes": 3145728,
+    "maxOfflineInvocationWallMs": 300000,
+    "maxSingleWorkMs": 300000,
+    "minAvailableBeforeMiB": 2048,
+    "minAvailableDuringMiB": 1536,
+    "minFitSamplesPerSegment": 1000,
+    "minLogicalCpus": 4,
+    "monitorIntervalMs": 500,
+    "monitorMaxGapMs": 1000,
+    "nodeOldSpaceMiB": 256,
+    "offlineLogicalBatches": 6,
+    "offlineRecordsPerBatch": 42,
+    "requiredFitSegmentsPerFamily": 4,
+    "requiredPrimaryPasses": 54,
+    "reserveOfflineBytes": 3211264,
+    "reserveOfflineWallMs": 75000,
+    "supervisorAckAllowanceMs": 5000,
+    "totalOfflineRecords": 252,
+    "totalPhysicalCaptures": 26,
+    "totalPlannedWorkMs": 5981000,
+    "totalPrimaryChecks": 54,
+    "v6ActiveProcessLimit": 2,
+    "v6JobCommitMiB": 256,
+    "v6JobLimitsFlags": "0x2308"
+  },
+  "offlinePlanSummary": {
+    "ablationExtraRecords": 72,
+    "logicalBatches": 6,
+    "panel15SeedRecords": 180,
+    "planHash": "0ee18105527c34726e8eab1ced6f348d3bf39c129cb61ab651a430047afeca41",
+    "primaryConfirmatoryRecords": 36,
+    "totalUniqueRecords": 252
+  },
+  "optionCSchemaBounds": {
+    "maxArrivalBytesCompact": 115,
+    "maxCaptureHeaderBytes": 4096,
+    "maxConfirmatoryOfflineRecordBytes": 16384,
+    "maxMetadataBytesPerInvocation": 65536,
+    "maxMonitorBytesCompact": 83,
+    "maxMonitorSamplesPerCapture": 700,
+    "maxPlanHeaderBytes": 2048,
+    "maxRowBytesCompact": 405,
+    "maxStandaloneInvocations": 7,
+    "minAssumedPooledFitTotalMeanMs": 22,
+    "planningScenarioMeanMs": 22,
+    "policyId": "OPTION_C_SINGLE_COPY_SCHEMA_BOUND",
+    "singlePersistentRowCopy": true,
+    "tempOverheadBufferBytes": 65536,
+    "transientSingleCaptureOverheadMultiplier": 2
+  },
+  "packetId": "rl-sv-confirmatory-r1-p6",
+  "packetStatus": "BLOCKED_PENDING_OPTION_C_STORAGE_POLICY_SIGNOFF_AND_LIVE_WIRING",
+  "physicalPlanSummary": {
+    "fitUnits": 8,
+    "heldoutUnits": 18,
+    "planHash": "3dc25305c4fc7a4a7b727ea8516f06c15f97eb6fe5b117858ecf752c3f23167a",
+    "totalPlannedWorkMs": 5981000,
+    "totalUnits": 26
+  },
+  "pinnedFiles": [
+    {
+      "path": "docs/audit/region-lab-calibration-confirmatory-design-r1/design.json",
+      "sha256": "a242cc97077bb4840dc33ecf03dbab3df6cfa9e94d6d3b1eb6a2da915b573bac"
+    },
+    {
+      "path": "docs/audit/region-lab-calibration-confirmatory-design-r1/verify-design.mjs",
+      "sha256": "75a6d815d027f9abe1e443e7ed74d5597285f2b102e10797a63ec03ff3aeb566"
+    },
+    {
+      "path": "docs/audit/region-lab-calibration-confirmatory-design-r1/design-checks.json",
+      "sha256": "318c4a9ca414eb542e3416bea936abc6cdb71faf8c9d653994aedcf847887e32"
+    },
+    {
+      "path": "docs/audit/region-lab-calibration-confirmatory-design-r1/mutations.json",
+      "sha256": "e8d2c3ce5260c0cf078aa22bccfdff3e2df37c7e5e26eee74e158d9d854274f4"
+    },
+    {
+      "path": "docs/audit/region-lab-calibration-confirmatory-design-r1/repro-v2-three-verifier-gaps.json",
+      "sha256": "54ad575b55730cd157bb44441e9a07baf510a31ec98278b67b845bc6d72bd8f1"
+    },
+    {
+      "path": "docs/audit/region-lab-calibration-confirmatory-exec-r1/repro-p1-runner-defects.json",
+      "sha256": "9e82e16dc758259c17880cbb254ea5270662c05607d08151fe82448fd6c3dbee"
+    },
+    {
+      "path": "docs/audit/region-lab-calibration-confirmatory-exec-r1/repro-p2-defects.json",
+      "sha256": "f3067be3afa3b241c3f236453bd4209879562bb2608cbfff3d506c0423f215c0"
+    },
+    {
+      "path": "docs/audit/region-lab-calibration-confirmatory-exec-r1/repro-p3-blockers.json",
+      "sha256": "3856f6c9bfefb80586b1426fa57294dc9230d0c5c7270a42ac30326cf8099469"
+    },
+    {
+      "path": "docs/audit/region-lab-calibration-confirmatory-exec-r1/repro-p4-blockers.json",
+      "sha256": "d5c911c133a2714d7ac068059cf8b5e628b9bb12b5060c856e030f6688172dfe"
+    },
+    {
+      "path": "docs/audit/region-lab-calibration-confirmatory-exec-r1/repro-p5-blockers.json",
+      "sha256": "93ad3c83661f2134da4707b7b7e8bf9ed83bc2e6198a762dacca2ddfd39806bc"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-confirmatory-r1/contract.mjs",
+      "sha256": "81b8321c241d6e100c82680bb79b8ce7ebe235bfc3c1bc54f9c61198c869672d"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-confirmatory-r1/planner.mjs",
+      "sha256": "15c6cfe0facc5ac5246cfd72b6503a54cfb248dd84a666f4607c341216d82652"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-confirmatory-r1/storage-store.mjs",
+      "sha256": "a8bab14fc8c3d7dcef0dd345e899daae5eb799449821bb320d9f2a35ffe091df"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-confirmatory-r1/pooled-fit.mjs",
+      "sha256": "ee72f3f28c277876ef4d2903b5df9f562647482fae7efca4ee66cd32f5f0571d"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-confirmatory-r1/evaluator.mjs",
+      "sha256": "cfd517ac11fa05263171f645e683bd2ea22405558144927ed89a1aa3bfecbea9"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-confirmatory-r1/runner.mjs",
+      "sha256": "5492cb45139b72bfd5e7f970fa45e1d5581b19b0c780a5e43661e5c4758fb073"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-confirmatory-r1/confirmatory.test.mjs",
+      "sha256": "22329a4707ff38f9757da03cf47ee9be6b741c576b3b45fb264c83f1a33755f3"
+    },
+    {
+      "path": "docs/audit/region-lab-calibration-confirmatory-exec-r1/run-confirmatory-offline.mjs",
+      "sha256": "d1f3502ff706ab3ac79268ba5d532e3f6a7fac4d2c4fd0d85b5763e5309932cf"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r2/contract.mjs",
+      "sha256": "9e97cf38471bd2086dcd467beea31aacad7cb0711500c04c174e57505523f583"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r2/plan.mjs",
+      "sha256": "e2d4724e0c55811846cfae4d2b69f59a972223f4f45ac2c676beacbd1151b49d"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r2/collector.mjs",
+      "sha256": "7425d3a855cb3f3cae80d9d2d5086cea3533f6dec526e71ad0deb2a5194debdc"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r2/analysis.mjs",
+      "sha256": "6ab592cd22bb449a829c485bb9fec6ebb45c899dd36032bfe209fabb8ef0e48f"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng/eng-contract.mjs",
+      "sha256": "3600091bad7cd5d1ca7eab2f83e1fe414741bce2a24d2e7fe3f9c0457d0923f4"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng-v3/v6-host-adapter.mjs",
+      "sha256": "0d6c687e847370995f2b1b16b40ff3c16903915962fe651f8f17d3dbe133e1d0"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-followup-r1/contract.mjs",
+      "sha256": "7c1d17710bba914f02071837123ba72be50bb6df592e88838cde926fc8fa863f"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-followup-r1/analysis.mjs",
+      "sha256": "a559fae1a1b0da594364d50b7d05016352116b711ffa8456d1fe0a1bbfd800c7"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-followup-exec-r1/fs-store.mjs",
+      "sha256": "e6d7d5788730cea1218f8ab753c9c83c746c400a62f724d22d5fb44a825af6a9"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-diagnostics-r1/uncertainty.mjs",
+      "sha256": "069214c52e5d8da3fd2c3168e4b3f6ab09d1ac70367474cf09f97d87834a182a"
+    }
+  ],
+  "qualifiedV6DllSha256": "dc936f9380819f0596fdeda6b623e98dce80e39054e4d141599f21b0a5e3a77a",
+  "registered": false,
+  "registeredDiagnosticSeedsCount": 12,
+  "registeredPrimarySeeds": [
+    2382576471,
+    511051075,
+    2371402243
+  ],
+  "rulesSha256": "475226cd4881c90c97ff921abd71318a04dc5f9d9f173744768bd8418784e005",
+  "storageFeasibility": {
+    "at22MsFloor": {
+      "dualCopyFitsCap": false,
+      "dualCopyPersistentBytes": 94649014,
+      "dualCopyPersistentMiB": 90.26,
+      "fitRoots": 10307,
+      "headroomUnderCapBytes": 4853444,
+      "headroomUnderCapMiB": 4.63,
+      "heldoutRoots": 85251,
+      "maxSingleCaptureRoots": 7706,
+      "singleCopyFitsCap": true,
+      "singleCopyPeakBytes": 62255420,
+      "singleCopyPeakMiB": 59.37,
+      "singleCopyPersistentBytes": 55948024,
+      "singleCopyPersistentMiB": 53.36,
+      "total26Roots": 95558,
+      "totalMeanMsFloor": 22,
+      "transientSingleCaptureBytes": 6307396
+    },
+    "at25Ms": {
+      "dualCopyFitsCap": false,
+      "dualCopyPersistentBytes": 85204764,
+      "dualCopyPersistentMiB": 81.26,
+      "fitRoots": 10307,
+      "headroomUnderCapBytes": 10860054,
+      "headroomUnderCapMiB": 10.36,
+      "heldoutRoots": 75041,
+      "maxSingleCaptureRoots": 6845,
+      "singleCopyFitsCap": true,
+      "singleCopyPeakBytes": 56248810,
+      "singleCopyPeakMiB": 53.64,
+      "singleCopyPersistentBytes": 50638824,
+      "singleCopyPersistentMiB": 48.29,
+      "total26Roots": 85348,
+      "totalMeanMsFloor": 25,
+      "transientSingleCaptureBytes": 5609986
+    },
+    "capBytes": 67108864,
+    "exactExecutionOrderScenarios": {
+      "15/15": {
+        "admitted": false,
+        "finalPersistentBytes": 72270029,
+        "finalPersistentMiB": 68.92,
+        "fitPlanBytes": 851858,
+        "fitRoots": 10307,
+        "headroomBytes": 0,
+        "heldoutPlanBytes": 10395185,
+        "heldoutRoots": 125047,
+        "meanC": 15,
+        "meanV": 15,
+        "peakBytes": 72551561,
+        "peakMiB": 69.19,
+        "peakStep": "heldout/V/0.80/3:capture",
+        "shortfallBytes": 5442697,
+        "totalRoots": 135354
+      },
+      "20/20": {
+        "admitted": true,
+        "finalPersistentBytes": 57007711,
+        "finalPersistentMiB": 54.37,
+        "fitPlanBytes": 851858,
+        "fitRoots": 10307,
+        "headroomBytes": 9969569,
+        "heldoutPlanBytes": 7789927,
+        "heldoutRoots": 93795,
+        "meanC": 20,
+        "meanV": 20,
+        "peakBytes": 57139295,
+        "peakMiB": 54.49,
+        "peakStep": "offline-slot-2:meta",
+        "shortfallBytes": 0,
+        "totalRoots": 104102
+      },
+      "20/25": {
+        "admitted": true,
+        "finalPersistentBytes": 52343840,
+        "finalPersistentMiB": 49.92,
+        "fitPlanBytes": 851858,
+        "fitRoots": 10307,
+        "headroomBytes": 14633440,
+        "heldoutPlanBytes": 6935081,
+        "heldoutRoots": 84390,
+        "meanC": 20,
+        "meanV": 25,
+        "peakBytes": 52475424,
+        "peakMiB": 50.04,
+        "peakStep": "offline-slot-2:meta",
+        "shortfallBytes": 0,
+        "totalRoots": 94697
+      },
+      "22/22": {
+        "admitted": true,
+        "finalPersistentBytes": 52836835,
+        "finalPersistentMiB": 50.39,
+        "fitPlanBytes": 851858,
+        "fitRoots": 10307,
+        "headroomBytes": 14140445,
+        "heldoutPlanBytes": 7079371,
+        "heldoutRoots": 85251,
+        "meanC": 22,
+        "meanV": 22,
+        "peakBytes": 52968419,
+        "peakMiB": 50.51,
+        "peakStep": "offline-slot-2:meta",
+        "shortfallBytes": 0,
+        "totalRoots": 95558
+      },
+      "25/20": {
+        "admitted": true,
+        "finalPersistentBytes": 52515966,
+        "finalPersistentMiB": 50.08,
+        "fitPlanBytes": 851858,
+        "fitRoots": 10307,
+        "headroomBytes": 14461314,
+        "heldoutPlanBytes": 7084527,
+        "heldoutRoots": 84446,
+        "meanC": 25,
+        "meanV": 20,
+        "peakBytes": 52647550,
+        "peakMiB": 50.21,
+        "peakStep": "offline-slot-2:meta",
+        "shortfallBytes": 0,
+        "totalRoots": 94753
+      },
+      "25/25": {
+        "admitted": true,
+        "finalPersistentBytes": 47852095,
+        "finalPersistentMiB": 45.64,
+        "fitPlanBytes": 851858,
+        "fitRoots": 10307,
+        "headroomBytes": 19125185,
+        "heldoutPlanBytes": 6229681,
+        "heldoutRoots": 75041,
+        "meanC": 25,
+        "meanV": 25,
+        "peakBytes": 47983679,
+        "peakMiB": 45.76,
+        "peakStep": "offline-slot-2:meta",
+        "shortfallBytes": 0,
+        "totalRoots": 85348
+      }
+    },
+    "feasibleOptionCAt22MsFloor": true,
+    "feasibleOptionCAt25Ms": true,
+    "feasibleUnderRegisteredR2DualCopy": false,
+    "feasibleUnderRegisteredR2SingleCopy": false,
+    "feasibleUnderSchemaDualCopyAt22Ms": false,
+    "feasibleUnderWorstCase": false,
+    "genericOffline252Bytes": 792723456,
+    "genericOffline252MiB": 756,
+    "optionCSignoffRequired": true,
+    "policyId": "OPTION_C_SINGLE_COPY_SCHEMA_BOUND",
+    "policyTermsRequiringOwnerSignoff": [
+      "Term 1 (Single persistent row copy): persist raw capture rows once in compact canonical collection.json and verify/discard transient stdout.ndjson after atomic commit rather than keeping permanent dual copies (dual-copy schema worst case is 81.26 MiB at 25 ms and 90.26 MiB at 22 ms > 64 MiB).",
+      "Term 2 (Schema-derived reservation bounds): reserve storage using the fixed confirmatory schema ceilings (405 B/row, 115 B/arrival, 83 B/monitor x 700 samples, 16,384 B per 2-node offline record, 65,536 B metadata/invocation, plus peak single-capture transient stdout+.tmp overhead) while keeping RULES.maxRowBytes=2048 B and RULES.maxResultBytes=2 MiB as hard runtime rejection ceilings and keeping the 64-MiB cumulative cap unchanged."
+    ],
+    "projectedRoots26": 85348,
+    "registeredMaxFullRecordBytes": 3145728,
+    "registeredMaxRowBytes": 2048,
+    "registeredWorstCasePhysicalDualBytes": 391596684,
+    "scenariosByMeanFloor": {
+      "20": {
+        "dualCopyFitsCap": false,
+        "dualCopyPersistentBytes": 102552214,
+        "dualCopyPersistentMiB": 97.8,
+        "fitRoots": 10307,
+        "headroomUnderCapBytes": -208276,
+        "headroomUnderCapMiB": -0.2,
+        "heldoutRoots": 93795,
+        "maxSingleCaptureRoots": 8470,
+        "singleCopyFitsCap": false,
+        "singleCopyPeakBytes": 67317140,
+        "singleCopyPeakMiB": 64.2,
+        "singleCopyPersistentBytes": 60390904,
+        "singleCopyPersistentMiB": 57.59,
+        "total26Roots": 104102,
+        "totalMeanMsFloor": 20,
+        "transientSingleCaptureBytes": 6926236
+      },
+      "22": {
+        "dualCopyFitsCap": false,
+        "dualCopyPersistentBytes": 94649014,
+        "dualCopyPersistentMiB": 90.26,
+        "fitRoots": 10307,
+        "headroomUnderCapBytes": 4853444,
+        "headroomUnderCapMiB": 4.63,
+        "heldoutRoots": 85251,
+        "maxSingleCaptureRoots": 7706,
+        "singleCopyFitsCap": true,
+        "singleCopyPeakBytes": 62255420,
+        "singleCopyPeakMiB": 59.37,
+        "singleCopyPersistentBytes": 55948024,
+        "singleCopyPersistentMiB": 53.36,
+        "total26Roots": 95558,
+        "totalMeanMsFloor": 22,
+        "transientSingleCaptureBytes": 6307396
+      },
+      "23": {
+        "dualCopyFitsCap": false,
+        "dualCopyPersistentBytes": 91311614,
+        "dualCopyPersistentMiB": 87.08,
+        "fitRoots": 10307,
+        "headroomUnderCapBytes": 6979084,
+        "headroomUnderCapMiB": 6.66,
+        "heldoutRoots": 81643,
+        "maxSingleCaptureRoots": 7398,
+        "singleCopyFitsCap": true,
+        "singleCopyPeakBytes": 60129780,
+        "singleCopyPeakMiB": 57.34,
+        "singleCopyPersistentBytes": 54071864,
+        "singleCopyPersistentMiB": 51.57,
+        "total26Roots": 91950,
+        "totalMeanMsFloor": 23,
+        "transientSingleCaptureBytes": 6057916
+      },
+      "24": {
+        "dualCopyFitsCap": false,
+        "dualCopyPersistentBytes": 88080589,
+        "dualCopyPersistentMiB": 84,
+        "fitRoots": 10307,
+        "headroomUnderCapBytes": 9036824,
+        "headroomUnderCapMiB": 8.62,
+        "heldoutRoots": 78150,
+        "maxSingleCaptureRoots": 7100,
+        "singleCopyFitsCap": true,
+        "singleCopyPeakBytes": 58072040,
+        "singleCopyPeakMiB": 55.38,
+        "singleCopyPersistentBytes": 52255504,
+        "singleCopyPersistentMiB": 49.83,
+        "total26Roots": 88457,
+        "totalMeanMsFloor": 24,
+        "transientSingleCaptureBytes": 5816536
+      },
+      "25": {
+        "dualCopyFitsCap": false,
+        "dualCopyPersistentBytes": 85204764,
+        "dualCopyPersistentMiB": 81.26,
+        "fitRoots": 10307,
+        "headroomUnderCapBytes": 10860054,
+        "headroomUnderCapMiB": 10.36,
+        "heldoutRoots": 75041,
+        "maxSingleCaptureRoots": 6845,
+        "singleCopyFitsCap": true,
+        "singleCopyPeakBytes": 56248810,
+        "singleCopyPeakMiB": 53.64,
+        "singleCopyPersistentBytes": 50638824,
+        "singleCopyPersistentMiB": 48.29,
+        "total26Roots": 85348,
+        "totalMeanMsFloor": 25,
+        "transientSingleCaptureBytes": 5609986
+      },
+      "25.5": {
+        "dualCopyFitsCap": false,
+        "dualCopyPersistentBytes": 83852414,
+        "dualCopyPersistentMiB": 79.97,
+        "fitRoots": 10307,
+        "headroomUnderCapBytes": 11721544,
+        "headroomUnderCapMiB": 11.18,
+        "heldoutRoots": 73579,
+        "maxSingleCaptureRoots": 6720,
+        "singleCopyFitsCap": true,
+        "singleCopyPeakBytes": 55387320,
+        "singleCopyPeakMiB": 52.82,
+        "singleCopyPersistentBytes": 49878584,
+        "singleCopyPersistentMiB": 47.57,
+        "total26Roots": 83886,
+        "totalMeanMsFloor": 25.5,
+        "transientSingleCaptureBytes": 5508736
+      }
+    },
+    "schemaBounds": {
+      "maxArrivalBytesCompact": 115,
+      "maxCaptureHeaderBytes": 4096,
+      "maxConfirmatoryOfflineRecordBytes": 16384,
+      "maxMetadataBytesPerInvocation": 65536,
+      "maxMonitorBytesCompact": 83,
+      "maxMonitorSamplesPerCapture": 700,
+      "maxPlanHeaderBytes": 2048,
+      "maxRowBytesCompact": 405,
+      "maxStandaloneInvocations": 7,
+      "minAssumedPooledFitTotalMeanMs": 22,
+      "planningScenarioMeanMs": 22,
+      "policyId": "OPTION_C_SINGLE_COPY_SCHEMA_BOUND",
+      "singlePersistentRowCopy": true,
+      "tempOverheadBufferBytes": 65536,
+      "transientSingleCaptureOverheadMultiplier": 2
+    },
+    "status": "OPTION_C_BOUND_PROVEN_PENDING_OWNER_SIGNOFF_AND_LIVE_WIRING",
+    "unchangedR2RegisteredDualCopyBytesAt22Ms": 391596684,
+    "unchangedR2RegisteredDualCopyMiBAt22Ms": 373.46,
+    "unchangedR2RegisteredSingleCopyBytesAt22Ms": 195798342,
+    "unchangedR2RegisteredSingleCopyMiBAt22Ms": 186.73
+  },
+  "version": "RL-SV-CONFIRMATORY-R1",
+  "workflowEstimate": {
+    "estimatedOfflineComputeMs": 78120,
+    "measuredFollowupPaceMsPerRecord": 310,
+    "offlineEffectiveWorkWindowMs": 225000,
+    "offlineLogicalBatches": 6,
+    "offlineRecordsPerLogicalBatch": 42,
+    "offlineSlotBudgetMs": 300000,
+    "offlineStandaloneInvocationsContingency": 2,
+    "offlineStandaloneInvocationsNominal": 1,
+    "offlineUniqueRecords": 252,
+    "physicalBatches": [
+      {
+        "approxMinutesWithOverhead": 18.5,
+        "batchId": "fit-1",
+        "captures": 4,
+        "plannedWorkMs": 1060000
+      },
+      {
+        "approxMinutesWithOverhead": 18.5,
+        "batchId": "fit-2",
+        "captures": 4,
+        "plannedWorkMs": 1060000
+      },
+      {
+        "approxMinutesWithOverhead": 22,
+        "batchId": "heldout-1",
+        "captures": 6,
+        "plannedWorkMs": 1287000
+      },
+      {
+        "approxMinutesWithOverhead": 22,
+        "batchId": "heldout-2",
+        "captures": 6,
+        "plannedWorkMs": 1287000
+      },
+      {
+        "approxMinutesWithOverhead": 22,
+        "batchId": "heldout-3",
+        "captures": 6,
+        "plannedWorkMs": 1287000
+      }
+    ],
+    "physicalCaptures": 26,
+    "physicalStandaloneInvocations": 5,
+    "totalStandaloneInvocationsContingency": 7,
+    "totalStandaloneInvocationsNominal": 6,
+    "uncertaintyNote": "Derived from measured followup-r1 pace (~310 ms/record on this laptop, including binding verification). Because 252 records (~78 s) sits below the 225 s effective work window (300 s - 75 s reserve), 1 offline invocation is expected nominally, with 1 contingency slot if host slowdown exceeds ~2.9x. Storage fits inside the unchanged 64-MiB cap under Option C (single persistent row copy + schema-derived bounds: 53.64 MiB peak at 25.0 ms / 59.37 MiB peak at 22.0 ms floor), pending explicit owner sign-off on Option C policy terms and live V6 wiring; unchanged R2 dual-copy and generic 2048-B ceilings remain infeasible inside 64 MiB."
+  }
+}

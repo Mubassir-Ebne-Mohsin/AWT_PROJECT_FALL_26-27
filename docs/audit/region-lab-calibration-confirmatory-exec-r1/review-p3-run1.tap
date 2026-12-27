@@ -1,0 +1,172 @@
+TAP version 13
+# Subtest: 1. Deterministic 26-capture physical plan and 252-record unique offline plan
+ok 1 - 1. Deterministic 26-capture physical plan and 252-record unique offline plan
+  ---
+  duration_ms: 4.0594
+  type: 'test'
+  ...
+# Subtest: 2. Storage feasibility proves dual-copy > 64 MiB and Option C single-copy fits inside 64 MiB pending sign-off
+ok 2 - 2. Storage feasibility proves dual-copy > 64 MiB and Option C single-copy fits inside 64 MiB pending sign-off
+  ---
+  duration_ms: 4653.2773
+  type: 'test'
+  ...
+# Subtest: 3. Locked 4x pooled fit enforces segment validity, sample floor, family and no held-out contamination
+ok 3 - 3. Locked 4x pooled fit enforces segment validity, sample floor, family and no held-out contamination
+  ---
+  duration_ms: 18.8069
+  type: 'test'
+  ...
+# Subtest: 4. Strict primary evaluator enforces 26/26, 54/54, parity, improvement, and blocks diagnostic override
+ok 4 - 4. Strict primary evaluator enforces 26/26, 54/54, parity, improvement, and blocks diagnostic override
+  ---
+  duration_ms: 5.7307
+  type: 'test'
+  ...
+# Subtest: 5. Diagnostics reconcile exact 252 records without double-counting and remain non-overriding
+ok 5 - 5. Diagnostics reconcile exact 252 records without double-counting and remain non-overriding
+  ---
+  duration_ms: 1.9317
+  type: 'test'
+  ...
+# Subtest: 6. Runner enforces preflight rejection before attempt consumption, cleanup, timing, bytes, receipts & no-retry
+ok 6 - 6. Runner enforces preflight rejection before attempt consumption, cleanup, timing, bytes, receipts & no-retry
+  ---
+  duration_ms: 184.7542
+  type: 'test'
+  ...
+# Subtest: 7. Offline slot skips persisted records on resume, stops on time/byte reserve, and cleans temp files
+ok 7 - 7. Offline slot skips persisted records on resume, stops on time/byte reserve, and cleans temp files
+  ---
+  duration_ms: 256.9088
+  type: 'test'
+  ...
+# Subtest: 8. Standalone workflow estimate distinguishes 26 captures, 6 logical batches & 6-7 invocations
+ok 8 - 8. Standalone workflow estimate distinguishes 26 captures, 6 logical batches & 6-7 invocations
+  ---
+  duration_ms: 0.2361
+  type: 'test'
+  ...
+# Subtest: 9. Primary evaluator rejects repeated seed, unregistered seed, missing 1 of 36 primary records, and identity mismatch
+ok 9 - 9. Primary evaluator rejects repeated seed, unregistered seed, missing 1 of 36 primary records, and identity mismatch
+  ---
+  duration_ms: 8.1588
+  type: 'test'
+  ...
+# Subtest: 10. Offline runner rejects forged/duplicate/tampered offline plans BEFORE attempt consumption
+ok 10 - 10. Offline runner rejects forged/duplicate/tampered offline plans BEFORE attempt consumption
+  ---
+  duration_ms: 33.2767
+  type: 'test'
+  ...
+# Subtest: 11. Offline runner enforces heldout-3 -> offline-1 and offline-1 -> offline-2 continuation receipts before attempt consumption
+ok 11 - 11. Offline runner enforces heldout-3 -> offline-1 and offline-1 -> offline-2 continuation receipts before attempt consumption
+  ---
+  duration_ms: 102.3758
+  type: 'test'
+  ...
+# Subtest: 12. Option C schema bounds hold and admit all 26 physical captures (22ms floor) + 252 offline records inside 64 MiB
+ok 12 - 12. Option C schema bounds hold and admit all 26 physical captures (22ms floor) + 252 offline records inside 64 MiB
+  ---
+  duration_ms: 3961.7882
+  type: 'test'
+  ...
+# Subtest: 13. Empty-store 252-claimed-keys rejected with zero dispatch and fresh offline-1 rejects pre-existing records
+ok 13 - 13. Empty-store 252-claimed-keys rejected with zero dispatch and fresh offline-1 rejects pre-existing records
+  ---
+  duration_ms: 37.2759
+  type: 'test'
+  ...
+# Subtest: 14. Partial valid retention (SUCCESS + ERROR), exact resume with zero redispatch, and unresolved interrupted role
+ok 14 - 14. Partial valid retention (SUCCESS + ERROR), exact resume with zero redispatch, and unresolved interrupted role
+  ---
+  duration_ms: 12837.0257
+  type: 'test'
+  ...
+# Subtest: 15. Corrupted, stray, mismatched, stale, altered, and bad-predecessor records rejected before attempt consumption
+ok 15 - 15. Corrupted, stray, mismatched, stale, altered, and bad-predecessor records rejected before attempt consumption
+  ---
+  duration_ms: 509.9055
+  type: 'test'
+  ...
+# Subtest: 16. Partial 251/252 cannot claim completion; valid 252/252 reconciles SUCCESS vs ERROR cleanly
+ok 16 - 16. Partial 251/252 cannot claim completion; valid 252/252 reconciles SUCCESS vs ERROR cleanly
+  ---
+  duration_ms: 35727.2346
+  type: 'test'
+  ...
+# Subtest: 17. Separate C/V locked-fit storage admission across 25/25, 22/22, 20/20, 20/25, 25/20, and infeasible 15/15 ms
+not ok 17 - 17. Separate C/V locked-fit storage admission across 25/25, 22/22, 20/20, 20/25, 25/20, and infeasible 15/15 ms
+  ---
+  duration_ms: 3389.2971
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\pilots\\service-variability-confirmatory-r1\\confirmatory.test.mjs:1085:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-confirmatory-r1/confirmatory.test.mjs:1113:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 18. Exact-cap, 1-byte-over-cap, write-boundary schema enforcement, and stdout verified disposal
+ok 18 - 18. Exact-cap, 1-byte-over-cap, write-boundary schema enforcement, and stdout verified disposal
+  ---
+  duration_ms: 1559.2863
+  type: 'test'
+  ...
+# Subtest: 19. Stale fit/plan after reservation and multi-unit cumulative batch overflow rejected before attempt consumption
+ok 19 - 19. Stale fit/plan after reservation and multi-unit cumulative batch overflow rejected before attempt consumption
+  ---
+  duration_ms: 1920.4579
+  type: 'test'
+  ...
+# Subtest: 20. Fit evidence preserved and heldout-1 attempt remains unconsumed after storage rejection
+not ok 20 - 20. Fit evidence preserved and heldout-1 attempt remains unconsumed after storage rejection
+  ---
+  duration_ms: 1813.7553
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\pilots\\service-variability-confirmatory-r1\\confirmatory.test.mjs:1232:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'VERIFIED_COMPLETED'
+    - 'REJECTED_PREFLIGHT'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'REJECTED_PREFLIGHT'
+  actual: 'VERIFIED_COMPLETED'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-confirmatory-r1/confirmatory.test.mjs:1266:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 18
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 67352.6306

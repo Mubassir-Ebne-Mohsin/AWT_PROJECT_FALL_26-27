@@ -1,0 +1,116 @@
+{
+  "format": "RL_SV_CONFIRMATORY_P9_BLOCKER_REPRO_R1",
+  "reproducedAgainstPacketId": "rl-sv-confirmatory-r1-p9",
+  "reproducedAgainstPacketSha256": "a24b8b8bea7b94f64a9b30be8004004f2629acb212031241ab12cf432abb8ac9",
+  "archiveP9ManifestSha256": "2e42408db1190ebc3b7d2adbca297bad04106f16ff5edf6e3d36dd36ac7b2537",
+  "archiveP9FileCount": 41,
+  "reproducedAt": "2026-12-26T19:58:04.717Z",
+  "a1Fit1ToFit2": {
+    "caseId": "A1-fit1-to-fit2",
+    "faultCounts": {
+      "lstat": 1,
+      "unlink": 1,
+      "postRemoveLstat": 1
+    },
+    "fit1Status": "FAILED",
+    "fit1Eligible": false,
+    "fit1Outcome": "PUBLICATION_FAILED_NO_ACK",
+    "fit1Error": "OBSERVER_ACK_FAILED:SIMULATED_IO_AFTER_ACK_RENAME",
+    "ackExistsOnDisk": true,
+    "conflictExistsOnDisk": false,
+    "reopenedAccepted": true,
+    "reopenedObserverAckSha256": "b2b08c89faae85268fb434655634283915ccdee25d612de8c9c0fe4cf9183740",
+    "fit2Status": "FAILED",
+    "fit2AttemptConsumed": true,
+    "fit2SentinelCalls": 1,
+    "reproduced": true
+  },
+  "a2ControlEioPlusContradictoryEnoent": {
+    "caseId": "A2-control-eio-plus-contradictory-enoent",
+    "fit1Status": "FAILED",
+    "fit1Outcome": "RECONCILIATION_FAILED_CONFLICT_RECORDED",
+    "conflictExistsOnDisk": true,
+    "reopenedErr": "PREDECESSOR_FINALIZATION_CONFLICT:fit-1",
+    "fit2Status": "REJECTED_PREFLIGHT",
+    "fit2AttemptConsumed": false,
+    "fit2SentinelCalls": 0,
+    "controlPassed": true
+  },
+  "a3Offline1ToOffline2": {
+    "caseId": "A3-offline1-to-offline2",
+    "faultCounts": {
+      "lstat": 1,
+      "unlink": 1,
+      "postRemoveLstat": 1
+    },
+    "off1Status": "FAILED",
+    "off1Outcome": "PUBLICATION_FAILED_NO_ACK",
+    "conflictExistsOnDisk": false,
+    "reopenedAccepted": true,
+    "off2AttemptConsumed": true,
+    "off2SentinelCalls": 1,
+    "reproduced": true
+  },
+  "a4FitReconstruction": {
+    "caseId": "A4-fit-reconstruction",
+    "fit1Status": "FAILED",
+    "fit1Outcome": "PUBLICATION_FAILED_NO_ACK",
+    "fit2Status": "VERIFIED_COMPLETED",
+    "reconstructedSampleCountC": 4020,
+    "reconstructedSampleCountV": 4020,
+    "reproduced": true
+  },
+  "b1PreUnlinkEioPlusSingleLstatEnoent": {
+    "caseId": "B1-pre-unlink-eio-plus-single-lstat-enoent",
+    "disposed": true,
+    "rawDeleted": true,
+    "rawDeletionUncertain": false,
+    "rawState": "RAW_DELETED_DESPITE_UNLINK_ERROR",
+    "cleanupOutcome": "DISPOSED_RECOVERED_AFTER_POST_UNLINK_THROW",
+    "postUnlinkDiagnostic": "POST_UNLINK_THROW:PRE_UNLINK_EIO",
+    "rawExistsAfter": true,
+    "rawBytesMatch": true,
+    "rawByteLength": 194,
+    "persistedRowsAfter": 1,
+    "reproduced": true
+  },
+  "b2Controls": [
+    {
+      "mode": "normal",
+      "threw": null,
+      "cleanupOutcome": "DISPOSED_VERIFIED_CLEAN",
+      "rawDeleted": true,
+      "rawExists": false,
+      "rows": 1,
+      "controlPassed": true
+    },
+    {
+      "mode": "del-then-throw",
+      "threw": null,
+      "cleanupOutcome": "DISPOSED_RECOVERED_AFTER_POST_UNLINK_THROW",
+      "rawDeleted": true,
+      "rawExists": false,
+      "rows": 1,
+      "controlPassed": true
+    },
+    {
+      "mode": "read-eio",
+      "threw": null,
+      "cleanupOutcome": "DISPOSED_RECOVERED_AFTER_POST_UNLINK_READ_ERROR",
+      "rawDeleted": true,
+      "rawExists": false,
+      "rows": 1,
+      "controlPassed": true
+    },
+    {
+      "mode": "pre-fail",
+      "threw": "PRE_UNLINK_EPERM",
+      "cleanupOutcome": "UNLINK_FAILED_RAW_RETAINED",
+      "rawDeleted": false,
+      "rawExists": true,
+      "rows": 1,
+      "controlPassed": true
+    }
+  ],
+  "allReproduced": true
+}

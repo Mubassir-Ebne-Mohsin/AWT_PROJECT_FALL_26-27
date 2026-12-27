@@ -1,0 +1,178 @@
+TAP version 13
+# Subtest: 1. Deterministic 26-capture physical plan and 252-record unique offline plan
+ok 1 - 1. Deterministic 26-capture physical plan and 252-record unique offline plan
+  ---
+  duration_ms: 6.088
+  type: 'test'
+  ...
+# Subtest: 2. Storage feasibility proves dual-copy > 64 MiB and Option C single-copy fits inside 64 MiB pending sign-off
+ok 2 - 2. Storage feasibility proves dual-copy > 64 MiB and Option C single-copy fits inside 64 MiB pending sign-off
+  ---
+  duration_ms: 4890.6921
+  type: 'test'
+  ...
+# Subtest: 3. Locked 4x pooled fit enforces segment validity, sample floor, family and no held-out contamination
+ok 3 - 3. Locked 4x pooled fit enforces segment validity, sample floor, family and no held-out contamination
+  ---
+  duration_ms: 14.7433
+  type: 'test'
+  ...
+# Subtest: 4. Strict primary evaluator enforces 26/26, 54/54, parity, improvement, and blocks diagnostic override
+ok 4 - 4. Strict primary evaluator enforces 26/26, 54/54, parity, improvement, and blocks diagnostic override
+  ---
+  duration_ms: 7.8924
+  type: 'test'
+  ...
+# Subtest: 5. Diagnostics reconcile exact 252 records without double-counting and remain non-overriding
+ok 5 - 5. Diagnostics reconcile exact 252 records without double-counting and remain non-overriding
+  ---
+  duration_ms: 1.4265
+  type: 'test'
+  ...
+# Subtest: 6. Runner enforces preflight rejection before attempt consumption, cleanup, timing, bytes, receipts & no-retry
+ok 6 - 6. Runner enforces preflight rejection before attempt consumption, cleanup, timing, bytes, receipts & no-retry
+  ---
+  duration_ms: 258.4366
+  type: 'test'
+  ...
+# Subtest: 7. Offline slot skips persisted records on resume, stops on time/byte reserve, and cleans temp files
+ok 7 - 7. Offline slot skips persisted records on resume, stops on time/byte reserve, and cleans temp files
+  ---
+  duration_ms: 269.9184
+  type: 'test'
+  ...
+# Subtest: 8. Standalone workflow estimate distinguishes 26 captures, 6 logical batches & 6-7 invocations
+ok 8 - 8. Standalone workflow estimate distinguishes 26 captures, 6 logical batches & 6-7 invocations
+  ---
+  duration_ms: 0.2366
+  type: 'test'
+  ...
+# Subtest: 9. Primary evaluator rejects repeated seed, unregistered seed, missing 1 of 36 primary records, and identity mismatch
+ok 9 - 9. Primary evaluator rejects repeated seed, unregistered seed, missing 1 of 36 primary records, and identity mismatch
+  ---
+  duration_ms: 4.1316
+  type: 'test'
+  ...
+# Subtest: 10. Offline runner rejects forged/duplicate/tampered offline plans BEFORE attempt consumption
+ok 10 - 10. Offline runner rejects forged/duplicate/tampered offline plans BEFORE attempt consumption
+  ---
+  duration_ms: 47.143
+  type: 'test'
+  ...
+# Subtest: 11. Offline runner enforces heldout-3 -> offline-1 and offline-1 -> offline-2 continuation receipts before attempt consumption
+ok 11 - 11. Offline runner enforces heldout-3 -> offline-1 and offline-1 -> offline-2 continuation receipts before attempt consumption
+  ---
+  duration_ms: 168.6309
+  type: 'test'
+  ...
+# Subtest: 12. Option C schema bounds hold and admit all 26 physical captures (22ms floor) + 252 offline records inside 64 MiB
+ok 12 - 12. Option C schema bounds hold and admit all 26 physical captures (22ms floor) + 252 offline records inside 64 MiB
+  ---
+  duration_ms: 4416.1144
+  type: 'test'
+  ...
+# Subtest: 13. Empty-store 252-claimed-keys rejected with zero dispatch and fresh offline-1 rejects pre-existing records
+ok 13 - 13. Empty-store 252-claimed-keys rejected with zero dispatch and fresh offline-1 rejects pre-existing records
+  ---
+  duration_ms: 63.4017
+  type: 'test'
+  ...
+# Subtest: 14. Partial valid retention (SUCCESS + ERROR), exact resume with zero redispatch, and unresolved interrupted role
+ok 14 - 14. Partial valid retention (SUCCESS + ERROR), exact resume with zero redispatch, and unresolved interrupted role
+  ---
+  duration_ms: 14840.0075
+  type: 'test'
+  ...
+# Subtest: 15. Corrupted, stray, mismatched, stale, altered, and bad-predecessor records rejected before attempt consumption
+ok 15 - 15. Corrupted, stray, mismatched, stale, altered, and bad-predecessor records rejected before attempt consumption
+  ---
+  duration_ms: 904.778
+  type: 'test'
+  ...
+# Subtest: 16. Partial 251/252 cannot claim completion; valid 252/252 reconciles SUCCESS vs ERROR cleanly
+ok 16 - 16. Partial 251/252 cannot claim completion; valid 252/252 reconciles SUCCESS vs ERROR cleanly
+  ---
+  duration_ms: 43182.4858
+  type: 'test'
+  ...
+# Subtest: 17. Separate C/V locked-fit storage admission across 25/25, 22/22, 20/20, 20/25, 25/20, and infeasible 15/15 ms
+ok 17 - 17. Separate C/V locked-fit storage admission across 25/25, 22/22, 20/20, 20/25, 25/20, and infeasible 15/15 ms
+  ---
+  duration_ms: 6090.2685
+  type: 'test'
+  ...
+# Subtest: 18. Exact-cap, 1-byte-over-cap, write-boundary schema enforcement, and stdout verified disposal
+ok 18 - 18. Exact-cap, 1-byte-over-cap, write-boundary schema enforcement, and stdout verified disposal
+  ---
+  duration_ms: 2176.9811
+  type: 'test'
+  ...
+# Subtest: 19. Stale fit/plan after reservation and multi-unit cumulative batch overflow rejected before attempt consumption
+ok 19 - 19. Stale fit/plan after reservation and multi-unit cumulative batch overflow rejected before attempt consumption
+  ---
+  duration_ms: 2412.9835
+  type: 'test'
+  ...
+# Subtest: 20. Fit evidence preserved and heldout-1 attempt remains unconsumed after storage rejection
+ok 20 - 20. Fit evidence preserved and heldout-1 attempt remains unconsumed after storage rejection
+  ---
+  duration_ms: 1929.521
+  type: 'test'
+  ...
+# Subtest: 21. Blocker 1 fix: forged 15->25 ms means with unchanged hashes, stale stats, and replacement fits rejected before attempt
+ok 21 - 21. Blocker 1 fix: forged 15->25 ms means with unchanged hashes, stale stats, and replacement fits rejected before attempt
+  ---
+  duration_ms: 1049.7998
+  type: 'test'
+  ...
+# Subtest: 22. Absent/missing/tampered fit evidence, batch unit tampering, and heldout-1->2 immutable planIdentityHash
+ok 22 - 22. Absent/missing/tampered fit evidence, batch unit tampering, and heldout-1->2 immutable planIdentityHash
+  ---
+  duration_ms: 5021.1829
+  type: 'test'
+  ...
+# Subtest: 23. Blocker 2 fix: altered metric/error with recomputed recordHash, missing storeRecordsHash, and bad predecessor rejected
+ok 23 - 23. Blocker 2 fix: altered metric/error with recomputed recordHash, missing storeRecordsHash, and bad predecessor rejected
+  ---
+  duration_ms: 581.5251
+  type: 'test'
+  ...
+# Subtest: 24. Exclusive study lock contention and mid-invocation retained-subset tampering fail closed
+ok 24 - 24. Exclusive study lock contention and mid-invocation retained-subset tampering fail closed
+  ---
+  duration_ms: 243.2239
+  type: 'test'
+  ...
+# Subtest: 25. Blocker A physical (fit-1->fit-2) & fit reconstruction finalization guard + exact boundary timing (4999/5000/5001 ms)
+ok 25 - 25. Blocker A physical (fit-1->fit-2) & fit reconstruction finalization guard + exact boundary timing (4999/5000/5001 ms)
+  ---
+  duration_ms: 1149.3229
+  type: 'test'
+  ...
+# Subtest: 26. Blocker A offline (offline-1->offline-2), combined BYTE_CAP fault, live continuation binding & positive control
+ok 26 - 26. Blocker A offline (offline-1->offline-2), combined BYTE_CAP fault, live continuation binding & positive control
+  ---
+  duration_ms: 357.0799
+  type: 'test'
+  ...
+# Subtest: 27. Blocker B single-copy stdout disposal blocks empty/missing/extra/altered/reordered/duplicate/wrong-unit/symlink/short-write faults
+ok 27 - 27. Blocker B single-copy stdout disposal blocks empty/missing/extra/altered/reordered/duplicate/wrong-unit/symlink/short-write faults
+  ---
+  duration_ms: 447.8978
+  type: 'test'
+  ...
+# Subtest: 28. P5 metadata cap sums attempt+transcript+finalization+conflict and preserves exact P4 storage peaks
+ok 28 - 28. P5 metadata cap sums attempt+transcript+finalization+conflict and preserves exact P4 storage peaks
+  ---
+  duration_ms: 4790.0243
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 95690.2585

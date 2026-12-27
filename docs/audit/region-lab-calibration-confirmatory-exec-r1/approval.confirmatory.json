@@ -1,0 +1,20 @@
+{
+  "attemptsAuthorized": 0,
+  "authorized": false,
+  "authorizedAt": null,
+  "authorizedBatches": [],
+  "authorizedBy": null,
+  "authorizedOfflinePredictions": 0,
+  "authorizedPhysicalCaptures": 0,
+  "authorizedProbes": 0,
+  "automaticRetry": false,
+  "format": "RL_SV_CONFIRMATORY_APPROVAL_R1",
+  "gateChangesAuthorized": false,
+  "optionCStoragePolicyApproved": false,
+  "packetId": "rl-sv-confirmatory-r1-p10",
+  "packetSha256": "b090a86bd8fcfa9d9332ac606319f41c3878cda99aa33547c3a11751bdc8185d",
+  "packetStatus": "BLOCKED_PENDING_OPTION_C_STORAGE_POLICY_SIGNOFF_AND_LIVE_WIRING",
+  "productionPromotionAuthorized": false,
+  "releasePromotionAuthorized": false,
+  "statement": "INACTIVE & BLOCKED — P10 fixes the shared P9 completion/cleanup defect across the full save -> restart -> continuation -> cleanup lifecycle: (1) durable conflict-or-lock completion authority at OBSERVER_ACK_ATOMIC_RENAME (unconditional writeAndVerifyFinalizationConflict on every FAILED reconciliation — never trusts obsErr, ENOENT, or missing conflict file alone as proof of absence; retains study.lock.json and throws UNRECONCILABLE_OBSERVER_ACK_STORAGE_FAILURE if conflict write or read-back verification fails; verifyAuthoritativeUnitCompletion propagates allowedActiveLockInvocationId and rejects unresolved locks or lying unlinkSync leaving observer-ack.json behind REVOKED_ACK_REMOVED_DEFENSE_IN_DEPTH) and (2) 4-probe corroborated raw deletion under RL_SV_CONFIRMATORY_COLLECTION_PIN_V1 (lstat #1, readdir, open, lstat #2; silent no-op unlink detection; uncertainRawReservations + getEffectiveChargedBytes charged in reserveBytes/verifyStudyIntegrity; failedUnitCleanup recorded in process-transcript.json and runner result even under persistent readdirSync EIO; writeAllSync short-write loops in writeAtomicBuffer and consumeUnitAttemptAtomic; explicit failurePathPeaksByScenario) under unchanged 64 MiB cap (45.76 MiB peak at 25/25 ms, 50.51 MiB at 22/22 ms, 54.49 MiB at 20/20 ms, 69.19 MiB infeasible at 15/15 ms; 0 B delta vs P9; all 5 admitted worst-case failure-path peaks <= 64 MiB), pending Option C owner sign-off, offline-record size qualification, live V6 launcher + qualified native Win32 FILE_SHARE_READ pin + live parent observer wiring, independent review, and separate execution authorization."
+}

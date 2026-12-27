@@ -1,0 +1,578 @@
+{
+  "authorization": {
+    "attemptsAuthorized": 0,
+    "authorizedPhysicalCaptures": 0,
+    "authorizedProbes": 0,
+    "gateChanges": false,
+    "implementation": false,
+    "nativeCompilation": false,
+    "nativeLoading": false,
+    "newOfflinePredictions": false,
+    "physicalExecution": false,
+    "productionPromotion": false
+  },
+  "calibrationDecision": {
+    "decision": "RETAIN_PILOT_EVIDENCE_NOT_ACCEPTED_DESIGN_CONFIRMATORY_STUDY",
+    "focusAreas": [
+      "C/0.80 realization / seed sensitivity (>99% of finite-grid variance; 8/32 passed at each block length; more fitting samples alone unlikely to resolve it)",
+      "V/0.80 fitting-sample size (measured p95 213.59 ms below all nominal predictions 222.20-302.05 ms; 67.2% fit at L=32, 52.6% at L=128)",
+      "Interleaved family/load capture order to reduce session-position confounding vs campaign-r2"
+    ],
+    "followupStudyStatus": {
+      "complete": true,
+      "failedRecords": 0,
+      "missingRecords": 0,
+      "plannedRecords": 912,
+      "retainedRecords": 912,
+      "slot3Needed": false
+    },
+    "historicalCampaignStatus": {
+      "engineeringValid": true,
+      "historicalCampaignRewritten": false,
+      "historicalFailingCells": [
+        "heldout/C/0.80/2",
+        "heldout/V/0.20/1",
+        "heldout/V/0.80/3"
+      ],
+      "numericalAccepted": false,
+      "productionCalibrated": false,
+      "releaseAccepted": false,
+      "valueDecision": "INPUT_PROFILE_IMPROVEMENT_DEMONSTRATED"
+    },
+    "noteOnV0201": "All 9 fresh nominal seeds and all 32 combinations at each block length passed for heldout/V/0.20/1; the original campaign-r2 miss still counts under the registered rules.",
+    "standaloneDriftProbes": {
+      "authorizedProbes": 0,
+      "caveat": "Comparing per-request average overshoot shifts against end-to-end latency spreads cannot rule out timing drift because queueing at high utilization can amplify small service-time changes and the original capture order confounded timing with load and session effects.",
+      "status": "DEFERRED_LOWER_PRIORITY_NOT_RULED_OUT"
+    }
+  },
+  "evidenceBasis": {
+    "campaignReportSha256": "cb3395f6a390a07fdc184d826299659fb55e8062d8b5ad081095d6e9a34abbdc",
+    "empiricalAnalysisSha256": "267a4f2749d024c2d34befaf07608c289e10577a0fb0fd2bc7c4a6bd0d09bf1d",
+    "empiricalReportSha256": "5e94cd038790cc6b86c50e7977c26bc3372c5433b9f5002b26d0a5b1b4acfd08",
+    "followupDesignSha256": "d6b1da79d4701c5bd333c842901c051d162605f1ed728b429783bee716e8a1c8",
+    "preservationSha256": "1707b0ecf2f6928404776e16f6c3f792318c8c5ce716cebb6afe36d9efeddb75",
+    "slot2VerifiedOutcomeSha256": "8827c981df247d36bf326594305ad6231c41c642f5d3366fa31d22240c2e7797",
+    "v9PacketSha256": "353f304e07410e852582e25cc829b40572d976933c665efc6f0419f1ca1c13c2"
+  },
+  "fittingSampleSizeAblation": {
+    "canOverridePrimary": false,
+    "diagnosticOnly": true,
+    "extraOfflinePredictionRecords": 72,
+    "interSegmentConsistencyReported": true,
+    "note": "Compares 1x, 2x, and 4x fits against the same 18 fresh held-out captures on the 3 primary confirmatory seeds. Primary verdict always uses fit-4x-pooled.",
+    "postHocBestFitSelectionForbidden": true,
+    "tiers": [
+      {
+        "approxSamplesPerFamily": 1200,
+        "id": "fit-1x-seg1",
+        "role": "ABLATION_BASELINE",
+        "segments": [
+          1
+        ]
+      },
+      {
+        "approxSamplesPerFamily": 2400,
+        "id": "fit-2x-seg1-2",
+        "role": "ABLATION_INTERMEDIATE",
+        "segments": [
+          1,
+          2
+        ]
+      },
+      {
+        "approxSamplesPerFamily": 4800,
+        "id": "fit-4x-pooled",
+        "role": "PRIMARY_LOCKED_FIT",
+        "segments": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  "format": "RL_SV_CONFIRMATORY_DESIGN_R1",
+  "physicalPlan": {
+    "cleanupMaxMs": 30000,
+    "fitBatches": [
+      {
+        "batchId": "fit-1",
+        "drainMs": 5000,
+        "measurementMs": 240000,
+        "order": [
+          "fit/C/1",
+          "fit/V/1",
+          "fit/V/2",
+          "fit/C/2"
+        ],
+        "plannedWorkMsPerCell": 265000,
+        "rateRps": 5,
+        "warmupMs": 20000
+      },
+      {
+        "batchId": "fit-2",
+        "drainMs": 5000,
+        "measurementMs": 240000,
+        "order": [
+          "fit/V/3",
+          "fit/C/3",
+          "fit/C/4",
+          "fit/V/4"
+        ],
+        "plannedWorkMsPerCell": 265000,
+        "rateRps": 5,
+        "warmupMs": 20000
+      }
+    ],
+    "fitCaptures": 8,
+    "heldoutBatches": [
+      {
+        "batchId": "heldout-1",
+        "drainMs": 5000,
+        "measurementMsByFamily": {
+          "C": 189000,
+          "V": 190000
+        },
+        "order": [
+          "heldout/C/0.20/1",
+          "heldout/V/0.80/1",
+          "heldout/C/0.50/1",
+          "heldout/V/0.20/1",
+          "heldout/C/0.80/1",
+          "heldout/V/0.50/1"
+        ],
+        "plannedWorkMsByFamily": {
+          "C": 214000,
+          "V": 215000
+        },
+        "warmupMs": 20000
+      },
+      {
+        "batchId": "heldout-2",
+        "drainMs": 5000,
+        "measurementMsByFamily": {
+          "C": 189000,
+          "V": 190000
+        },
+        "order": [
+          "heldout/V/0.50/2",
+          "heldout/C/0.80/2",
+          "heldout/V/0.20/2",
+          "heldout/C/0.50/2",
+          "heldout/V/0.80/2",
+          "heldout/C/0.20/2"
+        ],
+        "plannedWorkMsByFamily": {
+          "C": 214000,
+          "V": 215000
+        },
+        "warmupMs": 20000
+      },
+      {
+        "batchId": "heldout-3",
+        "drainMs": 5000,
+        "measurementMsByFamily": {
+          "C": 189000,
+          "V": 190000
+        },
+        "order": [
+          "heldout/C/0.80/3",
+          "heldout/V/0.20/3",
+          "heldout/C/0.20/3",
+          "heldout/V/0.50/3",
+          "heldout/V/0.80/3",
+          "heldout/C/0.50/3"
+        ],
+        "plannedWorkMsByFamily": {
+          "C": 214000,
+          "V": 215000
+        },
+        "warmupMs": 20000
+      }
+    ],
+    "heldoutCaptures": 18,
+    "heldoutDataMustNeverEnterFit": true,
+    "interleavedDeconfounding": true,
+    "maxSingleCaptureWorkMs": 265000,
+    "requiresAllSegmentsIndividuallyValidBeforePooling": true,
+    "totalFreshCaptures": 26,
+    "totalPlannedFitWorkMs": 2120000,
+    "totalPlannedHeldoutWorkMs": 3861000,
+    "totalPlannedWorkMs": 5981000,
+    "v6MaxWorkMs": 300000
+  },
+  "primaryAcceptance": {
+    "expectedEligibleSamplesPerFamily": 4800,
+    "heldoutCellCount": 18,
+    "historicalCampaignRewritten": false,
+    "minSamplesPerIndividualSegment": 1000,
+    "passingSetsNumericalAccepted": true,
+    "passingSetsProductionCalibrated": false,
+    "passingSetsReleaseAccepted": false,
+    "primaryFitId": "fit-4x-pooled",
+    "primaryFitSegmentsPerFamily": 4,
+    "primaryPredictionSeedsCount": 3,
+    "requireAll26CapturesEngineeringValid": true,
+    "requireExactConstantControlParity": true,
+    "requiredCandidateDPasses": 54,
+    "requiredValueDecision": "INPUT_PROFILE_IMPROVEMENT_DEMONSTRATED",
+    "secondaryDiagnosticsCanOverridePrimary": false,
+    "totalCandidateDChecks": 54
+  },
+  "resourceAndStoragePolicy": {
+    "acRequired": true,
+    "automaticRetry": false,
+    "byteProjectionBasis": "Measured campaign-r2 byte totals with measured compact-JSON ratios (collection.json -27.0%, plan.json -37.3%)",
+    "cleanupMaxMs": 30000,
+    "maxCumulativeStudyBytes": 67108864,
+    "maxSingleWorkMs": 300000,
+    "minAvailableBeforeMiB": 2048,
+    "minAvailableDuringMiB": 1536,
+    "minLogicalCpus": 4,
+    "monitorIntervalMs": 500,
+    "monitorMaxGapMs": 1000,
+    "observedTypicalNotWorstCaseGuarantee": true,
+    "preUnitWorstCaseByteReservationRequired": true,
+    "projectedHeadroomBytes": 9688864,
+    "projectedOfflineRecordsBytes252": 2520000,
+    "projectedPhysicalBytes": {
+      "fitCaptures8": 7000000,
+      "heldoutCaptures18": 47900000,
+      "totalPhysicalCaptures26": 54900000
+    },
+    "projectedTotalStudyBytes": 57420000,
+    "serializationFormat": "COMPACT_CANONICAL_JSON_NO_INDENT",
+    "v6ActiveProcessLimit": 2,
+    "v6JobCommitMiB": 256,
+    "v6JobLimitsFlags": "0x2308"
+  },
+  "rules": {
+    "errorAbsolute": 0.01,
+    "errorRelative": 0.2,
+    "generatorMaxMs": 50,
+    "generatorP99Ms": 5,
+    "improvementRelative": 0.2,
+    "materialGapFloor": 0.05,
+    "maxEngineBytes": 268435456,
+    "maxEngineEvents": 2000000,
+    "maxEngineWallMs": 45000,
+    "maxEvents": 160000,
+    "maxInputBytes": 92160,
+    "maxMonitorSamples": 2000,
+    "maxRawBytes": 33554432,
+    "maxResultBytes": 2097152,
+    "maxRoots": 20000,
+    "maxRowBytes": 2048,
+    "minAvailableBeforeMiB": 2048,
+    "minAvailableDuringMiB": 1536,
+    "minCpus": 4,
+    "minSuccesses": 1000,
+    "monitorIntervalMs": 500,
+    "monitorMaxGapMs": 1000,
+    "p50AbsoluteMs": 1,
+    "p50Relative": 0.15,
+    "p95AbsoluteMs": 2,
+    "p95Relative": 0.2,
+    "throughputRelative": 0.1
+  },
+  "rulesSha256": "475226cd4881c90c97ff921abd71318a04dc5f9d9f173744768bd8418784e005",
+  "seedPolicy": {
+    "confirmPredictionSeeds": [
+      {
+        "key": "confirm-seed/0",
+        "seed": 2382576471
+      },
+      {
+        "key": "confirm-seed/1",
+        "seed": 511051075
+      },
+      {
+        "key": "confirm-seed/2",
+        "seed": 2371402243
+      }
+    ],
+    "derivation": "SHA256 UTF8(rl-sv-confirmatory-r1|key), first uint32 little-endian; nonzero and collision-free across campaign-r2, followup-r1, and confirmatory-r1 seeds",
+    "diagnosticSeedPanel": [
+      {
+        "key": "seed-panel/0",
+        "seed": 1760362066
+      },
+      {
+        "key": "seed-panel/1",
+        "seed": 1185420923
+      },
+      {
+        "key": "seed-panel/2",
+        "seed": 3706083664
+      },
+      {
+        "key": "seed-panel/3",
+        "seed": 390854353
+      },
+      {
+        "key": "seed-panel/4",
+        "seed": 1329600483
+      },
+      {
+        "key": "seed-panel/5",
+        "seed": 2295177586
+      },
+      {
+        "key": "seed-panel/6",
+        "seed": 3143045349
+      },
+      {
+        "key": "seed-panel/7",
+        "seed": 3168464306
+      },
+      {
+        "key": "seed-panel/8",
+        "seed": 1436604606
+      },
+      {
+        "key": "seed-panel/9",
+        "seed": 2952023639
+      },
+      {
+        "key": "seed-panel/10",
+        "seed": 1837386418
+      },
+      {
+        "key": "seed-panel/11",
+        "seed": 3249890613
+      }
+    ],
+    "disjointFromPriorCampaignAndFollowup": true,
+    "fitStreamSeeds": [
+      {
+        "cellId": "fit/C/1",
+        "family": "C",
+        "key": "fit-stream/C/1",
+        "seed": 886730028,
+        "segment": 1
+      },
+      {
+        "cellId": "fit/C/2",
+        "family": "C",
+        "key": "fit-stream/C/2",
+        "seed": 2511450778,
+        "segment": 2
+      },
+      {
+        "cellId": "fit/C/3",
+        "family": "C",
+        "key": "fit-stream/C/3",
+        "seed": 2622608774,
+        "segment": 3
+      },
+      {
+        "cellId": "fit/C/4",
+        "family": "C",
+        "key": "fit-stream/C/4",
+        "seed": 67887735,
+        "segment": 4
+      },
+      {
+        "cellId": "fit/V/1",
+        "family": "V",
+        "key": "fit-stream/V/1",
+        "seed": 3315653454,
+        "segment": 1
+      },
+      {
+        "cellId": "fit/V/2",
+        "family": "V",
+        "key": "fit-stream/V/2",
+        "seed": 1788440081,
+        "segment": 2
+      },
+      {
+        "cellId": "fit/V/3",
+        "family": "V",
+        "key": "fit-stream/V/3",
+        "seed": 4263115823,
+        "segment": 3
+      },
+      {
+        "cellId": "fit/V/4",
+        "family": "V",
+        "key": "fit-stream/V/4",
+        "seed": 2131904691,
+        "segment": 4
+      }
+    ],
+    "heldoutStreamSeeds": [
+      {
+        "cellId": "heldout/C/0.20/1",
+        "family": "C",
+        "key": "heldout-stream/C/0.20/1",
+        "rep": 1,
+        "rho": "0.20",
+        "seed": 3119556865
+      },
+      {
+        "cellId": "heldout/C/0.20/2",
+        "family": "C",
+        "key": "heldout-stream/C/0.20/2",
+        "rep": 2,
+        "rho": "0.20",
+        "seed": 539216510
+      },
+      {
+        "cellId": "heldout/C/0.20/3",
+        "family": "C",
+        "key": "heldout-stream/C/0.20/3",
+        "rep": 3,
+        "rho": "0.20",
+        "seed": 4002981860
+      },
+      {
+        "cellId": "heldout/C/0.50/1",
+        "family": "C",
+        "key": "heldout-stream/C/0.50/1",
+        "rep": 1,
+        "rho": "0.50",
+        "seed": 4111458373
+      },
+      {
+        "cellId": "heldout/C/0.50/2",
+        "family": "C",
+        "key": "heldout-stream/C/0.50/2",
+        "rep": 2,
+        "rho": "0.50",
+        "seed": 2719210745
+      },
+      {
+        "cellId": "heldout/C/0.50/3",
+        "family": "C",
+        "key": "heldout-stream/C/0.50/3",
+        "rep": 3,
+        "rho": "0.50",
+        "seed": 4089579429
+      },
+      {
+        "cellId": "heldout/C/0.80/1",
+        "family": "C",
+        "key": "heldout-stream/C/0.80/1",
+        "rep": 1,
+        "rho": "0.80",
+        "seed": 446550193
+      },
+      {
+        "cellId": "heldout/C/0.80/2",
+        "family": "C",
+        "key": "heldout-stream/C/0.80/2",
+        "rep": 2,
+        "rho": "0.80",
+        "seed": 3150698011
+      },
+      {
+        "cellId": "heldout/C/0.80/3",
+        "family": "C",
+        "key": "heldout-stream/C/0.80/3",
+        "rep": 3,
+        "rho": "0.80",
+        "seed": 841639468
+      },
+      {
+        "cellId": "heldout/V/0.20/1",
+        "family": "V",
+        "key": "heldout-stream/V/0.20/1",
+        "rep": 1,
+        "rho": "0.20",
+        "seed": 1647800665
+      },
+      {
+        "cellId": "heldout/V/0.20/2",
+        "family": "V",
+        "key": "heldout-stream/V/0.20/2",
+        "rep": 2,
+        "rho": "0.20",
+        "seed": 417850592
+      },
+      {
+        "cellId": "heldout/V/0.20/3",
+        "family": "V",
+        "key": "heldout-stream/V/0.20/3",
+        "rep": 3,
+        "rho": "0.20",
+        "seed": 2409238297
+      },
+      {
+        "cellId": "heldout/V/0.50/1",
+        "family": "V",
+        "key": "heldout-stream/V/0.50/1",
+        "rep": 1,
+        "rho": "0.50",
+        "seed": 3545912448
+      },
+      {
+        "cellId": "heldout/V/0.50/2",
+        "family": "V",
+        "key": "heldout-stream/V/0.50/2",
+        "rep": 2,
+        "rho": "0.50",
+        "seed": 4286582348
+      },
+      {
+        "cellId": "heldout/V/0.50/3",
+        "family": "V",
+        "key": "heldout-stream/V/0.50/3",
+        "rep": 3,
+        "rho": "0.50",
+        "seed": 1041348191
+      },
+      {
+        "cellId": "heldout/V/0.80/1",
+        "family": "V",
+        "key": "heldout-stream/V/0.80/1",
+        "rep": 1,
+        "rho": "0.80",
+        "seed": 890085754
+      },
+      {
+        "cellId": "heldout/V/0.80/2",
+        "family": "V",
+        "key": "heldout-stream/V/0.80/2",
+        "rep": 2,
+        "rho": "0.80",
+        "seed": 2165683729
+      },
+      {
+        "cellId": "heldout/V/0.80/3",
+        "family": "V",
+        "key": "heldout-stream/V/0.80/3",
+        "rep": 3,
+        "rho": "0.80",
+        "seed": 776233955
+      }
+    ],
+    "outcomeDrivenReplacementForbidden": true
+  },
+  "seedSensitivityCheck": {
+    "additionalDiagnosticSeedsCount": 12,
+    "canOverridePrimary": false,
+    "diagnosticOnly": true,
+    "logicalOfflineBatches": 6,
+    "majoritySeedOverrideForbidden": true,
+    "maxOfflineInvocationWallMs": 300000,
+    "nodeOldSpaceMiB": 256,
+    "note": "Reports full 15-seed finite-panel range, median, pass count, and paired M-D loss difference on fit-4x-pooled. Never substitutes majority pass or median seed for the strict 54/54 gate.",
+    "offlinePredictionRecords": 180,
+    "primarySeedsCount": 3,
+    "recordsPerBatch": 42,
+    "totalCombinedOfflineRecords": 252,
+    "totalPanelSeedsCount": 15
+  },
+  "status": "PROPOSED_DESIGN_ONLY_NOT_EXECUTABLE_OR_REGISTERED",
+  "timingResidualAudit": {
+    "appliesToAllFreshCaptures": 26,
+    "authorizedProbes": 0,
+    "causalClaim": "NONE_DESCRIPTIVE_ONLY",
+    "checksSessionPositionIndependentlyOfFamilyAndLoad": true,
+    "primitive": "computeTimingResiduals",
+    "standaloneDriftProbesStatus": "DEFERRED_LOWER_PRIORITY_NOT_RULED_OUT"
+  }
+}

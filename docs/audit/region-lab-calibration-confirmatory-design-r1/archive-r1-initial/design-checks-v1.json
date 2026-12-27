@@ -1,0 +1,72 @@
+{
+  "attemptSlot3Exists": false,
+  "authorizedOfflinePredictions": 0,
+  "authorizedPhysicalCaptures": 0,
+  "authorizedProbes": 0,
+  "checks": [
+    "DESIGN_ONLY_FORMAT",
+    "ALL_AUTHORIZATIONS_FALSE_OR_ZERO",
+    "ALL_27_RULES_EXACT",
+    "PRIMARY_GATE_STRICT_AND_SEPARATE",
+    "SEED_COUNTS",
+    "SEED_DERIVATION_AND_UINT32",
+    "SEED_UNIQUE_AND_DISJOINT_FROM_PRIOR",
+    "PHYSICAL_COUNTS_AND_V6_CEILING",
+    "FIT_BATCH_EXACT_SET",
+    "FIT_BATCH_INTERLEAVED",
+    "HELDOUT_BATCH_EXACT_SET",
+    "HELDOUT_BATCH_BALANCED_INTERLEAVED",
+    "HELDOUT_POSITION_FAMILY_BALANCE",
+    "HELDOUT_NEVER_ENTERS_FIT",
+    "FIT_ABLATION_NON_OVERRIDING",
+    "SEED_PANEL_NON_OVERRIDING",
+    "DRIFT_PROBES_DEFERRED_NOT_RULED_OUT",
+    "RESOURCE_AND_64MIB_BOUNDS_UNCHANGED",
+    "WORK_TIME_ARITHMETIC",
+    "EVIDENCE_BASIS_HASHES_MATCH"
+  ],
+  "checksPassed": 20,
+  "designSha256": "3239772757959c7e1b56165cb63228ec28fe4bca4b00b591af65e57ad30c6ac5",
+  "empiricalAnalysisIntact": true,
+  "externalV6Verified": 1,
+  "format": "RL_SV_CONFIRMATORY_DESIGN_CHECKS_R1",
+  "invalidDesignsRejected": 12,
+  "numericalAccepted": false,
+  "plannedOfflineRecords": 252,
+  "plannedPhysicalCaptures": 26,
+  "positionFamilyBalance": {
+    "early": {
+      "C": 3,
+      "V": 3
+    },
+    "late": {
+      "C": 3,
+      "V": 3
+    },
+    "middle": {
+      "C": 3,
+      "V": 3
+    }
+  },
+  "productionCalibrated": false,
+  "protectedFilesVerified": 599,
+  "rejections": [
+    "authorization_active",
+    "probe_authorized_nonzero",
+    "weakened_ram_floor",
+    "raised_byte_cap",
+    "weakened_p95_rule",
+    "relaxed_primary_gate_53_of_54",
+    "majority_seed_override_allowed",
+    "best_fit_selection_allowed",
+    "prior_seed_reused",
+    "v6_work_ceiling_exceeded",
+    "heldout_enters_fit",
+    "probes_marked_ruled_out"
+  ],
+  "releaseAccepted": false,
+  "rulesSha256": "475226cd4881c90c97ff921abd71318a04dc5f9d9f173744768bd8418784e005",
+  "status": "DESIGN_CONSISTENT_NOT_IMPLEMENTED_OR_REGISTERED",
+  "v9PacketPinsVerified": 21,
+  "verifierSha256": "3d644f7726fee515ab1cbc59caaa59fa500dc36dbd5d0dedfbad73f46fea3034"
+}

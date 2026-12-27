@@ -1,0 +1,30 @@
+{
+  "format": "RL_SV_CONFIRMATORY_V2_THREE_GAPS_REPRO_R1",
+  "reproducedAt": "2026-12-26T13:17:02.324Z",
+  "v2DesignSha256": "a242cc97077bb4840dc33ecf03dbab3df6cfa9e94d6d3b1eb6a2da915b573bac",
+  "v2VerifierSha256": "fa8c8016cab79f2398801fc79a4d9e8a93fa3611ff1da059674f1908d33eb99b",
+  "allThreeGapsReproduced": true,
+  "results": [
+    {
+      "id": "GAP_1_DUPLICATE_SEED_CELL_ID",
+      "mutation": "heldoutStreamSeeds[0].cellId = heldoutStreamSeeds[1].cellId (keys and numeric seeds unchanged)",
+      "v2PassedAllChecks": true,
+      "v2ChecksPassed": 24,
+      "v2Error": null
+    },
+    {
+      "id": "GAP_2_UNDERSTATED_DECLARED_MAX",
+      "mutation": "physicalPlan.maxSingleCaptureWorkMs = 1 (schedule unchanged; actual max 265000 ms)",
+      "v2PassedAllChecks": true,
+      "v2ChecksPassed": 24,
+      "v2Error": null
+    },
+    {
+      "id": "GAP_3_SHIFTED_PHASE_DURATIONS",
+      "mutation": "fit-1.warmupMs += 1000; fit-1.measurementMs -= 1000 (total unchanged at 265000 ms)",
+      "v2PassedAllChecks": true,
+      "v2ChecksPassed": 24,
+      "v2Error": null
+    }
+  ]
+}

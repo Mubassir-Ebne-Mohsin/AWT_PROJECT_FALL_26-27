@@ -1,0 +1,20 @@
+{
+  "attemptsAuthorized": 0,
+  "authorized": false,
+  "authorizedAt": null,
+  "authorizedBatches": [],
+  "authorizedBy": null,
+  "authorizedOfflinePredictions": 0,
+  "authorizedPhysicalCaptures": 0,
+  "authorizedProbes": 0,
+  "automaticRetry": false,
+  "format": "RL_SV_CONFIRMATORY_APPROVAL_R1",
+  "gateChangesAuthorized": false,
+  "optionCStoragePolicyApproved": false,
+  "packetId": "rl-sv-confirmatory-r1-p8",
+  "packetSha256": "3924a4335b9c0bdd01da7e8518ac57625e8a88438f6ef2f569f255a7c31a3a65",
+  "packetStatus": "BLOCKED_PENDING_OPTION_C_STORAGE_POLICY_SIGNOFF_AND_LIVE_WIRING",
+  "productionPromotionAuthorized": false,
+  "releasePromotionAuthorized": false,
+  "statement": "INACTIVE & BLOCKED — P8 fixes both P7 independent-review blockers: (1) authoritative disk-only observer reconciliation at OBSERVER_ACK_ATOMIC_RENAME (never passes untrusted callback digest/timing to verifyAuthoritativeUnitCompletion; reconciles callback mismatch or post-publish error from disk preserving postPublishDiagnostic; uses direct lstatSync statIfPresent instead of existsSync; calls removeUnverifiedObserverAck unconditionally without existsSync gate and records conflict on contradictory ENOENT so FAILED never coexists with an accepted ack on disk) and (2) explicit post-deletion cleanup recovery states under RL_SV_CONFIRMATORY_COLLECTION_PIN_V1 (recovers via pinned colFd re-hash or continuous non-deletable/non-writable pin + identity check on post-unlink read EIO while preserving raw-bypass failure and postUnlinkDiagnostic) under unchanged 64 MiB cap (45.76 MiB peak at 25/25 ms, 50.51 MiB at 22/22 ms, 54.49 MiB at 20/20 ms, 69.19 MiB infeasible at 15/15 ms; 0 B delta vs P7), pending Option C owner sign-off, offline-record size qualification, live V6 launcher + qualified native Win32 FILE_SHARE_READ pin + live parent observer wiring, independent review, and separate execution authorization."
+}

@@ -1,0 +1,1300 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import {
+  ADMITTED_MARKER_MAX_BYTES,
+  CONFIRMATORY_LIMITS,
+  EXPECTED_V6_JOB_LIMITS,
+  FAILURE_EVIDENCE_RESERVE_BYTES,
+  OFFLINE_RECORD_FORMAT,
+  OPTION_C_SCHEMA_BOUNDS,
+  QUALIFIED_V6_DLL_SHA256,
+  REGISTERED_PRIMARY_SEEDS,
+  canonical,
+  hash,
+  loadAndVerifyConfirmatoryDesign,
+  sha256File,
+} from './contract.mjs';
+import {
+  buildConfirmatoryOfflinePlan,
+  buildConfirmatoryPhysicalPlan,
+  generateAllHeldoutPlansFromLockedFits,
+  generateConfirmatoryCapturePlan,
+} from './planner.mjs';
+import {
+  admitFittingPhaseStorage,
+  assessConfirmatoryStorageFeasibility,
+  computeDeterministicConfirmatoryRootCounts,
+  createConfirmatoryStore,
+  validateCompactMonitorBound,
+  validateCompactRowBound,
+  verifyAndAdmitRemainingStudyStorage,
+} from './storage-store.mjs';
+import {
+  buildAblationFits,
+  buildLockedPooledFit,
+} from './pooled-fit.mjs';
+import {
+  evaluateConfirmatoryDiagnostics,
+  evaluateConfirmatoryPrimary,
+} from './evaluator.mjs';
+import {
+  estimateStandaloneWorkflow,
+  runConfirmatoryOfflineSlot,
+  runConfirmatoryPhysicalBatch,
+  validateOfflinePlanBeforeAttempt,
+} from './runner.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
+const { design, designSha256 } = loadAndVerifyConfirmatoryDesign(ROOT);
+
+function makeFakeClock(startMs = 0) {
+  let now = startMs;
+  return {
+    nowMs: () => now,
+    advance: (ms) => { now += ms; },
+    isoNow: () => new Date(1798280000000 + now).toISOString(),
+  };
+}
+
+function makeSyntheticFitSegment(family, segNum, count = 1005, overrides = {}) {
+  const rows = [];
+  for (let i = 0; i < count; i++) {
+    const start = 20000 + i * 200;
+    const appDur = family === 'C' ? 20.1 : 18 + (i % 5);
+    const stubDur = 5.02;
+    rows.push({
+      id: i,
+      scheduledMs: start,
+      targetMs: 20,
+      stubTargetMs: 5,
+      dispatchMs: start + 0.1,
+      serviceStartMs: start + 0.1,
+      serviceEndMs: start + 0.1 + appDur,
+      stubStartMs: start + 0.1 + appDur,
+      stubEndMs: start + 0.1 + appDur + stubDur,
+      appReleaseMs: start + 0.1 + appDur + stubDur,
+      terminalMs: start + 0.1 + appDur + stubDur,
+      outcome: 'SUCCESS',
+    });
+  }
+  const cellId = `fit/${family}/${segNum}`;
+  const base = {
+    cellId,
+    phase: 'fit',
+    family,
+    warmupMs: 20000,
+    measurementMs: 240000,
+    engineeringValid: true,
+    failures: [],
+    rows,
+    captureHash: hash({ cellId, count, seed: segNum }),
+  };
+  return { ...base, ...overrides };
+}
+
+function makeGoodHost() {
+  return { availableMiB: 3000, logicalCpus: 12, acStatus: 'Online' };
+}
+
+function makeGoodOutcome(unit) {
+  return {
+    v6DllSha256: QUALIFIED_V6_DLL_SHA256,
+    limitsFlags: '0x' + EXPECTED_V6_JOB_LIMITS.flags.toString(16),
+    jobCommitBytes: EXPECTED_V6_JOB_LIMITS.jobCommitBytes,
+    activeProcessLimit: EXPECTED_V6_JOB_LIMITS.activeProcessLimit,
+    minDuringAvailableMiB: 2800,
+    maxMonitorGapMs: 600,
+    exitCode: 0,
+    signal: null,
+    workDurationMs: unit.plannedWorkMs,
+    cleanupDurationMs: 120,
+    activeAfter: 0,
+    pidsAfter: 0,
+    tempRemoved: true,
+    collection: { unitId: unit.unitId, phase: unit.phase, rows: [] },
+  };
+}
+
+function makeValidMetrics(p50Ms = 25, p95Ms = 50, throughputRps = 8, errorRate = 0) {
+  return { offered: 1500, successes: 1500, failures: 0, unresolved: 0, throughputRps, errorRate, p50Ms, p95Ms };
+}
+
+test('1. Deterministic 26-capture physical plan and 252-record unique offline plan', () => {
+  const phys = buildConfirmatoryPhysicalPlan(design, { pooledFitTotalMeanMsByFamily: { C: 25, V: 25 } });
+  assert.equal(phys.totalUnits, 26);
+  assert.equal(phys.totalPlannedWorkMs, 5981000);
+  assert.equal(phys.fitUnits.length, 8);
+  assert.equal(phys.heldoutUnits.length, 18);
+  assert.equal(phys.heldoutUnits[0].window, 'early');
+  assert.equal(phys.heldoutUnits[2].window, 'middle');
+  assert.equal(phys.heldoutUnits[4].window, 'late');
+
+  const off = buildConfirmatoryOfflinePlan(design);
+  assert.equal(off.totalUniqueRecords, 252);
+  assert.equal(off.primaryConfirmatoryRecords, 36);
+  assert.equal(off.panel15SeedRecords, 180);
+  assert.equal(off.ablationExtraRecords, 72);
+  assert.equal(off.batches.length, 6);
+  assert.ok(off.batches.every(b => b.records.length === 42));
+  const allKeys = off.batches.flatMap(b => b.records.map(r => r.roleKey));
+  assert.equal(new Set(allKeys).size, 252);
+});
+
+test('2. Storage feasibility proves dual-copy > 64 MiB and Option C single-copy fits inside 64 MiB pending sign-off', () => {
+  const report = assessConfirmatoryStorageFeasibility(design);
+  assert.equal(report.capBytes, 67108864);
+  assert.equal(report.feasibleUnderRegisteredR2DualCopy, false);
+  assert.equal(report.feasibleUnderRegisteredR2SingleCopy, false);
+  assert.equal(report.feasibleUnderSchemaDualCopyAt22Ms, false);
+  assert.equal(report.feasibleUnderWorstCase, false);
+  assert.equal(report.feasibleOptionCAt25Ms, true);
+  assert.equal(report.feasibleOptionCAt22MsFloor, true);
+  assert.equal(report.optionCSignoffRequired, true);
+  assert.equal(report.status, 'OPTION_C_BOUND_PROVEN_PENDING_OWNER_SIGNOFF_AND_LIVE_WIRING');
+  assert.ok(report.unchangedR2RegisteredDualCopyBytesAt22Ms > report.capBytes);
+  assert.ok(report.at22MsFloor.dualCopyPersistentBytes > report.capBytes);
+  assert.ok(report.at25Ms.singleCopyPeakBytes <= report.capBytes);
+  assert.ok(report.at22MsFloor.singleCopyPeakBytes <= report.capBytes);
+  assert.equal(report.policyTermsRequiringOwnerSignoff.length, 2);
+});
+
+test('3. Locked 4x pooled fit enforces segment validity, sample floor, family and no held-out contamination', () => {
+  const segsC = [1, 2, 3, 4].map(n => makeSyntheticFitSegment('C', n));
+  const { fit1x, fit2x, fit4x } = buildAblationFits(segsC, 'C');
+  assert.equal(fit1x.sampleCount, 1005);
+  assert.equal(fit2x.sampleCount, 2010);
+  assert.equal(fit4x.sampleCount, 4020);
+  assert.equal(fit4x.lockedBeforeHeldout, true);
+  assert.equal(fit4x.isPrimaryFit, true);
+  assert.equal(fit1x.isPrimaryFit, false);
+
+  // Reject held-out contamination
+  assert.throws(() => buildLockedPooledFit([...segsC.slice(0, 3), makeSyntheticFitSegment('C', 4, 1005, { phase: 'heldout' })], 'C'), /HELDOUT_FIT_CONTAMINATION/);
+  // Reject cross-family contamination
+  assert.throws(() => buildLockedPooledFit([...segsC.slice(0, 3), makeSyntheticFitSegment('V', 4)], 'C'), /CROSS_FAMILY_FIT_CONTAMINATION/);
+  // Reject duplicate segment
+  assert.throws(() => buildLockedPooledFit([...segsC.slice(0, 3), makeSyntheticFitSegment('C', 1)], 'C'), /FIT_SEGMENT_DUPLICATE/);
+  // Reject < 1000 sample floor
+  assert.throws(() => buildLockedPooledFit([...segsC.slice(0, 3), makeSyntheticFitSegment('C', 4, 999)], 'C'), /FIT_SEGMENT_SAMPLE_FLOOR/);
+});
+
+test('4. Strict primary evaluator enforces 26/26, 54/54, parity, improvement, and blocks diagnostic override', () => {
+  const segsC = [1, 2, 3, 4].map(n => makeSyntheticFitSegment('C', n));
+  const segsV = [1, 2, 3, 4].map(n => makeSyntheticFitSegment('V', n));
+  const lockedFitC = buildLockedPooledFit(segsC, 'C');
+  const lockedFitV = buildLockedPooledFit(segsV, 'V');
+  const primarySeeds = design.seedPolicy.confirmPredictionSeeds.map(e => e.seed);
+
+  const captures = [
+    ...segsC.map(s => ({ ...s, measured: makeValidMetrics(25, 50, 8, 0) })),
+    ...segsV.map(s => ({ ...s, measured: makeValidMetrics(25, 50, 8, 0) })),
+  ];
+  const preds = new Map();
+  for (const family of ['C', 'V']) {
+    for (const rho of ['0.20', '0.50', '0.80']) {
+      for (let rep = 1; rep <= 3; rep++) {
+        const cellId = `heldout/${family}/${rho}/${rep}`;
+        captures.push({ cellId, phase: 'heldout', family, engineeringValid: true, failures: [], measured: makeValidMetrics(25, 100, 8, 0), rows: segsC[0].rows.slice(0, 10) });
+      }
+      for (const seed of primarySeeds) {
+        const mP95 = family === 'V' && rho !== '0.20' ? 140 : 100; // 40% error on M vs 0% on D
+        preds.set(`fit-4x-pooled|${family}|${rho}|M|${seed}`, { status: 'SUCCESS', metrics: makeValidMetrics(25, mP95, 8, 0) });
+        preds.set(`fit-4x-pooled|${family}|${rho}|D|${seed}`, { status: 'SUCCESS', metrics: makeValidMetrics(25, 100, 8, 0) });
+      }
+    }
+  }
+
+  const passRes = evaluateConfirmatoryPrimary({ physicalCaptures: captures, lockedFitC, lockedFitV, primaryPredictionSeeds: primarySeeds, primaryPredictionsByRoleKey: preds });
+  assert.equal(passRes.confirmatoryNumericalAccepted, true);
+  assert.equal(passRes.candidateDPassCount, 54);
+  assert.equal(passRes.releaseAccepted, false);
+  assert.equal(passRes.productionCalibrated, false);
+  assert.equal(passRes.secondaryDiagnosticsCanOverridePrimary, false);
+
+  // Single failing (family, rho, seed) prediction affects all 3 replicates -> 51/54 FAIL
+  const badPreds = new Map(preds);
+  badPreds.set(`fit-4x-pooled|V|0.80|D|${primarySeeds[0]}`, { status: 'SUCCESS', metrics: makeValidMetrics(25, 150, 8, 0) });
+  const failRes = evaluateConfirmatoryPrimary({ physicalCaptures: captures, lockedFitC, lockedFitV, primaryPredictionSeeds: primarySeeds, primaryPredictionsByRoleKey: badPreds });
+  assert.equal(failRes.confirmatoryNumericalAccepted, false);
+  assert.equal(failRes.candidateDPassCount, 51);
+
+  // Constant parity violation throws
+  const badParity = new Map(preds);
+  badParity.set(`fit-4x-pooled|C|0.50|D|${primarySeeds[0]}`, { status: 'SUCCESS', metrics: makeValidMetrics(26, 100, 8, 0) });
+  assert.throws(() => evaluateConfirmatoryPrimary({ physicalCaptures: captures, lockedFitC, lockedFitV, primaryPredictionSeeds: primarySeeds, primaryPredictionsByRoleKey: badParity }), /CONSTANT_CONTROL_PARITY_FAILED/);
+});
+
+test('5. Diagnostics reconcile exact 252 records without double-counting and remain non-overriding', () => {
+  const off = buildConfirmatoryOfflinePlan(design);
+  const retained = new Map();
+  for (const b of off.batches) {
+    for (const r of b.records) retained.set(r.roleKey, { status: 'SUCCESS' });
+  }
+  const diag = evaluateConfirmatoryDiagnostics({ offlinePlan: off, retainedRecordsByRoleKey: retained, physicalCaptures: [] });
+  assert.equal(diag.diagnosticOnly, true);
+  assert.equal(diag.canOverridePrimary, false);
+  assert.equal(diag.coverage.all252Present, true);
+  assert.equal(diag.coverage.primaryReusedWithoutDoubleCount, 36);
+  assert.equal(diag.coverage.panel15SeedRecords, 180);
+  assert.equal(diag.coverage.ablationExtraRecords, 72);
+
+  // Partial coverage rejected
+  retained.delete(off.batches[0].records[0].roleKey);
+  const partial = evaluateConfirmatoryDiagnostics({ offlinePlan: off, retainedRecordsByRoleKey: retained, physicalCaptures: [] });
+  assert.equal(partial.coverage.all252Present, false);
+  assert.equal(partial.coverage.missingKeys.length, 1);
+});
+
+test('6. Runner enforces preflight rejection before attempt consumption, cleanup, timing, bytes, receipts & no-retry', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-conf-runner-'));
+  try {
+    const store = createConfirmatoryStore({ studyDir: tmpDir, allowCreate: true });
+    const phys = buildConfirmatoryPhysicalPlan(design, { pooledFitTotalMeanMsByFamily: { C: 25, V: 25 } });
+    const fit1Units = phys.fitUnits.filter(u => u.batchId === 'fit-1');
+    const clock = makeFakeClock();
+    const packetSha = 'a'.repeat(64);
+    const liveReceipt = {
+      format: 'RL_SV_CONFIRMATORY_APPROVAL_R1',
+      packetSha256: packetSha,
+      authorized: true,
+      authorizedBatches: ['fit-1', 'fit-2'],
+      automaticRetry: false,
+      releasePromotionAuthorized: false,
+      productionPromotionAuthorized: false,
+      gateChangesAuthorized: false,
+      syntheticTestOnly: true,
+    };
+
+    // a) Synthetic receipt rejected in live mode BEFORE attempt consumption
+    const rej1 = runConfirmatoryPhysicalBatch({
+      batchId: 'fit-1', units: fit1Units, packetSha256: packetSha, receipt: liveReceipt,
+      store, hostProbe: makeGoodHost, workerLauncher: makeGoodOutcome, clock,
+      invocationId: 'inv-live-rej-01', isDryRunForTestOnly: false,
+    });
+    assert.equal(rej1.status, 'REJECTED_PREFLIGHT');
+    assert.equal(rej1.attemptConsumed, false);
+    assert.match(rej1.error, /SYNTHETIC_RECEIPT_FORBIDDEN_IN_LIVE_MODE/);
+
+    // b) Low RAM rejected BEFORE attempt consumption
+    const rej2 = runConfirmatoryPhysicalBatch({
+      batchId: 'fit-1', units: fit1Units, packetSha256: packetSha, receipt: liveReceipt,
+      store, hostProbe: () => ({ availableMiB: 1024, logicalCpus: 12, acStatus: 'Online' }),
+      workerLauncher: makeGoodOutcome, clock, invocationId: 'inv-ram-rej-02', isDryRunForTestOnly: true,
+    });
+    assert.equal(rej2.status, 'REJECTED_PREFLIGHT');
+    assert.equal(rej2.attemptConsumed, false);
+    assert.match(rej2.error, /PRELAUNCH_RAM_BELOW_2048/);
+
+    // c) Valid dry-run consumes attempt & completes fit-1
+    const ok1 = runConfirmatoryPhysicalBatch({
+      batchId: 'fit-1', units: fit1Units, packetSha256: packetSha, receipt: liveReceipt,
+      store, hostProbe: makeGoodHost, workerLauncher: makeGoodOutcome, clock,
+      invocationId: 'inv-fit1-ok-03', isDryRunForTestOnly: true,
+    });
+    assert.equal(ok1.status, 'VERIFIED_COMPLETED');
+    assert.equal(ok1.attemptConsumed, true);
+    assert.equal(ok1.completedUnits.length, 4);
+
+    // d) Retry of fit-1 blocked (single-use attempt)
+    assert.throws(() => runConfirmatoryPhysicalBatch({
+      batchId: 'fit-1', units: fit1Units, packetSha256: packetSha, receipt: liveReceipt,
+      store, hostProbe: makeGoodHost, workerLauncher: makeGoodOutcome, clock,
+      invocationId: 'inv-fit1-retry-04', isDryRunForTestOnly: true,
+    }), /UNIT_ATTEMPT_ALREADY_CONSUMED/);
+
+    // e) fit-2 without continuation receipt rejected BEFORE attempt consumption
+    const fit2Units = phys.fitUnits.filter(u => u.batchId === 'fit-2');
+    const rejCont = runConfirmatoryPhysicalBatch({
+      batchId: 'fit-2', units: fit2Units, packetSha256: packetSha, receipt: liveReceipt,
+      priorBatchEvidence: { batchId: 'fit-1', attemptSha256: ok1.attemptSha256, transcriptSha256: ok1.transcriptSha256 },
+      store, hostProbe: makeGoodHost, workerLauncher: makeGoodOutcome, clock,
+      invocationId: 'inv-fit2-nocont-05', isDryRunForTestOnly: true,
+    });
+    assert.equal(rejCont.status, 'REJECTED_PREFLIGHT');
+    assert.equal(rejCont.attemptConsumed, false);
+    assert.match(rejCont.error, /CONTINUATION_RECEIPT_MISSING/);
+
+    // f) Incomplete cleanup fails fit-2 and preserves evidence
+    const cont12 = {
+      format: 'RL_SV_CONFIRMATORY_CONTINUATION_R1',
+      templateOnly: false,
+      authorized: true,
+      ownerApproved: true,
+      packetSha256: packetSha,
+      fromBatch: 'fit-1',
+      toBatch: 'fit-2',
+      priorAttemptSha256: ok1.attemptSha256,
+      priorTranscriptSha256: ok1.transcriptSha256,
+      syntheticTestOnly: true,
+    };
+    const failClean = runConfirmatoryPhysicalBatch({
+      batchId: 'fit-2', units: fit2Units, packetSha256: packetSha, receipt: liveReceipt, continuationReceipt: cont12,
+      priorBatchEvidence: { batchId: 'fit-1', attemptSha256: ok1.attemptSha256, transcriptSha256: ok1.transcriptSha256 },
+      store, hostProbe: makeGoodHost,
+      workerLauncher: u => ({ ...makeGoodOutcome(u), activeAfter: 1 }),
+      clock, invocationId: 'inv-fit2-leak-06', isDryRunForTestOnly: true,
+    });
+    assert.equal(failClean.status, 'FAILED');
+    assert.equal(failClean.attemptConsumed, true);
+    assert.match(failClean.error, /CLEANUP_INCOMPLETE/);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('7. Offline slot skips persisted records on resume, stops on time/byte reserve, and cleans temp files', () => {
+  // Note (AGENTS.md): Updated from P2's obsolete empty-store caller-supplied retainedRoleKeys setup (Defect A).
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-conf-off-'));
+  try {
+    const store = createConfirmatoryStore({ studyDir: tmpDir, maxNewStudyBytes: 20 * 1024 * 1024, allowCreate: true });
+    const off = buildConfirmatoryOfflinePlan(design);
+    const clock = makeFakeClock();
+    const packetSha = 'b'.repeat(64);
+    const receipt = {
+      format: 'RL_SV_CONFIRMATORY_APPROVAL_R1', packetSha256: packetSha, authorized: true,
+      authorizedBatches: ['offline-1', 'offline-2'], automaticRetry: false, releasePromotionAuthorized: false,
+      productionPromotionAuthorized: false, gateChangesAuthorized: false, syntheticTestOnly: true,
+    };
+    const priorHeldout3 = { batchId: 'heldout-3', attemptSha256: 'c'.repeat(64), transcriptSha256: 'd'.repeat(64) };
+    const contH3ToOff1 = {
+      format: 'RL_SV_CONFIRMATORY_CONTINUATION_R1', templateOnly: false, authorized: true, ownerApproved: true,
+      packetSha256: packetSha, fromBatch: 'heldout-3', toBatch: 'offline-1',
+      priorAttemptSha256: priorHeldout3.attemptSha256, priorTranscriptSha256: priorHeldout3.transcriptSha256,
+      syntheticTestOnly: true,
+    };
+    // Run offline-1: 4 records x 60s = 240s > 225s effective window -> stops cleanly with 4 persisted records
+    const res1 = runConfirmatoryOfflineSlot({
+      slotId: 'offline-1', offlinePlan: off,
+      packetSha256: packetSha, receipt, continuationReceipt: contH3ToOff1, priorBatchEvidence: priorHeldout3,
+      store,
+      enginePredict: () => { clock.advance(60000); return { status: 'SUCCESS' }; },
+      clock, invocationId: 'inv-off-01', isDryRunForTestOnly: true,
+    });
+    assert.equal(res1.status, 'VERIFIED_COMPLETED');
+    assert.equal(res1.skippedCount, 0);
+    assert.equal(res1.processedCount, 4);
+    assert.equal(res1.persistedTotalCount, 4);
+    assert.equal(res1.all252OutcomesRetained, false);
+    assert.equal(res1.slotCleanPartialInvocation, true);
+    assert.equal(res1.stopReason, 'INSUFFICIENT_TIME_RESERVE');
+
+    // Resume in offline-2: skips the 4 verified disk records without redispatch
+    const clock2 = makeFakeClock();
+    const contOff1To2 = {
+      format: 'RL_SV_CONFIRMATORY_CONTINUATION_R1', templateOnly: false, authorized: true, ownerApproved: true,
+      packetSha256: packetSha, fromBatch: 'offline-1', toBatch: 'offline-2',
+      priorAttemptSha256: res1.attemptSha256, priorTranscriptSha256: res1.transcriptSha256,
+      syntheticTestOnly: true,
+    };
+    const res2 = runConfirmatoryOfflineSlot({
+      slotId: 'offline-2', offlinePlan: off,
+      packetSha256: packetSha, receipt, continuationReceipt: contOff1To2,
+      priorBatchEvidence: { batchId: 'offline-1', attemptSha256: res1.attemptSha256, transcriptSha256: res1.transcriptSha256 },
+      store,
+      enginePredict: () => { clock2.advance(120000); return { status: 'SUCCESS' }; },
+      clock: clock2, invocationId: 'inv-off-02', isDryRunForTestOnly: true,
+    });
+    assert.equal(res2.status, 'VERIFIED_COMPLETED');
+    assert.equal(res2.skippedCount, 4);
+    assert.equal(res2.processedCount, 2);
+    assert.equal(res2.persistedTotalCount, 6);
+    assert.equal(res2.stopReason, 'INSUFFICIENT_TIME_RESERVE');
+
+    // Byte exhaustion test
+    const tinyStore = createConfirmatoryStore({ studyDir: path.join(tmpDir, 'tiny'), maxNewStudyBytes: 1024, allowCreate: true });
+    assert.throws(() => tinyStore.reserveForOfflineUnit('test-role'), /STORAGE_CAP_EXCEEDED/);
+
+    // Interrupted atomic write cleans up temp file
+    const intStore = createConfirmatoryStore({
+      studyDir: path.join(tmpDir, 'int'), allowCreate: true,
+      beforeRenameHook: () => { throw new Error('INJECTED_RENAME_IO_ERROR'); },
+    });
+    assert.throws(() => intStore.writeCompactArtifact('a.json', { ok: true }), /INJECTED_RENAME_IO_ERROR/);
+    assert.equal(fs.existsSync(path.join(tmpDir, 'int/a.json')), false);
+    assert.equal(fs.readdirSync(path.join(tmpDir, 'int')).filter(f => f.includes('.tmp.')).length, 0);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('8. Standalone workflow estimate distinguishes 26 captures, 6 logical batches & 6-7 invocations', () => {
+  const wf = estimateStandaloneWorkflow();
+  assert.equal(wf.physicalCaptures, 26);
+  assert.equal(wf.physicalStandaloneInvocations, 5);
+  assert.equal(wf.offlineLogicalBatches, 6);
+  assert.equal(wf.offlineUniqueRecords, 252);
+  assert.equal(wf.totalStandaloneInvocationsNominal, 6);
+  assert.equal(wf.totalStandaloneInvocationsContingency, 7);
+});
+
+function makePrimaryEvalFixture() {
+  const segsC = [1, 2, 3, 4].map(n => makeSyntheticFitSegment('C', n));
+  const segsV = [1, 2, 3, 4].map(n => makeSyntheticFitSegment('V', n));
+  const lockedFitC = buildLockedPooledFit(segsC, 'C');
+  const lockedFitV = buildLockedPooledFit(segsV, 'V');
+  const captures = [
+    ...segsC.map(s => ({ ...s, measured: makeValidMetrics(25, 50, 8, 0) })),
+    ...segsV.map(s => ({ ...s, measured: makeValidMetrics(25, 50, 8, 0) })),
+  ];
+  const preds = new Map();
+  for (const family of ['C', 'V']) {
+    for (const rho of ['0.20', '0.50', '0.80']) {
+      for (let rep = 1; rep <= 3; rep++) {
+        captures.push({
+          cellId: `heldout/${family}/${rho}/${rep}`, phase: 'heldout', family,
+          engineeringValid: true, failures: [], measured: makeValidMetrics(25, 100, 8, 0), rows: segsC[0].rows.slice(0, 5),
+        });
+      }
+      for (const seed of REGISTERED_PRIMARY_SEEDS) {
+        const mP95 = family === 'V' && rho !== '0.20' ? 140 : 100;
+        preds.set(`fit-4x-pooled|${family}|${rho}|M|${seed}`, { status: 'SUCCESS', seed, family, rho, candidate: 'M', fitTier: 'fit-4x-pooled', metrics: makeValidMetrics(25, mP95, 8, 0) });
+        preds.set(`fit-4x-pooled|${family}|${rho}|D|${seed}`, { status: 'SUCCESS', seed, family, rho, candidate: 'D', fitTier: 'fit-4x-pooled', metrics: makeValidMetrics(25, 100, 8, 0) });
+      }
+    }
+  }
+  return { captures, lockedFitC, lockedFitV, preds };
+}
+
+test('9. Primary evaluator rejects repeated seed, unregistered seed, missing 1 of 36 primary records, and identity mismatch', () => {
+  const { captures, lockedFitC, lockedFitV, preds } = makePrimaryEvalFixture();
+  const s0 = REGISTERED_PRIMARY_SEEDS[0];
+
+  // a) Repeated primary seed [s0, s0, s0] with 12 unique M/D records must NEVER award 54/54
+  const preds12 = new Map([...preds.entries()].filter(([k]) => k.endsWith(`|${s0}`)));
+  assert.equal(preds12.size, 12);
+  assert.throws(
+    () => evaluateConfirmatoryPrimary({
+      physicalCaptures: captures, lockedFitC, lockedFitV,
+      primaryPredictionSeeds: [s0, s0, s0], primaryPredictionsByRoleKey: preds12,
+    }),
+    /PRIMARY_SEED_DUPLICATE/
+  );
+
+  // b) Unregistered 3 distinct seeds rejected
+  assert.throws(
+    () => evaluateConfirmatoryPrimary({
+      physicalCaptures: captures, lockedFitC, lockedFitV,
+      primaryPredictionSeeds: [1, 2, 3], primaryPredictionsByRoleKey: preds,
+    }),
+    /PRIMARY_SEEDS_NOT_REGISTERED/
+  );
+
+  // c) Missing 1 of 36 distinct primary M/D records (35/36) cannot accept or complete
+  const preds35 = new Map(preds);
+  const droppedKey = `fit-4x-pooled|C|0.20|M|${s0}`;
+  preds35.delete(droppedKey);
+  const res35 = evaluateConfirmatoryPrimary({
+    physicalCaptures: captures, lockedFitC, lockedFitV,
+    primaryPredictionSeeds: [...REGISTERED_PRIMARY_SEEDS], primaryPredictionsByRoleKey: preds35,
+  });
+  assert.equal(res35.studyComplete, false);
+  assert.equal(res35.confirmatoryNumericalAccepted, false);
+  assert.equal(res35.distinctPrimaryRecordsValidCount, 35);
+  assert.ok(res35.reasons.some(r => r.startsWith('MISSING_OR_FAILED_PRIMARY_RECORD:')));
+
+  // d) Record seed identity mismatch rejected
+  const predsBadId = new Map(preds);
+  const badKey = `fit-4x-pooled|V|0.50|D|${REGISTERED_PRIMARY_SEEDS[1]}`;
+  predsBadId.set(badKey, { ...preds.get(badKey), seed: s0 });
+  assert.throws(
+    () => evaluateConfirmatoryPrimary({
+      physicalCaptures: captures, lockedFitC, lockedFitV,
+      primaryPredictionSeeds: [...REGISTERED_PRIMARY_SEEDS], primaryPredictionsByRoleKey: predsBadId,
+    }),
+    /PRIMARY_RECORD_IDENTITY_MISMATCH/
+  );
+});
+
+test('10. Offline runner rejects forged/duplicate/tampered offline plans BEFORE attempt consumption', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-conf-plan-'));
+  try {
+    const store = createConfirmatoryStore({ studyDir: tmpDir, allowCreate: true });
+    const packetSha = 'e'.repeat(64);
+    const receipt = {
+      format: 'RL_SV_CONFIRMATORY_APPROVAL_R1', packetSha256: packetSha, authorized: true,
+      authorizedBatches: ['offline-1'], automaticRetry: false, releasePromotionAuthorized: false,
+      productionPromotionAuthorized: false, gateChangesAuthorized: false, syntheticTestOnly: true,
+    };
+    const prior = { batchId: 'heldout-3', attemptSha256: '1'.repeat(64), transcriptSha256: '2'.repeat(64) };
+    const cont = {
+      format: 'RL_SV_CONFIRMATORY_CONTINUATION_R1', templateOnly: false, authorized: true, ownerApproved: true,
+      packetSha256: packetSha, fromBatch: 'heldout-3', toBatch: 'offline-1',
+      priorAttemptSha256: prior.attemptSha256, priorTranscriptSha256: prior.transcriptSha256, syntheticTestOnly: true,
+    };
+    const clock = makeFakeClock();
+    const attemptPath = path.join(tmpDir, 'attempts/attempt.offline-1.json');
+
+    // a) Forged totalUniqueRecords: 252 with 1 batch / 1 fake record
+    const forged = { totalUniqueRecords: 252, batches: [{ batchId: 'offline-1', records: [{ roleKey: 'fake' }] }] };
+    const r1 = runConfirmatoryOfflineSlot({
+      slotId: 'offline-1', offlinePlan: forged, packetSha256: packetSha, receipt,
+      continuationReceipt: cont, priorBatchEvidence: prior, store,
+      enginePredict: () => ({ status: 'SUCCESS' }), clock, invocationId: 'inv-forged-01', isDryRunForTestOnly: true,
+    });
+    assert.equal(r1.status, 'REJECTED_PREFLIGHT');
+    assert.equal(r1.attemptConsumed, false);
+    assert.equal(fs.existsSync(attemptPath), false);
+    assert.ok(fs.existsSync(path.join(tmpDir, 'process-evidence/rejected/offline-1.rejected-inv-forged-01.json')));
+
+    // b) Duplicate role across 6 batches of 42 (even with recomputed workHash & planHash)
+    const valid = buildConfirmatoryOfflinePlan(design);
+    const dupBatches = valid.batches.map((b, i) => {
+      if (i !== 1) return b;
+      const recs = [...b.records];
+      recs[0] = valid.batches[0].records[0];
+      return { ...b, records: recs, workHash: hash(recs.map(r => r.roleKey)) };
+    });
+    const dupBody = {
+      version: valid.version, totalUniqueRecords: 252, primaryConfirmatoryRecords: 36,
+      panel15SeedRecords: 180, ablationExtraRecords: 72, batches: dupBatches,
+    };
+    const dupPlan = { ...dupBody, planHash: hash(dupBody) };
+    const r2 = runConfirmatoryOfflineSlot({
+      slotId: 'offline-1', offlinePlan: dupPlan, packetSha256: packetSha, receipt,
+      continuationReceipt: cont, priorBatchEvidence: prior, store,
+      enginePredict: () => ({ status: 'SUCCESS' }), clock, invocationId: 'inv-duprole-02', isDryRunForTestOnly: true,
+    });
+    assert.equal(r2.status, 'REJECTED_PREFLIGHT');
+    assert.equal(r2.attemptConsumed, false);
+    assert.match(r2.error, /OFFLINE_PLAN_DUPLICATE_ROLE/);
+    assert.equal(fs.existsSync(attemptPath), false);
+
+    // c) Tampered batch workHash rejected
+    const badHashBatches = valid.batches.map((b, i) => i === 0 ? { ...b, workHash: '0'.repeat(64) } : b);
+    const badHashPlan = { ...valid, batches: badHashBatches };
+    assert.throws(() => validateOfflinePlanBeforeAttempt(badHashPlan), /OFFLINE_PLAN_BATCH_WORKHASH_MISMATCH/);
+
+    // d) Tampered planHash rejected
+    assert.throws(() => validateOfflinePlanBeforeAttempt({ ...valid, planHash: '0'.repeat(64) }), /OFFLINE_PLAN_HASH_MISMATCH/);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('11. Offline runner enforces heldout-3 -> offline-1 and offline-1 -> offline-2 continuation receipts before attempt consumption', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-conf-offcont-'));
+  try {
+    const store = createConfirmatoryStore({ studyDir: tmpDir, allowCreate: true });
+    const valid = buildConfirmatoryOfflinePlan(design);
+    const packetSha = 'f'.repeat(64);
+    const receipt = {
+      format: 'RL_SV_CONFIRMATORY_APPROVAL_R1', packetSha256: packetSha, authorized: true,
+      authorizedBatches: ['offline-1', 'offline-2'], automaticRetry: false, releasePromotionAuthorized: false,
+      productionPromotionAuthorized: false, gateChangesAuthorized: false, syntheticTestOnly: true,
+    };
+    const priorH3 = { batchId: 'heldout-3', attemptSha256: '3'.repeat(64), transcriptSha256: '4'.repeat(64) };
+    const clock = makeFakeClock();
+    const attempt1Path = path.join(tmpDir, 'attempts/attempt.offline-1.json');
+    const attempt2Path = path.join(tmpDir, 'attempts/attempt.offline-2.json');
+
+    // a) Missing continuation receipt leaves attempt unused
+    const rMissing = runConfirmatoryOfflineSlot({
+      slotId: 'offline-1', offlinePlan: valid, packetSha256: packetSha, receipt,
+      priorBatchEvidence: priorH3, store, enginePredict: () => ({ status: 'SUCCESS' }),
+      clock, invocationId: 'inv-offcont-miss-01', isDryRunForTestOnly: true,
+    });
+    assert.equal(rMissing.status, 'REJECTED_PREFLIGHT');
+    assert.equal(rMissing.attemptConsumed, false);
+    assert.match(rMissing.error, /CONTINUATION_RECEIPT_MISSING/);
+    assert.equal(fs.existsSync(attempt1Path), false);
+
+    // b) Wrong fromBatch (heldout-2 instead of heldout-3) rejected
+    const badFromCont = {
+      format: 'RL_SV_CONFIRMATORY_CONTINUATION_R1', templateOnly: false, authorized: true, ownerApproved: true,
+      packetSha256: packetSha, fromBatch: 'heldout-2', toBatch: 'offline-1',
+      priorAttemptSha256: priorH3.attemptSha256, priorTranscriptSha256: priorH3.transcriptSha256, syntheticTestOnly: true,
+    };
+    const rWrongFrom = runConfirmatoryOfflineSlot({
+      slotId: 'offline-1', offlinePlan: valid, packetSha256: packetSha, receipt,
+      continuationReceipt: badFromCont, priorBatchEvidence: { ...priorH3, batchId: 'heldout-2' },
+      store, enginePredict: () => ({ status: 'SUCCESS' }),
+      clock, invocationId: 'inv-offcont-from-02', isDryRunForTestOnly: true,
+    });
+    assert.equal(rWrongFrom.status, 'REJECTED_PREFLIGHT');
+    assert.equal(rWrongFrom.attemptConsumed, false);
+    assert.match(rWrongFrom.error, /PRIOR_BATCH_ID_MISMATCH/);
+    assert.equal(fs.existsSync(attempt1Path), false);
+
+    // c) Synthetic continuation receipt rejected in live mode
+    const validH3Cont = {
+      format: 'RL_SV_CONFIRMATORY_CONTINUATION_R1', templateOnly: false, authorized: true, ownerApproved: true,
+      packetSha256: packetSha, fromBatch: 'heldout-3', toBatch: 'offline-1',
+      priorAttemptSha256: priorH3.attemptSha256, priorTranscriptSha256: priorH3.transcriptSha256, syntheticTestOnly: true,
+    };
+    const liveReceipt = { ...receipt, syntheticTestOnly: false };
+    const rLiveSyn = runConfirmatoryOfflineSlot({
+      slotId: 'offline-1', offlinePlan: valid, packetSha256: packetSha, receipt: liveReceipt,
+      continuationReceipt: validH3Cont, priorBatchEvidence: priorH3, store, enginePredict: () => ({ status: 'SUCCESS' }),
+      clock, invocationId: 'inv-offcont-live-03', isDryRunForTestOnly: false,
+    });
+    assert.equal(rLiveSyn.status, 'REJECTED_PREFLIGHT');
+    assert.equal(rLiveSyn.attemptConsumed, false);
+    assert.match(rLiveSyn.error, /SYNTHETIC_CONTINUATION_FORBIDDEN_IN_LIVE_MODE/);
+    assert.equal(fs.existsSync(attempt1Path), false);
+
+    // d) Template-only continuation receipt rejected
+    const rTemplate = runConfirmatoryOfflineSlot({
+      slotId: 'offline-1', offlinePlan: valid, packetSha256: packetSha, receipt,
+      continuationReceipt: { ...validH3Cont, templateOnly: true }, priorBatchEvidence: priorH3,
+      store, enginePredict: () => ({ status: 'SUCCESS' }),
+      clock, invocationId: 'inv-offcont-tmpl-04', isDryRunForTestOnly: true,
+    });
+    assert.equal(rTemplate.status, 'REJECTED_PREFLIGHT');
+    assert.equal(rTemplate.attemptConsumed, false);
+    assert.match(rTemplate.error, /CONTINUATION_IS_TEMPLATE/);
+    assert.equal(fs.existsSync(attempt1Path), false);
+
+    // e) Valid heldout-3 -> offline-1 succeeds even after prior preflight rejections (no permanent transcript collision!)
+    const ok1 = runConfirmatoryOfflineSlot({
+      slotId: 'offline-1', offlinePlan: valid, packetSha256: packetSha, receipt,
+      continuationReceipt: validH3Cont, priorBatchEvidence: priorH3,
+      store, enginePredict: () => { clock.advance(250000); return { status: 'SUCCESS' }; },
+      clock, invocationId: 'inv-offcont-ok-05', isDryRunForTestOnly: true,
+    });
+    assert.equal(ok1.status, 'VERIFIED_COMPLETED');
+    assert.equal(ok1.attemptConsumed, true);
+    assert.ok(fs.existsSync(path.join(tmpDir, 'process-evidence/offline-1.process-transcript.json')));
+
+    // f) offline-2 cannot reuse heldout-3 -> offline-1 continuation receipt
+    const rReuse = runConfirmatoryOfflineSlot({
+      slotId: 'offline-2', offlinePlan: valid, packetSha256: packetSha, receipt,
+      continuationReceipt: validH3Cont, priorBatchEvidence: priorH3,
+      store, enginePredict: () => ({ status: 'SUCCESS' }),
+      clock, invocationId: 'inv-off2-reuse-06', isDryRunForTestOnly: true,
+    });
+    assert.equal(rReuse.status, 'REJECTED_PREFLIGHT');
+    assert.equal(rReuse.attemptConsumed, false);
+    assert.match(rReuse.error, /PRIOR_BATCH_ID_MISMATCH/);
+    assert.equal(fs.existsSync(attempt2Path), false);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('12. Option C schema bounds hold and admit all 26 physical captures (22ms floor) + 252 offline records inside 64 MiB', () => {
+  // a) Exact worst-case compact JSON schema checks (Zod-validated)
+  const worstMs = Number('1.1111111111111112e-100');
+  const worstTarget = 199.99999999999997;
+  const rowBytes = validateCompactRowBound({
+    id: 19999, scheduledMs: worstMs, targetMs: worstTarget, stubTargetMs: worstTarget,
+    dispatchMs: worstMs, serviceStartMs: worstMs, serviceEndMs: worstMs,
+    stubStartMs: worstMs, stubEndMs: worstMs, appReleaseMs: worstMs, terminalMs: worstMs, outcome: 'UNRESOLVED',
+  });
+  assert.ok(rowBytes <= OPTION_C_SCHEMA_BOUNDS.maxRowBytesCompact, `rowBytes=${rowBytes}`);
+  const monBytes = validateCompactMonitorBound({ atMs: worstMs, availableMiB: 999999.9999999999, descendants: 32 });
+  assert.ok(monBytes <= OPTION_C_SCHEMA_BOUNDS.maxMonitorBytesCompact, `monBytes=${monBytes}`);
+  const arrBytes = Buffer.byteLength(
+    JSON.stringify(canonical({ id: 19999, scheduledMs: worstMs, targetMs: worstTarget, stubTargetMs: worstTarget })) + ',',
+    'utf8'
+  );
+  assert.ok(arrBytes <= OPTION_C_SCHEMA_BOUNDS.maxArrivalBytesCompact, `arrBytes=${arrBytes}`);
+
+  // b) End-to-end worst-case 26 physical + 252 offline + 7 invocations reservation simulation at 22.0 ms floor
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-conf-optc-'));
+  try {
+    const store = createConfirmatoryStore({ studyDir: tmpDir, maxNewStudyBytes: CONFIRMATORY_LIMITS.maxCumulativeStudyBytes, allowCreate: true });
+    const counts = computeDeterministicConfirmatoryRootCounts(design, OPTION_C_SCHEMA_BOUNDS.minAssumedPooledFitTotalMeanMs);
+    assert.equal(counts.fitRoots, 10307);
+    assert.equal(counts.total26Roots, 95558);
+
+    const phys = buildConfirmatoryPhysicalPlan(design, { pooledFitTotalMeanMsByFamily: { C: 22.0, V: 22.0 } });
+    const allPhys = [...phys.fitUnits, ...phys.heldoutUnits];
+    assert.equal(allPhys.length, 26);
+
+    // Reserve and persist exact worst-case Option C single-copy persistent bytes for all 26 captures (incl. 26th capture!)
+    const capDir = path.join(tmpDir, 'captures');
+    fs.mkdirSync(capDir, { recursive: true });
+    let lastPhysReservation = null;
+    for (const u of allPhys) {
+      lastPhysReservation = store.reserveForPhysicalUnit(u);
+      const n = counts.perCaptureCounts[u.unitId];
+      const persistentCaptureBytes =
+        n * (OPTION_C_SCHEMA_BOUNDS.maxRowBytesCompact + OPTION_C_SCHEMA_BOUNDS.maxArrivalBytesCompact) +
+        OPTION_C_SCHEMA_BOUNDS.maxCaptureHeaderBytes +
+        OPTION_C_SCHEMA_BOUNDS.maxPlanHeaderBytes +
+        OPTION_C_SCHEMA_BOUNDS.maxMonitorSamplesPerCapture * OPTION_C_SCHEMA_BOUNDS.maxMonitorBytesCompact;
+      fs.writeFileSync(path.join(capDir, `${u.unitId.replace(/\//g, '_')}.bin`), Buffer.alloc(persistentCaptureBytes));
+    }
+    assert.ok(lastPhysReservation.projectedBytes <= CONFIRMATORY_LIMITS.maxCumulativeStudyBytes);
+
+    // Add worst-case metadata budget for 7 standalone invocations
+    const metaDir = path.join(tmpDir, 'metadata');
+    fs.mkdirSync(metaDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(metaDir, 'invocations.bin'),
+      Buffer.alloc(OPTION_C_SCHEMA_BOUNDS.maxStandaloneInvocations * OPTION_C_SCHEMA_BOUNDS.maxMetadataBytesPerInvocation)
+    );
+
+    // Reserve and persist exact worst-case 16,384 B for all 252 offline records (incl. 252nd record!)
+    const off = buildConfirmatoryOfflinePlan(design);
+    const allOffline = off.batches.flatMap(b => b.records);
+    assert.equal(allOffline.length, 252);
+    const recDir = path.join(tmpDir, 'records');
+    fs.mkdirSync(recDir, { recursive: true });
+    let lastOffReservation = null;
+    for (const r of allOffline) {
+      lastOffReservation = store.reserveForOfflineUnit(r.roleKey);
+      fs.writeFileSync(
+        path.join(recDir, `${hash({ roleKey: r.roleKey }).slice(0, 24)}.json`),
+        Buffer.alloc(OPTION_C_SCHEMA_BOUNDS.maxConfirmatoryOfflineRecordBytes)
+      );
+    }
+    assert.ok(lastOffReservation.projectedBytes <= CONFIRMATORY_LIMITS.maxCumulativeStudyBytes);
+    const integrity = store.verifyStudyIntegrity();
+    assert.equal(integrity.verified, true);
+    assert.ok(integrity.totalBytes <= CONFIRMATORY_LIMITS.maxCumulativeStudyBytes);
+
+    // c) Oversized offline record (> 16,384 B) rejected strictly
+    assert.throws(
+      () => store.writeOfflineRecord('oversized-role', { payload: 'x'.repeat(OPTION_C_SCHEMA_BOUNDS.maxConfirmatoryOfflineRecordBytes) }),
+      /OFFLINE_RECORD_SCHEMA_CAP_EXCEEDED/
+    );
+
+    // d) Over-cap extra reservation still rejected
+    const headroom = CONFIRMATORY_LIMITS.maxCumulativeStudyBytes - store.getTotalBytesUsed();
+    assert.throws(() => store.reserveBytes(headroom + 1, 'OVER_CAP'), /STORAGE_CAP_EXCEEDED/);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+function makeOfflineTestFixtures(packetSha = 'a'.repeat(64)) {
+  const receipt = {
+    format: 'RL_SV_CONFIRMATORY_APPROVAL_R1', packetSha256: packetSha, authorized: true,
+    authorizedBatches: ['fit-1', 'fit-2', 'heldout-1', 'heldout-2', 'heldout-3', 'offline-1', 'offline-2'],
+    automaticRetry: false, releasePromotionAuthorized: false,
+    productionPromotionAuthorized: false, gateChangesAuthorized: false, syntheticTestOnly: true,
+  };
+  const makeCont = (fromBatch, toBatch, prior) => ({
+    format: 'RL_SV_CONFIRMATORY_CONTINUATION_R1', templateOnly: false, authorized: true, ownerApproved: true,
+    packetSha256: packetSha, fromBatch, toBatch,
+    priorAttemptSha256: prior.attemptSha256, priorTranscriptSha256: prior.transcriptSha256,
+    syntheticTestOnly: true,
+  });
+  return { packetSha, receipt, makeCont };
+}
+
+function makeSyntheticLockedFitWithMean(family, targetMeanMs) {
+  const appMean = targetMeanMs - 5.0;
+  const segs = [1, 2, 3, 4].map(segNum => {
+    const count = 1005;
+    const rows = Array.from({ length: count }, (_, i) => {
+      const start = 20000 + i * 200;
+      const appDur = family === 'C' ? appMean : appMean + ((i % 3) - 1) * (appMean * 0.4);
+      const stubDur = 5.0;
+      return {
+        id: i, scheduledMs: start, targetMs: 20, stubTargetMs: 5,
+        dispatchMs: start + 0.1, serviceStartMs: start + 0.1,
+        serviceEndMs: start + 0.1 + appDur,
+        stubStartMs: start + 0.1 + appDur,
+        stubEndMs: start + 0.1 + appDur + stubDur,
+        appReleaseMs: start + 0.1 + appDur + stubDur,
+        terminalMs: start + 0.1 + appDur + stubDur,
+        outcome: 'SUCCESS',
+      };
+    });
+    const cellId = `fit/${family}/${segNum}`;
+    return {
+      cellId, phase: 'fit', family, warmupMs: 20000, measurementMs: 240000,
+      engineeringValid: true, failures: [], rows, captureHash: hash({ cellId, targetMeanMs, segNum }),
+    };
+  });
+  return { segs, lockedFit: buildLockedPooledFit(segs, family) };
+}
+
+test('13. Empty-store 252-claimed-keys rejected with zero dispatch and fresh offline-1 rejects pre-existing records', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-conf-p3-t13-'));
+  try {
+    const store = createConfirmatoryStore({ studyDir: tmpDir, allowCreate: true });
+    const off = buildConfirmatoryOfflinePlan(design);
+    const all252 = off.batches.flatMap(b => b.records.map(r => r.roleKey));
+    const { packetSha, receipt, makeCont } = makeOfflineTestFixtures('1'.repeat(64));
+    const priorH3 = { batchId: 'heldout-3', attemptSha256: '2'.repeat(64), transcriptSha256: '3'.repeat(64) };
+    let engineCalls = 0;
+
+    // a) Exact Defect A reproduction: empty store + 252 claimed retainedRoleKeys
+    const resA = runConfirmatoryOfflineSlot({
+      slotId: 'offline-1', offlinePlan: off, retainedRoleKeys: new Set(all252),
+      packetSha256: packetSha, receipt, continuationReceipt: makeCont('heldout-3', 'offline-1', priorH3),
+      priorBatchEvidence: priorH3, store,
+      enginePredict: () => { engineCalls++; throw new Error('ENGINE_MUST_NOT_BE_CALLED'); },
+      clock: makeFakeClock(), invocationId: 'inv-t13-empty-01', isDryRunForTestOnly: true,
+    });
+    assert.equal(resA.status, 'REJECTED_PREFLIGHT');
+    assert.equal(resA.attemptConsumed, false);
+    assert.equal(engineCalls, 0);
+    assert.match(resA.error, /RETAINED_ROLE_KEYS_MISMATCH_DISK/);
+    assert.equal(fs.existsSync(path.join(tmpDir, 'attempts/attempt.offline-1.json')), false);
+    assert.ok(fs.existsSync(path.join(tmpDir, 'process-evidence/rejected/offline-1.rejected-inv-t13-empty-01.json')));
+
+    // b) Fresh offline-1 rejects unsupported pre-existing record on disk
+    const r0 = off.batches[0].records[0];
+    store.writeOfflineRecord(r0.roleKey, {
+      format: OFFLINE_RECORD_FORMAT, version: 'RL-SV-CONFIRMATORY-R1', packetSha256: packetSha,
+      slotId: 'offline-1', invocationId: 'stale-inv-0001',
+      ...r0, fitHash: null, status: 'SUCCESS', inputHash: '4'.repeat(64), metrics: { ok: true }, errorCode: null,
+    });
+    const resB = runConfirmatoryOfflineSlot({
+      slotId: 'offline-1', offlinePlan: off,
+      packetSha256: packetSha, receipt, continuationReceipt: makeCont('heldout-3', 'offline-1', priorH3),
+      priorBatchEvidence: priorH3, store,
+      enginePredict: () => { engineCalls++; return { status: 'SUCCESS' }; },
+      clock: makeFakeClock(), invocationId: 'inv-t13-stale-02', isDryRunForTestOnly: true,
+    });
+    assert.equal(resB.status, 'REJECTED_PREFLIGHT');
+    assert.equal(resB.attemptConsumed, false);
+    assert.equal(engineCalls, 0);
+    assert.equal(fs.existsSync(path.join(tmpDir, 'attempts/attempt.offline-1.json')), false);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('14. Partial valid retention (SUCCESS + ERROR), exact resume with zero redispatch, and unresolved interrupted role', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-conf-p3-t14-'));
+  try {
+    const store = createConfirmatoryStore({ studyDir: tmpDir, allowCreate: true });
+    const off = buildConfirmatoryOfflinePlan(design);
+    const { packetSha, receipt, makeCont } = makeOfflineTestFixtures('5'.repeat(64));
+    const priorH3 = { batchId: 'heldout-3', attemptSha256: '6'.repeat(64), transcriptSha256: '7'.repeat(64) };
+    const clock1 = makeFakeClock();
+    const seen1 = [];
+    const res1 = runConfirmatoryOfflineSlot({
+      slotId: 'offline-1', offlinePlan: off,
+      packetSha256: packetSha, receipt, continuationReceipt: makeCont('heldout-3', 'offline-1', priorH3),
+      priorBatchEvidence: priorH3, store,
+      enginePredict: (entry) => {
+        seen1.push(entry.roleKey);
+        clock1.advance(60000);
+        if (seen1.length === 2) throw new Error('SYNTHETIC_ENGINE_BOOM');
+        return { status: 'SUCCESS', metrics: makeValidMetrics(25, 50, 8, 0) };
+      },
+      clock: clock1, invocationId: 'inv-t14-slot1-01', isDryRunForTestOnly: true,
+    });
+    assert.equal(res1.status, 'VERIFIED_COMPLETED');
+    assert.equal(res1.processedCount, 4);
+    assert.equal(res1.persistedSuccessCount, 3);
+    assert.equal(res1.persistedErrorCount, 1);
+    assert.equal(res1.all252OutcomesRetained, false);
+    assert.equal(res1.slotCleanPartialInvocation, true);
+
+    // Simulate an interrupted 5th role: admitted marker exists without durable record
+    const interruptedRole = off.batches[0].records[4].roleKey;
+    store.writeAdmittedRoleMarker(interruptedRole, { slotId: 'offline-1', invocationId: 'inv-t14-slot1-01', packetSha256: packetSha });
+
+    // Resume in offline-2: skips 4 durable (3 SUCCESS + 1 ERROR) AND skips interrupted 5th role without auto-retry!
+    const seen2 = [];
+    const prior1 = { batchId: 'offline-1', attemptSha256: res1.attemptSha256, transcriptSha256: res1.transcriptSha256 };
+    const res2 = runConfirmatoryOfflineSlot({
+      slotId: 'offline-2', offlinePlan: off,
+      packetSha256: packetSha, receipt, continuationReceipt: makeCont('offline-1', 'offline-2', prior1),
+      priorBatchEvidence: prior1, store,
+      enginePredict: (entry) => { seen2.push(entry.roleKey); return { status: 'SUCCESS', metrics: makeValidMetrics(25, 50, 8, 0) }; },
+      clock: makeFakeClock(), invocationId: 'inv-t14-slot2-02', isDryRunForTestOnly: true,
+    });
+    assert.equal(res2.status, 'VERIFIED_COMPLETED');
+    assert.equal(res2.skippedCount, 4);
+    assert.equal(res2.unresolvedSkippedCount, 1);
+    assert.equal(seen2.includes(interruptedRole), false);
+    for (const k of seen1) assert.equal(seen2.includes(k), false);
+    assert.equal(res2.processedCount, 247);
+    assert.equal(res2.persistedTotalCount, 251);
+    assert.equal(res2.unresolvedInterruptedCount, 1);
+    assert.equal(res2.all252OutcomesRetained, false);
+    assert.equal(res2.studyCompletionState, 'INCOMPLETE_WITH_UNRESOLVED_INTERRUPTED');
+    assert.equal(res2.slotCleanPartialInvocation, false);
+    assert.notEqual(res2.stopReason, 'ALL_252_RECORDS_COMPLETE');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('15. Corrupted, stray, mismatched, stale, altered, and bad-predecessor records rejected before attempt consumption', () => {
+  const off = buildConfirmatoryOfflinePlan(design);
+  const { packetSha, receipt, makeCont } = makeOfflineTestFixtures('8'.repeat(64));
+  const priorH3 = { batchId: 'heldout-3', attemptSha256: '9'.repeat(64), transcriptSha256: 'a'.repeat(64) };
+  const fitC = makeSyntheticLockedFitWithMean('C', 25.0).lockedFit;
+
+  function setupSlot1() {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-conf-p3-t15-'));
+    const store = createConfirmatoryStore({ studyDir: dir, allowCreate: true });
+    const clock = makeFakeClock();
+    const res1 = runConfirmatoryOfflineSlot({
+      slotId: 'offline-1', offlinePlan: off, lockedFitC: fitC,
+      packetSha256: packetSha, receipt, continuationReceipt: makeCont('heldout-3', 'offline-1', priorH3),
+      priorBatchEvidence: priorH3, store,
+      enginePredict: () => { clock.advance(120000); return { status: 'SUCCESS', metrics: makeValidMetrics(25, 50, 8, 0) }; },
+      clock, invocationId: 'inv-t15-slot1-01', isDryRunForTestOnly: true,
+    });
+    assert.equal(res1.processedCount, 2);
+    return { dir, store, res1, prior1: { batchId: 'offline-1', attemptSha256: res1.attemptSha256, transcriptSha256: res1.transcriptSha256 } };
+  }
+
+  const cases = [
+    ['MALFORMED_JSON', (dir) => {
+      const f = fs.readdirSync(path.join(dir, 'records'))[0];
+      fs.writeFileSync(path.join(dir, 'records', f), '{broken', 'utf8');
+    }, /RECORD_MALFORMED_JSON/],
+    ['STRAY_FILE', (dir) => {
+      fs.writeFileSync(path.join(dir, 'records', 'stray.txt'), 'nope', 'utf8');
+    }, /RECORDS_UNEXPECTED_FILENAME/],
+    ['ALTERED_RECORD_HASH', (dir) => {
+      const f = fs.readdirSync(path.join(dir, 'records'))[0];
+      const full = path.join(dir, 'records', f);
+      const j = JSON.parse(fs.readFileSync(full, 'utf8'));
+      j.seed = 123456;
+      fs.writeFileSync(full, JSON.stringify(j), 'utf8');
+    }, /RECORD_ROLE_FIELD_MISMATCH|RECORD_HASH_MISMATCH/],
+    ['DUPLICATE_RECORD_FILENAME', (dir) => {
+      const f = fs.readdirSync(path.join(dir, 'records'))[0];
+      const content = fs.readFileSync(path.join(dir, 'records', f), 'utf8');
+      fs.writeFileSync(path.join(dir, 'records', 'f'.repeat(24) + '.json'), content, 'utf8');
+    }, /RECORD_FILENAME_ROLE_MISMATCH/],
+    ['STALE_PACKET_SHA', (dir) => {
+      const f = fs.readdirSync(path.join(dir, 'records'))[0];
+      const full = path.join(dir, 'records', f);
+      const j = JSON.parse(fs.readFileSync(full, 'utf8'));
+      const { recordHash: _rh, ...body } = j;
+      body.packetSha256 = '0'.repeat(64);
+      fs.writeFileSync(full, JSON.stringify({ ...body, recordHash: hash(body) }), 'utf8');
+    }, /RECORD_PACKET_SHA_MISMATCH/],
+    ['BAD_PREDECESSOR_TRANSCRIPT_HASH', (dir) => {
+      const p = path.join(dir, 'process-evidence/offline-1.process-transcript.json');
+      fs.appendFileSync(p, ' ', 'utf8');
+    }, /PREDECESSOR_TRANSCRIPT_DISK_HASH_MISMATCH/],
+    ['MISSING_PREDECESSOR_ATTEMPT', (dir) => {
+      fs.unlinkSync(path.join(dir, 'attempts/attempt.offline-1.json'));
+    }, /PREDECESSOR_ATTEMPT_MISSING_ON_DISK/],
+  ];
+
+  for (const [label, corruptFn, expectedRe] of cases) {
+    const { dir, store, prior1 } = setupSlot1();
+    try {
+      corruptFn(dir);
+      const res2 = runConfirmatoryOfflineSlot({
+        slotId: 'offline-2', offlinePlan: off, lockedFitC: fitC,
+        packetSha256: packetSha, receipt, continuationReceipt: makeCont('offline-1', 'offline-2', prior1),
+        priorBatchEvidence: prior1, store,
+        enginePredict: () => { throw new Error('MUST_NOT_RUN'); },
+        clock: makeFakeClock(), invocationId: `inv-t15-${label.slice(0, 8)}`, isDryRunForTestOnly: true,
+      });
+      assert.equal(res2.status, 'REJECTED_PREFLIGHT', label);
+      assert.equal(res2.attemptConsumed, false, label);
+      assert.match(res2.error, expectedRe, label);
+      assert.equal(fs.existsSync(path.join(dir, 'attempts/attempt.offline-2.json')), false, label);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
+});
+
+test('16. Partial 251/252 cannot claim completion; valid 252/252 reconciles SUCCESS vs ERROR cleanly', () => {
+  const off = buildConfirmatoryOfflinePlan(design);
+  const { packetSha, receipt, makeCont } = makeOfflineTestFixtures('c'.repeat(64));
+  const priorH3 = { batchId: 'heldout-3', attemptSha256: 'd'.repeat(64), transcriptSha256: 'e'.repeat(64) };
+
+  // a) 251/252 partial run
+  const dirA = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-conf-p3-t16a-'));
+  try {
+    const store = createConfirmatoryStore({ studyDir: dirA, allowCreate: true });
+    const clock = makeFakeClock();
+    let count = 0;
+    const res = runConfirmatoryOfflineSlot({
+      slotId: 'offline-1', offlinePlan: off,
+      packetSha256: packetSha, receipt, continuationReceipt: makeCont('heldout-3', 'offline-1', priorH3),
+      priorBatchEvidence: priorH3, store,
+      enginePredict: () => {
+        count++;
+        if (count === 251) clock.advance(230000);
+        return { status: 'SUCCESS', metrics: makeValidMetrics(25, 50, 8, 0) };
+      },
+      clock, invocationId: 'inv-t16-251-01', isDryRunForTestOnly: true,
+    });
+    assert.equal(res.persistedTotalCount, 251);
+    assert.equal(res.all252OutcomesRetained, false);
+    assert.equal(res.all252Succeeded, false);
+    assert.equal(res.studyCompletionState, 'PARTIAL_RETAINED');
+    assert.notEqual(res.stopReason, 'ALL_252_RECORDS_COMPLETE');
+  } finally {
+    fs.rmSync(dirA, { recursive: true, force: true });
+  }
+
+  // b) 252/252 all SUCCESS
+  const dirB = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-conf-p3-t16b-'));
+  try {
+    const store = createConfirmatoryStore({ studyDir: dirB, allowCreate: true });
+    const res = runConfirmatoryOfflineSlot({
+      slotId: 'offline-1', offlinePlan: off,
+      packetSha256: packetSha, receipt, continuationReceipt: makeCont('heldout-3', 'offline-1', priorH3),
+      priorBatchEvidence: priorH3, store,
+      enginePredict: () => ({ status: 'SUCCESS', metrics: makeValidMetrics(25, 50, 8, 0) }),
+      clock: makeFakeClock(), invocationId: 'inv-t16-252ok-02', isDryRunForTestOnly: true,
+    });
+    assert.equal(res.persistedTotalCount, 252);
+    assert.equal(res.persistedSuccessCount, 252);
+    assert.equal(res.persistedErrorCount, 0);
+    assert.equal(res.all252OutcomesRetained, true);
+    assert.equal(res.all252Succeeded, true);
+    assert.equal(res.studyCompletionState, 'ALL_252_OUTCOMES_RETAINED_ALL_SUCCESS');
+    assert.equal(res.stopReason, 'ALL_252_RECORDS_COMPLETE');
+    assert.equal(res.confirmatoryNumericalAccepted, false);
+    assert.equal(res.releaseAccepted, false);
+  } finally {
+    fs.rmSync(dirB, { recursive: true, force: true });
+  }
+
+  // c) 251 SUCCESS + 1 ERROR (retained ERROR stays visible, NOT counted as success, and fails primary eval)
+  const dirC = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-conf-p3-t16c-'));
+  try {
+    const store = createConfirmatoryStore({ studyDir: dirC, allowCreate: true });
+    const firstKey = off.batches[0].records[0].roleKey;
+    const res = runConfirmatoryOfflineSlot({
+      slotId: 'offline-1', offlinePlan: off,
+      packetSha256: packetSha, receipt, continuationReceipt: makeCont('heldout-3', 'offline-1', priorH3),
+      priorBatchEvidence: priorH3, store,
+      enginePredict: (entry) => entry.roleKey === firstKey
+        ? { status: 'ERROR', errorCode: 'SYNTHETIC_FAILURE' }
+        : { status: 'SUCCESS', metrics: makeValidMetrics(25, 50, 8, 0) },
+      clock: makeFakeClock(), invocationId: 'inv-t16-252err-03', isDryRunForTestOnly: true,
+    });
+    assert.equal(res.persistedTotalCount, 252);
+    assert.equal(res.persistedSuccessCount, 251);
+    assert.equal(res.persistedErrorCount, 1);
+    assert.equal(res.all252OutcomesRetained, true);
+    assert.equal(res.all252Succeeded, false);
+    assert.equal(res.studyCompletionState, 'ALL_252_OUTCOMES_RETAINED_WITH_ERRORS');
+
+    const { captures, lockedFitC, lockedFitV, preds } = makePrimaryEvalFixture();
+    const predsWithErr = new Map(preds);
+    predsWithErr.set(firstKey, { status: 'ERROR', errorCode: 'SYNTHETIC_FAILURE' });
+    const evalRes = evaluateConfirmatoryPrimary({
+      physicalCaptures: captures, lockedFitC, lockedFitV,
+      primaryPredictionSeeds: [...REGISTERED_PRIMARY_SEEDS], primaryPredictionsByRoleKey: predsWithErr,
+    });
+    assert.equal(evalRes.confirmatoryNumericalAccepted, false);
+    assert.equal(evalRes.studyComplete, false);
+  } finally {
+    fs.rmSync(dirC, { recursive: true, force: true });
+  }
+});
+
+test('17. Separate C/V locked-fit storage admission across 25/25, 22/22, 20/20, 20/25, 25/20, and infeasible 15/15 ms', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-conf-p3-t17-'));
+  try {
+    const store = createConfirmatoryStore({ studyDir: tmpDir, allowCreate: true });
+    // Populate actual retained fit-phase persistent bytes so remaining-study admission matches full-study execution order
+    const fitPlan = buildConfirmatoryPhysicalPlan(design);
+    const fitAdm = admitFittingPhaseStorage({ store, design, remainingFitUnits: fitPlan.fitUnits, remainingFitBatches: 2 });
+    assert.equal(fitAdm.admitted, true);
+    fs.writeFileSync(path.join(tmpDir, 'retained-fit-phase.bin'), Buffer.alloc(fitAdm.projectedFinalPersistentBytes));
+
+    const results = {};
+    for (const [label, meanC, meanV] of [['25/25', 25, 25], ['22/22', 22, 22], ['20/20', 20, 20], ['20/25', 20, 25], ['25/20', 25, 20], ['15/15', 15, 15]]) {
+      const fC = makeSyntheticLockedFitWithMean('C', meanC);
+      const fV = makeSyntheticLockedFitWithMean('V', meanV);
+      const adm = verifyAndAdmitRemainingStudyStorage({
+        store, design,
+        fitSegmentsC: fC.segs, fitSegmentsV: fV.segs,
+        lockedFitC: fC.lockedFit, lockedFitV: fV.lockedFit,
+        remainingPhysicalBatchIds: ['heldout-1', 'heldout-2', 'heldout-3'],
+        remainingOfflineSlots: 2, verifiedPersistedOfflineCount: 0,
+        packetSha256: 'a'.repeat(64),
+      });
+      results[label] = adm;
+    }
+    assert.equal(results['25/25'].admitted, true);
+    assert.equal(results['22/22'].admitted, true);
+    // Actual execution-order peak for 20/20 fits inside 64 MiB (NO hard-coded 22 ms cutoff!)
+    assert.equal(results['20/20'].admitted, true);
+    assert.ok(results['20/20'].projectedPeakBytes > results['22/22'].projectedPeakBytes);
+    assert.ok(results['22/22'].projectedPeakBytes > results['25/25'].projectedPeakBytes);
+    // Asymmetric 20/25 and 25/20 must differ (separate C and V rates!)
+    assert.notEqual(results['20/25'].projectedPeakBytes, results['25/20'].projectedPeakBytes);
+    assert.notEqual(results['20/25'].heldoutPlans.totalHeldoutPlanBytes, results['25/20'].heldoutPlans.totalHeldoutPlanBytes);
+    // Infeasible 15/15 exceeds 64 MiB and reports exact positive shortfallBytes
+    assert.equal(results['15/15'].admitted, false);
+    assert.ok(results['15/15'].shortfallBytes > 0);
+    assert.equal(results['15/15'].projectedPeakBytes - results['15/15'].capBytes, results['15/15'].shortfallBytes);
+    assert.equal(results['15/15'].peakStep, 'heldout/V/0.80/3:capture');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('18. Exact-cap, 1-byte-over-cap, write-boundary schema enforcement, and stdout verified disposal', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-conf-p3-t18-'));
+  try {
+    const store = createConfirmatoryStore({ studyDir: tmpDir, allowCreate: true });
+    const fC = makeSyntheticLockedFitWithMean('C', 22.0);
+    const fV = makeSyntheticLockedFitWithMean('V', 22.0);
+    const baseAdm = verifyAndAdmitRemainingStudyStorage({
+      store, design, lockedFitC: fC.lockedFit, lockedFitV: fV.lockedFit,
+    });
+    // Explicitly verify capture step peak includes transient stdout + monitor + plan + failure reserve
+    const firstPlan = baseAdm.heldoutPlans.orderedPlans[0];
+    const firstCapStep = baseAdm.stepTrace.find(s => s.step === `${firstPlan.unitId}:capture`);
+    const expectedFirstCapPeak =
+      firstPlan.serializedBytes +
+      OPTION_C_SCHEMA_BOUNDS.maxMonitorSamplesPerCapture * OPTION_C_SCHEMA_BOUNDS.maxMonitorBytesCompact +
+      firstPlan.arrivalCount * OPTION_C_SCHEMA_BOUNDS.maxRowBytesCompact * 2 +
+      OPTION_C_SCHEMA_BOUNDS.maxCaptureHeaderBytes +
+      FAILURE_EVIDENCE_RESERVE_BYTES;
+    assert.equal(firstCapStep.projectedPeakBytes, expectedFirstCapPeak);
+    // Exact cap admitted; 1 byte over cap rejected with shortfallBytes === 1
+    const exactOk = verifyAndAdmitRemainingStudyStorage({
+      store, design, lockedFitC: fC.lockedFit, lockedFitV: fV.lockedFit, capBytes: baseAdm.projectedPeakBytes,
+    });
+    assert.equal(exactOk.admitted, true);
+    assert.equal(exactOk.headroomBytes, 0);
+    const over1 = verifyAndAdmitRemainingStudyStorage({
+      store, design, lockedFitC: fC.lockedFit, lockedFitV: fV.lockedFit, capBytes: baseAdm.projectedPeakBytes - 1,
+    });
+    assert.equal(over1.admitted, false);
+    assert.equal(over1.shortfallBytes, 1);
+
+    // Oversized collection header rejected at write time
+    assert.throws(
+      () => store.writePhysicalCollection('fit/C/1', { unitId: 'fit/C/1', note: 'x'.repeat(5000), rows: [] }),
+      /COLLECTION_HEADER_CAP_EXCEEDED/
+    );
+    // Oversized monitor count (> 700) rejected at write time
+    assert.throws(
+      () => store.writeMonitorLog('fit/C/1', Array.from({ length: 701 }, (_, i) => ({ atMs: i, availableMiB: 2500, descendants: 1 }))),
+      /MONITOR_SAMPLE_COUNT_EXCEEDED/
+    );
+    // Bounded stdout writer enforces row count & refuses disposal before verified collection hash
+    const writer = store.createBoundedStdoutWriter('fit/C/1', { expectedRootCount: 1 });
+    const sampleRow = {
+      id: 0, scheduledMs: 1, targetMs: 20, stubTargetMs: 5,
+      dispatchMs: 1, serviceStartMs: 1, serviceEndMs: 21,
+      stubStartMs: 21, stubEndMs: 26, appReleaseMs: 26, terminalMs: 26, outcome: 'SUCCESS',
+    };
+    writer.writeRow(sampleRow);
+    assert.throws(() => writer.writeRow(sampleRow), /STDOUT_ROW_COUNT_EXCEEDED/);
+    writer.close();
+    const colWritten = store.writePhysicalCollection('fit/C/1', { unitId: 'fit/C/1', rows: [sampleRow] }, { expectedRootCount: 1 });
+    assert.throws(
+      () => writer.disposeAfterVerifiedCommit({ collectionPath: colWritten.absPath, expectedCollectionSha256: '0'.repeat(64) }),
+      /COLLECTION_HASH_MISMATCH_FOR_STDOUT_DISPOSE/
+    );
+    assert.equal(fs.existsSync(writer.absPath), true);
+    const disp = writer.disposeAfterVerifiedCommit({ collectionPath: colWritten.absPath, expectedCollectionSha256: colWritten.sha256 });
+    assert.equal(disp.disposed, true);
+    assert.equal(fs.existsSync(writer.absPath), false);
+
+    // Per-invocation metadata cap (65,536 B) enforced at write time
+    assert.throws(
+      () => store.writeProcessTranscript('fit-1', 'inv-meta-big-01', { dump: 'x'.repeat(70000) }, { attemptConsumedByThisInvocation: false }),
+      /INVOCATION_METADATA_CAP_EXCEEDED/
+    );
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('19. Stale fit/plan after reservation and multi-unit cumulative batch overflow rejected before attempt consumption', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-conf-p3-t19-'));
+  try {
+    const store = createConfirmatoryStore({ studyDir: tmpDir, allowCreate: true });
+    const { packetSha, receipt, makeCont } = makeOfflineTestFixtures('7'.repeat(64));
+    const fC1 = makeSyntheticLockedFitWithMean('C', 25.0);
+    const fV1 = makeSyntheticLockedFitWithMean('V', 25.0);
+    const fC2 = makeSyntheticLockedFitWithMean('C', 24.0);
+    const adm1 = verifyAndAdmitRemainingStudyStorage({
+      store, design, lockedFitC: fC1.lockedFit, lockedFitV: fV1.lockedFit,
+    });
+    const phys2 = generateAllHeldoutPlansFromLockedFits(design, { lockedFitC: fC2.lockedFit, lockedFitV: fV1.lockedFit }).physicalPlan;
+    const h1Units = phys2.heldoutUnits.filter(u => u.batchId === 'heldout-1');
+    const priorFit2 = { batchId: 'fit-2', attemptSha256: '1'.repeat(64), transcriptSha256: '2'.repeat(64) };
+
+    // Changed fit after reservation rejected BEFORE attempt consumption
+    const rejStale = runConfirmatoryPhysicalBatch({
+      batchId: 'heldout-1', units: h1Units, design,
+      fitSegmentsC: fC2.segs, fitSegmentsV: fV1.segs,
+      lockedFitC: fC2.lockedFit, lockedFitV: fV1.lockedFit,
+      expectedAdmission: adm1,
+      packetSha256: packetSha, receipt, continuationReceipt: makeCont('fit-2', 'heldout-1', priorFit2),
+      priorBatchEvidence: priorFit2, store, hostProbe: makeGoodHost, workerLauncher: makeGoodOutcome,
+      clock: makeFakeClock(), invocationId: 'inv-t19-stale-01', isDryRunForTestOnly: true,
+    });
+    assert.equal(rejStale.status, 'REJECTED_PREFLIGHT');
+    assert.equal(rejStale.attemptConsumed, false);
+    assert.match(rejStale.error, /ADMISSION_STALE_FIT_OR_PLAN_CHANGED/);
+    assert.equal(fs.existsSync(path.join(tmpDir, 'attempts/attempt.heldout-1.json')), false);
+
+    // Individual units fit in free space, but cumulative remaining study exceeds 64 MiB -> rejected!
+    fs.writeFileSync(path.join(tmpDir, 'prior-bytes.bin'), Buffer.alloc(30 * 1024 * 1024));
+    const singleUnitOk = store.reserveForPhysicalUnit(h1Units[0]);
+    assert.ok(singleUnitOk.projectedBytes <= CONFIRMATORY_LIMITS.maxCumulativeStudyBytes);
+    const rejCum = runConfirmatoryPhysicalBatch({
+      batchId: 'heldout-1', units: h1Units, design,
+      lockedFitC: fC2.lockedFit, lockedFitV: fV1.lockedFit,
+      packetSha256: packetSha, receipt, continuationReceipt: makeCont('fit-2', 'heldout-1', priorFit2),
+      priorBatchEvidence: priorFit2, store, hostProbe: makeGoodHost, workerLauncher: makeGoodOutcome,
+      clock: makeFakeClock(), invocationId: 'inv-t19-cum-02', isDryRunForTestOnly: true,
+    });
+    assert.equal(rejCum.status, 'REJECTED_PREFLIGHT');
+    assert.equal(rejCum.attemptConsumed, false);
+    assert.match(rejCum.error, /STORAGE_REMAINING_STUDY_CAP_EXCEEDED/);
+    assert.equal(fs.existsSync(path.join(tmpDir, 'attempts/attempt.heldout-1.json')), false);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('20. Fit evidence preserved and heldout-1 attempt remains unconsumed after storage rejection', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-conf-p3-t20-'));
+  try {
+    const store = createConfirmatoryStore({ studyDir: tmpDir, allowCreate: true });
+    const { packetSha, receipt, makeCont } = makeOfflineTestFixtures('f'.repeat(64));
+    const phys = buildConfirmatoryPhysicalPlan(design);
+    const fit1 = runConfirmatoryPhysicalBatch({
+      batchId: 'fit-1', units: phys.fitUnits.filter(u => u.batchId === 'fit-1'), design,
+      packetSha256: packetSha, receipt, store, hostProbe: makeGoodHost, workerLauncher: makeGoodOutcome,
+      clock: makeFakeClock(), invocationId: 'inv-t20-fit1-01', isDryRunForTestOnly: true,
+    });
+    assert.equal(fit1.status, 'VERIFIED_COMPLETED');
+    const prior1 = { batchId: 'fit-1', attemptSha256: fit1.attemptSha256, transcriptSha256: fit1.transcriptSha256 };
+    const fit2 = runConfirmatoryPhysicalBatch({
+      batchId: 'fit-2', units: phys.fitUnits.filter(u => u.batchId === 'fit-2'), design,
+      packetSha256: packetSha, receipt, continuationReceipt: makeCont('fit-1', 'fit-2', prior1),
+      priorBatchEvidence: prior1, store, hostProbe: makeGoodHost, workerLauncher: makeGoodOutcome,
+      clock: makeFakeClock(), invocationId: 'inv-t20-fit2-02', isDryRunForTestOnly: true,
+    });
+    assert.equal(fit2.status, 'VERIFIED_COMPLETED');
+
+    // Add realistic persisted fit-phase bytes (plans + monitors + worst-case rows) so heldout-1 admission sees actual fit storage
+    const fitAdm = admitFittingPhaseStorage({ store, design, remainingFitUnits: phys.fitUnits, remainingFitBatches: 2 });
+    const extraFitBytes = Math.max(0, fitAdm.projectedFinalPersistentBytes - store.getTotalBytesUsed());
+    fs.writeFileSync(path.join(tmpDir, 'fit-phase-persisted-rows.bin'), Buffer.alloc(extraFitBytes));
+
+    // Use infeasible 15/15 fits to trigger remaining-study storage rejection at heldout-1 preflight
+    const fC15 = makeSyntheticLockedFitWithMean('C', 15.0);
+    const fV15 = makeSyntheticLockedFitWithMean('V', 15.0);
+    const hoPlan = generateAllHeldoutPlansFromLockedFits(design, { lockedFitC: fC15.lockedFit, lockedFitV: fV15.lockedFit }).physicalPlan;
+    const prior2 = { batchId: 'fit-2', attemptSha256: fit2.attemptSha256, transcriptSha256: fit2.transcriptSha256 };
+    const rejH1 = runConfirmatoryPhysicalBatch({
+      batchId: 'heldout-1', units: hoPlan.heldoutUnits.filter(u => u.batchId === 'heldout-1'), design,
+      fitSegmentsC: fC15.segs, fitSegmentsV: fV15.segs,
+      lockedFitC: fC15.lockedFit, lockedFitV: fV15.lockedFit,
+      packetSha256: packetSha, receipt, continuationReceipt: makeCont('fit-2', 'heldout-1', prior2),
+      priorBatchEvidence: prior2, store, hostProbe: makeGoodHost, workerLauncher: makeGoodOutcome,
+      clock: makeFakeClock(), invocationId: 'inv-t20-h1rej-03', isDryRunForTestOnly: true,
+    });
+    assert.equal(rejH1.status, 'REJECTED_PREFLIGHT');
+    assert.equal(rejH1.attemptConsumed, false);
+    assert.match(rejH1.error, /STORAGE_REMAINING_STUDY_CAP_EXCEEDED/);
+    assert.ok(rejH1.admission.shortfallBytes > 0);
+    // Fit evidence preserved; heldout-1 attempt absent!
+    assert.equal(fs.existsSync(path.join(tmpDir, 'attempts/attempt.fit-1.json')), true);
+    assert.equal(fs.existsSync(path.join(tmpDir, 'attempts/attempt.fit-2.json')), true);
+    assert.equal(fs.existsSync(path.join(tmpDir, 'attempts/attempt.heldout-1.json')), false);
+    assert.equal(fs.readdirSync(path.join(tmpDir, 'captures')).length, 8);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});

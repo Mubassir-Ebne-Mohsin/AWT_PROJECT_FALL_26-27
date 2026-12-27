@@ -1,0 +1,20 @@
+{
+  "attemptsAuthorized": 0,
+  "authorized": false,
+  "authorizedAt": null,
+  "authorizedBatches": [],
+  "authorizedBy": null,
+  "authorizedOfflinePredictions": 0,
+  "authorizedPhysicalCaptures": 0,
+  "authorizedProbes": 0,
+  "automaticRetry": false,
+  "format": "RL_SV_CONFIRMATORY_APPROVAL_R1",
+  "gateChangesAuthorized": false,
+  "optionCStoragePolicyApproved": false,
+  "packetId": "rl-sv-confirmatory-r1-p5",
+  "packetSha256": "3919b55766504ee1c643d150081a8743234c088761c8ce4ed8595b4258c2d73a",
+  "packetStatus": "BLOCKED_PENDING_OPTION_C_STORAGE_POLICY_SIGNOFF_AND_LIVE_WIRING",
+  "productionPromotionAuthorized": false,
+  "releasePromotionAuthorized": false,
+  "statement": "INACTIVE & BLOCKED — P5 fixes Blocker A (provisional worker transcript separated from independent fail-closed finalization.json + preCommitDeadlineCheck + post-rename conflict revocation + unified verifyAuthoritativeUnitCompletion across continuation & fit reconstruction + live continuation finalization/outer-timing binding) and Blocker B (short-write loop, O(1) incremental raw/row-order SHA-256 digests, canonical store-owned collection path, exact row-count vs expectedRootCount, and ordered row-by-row canonical digest verification before unlinking single-copy stdout) under unchanged 64 MiB cap (45.76 MiB peak at 25/25 ms, 50.51 MiB at 22/22 ms, 54.49 MiB at 20/20 ms, 69.19 MiB infeasible at 15/15 ms; 0 B delta vs P4), pending Option C owner sign-off, offline-record size qualification, live V6 launcher wiring, independent review, and separate execution authorization."
+}

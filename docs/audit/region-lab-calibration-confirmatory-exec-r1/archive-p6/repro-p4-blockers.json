@@ -1,0 +1,42 @@
+{
+  "format": "RL_SV_CONFIRMATORY_P4_BLOCKER_REPRO_R1",
+  "reproducedAgainstPacketId": "rl-sv-confirmatory-r1-p4",
+  "reproducedAgainstPacketSha256": "12fd5f8f6da46dee5dcf17d6c0db31814d01078dddba52b13fc353dfaa675aa6",
+  "reproducedAt": "2026-12-26T15:02:14.003Z",
+  "allReproduced": true,
+  "blockerAPhysical": {
+    "defect": "fit-1 transcript written as VERIFIED_COMPLETED before checking postAckElapsedMs > 5000 ms; fit-2 accepts it",
+    "fit1ReturnedStatus": "FAILED",
+    "fit1ReturnedError": "POST_ACK_WALL_ALLOWANCE_EXCEEDED:5001",
+    "fit1PostAckElapsedMs": 5001,
+    "fit1TranscriptStatusOnDisk": "VERIFIED_COMPLETED",
+    "fit1TranscriptErrorOnDisk": null,
+    "fit2ReturnedStatus": "VERIFIED_COMPLETED",
+    "fit2AttemptConsumed": true,
+    "reproduced": true
+  },
+  "blockerAOffline": {
+    "defect": "offline-1 transcript written as VERIFIED_COMPLETED before checking postAckElapsedMs > 5000 ms; offline-2 accepts it",
+    "off1ReturnedStatus": "FAILED",
+    "off1ReturnedError": "POST_ACK_WALL_ALLOWANCE_EXCEEDED:5001",
+    "off1PostAckElapsedMs": 5001,
+    "off1TranscriptStatusOnDisk": "VERIFIED_COMPLETED",
+    "off1TranscriptErrorOnDisk": null,
+    "off2ReturnedStatus": "VERIFIED_COMPLETED",
+    "off2AttemptConsumed": true,
+    "reproduced": true
+  },
+  "blockerBStdoutDisposal": {
+    "defect": "disposeAfterVerifiedCommit deletes the only raw stdout copy when given an empty collection and its genuine SHA-256",
+    "linesWrittenToStdout": 1,
+    "committedCollectionRowCount": 0,
+    "emptyCollectionSha256": "451223c4fcf36a9287afa75b5694929a8bcdce1174a65dcf67525df7bd38e5b6",
+    "rawFileExistsBeforeDispose": true,
+    "disposeReturned": {
+      "disposed": true,
+      "verifiedCollectionSha256": "451223c4fcf36a9287afa75b5694929a8bcdce1174a65dcf67525df7bd38e5b6"
+    },
+    "rawFileExistsAfterDispose": false,
+    "reproduced": true
+  }
+}

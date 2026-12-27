@@ -1,0 +1,503 @@
+import assert from 'node:assert/strict';
+import { spawn, spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '../../..');
+const SRC_DIR = path.join(ROOT, 'calibration/region-lab/pilots/service-variability-confirmatory-r1');
+const OUT_PATH = path.join(HERE, 'mutations.json');
+
+const TARGETED_TIMEOUT_MS = 180000;
+const FULL_TIMEOUT_MS = 360000;
+
+const MUTATIONS = [
+  {
+    id: 'RM_01_BYPASS_SYNTHETIC_RECEIPT_REJECTION',
+    file: 'runner.mjs',
+    pattern: '^6\\.',
+    find: "check(receipt.syntheticTestOnly !== true, 'SYNTHETIC_RECEIPT_FORBIDDEN_IN_LIVE_MODE');",
+    replace: '// bypassed',
+  },
+  {
+    id: 'RM_02_BYPASS_PRELAUNCH_RAM_FLOOR',
+    file: 'runner.mjs',
+    pattern: '^6\\.',
+    find: 'check(host.availableMiB >= CONFIRMATORY_LIMITS.minAvailableBeforeMiB, `PRELAUNCH_RAM_BELOW_2048:${host.availableMiB}`);',
+    replace: '// bypassed',
+  },
+  {
+    id: 'RM_03_BYPASS_CLEANUP_VERIFICATION',
+    file: 'runner.mjs',
+    pattern: '^6\\.',
+    find: "check(outcome.activeAfter === 0 && outcome.pidsAfter === 0 && outcome.tempRemoved === true, 'CLEANUP_INCOMPLETE');",
+    replace: '// bypassed',
+  },
+  {
+    id: 'RM_04_BYPASS_HELDOUT_FIT_CONTAMINATION',
+    file: 'pooled-fit.mjs',
+    pattern: '^3\\.',
+    find: "check(seg.phase === 'fit', `HELDOUT_FIT_CONTAMINATION:${seg.cellId ?? 'UNKNOWN'}`);",
+    replace: '// bypassed',
+  },
+  {
+    id: 'RM_05_BYPASS_CROSS_FAMILY_FIT_GUARD',
+    file: 'pooled-fit.mjs',
+    pattern: '^3\\.',
+    find: 'check(seg.family === expectedFamily, `CROSS_FAMILY_FIT_CONTAMINATION:expected=${expectedFamily}:actual=${seg.family}`);',
+    replace: '// bypassed',
+  },
+  {
+    id: 'RM_06_RELAX_FIT_SAMPLE_FLOOR',
+    file: 'pooled-fit.mjs',
+    pattern: '^3\\.',
+    find: 'eligible.length >= CONFIRMATORY_LIMITS.minFitSamplesPerSegment,',
+    replace: 'eligible.length >= 100,',
+  },
+  {
+    id: 'RM_07_BYPASS_CONSTANT_CONTROL_PARITY',
+    file: 'evaluator.mjs',
+    pattern: '^4\\.',
+    find: 'check(hash(mMetricsList) === hash(dMetricsList), `CONSTANT_CONTROL_PARITY_FAILED:${cellId}`);',
+    replace: '// bypassed',
+  },
+  {
+    id: 'RM_08_RELAX_54_OF_54_PRIMARY_GATE',
+    file: 'evaluator.mjs',
+    pattern: '^4\\.',
+    find: "    distinctPrimaryRecordsValidCount === 36 &&\n    candidateDPassCount === CONFIRMATORY_LIMITS.requiredPrimaryPasses &&\n    totalCandidateDChecks === CONFIRMATORY_LIMITS.totalPrimaryChecks &&\n    valueDecision === 'INPUT_PROFILE_IMPROVEMENT_DEMONSTRATED' &&\n    reasons.length === 0;",
+    replace: "    distinctPrimaryRecordsValidCount === 36 &&\n    candidateDPassCount >= 50 &&\n    totalCandidateDChecks === CONFIRMATORY_LIMITS.totalPrimaryChecks &&\n    valueDecision === 'INPUT_PROFILE_IMPROVEMENT_DEMONSTRATED';",
+  },
+  {
+    id: 'RM_09_ALLOW_STORAGE_CAP_EXCEEDED',
+    file: 'storage-store.mjs',
+    pattern: '^7\\.',
+    find: 'projectedBytes <= maxNewStudyBytes,',
+    replace: 'true,',
+  },
+  {
+    id: 'RM_10_ALLOW_CONTINUATION_BYPASS',
+    file: 'runner.mjs',
+    pattern: '^6\\.',
+    find: "check(contReceipt && typeof contReceipt === 'object', 'CONTINUATION_RECEIPT_MISSING');",
+    replace: 'if (!contReceipt) return null;',
+  },
+  {
+    id: 'RM_11_BYPASS_PRIMARY_SEED_DUPLICATE',
+    file: 'evaluator.mjs',
+    pattern: '^9\\.',
+    find: "check(new Set(primaryPredictionSeeds).size === 3, 'PRIMARY_SEED_DUPLICATE');",
+    replace: '// bypassed',
+  },
+  {
+    id: 'RM_12_BYPASS_PRIMARY_SEED_REGISTERED',
+    file: 'evaluator.mjs',
+    pattern: '^9\\.',
+    find: "  check(\n    REGISTERED_PRIMARY_SEEDS.every(s => primaryPredictionSeeds.includes(s)),\n    'PRIMARY_SEEDS_NOT_REGISTERED'\n  );",
+    replace: '// bypassed',
+  },
+  {
+    id: 'RM_13_BYPASS_36_DISTINCT_PRIMARY_RECORDS',
+    file: 'evaluator.mjs',
+    pattern: '^9\\.',
+    find: "    if (!rec || rec.status !== 'SUCCESS') {\n      reasons.push(`MISSING_OR_FAILED_PRIMARY_RECORD:${role.roleKey}`);\n      continue;\n    }",
+    replace: "    if (!rec || rec.status !== 'SUCCESS') {\n      continue;\n    }",
+  },
+  {
+    id: 'RM_14_BYPASS_OFFLINE_PLAN_PREFLIGHT',
+    file: 'runner.mjs',
+    pattern: '^10\\.',
+    find: 'validateOfflinePlanBeforeAttempt(offlinePlan, expectedOfflinePlan);',
+    replace: '// bypassed',
+  },
+  {
+    id: 'RM_15_BYPASS_OFFLINE_CONTINUATION_GATE',
+    file: 'runner.mjs',
+    pattern: '^11\\.',
+    find: "      verifyContinuationApproval(continuationReceipt, {\n        expectedPacketSha256: packetSha256,\n        expectedFromBatch,\n        expectedToBatch: slotId,\n        expectedPriorAttemptSha256: priorBatchEvidence.attemptSha256,\n        expectedPriorTranscriptSha256: priorBatchEvidence.transcriptSha256,\n        expectedPriorFinalizationSha256: priorBatchEvidence.finalizationSha256 ?? null,\n        isDryRunForTestOnly,\n      });",
+    replace: '      // bypassed',
+  },
+  {
+    id: 'RM_16_BYPASS_OPTION_C_OFFLINE_RECORD_CAP',
+    file: 'storage-store.mjs',
+    pattern: '^12\\.',
+    find: "    check(\n      buf.length <= maxOfflineRecordBytes,\n      `OFFLINE_RECORD_SCHEMA_CAP_EXCEEDED:${roleKey}:${buf.length}:${maxOfflineRecordBytes}`\n    );",
+    replace: '// bypassed',
+  },
+  {
+    id: 'RM_17_TRUST_CALLER_RETAINED_ROLE_KEYS',
+    file: 'runner.mjs',
+    pattern: '^13\\.',
+    find: "        check(\n          setsEqual(retainedRoleKeys, initialDiskScan.retainedRoleKeys),\n          `RETAINED_ROLE_KEYS_MISMATCH_DISK:claimed=${retainedRoleKeys.size}:verified=${initialDiskScan.retainedRoleKeys.size}`\n        );",
+    replace: '        // bypassed',
+  },
+  {
+    id: 'RM_18_OMIT_FINAL_DISK_RECONCILIATION',
+    file: 'runner.mjs',
+    pattern: '^16\\.',
+    find: "      finalDiskScan = store.scanAndVerifyPersistedOfflineStore({\n        expectedRolesMap,\n        expectedPacketSha256: packetSha256,\n        expectedFitHashByTierFamily,\n        allowedSlotIds: slotId === 'offline-1' ? ['offline-1'] : ['offline-1', 'offline-2'],\n      });",
+    replace: "      finalDiskScan = {\n        retainedByRoleKey: initialDiskScan.retainedByRoleKey,\n        persistedTotalCount: 252,\n        persistedSuccessCount: 252,\n        persistedErrorCount: 0,\n        unresolvedInterruptedCount: 0,\n        missingRoleCount: 0,\n        storeRecordsHash: initialDiskScan.storeRecordsHash,\n      };",
+  },
+  {
+    id: 'RM_19_ACCEPT_PARTIAL_251_COMPLETION',
+    file: 'runner.mjs',
+    pattern: '^16\\.',
+    find: "    const all252OutcomesRetained =\n      !retainedSubsetTampered &&\n      finalDiskScan != null &&\n      finalDiskScan.persistedTotalCount === 252 &&\n      finalDiskScan.unresolvedInterruptedCount === 0 &&\n      finalDiskScan.missingRoleCount === 0;",
+    replace: "    const all252OutcomesRetained =\n      !retainedSubsetTampered &&\n      finalDiskScan != null &&\n      finalDiskScan.persistedTotalCount >= 251 &&\n      finalDiskScan.unresolvedInterruptedCount === 0;",
+  },
+  {
+    id: 'RM_20_REUSE_C_MEAN_FOR_V',
+    file: 'planner.mjs',
+    pattern: '^22\\.',
+    find: "const fit = unit.family === 'C' ? lockedFitC : lockedFitV;",
+    replace: 'const fit = { ...lockedFitC, family: unit.family };',
+  },
+  {
+    id: 'RM_21_HARDCODE_22MS_INSTEAD_OF_LOCKED_FIT_MEANS',
+    file: 'planner.mjs',
+    pattern: '^17\\.',
+    find: 'rateRps = (unit.rhoNum * 1000) / lockedFit.totalMeanMs;',
+    replace: 'rateRps = (unit.rhoNum * 1000) / 22.0;',
+  },
+  {
+    id: 'RM_22_OMIT_TRANSIENT_OVERLAP_BYTES',
+    file: 'storage-store.mjs',
+    pattern: '^18\\.',
+    find: 'const capturePeak = running + lockDelta + gp.serializedBytes + MON + gp.arrivalCount * ROW + colBytes + FAIL;',
+    replace: 'const capturePeak = running + colBytes;',
+  },
+  {
+    id: 'RM_23_OMIT_CUMULATIVE_BATCH_GROWTH',
+    file: 'storage-store.mjs',
+    pattern: '^17\\.',
+    find: '      running += gp.serializedBytes + MON + colBytes;\n      track(`${gp.unitId}:capture`, capturePeak, running);',
+    replace: '      track(`${gp.unitId}:capture`, capturePeak, running);',
+  },
+  {
+    id: 'RM_24_BYPASS_COLLECTION_HEADER_CAP',
+    file: 'storage-store.mjs',
+    pattern: '^18\\.',
+    find: "    check(\n      headerBuf.length <= OPTION_C_SCHEMA_BOUNDS.maxCaptureHeaderBytes,\n      `COLLECTION_HEADER_CAP_EXCEEDED:${unitId}:${headerBuf.length}`\n    );",
+    replace: '// bypassed',
+  },
+  {
+    id: 'RM_25_ADMIT_STORAGE_AFTER_ATTEMPT_CONSUMPTION',
+    file: 'runner.mjs',
+    pattern: '^(19|20)\\.',
+    find: "        check(\n          admissionRecord.admitted,\n          `STORAGE_REMAINING_STUDY_CAP_EXCEEDED:${batchId}:peak=${admissionRecord.projectedPeakBytes}:cap=${admissionRecord.capBytes}:shortfall=${admissionRecord.shortfallBytes}`\n        );",
+    replace: '// bypassed',
+  },
+  {
+    id: 'RM_26_TRUST_CALLER_FIT_MEANS_AFTER_HASH_CHECK',
+    file: 'storage-store.mjs',
+    pattern: '^21\\.',
+    find: "    check(\n      JSON.stringify(canonical(lockedFitC)) === JSON.stringify(canonical(reconstructedFitC)),\n      'LOCKED_FIT_C_BODY_MISMATCH'\n    );",
+    replace: '// bypassed',
+  },
+  {
+    id: 'RM_27_BYPASS_PERSISTED_FIT_EVIDENCE_REQUIREMENT',
+    file: 'storage-store.mjs',
+    pattern: '^22\\.',
+    find: "  const persisted = store.loadAndVerifyPersistedFitSegments({\n    expectedPacketSha256: packetSha256,\n    isDryRunForTestOnly,\n  });\n  const reconstructedFitC = persisted.reconstructedFitC;\n  const reconstructedFitV = persisted.reconstructedFitV;",
+    replace: "  const persisted = { fitEvidenceHash: '0'.repeat(64) };\n  const reconstructedFitC = lockedFitC ?? buildLockedPooledFit(fitSegmentsC, 'C');\n  const reconstructedFitV = lockedFitV ?? buildLockedPooledFit(fitSegmentsV, 'V');",
+  },
+  {
+    id: 'RM_28_BYPASS_FULL_BATCH_UNIT_PLAN_BINDING',
+    file: 'runner.mjs',
+    pattern: '^22\\.',
+    find: '          for (const field of CANONICAL_HELDOUT_UNIT_FIELDS) {\n            check(act[field] === exp[field], `UNIT_PLAN_MISMATCH_AFTER_ADMISSION:${exp.unitId}:${field}`);\n          }',
+    replace: '          // bypassed',
+  },
+  {
+    id: 'RM_29_BYPASS_PRIOR_STORE_RECORDS_HASH_CHECK',
+    file: 'runner.mjs',
+    pattern: '^23\\.',
+    find: "        check(\n          priorTx.storeRecordsHash === initialDiskScan.storeRecordsHash,\n          `PRIOR_STORE_RECORDS_HASH_MISMATCH:expected=${priorTx.storeRecordsHash}:actual=${initialDiskScan.storeRecordsHash}`\n        );",
+    replace: '// bypassed',
+  },
+  {
+    id: 'RM_30_ALLOW_MISSING_STORE_RECORDS_HASH_FALLBACK',
+    file: 'runner.mjs',
+    pattern: '^23\\.',
+    find: "        check(\n          typeof priorTx.storeRecordsHash === 'string' && /^[a-f0-9]{64}$/.test(priorTx.storeRecordsHash),\n          'PRIOR_STORE_RECORDS_HASH_MISSING_OR_INVALID'\n        );",
+    replace: '        if (!priorTx.storeRecordsHash) { /* fallback allowed */ }',
+  },
+  {
+    id: 'RM_31_BYPASS_RETAINED_SUBSET_FINAL_REVALIDATION',
+    file: 'runner.mjs',
+    pattern: '^24\\.',
+    find: "      // Re-verify the entire original retained subset was not mutated mid-invocation.\n      const finalRetainedSubset = new Map();\n      for (const [rk, origRec] of initialDiskScan.retainedByRoleKey.entries()) {\n        const curRec = finalDiskScan.retainedByRoleKey.get(rk);\n        if (\n          curRec == null ||\n          curRec.recordHash !== origRec.recordHash ||\n          curRec.status !== origRec.status ||\n          curRec.slotId !== origRec.slotId ||\n          curRec.invocationId !== origRec.invocationId ||\n          curRec.fitHash !== origRec.fitHash ||\n          curRec.inputHash !== origRec.inputHash ||\n          curRec.errorCode !== origRec.errorCode\n        ) {\n          retainedSubsetTampered = true;\n          throw new Error(`RETAINED_SUBSET_MUTATED_MID_INVOCATION:${rk}`);\n        }\n        finalRetainedSubset.set(rk, curRec);\n      }\n      if (hashRecordSubset(finalRetainedSubset) !== initialDiskScan.storeRecordsHash) {\n        retainedSubsetTampered = true;\n        throw new Error('RETAINED_SUBSET_MUTATED_MID_INVOCATION:HASH');\n      }",
+    replace: '      // bypassed',
+  },
+  {
+    id: 'RM_32_BYPASS_EXCLUSIVE_STUDY_LOCK',
+    file: 'runner.mjs',
+    pattern: '^24\\.',
+    find: '      studyLock = store.acquireStudyLock({ unitId: slotId, invocationId, packetSha256 });',
+    replace: '      studyLock = null;',
+  },
+  // --- P5 Blocker A & Blocker B mutations ---
+  {
+    id: 'RM_33_BYPASS_POST_ACK_TRANSCRIPT_DEADLINE',
+    file: 'runner.mjs',
+    pattern: '^25\\.',
+    find: '  } else if (!effectiveError && transcriptWriteElapsedMs > CONFIRMATORY_LIMITS.supervisorAckAllowanceMs) {\n    effectiveError = `POST_ACK_WALL_ALLOWANCE_EXCEEDED:${transcriptWriteElapsedMs}`;',
+    replace: '  } else if (false) {\n    effectiveError = `POST_ACK_WALL_ALLOWANCE_EXCEEDED:${transcriptWriteElapsedMs}`;',
+  },
+  {
+    id: 'RM_34_BYPASS_PRECOMMIT_FINALIZATION_DEADLINE',
+    file: 'storage-store.mjs',
+    pattern: '^25\\.',
+    find: "    if (typeof preCommitDeadlineCheck === 'function') preCommitDeadlineCheck(absPath, tmpPath);",
+    replace: '    // bypassed',
+  },
+  {
+    id: 'RM_35_BYPASS_PREDECESSOR_FINALIZATION_REQUIRED',
+    file: 'storage-store.mjs',
+    pattern: '^25\\.',
+    find: '    check(finExists, `PREDECESSOR_FINALIZATION_MISSING_ON_DISK:${unitId}`);',
+    replace: '    if (!finExists) return freeze({ attempt: parsedAtt, transcript: parsedTx, finalization: null, attemptSha256: actualAttSha, transcriptSha256: actualTxSha, finalizationSha256: null });',
+  },
+  {
+    id: 'RM_36_BYPASS_FINALIZATION_CONFLICT_REJECTION',
+    file: 'storage-store.mjs',
+    pattern: '^25\\.',
+    find: '    check(!conflictExists, `PREDECESSOR_FINALIZATION_CONFLICT:${unitId}`);',
+    replace: '    // bypassed',
+  },
+  {
+    id: 'RM_37_BYPASS_FIT_RECONSTRUCTION_FINALIZATION',
+    file: 'storage-store.mjs',
+    pattern: '^25\\.',
+    find: "      const verified = verifyAuthoritativeUnitCompletion(batchId, {\n        expectedPacketSha256,\n        isDryRunForTestOnly,\n        requiredOnDisk: true,\n      });\n      const tx = verified.transcript;",
+    replace: "      const txPath = path.join(studyDir, 'process-evidence', `${batchId}.process-transcript.json`);\n      const tx = JSON.parse(fsOps.readFileSync(txPath, 'utf8'));\n      const verified = { transcript: tx, finalizationSha256: '0'.repeat(64) };",
+  },
+  {
+    id: 'RM_38_BYPASS_STDOUT_CANONICAL_PATH_CHECK',
+    file: 'storage-store.mjs',
+    pattern: '^27\\.',
+    find: "      const canonicalColPath = path.resolve(studyDir, 'captures', `${safe}.collection.json`);\n      check(\n        typeof collectionPath === 'string' && path.resolve(collectionPath) === canonicalColPath,\n        `COLLECTION_PATH_NOT_CANONICAL_UNIT:${unitId}`\n      );",
+    replace: '      const canonicalColPath = path.resolve(collectionPath);',
+  },
+  {
+    id: 'RM_39_BYPASS_STDOUT_ROW_COUNT_CHECK',
+    file: 'storage-store.mjs',
+    pattern: '^27\\.',
+    find: '      check(\n        parsed.rows.length === linesWritten,\n        `COLLECTION_ROW_COUNT_MISMATCH_FOR_STDOUT_DISPOSE:${unitId}:expected=${linesWritten}:actual=${parsed.rows.length}`\n      );',
+    replace: '      // bypassed',
+  },
+  {
+    id: 'RM_40_BYPASS_STDOUT_ORDERED_ROWS_DIGEST',
+    file: 'storage-store.mjs',
+    pattern: '^27\\.',
+    find: '      check(actualRowsHash === expectedOrderedRowsHash, `COLLECTION_ROWS_DIGEST_MISMATCH_FOR_STDOUT_DISPOSE:${unitId}`);',
+    replace: '      // bypassed',
+  },
+];
+
+function copyPilotTree(tmpRoot) {
+  const pilotsDst = path.join(tmpRoot, 'calibration/region-lab/pilots');
+  const pilotsSrc = path.join(ROOT, 'calibration/region-lab/pilots');
+  fs.mkdirSync(pilotsDst, { recursive: true });
+  for (const name of [
+    'service-variability-confirmatory-r1',
+    'service-variability-r2',
+    'service-variability-r3-eng',
+    'service-variability-r3-eng-v3',
+    'service-variability-followup-r1',
+    'service-variability-followup-exec-r1',
+    'service-variability-diagnostics-r1',
+  ]) {
+    fs.cpSync(path.join(pilotsSrc, name), path.join(pilotsDst, name), { recursive: true });
+  }
+  const designDstDir = path.join(tmpRoot, 'docs/audit/region-lab-calibration-confirmatory-design-r1');
+  fs.mkdirSync(designDstDir, { recursive: true });
+  fs.copyFileSync(
+    path.join(ROOT, 'docs/audit/region-lab-calibration-confirmatory-design-r1/design.json'),
+    path.join(designDstDir, 'design.json')
+  );
+  const pkgUrl = pathToFileURL(path.join(ROOT, 'nest-boilerplate/nest-boilerplate/package.json')).href;
+  for (const rel of ['service-variability-r2/contract.mjs', 'service-variability-r3-eng/eng-contract.mjs']) {
+    const copyPath = path.join(pilotsDst, rel);
+    const src = fs.readFileSync(copyPath, 'utf8').replace(
+      "new URL('../../../../nest-boilerplate/nest-boilerplate/package.json', import.meta.url)",
+      JSON.stringify(pkgUrl)
+    );
+    fs.writeFileSync(copyPath, src, 'utf8');
+  }
+}
+
+function runTestSequential(testPath, cwd, { pattern = null, timeoutMs = TARGETED_TIMEOUT_MS } = {}) {
+  return new Promise((resolve) => {
+    const args = ['--max-old-space-size=256', '--test', '--test-concurrency=1'];
+    if (pattern) args.push(`--test-name-pattern=${pattern}`);
+    args.push('--test-reporter=tap', testPath);
+    const t0 = Date.now();
+    const child = spawn(process.execPath, args, { cwd });
+    let stdout = '';
+    let stderr = '';
+    let timedOut = false;
+    let spawnError = null;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      try { child.kill('SIGKILL'); } catch { /* ignore */ }
+    }, timeoutMs);
+    child.stdout.on('data', d => { stdout += d; });
+    child.stderr.on('data', d => { stderr += d; });
+    child.on('error', err => { spawnError = String(err?.message ?? err); });
+    child.on('close', (status, signal) => {
+      clearTimeout(timer);
+      resolve({ status, signal, timedOut, spawnError, durationMs: Date.now() - t0, stdout, stderr });
+    });
+  });
+}
+
+function classifyRun(runRes) {
+  if (runRes.spawnError) return { detected: false, detectionKind: 'INFRASTRUCTURE_ERROR', detectedBy: runRes.spawnError };
+  if (runRes.timedOut) return { detected: false, detectionKind: 'TIMEOUT', detectedBy: `TIMED_OUT_AFTER_${runRes.durationMs}MS` };
+  if (runRes.status === 0) return { detected: false, detectionKind: 'ESCAPED', detectedBy: null };
+  const combined = `${runRes.stdout}\n${runRes.stderr}`;
+  if (/SyntaxError|ERR_MODULE_NOT_FOUND|ERR_INVALID_MODULE_SPECIFIER/.test(combined)) {
+    return { detected: false, detectionKind: 'INVALID_MUTATION_SYNTAX_ERROR', detectedBy: combined.slice(0, 180) };
+  }
+  const failMatch = combined.match(/not ok \d+ - [^\n]+/);
+  return {
+    detected: true,
+    detectionKind: 'BEHAVIORAL',
+    detectedBy: failMatch ? failMatch[0].trim() : `EXIT_${runRes.status}`,
+  };
+}
+
+const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-conf-runner-mut-'));
+const results = [];
+let baselinePassed = false;
+let baselineDurationMs = 0;
+
+try {
+  // 1) Full 28-test baseline once in disposable copy (strictly sequential)
+  const baseDir = path.join(tmpBase, 'baseline');
+  copyPilotTree(baseDir);
+  const baseTest = path.join(baseDir, 'calibration/region-lab/pilots/service-variability-confirmatory-r1/confirmatory.test.mjs');
+  const baseRes = await runTestSequential(baseTest, baseDir, { pattern: null, timeoutMs: FULL_TIMEOUT_MS });
+  baselineDurationMs = baseRes.durationMs;
+  baselinePassed = baseRes.status === 0 && !baseRes.timedOut && !baseRes.spawnError;
+  fs.rmSync(baseDir, { recursive: true, force: true });
+  assert.equal(baselinePassed, true, `Baseline failed in disposable copy: status=${baseRes.status} timedOut=${baseRes.timedOut}\n${baseRes.stderr}`);
+
+  // 2) Sequential (concurrency=1) mutations with targeted test first & automatic FULL 28-test fallback
+  for (const m of MUTATIONS) {
+    const mutDir = path.join(tmpBase, m.id);
+    try {
+      copyPilotTree(mutDir);
+      const targetFile = path.join(mutDir, 'calibration/region-lab/pilots/service-variability-confirmatory-r1', m.file);
+      const orig = fs.readFileSync(targetFile, 'utf8');
+      const occurrences = orig.split(m.find).length - 1;
+      if (occurrences !== 1) {
+        results.push({
+          id: m.id,
+          file: m.file,
+          syntaxOk: false,
+          detected: false,
+          detectionKind: 'INFRASTRUCTURE_ERROR',
+          runMode: 'PRECHECK',
+          durationMs: 0,
+          detectedBy: `FIND_OCCURRENCES_${occurrences}`,
+        });
+        continue;
+      }
+      const mutated = orig.replace(m.find, m.replace);
+      fs.writeFileSync(targetFile, mutated, 'utf8');
+
+      const syntaxRes = spawnSync(process.execPath, ['--check', targetFile], { encoding: 'utf8' });
+      if (syntaxRes.status !== 0) {
+        results.push({
+          id: m.id,
+          file: m.file,
+          syntaxOk: false,
+          detected: false,
+          detectionKind: 'INVALID_MUTATION_SYNTAX_ERROR',
+          runMode: 'SYNTAX_CHECK',
+          durationMs: 0,
+          detectedBy: (syntaxRes.stderr || '').slice(0, 180),
+        });
+        continue;
+      }
+
+      const testPath = path.join(mutDir, 'calibration/region-lab/pilots/service-variability-confirmatory-r1/confirmatory.test.mjs');
+      let runMode = 'TARGETED';
+      let runRes = await runTestSequential(testPath, mutDir, { pattern: m.pattern, timeoutMs: TARGETED_TIMEOUT_MS });
+      let cls = classifyRun(runRes);
+      let totalDurationMs = runRes.durationMs;
+
+      // Never declare ESCAPED without escalating to the full 28-test suite!
+      if (cls.detectionKind === 'ESCAPED') {
+        runMode = 'FULL_FALLBACK';
+        runRes = await runTestSequential(testPath, mutDir, { pattern: null, timeoutMs: FULL_TIMEOUT_MS });
+        cls = classifyRun(runRes);
+        totalDurationMs += runRes.durationMs;
+      }
+
+      results.push({
+        id: m.id,
+        file: m.file,
+        pattern: m.pattern,
+        syntaxOk: true,
+        runMode,
+        durationMs: totalDurationMs,
+        detected: cls.detected,
+        detectionKind: cls.detectionKind,
+        detectedBy: cls.detectedBy,
+      });
+      console.log(`${m.id}: ${cls.detectionKind} (${runMode}, ${totalDurationMs} ms)`);
+    } finally {
+      fs.rmSync(mutDir, { recursive: true, force: true });
+    }
+  }
+} finally {
+  fs.rmSync(tmpBase, { recursive: true, force: true });
+}
+
+const behavioralCount = results.filter(r => r.detected && r.detectionKind === 'BEHAVIORAL').length;
+const survivorsCount = results.filter(r => r.detectionKind === 'ESCAPED').length;
+const syntaxErrorCount = results.filter(r => r.detectionKind === 'INVALID_MUTATION_SYNTAX_ERROR').length;
+const timeoutCount = results.filter(r => r.detectionKind === 'TIMEOUT').length;
+const infrastructureErrorCount = results.filter(r => r.detectionKind === 'INFRASTRUCTURE_ERROR').length;
+
+const report = {
+  format: 'RL_SV_CONFIRMATORY_RUNNER_MUTATIONS_R1',
+  executionMode: 'SEQUENTIAL_TARGETED_WITH_FULL_FALLBACK',
+  concurrency: 1,
+  oldSpaceMiB: 256,
+  targetedTimeoutMs: TARGETED_TIMEOUT_MS,
+  fullTimeoutMs: FULL_TIMEOUT_MS,
+  runAt: new Date().toISOString(),
+  baselinePassed,
+  baselineDurationMs,
+  mutationsTotal: results.length,
+  mutationsDetectedBehavioral: behavioralCount,
+  survivorsCount,
+  syntaxErrorCount,
+  timeoutCount,
+  infrastructureErrorCount,
+  allDetectedBehavioral:
+    behavioralCount === results.length &&
+    survivorsCount === 0 &&
+    syntaxErrorCount === 0 &&
+    timeoutCount === 0 &&
+    infrastructureErrorCount === 0,
+  results,
+};
+fs.writeFileSync(OUT_PATH, JSON.stringify(report, null, 2) + '\n', 'utf8');
+console.log(JSON.stringify({
+  mutationsTotal: report.mutationsTotal,
+  mutationsDetectedBehavioral: report.mutationsDetectedBehavioral,
+  survivorsCount: report.survivorsCount,
+  syntaxErrorCount: report.syntaxErrorCount,
+  timeoutCount: report.timeoutCount,
+  infrastructureErrorCount: report.infrastructureErrorCount,
+  allDetectedBehavioral: report.allDetectedBehavioral,
+  baselineDurationMs: report.baselineDurationMs,
+}, null, 2));
+if (!report.allDetectedBehavioral) process.exit(1);

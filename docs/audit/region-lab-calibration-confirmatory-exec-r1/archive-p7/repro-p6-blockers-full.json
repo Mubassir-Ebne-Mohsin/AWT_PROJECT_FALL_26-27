@@ -1,0 +1,85 @@
+{
+  "format": "RL_SV_CONFIRMATORY_P6_BLOCKER_REPRO_FULL_R1",
+  "reproducedAgainstPacketId": "rl-sv-confirmatory-r1-p6",
+  "reproducedAgainstPacketSha256": "33075a5b5de0c8db719fdf0f145119eaa6f3d33882e4bcdebaa087abef7ca8e0",
+  "reproducedAt": "2026-12-26T17:40:45.991Z",
+  "note": "Complements Codex repro-p6-blockers.json (preserved untouched) by adding independent fit reconstruction, original raw-byte SHA checks, and full reopened evidence records.",
+  "blockerA1Physical": {
+    "fit1ReturnedStatus": "FAILED",
+    "fit1ReturnedError": "OBSERVER_ACK_FAILED:SIMULATED_IO_AFTER_ACK_RENAME",
+    "fit1EligibleForContinuation": false,
+    "fit1ObserverAckSha256": null,
+    "reopenedAccepted": true,
+    "reopenedObserverAckEligible": true,
+    "reopenedObserverAckSha256": "20d28e95e4ccb2c9775584769a8af9acd53ab9b0e1e9db5accf08686d13d1535",
+    "fit2ReturnedStatus": "FAILED",
+    "fit2AttemptConsumed": true,
+    "fit2SentinelCalls": 1,
+    "fit2Error": "SENTINEL_WORKER_REACHED",
+    "reproduced": true
+  },
+  "blockerA2FitReconstruction": {
+    "fit1ReturnedStatus": "FAILED",
+    "fit1ReturnedError": "OBSERVER_ACK_FAILED:SIMULATED_IO_AFTER_ACK_RENAME",
+    "fit2ReturnedStatus": "VERIFIED_COMPLETED",
+    "reconstructedCSampleCount": 4020,
+    "reconstructedVSampleCount": 4020,
+    "fitEvidenceHash": "4931ae603881a20fba0a4bb97a0775ae9bfd0a9779ad77f38d734badd5a0dea4",
+    "reproduced": true
+  },
+  "blockerA3Offline": {
+    "off1ReturnedStatus": "FAILED",
+    "off1ReturnedError": "OBSERVER_ACK_FAILED:SIMULATED_IO_AFTER_ACK_RENAME",
+    "off1EligibleForContinuation": false,
+    "off1ProcessedCount": 2,
+    "off1StopReason": "INSUFFICIENT_TIME_RESERVE",
+    "reopenedAccepted": true,
+    "reopenedObserverAckEligible": true,
+    "off2ReturnedStatus": "VERIFIED_COMPLETED",
+    "off2AttemptConsumed": true,
+    "off2SentinelCalls": 1,
+    "off2Error": null,
+    "reproduced": true
+  },
+  "blockerB1DefaultUnlinkSwap": {
+    "mode": "default-omitted-pin",
+    "replaced": true,
+    "disposed": true,
+    "threw": null,
+    "rawExistsAfter": false,
+    "rawBytesMatch": false,
+    "originalRawSha": "1facc33ad7d3c17a2ba2dd36ec792800c99123b2fbeafd3c4c7c86cf50ee9541",
+    "persistedRowsAfter": 0
+  },
+  "blockerB2FalsePinUnlinkSwap": {
+    "mode": "false-pin-ignored",
+    "replaced": true,
+    "disposed": true,
+    "threw": null,
+    "rawExistsAfter": false,
+    "rawBytesMatch": false,
+    "originalRawSha": "1facc33ad7d3c17a2ba2dd36ec792800c99123b2fbeafd3c4c7c86cf50ee9541",
+    "persistedRowsAfter": 0
+  },
+  "blockerB3ControlRequiredNoProvider": {
+    "mode": "control-required-no-provider",
+    "replaced": false,
+    "disposed": false,
+    "threw": "COLLECTION_NON_DELETABLE_PIN_REQUIRED_IN_LIVE_MODE:fit/C/1",
+    "rawExistsAfter": true,
+    "rawBytesMatch": true,
+    "originalRawSha": "1facc33ad7d3c17a2ba2dd36ec792800c99123b2fbeafd3c4c7c86cf50ee9541",
+    "persistedRowsAfter": 1
+  },
+  "blockerB3ControlMatching": {
+    "mode": "control-matching-untouched",
+    "replaced": false,
+    "disposed": true,
+    "threw": null,
+    "rawExistsAfter": false,
+    "rawBytesMatch": false,
+    "originalRawSha": "1facc33ad7d3c17a2ba2dd36ec792800c99123b2fbeafd3c4c7c86cf50ee9541",
+    "persistedRowsAfter": 1
+  },
+  "allReproduced": true
+}

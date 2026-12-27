@@ -1,0 +1,44 @@
+{
+  "format": "RL_SV_CONFIRMATORY_P3_BLOCKERS_REPRO",
+  "reproducedAt": "2026-12-26T14:21:42.128Z",
+  "baselinePacketSha256": "7a18405163a4d879285125d0771ba1d406d361990bd38e82363cfc46b8363f09",
+  "baselineModuleHashes": {
+    "storageStore": "1ab51e8369e9603bb3bb18976be5b85112fb33a8d5ae79698bed40e745c7ed4e",
+    "runner": "57039390d5225d5e9fe4bb3714e4ef4b9ff6b5d43d6cd7982087f51d261f3d2a"
+  },
+  "blocker1_storageAdmissionTrustsCallerFitMeans": {
+    "retainedStoreBytes": 5600000,
+    "originalFitCHash": "0958c8e0d1507201303a15187265f23b246c47668fbf11d229c2d98330e23c25",
+    "originalFitVHash": "6548b28d49b8296cccca780e51b8486528a2d9ff7506d01a226e2ecccc815a0b",
+    "originalProjectedPeakBytes": 72496216,
+    "originalAdmitted": false,
+    "originalShortfallBytes": 5387352,
+    "forgedMeanC": 25,
+    "forgedMeanV": 25,
+    "forgedFitCHashUnchanged": true,
+    "forgedFitVHashUnchanged": true,
+    "forgedProjectedPeakBytes": 47928334,
+    "forgedAdmitted": true,
+    "forgedHeadroomBytes": 19180530,
+    "reproduced": true
+  },
+  "blocker2_offlineResumeSkipsPriorStoreRecordsHash": {
+    "mutatedFile": "2d842e84faed5e9ef3a35a43.json",
+    "mutatedRoleKey": "fit-4x-pooled|C|0.20|M|2382576471",
+    "origP95Ms": 50,
+    "mutatedP95Ms": 99,
+    "origRecordHash": "3cee6f26bf9e49fd095e93d8028059c0db8b61a67c0f92aab686ddd285425e24",
+    "recomputedRecordHash": "43b5a7931132fe6bb9018e55f75bb45dde5997a557c81ffbdd65da7410feaf86",
+    "priorTranscriptStoreRecordsHash": "d0c278754dc028c289d5a04a0ca5bf832dd7503a1da274e688e232d32f669cfe",
+    "slot2StoreRecordsHash": "c0f38046d060836cb6a5a3066a52ab7b6535482f0d41634752f53ffb610862c6",
+    "hashesDiffer": true,
+    "status": "VERIFIED_COMPLETED",
+    "stopReason": "INSUFFICIENT_TIME_RESERVE",
+    "attemptConsumed": true,
+    "attemptFileExists": true,
+    "skippedCount": 2,
+    "processedCount": 0,
+    "engineCalls2": 0,
+    "reproduced": true
+  }
+}

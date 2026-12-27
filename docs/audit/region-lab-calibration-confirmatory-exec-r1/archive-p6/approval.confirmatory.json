@@ -1,0 +1,20 @@
+{
+  "attemptsAuthorized": 0,
+  "authorized": false,
+  "authorizedAt": null,
+  "authorizedBatches": [],
+  "authorizedBy": null,
+  "authorizedOfflinePredictions": 0,
+  "authorizedPhysicalCaptures": 0,
+  "authorizedProbes": 0,
+  "automaticRetry": false,
+  "format": "RL_SV_CONFIRMATORY_APPROVAL_R1",
+  "gateChangesAuthorized": false,
+  "optionCStoragePolicyApproved": false,
+  "packetId": "rl-sv-confirmatory-r1-p6",
+  "packetSha256": "33075a5b5de0c8db719fdf0f145119eaa6f3d33882e4bcdebaa087abef7ca8e0",
+  "packetStatus": "BLOCKED_PENDING_OPTION_C_STORAGE_POLICY_SIGNOFF_AND_LIVE_WIRING",
+  "productionPromotionAuthorized": false,
+  "releasePromotionAuthorized": false,
+  "statement": "INACTIVE & BLOCKED — P6 fixes Blocker A (worker/finalizer strictly PROVISIONAL_AWAITING_OBSERVER with eligibleForContinuation=false + mandatory independent post-rename observer-ack.json bound to packet/unit/invocation/attempt/transcript/finalization/timing across every continuation consumer, fit reconstruction & successor preflight + live observer preflight gate) and Blocker B (write-once read-only 0o444 immutable collections + fd-pinned/non-deletable disposal verification using readSync/fstatSync/dev-ino-size identity & pre-unlink re-verification + store-owned writer validation + live non-deletable pin gate) under unchanged 64 MiB cap (45.76 MiB peak at 25/25 ms, 50.51 MiB at 22/22 ms, 54.49 MiB at 20/20 ms, 69.19 MiB infeasible at 15/15 ms; 0 B delta vs P5), pending Option C owner sign-off, offline-record size qualification, live V6 launcher + Win32 FILE_SHARE_READ pin + live parent observer wiring, independent review, and separate execution authorization."
+}
