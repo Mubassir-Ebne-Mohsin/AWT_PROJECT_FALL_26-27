@@ -33,6 +33,56 @@ function clone(v) {
   return structuredClone(v);
 }
 
+test("Region Lab palette omits the empty M3 section and keeps the active controls", () => {
+  const html = renderToStaticMarkup(
+    React.createElement(RegionalCanvas, {
+      state: createInitialEditorState(clone(starter)),
+      dispatch: () => {},
+      onRequestDeleteNode: () => {},
+    }),
+  );
+  assert.match(html, /class="rl-palette-list"/);
+  assert.match(html, /class="rl-palette-v2"/);
+  assert.doesNotMatch(html, /Planned extensions \(M3\)|rl-palette-extensions/);
+});
+
+test("Tab focus brings the Inspector JSON editor into view without changing the draft", async (t) => {
+  const { JSDOM } = require("jsdom");
+  const dom = new JSDOM("<div id='inspector'></div>");
+  const oldWindow = global.window;
+  const oldDocument = global.document;
+  const oldAct = global.IS_REACT_ACT_ENVIRONMENT;
+  global.window = dom.window;
+  global.document = dom.window.document;
+  global.IS_REACT_ACT_ENVIRONMENT = true;
+  const { createRoot } = require("react-dom/client");
+  const root = createRoot(document.getElementById("inspector"));
+  t.after(async () => {
+    await React.act(async () => root.unmount());
+    dom.window.close();
+    global.window = oldWindow;
+    global.document = oldDocument;
+    global.IS_REACT_ACT_ENVIRONMENT = oldAct;
+  });
+
+  const state = createInitialEditorState(clone(starter));
+  state.viewState.selection = { kind: "node", id: "us_app" };
+  const dispatch = t.mock.fn();
+  await React.act(async () => {
+    root.render(React.createElement(RegionPropertiesPanel, {
+      state, dispatch, pendingDeleteNodeId: null, onPendingDeleteNodeIdChange: () => {},
+    }));
+  });
+  const editor = document.querySelector("textarea.rl-code");
+  assert.ok(editor);
+  editor.scrollIntoView = t.mock.fn();
+  await React.act(async () => editor.focus());
+  assert.equal(document.activeElement, editor);
+  assert.equal(editor.scrollIntoView.mock.callCount(), 1);
+  assert.equal(editor.scrollIntoView.mock.calls[0].arguments[0].block, "nearest");
+  assert.equal(dispatch.mock.callCount(), 0);
+});
+
 test("AT-M2-01: V1 starter validates cleanly and enforces server bounds & M3 exclusions", () => {
   const res = validateRegionLabScenario(starter);
   assert.equal(res.ok, true, `Starter should be valid: ${JSON.stringify(res.errors)}`);

@@ -672,17 +672,10 @@
   margin: 0 0 10px;
 }
 
-.rl-palette-list,
-.rl-palette-extensions {
+.rl-palette-list {
   display: flex;
   flex-direction: column;
   gap: 6px;
-}
-
-.rl-palette-extensions {
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px dashed var(--rl-line);
 }
 
 .rl-palette-item {
@@ -717,11 +710,6 @@
   width: 18px;
   text-align: center;
   flex: 0 0 18px;
-}
-
-.rl-palette-item-disabled {
-  border-style: dashed !important;
-  opacity: 0.55 !important;
 }
 
 .rl-stage {
@@ -1384,34 +1372,36 @@
 }
 .rl-inspector-dock {
   min-width: 0;
+  min-height: 0;
   border-left: 1px solid var(--rl-line);
   background: color-mix(in srgb, var(--rl-bg) 45%, var(--rl-panel));
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+  display: block;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
 }
 .rl-inspector-dock .rl-inspector-fold {
   border: 0;
   border-radius: 0;
   background: transparent;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+  display: block;
+  height: auto;
   min-height: 0;
 }
 .rl-inspector-dock .rl-inspector-fold > summary {
   padding: 8px 12px;
   font-size: 12px;
   border-bottom: 1px solid var(--rl-line);
-  background: color-mix(in srgb, var(--rl-bg) 65%, var(--rl-panel));
-  flex: 0 0 auto;
+  background: color-mix(in srgb, var(--rl-bg) 85%, var(--rl-panel));
+  position: sticky;
+  top: 0;
+  z-index: 2;
 }
 .rl-inspector-dock .rl-properties-scroll {
-  flex: 1 1 auto;
   min-height: 0;
   max-height: none;
   resize: none;
-  overflow-y: auto;
+  overflow: visible;
 }
 .rl-inspector-dock .rl-inspector {
   margin: 0;
@@ -1460,6 +1450,8 @@
     flex: 1 1 auto;
     min-height: 0;
     height: 100%;
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
   }
   .rl-canvas-main[data-has-inspector="true"]:not([data-palette-hidden="true"]) {
     grid-template-columns: var(--rl-palette-width, 244px) minmax(0, 1fr) 296px;
@@ -1482,6 +1474,12 @@
     min-height: 0;
     height: 100%;
   }
+  .rl-canvas-main[data-has-inspector="true"] .rl-inspector-dock {
+    min-height: 0;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
 }
 @media (max-width: 1099px) {
   .rl-studio-grid {
@@ -1494,9 +1492,12 @@
   .rl-inspector-dock {
     border-left: none;
     border-top: 1px solid var(--rl-line);
+    height: auto;
+    overflow: visible;
   }
   .rl-inspector-dock .rl-properties-scroll {
     max-height: 60vh;
+    overflow-y: auto;
   }
   .rl-canvas-shortcuts {
     margin-left: 0;

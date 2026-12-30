@@ -33,6 +33,10 @@ import {
   formatVerdictBadge,
 } from "@/lib/region-lab/result-linkage";
 import {
+  formatRegionLabError,
+  resolveRightScenarioSide,
+} from "@/lib/region-lab/run-comparison-helpers";
+import {
   canSaveOrRun,
   createInitialEditorState,
   getSaveRunBlockReason,
@@ -440,6 +444,16 @@ function RegionLabWorkspace({
     if (run.data?.availableSides && !run.data.availableSides.includes(side))
       setSide(run.data.availableSides[0]);
   }, [run.data, side]);
+  useEffect(() => {
+    if (!run.data?.availableSides) return;
+    const nextRight = resolveRightScenarioSide(
+      run.data.availableSides,
+      side,
+      rightSide,
+      otherId.trim().length > 0,
+    );
+    if (nextRight !== rightSide) setRightSide(nextRight);
+  }, [run.data, side, rightSide, otherId]);
   const result = useQuery({
     queryKey: [
       "region",
@@ -530,14 +544,7 @@ function RegionLabWorkspace({
       await fn();
     } catch (e) {
       if((e as {code?:string})?.code === "CONFLICT" && view === "experiment")setRevisionConflict(true);
-      setError(
-        (e instanceof Error
-          ? e.message
-          : "Request did not complete. Retry when ready.") +
-          ((e as any)?.details
-            ? " · " + JSON.stringify((e as any).details)
-            : ""),
-      );
+      setError(formatRegionLabError(e));
     } finally {
       setBusy(false);
     }
@@ -690,7 +697,7 @@ function RegionLabWorkspace({
   const uiState = classifyRegionLabUiState({
     online: isOnline,
     httpStatus: queryStatus,
-    errorMessage: error || (queryError instanceof Error ? queryError.message : null),
+    errorMessage: error || (queryError ? formatRegionLabError(queryError) : null),
     loading:
       (view === "experiments" && list.isPending) ||
       (view === "experiment" && experiment.isPending) ||
@@ -763,10 +770,7 @@ function RegionLabWorkspace({
             role={uiState.kind === "forbidden" || uiState.kind === "failed" ? "alert" : "status"}
           >
             <span className="rl-state-tag">{uiState.label}</span>{" "}
-            {error ||
-              (queryError instanceof Error
-                ? queryError.message
-                : "Could not load this view.")}{" "}
+            {error || (queryError ? formatRegionLabError(queryError) : "Could not load this view.")}{" "}
             {queryError && uiState.kind !== "forbidden" && (
               <button
                 onClick={() => {
@@ -2621,44 +2625,53 @@ function RegionLabWorkspace({
                               sides. Only matching foundations and repetition seeds
                               receive deltas.
                             </p>
-                            <div className="rl-run-compare-row">
-                              <label>
-                                Other run UUID
-                                <input
-                                  value={otherId}
-                                  placeholder="Same run"
-                                  onChange={(e) => setOtherId(e.target.value)}
-                                />
-                              </label>
-                              <label>
-                                Right scenario
-                                <select
-                                  value={rightSide}
-                                  onChange={(e) => setRightSide(e.target.value)}
-                                >
-                                  <option value="outage">Outage</option>
-                                  <option value="baseline">Baseline</option>
-                                </select>
-                              </label>
-                              <button
-                                className="rl-run-compare-btn"
-                                disabled={busy}
-                                onClick={() =>
-                                  void action(async () => {
-                                    setComparison(null);
-                                    setComparison(
-                                      await api(
-                                        base +
-                                          `/runs/${id}/compare?otherId=${encodeURIComponent(otherId || id!)}&left=${side}&right=${rightSide}&repetition=${repetition}`,
-                                        { scope: "local" },
-                                      ),
-                                    );
-                                  })
-                                }
-                              >
-                                Compare saved results
-                              </button>
-                            </div>
+                            {(() => {
+                              const sameRunMissingOutage =
+                                otherId.trim().length === 0 &&
+                                !(run.data?.availableSides ?? ["baseline"]).includes("outage");
+                              return (
+                                <div className="rl-run-compare-row">
+                                  <label>
+                                    Other run UUID
+                                    <input
+                                      value={otherId}
+                                      placeholder="Same run"
+                                      onChange={(e) => setOtherId(e.target.value)}
+                                    />
+                                  </label>
+                                  <label>
+                                    Right scenario
+                                    <select
+                                      value={rightSide}
+                                      onChange={(e) => setRightSide(e.target.value)}
+                                    >
+                                      <option value="outage" disabled={sameRunMissingOutage}>
+                                        Outage{sameRunMissingOutage ? " (not recorded in this run)" : ""}
+                                      </option>
+                                      <option value="baseline">Baseline</option>
+                                    </select>
+                                  </label>
+                                  <button
+                                    className="rl-run-compare-btn"
+                                    disabled={busy}
+                                    onClick={() =>
+                                      void action(async () => {
+                                        setComparison(null);
+                                        setComparison(
+                                          await api(
+                                            base +
+                                              `/runs/${id}/compare?otherId=${encodeURIComponent(otherId || id!)}&left=${side}&right=${rightSide}&repetition=${repetition}`,
+                                            { scope: "local" },
+                                          ),
+                                        );
+                                      })
+                                    }
+                                  >
+                                    Compare saved results
+                                  </button>
+                                </div>
+                              );
+                            })()}
                             {comparison &&
                               comparison.left.runId === id &&
                               comparison.left.scenario === side &&

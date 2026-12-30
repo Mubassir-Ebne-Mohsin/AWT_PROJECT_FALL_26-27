@@ -1055,6 +1055,7 @@ function RegionPropertiesPanelInner({
                 <textarea
                   className="rl-code"
                   spellCheck={false}
+                  onFocus={(e) => e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })}
                   value={profileJsonText}
                   onChange={(e) => {
                     setProfileJsonText(e.target.value);

@@ -8,7 +8,6 @@ import type { TopologyResultLinkage } from "@/lib/region-lab/result-linkage";
 import {
   getPoolCrossRegionHopInfo,
   LEAF_NODE_TYPES,
-  M3_EXTENSION_PLACEHOLDERS,
   M3A_POOL_LIMITS,
   M3C_RETRY_LIMITS,
   REGION_LAB_LIMITS,
@@ -898,28 +897,6 @@ function RegionalCanvasInner({
                 );
               })()
             )}
-          </div>
-
-          <div className="rl-palette-extensions" aria-label="Planned Stage 9 M3 extensions">
-            <h4>Planned extensions (M3)</h4>
-            {M3_EXTENSION_PLACEHOLDERS.map((ext) => (
-              <button
-                key={ext.id}
-                type="button"
-                className="rl-palette-item rl-palette-item-disabled"
-                disabled
-                aria-disabled="true"
-                title={`${ext.label} (${ext.milestone}): Unavailable until M3`}
-              >
-                <span className="rl-palette-icon" aria-hidden="true">
-                  ⊘
-                </span>
-                <span>
-                  <b>{ext.label}</b>
-                  <small>Unavailable until M3</small>
-                </span>
-              </button>
-            ))}
           </div>
         </aside>
 
