@@ -1,0 +1,97 @@
+{
+  "format": "stressforge-stage9-m4-m5-functional-checkpoint-v1",
+  "date": "2026-12-09",
+  "stage9Complete": false,
+  "m4": "ACTIVE: controlled extension qualification and real-stack workflow acceptance pending",
+  "m5": "PARTIAL: functional editor controls verified; measured performance/full accessibility pending",
+  "scope": "Actual Chrome UI with mocked API/auth; offline component/regression verification. Not production security or measured simulation acceptance.",
+  "tests": {
+    "web": {
+      "passed": 656,
+      "failed": 0
+    },
+    "browser": {
+      "passed": 5,
+      "failed": 0,
+      "retries": 0
+    },
+    "typecheck": {
+      "exitCode": 0,
+      "nodeHeapMiB": 768
+    },
+    "scopedLint": {
+      "exitCode": 0,
+      "warnings": 0
+    },
+    "sourceFaults": {
+      "detected": 8,
+      "total": 8,
+      "unchanged": true
+    }
+  },
+  "initialFailures": [
+    "Run 2 had two fixture errors; accessible node naming and unreachable-node rejection corrected, no product expectation weakened.",
+    "Final typecheck at heap512 exhausted V8; heap768 after task server shutdown passed.",
+    "Four scoped lint errors corrected (two refs rules and two explicit test types).",
+    "First fault result parser expected TAP while Node selected spec; all eight assertion failures present, forced TAP reporter and reran unchanged strict predicate."
+  ],
+  "limitations": [
+    "No production API/auth/storage used in this browser run.",
+    "No measured 60fps, frame latency, cloud, DNS infrastructure or numerical calibration claim.",
+    "Navigation traversal unit-tested on supported cancelable Navigation API; real Back/Forward cross-browser journey pending.",
+    "Empty/error/contrast/screen-reader full audit and real-stack persistence/export/cancel journeys remain.",
+    "Available RAM last observed852MiB, below planned2048MiB collection headroom.",
+    "Stage8 protocol verified17 source pins, manifest3cefca0d3a1ad49d20bb5c9260a6784105b60d2e9ffa30a959cffb119ee42183; productionCalibrated:false unchanged."
+  ],
+  "artifactsNote": "Run2 failures preserved. run3 JSON/screenshots reflect final hook-corrected five-case repetition; earlier run3 outcome retained in its original log. Final Playwright output kept separately in final-hook-check/.",
+  "sourceInventory": [
+    {
+      "path": "web/src/lib/draft-navigation.ts",
+      "sha256": "9e2855c19fbed61c1ad717fa2854a142fbe36fbcd1a07906be5423e74b97ae95"
+    },
+    {
+      "path": "web/src/lib/region-lab/use-draft-protection.ts",
+      "sha256": "ebc3b4d82cd721610d005052e97f9f409a52c689f868ab62d42028cdea1d2600"
+    },
+    {
+      "path": "web/src/lib/region-lab/revision-recovery.ts",
+      "sha256": "44b785efd7d39ba0bd1f9021d97cd241821feb2df5b8ed1a7ad9fe0a11ad89f3"
+    },
+    {
+      "path": "web/src/lib/region-lab/frame-coalescer.ts",
+      "sha256": "0c255afae869c6e659fe28cfe81c24fe6349a63cbcdef4c8a6182bb268e81eff"
+    },
+    {
+      "path": "web/src/components/region-lab/dns-controls.tsx",
+      "sha256": "ceba939e810df52a687641511aae560ff457ce9f17c5f5f6ba2f837313afb64f"
+    },
+    {
+      "path": "web/src/components/region-lab/region-lab.tsx",
+      "sha256": "d71a111e9092feb854f5ffe90d31cf492e609cf7dd90622233f409fbb34863c3"
+    },
+    {
+      "path": "web/src/components/region-lab/regional-canvas.tsx",
+      "sha256": "5418331795c1d696d67a5fdb725d9c4c211f4cc5fa512021b78403c2e8711880"
+    },
+    {
+      "path": "web/src/styles/region-lab.css",
+      "sha256": "5e6f0e37967d4e9056b83809a93f9df960cd906c3174faa712654a1f8f291453"
+    },
+    {
+      "path": "web/tests/region-lab-m4-workflow.test.cjs",
+      "sha256": "166a2f5df7a9be7c16cec336c749a50f2ce4b2981f74a2182b31ce02709724d6"
+    },
+    {
+      "path": "web/tests/region-lab-m5-frame.test.cjs",
+      "sha256": "c7df0b446063720e52c2a64ff2c6045bee715952f633810a0c4aeeec152944e3"
+    },
+    {
+      "path": "web/tests/browser/region-lab-stage9-workflows.spec.ts",
+      "sha256": "226cdaeaf4dda3ce14493d4dc9d60d7efee8dffb87beb7bef15eeba8738f9428"
+    },
+    {
+      "path": "docs/REGION-LAB-STAGE9-BROWSER-FUNCTIONAL-PLAN-2026-12-09.md",
+      "sha256": "718e12f3711f69896818ac7a17242d64ac932cb5f8557e3ae753d86a6e736ce5"
+    }
+  ]
+}

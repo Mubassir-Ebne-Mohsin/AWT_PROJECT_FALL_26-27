@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-01",
+  "kind": "timing-r2-stage-b-packet-verification",
+  "head": "f22701d",
+  "canonicalStageBPacketValid": true,
+  "stageBPacketSha256": "67f42749540d6f1e7f4524229e1e81f7b909a1727996461ba49f07e9307e7c74",
+  "stageBBinariesExist": false,
+  "r2LedgerExists": false,
+  "compilationPerformed": false,
+  "nativeExecutionPerformed": false,
+  "physicalExecutionPerformed": false,
+  "stageASourceClosurePinCount": 22,
+  "stageASourceClosureInventorySha256": "969d98b2aeb93eeadd057de80b34063d8bade42e8ccb45baeeaf41e538dc4a02",
+  "localImportClosureVerified": {
+    "verified": true,
+    "closureCount": 18,
+    "closure": [
+      "calibration/region-lab/lib/collector.mjs",
+      "calibration/region-lab/lib/empirical-fit.mjs",
+      "calibration/region-lab/lib/protocol.mjs",
+      "calibration/region-lab/lib/timing-r1-core.mjs",
+      "calibration/region-lab/lib/timing-r1-host-sampler.mjs",
+      "calibration/region-lab/lib/timing-r1-native-v3.mjs",
+      "calibration/region-lab/lib/timing-r1-timers.mjs",
+      "calibration/region-lab/lib/timing-r2-core.mjs",
+      "calibration/region-lab/lib/timing-r2-harness.mjs",
+      "calibration/region-lab/lib/timing-r2-host-sampler.mjs",
+      "calibration/region-lab/lib/timing-r2-package-binding.mjs",
+      "calibration/region-lab/lib/v3-method.mjs",
+      "calibration/region-lab/test/timing-r2-core-and-parser.test.mjs",
+      "calibration/region-lab/test/timing-r2-csharp-contract.test.mjs",
+      "calibration/region-lab/test/timing-r2-host-sampler.test.mjs",
+      "calibration/region-lab/test/timing-r2-ownership-deadlines.test.mjs",
+      "calibration/region-lab/test/timing-r2-package-binding.test.mjs",
+      "calibration/region-lab/timing-feasibility-r2.mjs"
+    ],
+    "missing": []
+  },
+  "frozenV4InventoryPinCount": 44,
+  "consumedScreen1VerifiedFiles": 13,
+  "mutationsTotal": 7,
+  "mutationsCaught": 7,
+  "mutationResults": [
+    {
+      "id": "M1_SELF_AUTHORIZED_STAGE_B_OR_STAGE_C",
+      "caught": true,
+      "errorMessage": "Stage B must not self-authorize\n\ntrue !== false\n"
+    },
+    {
+      "id": "M2_FORBIDDEN_DETERMINISTIC_FLAG",
+      "caught": true,
+      "errorMessage": "must forbid /deterministic in requiredFlags"
+    },
+    {
+      "id": "M3_OVERWRITE_FROZEN_V2_BROKER_OUTPUT",
+      "caught": true,
+      "errorMessage": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'calibration/region-lab/native/timing-r1-win32-job-broker-v2.exe'\n- 'calibration/region-lab/native/timing-r2-win32-job-broker-v3.exe'\n"
+    },
+    {
+      "id": "M4_POOL_FIXTURES_INTO_PHASE1_LATENCY",
+      "caught": true,
+      "errorMessage": "Phase 1 real helper measurement must use zero fixtures\n\ntrue !== false\n"
+    },
+    {
+      "id": "M5_RELAX_HOST_RAM_GATE_OR_MISSING_DUAL_SAMPLER",
+      "caught": true,
+      "errorMessage": "Expected values to be strictly equal:\n\n1024 !== 2048\n"
+    },
+    {
+      "id": "M6_ALLOW_SMALL_SAMPLE_P99_OR_UNBOUNDED_MARGIN",
+      "caught": true,
+      "errorMessage": "Expected values to be strictly equal:\n\nfalse !== true\n"
+    },
+    {
+      "id": "M7_PROMISED_LATENCY_GUARANTEE_OR_ALLOW_SILENT_REBUILD",
+      "caught": true,
+      "errorMessage": "must set noPromisedLatencyGuarantee=true\n\nfalse !== true\n"
+    }
+  ],
+  "newArtifactHashes": {
+    "calibration/region-lab/timing-feasibility-r2-stage-b.proposed.json": "67f42749540d6f1e7f4524229e1e81f7b909a1727996461ba49f07e9307e7c74",
+    "docs/REGION-LAB-TIMING-R2-STAGE-B-PROPOSAL.md": "32b1144c38f83f3de205898185ca25ab440145e60d11ff8d4d06f199e88f0848",
+    "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-packet-20261201/verify-stage-b-packet.mjs": "de2bec90ae7c3061f37e1bdd187285b27df2ea9205930fbc23ac30335246a32e"
+  },
+  "stage8Complete": false
+}

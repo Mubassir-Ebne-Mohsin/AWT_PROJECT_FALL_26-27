@@ -1,0 +1,33 @@
+{
+    "finding":  "V4-F1A_SWALLOWED_PG_ISREADY_TIMEOUT_RENEWS_WORKLOAD_INTO_CLEANUP_MODE",
+    "originalDeadlineUtc":  "2026-12-13T14:00:54.5535621Z",
+    "afterReadyLoopUtc":  "2026-12-13T14:00:56.0376634Z",
+    "originalDeadlineAlreadyExpired":  true,
+    "readyReturnedTrue":  true,
+    "cleanupModeLatchedTrue":  true,
+    "cleanupDeadlineUtc":  "2026-12-13T14:02:54.8770978Z",
+    "extraBudgetGrantedSeconds":  120.32,
+    "pgIsReadyCalls":  [
+                           {
+                               "cutoffUtc":  "2026-12-13T14:00:54.5535621Z",
+                               "cleanupModeAtLaunch":  false,
+                               "call":  1,
+                               "msPastOriginalDeadline":  0
+                           },
+                           {
+                               "cutoffUtc":  "2026-12-13T14:02:54.8768044Z",
+                               "cleanupModeAtLaunch":  true,
+                               "call":  2,
+                               "msPastOriginalDeadline":  120323.2
+                           },
+                           {
+                               "cutoffUtc":  "2026-12-13T14:02:54.8770978Z",
+                               "cleanupModeAtLaunch":  true,
+                               "call":  3,
+                               "msPastOriginalDeadline":  120323.5
+                           }
+                       ],
+    "subsequentCompilerAllowedPastOriginalDeadline":  true,
+    "subsequentCompilerCutoffUtc":  "2026-12-13T14:02:54.8770978Z",
+    "reproduced":  true
+}

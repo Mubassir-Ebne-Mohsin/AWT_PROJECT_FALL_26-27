@@ -1,0 +1,90 @@
+{
+  "format": "RL_SV_CONFIRMATORY_RUNNER_MUTATIONS_R1",
+  "runAt": "2026-12-26T13:23:38.529Z",
+  "baselinePassed": true,
+  "mutationsTotal": 10,
+  "mutationsDetectedBehavioral": 9,
+  "allDetectedBehavioral": false,
+  "results": [
+    {
+      "id": "RM_01_BYPASS_SYNTHETIC_RECEIPT_REJECTION",
+      "file": "runner.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": null
+    },
+    {
+      "id": "RM_02_BYPASS_PRELAUNCH_RAM_FLOOR",
+      "file": "runner.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": null
+    },
+    {
+      "id": "RM_03_BYPASS_CLEANUP_VERIFICATION",
+      "file": "runner.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": null
+    },
+    {
+      "id": "RM_04_BYPASS_HELDOUT_FIT_CONTAMINATION",
+      "file": "pooled-fit.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": null
+    },
+    {
+      "id": "RM_05_BYPASS_CROSS_FAMILY_FIT_GUARD",
+      "file": "pooled-fit.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": null
+    },
+    {
+      "id": "RM_06_RELAX_FIT_SAMPLE_FLOOR",
+      "file": "pooled-fit.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": null
+    },
+    {
+      "id": "RM_07_BYPASS_CONSTANT_CONTROL_PARITY",
+      "file": "evaluator.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": null
+    },
+    {
+      "id": "RM_08_RELAX_54_OF_54_PRIMARY_GATE",
+      "file": "evaluator.mjs",
+      "syntaxOk": true,
+      "detected": false,
+      "detectionKind": "ESCAPED",
+      "detectedBy": null
+    },
+    {
+      "id": "RM_09_ALLOW_STORAGE_CAP_EXCEEDED",
+      "file": "storage-store.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": null
+    },
+    {
+      "id": "RM_10_ALLOW_CONTINUATION_BYPASS",
+      "file": "runner.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": null
+    }
+  ]
+}

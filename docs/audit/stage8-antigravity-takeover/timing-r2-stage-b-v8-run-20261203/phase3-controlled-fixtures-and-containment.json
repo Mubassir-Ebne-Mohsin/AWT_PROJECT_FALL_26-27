@@ -1,0 +1,460 @@
+{
+  "phase": 3,
+  "id": "phase3_controlled_fixtures_and_containment_suite",
+  "fixturesUsed": true,
+  "strictlySeparatedFromLatencyBenchmarks": true,
+  "totalCount": 10,
+  "executedCount": 10,
+  "passedCount": 10,
+  "totalExpectedChildLaunches": 13,
+  "totalActualChildLaunches": 13,
+  "totalExpectedPreLaunchRejectedRpcs": 6,
+  "totalActualPreLaunchRejectedRpcs": 6,
+  "countsVerified": true,
+  "unresolvedContainers": 0,
+  "operationalAbort": false,
+  "abortedReason": null,
+  "cleanupProof": {
+    "cleanupComplete": true,
+    "timedOut": false,
+    "cleanupDeadlineAt": null,
+    "cleanupCompletedAt": 52079.2773,
+    "unresolvedContainers": 0,
+    "reason": null
+  },
+  "results": [
+    {
+      "order": 1,
+      "id": "mode_isolation_production_rejects_test_profiles_and_hooks",
+      "expectedFailClosedOutcome": true,
+      "expectedChildLaunches": 0,
+      "actualChildLaunches": 0,
+      "expectedPreLaunchRejectedRpcs": 5,
+      "actualPreLaunchRejectedRpcs": 5,
+      "passed": true,
+      "observedReason": "PRODUCTION_MODE_ISOLATION_VERIFIED",
+      "unresolvedContainers": 0,
+      "cleanupComplete": true,
+      "evidence": {
+        "replies": [
+          {
+            "scopeId": "c1-p1",
+            "expectedReason": "WORKLOAD_NOT_ALLOWED",
+            "ok": false,
+            "reason": "WORKLOAD_NOT_ALLOWED"
+          },
+          {
+            "scopeId": "c1-p2",
+            "expectedReason": "WORKLOAD_NOT_ALLOWED",
+            "ok": false,
+            "reason": "WORKLOAD_NOT_ALLOWED"
+          },
+          {
+            "scopeId": "c1-p3",
+            "expectedReason": "FAULT_HOOK_FORBIDDEN_IN_MODE",
+            "ok": false,
+            "reason": "FAULT_HOOK_FORBIDDEN_IN_MODE"
+          },
+          {
+            "scopeId": "c1-p4",
+            "expectedReason": "ARBITRARY_COMMAND_FORBIDDEN",
+            "ok": false,
+            "reason": "ARBITRARY_COMMAND_FORBIDDEN"
+          },
+          {
+            "scopeId": "c1-p5",
+            "expectedReason": "ARBITRARY_COMMAND_FORBIDDEN",
+            "ok": false,
+            "reason": "ARBITRARY_COMMAND_FORBIDDEN"
+          }
+        ],
+        "cleanup": {
+          "cleanupComplete": true,
+          "noOwnedResources": false,
+          "unresolvedContainers": 0,
+          "unresolvedIds": [],
+          "reason": null
+        }
+      }
+    },
+    {
+      "order": 2,
+      "id": "helper_sha256_mismatch_fails_closed",
+      "expectedFailClosedOutcome": true,
+      "expectedChildLaunches": 0,
+      "actualChildLaunches": 0,
+      "expectedPreLaunchRejectedRpcs": 1,
+      "actualPreLaunchRejectedRpcs": 1,
+      "passed": true,
+      "observedReason": "HELPER_BINARY_SHA256_MISMATCH",
+      "unresolvedContainers": 0,
+      "cleanupComplete": true,
+      "evidence": {
+        "wrongHelperSha": "78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a90",
+        "reply": {
+          "reqId": 2,
+          "ok": false,
+          "reason": "HELPER_BINARY_SHA256_MISMATCH"
+        },
+        "cleanup": {
+          "cleanupComplete": true,
+          "noOwnedResources": false,
+          "unresolvedContainers": 0,
+          "unresolvedIds": [],
+          "reason": null
+        }
+      }
+    },
+    {
+      "order": 3,
+      "id": "helper_unexpected_args_exit2",
+      "expectedFailClosedOutcome": true,
+      "expectedChildLaunches": 1,
+      "actualChildLaunches": 1,
+      "expectedPreLaunchRejectedRpcs": 0,
+      "actualPreLaunchRejectedRpcs": 0,
+      "passed": true,
+      "observedReason": "HELPER_UNEXPECTED_ARGS_EXIT2_VERIFIED",
+      "unresolvedContainers": 0,
+      "cleanupComplete": true,
+      "evidence": {
+        "exitCode": 2,
+        "parsed": {
+          "ok": false,
+          "acPower": null,
+          "reason": "HOST_QUERY_FAILED"
+        },
+        "exitVerified": true,
+        "cleanup": {
+          "cleanupComplete": true,
+          "noOwnedResources": false,
+          "unresolvedContainers": 0,
+          "unresolvedIds": [],
+          "reason": null
+        }
+      }
+    },
+    {
+      "order": 4,
+      "id": "fixture_malformed_output_and_stderr",
+      "expectedFailClosedOutcome": true,
+      "expectedChildLaunches": 1,
+      "actualChildLaunches": 1,
+      "expectedPreLaunchRejectedRpcs": 0,
+      "actualPreLaunchRejectedRpcs": 0,
+      "passed": true,
+      "observedReason": "MALFORMED_AND_STDERR_REJECTED",
+      "unresolvedContainers": 0,
+      "cleanupComplete": true,
+      "evidence": {
+        "exitCode": 1,
+        "parsed": {
+          "ok": false,
+          "acPower": null,
+          "reason": "HOST_QUERY_FAILED"
+        },
+        "parsedZeroExitCheck": {
+          "ok": false,
+          "acPower": null,
+          "reason": "HOST_QUERY_NONEMPTY_STDERR"
+        },
+        "exitVerified": true,
+        "cleanup": {
+          "cleanupComplete": true,
+          "noOwnedResources": false,
+          "unresolvedContainers": 0,
+          "unresolvedIds": [],
+          "reason": null
+        }
+      }
+    },
+    {
+      "order": 5,
+      "id": "fixture_oversize_output_1024b_cap",
+      "expectedFailClosedOutcome": true,
+      "expectedChildLaunches": 1,
+      "actualChildLaunches": 1,
+      "expectedPreLaunchRejectedRpcs": 0,
+      "actualPreLaunchRejectedRpcs": 0,
+      "passed": true,
+      "observedReason": "QUERY_OUTPUT_BUDGET",
+      "unresolvedContainers": 0,
+      "cleanupComplete": true,
+      "evidence": {
+        "outputBytes": 1024,
+        "outputBudgetExceeded": true,
+        "parsed": {
+          "ok": false,
+          "acPower": null,
+          "reason": "QUERY_OUTPUT_BUDGET"
+        },
+        "exitVerified": true,
+        "cleanup": {
+          "cleanupComplete": true,
+          "noOwnedResources": false,
+          "unresolvedContainers": 0,
+          "unresolvedIds": [],
+          "reason": null
+        }
+      }
+    },
+    {
+      "order": 6,
+      "id": "fixture_offline_and_unknown_tokens",
+      "expectedFailClosedOutcome": true,
+      "expectedChildLaunches": 2,
+      "actualChildLaunches": 2,
+      "expectedPreLaunchRejectedRpcs": 0,
+      "actualPreLaunchRejectedRpcs": 0,
+      "passed": true,
+      "observedReason": "OFFLINE_AND_UNKNOWN_GATES_VERIFIED",
+      "unresolvedContainers": 0,
+      "cleanupComplete": true,
+      "evidence": {
+        "offParsed": {
+          "ok": true,
+          "acPower": false,
+          "reason": null
+        },
+        "offGate": {
+          "allowed": false,
+          "reasons": [
+            "power"
+          ],
+          "powerUnverified": false
+        },
+        "unkParsed": {
+          "ok": true,
+          "acPower": null,
+          "reason": null
+        },
+        "unkGateAfterTrue": {
+          "allowed": false,
+          "reasons": [
+            "power"
+          ],
+          "powerUnverified": true
+        },
+        "cleanup": {
+          "cleanupComplete": true,
+          "noOwnedResources": false,
+          "unresolvedContainers": 0,
+          "unresolvedIds": [],
+          "reason": null
+        }
+      }
+    },
+    {
+      "order": 7,
+      "id": "containment_pre_resume_and_assign_rollback",
+      "expectedFailClosedOutcome": true,
+      "expectedChildLaunches": 2,
+      "actualChildLaunches": 2,
+      "expectedPreLaunchRejectedRpcs": 0,
+      "actualPreLaunchRejectedRpcs": 0,
+      "passed": true,
+      "observedReason": "PRE_RESUME_AND_ASSIGN_ROLLBACK_VERIFIED",
+      "unresolvedContainers": 0,
+      "cleanupComplete": true,
+      "evidence": {
+        "preResumeRolledBack": true,
+        "preResumeReason": "TIMING_R2_SYNTHETIC_PRE_RESUME_REJECT",
+        "assignRolledBack": true,
+        "assignReply": {
+          "reqId": 5,
+          "ok": false,
+          "rolledBack": true,
+          "verified": true,
+          "rootExited": true,
+          "remainingPids": [],
+          "pid": 2256,
+          "reason": "ASSIGN_TO_JOB_FAILED_ROLLED_BACK"
+        },
+        "cleanup": {
+          "cleanupComplete": true,
+          "noOwnedResources": false,
+          "unresolvedContainers": 0,
+          "unresolvedIds": [],
+          "reason": null
+        }
+      }
+    },
+    {
+      "order": 8,
+      "id": "containment_grandchild_and_no_breakaway",
+      "expectedFailClosedOutcome": false,
+      "expectedChildLaunches": 2,
+      "actualChildLaunches": 2,
+      "expectedPreLaunchRejectedRpcs": 0,
+      "actualPreLaunchRejectedRpcs": 0,
+      "passed": true,
+      "observedReason": "GRANDCHILD_AND_NO_BREAKAWAY_VERIFIED",
+      "unresolvedContainers": 0,
+      "cleanupComplete": true,
+      "evidence": {
+        "gcMatched": true,
+        "gcExitVerified": true,
+        "breakawayDenied": true,
+        "brExitVerified": true,
+        "cleanup": {
+          "cleanupComplete": true,
+          "noOwnedResources": false,
+          "unresolvedContainers": 0,
+          "unresolvedIds": [],
+          "reason": null
+        }
+      }
+    },
+    {
+      "order": 9,
+      "id": "containment_near_cutoff_multijob_clamping",
+      "expectedFailClosedOutcome": true,
+      "expectedChildLaunches": 2,
+      "actualChildLaunches": 2,
+      "expectedPreLaunchRejectedRpcs": 0,
+      "actualPreLaunchRejectedRpcs": 0,
+      "passed": true,
+      "observedReason": "MULTIJOB_CLEANUP_CUTOFF_CLAMPING_VERIFIED",
+      "unresolvedContainers": 0,
+      "cleanupComplete": true,
+      "evidence": {
+        "cutoffReply": {
+          "reqId": 6,
+          "ok": true,
+          "expiredBeforeReceipt": false,
+          "cutoffBoundByParent": true,
+          "brokerCutoffTicks": 40192901500,
+          "brokerNowTicks": 40147934440,
+          "cutoffAcknowledged": true,
+          "lockedCleanupDeadlineParentMs": 52524.863525390625,
+          "lockedCleanupDeadlineEpochMs": 1796296079087.6426
+        },
+        "cutoffRepeat": {
+          "ok": true,
+          "alreadyLocked": true,
+          "cutoffAcknowledged": true,
+          "brokerCutoffTicks": 40192901500,
+          "lockedCleanupDeadlineParentMs": 52524.863525390625,
+          "lockedCleanupDeadlineEpochMs": 1796296079087.6426
+        },
+        "ok1": true,
+        "ok2": true,
+        "cleanup": {
+          "cleanupComplete": true,
+          "noOwnedResources": false,
+          "unresolvedContainers": 0,
+          "unresolvedIds": [],
+          "reason": null
+        }
+      }
+    },
+    {
+      "order": 10,
+      "id": "containment_4096b_framing_and_stdin_eof",
+      "expectedFailClosedOutcome": true,
+      "expectedChildLaunches": 2,
+      "actualChildLaunches": 2,
+      "expectedPreLaunchRejectedRpcs": 0,
+      "actualPreLaunchRejectedRpcs": 0,
+      "passed": true,
+      "observedReason": "FRAMING_4096B_AND_STDIN_EOF_VERIFIED",
+      "unresolvedContainers": 0,
+      "cleanupComplete": true,
+      "evidence": {
+        "clientOversizeRejected": true,
+        "framingFatalReason": "CONTROL_LINE_TOO_LARGE",
+        "bindA": {
+          "reqId": 5,
+          "ok": true,
+          "expiredBeforeReceipt": false,
+          "cutoffBoundByParent": true,
+          "brokerCutoffTicks": 40218622623,
+          "brokerNowTicks": 40168655420,
+          "cutoffAcknowledged": true,
+          "lockedCleanupDeadlineParentMs": 55096.990478515625,
+          "lockedCleanupDeadlineEpochMs": 1796296081659.7695
+        },
+        "exitA": {
+          "exited": true,
+          "exitCode": 1,
+          "exitSignal": null,
+          "timedOut": false,
+          "aborted": false
+        },
+        "emergencyExitProofA": {
+          "ok": true,
+          "verified": true,
+          "containerId": "job-1",
+          "reason": null,
+          "proof": {
+            "ok": true,
+            "exited": true,
+            "verified": true,
+            "rootExited": true,
+            "descendantsChecked": true,
+            "assignedCount": 0,
+            "inBudget": true,
+            "remainingPids": [],
+            "containerId": "job-1",
+            "pid": 25348,
+            "identityToken": "stageb-p3-c10a-4096b-framing:job-1:25348",
+            "verifiedAt": 50114.9008,
+            "trigger": "CONTROL_LINE_TOO_LARGE",
+            "cutoffBoundByParent": true,
+            "brokerCutoffTicks": 40218622623,
+            "reason": null
+          }
+        },
+        "bindB": {
+          "reqId": 4,
+          "ok": true,
+          "expiredBeforeReceipt": false,
+          "cutoffBoundByParent": true,
+          "brokerCutoffTicks": 40238330870,
+          "brokerNowTicks": 40188363722,
+          "cutoffAcknowledged": true,
+          "lockedCleanupDeadlineParentMs": 57067.86962890625,
+          "lockedCleanupDeadlineEpochMs": 1796296083630.6487
+        },
+        "exitB": {
+          "exited": true,
+          "exitCode": 0,
+          "exitSignal": null,
+          "timedOut": false,
+          "aborted": false
+        },
+        "emergencyExitProofB": {
+          "ok": true,
+          "verified": true,
+          "containerId": "job-1",
+          "reason": null,
+          "proof": {
+            "ok": true,
+            "exited": true,
+            "verified": true,
+            "rootExited": true,
+            "descendantsChecked": true,
+            "assignedCount": 0,
+            "inBudget": true,
+            "remainingPids": [],
+            "containerId": "job-1",
+            "pid": 15928,
+            "identityToken": "stageb-p3-c10b-stdin-eof:job-1:15928",
+            "verifiedAt": 52076.3814,
+            "trigger": "STDIN_EOF",
+            "cutoffBoundByParent": true,
+            "brokerCutoffTicks": 40238330870,
+            "reason": null
+          }
+        },
+        "cleanup": {
+          "cleanupComplete": true,
+          "noOwnedResources": false,
+          "unresolvedContainers": 0,
+          "unresolvedIds": [],
+          "reason": null
+        }
+      }
+    }
+  ]
+}

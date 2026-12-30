@@ -1,0 +1,117 @@
+{
+  "kind": "timing-r2-stage-b-v6-prerequisite-gate-blocked",
+  "generatedAt": "2026-12-02T14:40:21.224Z",
+  "classification": "PREREQUISITE_GATE_BLOCKED_STOPPED_BEFORE_RECEIPT_ACTIVATION",
+  "authorizedPacketVerified": {
+    "packetFile": "calibration/region-lab/timing-feasibility-r2-stage-b-v6.proposed.json",
+    "expectedPacketSha256": "b2873bfe9c860e17e498f67bf3e9a8ab2b774cb0dcba5dcde3205f34ddeda15f",
+    "actualPacketSha256": "b2873bfe9c860e17e498f67bf3e9a8ab2b774cb0dcba5dcde3205f34ddeda15f",
+    "packetShaMatched": true,
+    "expectedInventorySha256": "a61e20e3206c5e24122fa6c17f17d297299a0d3ad72b406164e0ed31d5d13a73",
+    "actualInventorySha256": "a61e20e3206c5e24122fa6c17f17d297299a0d3ad72b406164e0ed31d5d13a73",
+    "inventoryShaMatched": true,
+    "pinCount": 33,
+    "missingLocalImports": []
+  },
+  "hostAndCompilerChecks": {
+    "csc64": {
+      "path": "C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe",
+      "exists": true,
+      "sha256": "eca02e6b15cde93009a59a3d129d5a77fb5008f2e1cf62cf573b6737c747ecc3",
+      "sizeBytes": 2569576,
+      "mtimeIso": "2026-10-09T03:40:48.639Z",
+      "birthtimeIso": "2026-12-01T06:40:15.825Z",
+      "bannerFirstLines": [
+        "Microsoft (R) Visual C# Compiler version 14.8.10001.0\r",
+        "for C# 5",
+        "Copyright (C) Microsoft Corporation. All rights reserved.\r"
+      ],
+      "matchesPinnedSha256": false
+    },
+    "csc32": {
+      "path": "C:/Windows/Microsoft.NET/Framework/v4.0.30319/csc.exe",
+      "exists": true,
+      "sha256": "9e1257ca87282caebce4a04894a51c594a0453b287cd199c0c8e8bb3b0d6a19f",
+      "sizeBytes": 2154384,
+      "mtimeIso": "2026-10-09T03:40:44.000Z",
+      "birthtimeIso": "2026-12-01T06:40:15.954Z",
+      "bannerFirstLines": [
+        "Microsoft (R) Visual C# Compiler version 14.8.10001.0\r",
+        "for C# 5",
+        "Copyright (C) Microsoft Corporation. All rights reserved.\r"
+      ],
+      "matchesPinnedSha256": false
+    },
+    "freeMemMiB": 2041,
+    "totalMemMiB": 7916,
+    "minFreeBeforeMiB": 2048,
+    "memoryGatePassed": false,
+    "logicalCpus": 12,
+    "minLogicalCpus": 4,
+    "cpuGatePassed": true
+  },
+  "failedPrerequisites": [
+    {
+      "gate": "PINNED_COMPILER_SHA256",
+      "code": "TIMING_R2_COMPILER_SHA256_MISMATCH",
+      "expected": {
+        "executable": "C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe",
+        "version": "Microsoft (R) Visual C# Compiler version 4.8.9221.0 for C# 5",
+        "sha256": "46809206887326d2d24db1eff1f3064de972c3451abe766b49111450a5e08e00"
+      },
+      "observed": {
+        "executable": "C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe",
+        "bannerFirstLines": [
+          "Microsoft (R) Visual C# Compiler version 14.8.10001.0\r",
+          "for C# 5",
+          "Copyright (C) Microsoft Corporation. All rights reserved.\r"
+        ],
+        "sha256": "eca02e6b15cde93009a59a3d129d5a77fb5008f2e1cf62cf573b6737c747ecc3",
+        "birthtimeIso": "2026-12-01T06:40:15.825Z",
+        "mtimeIso": "2026-10-09T03:40:48.639Z"
+      },
+      "explanation": "Live Framework64 csc.exe on this Windows host was updated (birthtime 2026-12-01T06:40:15.825Z) from 4.8.9221.0 (46809206...) to 14.8.10001.0 for C# 5 (eca02e6b...). Under buildStageBBinariesR2 line 226, compilation would fail closed with TIMING_R2_COMPILER_SHA256_MISMATCH before invoking csc.exe. Updating PINNED_CSC_SHA256 and packet compiler pins requires a source-only Stage B V7 pin update, Codex review, and new owner authorization (forbidden under this run authorization)."
+    },
+    {
+      "gate": "HOST_PRE_PHASE_FREE_MEMORY_MIB",
+      "code": "HOST_GATE_BLOCKED_MEMORY",
+      "expected": {
+        "operator": ">=",
+        "limitMiB": 2048
+      },
+      "observed": {
+        "freeMemMiB": 2041,
+        "totalMemMiB": 7916,
+        "logicalCpus": 12
+      },
+      "explanation": "Live os.freemem() is 2041 MiB, below the unchanged 2048 MiB pre-phase gate. Freeing host memory before any future authorized Stage B run is required without relaxing the 2048 MiB gate."
+    }
+  ],
+  "actionsNotTakenBecauseStoppedFailClosed": {
+    "deferredReceiptActivated": false,
+    "deferredReceiptSha256": "9debada6a56be5e2da523d8c4c5785a6efb5a0440426358344513d49c9a24a37",
+    "deferredReceiptIntact": true,
+    "stageBCompilationExecuted": false,
+    "stageBNativeExecuted": false,
+    "stageCExecuted": false,
+    "stageBBinariesAbsent": true,
+    "r2LedgerAbsent": true,
+    "stageBV6RunDirAbsent": true,
+    "sourceFilesModified": false,
+    "unresolvedCleanupDebt": 0,
+    "stage8Complete": false
+  },
+  "preservedFrozenBinaries": {
+    "brokerV1": {
+      "file": "calibration/region-lab/native/timing-r1-win32-job-broker.exe",
+      "sha256": "04bee4e0a56baeceb0769cc6f46795d227350fbcbd6d278b8dffae4da0524871",
+      "intact": true
+    },
+    "brokerV2": {
+      "file": "calibration/region-lab/native/timing-r1-win32-job-broker-v2.exe",
+      "sha256": "3981d195e3ed88c73f900cfab19536951a8c390ea6a48b751d62d1e97b7e256f",
+      "intact": true
+    }
+  },
+  "recommendedNextStep": "No source edits or retries performed under this authorization. To proceed cleanly: (1) authorize a narrow source-only Stage B V7 compiler-pin refresh updating PINNED_CSC_SHA256 (46809206... -> eca02e6b...) and compiler metadata (4.8.9221.0 -> 14.8.10001.0 for C# 5) in timing-r2-stage-b-runner.mjs + Stage B V7 packet, reviewed by Codex; (2) free host RAM above >=2048 MiB (currently 1815 MiB) and confirm AC power Online; (3) issue exact owner authorization for one Stage B V7 build-and-freeze + Phases 1-3 isolated native validation run."
+}

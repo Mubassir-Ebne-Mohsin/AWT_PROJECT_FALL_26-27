@@ -1,5 +1,6 @@
-import { RoutePlaceholder } from "@/components/placeholder";
+import "@/styles/about.css";
+import { AboutPage } from "@/components/public/static-pages";
 
 export default function Page() {
-  return <RoutePlaceholder />;
+  return <AboutPage />;
 }

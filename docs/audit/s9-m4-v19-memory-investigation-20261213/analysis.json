@@ -1,0 +1,277 @@
+{
+  "scope": "SAVED_EVIDENCE_AND_SOURCE_ALLOCATION_INVESTIGATION",
+  "physicalExperiment": false,
+  "hostSampled": false,
+  "codeChanged": false,
+  "gatesChanged": false,
+  "packetPinsVerified": 370,
+  "priorFailedReviewHashesVerified": 21,
+  "startingAvailableMiB": 2366.6875,
+  "minimumAvailableMiB": 2042.74609375,
+  "observedStartToMinimumDropMiB": 323.94140625,
+  "firstInvalid": {
+    "availableMiB": 2042.74609375,
+    "cpus": 12,
+    "observedParentMs": 4173.089
+  },
+  "nodeExecutableBytes": 91426304,
+  "nodeExecutableMiB": 87.19091796875,
+  "pinInventoryBytes": 124330726,
+  "pinInventoryMiB": 118.57102012634277,
+  "parentPerCaseKnownBinaryReadAllocationVolumeBytes": 215757030,
+  "parentPerCaseAllocationVolumeIsNotPeak": true,
+  "singleWholeExecutableReadDemonstratedWithFakeFs": true,
+  "rootAndLeafAuthorityBothVerifyNode": true,
+  "descendantReportedPid": 2420,
+  "descendantReportedParentMs": 4025.8342,
+  "minimumAfterDescendantMs": 147.25480000000016,
+  "rootHelloParentMs": 4019.7669,
+  "terminalPersistStartMs": 4217.0581,
+  "terminalBeginsAfterGateMs": 43.96910000000025,
+  "powerHelperOverlapsMinimum": false,
+  "lastPowerEndMs": 3549.6091,
+  "snapshots": [
+    {
+      "parentMs": 4098.5247,
+      "activeProcesses": 4,
+      "rootExited": false
+    },
+    {
+      "parentMs": 4180.0602,
+      "activeProcesses": 0,
+      "rootExited": false
+    },
+    {
+      "parentMs": 4207.0295,
+      "activeProcesses": 0,
+      "rootExited": true
+    }
+  ],
+  "caseTerminalBytes": 69746,
+  "knownPhysicalPeakByProcess": false,
+  "causalShareOfDipKnown": false,
+  "backgroundHostContributionKnown": false,
+  "priorDiagnosticDidNotExerciseStallDescendant": true,
+  "recommendedFirstSourceCorrection": "Versioned bounded-memory full-byte integrity verification at parent, root and descendant call sites; preserve every existing SHA256/reparse/authority check, no skipped validation or changed gates.",
+  "safeNextScope": "Source-only implementation and offline allocation/tamper regressions; exact review before separate physical authorization.",
+  "limitations": [
+    "A whole-file Buffer allocation is established by source and fake-FS execution, not measured process RSS.",
+    "Total bytes read across sequential checks are not concurrent resident bytes or a whole-Job peak.",
+    "Reported descendant PID is not an independently measured per-process memory identity.",
+    "Native snapshots prove active-process counts, not their individual names or resident memory.",
+    "Host available-memory samples include unrelated activity and cannot uniquely attribute the dip.",
+    "No no-failure headroom or lower-RAM threshold can be inferred from this partial run."
+  ],
+  "neighborhoods": [
+    {
+      "availableMiB": 2370.3046875,
+      "cpus": 12,
+      "observedParentMs": 3008.8443,
+      "phase": "parent profile verification / pre-launch"
+    },
+    {
+      "availableMiB": 2370.3046875,
+      "cpus": 12,
+      "observedParentMs": 3008.8528,
+      "phase": "parent profile verification / pre-launch"
+    },
+    {
+      "availableMiB": 2370.3046875,
+      "cpus": 12,
+      "observedParentMs": 3009.3771,
+      "phase": "parent profile verification / pre-launch"
+    },
+    {
+      "availableMiB": 2370.4453125,
+      "cpus": 12,
+      "observedParentMs": 3035.1675,
+      "phase": "parent profile verification / pre-launch"
+    },
+    {
+      "availableMiB": 2370.4453125,
+      "cpus": 12,
+      "observedParentMs": 3035.1721,
+      "phase": "parent profile verification / pre-launch"
+    },
+    {
+      "availableMiB": 2370.4453125,
+      "cpus": 12,
+      "observedParentMs": 3035.1774,
+      "phase": "parent profile verification / pre-launch"
+    },
+    {
+      "availableMiB": 2370.4453125,
+      "cpus": 12,
+      "observedParentMs": 3035.1793,
+      "phase": "parent profile verification / pre-launch"
+    },
+    {
+      "availableMiB": 2370.4453125,
+      "cpus": 12,
+      "observedParentMs": 3035.1834,
+      "phase": "parent profile verification / pre-launch"
+    },
+    {
+      "availableMiB": 2370.4375,
+      "cpus": 12,
+      "observedParentMs": 3035.6477,
+      "phase": "parent profile verification / pre-launch"
+    },
+    {
+      "availableMiB": 2370.6015625,
+      "cpus": 12,
+      "observedParentMs": 3060.9632,
+      "phase": "parent profile verification / pre-launch"
+    },
+    {
+      "availableMiB": 2370.640625,
+      "cpus": 12,
+      "observedParentMs": 3060.9696,
+      "phase": "parent profile verification / pre-launch"
+    },
+    {
+      "availableMiB": 2370.64453125,
+      "cpus": 12,
+      "observedParentMs": 3061.0137,
+      "phase": "parent profile verification / pre-launch"
+    },
+    {
+      "availableMiB": 2196.1875,
+      "cpus": 12,
+      "observedParentMs": 3521.9615,
+      "phase": "root setup / authority verification"
+    },
+    {
+      "availableMiB": 2196.1953125,
+      "cpus": 12,
+      "observedParentMs": 3522.1692,
+      "phase": "root setup / authority verification"
+    },
+    {
+      "availableMiB": 2196.1953125,
+      "cpus": 12,
+      "observedParentMs": 3522.1851,
+      "phase": "root setup / authority verification"
+    },
+    {
+      "availableMiB": 2196.1953125,
+      "cpus": 12,
+      "observedParentMs": 3522.1953,
+      "phase": "root setup / authority verification"
+    },
+    {
+      "availableMiB": 2196.1953125,
+      "cpus": 12,
+      "observedParentMs": 3522.6804,
+      "phase": "root setup / authority verification"
+    },
+    {
+      "availableMiB": 2196.20703125,
+      "cpus": 12,
+      "observedParentMs": 3529.6158,
+      "phase": "root setup / authority verification"
+    },
+    {
+      "availableMiB": 2195.1171875,
+      "cpus": 12,
+      "observedParentMs": 3549.6958,
+      "phase": "root setup / authority verification"
+    },
+    {
+      "availableMiB": 2188.94921875,
+      "cpus": 12,
+      "observedParentMs": 3622.7554,
+      "phase": "root setup / authority verification"
+    },
+    {
+      "availableMiB": 2188.94921875,
+      "cpus": 12,
+      "observedParentMs": 3622.8654,
+      "phase": "root setup / authority verification"
+    },
+    {
+      "availableMiB": 2184.16796875,
+      "cpus": 12,
+      "observedParentMs": 3727.7959,
+      "phase": "root setup / authority verification"
+    },
+    {
+      "availableMiB": 2179.52734375,
+      "cpus": 12,
+      "observedParentMs": 3839.78,
+      "phase": "root setup / authority verification"
+    },
+    {
+      "availableMiB": 2064.68359375,
+      "cpus": 12,
+      "observedParentMs": 3950.4401,
+      "phase": "root setup / authority verification"
+    },
+    {
+      "availableMiB": 2141.48046875,
+      "cpus": 12,
+      "observedParentMs": 4062.0081,
+      "phase": "descendant startup overlaps host pressure"
+    },
+    {
+      "availableMiB": 2042.74609375,
+      "cpus": 12,
+      "observedParentMs": 4173.089,
+      "phase": "descendant startup overlaps host pressure"
+    },
+    {
+      "availableMiB": 2172.23046875,
+      "cpus": 12,
+      "observedParentMs": 4234.8798,
+      "phase": "abort / cleanup"
+    },
+    {
+      "availableMiB": 2172.2109375,
+      "cpus": 12,
+      "observedParentMs": 4235.183,
+      "phase": "abort / cleanup"
+    }
+  ],
+  "largestPins": [
+    {
+      "path": "C:\\Program Files\\nodejs\\node.exe",
+      "sha256": "58e74bf02fc5bbacc41dcb8bef089961cd5bddd37830b87784e4fc624d145d1f",
+      "bytes": 91426304
+    },
+    {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\clr.dll",
+      "sha256": "29ba8eaa5b3d981b4d2016821744e77a7cd9943595644de5b84b8c1e063d4212",
+      "bytes": 10001760
+    },
+    {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\mscorlib.dll",
+      "sha256": "83462fc783328ba88eec03e45c9298f66d3eae419f6c6c520304af3f168351dd",
+      "bytes": 5495136
+    },
+    {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\System.Web.dll",
+      "sha256": "defd29806e323fc5176c4caa0c0e27256a97e019a9e615ee695d078dc387caf2",
+      "bytes": 5402976
+    },
+    {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\System.dll",
+      "sha256": "5e61f29bfbd4737eb43ad0c2d89b578b378aa8104a23dcd6698f2cb3ee8d7d7a",
+      "bytes": 3562336
+    },
+    {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\System.Web.Extensions.dll",
+      "sha256": "5f53b1dcb10dddf11d0b0ce826334bbdbab971f12b789ed4ab3947103aa648d2",
+      "bytes": 1832288
+    },
+    {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\System.Core.dll",
+      "sha256": "d1bafee1a4dd7e7bd9adf6859e7b1b654d1b4e0d031a38795e33ba040508c09d",
+      "bytes": 1540408
+    },
+    {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\System.Runtime.Serialization.dll",
+      "sha256": "7f30c677ba8781ee42dd50f6f56ed787679ff48be91e66f5b8d186f9f4931782",
+      "bytes": 1035576
+    }
+  ]
+}

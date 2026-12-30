@@ -1,0 +1,142 @@
+{
+  "format": "RL_SV_FOLLOWUP_EXEC_PACKET_R1",
+  "version": "RL-SV-FOLLOWUP-EXEC-R1",
+  "packetId": "rl-sv-followup-offline-exec-r6",
+  "supersedesPacketId": "rl-sv-followup-offline-exec-r5",
+  "studyId": "screen-r1",
+  "boundStudyDirRel": "docs/audit/region-lab-calibration-followup-exec-r1/runs/screen-r1",
+  "createdAt": "2026-12-26T06:37:43.738Z",
+  "scope": "OFFLINE_912_ROLE_RECORD_SENSITIVITY_SCREEN_ONLY",
+  "designSha256": "d6b1da79d4701c5bd333c842901c051d162605f1ed728b429783bee716e8a1c8",
+  "rulesSha256": "475226cd4881c90c97ff921abd71318a04dc5f9d9f173744768bd8418784e005",
+  "preservationSha256": "1707b0ecf2f6928404776e16f6c3f792318c8c5ce716cebb6afe36d9efeddb75",
+  "plannedMatrix": {
+    "nominalRecords": 144,
+    "jointRecords": 768,
+    "totalRecords": 912,
+    "logicalBatches": 19
+  },
+  "limits": {
+    "concurrency": 1,
+    "nodeOldSpaceMiB": 256,
+    "maxSlots": 3,
+    "maxInvocationWallMs": 300000,
+    "reserveWallMs": 75000,
+    "maxCumulativeWallMs": 900000,
+    "maxNewStudyBytes": 67108864,
+    "reserveBytes": 3211264,
+    "maxFullRecordBytes": 3145728,
+    "maxPerPredictionWallMs": 45000,
+    "maxPerPredictionResultBytes": 2097152,
+    "supervisorAckAllowanceMs": 5000,
+    "automaticRetry": false
+  },
+  "continuationPolicy": {
+    "requiresOwnerApprovedContinuationReceipt": true,
+    "transitions": [
+      "1->2",
+      "2->3"
+    ],
+    "requiresVerifiedFinalCompletionReceiptForSlot3": true,
+    "supervisorAckAloneInsufficient": true,
+    "missingFailureMarkerInsufficient": true,
+    "autoApproveForbidden": true,
+    "continuationTemplateFiles": [
+      "continuation.slot-1-to-2.json",
+      "continuation.slot-2-to-3.json"
+    ]
+  },
+  "standaloneCommandTemplate": "node --max-old-space-size=256 docs/audit/region-lab-calibration-followup-exec-r1/run-offline-screen.mjs --slot <1|2|3>",
+  "pinnedFiles": [
+    {
+      "path": "calibration/region-lab/pilots/service-variability-followup-r1/contract.mjs",
+      "sha256": "7c1d17710bba914f02071837123ba72be50bb6df592e88838cde926fc8fa863f"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-followup-r1/builder.mjs",
+      "sha256": "9769abda0c148aa933f8e3999050a7cd7ff3e09383835d81bf527abddff531d7"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-followup-r1/planner.mjs",
+      "sha256": "de3ac00e5c60fd6d96aa6ed5ec15823b5569ae17d83d01c05cbeaab8486a328c"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-followup-r1/analysis.mjs",
+      "sha256": "a559fae1a1b0da594364d50b7d05016352116b711ffa8456d1fe0a1bbfd800c7"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-followup-r1/budget.mjs",
+      "sha256": "84fde14cd6218db1cd3f9b26c3837efd6bbb6df84a0627ea21d62497a9f053a1"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-followup-r1/followup.test.mjs",
+      "sha256": "49bbc109fcbcd1983d1f9a88142108aa0d5bf3bac9d8d222a5452c4adcad0235"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-followup-exec-r1/fs-store.mjs",
+      "sha256": "aac1eadb143dc6de50739b1f5a8daa857e3977cd830ce3d0a7907b248638cab5"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-followup-exec-r1/receipt-gate.mjs",
+      "sha256": "573d7b2bea6207ea01974838481d47e62c34da8a157f3c35dca57d16a322a924"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-followup-exec-r1/exec-controller.mjs",
+      "sha256": "9c7026a4c63f57b5990fc39762d7f40f3992d04389a9a861c8aa923d8c5f9248"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-followup-exec-r1/offline-executor.mjs",
+      "sha256": "8c53c2d3269678d63c562c5d6b77cddfba19dd96f1cea49bc427aec8c6f075b3"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-followup-exec-r1/slot-supervisor.mjs",
+      "sha256": "4c6779b9f5000d399acb3e5e8db1934b34625b4bc65ed9aa4ad635f6db167be2"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-followup-exec-r1/continuation-verifier.mjs",
+      "sha256": "abb0f73e171955eaf1f8a5077797f3e2f7425c668fbe186562b9669c4de74f8b"
+    },
+    {
+      "path": "docs/audit/region-lab-calibration-followup-exec-r1/run-offline-screen.mjs",
+      "sha256": "1d48f3d6cf97ab0d83effce19f96c7c9fa484ebdd5a2c19118fd5754af9faf5e"
+    },
+    {
+      "path": "docs/audit/region-lab-calibration-followup-exec-r1/slot-child-entry.mjs",
+      "sha256": "e59d6b6ecf00c35d33d1fede989ed91e514f2852b1b8745cec6cd1394e7b8942"
+    },
+    {
+      "path": "docs/audit/region-lab-calibration-followup-exec-r1/verify-slot-outcome.mjs",
+      "sha256": "9d0334e0ac200e98678fbc5965ee2acaada0941acbef8d9e0fc124e02b970e5c"
+    },
+    {
+      "path": "docs/audit/region-lab-service-variability-campaign-r2/runs/campaign-r2-20261225T094536Z/fit-C.json",
+      "sha256": "82b6a7d693c532da9835ec628b6530169f24b1d298866f4c33b5123bb7cd2faf"
+    },
+    {
+      "path": "docs/audit/region-lab-service-variability-campaign-r2/runs/campaign-r2-20261225T094536Z/fit-V.json",
+      "sha256": "9d9821d0859680975848a12f7b254f10505cb0a57b56608ab7438b3fc7cd9136"
+    },
+    {
+      "path": "docs/audit/region-lab-service-variability-campaign-r2/runs/campaign-r2-20261225T094536Z/fit_C/collection.json",
+      "sha256": "959edd803106afae7407786baa5293dfed9e3b4577ddd539f25811caadca2ead"
+    },
+    {
+      "path": "docs/audit/region-lab-service-variability-campaign-r2/runs/campaign-r2-20261225T094536Z/fit_C/plan.json",
+      "sha256": "a48c2c09ed0ff456e32c22f947a4ef6ef2e1219ff7858678a8255e143257d35b"
+    },
+    {
+      "path": "docs/audit/region-lab-service-variability-campaign-r2/runs/campaign-r2-20261225T094536Z/fit_V/collection.json",
+      "sha256": "3f589fb9ad35618883d144468a3c810f1c90aa733367ffc4c36e0f32e11d9fdc"
+    },
+    {
+      "path": "docs/audit/region-lab-service-variability-campaign-r2/runs/campaign-r2-20261225T094536Z/fit_V/plan.json",
+      "sha256": "06e6ff0165c3144f98e6cf63de5b3dedcfa7a5947a6fcfd2f554647819b0aa03"
+    }
+  ],
+  "physicalExecutionAuthorized": false,
+  "nativeLoadingAuthorized": false,
+  "gateChangesAuthorized": false,
+  "numericalAccepted": false,
+  "releaseAccepted": false,
+  "productionCalibrated": false
+}

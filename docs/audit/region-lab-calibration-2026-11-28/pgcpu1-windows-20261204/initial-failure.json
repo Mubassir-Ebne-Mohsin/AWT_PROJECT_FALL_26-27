@@ -1,0 +1,6 @@
+{
+  "test": "mapper independently recomputes resource, coverage and lateness gates",
+  "observed": "CLOCK_LINEAGE fired before the dedicated LATENESS check for altered offered time",
+  "correction": "Moved independent lateness recomputation ahead of trace checks; preserved assertion and all trace checks",
+  "existingTestsChanged": false
+}

@@ -1,0 +1,33 @@
+.dashboard-design-card .m4-design-link { display: flex; flex-direction: column; padding: 0 18px 14px; gap: 9px; }
+.dashboard-preview { height: 108px; flex: none; align-self: stretch; margin: 0 -18px 3px; padding: 8px 12px; border-bottom: 1px solid var(--line); background-color: var(--canvas); background-image: linear-gradient(var(--grid-minor) 1px, transparent 1px), linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px); background-size: 16px 16px; overflow: hidden; }
+.dashboard-preview .gallery-diagram { display: block; width: 100%; height: 100%; }
+.dashboard-preview .gallery-preview-empty { height: 100%; display: grid; align-content: center; text-align: center; gap: 5px; color: var(--ink-3); font-size: 11px; }
+.dashboard-preview .gallery-preview-empty span { font-size: 10px; }
+.dashboard-design-card .m4-design-link .h3 { overflow-wrap: anywhere; }
+
+/* A single native link covers the card; Delete remains a separate top-layer button. */
+.dashboard-design-card { position: relative; isolation: isolate; }
+.dashboard-design-card .m4-design-link,
+.dashboard-design-card .m4-design-link:hover,
+.dashboard-design-card .m4-design-link:focus-visible {
+  text-decoration: none !important;
+  background: transparent;
+}
+.dashboard-design-card .m4-design-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: pointer;
+  border-radius: var(--r-lg);
+}
+.dashboard-design-card:has(.m4-design-link:hover) { border-color: var(--accent-line); }
+.dashboard-design-card .m4-design-link:focus-visible { outline: none; }
+.dashboard-design-card .m4-design-link:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+.dashboard-design-card .m4-card-footer button {
+  position: relative;
+  z-index: 2;
+}

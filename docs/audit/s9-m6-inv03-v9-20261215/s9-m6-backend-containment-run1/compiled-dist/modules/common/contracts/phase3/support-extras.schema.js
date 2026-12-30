@@ -1,0 +1,17 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.unmergeRequestSchema = exports.mergeRequestSchema = exports.mergeLinkSchema = exports.savedReplyDeletedSchema = exports.savedReplyPreviewSchema = exports.savedRepliesSchema = exports.savedReplySchema = exports.savedReplyPreviewRequestSchema = exports.savedReplyDeleteSchema = exports.savedReplyEditSchema = exports.savedReplyInputSchema = void 0;
+const zod_1 = require("zod");
+const control = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
+const plain = (min, max) => zod_1.z.string().trim().min(min).max(max).refine(v => !control.test(v), "Control characters are not allowed");
+exports.savedReplyInputSchema = zod_1.z.strictObject({ title: plain(3, 120), body: plain(1, 4000), scope: zod_1.z.enum(["personal", "team"]) });
+exports.savedReplyEditSchema = exports.savedReplyInputSchema.omit({ scope: true }).extend({ expectedUpdatedAt: zod_1.z.iso.datetime() });
+exports.savedReplyDeleteSchema = zod_1.z.strictObject({ expectedUpdatedAt: zod_1.z.iso.datetime() });
+exports.savedReplyPreviewRequestSchema = zod_1.z.strictObject({ ticketId: zod_1.z.uuid(), expectedUpdatedAt: zod_1.z.iso.datetime() });
+exports.savedReplySchema = zod_1.z.strictObject({ id: zod_1.z.uuid(), title: zod_1.z.string(), body: zod_1.z.string(), scope: zod_1.z.enum(["personal", "team"]), createdAt: zod_1.z.iso.datetime(), updatedAt: zod_1.z.iso.datetime() });
+exports.savedRepliesSchema = zod_1.z.array(exports.savedReplySchema).max(150);
+exports.savedReplyPreviewSchema = zod_1.z.strictObject({ body: zod_1.z.string().min(1).max(4000) });
+exports.savedReplyDeletedSchema = zod_1.z.strictObject({ deleted: zod_1.z.literal(true) });
+exports.mergeLinkSchema = zod_1.z.strictObject({ id: zod_1.z.uuid(), code: zod_1.z.string().regex(/^SF-\d{4,}$/) });
+exports.mergeRequestSchema = zod_1.z.strictObject({ targetId: zod_1.z.uuid(), expectedUpdatedAt: zod_1.z.iso.datetime(), targetUpdatedAt: zod_1.z.iso.datetime() });
+exports.unmergeRequestSchema = zod_1.z.strictObject({ expectedUpdatedAt: zod_1.z.iso.datetime() });

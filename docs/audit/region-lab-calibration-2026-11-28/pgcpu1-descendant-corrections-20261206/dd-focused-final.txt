@@ -1,0 +1,17 @@
+✔ D3a decoder refuses the same >16 MiB unique content that the encoder refuses (264.2223ms)
+✔ D3b decoder rejects a 15000-deep forged DAG before JSON.stringify can overflow (77.2503ms)
+✔ D4a getters and proxies are rejected without executing input code (0.3081ms)
+✔ D4b orphan nodes and extra or non-object envelope fields are refused (6.0771ms)
+✔ D1 exact three-source native closure accepts V8 and refuses stale, missing and mismatched pins (1.0103ms)
+✔ D2 native TEXT contract propagates one cleanup cutoff, posts wake and never waits for missing counts (0.6479ms)
+✔ D5 finite common RPC budget reserves cleanup requests at both admission boundaries (0.4201ms)
+✔ D5 actual in-memory pipe supports more than 1024 bounded RPCs and retains cleanup (106.5367ms)
+✔ D3 malformed nested row data is rejected before recursive serialization (1.8628ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 789.932

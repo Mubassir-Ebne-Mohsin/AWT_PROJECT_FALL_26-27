@@ -1,0 +1,84 @@
+✖ mandatory acquisition seal is joined to the actual full coordinator/cell result and exact source bytes (485.886ms)
+✖ R3 count: contradictory retained native Job evidence rejects actual result after cleanup (451.9353ms)
+✖ R3 cap: contradictory retained native Job evidence rejects actual result after cleanup (492.1274ms)
+✖ missing/cross-cell/changed/copy-only acquisition results are not accepted (469.2792ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2217.354
+
+✖ failing tests:
+
+test at calibration\region-lab\test\pgcpu1-required-seal-v1\required-seal.test.mjs:40:1
+✖ mandatory acquisition seal is joined to the actual full coordinator/cell result and exact source bytes (485.886ms)
+  AssertionError [ERR_ASSERTION]: ["PGCPU1_ACQUISITION_OBSERVER_EARLY_CHILD"]
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pgcpu1-required-seal-v1/required-seal.test.mjs:42:9)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at calibration\region-lab\test\pgcpu1-required-seal-v1\required-seal.test.mjs:54:95
+✖ R3 count: contradictory retained native Job evidence rejects actual result after cleanup (451.9353ms)
+  AssertionError [ERR_ASSERTION]: ["PGCPU1_ACQUISITION_OBSERVER_EARLY_CHILD"]
+      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pgcpu1-required-seal-v1/required-seal.test.mjs:59:9)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at calibration\region-lab\test\pgcpu1-required-seal-v1\required-seal.test.mjs:54:95
+✖ R3 cap: contradictory retained native Job evidence rejects actual result after cleanup (492.1274ms)
+  AssertionError [ERR_ASSERTION]: ["PGCPU1_ACQUISITION_OBSERVER_EARLY_CHILD"]
+      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pgcpu1-required-seal-v1/required-seal.test.mjs:59:9)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at calibration\region-lab\test\pgcpu1-required-seal-v1\required-seal.test.mjs:64:1
+✖ missing/cross-cell/changed/copy-only acquisition results are not accepted (469.2792ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /CONTEXT/. Input:
+  
+  'Error: PGCPU1_TYPED_RESULT_V4_BYTES'
+  
+      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pgcpu1-required-seal-v1/required-seal.test.mjs:67:9)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: PGCPU1_TYPED_RESULT_V4_BYTES
+        at check (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/pgcpu1-typed-campaign-result-v4.mjs:5:55)
+        at verifyTypedCampaignRuntimeV4 (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/pgcpu1-typed-campaign-result-v4.mjs:17:2)
+        at file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pgcpu1-required-seal-v1/required-seal.test.mjs:67:20
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pgcpu1-required-seal-v1/required-seal.test.mjs:67:9)
+        at async Test.run (node:internal/test_runner/test:1125:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:787:7),
+    expected: /CONTEXT/,
+    operator: 'throws',
+    diff: 'simple'
+  }

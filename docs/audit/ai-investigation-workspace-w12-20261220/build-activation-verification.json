@@ -1,0 +1,50 @@
+{
+  "status": "BUILD_ONLY_RECEIPT_ACTIVE_ATTEMPT_UNUSED",
+  "activatedAt": "2026-12-20T11:35:37Z",
+  "packetSha256": "7dd9caa4a4bd22d3f838629e184f61a7cbc0b21038ae7d68079de3c64aed2b09",
+  "runId": "investigation-workspace-w12-20261220-screen1",
+  "compilerProfile": "WEBPACK_SERIAL_TAILWIND_V2_BUILD_FLOOR_1024",
+  "buildMinimumAvailableMiB": 1024,
+  "preparationMinimumAvailableMiB": 2048,
+  "rehearsalMinimumAvailableMiB": 2048,
+  "sigintTeardownReconciliation": true,
+  "pinsVerified": 64614,
+  "archivedInactiveBuildReceipt": {
+    "path": "docs/audit/ai-investigation-workspace-w12-20261220/approval.build.inactive.archive.json",
+    "sha256": "b3e1e9aa8617d28cfdb7c52982b9a7bcd083de084b1559a33789d59bbaa563ac"
+  },
+  "activeBuildReceipt": {
+    "path": "docs/audit/ai-investigation-workspace-w12-20261220/approval.build.json",
+    "sha256": "3f52dd2757669030b6d783970e4bc436cd6d6c6f37d49fc43d702f2519eb43e2",
+    "authorized": true,
+    "phase": "build",
+    "attemptsAuthorized": 1,
+    "liveModelCallsAuthorized": false
+  },
+  "rehearsalReceiptUnchanged": {
+    "path": "docs/audit/ai-investigation-workspace-w12-20261220/approval.rehearsal.json",
+    "sha256": "91f2774ab2b984fecd5d4059b4517861f33e0d186004cccb548482ea533b5399",
+    "authorized": false,
+    "phase": "rehearsal",
+    "buildManifestSha256": null,
+    "buildEvidenceSha256": null,
+    "liveModelCallsAuthorized": false
+  },
+  "checks": {
+    "approvalBuildExit": 0,
+    "approvalBuildOutput": {
+      "activeReceiptVerified": true,
+      "phase": "build"
+    },
+    "approvalRehearsalExit": 2,
+    "approvalRehearsalError": "OWNER_AUTHORIZATION_REQUIRED",
+    "attemptBuildExists": false,
+    "attemptRehearsalExists": false,
+    "runsDirExists": false
+  },
+  "physicalExecutionOccurred": false,
+  "preflightOccurred": false,
+  "nativeLoadingOccurred": false,
+  "liveModelCalls": 0,
+  "ownerCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File docs\\audit\\ai-investigation-workspace-w12-20261220\\Run-NextBuild.ps1 -Execute"
+}

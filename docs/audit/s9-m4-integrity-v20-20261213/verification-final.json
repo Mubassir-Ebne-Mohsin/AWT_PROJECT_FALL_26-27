@@ -1,0 +1,59 @@
+{
+  "scope": "V20_BOUNDED_INTEGRITY_SOURCE_ONLY",
+  "newV20ApplicableChecks": 64,
+  "priorApplicableChecks": 86,
+  "totalUniqueApplicableChecksPassed": 150,
+  "batches": {
+    "combinedWithHistoricalGuard": {
+      "tests": 150,
+      "pass": 149,
+      "fail": 1,
+      "skipped": 0
+    },
+    "packetAndNewConsumedState": {
+      "tests": 38,
+      "pass": 38,
+      "fail": 0,
+      "skipped": 0
+    },
+    "duplicatePriorPassesInSecondBatch": 37,
+    "newConsumedStatePasses": 1
+  },
+  "historicalPreactivationGuard": {
+    "retainedUnmodified": true,
+    "initialExpectedContextFailureRecorded": true,
+    "excludedOnlyByTestSelectionInConsumedStateRerun": true
+  },
+  "initialNewSuite": {
+    "tests": 46,
+    "passed": 44,
+    "failed": 2,
+    "reason": "VM child-loader test omitted workloadCellsV18 dependency; production implementation unchanged by fixture fix"
+  },
+  "correctedNewSuite": {
+    "tests": 46,
+    "passed": 46
+  },
+  "syntaxChecks": 19,
+  "syntaxValidSourceFaultsDetected": 10,
+  "sourceEquivalenceChecks": 15,
+  "verifiedVirtualBinaryBytes": 91426304,
+  "verificationBufferBytes": 65536,
+  "wholeImageBufferReturned": false,
+  "full14CellInjectedSlowIoPassed": true,
+  "rootAndLeafNodeTamperRejected": true,
+  "policiesUnchanged": true,
+  "preservedPacketPins": 370,
+  "preservedFailedReviewHashes": 21,
+  "preservedV19SourceHashes": 12,
+  "existingImplementationOrTestsModified": 0,
+  "receiptActivated": false,
+  "newPacketPrepared": false,
+  "attemptsConsumedInThisTask": 0,
+  "nativeBuild": false,
+  "physicalRun": false,
+  "realMemorySavingsMeasured": false,
+  "runtimeQualified": false,
+  "acceptance": false,
+  "stage9Complete": false
+}

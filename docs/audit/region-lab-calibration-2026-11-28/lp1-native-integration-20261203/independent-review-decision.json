@@ -1,0 +1,49 @@
+{
+  "decision": "ACCEPT_FOR_ENGINEERING_ONLY",
+  "dateLocal": "2026-12-03",
+  "reviewer": {
+    "kind": "separate-review-agent",
+    "nickname": "Lovelace",
+    "agentId": "01a23b20-8866-7211-8d4f-c54400c963f0"
+  },
+  "manifestFile": "calibration/region-lab/lp1-native-engineering.v3.proposed.json",
+  "manifestSha256": "a3342ac33c013ce86487193ff4fdfb5e86b93b557a79d5621ad64d0a7a1be168",
+  "sourceInventorySha256": "aec963b1c87d6c02e6c4e8422b208b2de7ade85d63a4db06d25b5eec08ea07b2",
+  "scope": "Initial read-only integration review plus narrow correction re-reviews;not a physical acceptance review",
+  "findings": [
+    {
+      "id": "R1",
+      "priority": "P2",
+      "finding": "Clean offline report could omit raw/proof evidence",
+      "correction": "Frozen observer wire replay,normalized proof/sample binding and proof/frame/classification agreement",
+      "regression": "NI17",
+      "status": "accepted-narrowly"
+    },
+    {
+      "id": "R2",
+      "priority": "P2",
+      "finding": "Async child startup error escaped failure persistence",
+      "correction": "Error handler/protocol fault and launch fence;consumed startup tracked conservatively for teardown",
+      "regressions": [
+        "NI18",
+        "NI19"
+      ],
+      "status": "accepted-narrowly"
+    },
+    {
+      "id": "R3",
+      "priority": "P2",
+      "finding": "Wire Offline completions could retain Online sample records",
+      "correction": "Frozen power parser applied to exactly one bound completion;power and UTF8 byte counts must agree",
+      "regression": "NI21",
+      "status": "accepted-narrowly"
+    }
+  ],
+  "independentlyRun": "7 synthetic checks NI05,NI06,NI17-NI21;then final NI21 fixture-delta review and independent M17 assertion mutation",
+  "lastReviewedWorkerSha256": "c9dd03ffc09faf183719c7e7d35a7ef574d10a5f489f64157fb0dc9651f5b3e4",
+  "lastReviewedTestsSha256": "7e4eaa4305778ac0fe823c3abccfa7aa16f21ba2a7f507422097589a472dd2e3",
+  "launcherLastDelta": "Verification filename only to final v3 manifest;main parser/VerifyEngineering checks pass",
+  "nativeExecutionAuthorized": false,
+  "physicalPacketReviewed": false,
+  "stage8Accepted": false
+}

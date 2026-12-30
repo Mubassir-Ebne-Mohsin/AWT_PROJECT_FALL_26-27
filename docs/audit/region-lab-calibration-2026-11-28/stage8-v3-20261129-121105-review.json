@@ -1,0 +1,134 @@
+{
+  "date": "2026-11-29",
+  "runId": "stage8-v3-20261129-121105",
+  "status": "inconclusive",
+  "acceptance": false,
+  "productionCalibrated": false,
+  "authorizedAttemptConsumed": true,
+  "sourceAndProtocolChanged": false,
+  "stopReason": "V3_CAMPAIGN_INVALID_PILOT: Invalid pilot collection; First-terminal transport failure",
+  "cleanupComplete": true,
+  "cooldownStarted": false,
+  "fitStarted": false,
+  "validationStarted": false,
+  "initialHost": {
+    "availableMiB": 2764.0625,
+    "totalMiB": 7916.0546875,
+    "logicalCpus": 12,
+    "node": "v24.14.1",
+    "platform": "win32",
+    "arch": "x64",
+    "osRelease": "10.0.26200",
+    "cpuModel": "12th Gen Intel(R) Core(TM) i5-12450H",
+    "acPower": true,
+    "acPowerNote": "Windows PowerLineStatus observed"
+  },
+  "artifacts": [
+    {
+      "cellId": "replicas-pilot-220-seed202",
+      "artifactSha256": "4cd20ce7eb5c3f10a8f8e322d947ca1ab2b163523ae112ed5a0c2d22f9f30713",
+      "hashVerified": true,
+      "validity": {
+        "valid": true,
+        "reasons": []
+      },
+      "measuredOffered": 6653,
+      "measuredNotSent": 0,
+      "allSessionNotSent": 0,
+      "firstUnsent": null,
+      "unsentCodes": [],
+      "unsentSyscalls": [],
+      "maxPending": 238,
+      "maxOutstanding": 1000,
+      "minimumAvailableMiB": 2484.96484375,
+      "freshConnections": 8851,
+      "reusedConnections": 0
+    },
+    {
+      "cellId": "replicas-pilot-220-seed303",
+      "artifactSha256": "2131968057fa1fd531471a1a92f74a60f5cf4459a2a34efbb7d053ad849f9d85",
+      "hashVerified": true,
+      "validity": {
+        "valid": false,
+        "reasons": [
+          "Unsent scheduled requests or generator capacity exhausted"
+        ]
+      },
+      "measuredOffered": 6618,
+      "measuredNotSent": 1851,
+      "allSessionNotSent": 1851,
+      "firstUnsent": {
+        "id": 6870,
+        "scheduledMs": 31483.12593634423,
+        "sentMs": null,
+        "completedMs": null,
+        "status": "not_sent",
+        "statusCode": null,
+        "transportDiagnostic": {
+          "socketAssigned": true,
+          "connected": false,
+          "reusedSocket": false,
+          "writeFinished": false,
+          "terminalSource": "request_error",
+          "errorCode": "EADDRINUSE",
+          "errorSyscall": "connect"
+        },
+        "notSentReason": "transport_before_write",
+        "terminalAtMs": 31484.386599999998
+      },
+      "unsentCodes": [
+        "EADDRINUSE"
+      ],
+      "unsentSyscalls": [
+        "connect"
+      ],
+      "maxPending": 227,
+      "maxOutstanding": 1000,
+      "minimumAvailableMiB": 2445.921875,
+      "freshConnections": 6885,
+      "reusedConnections": 0
+    }
+  ],
+  "windowsEvidence": {
+    "eventId": 4227,
+    "provider": "Tcpip",
+    "localTime": "2026-11-29 12:13:19 +06:00",
+    "messageSummary": "Outgoing connection could not use recently used local endpoint; high connection churn/local-port reuse limitation",
+    "dynamicTcpPortRange": {
+      "start": 49152,
+      "count": 16384
+    },
+    "ownedPostgresLog": "clean shutdown 12:13:33 +06",
+    "ownedPostgresListenerObservedAfterRun": false
+  },
+  "diagnosticSmoke": {
+    "acceptanceEvidence": false,
+    "requestsPerVariant": 5,
+    "installedNode": "v24.14.1",
+    "defaultAgentKeepAliveTimeoutBufferMs": 1000,
+    "fixtureKeepAliveTimeoutMs": 1000,
+    "originalVariant": {
+      "connections": 5,
+      "reuse": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "disposableFiveSecondVariant": {
+      "connections": 1,
+      "reuse": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "projectSourceModified": false
+  },
+  "diagnosis": "Node keep-alive buffer cancels one-second server hint; no observed connection reuse; high connection churn plus deadline closures culminates in Windows TCP endpoint exhaustion. This is harness transport failure, not a simulator acceptance score.",
+  "next": "Repair connection reuse in a separate source change with regression/fault checks; review method/source registration needs before any newly authorized attempt. Do not repeat current campaign automatically."
+}

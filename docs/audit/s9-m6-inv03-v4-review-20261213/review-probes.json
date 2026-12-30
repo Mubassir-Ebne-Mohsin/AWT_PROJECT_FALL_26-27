@@ -1,0 +1,93 @@
+{
+    "scope":  "ANTIGRAVITY_V4_INV03_INDEPENDENT_REVIEW_PROBES",
+    "verifiedUtc":  "2026-12-13T14:00:11.4243712Z",
+    "nativeCompiled":  false,
+    "nativeLoaded":  false,
+    "realChildrenStarted":  false,
+    "dockerExecuted":  false,
+    "psParseChecks":  [
+                          {
+                              "file":  "HostTrees.ps1",
+                              "parseErrors":  0
+                          },
+                          {
+                              "file":  "Run-M6BackendAndContainment.ps1",
+                              "parseErrors":  0
+                          },
+                          {
+                              "file":  "lifecycle-regressions.ps1",
+                              "parseErrors":  0
+                          }
+                      ],
+    "v4LifecycleChecks":  [
+                              {
+                                  "detected":  false,
+                                  "exitCode":  0,
+                                  "passedChecks":  42,
+                                  "fault":  "none",
+                                  "stderrPreview":  "",
+                                  "stdout":  "LIFECYCLE REGRESSIONS PASS: 42"
+                              },
+                              {
+                                  "detected":  true,
+                                  "exitCode":  1,
+                                  "passedChecks":  null,
+                                  "fault":  "R6",
+                                  "stderrPreview":  "C:\\ADVANCED WEB \r\nTECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\s9-m6-inv03-v4-review-20261213\\run-v4-lifecycle-readonly.ps1 : \r\nLIFECYCLE_REGRESSION_FAILED:LIFECYCLE_REGRESSION_FAILED:compiler o",
+                                  "stdout":  ""
+                              },
+                              {
+                                  "detected":  true,
+                                  "exitCode":  1,
+                                  "passedChecks":  null,
+                                  "fault":  "R7-root-only",
+                                  "stderrPreview":  "C:\\ADVANCED WEB \r\nTECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\s9-m6-inv03-v4-review-20261213\\run-v4-lifecycle-readonly.ps1 : \r\nLIFECYCLE_REGRESSION_FAILED:Owned host tree join deadline exhauste",
+                                  "stdout":  ""
+                              },
+                              {
+                                  "detected":  true,
+                                  "exitCode":  1,
+                                  "passedChecks":  null,
+                                  "fault":  "R7-register",
+                                  "stderrPreview":  "C:\\ADVANCED WEB \r\nTECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\s9-m6-inv03-v4-review-20261213\\run-v4-lifecycle-readonly.ps1 : \r\nLIFECYCLE_REGRESSION_FAILED:LIFECYCLE_REGRESSION_FAILED:registered",
+                                  "stdout":  ""
+                              },
+                              {
+                                  "detected":  true,
+                                  "exitCode":  1,
+                                  "passedChecks":  null,
+                                  "fault":  "R7-proof",
+                                  "stderrPreview":  "C:\\ADVANCED WEB \r\nTECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\s9-m6-inv03-v4-review-20261213\\run-v4-lifecycle-readonly.ps1 : \r\nLIFECYCLE_REGRESSION_FAILED:LIFECYCLE_REGRESSION_FAILED:unjoined h",
+                                  "stdout":  ""
+                              }
+                          ],
+    "findingsReproduced":  [
+                               {
+                                   "reproduced":  false,
+                                   "finding":  "V4-F1A_PG_ISREADY_SWALLOWED_TIMEOUT_RENEWS_WORKLOAD_INTO_CLEANUP_MODE",
+                                   "cleanupDeadlineUtc":  "2026-12-13T13:59:40.7937438Z",
+                                   "postLoopUtc":  "2026-12-13T14:00:11.1431924Z",
+                                   "readyReturnedTrue":  false,
+                                   "cleanupModeLatchedTrue":  false,
+                                   "originalDeadlineUtc":  "2026-12-13T13:59:40.7937438Z",
+                                   "extraBudgetGrantedSeconds":  0,
+                                   "expiredBeforeLoopFinished":  true,
+                                   "dockerCalls":  [
+
+                                                   ],
+                                   "sourceLine":  "Run-M6BackendAndContainment.ps1:114,132 + HostTrees.ps1:52"
+                               },
+                               {
+                                   "treeClosed":  false,
+                                   "finding":  "V4-F2_CLEANUP_PHASE_FAILED_RESUME_NEVER_REAPED_BY_CLEAR_OWNED_HOST_TREES",
+                                   "reproduced":  true,
+                                   "failsClosedOnTeardown":  true,
+                                   "sourceLine":  "Run-M6BackendAndContainment.ps1:162-163 + HostTrees.ps1:25-27",
+                                   "treeKilled":  false,
+                                   "cleanupErrors":  [
+                                                         "Exception calling \"Resume\" with \"0\" argument(s): \"Injected cleanup-phase Resume failure\""
+                                                     ],
+                                   "hostDescendantsVerifiedEmpty":  false
+                               }
+                           ]
+}

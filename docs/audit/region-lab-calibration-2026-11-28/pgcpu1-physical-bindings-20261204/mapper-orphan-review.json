@@ -1,0 +1,7 @@
+{
+  "finding": "P2 unmatched raw query omitted from qualification map",
+  "reproduction": "Append query with fresh request ID and unregistered root/job: previously 2 raw queries but 1 row and unchanged reasons",
+  "correction": "Require rawByJob.size===leases.length alongside unique per-root/per-job/raw joins; explicit orphan regression and source-fault check",
+  "finalVerdict": "CLOSED_BY_INDEPENDENT_REVIEW",
+  "independentFocusedTests": 19
+}

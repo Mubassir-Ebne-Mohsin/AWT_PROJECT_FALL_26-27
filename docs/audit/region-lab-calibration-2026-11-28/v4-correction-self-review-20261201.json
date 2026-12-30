@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-01",
+  "kind": "author_self_review_not_independent",
+  "authorAlsoImplementedCorrections": true,
+  "sourcePinsVerified": 36,
+  "priorHashesVerified": 64,
+  "focusedReplay": {
+    "tests": 12,
+    "pass": 12,
+    "fail": 0,
+    "status": 0,
+    "stdout": "TAP version 13\n# Subtest: lock refusal still closes resource echo and parent while failing cell cleanup\nok 1 - lock refusal still closes resource echo and parent while failing cell cleanup\n  ---\n  duration_ms: 3.8923\n  type: 'test'\n  ...\n# Subtest: preflight shared close helper invokes sampler close despite broker rejection\nok 2 - preflight shared close helper invokes sampler close despite broker rejection\n  ---\n  duration_ms: 0.5758\n  type: 'test'\n  ...\n# Subtest: collector exception closes all endpoints before restoring methods\nok 3 - collector exception closes all endpoints before restoring methods\n  ---\n  duration_ms: 2.03\n  type: 'test'\n  ...\n# Subtest: verified assign rollback releases busy slot for a later query\nok 4 - verified assign rollback releases busy slot for a later query\n  ---\n  duration_ms: 13.3044\n  type: 'test'\n  ...\n# Subtest: unverified rollback preserves busy slot and unresolved ownership\nok 5 - unverified rollback preserves busy slot and unresolved ownership\n  ---\n  duration_ms: 2.9529\n  type: 'test'\n  ...\n# Subtest: resume rollback removes verified ghost on worker and parent paths\nok 6 - resume rollback removes verified ghost on worker and parent paths\n  ---\n  duration_ms: 4.1708\n  type: 'test'\n  ...\n# Subtest: negative resume rollback proof cannot unregister owned container\nok 7 - negative resume rollback proof cannot unregister owned container\n  ---\n  duration_ms: 1.8423\n  type: 'test'\n  ...\n# Subtest: absolute per-query caps tolerate injected offset without refreshing delayed or cell deadlines\nok 8 - absolute per-query caps tolerate injected offset without refreshing delayed or cell deadlines\n  ---\n  duration_ms: 0.2132\n  type: 'test'\n  ...\n# Subtest: clock offset resource verify succeeds and clears coordinator using conservative parent cap\nok 9 - clock offset resource verify succeeds and clears coordinator using conservative parent cap\n  ---\n  duration_ms: 3.051\n  type: 'test'\n  ...\n# Subtest: truncated output invalidates worker and parent host samples\nok 10 - truncated output invalidates worker and parent host samples\n  ---\n  duration_ms: 9.5682\n  type: 'test'\n  ...\n# Subtest: foreign container request with valid common binding is rejected before any backend verify\nok 11 - foreign container request with valid common binding is rejected before any backend verify\n  ---\n  duration_ms: 5.3484\n  type: 'test'\n  ...\n# Subtest: oversized and cyclic worker messages fail fast and invalidate session\nok 12 - oversized and cyclic worker messages fail fast and invalidate session\n  ---\n  duration_ms: 3.9133\n  type: 'test'\n  ...\n1..12\n# tests 12\n# suites 0\n# pass 12\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 166.0262\n",
+    "stderr": ""
+  },
+  "additionalChecks": [
+    {
+      "name": "positive RPC reply arriving after absolute query cutoff retains unverified ownership",
+      "passed": true,
+      "proof": {
+        "exited": false,
+        "verified": false,
+        "descendantsChecked": false,
+        "rootExited": false,
+        "lateAfterCutoff": false,
+        "remainingPids": [
+          1111
+        ],
+        "reason": "CLEANUP_PROOF_INVALID"
+      },
+      "unresolved": 1
+    },
+    {
+      "name": "synchronous transport write failure clears pending request and timer",
+      "passed": true,
+      "pending": 0
+    }
+  ],
+  "verdict": "No additional blocker found in focused self-review; independent Antigravity re-review remains outstanding",
+  "implementationEdited": false,
+  "nativeWorkloads": false,
+  "physicalTimingScreen": false,
+  "stage8Complete": false
+}

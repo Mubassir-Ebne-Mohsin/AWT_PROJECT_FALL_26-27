@@ -1,0 +1,98 @@
+[
+  {
+    "cell": {
+      "cellId": "pg-stability-r1-sleep-40-seed6011",
+      "query": "sleep",
+      "rps": 40,
+      "seed": 6011,
+      "repetition": 1,
+      "position": 1
+    },
+    "validity": {
+      "valid": false,
+      "reasons": [
+        "pool event lineage"
+      ]
+    },
+    "statistics": {
+      "queryElapsed": {
+        "count": 392,
+        "mean": 18.15868010204082,
+        "p50": 16.316999999999098,
+        "p95": 26.05040000000008,
+        "p99": 26.95639999999912
+      },
+      "checkoutWait": {
+        "count": 392,
+        "mean": 2.4432732142856404,
+        "p50": 0.11330000000089058,
+        "p95": 15.524499999999534,
+        "p99": 25.73619999999937
+      },
+      "connectionHeldLower": {
+        "count": 392,
+        "mean": 18.200340306122357,
+        "p50": 16.36319999999978,
+        "p95": 26.1333999999988,
+        "p99": 27.006000000001222
+      },
+      "connectionHeldUpper": {
+        "count": 392,
+        "mean": 18.27639489795905,
+        "p50": 16.468799999998737,
+        "p95": 26.234300000000076,
+        "p99": 27.14089999999851
+      },
+      "release": {
+        "count": 392,
+        "mean": 0.07605459183669526,
+        "p50": 0.07489999999961583,
+        "p95": 0.14099999999962165,
+        "p99": 0.20839999999952852
+      },
+      "workerRoundtrip": {
+        "count": 392,
+        "mean": 21.167485459183595,
+        "p50": 20.47660000000178,
+        "p95": 32.456200000000536,
+        "p99": 41.71349999999802
+      }
+    },
+    "correlations": {
+      "global": {
+        "status": "available",
+        "count": 392,
+        "r": 0.05910503193195998
+      },
+      "connections": {
+        "worker-generation-1:c1": {
+          "status": "available",
+          "count": 199,
+          "r": 0.02026521845180879
+        },
+        "worker-generation-1:c2": {
+          "status": "available",
+          "count": 193,
+          "r": 0.042690753156188886
+        }
+      }
+    },
+    "clientOutcomes": {
+      "success": 605,
+      "timeout": 0,
+      "queue_full": 0,
+      "error": 0,
+      "not_sent": 0
+    },
+    "connectionEvents": {
+      "connected": 2,
+      "removed": 2
+    },
+    "acceptance": false,
+    "productionCalibrated": false,
+    "r2RuntimeProof": {
+      "valid": true,
+      "reasons": []
+    }
+  }
+]

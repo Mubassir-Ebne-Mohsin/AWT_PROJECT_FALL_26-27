@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-28",
+  "stage": 8,
+  "status": "partial",
+  "tooling": "verified locally",
+  "protocolApproved": true,
+  "protocolSha256": "26cd4e9bc306e2450415ff4c83670c7c040a9219f55d2d806795946c3e96dbb2",
+  "registeredCells": 104,
+  "measurementExecution": "explicitly_authorized",
+  "campaignRun": true,
+  "productionCalibrated": false,
+  "tests": {
+    "passed": 93,
+    "failed": 0,
+    "nodeHeapLimitMiB": 192,
+    "sequential": true,
+    "scope": "synthetic correctness and short isolated smoke fixtures; no acceptance campaign",
+    "deliberateTestOnlyFaultExitCodes": {
+      "deferral": 1,
+      "saturation": 1
+    },
+    "restoredExitCode": 0
+  },
+  "review": "independent final static pass; no remaining high-risk blocker identified",
+  "pending": [
+    "actual owned PostgreSQL campaign startup/cleanup verification",
+    "sustained instrumentation and resource validity",
+    "all fitting exposures and frozen fitted profiles",
+    "held-out repetitions, saturation and physical outage phases",
+    "reviewed measured acceptance report"
+  ],
+  "productEngineOrLegacyDataChanged": false,
+  "ownerServicesTouched": false,
+  "committed": false,
+  "pushed": false,
+  "executionStatus": "fitting blocked by microstage distributions outside model/protocol domain; no retry",
+  "toolingRerunRequiredAfterReceiptChange": false,
+  "preResumptionTests": "91 passed before measurement authorization receipt changed",
+  "preflight": "low-memory-preflight.json",
+  "launcher": {
+    "path": "calibration/region-lab/run-approved-campaign.ps1",
+    "syntaxParse": "pass",
+    "preflight": "refused correctly below2048MiB",
+    "fullExecution": "not run",
+    "sourceManifestIncludesLauncher": true
+  },
+  "measurementExposuresRun": true,
+  "latestCampaign": {
+    "runId": "stage8-20261128-232919",
+    "status": "inconclusive",
+    "acceptance": false,
+    "fittingExposures": 8,
+    "collectionValidCells": 8,
+    "fittedProfiles": 0,
+    "heldout": 0,
+    "saturation": 0
+  },
+  "diagnosis": "docs/REGION-LAB-FITTING-DIAGNOSIS.md"
+}

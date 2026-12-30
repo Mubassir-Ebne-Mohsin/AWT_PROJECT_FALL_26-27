@@ -1,0 +1,94 @@
+{
+  "scope": "OFFLINE_SOURCE_FAULT_DETECTION_V21",
+  "baselinePassed": true,
+  "repoBytesUnchanged": true,
+  "totalFaults": 12,
+  "detectedFaults": 12,
+  "allDetected": true,
+  "results": [
+    {
+      "id": "FAULT-01_RELAX_RAM_LIMIT",
+      "file": "contract.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-02_ENABLE_AUTO_RETRY",
+      "file": "contract.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-03_CLAIM_PRODUCTION_CALIBRATED",
+      "file": "evaluation.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-04_SKIP_FULL_TIER_SAMPLE_FLOOR",
+      "file": "evaluation.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-05_SKIP_DNS_FALLBACK_DOMINANCE",
+      "file": "evaluation.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-06_SKIP_BREAKER_OPEN_CHECK",
+      "file": "evaluation.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-07_SKIP_RAW_SHA_CHECK",
+      "file": "evaluation.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-08_SKIP_LOW_SUCCESS_FLOOR",
+      "file": "evaluation.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-09_SKIP_CLOCK_REVERSAL_CHECK",
+      "file": "loopback-driver.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-10_SKIP_RAM_GATE_LATCH",
+      "file": "host-gate.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-11_CORRUPT_REFERENCE_BREAKER",
+      "file": "reference-cell.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-12_SKIP_PARENT_NODE_VERSION_CHECK",
+      "file": "authority.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    }
+  ]
+}

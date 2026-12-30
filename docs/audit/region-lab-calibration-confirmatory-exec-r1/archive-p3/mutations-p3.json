@@ -1,0 +1,210 @@
+{
+  "format": "RL_SV_CONFIRMATORY_RUNNER_MUTATIONS_R1",
+  "runAt": "2026-12-26T14:08:12.844Z",
+  "baselinePassed": true,
+  "mutationsTotal": 25,
+  "mutationsDetectedBehavioral": 25,
+  "allDetectedBehavioral": true,
+  "results": [
+    {
+      "id": "RM_01_BYPASS_SYNTHETIC_RECEIPT_REJECTION",
+      "file": "runner.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 6 - 6. Runner enforces preflight rejection before attempt consumption, cleanup, timing, bytes, receipts & no-retry"
+    },
+    {
+      "id": "RM_02_BYPASS_PRELAUNCH_RAM_FLOOR",
+      "file": "runner.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 6 - 6. Runner enforces preflight rejection before attempt consumption, cleanup, timing, bytes, receipts & no-retry"
+    },
+    {
+      "id": "RM_03_BYPASS_CLEANUP_VERIFICATION",
+      "file": "runner.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 6 - 6. Runner enforces preflight rejection before attempt consumption, cleanup, timing, bytes, receipts & no-retry"
+    },
+    {
+      "id": "RM_04_BYPASS_HELDOUT_FIT_CONTAMINATION",
+      "file": "pooled-fit.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 3 - 3. Locked 4x pooled fit enforces segment validity, sample floor, family and no held-out contamination"
+    },
+    {
+      "id": "RM_05_BYPASS_CROSS_FAMILY_FIT_GUARD",
+      "file": "pooled-fit.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 3 - 3. Locked 4x pooled fit enforces segment validity, sample floor, family and no held-out contamination"
+    },
+    {
+      "id": "RM_06_RELAX_FIT_SAMPLE_FLOOR",
+      "file": "pooled-fit.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 3 - 3. Locked 4x pooled fit enforces segment validity, sample floor, family and no held-out contamination"
+    },
+    {
+      "id": "RM_07_BYPASS_CONSTANT_CONTROL_PARITY",
+      "file": "evaluator.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 4 - 4. Strict primary evaluator enforces 26/26, 54/54, parity, improvement, and blocks diagnostic override"
+    },
+    {
+      "id": "RM_08_RELAX_54_OF_54_PRIMARY_GATE",
+      "file": "evaluator.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 4 - 4. Strict primary evaluator enforces 26/26, 54/54, parity, improvement, and blocks diagnostic override"
+    },
+    {
+      "id": "RM_09_ALLOW_STORAGE_CAP_EXCEEDED",
+      "file": "storage-store.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 7 - 7. Offline slot skips persisted records on resume, stops on time/byte reserve, and cleans temp files"
+    },
+    {
+      "id": "RM_10_ALLOW_CONTINUATION_BYPASS",
+      "file": "runner.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 6 - 6. Runner enforces preflight rejection before attempt consumption, cleanup, timing, bytes, receipts & no-retry"
+    },
+    {
+      "id": "RM_11_BYPASS_PRIMARY_SEED_DUPLICATE",
+      "file": "evaluator.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 9 - 9. Primary evaluator rejects repeated seed, unregistered seed, missing 1 of 36 primary records, and identity mismatch"
+    },
+    {
+      "id": "RM_12_BYPASS_PRIMARY_SEED_REGISTERED",
+      "file": "evaluator.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 9 - 9. Primary evaluator rejects repeated seed, unregistered seed, missing 1 of 36 primary records, and identity mismatch"
+    },
+    {
+      "id": "RM_13_BYPASS_36_DISTINCT_PRIMARY_RECORDS",
+      "file": "evaluator.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 9 - 9. Primary evaluator rejects repeated seed, unregistered seed, missing 1 of 36 primary records, and identity mismatch"
+    },
+    {
+      "id": "RM_14_BYPASS_OFFLINE_PLAN_PREFLIGHT",
+      "file": "runner.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 10 - 10. Offline runner rejects forged/duplicate/tampered offline plans BEFORE attempt consumption"
+    },
+    {
+      "id": "RM_15_BYPASS_OFFLINE_CONTINUATION_GATE",
+      "file": "runner.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 11 - 11. Offline runner enforces heldout-3 -> offline-1 and offline-1 -> offline-2 continuation receipts before attempt consumption"
+    },
+    {
+      "id": "RM_16_BYPASS_OPTION_C_OFFLINE_RECORD_CAP",
+      "file": "storage-store.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 12 - 12. Option C schema bounds hold and admit all 26 physical captures (22ms floor) + 252 offline records inside 64 MiB"
+    },
+    {
+      "id": "RM_17_TRUST_CALLER_RETAINED_ROLE_KEYS",
+      "file": "runner.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 13 - 13. Empty-store 252-claimed-keys rejected with zero dispatch and fresh offline-1 rejects pre-existing records"
+    },
+    {
+      "id": "RM_18_OMIT_FINAL_DISK_RECONCILIATION",
+      "file": "runner.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 7 - 7. Offline slot skips persisted records on resume, stops on time/byte reserve, and cleans temp files"
+    },
+    {
+      "id": "RM_19_ACCEPT_PARTIAL_251_COMPLETION",
+      "file": "runner.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 16 - 16. Partial 251/252 cannot claim completion; valid 252/252 reconciles SUCCESS vs ERROR cleanly"
+    },
+    {
+      "id": "RM_20_REUSE_C_MEAN_FOR_V",
+      "file": "planner.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 19 - 19. Stale fit/plan after reservation and multi-unit cumulative batch overflow rejected before attempt consumption"
+    },
+    {
+      "id": "RM_21_HARDCODE_22MS_INSTEAD_OF_LOCKED_FIT_MEANS",
+      "file": "planner.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 17 - 17. Separate C/V locked-fit storage admission across 25/25, 22/22, 20/20, 20/25, 25/20, and infeasible 15/15 ms"
+    },
+    {
+      "id": "RM_22_OMIT_TRANSIENT_OVERLAP_BYTES",
+      "file": "storage-store.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 17 - 17. Separate C/V locked-fit storage admission across 25/25, 22/22, 20/20, 20/25, 25/20, and infeasible 15/15 ms"
+    },
+    {
+      "id": "RM_23_OMIT_CUMULATIVE_BATCH_GROWTH",
+      "file": "storage-store.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 17 - 17. Separate C/V locked-fit storage admission across 25/25, 22/22, 20/20, 20/25, 25/20, and infeasible 15/15 ms"
+    },
+    {
+      "id": "RM_24_BYPASS_COLLECTION_HEADER_CAP",
+      "file": "storage-store.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 18 - 18. Exact-cap, 1-byte-over-cap, write-boundary schema enforcement, and stdout verified disposal"
+    },
+    {
+      "id": "RM_25_ADMIT_STORAGE_AFTER_ATTEMPT_CONSUMPTION",
+      "file": "runner.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 19 - 19. Stale fit/plan after reservation and multi-unit cumulative batch overflow rejected before attempt consumption"
+    }
+  ]
+}

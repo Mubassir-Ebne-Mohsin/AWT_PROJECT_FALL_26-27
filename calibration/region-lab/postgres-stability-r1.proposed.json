@@ -1,0 +1,325 @@
+{
+  "format": "stressforge-region-diagnostic-proposal-v1",
+  "id": "postgres-stability-r1",
+  "date": "2026-11-29",
+  "status": "proposed-not-approved-not-executable",
+  "parentProtocolSha256": "7b2a97f7cac4e3ec62cd6eb24cee2a4037825e99d0b4218c7235d333659f3694",
+  "scope": "Prospective PostgreSQL timing representability diagnostic. Not a model correction, fitting procedure or acceptance protocol.",
+  "authorization": {
+    "exactOwnerApprovalBeforeEngineering": true,
+    "engineeringOnlyApprovalRequested": true,
+    "measurementExecution": false,
+    "requiresSeparateMeasurementAuthorizationAfterEngineering": true,
+    "attemptsAuthorized": 0,
+    "oldDataRefit": false,
+    "oldPredictionReplay": false,
+    "modelOrThresholdChange": false,
+    "commitPushDeploy": false
+  },
+  "hypotheses": [
+    "query elapsed time changes with offered load",
+    "connection checkout/wakeup/release time differs from query elapsed time",
+    "client/worker scheduling and connection churn account for part of the observed shift",
+    "independent stationary sampling omits temporal or cross-connection dependence"
+  ],
+  "isolation": {
+    "postgres": "New task-owned disposable PostgreSQL cluster/database/role, loopback only; no owner services or databases. Use only installed PostgreSQL binaries; missing prerequisite blocks, never installs or substitutes timers.",
+    "preferredPort": 55470,
+    "portConflict": "Stop before starting; never terminate an unrelated listener or silently use a development database.",
+    "databasePrefix": "sf_pgdiag_",
+    "applicationName": "stressforge-pg-stability-r1",
+    "poolPerCell": "New pool per cell, max2, idleTimeoutMillis1000, connectionTimeoutMillis1500, query_timeout3000, statement_timeout3000; no TLS, trusted local disposable role, no .env values.",
+    "prewarm": "Acquire and hold two distinct clients concurrently, execute SELECT1 on both, release both, then start warmup. Keep all prewarm/connect/remove diagnostics separately; never count them as measured jobs.",
+    "teardown": "Drain under fixed bounds, close pool, stop only the marked owned cluster; verify no listener/child/connection remains. Cleanup failure invalidates the diagnostic."
+  },
+  "transport": {
+    "method": "Parent open-loop schedule -> one isolated Node worker -> pg Pool -> disposable PostgreSQL; no HTTP server or browser.",
+    "purpose": "Remove HTTP socket and controller-Map confounding. This differs from the v4 HTTP fixture and cannot replace its acceptance evidence.",
+    "physicalCapacity": 2,
+    "waitingCapacity": 128,
+    "maxOutstandingClientObservations": 1000,
+    "maxRootsPerCell": 50000,
+    "maxRecordsPerCell": 400000,
+    "maxResultBytes": 2097152,
+    "maxRawBytesPerCell": 67108864,
+    "maxNodeOldSpaceMiB": 192,
+    "wallLimits": {
+      "cellMs": 60000,
+      "diagnosticMs": 900000,
+      "cleanupMs": 5000,
+      "behavior": "Stop collection at the declared window; after bounded drain refuse further admission, close owned pool/worker, then stop the marked disposable cluster. On cleanup deadline terminate only owned workers/cluster. Retain partial evidence and mark invalid; never wait indefinitely or stop owner processes."
+    },
+    "admission": "Exactly130 admitted queued/in-service database jobs at most; excess roots receive queue-full outcome immediately, never silently dropped.",
+    "clientDeadlineMs": 1000,
+    "deadlinePolicy": "Exactly one immutable client outcome; admitted SQL work continues to connection release. Late SQL completion remains diagnostic work, never client success. Do not infer service throughput from successful client counts."
+  },
+  "workload": {
+    "queries": {
+      "sleep": {
+        "sql": "SELECT pg_sleep($1::double precision)",
+        "parameters": [
+          0.01
+        ]
+      },
+      "control": {
+        "sql": "SELECT 1",
+        "parameters": []
+      }
+    },
+    "rps": [
+      40,
+      80,
+      220
+    ],
+    "seeds": [
+      6011,
+      6029,
+      6047
+    ],
+    "warmupMs": 5000,
+    "durationMs": 10000,
+    "drainMs": 3000,
+    "betweenCellsCooldownMs": 5000,
+    "order": [
+      {
+        "cellId": "pg-stability-r1-sleep-40-seed6011",
+        "query": "sleep",
+        "rps": 40,
+        "seed": 6011,
+        "repetition": 1,
+        "position": 1
+      },
+      {
+        "cellId": "pg-stability-r1-control-80-seed6011",
+        "query": "control",
+        "rps": 80,
+        "seed": 6011,
+        "repetition": 1,
+        "position": 2
+      },
+      {
+        "cellId": "pg-stability-r1-sleep-220-seed6011",
+        "query": "sleep",
+        "rps": 220,
+        "seed": 6011,
+        "repetition": 1,
+        "position": 3
+      },
+      {
+        "cellId": "pg-stability-r1-control-40-seed6011",
+        "query": "control",
+        "rps": 40,
+        "seed": 6011,
+        "repetition": 1,
+        "position": 4
+      },
+      {
+        "cellId": "pg-stability-r1-sleep-80-seed6011",
+        "query": "sleep",
+        "rps": 80,
+        "seed": 6011,
+        "repetition": 1,
+        "position": 5
+      },
+      {
+        "cellId": "pg-stability-r1-control-220-seed6011",
+        "query": "control",
+        "rps": 220,
+        "seed": 6011,
+        "repetition": 1,
+        "position": 6
+      },
+      {
+        "cellId": "pg-stability-r1-control-220-seed6029",
+        "query": "control",
+        "rps": 220,
+        "seed": 6029,
+        "repetition": 2,
+        "position": 1
+      },
+      {
+        "cellId": "pg-stability-r1-sleep-80-seed6029",
+        "query": "sleep",
+        "rps": 80,
+        "seed": 6029,
+        "repetition": 2,
+        "position": 2
+      },
+      {
+        "cellId": "pg-stability-r1-control-40-seed6029",
+        "query": "control",
+        "rps": 40,
+        "seed": 6029,
+        "repetition": 2,
+        "position": 3
+      },
+      {
+        "cellId": "pg-stability-r1-sleep-220-seed6029",
+        "query": "sleep",
+        "rps": 220,
+        "seed": 6029,
+        "repetition": 2,
+        "position": 4
+      },
+      {
+        "cellId": "pg-stability-r1-control-80-seed6029",
+        "query": "control",
+        "rps": 80,
+        "seed": 6029,
+        "repetition": 2,
+        "position": 5
+      },
+      {
+        "cellId": "pg-stability-r1-sleep-40-seed6029",
+        "query": "sleep",
+        "rps": 40,
+        "seed": 6029,
+        "repetition": 2,
+        "position": 6
+      },
+      {
+        "cellId": "pg-stability-r1-control-40-seed6047",
+        "query": "control",
+        "rps": 40,
+        "seed": 6047,
+        "repetition": 3,
+        "position": 1
+      },
+      {
+        "cellId": "pg-stability-r1-sleep-80-seed6047",
+        "query": "sleep",
+        "rps": 80,
+        "seed": 6047,
+        "repetition": 3,
+        "position": 2
+      },
+      {
+        "cellId": "pg-stability-r1-control-220-seed6047",
+        "query": "control",
+        "rps": 220,
+        "seed": 6047,
+        "repetition": 3,
+        "position": 3
+      },
+      {
+        "cellId": "pg-stability-r1-sleep-40-seed6047",
+        "query": "sleep",
+        "rps": 40,
+        "seed": 6047,
+        "repetition": 3,
+        "position": 4
+      },
+      {
+        "cellId": "pg-stability-r1-control-80-seed6047",
+        "query": "control",
+        "rps": 80,
+        "seed": 6047,
+        "repetition": 3,
+        "position": 5
+      },
+      {
+        "cellId": "pg-stability-r1-sleep-220-seed6047",
+        "query": "sleep",
+        "rps": 220,
+        "seed": 6047,
+        "repetition": 3,
+        "position": 6
+      }
+    ],
+    "arrival": "Seeded Poisson. Uniform=(firstBE32(SHA256(\"pg-stability-r1:\"+seed+\":\"+rps+\":\"+ordinal))+0.5)/2^32; interarrivalMs=-log1p(-uniform)*1000/rps. Query label excluded so control/sleep share the schedule at the same rate/seed. Freeze plans before launch.",
+    "runPolicy": "One fixed18-cell attempt after separate authorization. No extra cells, retries, seed replacement, rate adjustment, adaptive duration or favorable-order selection. Retain invalid/stopped cells and explicit not-executed entries.",
+    "estimatedScheduledMs": 409000
+  },
+  "validity": {
+    "minFreeMemoryMiB": 2048,
+    "minAvailableDuringRunMiB": 1536,
+    "minLogicalCpus": 4,
+    "maxSendLatenessP99Ms": 5,
+    "maxSendLatenessMs": 50,
+    "maxFixtureBeginRoundTripMs": 10,
+    "maxOutstandingRequests": 1000,
+    "intervalMemorySampleMs": 1000,
+    "unresolvedAllowed": 0,
+    "requireACPowerIfReadable": true,
+    "paging": "record as diagnostic, never exclude by page counter alone",
+    "retry": "retain every invalid attempt; no best-of retries and no automatic acceptance rerun. Failed start/resource invalidation yields inconclusive, not a model pass.",
+    "monitoring": "Missing/nonfinite memory samples, sample gaps>2000ms, non-AC readable battery, generator outstanding cap or response byte cap exhaustion invalidate the attempt. Retain all scheduled roots and raw errors. Missing disposable PostgreSQL blocks required pool family, never substitutes a sleep.",
+    "scope": "Diagnostic operational validity only; inherited resource/clock/lateness limits do not authorize an acceptance run.",
+    "responseByteCap": "No HTTP responses. Bound raw records and serialized diagnostic result with declared caps; any overflow invalidates.",
+    "noOmissions": "Every scheduled root has an offered identity and exactly one client terminal record; all admitted jobs have a worker/SQL terminal record and release/cleanup status. Missing work remains invalid, never zero.",
+    "sampleMinimum": "At least200 complete measured-arrival query spans per cell; admitted query errors/incomplete work, pool errors or manifest mismatches invalidate the cell. Queue-full client outcomes and late successful queries are retained rather than omitted.",
+    "duringResourceStop": "Resource gate failure stops collection and marks dependent comparisons inconclusive; no automatic retry."
+  },
+  "instrumentation": {
+    "clock": "Worker performance.now intervals only within the worker clock; parent intervals only within parent clock. Declare/verify monotonic origin equality before subtracting across clocks; otherwise keep clocks separate and mark cross-clock timing unavailable.",
+    "identity": [
+      "runId",
+      "cellId",
+      "rootId",
+      "jobId",
+      "workerGeneration",
+      "connectionId"
+    ],
+    "timestamps": [
+      "scheduledParent",
+      "sentParent",
+      "receivedWorker",
+      "acquireBeginWorker",
+      "poolAcquireEventWorker",
+      "acquireEndWorker",
+      "queryBeginWorker",
+      "queryEndWorker",
+      "releaseBeginWorker",
+      "releaseEndWorker",
+      "doneParent"
+    ],
+    "ordering": "Worker receive <= acquireBegin <= poolAcquireEvent <= acquireEnd <= queryBegin <= queryEnd <= releaseBegin <= releaseEnd. Parent scheduled <= sent <= done. Require finite nonnegative timestamps and every declared per-clock ordering; never compare epoch timestamps.",
+    "metrics": {
+      "checkoutWaitMs": "acquireEnd-acquireBegin; never fitted as query service",
+      "queryElapsedMs": "queryEnd-queryBegin; client-observed SQL execution round trip, not pure server execution",
+      "connectionHeldLowerMs": "releaseBegin-poolAcquireEvent; observed exclusive ownership lower bound",
+      "connectionHeldUpperMs": "releaseEnd-poolAcquireEvent; upper bound including synchronous release bookkeeping; not exact server or pool occupancy",
+      "releaseMs": "releaseEnd-releaseBegin; an ownership-release uncertainty interval, not another service demand",
+      "workerRoundtripMs": "doneParent-sentParent; includes checkout/queue/work/IPC and is not database service demand",
+      "clientLatencyMs": "clientTerminalParent-scheduledParent; successful-client cohorts remain separate from completed SQL cohorts"
+    },
+    "poolHandoff": "Pool acquire events precede await continuation. Join each per-connection acquisition sequence to the resolved job; record release start/return separately. A next acquisition inside the previous release-call interval is valid. Reject overlapping exclusive lower-bound ownership, but do not reject upper-bound overlap within recorded release bounds. Never infer an exact release-ready moment from the release event alone.",
+    "events": "Record new connection, removal, acquisition/release identities, pool idle/waiting counts, parent/worker memory and page diagnostics. No query text supplied by users, credentials, row contents or user data.",
+    "sampleSelection": "All admitted query jobs whose root scheduled time is in [warmup,warmup+duration), including queries completing after client timeout/drain start. Keep original chronological order, outcome labels and hashes. No success-only client selection, trimming, clipping, bucketing away tails or invalid-row repair."
+  },
+  "analysis": {
+    "summary": "For each query/rate/seed, publish raw count, client outcomes, query-error count, query/checkout/ownership-bound means and nearest-rank p50/p95/p99; publish unavailable if required span counts are absent. Diagnostic query p95 requires200 complete spans; this is not the unchanged1000-successful-request model p95 gate.",
+    "loadContrasts": "Within each query and repetition compare80 and220 rps against40 rps. Publish unrounded signed/absolute/relative differences and connection churn; require all comparisons, no averaging away failures.",
+    "descriptiveStabilityRules": {
+      "meanRelative": 0.05,
+      "meanAbsoluteFloorMs": 0.5,
+      "p95Relative": 0.1,
+      "p95AbsoluteFloorMs": 1,
+      "arithmetic": "abs(high-low)<=max(absoluteFloor,relative*abs(low)); inclusive boundary. Apply independently to queryElapsed, connectionHeldLower and connectionHeldUpper for both queries in every repetition.",
+      "nature": "Prospective diagnostic screening criteria, not substituted accuracy targets, statistical confidence bounds or proof of enterprise realism."
+    },
+    "dependence": "Publish lag1 Pearson correlation of chronological queryElapsed for each cell (min200), and per-connection sequences with min100 observations. Zero variance is explicitly constant rather than NaN; smaller groups unavailable and retained. Abs(global r)>0.2 or abs(any available per-connection r)>0.2 flags dependence; unavailable global sequence makes diagnostic inconclusive. Do not delete groups or resample to remove dependence.",
+    "classification": "Any invalid/missing required cell or insufficient global evidence => inconclusive. Otherwise any failed mean/p95 screen or dependence flag => stationary_distribution_not_supported. Otherwise => stationary_candidate_only. Retain every flagged comparison even if a different invalid cell makes the overall diagnostic inconclusive. Never output acceptance=true or productionCalibrated=true.",
+    "conclusions": "A stationary candidate only permits a separately designed future model experiment; it does not establish tail accuracy or close Stage8. Failed screens require a new method decision, not a selected load-specific mean. Control contrasts can suggest overhead but cannot uniquely attribute OS timers, server execution, scheduler or protocol costs.",
+    "noModelSelection": "No automatic model fitting, profile promotion, source change or choice of a different query/workMs based on this diagnostic."
+  },
+  "registration": {
+    "proposal": "Exact approved packet SHA and separate owner measurement receipt",
+    "sources": "Freeze hashes of all diagnostic, scheduling, instrumentation and analysis modules before launch; changed bytes invalidate this attempt",
+    "runtime": "Record installed Node/pg/pg-pool/PostgreSQL binary versions and binary hashes, OS, CPU count and clock origins; no environment values or credentials",
+    "outputs": "Exclusive new run directory; immutable registration, all18 precomputed arrival plans, per-cell raw records, summaries, memory/cleanup evidence and analysis with byte-hash manifest. Retain invalid and not-executed entries. Raw evidence has its own64MiB per-cell bound;2MiB applies to serialized summary/result, not combined raw traces."
+  },
+  "engineeringVerification": [
+    "clock and connection identity validation",
+    "checkout/query/release bounds and exclusive ownership per connection, including synchronous handoff before release returns",
+    "two-client prewarm and bounded admission",
+    "all scheduled roots and all admitted jobs accounted",
+    "immutable client timeout with late SQL records",
+    "cell order and paired schedules fixed before launch",
+    "counterexample unstable/stable/inconclusive classifications",
+    "zero/insufficient/foreign/duplicate spans rejected",
+    "error/drain/owned-cleanup and resource failure stop",
+    "raw hash/provenance and no acceptance output"
+  ],
+  "executionBoundary": "After exact engineering approval, implement new private diagnostic modules and synthetic tests only. Then separately authorize one measured diagnostic attempt with sufficient resources. Existing v4, occupied-CPU modules, public runtime, model outputs and gates remain unchanged. This packet grants no execution."
+}

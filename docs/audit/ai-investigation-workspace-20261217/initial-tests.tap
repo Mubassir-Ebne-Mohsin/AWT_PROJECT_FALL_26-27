@@ -1,0 +1,130 @@
+✖ actual Results workspace keeps report/compare links and Investigation closed with no dispatch (85.5598ms)
+✖ full workspace sends selected run/revision and requires separate plan review and execution approval (25.9946ms)
+✖ historical stale result blocks new draft inside Workspace (16.9139ms)
+✖ pending and failed runs never mount Investigation (18.8716ms)
+✖ switching completed run unmounts private review and aborts old requests (3.0195ms)
+✖ switching account clears the private review even for the same design/run (3.1536ms)
+✖ leaving Results removes review and returning does not restore consent or dispatch (2.9261ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 0
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5219.9435
+
+✖ failing tests:
+
+test at web\tests\investigation-workspace.test.cjs:50:1
+✖ actual Results workspace keeps report/compare links and Investigation closed with no dispatch (85.5598ms)
+  TypeError: Cannot read properties of undefined (reading 'filter')
+      at verdictReasons (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\src\lib\result-presentation.ts:72:30)
+      at RunResults (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\src\components\workspace\run-results.tsx:34:175)
+      at Object.react_stack_bottom_frame (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\node_modules\.pnpm\react-dom@19.3.0_react@19.3.0\node_modules\react-dom\cjs\react-dom-client.development.js:28571:20)
+      at renderWithHooks (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\node_modules\.pnpm\react-dom@19.3.0_react@19.3.0\node_modules\react-dom\cjs\react-dom-client.development.js:8030:22)
+      at updateFunctionComponent (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\node_modules\.pnpm\react-dom@19.3.0_react@19.3.0\node_modules\react-dom\cjs\react-dom-client.development.js:10569:19)
+      at beginWork (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\node_modules\.pnpm\react-dom@19.3.0_react@19.3.0\node_modules\react-dom\cjs\react-dom-client.development.js:12205:18)
+      at runWithFiberInDEV (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\node_modules\.pnpm\react-dom@19.3.0_react@19.3.0\node_modules\react-dom\cjs\react-dom-client.development.js:1045:30)
+      at performUnitOfWork (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\node_modules\.pnpm\react-dom@19.3.0_react@19.3.0\node_modules\react-dom\cjs\react-dom-client.development.js:19176:22)
+      at workLoopSync (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\node_modules\.pnpm\react-dom@19.3.0_react@19.3.0\node_modules\react-dom\cjs\react-dom-client.development.js:19004:41)
+      at renderRootSync (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\node_modules\.pnpm\react-dom@19.3.0_react@19.3.0\node_modules\react-dom\cjs\react-dom-client.development.js:18985:11)
+
+test at web\tests\investigation-workspace.test.cjs:51:1
+✖ full workspace sends selected run/revision and requires separate plan review and execution approval (25.9946ms)
+  AssertionError [ERR_ASSERTION]: Missing button: Open investigation
+      at button (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:34:108)
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:51:145)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at web\tests\investigation-workspace.test.cjs:52:1
+✖ historical stale result blocks new draft inside Workspace (16.9139ms)
+  AssertionError [ERR_ASSERTION]: Missing button: Open investigation
+      at button (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:34:108)
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:52:157)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at web\tests\investigation-workspace.test.cjs:53:1
+✖ pending and failed runs never mount Investigation (18.8716ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'http://localhost:5001/v1/designs/00000000-0000-4000-8000-000000000002/report?revision=1'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:49:239)
+      at async TestHook.run (node:internal/test_runner/test:1125:7)
+      at async Test.runHook (node:internal/test_runner/test:1036:9)
+      at async node:internal/test_runner/test:1081:9
+      at async Test.run (node:internal/test_runner/test:1143:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'http://localhost:5001/v1/designs/00000000-0000-4000-8000-000000000002/report?revision=1' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at web\tests\investigation-workspace.test.cjs:54:1
+✖ switching completed run unmounts private review and aborts old requests (3.0195ms)
+  AssertionError [ERR_ASSERTION]: Missing button: Open investigation
+      at button (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:34:108)
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:54:117)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at web\tests\investigation-workspace.test.cjs:55:1
+✖ switching account clears the private review even for the same design/run (3.1536ms)
+  AssertionError [ERR_ASSERTION]: Missing button: Open investigation
+      at button (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:34:108)
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:55:118)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at web\tests\investigation-workspace.test.cjs:56:1
+✖ leaving Results removes review and returning does not restore consent or dispatch (2.9261ms)
+  AssertionError [ERR_ASSERTION]: Missing button: Open investigation
+      at button (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:34:108)
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:56:127)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

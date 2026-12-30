@@ -1,0 +1,133 @@
+{
+  "format": "pgcpu1-phase-c-full-live-qual-v1",
+  "passed": false,
+  "error": "Error: PGCPU1_ACQUISITION_OBSERVER_DRAIN_STATUS:Unable to cast object of type 'System.Collections.ArrayList' to type 'System.Object[]'.\n    at Object.receive (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/pgcpu1-private-observer-rpc-v4.mjs:124:14)\n    at Socket.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/.runtime/pgcpu1-review4/phase-c-full-live-qual.mjs:105:37)\n    at Socket.emit (node:events:508:28)\n    at addChunk (node:internal/streams/readable:563:12)\n    at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)\n    at Readable.push (node:internal/streams/readable:394:5)\n    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)",
+  "obsSnap": {
+    "started": true,
+    "closed": false,
+    "bound": true,
+    "sourceArmed": "419004319961",
+    "faults": [
+      "PGCPU1_ACQUISITION_OBSERVER_DRAIN_STATUS:Unable to cast object of type 'System.Collections.ArrayList' to type 'System.Object[]'."
+    ],
+    "frames": 0,
+    "decoded": 0,
+    "wireBytes": 46767,
+    "cachedSchemas": [],
+    "ownerBirth": "134410427486740539",
+    "pending": 0,
+    "proof": null,
+    "processExit": null,
+    "exit": null,
+    "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "complete": false,
+    "physicalQualified": false
+  },
+  "acqSnap": {
+    "started": true,
+    "closed": false,
+    "invalid": false,
+    "reason": null,
+    "bound": true,
+    "normalStopBound": true,
+    "pending": 0,
+    "bytes": 18359,
+    "processExit": null,
+    "streamExit": null,
+    "mapping": {
+      "qpcOrigin": "419005213791",
+      "frequency": 10000000,
+      "parentOriginMs": 239.02945,
+      "uncertaintyMs": 0.10105000000000075
+    },
+    "complete": false,
+    "nativePending": true
+  },
+  "obsStderr": "",
+  "acqStderr": "",
+  "steps": [
+    {
+      "step": "obs-open",
+      "atMs": 150,
+      "data": {
+        "armed": true,
+        "armedQpc": "419004319961",
+        "pid": 21228,
+        "uncertaintyMs": 0.146
+      }
+    },
+    {
+      "step": "obs-arm-broker",
+      "atMs": 151,
+      "data": {
+        "registered": true
+      }
+    },
+    {
+      "step": "obs-parent-baseline",
+      "atMs": 157,
+      "data": {
+        "pathCount": 39,
+        "pathsSha256": "411aec85435a95b0f2714d30930e2159e2fef5a16397f8d59a9d3b3a7ed61ef2"
+      }
+    },
+    {
+      "step": "obs-main-thread-check",
+      "atMs": 159,
+      "data": {
+        "beforeQpc": "419004403535",
+        "challenge": "ce0f3c9d0ebe95a765617a754b09b988f1828886f0ea650fe3ff77edcb25c8b1",
+        "creationToken": "134410427486740539",
+        "heldAlive": true,
+        "osThreadId": 6068,
+        "pid": 26176,
+        "threadCreationToken": "134410427486740565",
+        "throughQpc": "419004406357"
+      }
+    },
+    {
+      "step": "obs-worker-thread-check",
+      "atMs": 182,
+      "data": {
+        "osThreadId": 16756,
+        "verified": {
+          "beforeQpc": "419004637479",
+          "challenge": "7e17c00a1112af36666262adb5de728d0e1f0bb57239342d4dce99901b375653",
+          "creationToken": "134410427486740539",
+          "heldAlive": true,
+          "osThreadId": 16756,
+          "pid": 26176,
+          "threadCreationToken": "134410427488515600",
+          "throughQpc": "419004637706"
+        }
+      }
+    },
+    {
+      "step": "acq-startup",
+      "atMs": 252,
+      "data": {
+        "pid": 20928,
+        "birth": "134410427488753707",
+        "uncertaintyMs": 0.1011
+      }
+    },
+    {
+      "step": "obs-bind",
+      "atMs": 264,
+      "data": {
+        "bound": true,
+        "policySha256": "5140b826ec8bbd4132662ebbb030d9db6996c13eca5bee973454e82e7453c230"
+      }
+    },
+    {
+      "step": "acq-bind",
+      "atMs": 270,
+      "data": {
+        "complete": false,
+        "nativePending": true,
+        "normalStopSha256": "694e452b7d68fccf608bdd0f1fccf151c2a65a07e990b375205e4062d4526834",
+        "planSha256": "a00d6e9b47d36a1ad241d3466b6f61c27e4383143d5a5fc1f30bd8fb777de76d"
+      }
+    }
+  ]
+}

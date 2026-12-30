@@ -1,0 +1,38 @@
+{
+  "dateLocal": "2026-12-03",
+  "reviewer": "Gibbs",
+  "agentId": "01a23c1f-121d-7310-a674-f9589be0b1aa",
+  "verdict": "CHANGES_REQUIRED",
+  "scope": "Independent read-only exact physical packet, activation bodies, frozen source/runtime/binary identity and saved evidence consistency",
+  "p1": 0,
+  "p2": 1,
+  "packageSha256": "93f1231f0d706c18e4e41b1ba4ef858e1e7d05d6258e8ba7bdd55b50f0d61a92",
+  "inventorySha256": "9d4aaf3dd4a73da61863a29487471d14d4d01ae19961dd1ede44bf435f683218",
+  "activationPlanSha256": "986fe2a60c1ce1f9acd2d45eaba22420f12140f89a7ab7ab9f3b348860efc349",
+  "verifiedPins": 59,
+  "independentlyVerified": [
+    "Exact nine plans and roots",
+    "Engineering/source inventory and binary hashes",
+    "Runtime Windows x64 Node v24.14.1 OS10.0.26300",
+    "Draft StageC authorization and V5 constructor binary/source checks without startup",
+    "Consumption before embedded native preflight",
+    "Live receipt/ledger/run directory absent"
+  ],
+  "finding": {
+    "priority": "P2",
+    "title": "Saved verification trusts aggregate cleanup success",
+    "files": [
+      "calibration/region-lab/lib/timing-r2-m3-collector.mjs",
+      "calibration/region-lab/lib/timing-r2-m3-verifier.mjs"
+    ],
+    "observed": "Narrow in-memory validator checks returned operationalValid:true with no reasons for physical-kind raw having absent broker proof, failed broker cleanup with unresolved container, echo exited:false, or failed resource sampler cleanup with unverified query.",
+    "limitation": "Not a demonstrated full forged physical-run acceptance. Live collection computes cleanup more strictly; offline validator does not independently reconcile detailed proofs.",
+    "requiredCorrection": "Reconcile aggregate success against endpoint/sampler/containment/broker proofs; require successful broker shutdown, zero ownership debt, shared cutoff and expected physical process inventory. Add regressions, refresh affected freeze and packet identities, and obtain narrow independent re-review."
+  },
+  "full24TestsRerun": false,
+  "nativeExecuted": false,
+  "receiptActivated": false,
+  "ledgerCreated": false,
+  "physicalApprovalReady": false,
+  "stage8Complete": false
+}

@@ -1,0 +1,89 @@
+{
+  "format": "INVESTIGATION_WORKSPACE_W13R4_REHEARSAL_PACKET",
+  "runId": "investigation-workspace-w13r4-20261220-screen1",
+  "scope": "ISOLATED_REHEARSAL_REUSING_VERIFIED_W13_BUILD",
+  "ports": {
+    "web": 55447,
+    "api": 55448,
+    "postgres": 55449,
+    "redis": 55450
+  },
+  "minimumAvailableMiB": 768,
+  "rehearsalMinimumAvailableMiB": 768,
+  "minimumLogicalCpus": 4,
+  "memoryIntervalMs": 500,
+  "automaticRetry": false,
+  "liveModelCallsAuthorized": false,
+  "redisImage": "redis:7-alpine@sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499",
+  "docker": {
+    "path": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+    "sha256": "4726a71db9216b18ca4b7608dfcd49b9ef403c2f1c15e6f576d4c4a2db2bac1e"
+  },
+  "power": {
+    "path": "calibration/region-lab/native/timing-r2-win32-power-status-v2.exe",
+    "sha256": "78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a91"
+  },
+  "nativeHostTree": {
+    "frozen": true,
+    "qualified": true,
+    "binaryPath": "calibration/region-lab/native/inv03-owned-host-tree-v5.dll",
+    "binarySha256": "5c7402ea32472d310f7dc0f9f6448d397ecc40b35d139f1e2015f65d5c895e20",
+    "sourcePath": "docs/audit/s9-m6-inv03-v9-20261215/OwnedHostTree.cs",
+    "sourceSha256": "29b08ff11192e8261e2943d29b202775a7b51e67d69be693e210faad97acea43",
+    "compilerPath": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe",
+    "compilerSha256": "eca02e6b15cde93009a59a3d129d5a77fb5008f2e1cf62cf573b6737c747ecc3",
+    "buildTranscriptPath": "docs/audit/s9-m6-inv03-v5-native-qual-20261213/build-transcript.log",
+    "buildTranscriptSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "buildManifestPath": "docs/audit/s9-m6-inv03-v5-native-qual-20261213/build-manifest.json",
+    "buildManifestSha256": "e401320d0efe7c8b343c2d7fcd1d61baa9f81142a5182f5e261e323ad721534f",
+    "qualificationPath": "docs/audit/s9-m6-inv03-v5-native-qual-20261213/native-qualification.json",
+    "qualificationSha256": "b099d7bb6298ef8533e248af6d39061fdc72d0163fc3b6951880d60b198636de",
+    "qualificationCasesPassed": 8,
+    "qualificationCasesTotal": 8
+  },
+  "backendRuntime": "nest-boilerplate/nest-boilerplate/test/investigation-qualification-i2-r3/_runtime_i2_v4",
+  "browserCases": [
+    "real registration, saved design, simulation and actual Next.js Results route",
+    "manual draft and separate plan/experiment approval retain every real outcome",
+    "full reload restores actual session and reopens saved investigation without redispatch",
+    "new selected run clears review, narrow light keyboard layout and explicit draft cancellation",
+    "real second account cannot read first owner investigation",
+    "no model dispatch, external browser requests or browser exceptions"
+  ],
+  "phases": {
+    "rehearsal": {
+      "dockerRequired": true,
+      "workMs": 360000,
+      "cleanupMs": 90000,
+      "attempts": 1,
+      "verifiedBuildRequired": true
+    }
+  },
+  "activeWallBudgetMs": 1080000,
+  "reusedBuild": {
+    "packetSha256": "bfe23fcb3e257dee55d4c2e004d4f7ae56f66fa232164efbd544c36ebc1d7f74",
+    "runId": "investigation-workspace-w13-20261220-screen1",
+    "buildManifestSha256": "2e1e74b3684c8a80b0663734551ae855fa67221cc81a6dec444e8ceb34324c06",
+    "buildEvidenceSha256": "54d79ab32e3eb2a0f9c1fd4a47eef83460f66dd1e8b9073ab6bf32a446bd1462"
+  },
+  "supersedes": {
+    "packetSha256": "8c337b8212cbdc634f9005c36b7a50bc8265061c46b2eb64b604b4c58dad0483",
+    "runId": "investigation-workspace-w13r3-20261220-screen1",
+    "attemptConsumed": true
+  },
+  "limitations": [
+    "Rehearsal-only packet reusing sealed W13 production Build read-only; zero rebuild performed.",
+    "Adds pre-consumption non-Administrator PowerShell guard (fixing W13-R3 initdb.exe 0xC0000005 under elevated Admin shell) and retains W13-R3 Windows env sanitization and %TEMP% PG cluster fixes.",
+    "Rehearsal-phase RAM floor remains owner-requested 768 MiB.",
+    "HTTP loopback rehearsal with development backend cookie policy, not HTTPS production deployment.",
+    "Existing frozen Win32 Job containment is reused; this invocation does not build or qualify native binaries.",
+    "PostgreSQL is fresh native Windows; Redis requires the existing Docker Linux engine and exact local immutable image; no pull.",
+    "No API process restart, live model calls, or full accessibility certification is claimed."
+  ],
+  "controlPath": "docs/audit/ai-investigation-workspace-w13r4-20261220/control.json",
+  "pinInventory": {
+    "path": "docs/audit/ai-investigation-workspace-w13r4-20261220/pin-inventory.ndjson",
+    "sha256": "780867763ef1240a79329d6a07a95c5acfd9f4146452e26386852bf605a73b72",
+    "count": 64937
+  }
+}

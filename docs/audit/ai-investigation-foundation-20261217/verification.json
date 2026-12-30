@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-17",
+  "scope": "I0_OFFLINE_FOUNDATION_ONLY",
+  "status": "VERIFIED_DEVELOPMENT_FOUNDATION",
+  "featureComplete": false,
+  "providerActivated": false,
+  "liveModelRequests": 0,
+  "runtimeRoutesRegistered": 0,
+  "tests": {
+    "passed": 23,
+    "total": 23,
+    "typeDiagnostics": "ts-jest diagnostics enabled",
+    "initialRunPassed": 22
+  },
+  "faults": {
+    "scope": "OFFLINE_ONLY",
+    "baselinePassed": true,
+    "faults": [
+      {
+        "id": "baseline-hash",
+        "syntaxValid": true,
+        "detected": true
+      },
+      {
+        "id": "current-baseline",
+        "syntaxValid": true,
+        "detected": true
+      },
+      {
+        "id": "plan-approval",
+        "syntaxValid": true,
+        "detected": true
+      },
+      {
+        "id": "proposed-selection",
+        "syntaxValid": true,
+        "detected": true
+      },
+      {
+        "id": "known-evidence",
+        "syntaxValid": true,
+        "detected": true
+      },
+      {
+        "id": "plan-provenance",
+        "syntaxValid": true,
+        "detected": true
+      }
+    ],
+    "implementationFilesModified": false
+  },
+  "existingApplicationAndTestsModified": false,
+  "productionBuildRun": false,
+  "stage8And9Reopened": false,
+  "productionCalibrated": false,
+  "historicalPins": [
+    {
+      "path": "docs/audit/s9-m7-off05-reconciliation-20261215/reconciliation-verification.json",
+      "sha256": "f71098ac8c1947c962c79c419372a5fe6aa3583b75e02f067aa6d5c44ca51247",
+      "actualSha256": "f71098ac8c1947c962c79c419372a5fe6aa3583b75e02f067aa6d5c44ca51247",
+      "unchanged": true
+    },
+    {
+      "path": "docs/REGION-LAB-STAGE9-OFF05-RECONCILIATION-2026-12-15.md",
+      "sha256": "7417f9daf8d8ffea42e73323624476d5167c5eff1b74eb924842c820fa511132",
+      "actualSha256": "7417f9daf8d8ffea42e73323624476d5167c5eff1b74eb924842c820fa511132",
+      "unchanged": true
+    },
+    {
+      "path": "docs/audit/s9-m7-closure-20261215/man01-observation-record.json",
+      "sha256": "a9a03c19094643c19b0df182ae4a33610cdf753c03b65151d9565016110a8d99",
+      "actualSha256": "a9a03c19094643c19b0df182ae4a33610cdf753c03b65151d9565016110a8d99",
+      "unchanged": true
+    },
+    {
+      "path": "docs/REGION-LAB-STAGE9-MAN01-RECORD-2026-12-15.md",
+      "sha256": "b4fc876e172c86f7369359fc9ee01ce54e4265b73a615492ff6a60b0b6636be2",
+      "actualSha256": "b4fc876e172c86f7369359fc9ee01ce54e4265b73a615492ff6a60b0b6636be2",
+      "unchanged": true
+    },
+    {
+      "path": "docs/REGION-LAB-STAGE9-CLOSURE-2026-12-15.md",
+      "sha256": "417f8fed2843e46c7deae9f94caef7e96de9dc68c02c7023ea7f02a0a34b3c8b",
+      "actualSha256": "417f8fed2843e46c7deae9f94caef7e96de9dc68c02c7023ea7f02a0a34b3c8b",
+      "unchanged": true
+    }
+  ],
+  "files": [
+    {
+      "path": "docs/AI-INVESTIGATION-SCOPE-R1-2026-12-17.md",
+      "sha256": "32d370284ca467a881513735745106ae8a23d2ecc9944a2081bab57a7d4dc056"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/ai-investigation.schema.ts",
+      "sha256": "3ef6fd7c80a7cc4a9dc10c5c9e16c4da90b448fe87e819b9cb0a181514665686"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation-core.ts",
+      "sha256": "eb3441bbc6605f43c3ed766dbd31a68b7d26d12b08d1e672acd89b93b3bbfbba"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation-core.spec.ts",
+      "sha256": "ebeabfb9a09f495dd96ff306155164deff3042ed45d1fe1f7bc1a9ad6abf44df"
+    },
+    {
+      "path": "docs/audit/ai-investigation-foundation-20261217/check-faults.cjs",
+      "sha256": "bc1c2b2569221ccaa89eaf8adc67b1e92b89d806b61c10f3b36dcaf03bfc30a0"
+    },
+    {
+      "path": "docs/audit/ai-investigation-foundation-20261217/fault-results.json",
+      "sha256": "2e6755b72de287299025ee1ad90a1f2c4368c62bf260f9f4288fe703b45e7e58"
+    },
+    {
+      "path": "docs/audit/ai-investigation-foundation-20261217/jest-results.json",
+      "sha256": "73403afe8c10bbce53f8419a887012f95416a60eb2e5414a0aa8222879a40f47"
+    }
+  ],
+  "limitations": [
+    "No owner-bound API, persistence, durable idempotency, quota, cancellation, executor or outcome ledger yet",
+    "No Gemini/provider integration or UI yet",
+    "Pure source metrics must come from a future owned/current completed-run guard",
+    "Structural references do not establish truth of hypothesis prose",
+    "No live quality acceptance or deployment"
+  ],
+  "next": "I1 owner-bound API and durable lifecycle"
+}

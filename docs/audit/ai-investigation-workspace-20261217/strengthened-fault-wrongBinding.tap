@@ -1,0 +1,102 @@
+FAULT_APPLIED:wrongBinding
+✔ actual Results workspace keeps report/compare links and Investigation closed with no dispatch (287.9285ms)
+✖ full workspace sends selected run/revision and requires separate plan review and execution approval (203.3093ms)
+✔ historical stale result blocks new draft inside Workspace (165.4002ms)
+✔ pending and failed runs never mount Investigation (126.0667ms)
+✖ switching completed run unmounts private review and aborts old requests (164.3981ms)
+✔ switching account clears the private review even for the same design/run (270.0593ms)
+✔ leaving Results removes review and returning does not restore consent or dispatch (308.1571ms)
+✔ unsaved workspace edit blocks creating an investigation without sending draft data (140.0978ms)
+✖ saved investigation can be reopened and cancelled from the actual workspace without execution (169.326ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 6
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5098.9373
+
+✖ failing tests:
+
+test at web\tests\investigation-workspace.test.cjs:53:1
+✖ full workspace sends selected run/revision and requires separate plan review and execution approval (203.3093ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '00000000-0000-4000-8000-000000000002'
+  - '00000000-0000-4000-8000-000000000003'
+                                        ^
+  
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:53:230)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '00000000-0000-4000-8000-000000000002',
+    expected: '00000000-0000-4000-8000-000000000003',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at web\tests\investigation-workspace.test.cjs:56:1
+✖ switching completed run unmounts private review and aborts old requests (164.3981ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Saved question: Why latency/. Input:
+  
+  'ResultsDashboardDesigns00000000-0000-4000-8000-000000000002ResultsDesign nameSaved · revision 1SaveCheck graphRun testDownload PDFInclude decisions and assumptionsSaved revision 1, latest completed simulation. Run a simulation for this saved revision first.Report & PDFShareDownload JSONDeleteEditTrafficResultsLimitsImproveHistoryNotesUse Check graph to see problems and repair steps before running.Model resultspassCopy results as textPasses comfortablyThe recorded run meets its latency and error targets with utilization below the warning threshold.Ask about thisp50 latency20 msHalf of requests are fasterp95 latency40 msTarget 300 msp99 latency60 msOne in 100 is slowerErrors0%Budget 1%Served100 rpsOf 100 average rpsBottleneckNoneNo qualifying bottleneckMathematical estimates, not measured infrastructure performance. Revision 1 · reference-port-v1 · 12/17/2026, 6:00:00 AMTested inputs and fingerprint100 rps × 1.2 burst · target p95 300 ms · error budget 1% · 10 modeled minutes · steadyRecorded architecture and traffic{\n' +
+    '  "graph": {\n' +
+    '    "nodes": [],\n' +
+    '    "edges": []\n' +
+    '  },\n' +
+    '  "traffic": {\n' +
+    '    "rps": 100,\n' +
+    '    "readPct": 80,\n' +
+    '    "burst": 1.2,\n' +
+    '    "durationMin": 10,\n' +
+    '    "sloP95": 300,\n' +
+    '    "errorBudget": 0.01,\n' +
+    '    "shape": "steady"\n' +
+    '  }\n' +
+    '}Topology under loadRevision 1 snapshotThe recorded snapshot has no components.Test timelineNo timeline samples were returned for this run.Components under loadSorted by utilizationRecorded component metrics; choose a component to inspect itComponentPeak loadCapacityUtilizationMean timeRejectedHow requests travelNo request paths were returned for this run.Returned common paths only; this is not an exhaustive list of every possible route.Component inspectionSelect a component in the table to inspect it.Where an average request spends its timeModeled average: Unavailable ms per request. Components list their mean contributions; network travel and other modeled contributions can make up the remainder. These values are not a breakdown of p95.Model assumptionsQueueing approximations estimate latency and rejected load. They do not measure hardware, cold starts or real retry storms. The illustrated timeline samples independent loads rather than evolving a real system.Investigate this resultReview competing hypotheses, then approve bounded model experiments. Your saved design stays intact.Close investigationLive model calls are disabled. You can review saved evidence and build a manual plan; no AI response is substituted.Open the matching recorded result before reviewing this investigation.Saved investigationsReopen an investigationChoose saved investigationWhy latency? · draftQuestionWhy is modeled latency high?Save investigation draftReview a test planSave or reopen an investigation to inspect its server-authored candidate changes.Save or share this resultA printable report of this design and this result, whether it passed, was strained or failed, with a PDF download.Download PDFInclude decisions and assumptionsRecorded revision 1.Open report and download PDFSharePublish to the galleryCompare with an earlier versionWhere does it break?Calculated by the model, no AISee this design at two, five and ten times its request rate, with the same traffic shape and targets.Show 2×, 5× and 10× loadWhat if the traffic changed?Calculated by the model, no AIChoose a change and see the same design under it, next to the result you have.Request rateKeep the request rateMultiply the request rate bySet the request rate toShape Keep the shapeSteadyRamp upSpikeReads and writes Keep the read shareMostly reads (90%)Half and half (50%)Mostly writes (10%)Run what-ifChoose something to change: the traffic, its shape or the read share.'
+  
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:56:202)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ResultsDashboardDesigns00000000-0000-4000-8000-000000000002ResultsDesign nameSaved · revision 1SaveCheck graphRun testDownload PDFInclude decisions and assumptionsSaved revision 1, latest completed simulation. Run a simulation for this saved revision first.Report & PDFShareDownload JSONDeleteEditTrafficResultsLimitsImproveHistoryNotesUse Check graph to see problems and repair steps before running.Model resultspassCopy results as textPasses comfortablyThe recorded run meets its latency and error targets with utilization below the warning threshold.Ask about thisp50 latency20 msHalf of requests are fasterp95 latency40 msTarget 300 msp99 latency60 msOne in 100 is slowerErrors0%Budget 1%Served100 rpsOf 100 average rpsBottleneckNoneNo qualifying bottleneckMathematical estimates, not measured infrastructure performance. Revision 1 · reference-port-v1 · 12/17/2026, 6:00:00 AMTested inputs and fingerprint100 rps × 1.2 burst · target p95 300 ms · error budget 1% · 10 modeled minutes · steadyRecorded architecture and traffic{\n  "graph": {\n    "nodes": [],\n    "edges": []\n  },\n  "traffic": {\n    "rps": 100,\n    "readPct": 80,\n    "burst": 1.2,\n    "durationMin": 10,\n    "sloP95": 300,\n    "errorBudget": 0.01,\n    "shape": "steady"\n  }\n}Topology under loadRevision 1 snapshotThe recorded snapshot has no components.Test timelineNo timeline samples were returned for this run.Components under loadSorted by utilizationRecorded component metrics; choose a component to inspect itComponentPeak loadCapacityUtilizationMean timeRejectedHow requests travelNo request paths were returned for this run.Returned common paths only; this is not an exhaustive list of every possible route.Component inspectionSelect a component in the table to inspect it.Where an average request spends its timeModeled average: Unavailable ms per request. Components list their mean contributions; network travel and other modeled contributions can make up the remainder. These values are not a breakdown of p95.Model assumptionsQueueing approximations estimate latency and rejected load. They do not measure hardware, cold starts or real retry storms. The illustrated timeline samples independent loads rather than evolving a real system.Investigate this resultReview competing hypotheses, then approve bounded model experiments. Your saved design stays intact.Close investigationLive model calls are disabled. You can review saved evidence and build a manual plan; no AI response is substituted.Open the matching recorded result before reviewing this investigation.Saved investigationsReopen an investigationChoose saved investigationWhy latency? · draftQuestionWhy is modeled latency high?Save investigation draftReview a test planSave or reopen an investigation to inspect its server-authored candidate changes.Save or share this resultA printable report of this design and this result, whether it passed, was strained or failed, with a PDF download.Download PDFInclude decisions and assumptionsRecorded revision 1.Open report and download PDFSharePublish to the galleryCompare with an earlier versionWhere does it break?Calculated by the model, no AISee this design at two, five and ten times its request rate, with the same traffic shape and targets.Show 2×, 5× and 10× loadWhat if the traffic changed?Calculated by the model, no AIChoose a change and see the same design under it, next to the result you have.Request rateKeep the request rateMultiply the request rate bySet the request rate toShape Keep the shapeSteadyRamp upSpikeReads and writes Keep the read shareMostly reads (90%)Half and half (50%)Mostly writes (10%)Run what-ifChoose something to change: the traffic, its shape or the read share.',
+    expected: /Saved question: Why latency/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at web\tests\investigation-workspace.test.cjs:60:1
+✖ saved investigation can be reopened and cancelled from the actual workspace without execution (169.326ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Saved question: Why latency/. Input:
+  
+  'ResultsDashboardDesigns00000000-0000-4000-8000-000000000002ResultsDesign nameSaved · revision 1SaveCheck graphRun testDownload PDFInclude decisions and assumptionsSaved revision 1, latest completed simulation. Run a simulation for this saved revision first.Report & PDFShareDownload JSONDeleteEditTrafficResultsLimitsImproveHistoryNotesUse Check graph to see problems and repair steps before running.Model resultspassCopy results as textPasses comfortablyThe recorded run meets its latency and error targets with utilization below the warning threshold.Ask about thisp50 latency20 msHalf of requests are fasterp95 latency40 msTarget 300 msp99 latency60 msOne in 100 is slowerErrors0%Budget 1%Served100 rpsOf 100 average rpsBottleneckNoneNo qualifying bottleneckMathematical estimates, not measured infrastructure performance. Revision 1 · reference-port-v1 · 12/17/2026, 6:00:00 AMTested inputs and fingerprint100 rps × 1.2 burst · target p95 300 ms · error budget 1% · 10 modeled minutes · steadyRecorded architecture and traffic{\n' +
+    '  "graph": {\n' +
+    '    "nodes": [],\n' +
+    '    "edges": []\n' +
+    '  },\n' +
+    '  "traffic": {\n' +
+    '    "rps": 100,\n' +
+    '    "readPct": 80,\n' +
+    '    "burst": 1.2,\n' +
+    '    "durationMin": 10,\n' +
+    '    "sloP95": 300,\n' +
+    '    "errorBudget": 0.01,\n' +
+    '    "shape": "steady"\n' +
+    '  }\n' +
+    '}Topology under loadRevision 1 snapshotThe recorded snapshot has no components.Test timelineNo timeline samples were returned for this run.Components under loadSorted by utilizationRecorded component metrics; choose a component to inspect itComponentPeak loadCapacityUtilizationMean timeRejectedHow requests travelNo request paths were returned for this run.Returned common paths only; this is not an exhaustive list of every possible route.Component inspectionSelect a component in the table to inspect it.Where an average request spends its timeModeled average: Unavailable ms per request. Components list their mean contributions; network travel and other modeled contributions can make up the remainder. These values are not a breakdown of p95.Model assumptionsQueueing approximations estimate latency and rejected load. They do not measure hardware, cold starts or real retry storms. The illustrated timeline samples independent loads rather than evolving a real system.Investigate this resultReview competing hypotheses, then approve bounded model experiments. Your saved design stays intact.Close investigationLive model calls are disabled. You can review saved evidence and build a manual plan; no AI response is substituted.Open the matching recorded result before reviewing this investigation.Saved investigationsReopen an investigationChoose saved investigationWhy latency? · draftQuestionWhy is modeled latency high?Save investigation draftReview a test planSave or reopen an investigation to inspect its server-authored candidate changes.Save or share this resultA printable report of this design and this result, whether it passed, was strained or failed, with a PDF download.Download PDFInclude decisions and assumptionsRecorded revision 1.Open report and download PDFSharePublish to the galleryCompare with an earlier versionWhere does it break?Calculated by the model, no AISee this design at two, five and ten times its request rate, with the same traffic shape and targets.Show 2×, 5× and 10× loadWhat if the traffic changed?Calculated by the model, no AIChoose a change and see the same design under it, next to the result you have.Request rateKeep the request rateMultiply the request rate bySet the request rate toShape Keep the shapeSteadyRamp upSpikeReads and writes Keep the read shareMostly reads (90%)Half and half (50%)Mostly writes (10%)Run what-ifChoose something to change: the traffic, its shape or the read share.'
+  
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:60:376)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ResultsDashboardDesigns00000000-0000-4000-8000-000000000002ResultsDesign nameSaved · revision 1SaveCheck graphRun testDownload PDFInclude decisions and assumptionsSaved revision 1, latest completed simulation. Run a simulation for this saved revision first.Report & PDFShareDownload JSONDeleteEditTrafficResultsLimitsImproveHistoryNotesUse Check graph to see problems and repair steps before running.Model resultspassCopy results as textPasses comfortablyThe recorded run meets its latency and error targets with utilization below the warning threshold.Ask about thisp50 latency20 msHalf of requests are fasterp95 latency40 msTarget 300 msp99 latency60 msOne in 100 is slowerErrors0%Budget 1%Served100 rpsOf 100 average rpsBottleneckNoneNo qualifying bottleneckMathematical estimates, not measured infrastructure performance. Revision 1 · reference-port-v1 · 12/17/2026, 6:00:00 AMTested inputs and fingerprint100 rps × 1.2 burst · target p95 300 ms · error budget 1% · 10 modeled minutes · steadyRecorded architecture and traffic{\n  "graph": {\n    "nodes": [],\n    "edges": []\n  },\n  "traffic": {\n    "rps": 100,\n    "readPct": 80,\n    "burst": 1.2,\n    "durationMin": 10,\n    "sloP95": 300,\n    "errorBudget": 0.01,\n    "shape": "steady"\n  }\n}Topology under loadRevision 1 snapshotThe recorded snapshot has no components.Test timelineNo timeline samples were returned for this run.Components under loadSorted by utilizationRecorded component metrics; choose a component to inspect itComponentPeak loadCapacityUtilizationMean timeRejectedHow requests travelNo request paths were returned for this run.Returned common paths only; this is not an exhaustive list of every possible route.Component inspectionSelect a component in the table to inspect it.Where an average request spends its timeModeled average: Unavailable ms per request. Components list their mean contributions; network travel and other modeled contributions can make up the remainder. These values are not a breakdown of p95.Model assumptionsQueueing approximations estimate latency and rejected load. They do not measure hardware, cold starts or real retry storms. The illustrated timeline samples independent loads rather than evolving a real system.Investigate this resultReview competing hypotheses, then approve bounded model experiments. Your saved design stays intact.Close investigationLive model calls are disabled. You can review saved evidence and build a manual plan; no AI response is substituted.Open the matching recorded result before reviewing this investigation.Saved investigationsReopen an investigationChoose saved investigationWhy latency? · draftQuestionWhy is modeled latency high?Save investigation draftReview a test planSave or reopen an investigation to inspect its server-authored candidate changes.Save or share this resultA printable report of this design and this result, whether it passed, was strained or failed, with a PDF download.Download PDFInclude decisions and assumptionsRecorded revision 1.Open report and download PDFSharePublish to the galleryCompare with an earlier versionWhere does it break?Calculated by the model, no AISee this design at two, five and ten times its request rate, with the same traffic shape and targets.Show 2×, 5× and 10× loadWhat if the traffic changed?Calculated by the model, no AIChoose a change and see the same design under it, next to the result you have.Request rateKeep the request rateMultiply the request rate bySet the request rate toShape Keep the shapeSteadyRamp upSpikeReads and writes Keep the read shareMostly reads (90%)Half and half (50%)Mostly writes (10%)Run what-ifChoose something to change: the traffic, its shape or the read share.',
+    expected: /Saved question: Why latency/,
+    operator: 'match',
+    diff: 'simple'
+  }

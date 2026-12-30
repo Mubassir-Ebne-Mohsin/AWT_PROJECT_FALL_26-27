@@ -1,0 +1,137 @@
+{
+  "format": "stressforge-region-lab-m4-method-contract-draft-v1",
+  "date": "2026-12-04",
+  "status": "SOURCE_ONLY_DRAFT_NOT_A_MEASUREMENT_PROTOCOL",
+  "milestone": "S8-M4",
+  "authorization": {
+    "milestoneStart": "owner-proceed-20261204",
+    "physicalExecution": false,
+    "receiptActivation": false,
+    "fitting": false,
+    "productionActivation": false
+  },
+  "anchors": {
+    "protocol": {
+      "path": "calibration/region-lab/protocol.v4.proposed.json",
+      "sha256": "7b2a97f7cac4e3ec62cd6eb24cee2a4037825e99d0b4218c7235d333659f3694"
+    },
+    "representation": {
+      "path": "docs/audit/region-lab-calibration-2026-11-28/m3-evidence-review-20261204/representation-decision.json",
+      "sha256": "b5f9576cfdfc269ddfbf856084147f303179a2f790b6b238539ff9954f6d1eb4"
+    }
+  },
+  "inheritedRules": {
+    "throughputRelative": 0.1,
+    "p50Relative": 0.15,
+    "p50AbsoluteMs": 1,
+    "p95Relative": 0.2,
+    "p95AbsoluteMs": 2,
+    "errorAbsoluteRatio": 0.01,
+    "errorRelative": 0.2,
+    "saturationRelative": 0.15,
+    "phaseAbsoluteMs": 50,
+    "phaseRelative": 0.05,
+    "p50Samples": 1,
+    "p95Samples": 1000,
+    "p99Samples": 10000
+  },
+  "inheritedValidity": {
+    "minFreeMemoryMiB": 2048,
+    "minAvailableDuringRunMiB": 1536,
+    "minLogicalCpus": 4,
+    "maxSendLatenessP99Ms": 5,
+    "maxSendLatenessMs": 50,
+    "maxFixtureBeginRoundTripMs": 10,
+    "maxOutstandingRequests": 1000,
+    "intervalMemorySampleMs": 1000,
+    "unresolvedAllowed": 0,
+    "requireACPowerIfReadable": true,
+    "paging": "record as diagnostic, never exclude by page counter alone",
+    "retry": "retain every invalid attempt; no best-of retries and no automatic acceptance rerun. Failed start/resource invalidation yields inconclusive, not a model pass.",
+    "monitoring": "Missing/nonfinite memory samples, sample gaps>2000ms, non-AC readable battery, generator outstanding cap or response byte cap exhaustion invalidate the attempt. Retain all scheduled roots and raw errors. Missing disposable PostgreSQL blocks required pool family, never substitutes a sleep."
+  },
+  "resourceAccounting": {
+    "unit": "monotonic milliseconds in one comparable clock domain",
+    "interval": "half-open [start,end)",
+    "boundaries": [
+      "enqueuedMs",
+      "reservedMs",
+      "processingStartMs",
+      "processingEndMs",
+      "completionReceivedMs",
+      "slotReleasedMs"
+    ],
+    "queueWait": "reservedMs-enqueuedMs",
+    "occupied": "slotReleasedMs-reservedMs",
+    "processing": "processingEndMs-processingStartMs",
+    "overheadParts": [
+      "processingStartMs-reservedMs",
+      "completionReceivedMs-processingEndMs",
+      "slotReleasedMs-completionReceivedMs"
+    ],
+    "candidateRepresentation": "one complete empirical occupied-slot span; processing and overhead are diagnostic partitions, not additional sampled demands",
+    "empiricalEligibility": "fresh fitting evidence with complete unique resource/job/slot lineage; no diagnostic or held-out fitting; load/dependence representability still required",
+    "observationResidual": "clientTerminalMs-scheduledMs-(serverEndMs-serverBeginMs); occupied spans nested inside server interval are not subtracted or added again",
+    "residualEligibility": "only complete successfully observed fitting roots under a prospectively frozen rule; negative/nonfinite/missing/duplicate residuals invalidate, never floor/trim; failures retained",
+    "deadline": "one immutable client terminal outcome; admitted resource work may outlive it; slot release follows actual work, not timeout",
+    "downstream": "declare release-before-call or hold-through-call per physical resource; no universal assumption",
+    "clockTranslation": "worker-local processing endpoints require an independently established comparable clock mapping before cross-thread subtraction"
+  },
+  "postgres": {
+    "status": "UNSUPPORTED_STATIONARY_MAPPING_REFUSE_FITTING",
+    "activation": "blocked",
+    "diagnosticReuseAsFit": false,
+    "rejected": [
+      "single pooled IID demand",
+      "selected per-load mean",
+      "sleep-minus-control as pure server demand",
+      "IPC roundtrip as PostgreSQL service",
+      "unqualified interpolation or extrapolation"
+    ],
+    "alternativesNotSelected": [
+      "prospective load/state-conditioned dependence-preserving method",
+      "prospectively changed controlled fixture"
+    ],
+    "requiredBeforeChoice": [
+      "exact resource-local conditioning available at prediction time",
+      "connection-level chronological and joint dependence semantics",
+      "explicit supported load/domain bounds and unsupported-domain refusal",
+      "fresh fitting/untouched held-out partitions",
+      "bounded sample/support and representability decision rules",
+      "exact new method proposal review and owner approval before measurements"
+    ],
+    "ownership": "checkout wait separate; acquisition-to-releaseBegin lower bound and acquisition-to-releaseEnd upper bound, not one invented exact release-ready instant"
+  },
+  "stochastic": {
+    "baseline": "independent physical/model cache, routing and service streams; all-case gates retained",
+    "pairedChoices": "not authorized; requires a separate prospective protocol if proposed",
+    "cache": "hit bypasses backend; miss uses backend; never match observed success/hit cohorts or route held-out outcomes into predictions"
+  },
+  "coverage": {
+    "p50Samples": 1,
+    "p95Samples": 1000,
+    "p99Samples": 10000,
+    "insufficient": "inconclusive, retain all errors and successes; no all-request percentile substitution or favorable extra repetitions",
+    "planning": "freeze bounded load/duration/sample-budget design before fresh observations; unchanged minimum-success requirements"
+  },
+  "saturation": {
+    "baselineRelativeLoads": [
+      0.7,
+      0.8,
+      0.9,
+      1,
+      1.1,
+      1.2
+    ],
+    "comparison": "M=[mL,mU],P=[pL,pU]. dmax=max(abs(pL/mU-1),abs(pU/mL-1)); dmin=max(0,pL/mU-1,1-pU/mL). Pass dmax<=0.15; fail dmin>0.15; otherwise inconclusive. These are finite-run operational bounds, not confidence intervals.",
+    "futureGrid": "any narrower grid must be fully bounded, derived only by a prospectively approved fitting-only rule and frozen before held-out exposure; none selected here",
+    "failures": "missing bracket, invalid rung, insufficient resolution or nonmonotonic results remain inconclusive; no adaptive extension"
+  },
+  "blockers": [
+    "PostgreSQL alternative method not selected or approved",
+    "new fitting residual instrumentation and private engine mapping not implemented",
+    "fresh identities, durations, bounded saturation design and exact protocol not frozen",
+    "no fresh acceptance evidence"
+  ],
+  "nextWork": "additive isolated occupancy-accounting implementation and synthetic deliberate-fault checks; do not change public reference profiles or frozen v4 engine/source pins"
+}

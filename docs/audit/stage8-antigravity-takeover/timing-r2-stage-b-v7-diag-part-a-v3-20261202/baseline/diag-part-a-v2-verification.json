@@ -1,0 +1,170 @@
+{
+  "kind": "timing-r2-stage-b-v7-diag-part-a-v2-source-verification",
+  "generatedAt": "2026-12-02T16:05:34.335Z",
+  "scope": "Additive source-only Part A telemetry observer, one-shot Phase-1 diagnostic CLI, 7-test synthetic/equivalence/adversarial suite, 13 assertion mutations (8 runtime + 5 packet), and finalized non-executable v2 packet per docs/CODEX-R2-V7-DIAG-PART-A-CONTRACT-REVIEW-2026-12-02.md. Zero native execution, zero rebuild, zero receipt activation, zero 50ms Part B drain.",
+  "nativeCodeExecuted": false,
+  "rebuildExecuted": false,
+  "partBDrainIncluded": false,
+  "receiptActivated": false,
+  "stage8Complete": false,
+  "latestFullReportedSimulatorAccuracy": "29 passed, 9 failed, 4 inconclusive of 42",
+  "existingLiveReceiptSuitesNote": "Existing 58/60 live-tree R2 test state (2 assertions expecting deferred on-disk approval.timing-feasibility-r2.json while activated receipt eecf342e... is preserved untouched) remains visible and unaltered.",
+  "initialFailuresAndFixesRecorded": [
+    {
+      "stage": "first_run_of_timing-r2-diag-part-a.test.mjs",
+      "failure": "classifyPartADiagnosticSessionR2 checked st.sampleOutcome.cleanupComplete instead of st.cleanupOutcome.cleanupComplete, causing 5/6 initial tests to classify clean/valid-cleanup samples as SAMPLE_CLEANUP_INCOMPLETE.",
+      "fix": "Updated classifyPartADiagnosticSessionR2 in calibration/region-lab/lib/timing-r2-diag-part-a-observer.mjs to read st.cleanupOutcome?.cleanupComplete; added DA-7 timeout equivalence test; all 7/7 tests passed cleanly."
+    }
+  ],
+  "scriptFile": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-diag-part-a-v2-20261202/run-diag-part-a-v2-checks.mjs",
+  "scriptSha256": "fa3b6d778e60b223ab8dbf772014d85bc45fc6c3d61dd6ed6dd3e629a3fccb71",
+  "mutantLoaderFile": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-diag-part-a-v2-20261202/mutant-loader.mjs",
+  "mutantLoaderSha256": "a1a3c471d81a99a2cb67bb84264270aa322845475d1deb729ea4d5f3c749aad9",
+  "syntaxChecks": [
+    {
+      "file": "calibration/region-lab/lib/timing-r2-diag-part-a-observer.mjs",
+      "sha256": "4b2fd0c0f9db7aa5460e788b8b27dc7b5723b1c9f8343698a46bb982a1bab008",
+      "ok": true
+    },
+    {
+      "file": "calibration/region-lab/timing-feasibility-r2-stage-b-v7-diag-part-a.mjs",
+      "sha256": "072d7f8ac27ce844256f5e85b6ad32b26f0a289d893ce63e85c1eb90842108e0",
+      "ok": true
+    },
+    {
+      "file": "calibration/region-lab/test/timing-r2-diag-part-a.test.mjs",
+      "sha256": "9aaf132b116d314e86281fe2a8d4e3d777eb9bd63633a6cbd3291efb2d318bde",
+      "ok": true
+    }
+  ],
+  "partATestSuite": {
+    "exitCode": 0,
+    "passed": 7,
+    "failed": 0,
+    "ok": true
+  },
+  "runtimeMutations": {
+    "total": 8,
+    "caught": 8,
+    "allCaughtViaAssertionError": true,
+    "results": [
+      {
+        "id": "DPM1_MEASURE_RECONSTRUCTED_JSON_BYTES",
+        "caught": true,
+        "exitStatus": 1,
+        "timedOut": false,
+        "caughtViaAssertionError": true
+      },
+      {
+        "id": "DPM2_CAPTURE_AFTER_NORMALIZATION",
+        "caught": true,
+        "exitStatus": 1,
+        "timedOut": false,
+        "caughtViaAssertionError": true
+      },
+      {
+        "id": "DPM3_COERCE_MISSING_WIN32_ERROR_TO_ZERO",
+        "caught": true,
+        "exitStatus": 1,
+        "timedOut": false,
+        "caughtViaAssertionError": true
+      },
+      {
+        "id": "DPM4_H1_PRECEDES_IDENTITY_CHECK",
+        "caught": true,
+        "exitStatus": 1,
+        "timedOut": false,
+        "caughtViaAssertionError": true
+      },
+      {
+        "id": "DPM5_30_CLEAN_SAMPLES_CLAIMS_VANISHED",
+        "caught": true,
+        "exitStatus": 1,
+        "timedOut": false,
+        "caughtViaAssertionError": true
+      },
+      {
+        "id": "DPM6_SILENT_TRUNCATE_ON_BYTE_CAP",
+        "caught": true,
+        "exitStatus": 1,
+        "timedOut": false,
+        "caughtViaAssertionError": true
+      },
+      {
+        "id": "DPM7_SKIP_ONE_SHOT_MARKER_CHECK",
+        "caught": true,
+        "exitStatus": 1,
+        "timedOut": false,
+        "caughtViaAssertionError": true
+      },
+      {
+        "id": "DPM8_ALLOW_PART_B_DRAIN_PACKET",
+        "caught": true,
+        "exitStatus": 1,
+        "timedOut": false,
+        "caughtViaAssertionError": true
+      }
+    ]
+  },
+  "packetIntegrityChecks": {
+    "packetFile": "calibration/region-lab/timing-feasibility-r2-stage-b-v7-diag-part-a-v2.proposed.json",
+    "packetSha256": "3b48bf0ea8b73165599346354637a11dd2d44d1e2083254fc626a0f38b3b9563",
+    "positiveControlVerified": true,
+    "totalMutations": 5,
+    "caughtMutations": 5,
+    "results": [
+      {
+        "id": "PM1_ENABLE_PART_B_DRAIN",
+        "caught": true,
+        "error": "TIMING_R2_DIAG_PART_A_PART_B_DRAIN_FORBIDDEN"
+      },
+      {
+        "id": "PM2_TAMPER_OBSERVER_SOURCE_PIN",
+        "caught": true,
+        "error": "TIMING_R2_DIAG_PART_A_SOURCE_HASH_MISMATCH:calibration/region-lab/lib/timing-r2-diag-part-a-observer.mjs"
+      },
+      {
+        "id": "PM3_TAMPER_FROZEN_BROKER_V4_PIN",
+        "caught": true,
+        "error": "TIMING_R2_DIAG_PART_A_BROKER_RECEIPT_MISMATCH"
+      },
+      {
+        "id": "PM4_TAMPER_CLOSURE_INVENTORY_SHA",
+        "caught": true,
+        "error": "TIMING_R2_DIAG_PART_A_CLOSURE_INVENTORY_PACKET_MISMATCH"
+      },
+      {
+        "id": "PM5_TAMPER_V7_ACTIVATED_RECEIPT_PIN",
+        "caught": true,
+        "error": "TIMING_R2_DIAG_PART_A_PRESERVED_HASH_MISMATCH:v7ActivatedReceipt"
+      }
+    ]
+  },
+  "liveDeferredCliCheck": {
+    "exitCode": 2,
+    "stdout": {
+      "allowed": false,
+      "exitCode": 2,
+      "error": "TIMING_R2_DIAG_PART_A_RECEIPT_MISSING",
+      "r2LedgerExists": false
+    },
+    "stderrEmpty": true
+  },
+  "preservationAudit": {
+    "v7SourcePinsMatched": "33/33",
+    "v2FullClosurePinsMatched": "36/36",
+    "v2ClosureInventorySha256": "c43cde27cddb962188f9370a9234bb891543535d0bcbabd1deda69c5e592fd4b",
+    "v2LocalImportClosureCount": 31,
+    "v2MissingLocalImports": 0,
+    "v1ContractPacketAndGuideAndAuditIntact": true,
+    "reusedFrozenV7BinariesIntact": "2/2",
+    "savedV7RunAndLauncherFilesIntact": "13/13",
+    "v7ActivatedReceiptIntact": true,
+    "distinctDiagnosticReceiptAbsent": true,
+    "exclusiveDiagnosticRunDirAbsent": true,
+    "r2ConsumptionLedgerAbsent": true,
+    "consumedScreen1ManifestIntact": "13/13",
+    "frozenV4PinsIntact": "44/44"
+  },
+  "overallVerificationPassed": true
+}

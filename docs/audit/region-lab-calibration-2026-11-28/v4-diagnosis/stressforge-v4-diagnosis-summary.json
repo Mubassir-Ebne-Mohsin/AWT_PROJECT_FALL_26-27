@@ -1,0 +1,3530 @@
+[
+  {
+    "name": "cache-heldout-2-seed1103",
+    "measured": {
+      "offered": 16751,
+      "successful": 13439,
+      "failed": 3312,
+      "unresolved": 0,
+      "attempts": 16751,
+      "arrivalCohortRps": 447.96666666666664,
+      "completionWindowRps": 447.96666666666664,
+      "measuredCohortCompletionWindowRps": 447.96666666666664,
+      "allServiceCompletionWindowRps": 447.96666666666664,
+      "p50Ms": 0.2216014377772808,
+      "p95Ms": 0.33218033046796336,
+      "p99Ms": 0.6709693847151357,
+      "latencySampleCount": 13439,
+      "errorRatio": 0.1977195391319921,
+      "timeoutCount": 2967,
+      "notSentCount": 0,
+      "rejectedCount": 345,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0.2622552191169234,
+      "maxLatenessMs": 2.809924303954176,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 22220
+      }
+    },
+    "byNode": {
+      "controller": {
+        "processing": {
+          "count": 16751,
+          "mean": 0.010558545758474149,
+          "p50": 0.011300000001938315,
+          "p95": 0.016200000001845183,
+          "p99": 0.027400000000852742
+        },
+        "queue": {
+          "count": 16751,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 13439
+      },
+      "app": {
+        "processing": {
+          "count": 16751,
+          "mean": 0.0002935645633053921,
+          "p50": 0.00029999999969732016,
+          "p95": 0.0004000000044470653,
+          "p99": 0.0007000000005064066
+        },
+        "queue": {
+          "count": 16751,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 13439
+      },
+      "cache": {
+        "processing": {
+          "count": 16751,
+          "mean": 0.0007175034326372421,
+          "p50": 0.0006999999986874172,
+          "p95": 0.00120000000060827,
+          "p99": 0.0015000000021245796
+        },
+        "queue": {
+          "count": 16751,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 13439
+      },
+      "http-boundary": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 13439
+      },
+      "http": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 13439
+      },
+      "backend": {
+        "processing": {
+          "count": 2967,
+          "mean": 10.004524907313748,
+          "p50": 10.000200000002224,
+          "p95": 10.000400000004447,
+          "p99": 10.0562000000009
+        },
+        "queue": {
+          "count": 2967,
+          "mean": 1261.1690976407117,
+          "p50": 1269.6045999999988,
+          "p95": 1297.0367000000006,
+          "p99": 1299.170299999998
+        },
+        "successfulRoots": 0
+      },
+      "ipc": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 0
+      },
+      "db": {
+        "processing": {
+          "count": 2967,
+          "mean": 0.0003325918436120482,
+          "p50": 0.00029999999969732016,
+          "p95": 0.0007000000005064066,
+          "p99": 0.0009000000009109499
+        },
+        "queue": {
+          "count": 2967,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 0
+      }
+    },
+    "cache": {
+      "hit": {
+        "serverResponses": 13439,
+        "clientSuccesses": 13439
+      }
+    },
+    "counters": {
+      "received": 22220,
+      "accepted": 21873,
+      "rejected": 347,
+      "succeeded": 21873,
+      "failed": 0,
+      "invalidRootIds": 0,
+      "duplicateRootIds": 0,
+      "cacheHits": 17809,
+      "cacheMisses": 4411,
+      "quotaRejected": 0,
+      "enqueued": 0,
+      "acknowledged": 0,
+      "jobFailed": 0,
+      "abandoned": 0,
+      "httpCompleted": 22220,
+      "recordingOverflow": 0
+    },
+    "predicted": {
+      "offered": 16751,
+      "successful": 14229,
+      "failed": 2522,
+      "unresolved": 0,
+      "attempts": 16751,
+      "arrivalCohortRps": 474.3,
+      "completionWindowRps": 474.3,
+      "measuredCohortCompletionWindowRps": 474.3,
+      "allServiceCompletionWindowRps": null,
+      "p50Ms": 0.3399763510296907,
+      "p95Ms": 613.7257992557952,
+      "p99Ms": 801.8829966885423,
+      "latencySampleCount": 14229,
+      "errorRatio": 0.1505581756313056,
+      "timeoutCount": 2305,
+      "notSentCount": 0,
+      "rejectedCount": 217,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0,
+      "maxLatenessMs": 0,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 16751
+      }
+    },
+    "predictedNodes": [
+      {
+        "id": "app",
+        "offered": 16751,
+        "completed": 16534,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.10856100229104203,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "backend",
+        "offered": 3262,
+        "completed": 3045,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 1,
+        "queue": null,
+        "late": 2305
+      },
+      {
+        "id": "cache",
+        "offered": 16751,
+        "completed": 16534,
+        "cacheHits": 13489,
+        "cacheMisses": 3262,
+        "utilization": 0.10856073116800077,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "controller",
+        "offered": 16751,
+        "completed": 16534,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.10857113565693165,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "db",
+        "offered": 3045,
+        "completed": 3045,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 6.992187502646629e-7,
+        "queue": null,
+        "late": 2305
+      },
+      {
+        "id": "users",
+        "offered": 0,
+        "completed": 0,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": null,
+        "queue": null,
+        "late": 0
+      }
+    ],
+    "predictedSuccessLatencyBands": {
+      "under1": 13361,
+      "over100": 740
+    }
+  },
+  {
+    "name": "cache-heldout-2-seed2207",
+    "measured": {
+      "offered": 16488,
+      "successful": 13237,
+      "failed": 3251,
+      "unresolved": 0,
+      "attempts": 16488,
+      "arrivalCohortRps": 441.23333333333335,
+      "completionWindowRps": 441.23333333333335,
+      "measuredCohortCompletionWindowRps": 441.23333333333335,
+      "allServiceCompletionWindowRps": 441.23333333333335,
+      "p50Ms": 0.22480833877489204,
+      "p95Ms": 0.3248395461087057,
+      "p99Ms": 0.7376721201071632,
+      "latencySampleCount": 13237,
+      "errorRatio": 0.19717370208636584,
+      "timeoutCount": 2955,
+      "notSentCount": 0,
+      "rejectedCount": 296,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0.30527657079073833,
+      "maxLatenessMs": 5.58179973841834,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 22095
+      }
+    },
+    "byNode": {
+      "controller": {
+        "processing": {
+          "count": 16488,
+          "mean": 0.01094796821932665,
+          "p50": 0.011800000000221189,
+          "p95": 0.015600000002450543,
+          "p99": 0.02410000000236323
+        },
+        "queue": {
+          "count": 16488,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 13237
+      },
+      "app": {
+        "processing": {
+          "count": 16488,
+          "mean": 0.000280185589515084,
+          "p50": 0.00029999999969732016,
+          "p95": 0.0004000000008090865,
+          "p99": 0.0006999999968684278
+        },
+        "queue": {
+          "count": 16488,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 13237
+      },
+      "cache": {
+        "processing": {
+          "count": 16488,
+          "mean": 0.0007002183405899802,
+          "p50": 0.0006999999968684278,
+          "p95": 0.0011999999987892807,
+          "p99": 0.0014999999984866008
+        },
+        "queue": {
+          "count": 16488,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 13237
+      },
+      "http-boundary": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 13237
+      },
+      "http": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 13237
+      },
+      "backend": {
+        "processing": {
+          "count": 2955,
+          "mean": 10.003289712351917,
+          "p50": 10.000200000002224,
+          "p95": 10.000400000000809,
+          "p99": 10.044799999999668
+        },
+        "queue": {
+          "count": 2955,
+          "mean": 1257.295369847716,
+          "p50": 1269.1575000000012,
+          "p95": 1297.0400000000009,
+          "p99": 1299.917800000001
+        },
+        "successfulRoots": 0
+      },
+      "ipc": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 0
+      },
+      "db": {
+        "processing": {
+          "count": 2955,
+          "mean": 0.0003210152284355329,
+          "p50": 0.00029999999969732016,
+          "p95": 0.0006000000012136297,
+          "p99": 0.0008999999990919605
+        },
+        "queue": {
+          "count": 2955,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 0
+      }
+    },
+    "cache": {
+      "hit": {
+        "serverResponses": 13237,
+        "clientSuccesses": 13237
+      }
+    },
+    "counters": {
+      "received": 22095,
+      "accepted": 21776,
+      "rejected": 319,
+      "succeeded": 21776,
+      "failed": 0,
+      "invalidRootIds": 0,
+      "duplicateRootIds": 0,
+      "cacheHits": 17713,
+      "cacheMisses": 4382,
+      "quotaRejected": 0,
+      "enqueued": 0,
+      "acknowledged": 0,
+      "jobFailed": 0,
+      "abandoned": 0,
+      "httpCompleted": 22095,
+      "recordingOverflow": 0
+    },
+    "predicted": {
+      "offered": 16488,
+      "successful": 13223,
+      "failed": 3265,
+      "unresolved": 0,
+      "attempts": 16488,
+      "arrivalCohortRps": 440.76666666666665,
+      "completionWindowRps": 440.76666666666665,
+      "measuredCohortCompletionWindowRps": 440.76666666666665,
+      "allServiceCompletionWindowRps": null,
+      "p50Ms": 0.3315972170967143,
+      "p95Ms": 0.5677610544771596,
+      "p99Ms": 0.8134073400651687,
+      "latencySampleCount": 13223,
+      "errorRatio": 0.1980228044638525,
+      "timeoutCount": 3002,
+      "notSentCount": 0,
+      "rejectedCount": 263,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0,
+      "maxLatenessMs": 0,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 16488
+      }
+    },
+    "predictedNodes": [
+      {
+        "id": "app",
+        "offered": 16488,
+        "completed": 16225,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.12020231041957945,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "backend",
+        "offered": 3265,
+        "completed": 3002,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 1,
+        "queue": null,
+        "late": 3002
+      },
+      {
+        "id": "cache",
+        "offered": 16488,
+        "completed": 16225,
+        "cacheHits": 13223,
+        "cacheMisses": 3265,
+        "utilization": 0.12020203491502984,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "controller",
+        "offered": 16488,
+        "completed": 16225,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.12021229137336002,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "db",
+        "offered": 3002,
+        "completed": 3002,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 7.219791669721568e-7,
+        "queue": null,
+        "late": 3002
+      },
+      {
+        "id": "users",
+        "offered": 0,
+        "completed": 0,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": null,
+        "queue": null,
+        "late": 0
+      }
+    ],
+    "predictedSuccessLatencyBands": {
+      "under1": 13108,
+      "over100": 0
+    }
+  },
+  {
+    "name": "cache-heldout-2-seed3301",
+    "measured": {
+      "offered": 16418,
+      "successful": 13185,
+      "failed": 3233,
+      "unresolved": 0,
+      "attempts": 16418,
+      "arrivalCohortRps": 439.5,
+      "completionWindowRps": 439.5,
+      "measuredCohortCompletionWindowRps": 439.5,
+      "allServiceCompletionWindowRps": 439.5,
+      "p50Ms": 0.22670927150102216,
+      "p95Ms": 0.32528467204610934,
+      "p99Ms": 0.7561692754334217,
+      "latencySampleCount": 13185,
+      "errorRatio": 0.1969180168108174,
+      "timeoutCount": 2955,
+      "notSentCount": 0,
+      "rejectedCount": 278,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0.26696215203992324,
+      "maxLatenessMs": 3.1513410447441856,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 22018
+      }
+    },
+    "byNode": {
+      "controller": {
+        "processing": {
+          "count": 16418,
+          "mean": 0.01129819100987935,
+          "p50": 0.011800000000221189,
+          "p95": 0.01599999999962165,
+          "p99": 0.024900000000343425
+        },
+        "queue": {
+          "count": 16418,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 13185
+      },
+      "app": {
+        "processing": {
+          "count": 16418,
+          "mean": 0.00028328663663606277,
+          "p50": 0.00029999999969732016,
+          "p95": 0.0004000000008090865,
+          "p99": 0.0006000000030326191
+        },
+        "queue": {
+          "count": 16418,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 13185
+      },
+      "cache": {
+        "processing": {
+          "count": 16418,
+          "mean": 0.0008185284443750941,
+          "p50": 0.0007000000005064066,
+          "p95": 0.00120000000060827,
+          "p99": 0.0015000000003055902
+        },
+        "queue": {
+          "count": 16418,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 13185
+      },
+      "http-boundary": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 13185
+      },
+      "http": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 13185
+      },
+      "backend": {
+        "processing": {
+          "count": 2955,
+          "mean": 10.0046549576988,
+          "p50": 10.000200000002224,
+          "p95": 10.000400000000809,
+          "p99": 10.082099999999627
+        },
+        "queue": {
+          "count": 2955,
+          "mean": 1252.257629949241,
+          "p50": 1267.2435999999943,
+          "p95": 1296.364300000001,
+          "p99": 1298.9323000000004
+        },
+        "successfulRoots": 0
+      },
+      "ipc": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 0
+      },
+      "db": {
+        "processing": {
+          "count": 2955,
+          "mean": 0.00031932318098337845,
+          "p50": 0.00029999999969732016,
+          "p95": 0.0005999999993946403,
+          "p99": 0.0007999999997991836
+        },
+        "queue": {
+          "count": 2955,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 0
+      }
+    },
+    "cache": {
+      "hit": {
+        "serverResponses": 13185,
+        "clientSuccesses": 13185
+      }
+    },
+    "counters": {
+      "received": 22018,
+      "accepted": 21715,
+      "rejected": 303,
+      "succeeded": 21715,
+      "failed": 0,
+      "invalidRootIds": 0,
+      "duplicateRootIds": 0,
+      "cacheHits": 17656,
+      "cacheMisses": 4362,
+      "quotaRejected": 0,
+      "enqueued": 0,
+      "acknowledged": 0,
+      "jobFailed": 0,
+      "abandoned": 0,
+      "httpCompleted": 22018,
+      "recordingOverflow": 0
+    },
+    "predicted": {
+      "offered": 16418,
+      "successful": 13558,
+      "failed": 2860,
+      "unresolved": 0,
+      "attempts": 16418,
+      "arrivalCohortRps": 451.93333333333334,
+      "completionWindowRps": 451.93333333333334,
+      "measuredCohortCompletionWindowRps": 451.93333333333334,
+      "allServiceCompletionWindowRps": null,
+      "p50Ms": 0.33408016720204614,
+      "p95Ms": 0.6448505061616743,
+      "p99Ms": 913.2050163324529,
+      "latencySampleCount": 13558,
+      "errorRatio": 0.1741990498233646,
+      "timeoutCount": 2626,
+      "notSentCount": 0,
+      "rejectedCount": 234,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0,
+      "maxLatenessMs": 0,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 16418
+      }
+    },
+    "predictedNodes": [
+      {
+        "id": "app",
+        "offered": 16418,
+        "completed": 16184,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.11550960146003923,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "backend",
+        "offered": 3228,
+        "completed": 2994,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 1,
+        "queue": null,
+        "late": 2625
+      },
+      {
+        "id": "cache",
+        "offered": 16418,
+        "completed": 16184,
+        "cacheHits": 13190,
+        "cacheMisses": 3228,
+        "utilization": 0.11550933866382126,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "controller",
+        "offered": 16418,
+        "completed": 16184,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.11551956407397487,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "db",
+        "offered": 2994,
+        "completed": 2994,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 7.42864583512907e-7,
+        "queue": null,
+        "late": 2625
+      },
+      {
+        "id": "users",
+        "offered": 0,
+        "completed": 0,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": null,
+        "queue": null,
+        "late": 0
+      }
+    ],
+    "predictedSuccessLatencyBands": {
+      "under1": 13081,
+      "over100": 368
+    }
+  },
+  {
+    "name": "pool-heldout-1-seed1103",
+    "measured": {
+      "offered": 2385,
+      "successful": 2385,
+      "failed": 0,
+      "unresolved": 0,
+      "attempts": 2385,
+      "arrivalCohortRps": 79.5,
+      "completionWindowRps": 79.36666666666666,
+      "measuredCohortCompletionWindowRps": 79.36666666666666,
+      "allServiceCompletionWindowRps": 79.43333333333334,
+      "p50Ms": 22.384504878407824,
+      "p95Ms": 40.53286185651086,
+      "p99Ms": null,
+      "latencySampleCount": 2385,
+      "errorRatio": 0,
+      "timeoutCount": 0,
+      "notSentCount": 0,
+      "rejectedCount": 0,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0.37401339346251916,
+      "maxLatenessMs": 1.0131193522611284,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 3212
+      }
+    },
+    "byNode": {
+      "controller": {
+        "processing": {
+          "count": 2385,
+          "mean": 0.0007111111111842916,
+          "p50": 0.0006999999968684278,
+          "p95": 0.0011999999987892807,
+          "p99": 0.0014999999984866008
+        },
+        "queue": {
+          "count": 2385,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 2385
+      },
+      "app": {
+        "processing": {
+          "count": 2385,
+          "mean": 0.0005245283019219611,
+          "p50": 0.000499999998282874,
+          "p95": 0.0008999999990919605,
+          "p99": 0.0011999999987892807
+        },
+        "queue": {
+          "count": 2385,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 2385
+      },
+      "db": {
+        "processing": {
+          "count": 2385,
+          "mean": 16.904365828092253,
+          "p50": 15.982899999995425,
+          "p95": 24.861500000006345,
+          "p99": 25.93960000000152
+        },
+        "queue": {
+          "count": 2385,
+          "mean": 6.528591572327072,
+          "p50": 0.9361000000026252,
+          "p95": 24.116199999996752,
+          "p99": 43.7554999999993
+        },
+        "successfulRoots": 2385
+      },
+      "ipc": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 2385
+      },
+      "http-boundary": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 2385
+      },
+      "http": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 2385
+      }
+    },
+    "cache": {},
+    "counters": {
+      "received": 3212,
+      "accepted": 3212,
+      "rejected": 0,
+      "succeeded": 3212,
+      "failed": 0,
+      "invalidRootIds": 0,
+      "duplicateRootIds": 0,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "quotaRejected": 0,
+      "enqueued": 0,
+      "acknowledged": 0,
+      "jobFailed": 0,
+      "abandoned": 0,
+      "httpCompleted": 3212,
+      "recordingOverflow": 0
+    },
+    "predicted": {
+      "offered": 2385,
+      "successful": 2385,
+      "failed": 0,
+      "unresolved": 0,
+      "attempts": 2385,
+      "arrivalCohortRps": 79.5,
+      "completionWindowRps": 79.36666666666666,
+      "measuredCohortCompletionWindowRps": 79.36666666666666,
+      "allServiceCompletionWindowRps": null,
+      "p50Ms": 23.758121032657073,
+      "p95Ms": 51.054985148159176,
+      "p99Ms": null,
+      "latencySampleCount": 2385,
+      "errorRatio": 0,
+      "timeoutCount": 0,
+      "notSentCount": 0,
+      "rejectedCount": 0,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0,
+      "maxLatenessMs": 0,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 2385
+      }
+    },
+    "predictedNodes": [
+      {
+        "id": "app",
+        "offered": 2385,
+        "completed": 2385,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.0020505810617766095,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "controller",
+        "offered": 2385,
+        "completed": 2385,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.0020506058306568164,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "db",
+        "offered": 2385,
+        "completed": 2385,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.7068516972058784,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "users",
+        "offered": 0,
+        "completed": 0,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": null,
+        "queue": null,
+        "late": 0
+      }
+    ],
+    "predictedSuccessLatencyBands": {
+      "under1": 0,
+      "over100": 7
+    }
+  },
+  {
+    "name": "pool-heldout-1-seed2207",
+    "measured": {
+      "offered": 2442,
+      "successful": 2442,
+      "failed": 0,
+      "unresolved": 0,
+      "attempts": 2442,
+      "arrivalCohortRps": 81.4,
+      "completionWindowRps": 81.23333333333333,
+      "measuredCohortCompletionWindowRps": 81.23333333333333,
+      "allServiceCompletionWindowRps": 81.3,
+      "p50Ms": 23.178999224874133,
+      "p95Ms": 44.4797774914332,
+      "p99Ms": null,
+      "latencySampleCount": 2442,
+      "errorRatio": 0,
+      "timeoutCount": 0,
+      "notSentCount": 0,
+      "rejectedCount": 0,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0.44215991006058175,
+      "maxLatenessMs": 16.808257590124413,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 3256
+      }
+    },
+    "byNode": {
+      "controller": {
+        "processing": {
+          "count": 2442,
+          "mean": 0.0007407043407604937,
+          "p50": 0.0007000000005064066,
+          "p95": 0.0011000000013154931,
+          "p99": 0.0015000000021245796
+        },
+        "queue": {
+          "count": 2442,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 2442
+      },
+      "app": {
+        "processing": {
+          "count": 2442,
+          "mean": 0.0005854627355248034,
+          "p50": 0.0005000000019208528,
+          "p95": 0.0010000000002037268,
+          "p99": 0.0014000000010128133
+        },
+        "queue": {
+          "count": 2442,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 2442
+      },
+      "db": {
+        "processing": {
+          "count": 2442,
+          "mean": 16.787793939393946,
+          "p50": 15.942999999999302,
+          "p95": 24.690899999994144,
+          "p99": 25.897099999998318
+        },
+        "queue": {
+          "count": 2442,
+          "mean": 7.4900867321867395,
+          "p50": 2.2135999999991327,
+          "p95": 27.743099999999686,
+          "p99": 47.055099999997765
+        },
+        "successfulRoots": 2442
+      },
+      "ipc": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 2442
+      },
+      "http-boundary": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 2442
+      },
+      "http": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 2442
+      }
+    },
+    "cache": {},
+    "counters": {
+      "received": 3256,
+      "accepted": 3256,
+      "rejected": 0,
+      "succeeded": 3256,
+      "failed": 0,
+      "invalidRootIds": 0,
+      "duplicateRootIds": 0,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "quotaRejected": 0,
+      "enqueued": 0,
+      "acknowledged": 0,
+      "jobFailed": 0,
+      "abandoned": 0,
+      "httpCompleted": 3256,
+      "recordingOverflow": 0
+    },
+    "predicted": {
+      "offered": 2442,
+      "successful": 2442,
+      "failed": 0,
+      "unresolved": 0,
+      "attempts": 2442,
+      "arrivalCohortRps": 81.4,
+      "completionWindowRps": 81.23333333333333,
+      "measuredCohortCompletionWindowRps": 81.23333333333333,
+      "allServiceCompletionWindowRps": null,
+      "p50Ms": 25.393362913979217,
+      "p95Ms": 61.97152285773336,
+      "p99Ms": null,
+      "latencySampleCount": 2442,
+      "errorRatio": 0,
+      "timeoutCount": 0,
+      "notSentCount": 0,
+      "rejectedCount": 0,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0,
+      "maxLatenessMs": 0,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 2442
+      }
+    },
+    "predictedNodes": [
+      {
+        "id": "app",
+        "offered": 2442,
+        "completed": 2442,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.002337500017999462,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "controller",
+        "offered": 2442,
+        "completed": 2442,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.002337525822035908,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "db",
+        "offered": 2442,
+        "completed": 2442,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.7293365412827257,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "users",
+        "offered": 0,
+        "completed": 0,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": null,
+        "queue": null,
+        "late": 0
+      }
+    ],
+    "predictedSuccessLatencyBands": {
+      "under1": 0,
+      "over100": 2
+    }
+  },
+  {
+    "name": "pool-heldout-1-seed3301",
+    "measured": {
+      "offered": 2452,
+      "successful": 2452,
+      "failed": 0,
+      "unresolved": 0,
+      "attempts": 2452,
+      "arrivalCohortRps": 81.73333333333333,
+      "completionWindowRps": 81.66666666666667,
+      "measuredCohortCompletionWindowRps": 81.66666666666667,
+      "allServiceCompletionWindowRps": 81.73333333333333,
+      "p50Ms": 23.36609031136686,
+      "p95Ms": 44.05175758439873,
+      "p99Ms": null,
+      "latencySampleCount": 2452,
+      "errorRatio": 0,
+      "timeoutCount": 0,
+      "notSentCount": 0,
+      "rejectedCount": 0,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0.5217409793713159,
+      "maxLatenessMs": 1.3146069526574138,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 3272
+      }
+    },
+    "byNode": {
+      "controller": {
+        "processing": {
+          "count": 2452,
+          "mean": 0.0006857667210309359,
+          "p50": 0.0006000000030326191,
+          "p95": 0.0011000000013154931,
+          "p99": 0.0014999999984866008
+        },
+        "queue": {
+          "count": 2452,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 2452
+      },
+      "app": {
+        "processing": {
+          "count": 2452,
+          "mean": 0.0005729200652603753,
+          "p50": 0.0005000000019208528,
+          "p95": 0.0009000000009109499,
+          "p99": 0.0011999999987892807
+        },
+        "queue": {
+          "count": 2452,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 2452
+      },
+      "db": {
+        "processing": {
+          "count": 2452,
+          "mean": 16.830041394779794,
+          "p50": 15.95929999999862,
+          "p95": 24.653000000002066,
+          "p99": 25.943899999998393
+        },
+        "queue": {
+          "count": 2452,
+          "mean": 7.5566406606852246,
+          "p50": 2.526499999999942,
+          "p95": 27.54449999999997,
+          "p99": 44.15350000000035
+        },
+        "successfulRoots": 2452
+      },
+      "ipc": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 2452
+      },
+      "http-boundary": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 2452
+      },
+      "http": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 2452
+      }
+    },
+    "cache": {},
+    "counters": {
+      "received": 3272,
+      "accepted": 3272,
+      "rejected": 0,
+      "succeeded": 3272,
+      "failed": 0,
+      "invalidRootIds": 0,
+      "duplicateRootIds": 0,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "quotaRejected": 0,
+      "enqueued": 0,
+      "acknowledged": 0,
+      "jobFailed": 0,
+      "abandoned": 0,
+      "httpCompleted": 3272,
+      "recordingOverflow": 0
+    },
+    "predicted": {
+      "offered": 2452,
+      "successful": 2452,
+      "failed": 0,
+      "unresolved": 0,
+      "attempts": 2452,
+      "arrivalCohortRps": 81.73333333333333,
+      "completionWindowRps": 81.7,
+      "measuredCohortCompletionWindowRps": 81.7,
+      "allServiceCompletionWindowRps": null,
+      "p50Ms": 25.189662527405744,
+      "p95Ms": 65.10308557905228,
+      "p99Ms": null,
+      "latencySampleCount": 2452,
+      "errorRatio": 0,
+      "timeoutCount": 0,
+      "notSentCount": 0,
+      "rejectedCount": 0,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0,
+      "maxLatenessMs": 0,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 2452
+      }
+    },
+    "predictedNodes": [
+      {
+        "id": "app",
+        "offered": 2452,
+        "completed": 2452,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.002360009550086213,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "controller",
+        "offered": 2452,
+        "completed": 2452,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.00236003456636226,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "db",
+        "offered": 2452,
+        "completed": 2452,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.734865233986202,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "users",
+        "offered": 0,
+        "completed": 0,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": null,
+        "queue": null,
+        "late": 0
+      }
+    ],
+    "predictedSuccessLatencyBands": {
+      "under1": 0,
+      "over100": 11
+    }
+  },
+  {
+    "name": "pool-heldout-2-seed1103",
+    "measured": {
+      "offered": 6585,
+      "successful": 43,
+      "failed": 6542,
+      "unresolved": 0,
+      "attempts": 6585,
+      "arrivalCohortRps": 1.4333333333333333,
+      "completionWindowRps": 1.4333333333333333,
+      "measuredCohortCompletionWindowRps": 1.4333333333333333,
+      "allServiceCompletionWindowRps": 1.4333333333333333,
+      "p50Ms": 991.8436968926399,
+      "p95Ms": null,
+      "p99Ms": null,
+      "latencySampleCount": 43,
+      "errorRatio": 0.9934700075930144,
+      "timeoutCount": 3729,
+      "notSentCount": 0,
+      "rejectedCount": 2813,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0.3747977964048914,
+      "maxLatenessMs": 1.4974031871679472,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 8804
+      }
+    },
+    "byNode": {
+      "controller": {
+        "processing": {
+          "count": 6585,
+          "mean": 0.0005863629460883972,
+          "p50": 0.0005999999993946403,
+          "p95": 0.000800000001618173,
+          "p99": 0.0011000000013154931
+        },
+        "queue": {
+          "count": 6585,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 43
+      },
+      "app": {
+        "processing": {
+          "count": 6585,
+          "mean": 0.0004616249050744079,
+          "p50": 0.0004000000008090865,
+          "p95": 0.0006000000066705979,
+          "p99": 0.0008999999990919605
+        },
+        "queue": {
+          "count": 6585,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 43
+      },
+      "http-boundary": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 43
+      },
+      "http": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 43
+      },
+      "db": {
+        "processing": {
+          "count": 3772,
+          "mean": 15.884333244962919,
+          "p50": 15.899100000000544,
+          "p95": 16.267799999994168,
+          "p99": 16.478800000004412
+        },
+        "queue": {
+          "count": 3772,
+          "mean": 1009.6232516702049,
+          "p50": 1011.443299999999,
+          "p95": 1018.8246999999974,
+          "p99": 1020.5950000000012
+        },
+        "successfulRoots": 43
+      },
+      "ipc": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 43
+      }
+    },
+    "cache": {},
+    "counters": {
+      "received": 8804,
+      "accepted": 5155,
+      "rejected": 3649,
+      "succeeded": 5155,
+      "failed": 0,
+      "invalidRootIds": 0,
+      "duplicateRootIds": 0,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "quotaRejected": 0,
+      "enqueued": 0,
+      "acknowledged": 0,
+      "jobFailed": 0,
+      "abandoned": 0,
+      "httpCompleted": 8804,
+      "recordingOverflow": 0
+    },
+    "predicted": {
+      "offered": 6585,
+      "successful": 0,
+      "failed": 6585,
+      "unresolved": 0,
+      "attempts": 6585,
+      "arrivalCohortRps": 0,
+      "completionWindowRps": 0,
+      "measuredCohortCompletionWindowRps": 0,
+      "allServiceCompletionWindowRps": null,
+      "p50Ms": null,
+      "p95Ms": null,
+      "p99Ms": null,
+      "latencySampleCount": 0,
+      "errorRatio": 1,
+      "timeoutCount": 3385,
+      "notSentCount": 0,
+      "rejectedCount": 3200,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0,
+      "maxLatenessMs": 0,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 6585
+      }
+    },
+    "predictedNodes": [
+      {
+        "id": "app",
+        "offered": 6585,
+        "completed": 3385,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.1262283451081899,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "controller",
+        "offered": 6585,
+        "completed": 3385,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.12622841439530233,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "db",
+        "offered": 6585,
+        "completed": 3385,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.9999999999999992,
+        "queue": null,
+        "late": 3385
+      },
+      {
+        "id": "users",
+        "offered": 0,
+        "completed": 0,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": null,
+        "queue": null,
+        "late": 0
+      }
+    ],
+    "predictedSuccessLatencyBands": {
+      "under1": 0,
+      "over100": 0
+    }
+  },
+  {
+    "name": "pool-heldout-2-seed2207",
+    "measured": {
+      "offered": 6764,
+      "successful": 21,
+      "failed": 6743,
+      "unresolved": 0,
+      "attempts": 6764,
+      "arrivalCohortRps": 0.7,
+      "completionWindowRps": 0.7,
+      "measuredCohortCompletionWindowRps": 0.7,
+      "allServiceCompletionWindowRps": 0.7,
+      "p50Ms": 995.10019011025,
+      "p95Ms": null,
+      "p99Ms": null,
+      "latencySampleCount": 21,
+      "errorRatio": 0.9968953282081608,
+      "timeoutCount": 3750,
+      "notSentCount": 0,
+      "rejectedCount": 2993,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0.3467589390857029,
+      "maxLatenessMs": 18.657789878841868,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 9011
+      }
+    },
+    "byNode": {
+      "controller": {
+        "processing": {
+          "count": 6764,
+          "mean": 0.0006421643997855276,
+          "p50": 0.0005999999993946403,
+          "p95": 0.0010000000002037268,
+          "p99": 0.0012999999962630682
+        },
+        "queue": {
+          "count": 6764,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 21
+      },
+      "app": {
+        "processing": {
+          "count": 6764,
+          "mean": 0.0004684654050327958,
+          "p50": 0.0004000000044470653,
+          "p95": 0.0006000000030326191,
+          "p99": 0.0008999999990919605
+        },
+        "queue": {
+          "count": 6764,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 21
+      },
+      "http-boundary": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 21
+      },
+      "http": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 21
+      },
+      "db": {
+        "processing": {
+          "count": 3771,
+          "mean": 15.891136117740595,
+          "p50": 15.906100000000151,
+          "p95": 16.26300000000265,
+          "p99": 16.44419999999991
+        },
+        "queue": {
+          "count": 3771,
+          "mean": 1010.5935753646241,
+          "p50": 1012.3894,
+          "p95": 1018.5853000000025,
+          "p99": 1019.8714999999993
+        },
+        "successfulRoots": 21
+      },
+      "ipc": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 21
+      }
+    },
+    "cache": {},
+    "counters": {
+      "received": 9011,
+      "accepted": 5149,
+      "rejected": 3862,
+      "succeeded": 5149,
+      "failed": 0,
+      "invalidRootIds": 0,
+      "duplicateRootIds": 0,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "quotaRejected": 0,
+      "enqueued": 0,
+      "acknowledged": 0,
+      "jobFailed": 0,
+      "abandoned": 0,
+      "httpCompleted": 9011,
+      "recordingOverflow": 0
+    },
+    "predicted": {
+      "offered": 6764,
+      "successful": 0,
+      "failed": 6764,
+      "unresolved": 0,
+      "attempts": 6764,
+      "arrivalCohortRps": 0,
+      "completionWindowRps": 0,
+      "measuredCohortCompletionWindowRps": 0,
+      "allServiceCompletionWindowRps": null,
+      "p50Ms": null,
+      "p95Ms": null,
+      "p99Ms": null,
+      "latencySampleCount": 0,
+      "errorRatio": 1,
+      "timeoutCount": 3373,
+      "notSentCount": 0,
+      "rejectedCount": 3391,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0,
+      "maxLatenessMs": 0,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 6764
+      }
+    },
+    "predictedNodes": [
+      {
+        "id": "app",
+        "offered": 6764,
+        "completed": 3373,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.12624163653777992,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "controller",
+        "offered": 6764,
+        "completed": 3373,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.12624170686655944,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "db",
+        "offered": 6764,
+        "completed": 3373,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 1,
+        "queue": null,
+        "late": 3373
+      },
+      {
+        "id": "users",
+        "offered": 0,
+        "completed": 0,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": null,
+        "queue": null,
+        "late": 0
+      }
+    ],
+    "predictedSuccessLatencyBands": {
+      "under1": 0,
+      "over100": 0
+    }
+  },
+  {
+    "name": "pool-heldout-2-seed3301",
+    "measured": {
+      "offered": 6725,
+      "successful": 23,
+      "failed": 6702,
+      "unresolved": 0,
+      "attempts": 6725,
+      "arrivalCohortRps": 0.7666666666666667,
+      "completionWindowRps": 0.7666666666666667,
+      "measuredCohortCompletionWindowRps": 0.7666666666666667,
+      "allServiceCompletionWindowRps": 0.8333333333333334,
+      "p50Ms": 993.3599774171307,
+      "p95Ms": null,
+      "p99Ms": null,
+      "latencySampleCount": 23,
+      "errorRatio": 0.9965799256505576,
+      "timeoutCount": 3750,
+      "notSentCount": 0,
+      "rejectedCount": 2952,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0.4055058997255401,
+      "maxLatenessMs": 2.0800820868753362,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 8934
+      }
+    },
+    "byNode": {
+      "controller": {
+        "processing": {
+          "count": 6725,
+          "mean": 0.0007037769516640677,
+          "p50": 0.0006000000012136297,
+          "p95": 0.0011000000013154931,
+          "p99": 0.0014000000010128133
+        },
+        "queue": {
+          "count": 6725,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 23
+      },
+      "app": {
+        "processing": {
+          "count": 6725,
+          "mean": 0.00045354646839938025,
+          "p50": 0.0004000000008090865,
+          "p95": 0.0006000000012136297,
+          "p99": 0.000800000001618173
+        },
+        "queue": {
+          "count": 6725,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 23
+      },
+      "http-boundary": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 23
+      },
+      "http": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 23
+      },
+      "db": {
+        "processing": {
+          "count": 3773,
+          "mean": 15.88596199310897,
+          "p50": 15.90060000000085,
+          "p95": 16.274600000000646,
+          "p99": 16.444000000001324
+        },
+        "queue": {
+          "count": 3773,
+          "mean": 1010.6364486085351,
+          "p50": 1012.2668999999987,
+          "p95": 1019.1291000000001,
+          "p99": 1020.5344999999998
+        },
+        "successfulRoots": 23
+      },
+      "ipc": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 23
+      }
+    },
+    "cache": {},
+    "counters": {
+      "received": 8934,
+      "accepted": 5154,
+      "rejected": 3780,
+      "succeeded": 5154,
+      "failed": 0,
+      "invalidRootIds": 0,
+      "duplicateRootIds": 0,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "quotaRejected": 0,
+      "enqueued": 0,
+      "acknowledged": 0,
+      "jobFailed": 0,
+      "abandoned": 0,
+      "httpCompleted": 8934,
+      "recordingOverflow": 0
+    },
+    "predicted": {
+      "offered": 6725,
+      "successful": 0,
+      "failed": 6725,
+      "unresolved": 0,
+      "attempts": 6725,
+      "arrivalCohortRps": 0,
+      "completionWindowRps": 0,
+      "measuredCohortCompletionWindowRps": 0,
+      "allServiceCompletionWindowRps": null,
+      "p50Ms": null,
+      "p95Ms": null,
+      "p99Ms": null,
+      "latencySampleCount": 0,
+      "errorRatio": 1,
+      "timeoutCount": 3363,
+      "notSentCount": 0,
+      "rejectedCount": 3362,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0,
+      "maxLatenessMs": 0,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 6725
+      }
+    },
+    "predictedNodes": [
+      {
+        "id": "app",
+        "offered": 6725,
+        "completed": 3363,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.12629076983595064,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "controller",
+        "offered": 6725,
+        "completed": 3363,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.1262908422903805,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "db",
+        "offered": 6725,
+        "completed": 3363,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 1.0000000000000002,
+        "queue": null,
+        "late": 3363
+      },
+      {
+        "id": "users",
+        "offered": 0,
+        "completed": 0,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": null,
+        "queue": null,
+        "late": 0
+      }
+    ],
+    "predictedSuccessLatencyBands": {
+      "under1": 0,
+      "over100": 0
+    }
+  },
+  {
+    "name": "replicas-heldout-2-seed1103",
+    "measured": {
+      "offered": 6585,
+      "successful": 3,
+      "failed": 6582,
+      "unresolved": 0,
+      "attempts": 6585,
+      "arrivalCohortRps": 0.1,
+      "completionWindowRps": 0.1,
+      "measuredCohortCompletionWindowRps": 0.1,
+      "allServiceCompletionWindowRps": 0.5666666666666667,
+      "p50Ms": 999.7466254654901,
+      "p95Ms": null,
+      "p99Ms": null,
+      "latencySampleCount": 3,
+      "errorRatio": 0.9995444191343964,
+      "timeoutCount": 5955,
+      "notSentCount": 0,
+      "rejectedCount": 627,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0.4031445049549802,
+      "maxLatenessMs": 1.5511128079524497,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 8804
+      }
+    },
+    "byNode": {
+      "controller": {
+        "processing": {
+          "count": 6585,
+          "mean": 0.01117586940013999,
+          "p50": 0.00969999999870197,
+          "p95": 0.01929999999993015,
+          "p99": 0.029799999998431304
+        },
+        "queue": {
+          "count": 6585,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 3
+      },
+      "http-boundary": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 3
+      },
+      "http": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 3
+      },
+      "app-2": {
+        "processing": {
+          "count": 2991,
+          "mean": 10.002464961551317,
+          "p50": 10.000200000002224,
+          "p95": 10.000400000000809,
+          "p99": 10.000600000003033
+        },
+        "queue": {
+          "count": 2991,
+          "mean": 1242.414418187898,
+          "p50": 1259.3804999999993,
+          "p95": 1291.104299999999,
+          "p99": 1293.7972999999984
+        },
+        "successfulRoots": 3
+      },
+      "ipc": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 3
+      },
+      "db": {
+        "processing": {
+          "count": 5958,
+          "mean": 0.0003188989593929676,
+          "p50": 0.00029999999969732016,
+          "p95": 0.0005999999993946403,
+          "p99": 0.0008999999990919605
+        },
+        "queue": {
+          "count": 5958,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 3
+      },
+      "app-1": {
+        "processing": {
+          "count": 2967,
+          "mean": 10.002540343781572,
+          "p50": 10.000200000002224,
+          "p95": 10.000400000000809,
+          "p99": 10.001099999997678
+        },
+        "queue": {
+          "count": 2967,
+          "mean": 1246.094888877655,
+          "p50": 1259.560800000003,
+          "p95": 1291.3493999999992,
+          "p99": 1293.9454000000005
+        },
+        "successfulRoots": 0
+      }
+    },
+    "cache": {},
+    "counters": {
+      "received": 8804,
+      "accepted": 8160,
+      "rejected": 644,
+      "succeeded": 8160,
+      "failed": 0,
+      "invalidRootIds": 0,
+      "duplicateRootIds": 0,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "quotaRejected": 0,
+      "enqueued": 0,
+      "acknowledged": 0,
+      "jobFailed": 0,
+      "abandoned": 0,
+      "httpCompleted": 8804,
+      "recordingOverflow": 0
+    },
+    "predicted": {
+      "offered": 6585,
+      "successful": 0,
+      "failed": 6585,
+      "unresolved": 0,
+      "attempts": 6585,
+      "arrivalCohortRps": 0,
+      "completionWindowRps": 0,
+      "measuredCohortCompletionWindowRps": 0,
+      "allServiceCompletionWindowRps": null,
+      "p50Ms": null,
+      "p95Ms": null,
+      "p99Ms": null,
+      "latencySampleCount": 0,
+      "errorRatio": 1,
+      "timeoutCount": 6020,
+      "notSentCount": 0,
+      "rejectedCount": 565,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0,
+      "maxLatenessMs": 0,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 6585
+      }
+    },
+    "predictedNodes": [
+      {
+        "id": "app-1",
+        "offered": 3333,
+        "completed": 3002,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 1,
+        "queue": null,
+        "late": 3002
+      },
+      {
+        "id": "app-2",
+        "offered": 3252,
+        "completed": 3018,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 1,
+        "queue": null,
+        "late": 3018
+      },
+      {
+        "id": "controller",
+        "offered": 6585,
+        "completed": 6020,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.24114493629857345,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "db",
+        "offered": 6020,
+        "completed": 6020,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.0000018086458338122687,
+        "queue": null,
+        "late": 6020
+      },
+      {
+        "id": "users",
+        "offered": 0,
+        "completed": 0,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": null,
+        "queue": null,
+        "late": 0
+      }
+    ],
+    "predictedSuccessLatencyBands": {
+      "under1": 0,
+      "over100": 0
+    }
+  },
+  {
+    "name": "replicas-heldout-2-seed2207",
+    "measured": {
+      "offered": 6764,
+      "successful": 0,
+      "failed": 6764,
+      "unresolved": 0,
+      "attempts": 6764,
+      "arrivalCohortRps": 0,
+      "completionWindowRps": 0,
+      "measuredCohortCompletionWindowRps": 0,
+      "allServiceCompletionWindowRps": 0,
+      "p50Ms": null,
+      "p95Ms": null,
+      "p99Ms": null,
+      "latencySampleCount": 0,
+      "errorRatio": 1,
+      "timeoutCount": 5940,
+      "notSentCount": 0,
+      "rejectedCount": 824,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0.36592367977573304,
+      "maxLatenessMs": 2.0422619802848203,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 9011
+      }
+    },
+    "byNode": {
+      "controller": {
+        "processing": {
+          "count": 6764,
+          "mean": 0.010848861620345937,
+          "p50": 0.00969999999506399,
+          "p95": 0.01900000000023283,
+          "p99": 0.02869999999529682
+        },
+        "queue": {
+          "count": 6764,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 0
+      },
+      "http-boundary": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 0
+      },
+      "http": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 0
+      },
+      "app-2": {
+        "processing": {
+          "count": 2975,
+          "mean": 10.007247260504137,
+          "p50": 10.000200000002224,
+          "p95": 10.000400000000809,
+          "p99": 10.023000000001048
+        },
+        "queue": {
+          "count": 2975,
+          "mean": 1261.2727077310951,
+          "p50": 1271.2785999999978,
+          "p95": 1292.8435000000027,
+          "p99": 1296.3859000000011
+        },
+        "successfulRoots": 0
+      },
+      "ipc": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 0
+      },
+      "db": {
+        "processing": {
+          "count": 5940,
+          "mean": 0.0003175589225032093,
+          "p50": 0.00029999999969732016,
+          "p95": 0.0005999999993946403,
+          "p99": 0.0008999999990919605
+        },
+        "queue": {
+          "count": 5940,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 0
+      },
+      "app-1": {
+        "processing": {
+          "count": 2965,
+          "mean": 10.004539797639048,
+          "p50": 10.000200000002224,
+          "p95": 10.000400000000809,
+          "p99": 10.01510000000053
+        },
+        "queue": {
+          "count": 2965,
+          "mean": 1259.894021989884,
+          "p50": 1267.6278000000002,
+          "p95": 1292.6905000000006,
+          "p99": 1295.2678000000014
+        },
+        "successfulRoots": 0
+      }
+    },
+    "cache": {},
+    "counters": {
+      "received": 9011,
+      "accepted": 8147,
+      "rejected": 864,
+      "succeeded": 8147,
+      "failed": 0,
+      "invalidRootIds": 0,
+      "duplicateRootIds": 0,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "quotaRejected": 0,
+      "enqueued": 0,
+      "acknowledged": 0,
+      "jobFailed": 0,
+      "abandoned": 0,
+      "httpCompleted": 9011,
+      "recordingOverflow": 0
+    },
+    "predicted": {
+      "offered": 6764,
+      "successful": 0,
+      "failed": 6764,
+      "unresolved": 0,
+      "attempts": 6764,
+      "arrivalCohortRps": 0,
+      "completionWindowRps": 0,
+      "measuredCohortCompletionWindowRps": 0,
+      "allServiceCompletionWindowRps": null,
+      "p50Ms": null,
+      "p95Ms": null,
+      "p99Ms": null,
+      "latencySampleCount": 0,
+      "errorRatio": 1,
+      "timeoutCount": 6006,
+      "notSentCount": 0,
+      "rejectedCount": 758,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0,
+      "maxLatenessMs": 0,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 6764
+      }
+    },
+    "predictedNodes": [
+      {
+        "id": "app-1",
+        "offered": 3399,
+        "completed": 3006,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 1,
+        "queue": null,
+        "late": 3006
+      },
+      {
+        "id": "app-2",
+        "offered": 3365,
+        "completed": 3000,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 1,
+        "queue": null,
+        "late": 3000
+      },
+      {
+        "id": "controller",
+        "offered": 6764,
+        "completed": 6006,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.24384911341597276,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "db",
+        "offered": 6006,
+        "completed": 6006,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.000001882812500511477,
+        "queue": null,
+        "late": 6006
+      },
+      {
+        "id": "users",
+        "offered": 0,
+        "completed": 0,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": null,
+        "queue": null,
+        "late": 0
+      }
+    ],
+    "predictedSuccessLatencyBands": {
+      "under1": 0,
+      "over100": 0
+    }
+  },
+  {
+    "name": "replicas-heldout-2-seed3301",
+    "measured": {
+      "offered": 6725,
+      "successful": 10,
+      "failed": 6715,
+      "unresolved": 0,
+      "attempts": 6725,
+      "arrivalCohortRps": 0.3333333333333333,
+      "completionWindowRps": 0.3333333333333333,
+      "measuredCohortCompletionWindowRps": 0.3333333333333333,
+      "allServiceCompletionWindowRps": 2.2333333333333334,
+      "p50Ms": 987.9271127683642,
+      "p95Ms": null,
+      "p99Ms": null,
+      "latencySampleCount": 10,
+      "errorRatio": 0.9985130111524163,
+      "timeoutCount": 5946,
+      "notSentCount": 0,
+      "rejectedCount": 769,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0.39670665767698665,
+      "maxLatenessMs": 3.7173850776453037,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 8934
+      }
+    },
+    "byNode": {
+      "controller": {
+        "processing": {
+          "count": 6725,
+          "mean": 0.010778185873603224,
+          "p50": 0.009200000000419095,
+          "p95": 0.018800000001647277,
+          "p99": 0.02659999999741558
+        },
+        "queue": {
+          "count": 6725,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 10
+      },
+      "http-boundary": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 10
+      },
+      "http": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 10
+      },
+      "app-2": {
+        "processing": {
+          "count": 2994,
+          "mean": 10.001243253172976,
+          "p50": 10.000200000002224,
+          "p95": 10.000400000000809,
+          "p99": 10.000699999996868
+        },
+        "queue": {
+          "count": 2994,
+          "mean": 1249.6354830995315,
+          "p50": 1266.7819000000018,
+          "p95": 1290.9032000000007,
+          "p99": 1293.068800000001
+        },
+        "successfulRoots": 10
+      },
+      "ipc": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 10
+      },
+      "db": {
+        "processing": {
+          "count": 5956,
+          "mean": 0.00040753861650516955,
+          "p50": 0.00030000000333529897,
+          "p95": 0.000800000001618173,
+          "p99": 0.0011000000013154931
+        },
+        "queue": {
+          "count": 5956,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 10
+      },
+      "app-1": {
+        "processing": {
+          "count": 2962,
+          "mean": 10.001427819041178,
+          "p50": 10.000200000002224,
+          "p95": 10.000400000000809,
+          "p99": 10.000600000001214
+        },
+        "queue": {
+          "count": 2962,
+          "mean": 1243.284700472653,
+          "p50": 1261.8500000000022,
+          "p95": 1291.3022999999994,
+          "p99": 1292.9599999999991
+        },
+        "successfulRoots": 0
+      }
+    },
+    "cache": {},
+    "counters": {
+      "received": 8934,
+      "accepted": 8152,
+      "rejected": 782,
+      "succeeded": 8152,
+      "failed": 0,
+      "invalidRootIds": 0,
+      "duplicateRootIds": 0,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "quotaRejected": 0,
+      "enqueued": 0,
+      "acknowledged": 0,
+      "jobFailed": 0,
+      "abandoned": 0,
+      "httpCompleted": 8934,
+      "recordingOverflow": 0
+    },
+    "predicted": {
+      "offered": 6725,
+      "successful": 154,
+      "failed": 6571,
+      "unresolved": 0,
+      "attempts": 6725,
+      "arrivalCohortRps": 5.133333333333334,
+      "completionWindowRps": 5.133333333333334,
+      "measuredCohortCompletionWindowRps": 5.133333333333334,
+      "allServiceCompletionWindowRps": null,
+      "p50Ms": 869.3774800319807,
+      "p95Ms": null,
+      "p99Ms": null,
+      "latencySampleCount": 154,
+      "errorRatio": 0.9771003717472119,
+      "timeoutCount": 5887,
+      "notSentCount": 0,
+      "rejectedCount": 684,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0,
+      "maxLatenessMs": 0,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 6725
+      }
+    },
+    "predictedNodes": [
+      {
+        "id": "app-1",
+        "offered": 3378,
+        "completed": 2994,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 1,
+        "queue": null,
+        "late": 2994
+      },
+      {
+        "id": "app-2",
+        "offered": 3347,
+        "completed": 3047,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 1,
+        "queue": null,
+        "late": 2893
+      },
+      {
+        "id": "controller",
+        "offered": 6725,
+        "completed": 6041,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.24198556275701025,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "db",
+        "offered": 6041,
+        "completed": 6041,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.0000018518750004271093,
+        "queue": null,
+        "late": 5887
+      },
+      {
+        "id": "users",
+        "offered": 0,
+        "completed": 0,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": null,
+        "queue": null,
+        "late": 0
+      }
+    ],
+    "predictedSuccessLatencyBands": {
+      "under1": 0,
+      "over100": 154
+    }
+  },
+  {
+    "name": "single-heldout-2-seed1103",
+    "measured": {
+      "offered": 3242,
+      "successful": 0,
+      "failed": 3242,
+      "unresolved": 0,
+      "attempts": 3242,
+      "arrivalCohortRps": 0,
+      "completionWindowRps": 0,
+      "measuredCohortCompletionWindowRps": 0,
+      "allServiceCompletionWindowRps": 0,
+      "p50Ms": null,
+      "p95Ms": null,
+      "p99Ms": null,
+      "latencySampleCount": 0,
+      "errorRatio": 1,
+      "timeoutCount": 2958,
+      "notSentCount": 0,
+      "rejectedCount": 284,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0.35126391736775986,
+      "maxLatenessMs": 3.948214001749875,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 4380
+      }
+    },
+    "byNode": {
+      "controller": {
+        "processing": {
+          "count": 3242,
+          "mean": 0.0007065083281501332,
+          "p50": 0.0006999999968684278,
+          "p95": 0.0011000000013154931,
+          "p99": 0.0014999999984866008
+        },
+        "queue": {
+          "count": 3242,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 0
+      },
+      "http-boundary": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 0
+      },
+      "http": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 0
+      },
+      "app": {
+        "processing": {
+          "count": 2958,
+          "mean": 10.002682319134559,
+          "p50": 10.000200000002224,
+          "p95": 10.000400000000809,
+          "p99": 10.004699999999502
+        },
+        "queue": {
+          "count": 2958,
+          "mean": 1250.6012564570653,
+          "p50": 1261.1009999999987,
+          "p95": 1296.5064999999995,
+          "p99": 1299.2235
+        },
+        "successfulRoots": 0
+      },
+      "ipc": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 0
+      },
+      "db": {
+        "processing": {
+          "count": 2958,
+          "mean": 0.0005077417174366317,
+          "p50": 0.000499999998282874,
+          "p95": 0.000800000001618173,
+          "p99": 0.0010000000002037268
+        },
+        "queue": {
+          "count": 2958,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 0
+      }
+    },
+    "cache": {},
+    "counters": {
+      "received": 4380,
+      "accepted": 4065,
+      "rejected": 315,
+      "succeeded": 4065,
+      "failed": 0,
+      "invalidRootIds": 0,
+      "duplicateRootIds": 0,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "quotaRejected": 0,
+      "enqueued": 0,
+      "acknowledged": 0,
+      "jobFailed": 0,
+      "abandoned": 0,
+      "httpCompleted": 4380,
+      "recordingOverflow": 0
+    },
+    "predicted": {
+      "offered": 3242,
+      "successful": 0,
+      "failed": 3242,
+      "unresolved": 0,
+      "attempts": 3242,
+      "arrivalCohortRps": 0,
+      "completionWindowRps": 0,
+      "measuredCohortCompletionWindowRps": 0,
+      "allServiceCompletionWindowRps": null,
+      "p50Ms": null,
+      "p95Ms": null,
+      "p99Ms": null,
+      "latencySampleCount": 0,
+      "errorRatio": 1,
+      "timeoutCount": 3002,
+      "notSentCount": 0,
+      "rejectedCount": 240,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0,
+      "maxLatenessMs": 0,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 3242
+      }
+    },
+    "predictedNodes": [
+      {
+        "id": "app",
+        "offered": 3242,
+        "completed": 3002,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 1,
+        "queue": null,
+        "late": 3002
+      },
+      {
+        "id": "controller",
+        "offered": 3242,
+        "completed": 3002,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.12044605357516225,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "db",
+        "offered": 3002,
+        "completed": 3002,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 6.374479166424862e-7,
+        "queue": null,
+        "late": 3002
+      },
+      {
+        "id": "users",
+        "offered": 0,
+        "completed": 0,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": null,
+        "queue": null,
+        "late": 0
+      }
+    ],
+    "predictedSuccessLatencyBands": {
+      "under1": 0,
+      "over100": 0
+    }
+  },
+  {
+    "name": "single-heldout-2-seed2207",
+    "measured": {
+      "offered": 3319,
+      "successful": 0,
+      "failed": 3319,
+      "unresolved": 0,
+      "attempts": 3319,
+      "arrivalCohortRps": 0,
+      "completionWindowRps": 0,
+      "measuredCohortCompletionWindowRps": 0,
+      "allServiceCompletionWindowRps": 0,
+      "p50Ms": null,
+      "p95Ms": null,
+      "p99Ms": null,
+      "latencySampleCount": 0,
+      "errorRatio": 1,
+      "timeoutCount": 2954,
+      "notSentCount": 0,
+      "rejectedCount": 365,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0.3320704426514567,
+      "maxLatenessMs": 1.9774832601560774,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 4438
+      }
+    },
+    "byNode": {
+      "controller": {
+        "processing": {
+          "count": 3319,
+          "mean": 0.0007081048509000279,
+          "p50": 0.0006999999968684278,
+          "p95": 0.0011999999987892807,
+          "p99": 0.0015000000057625584
+        },
+        "queue": {
+          "count": 3319,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 0
+      },
+      "http-boundary": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 0
+      },
+      "http": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 0
+      },
+      "app": {
+        "processing": {
+          "count": 2954,
+          "mean": 10.002577318889708,
+          "p50": 10.000200000002224,
+          "p95": 10.000400000000809,
+          "p99": 10.038000000000466
+        },
+        "queue": {
+          "count": 2954,
+          "mean": 1262.4819436018975,
+          "p50": 1269.6715000000004,
+          "p95": 1297.4582999999984,
+          "p99": 1299.120500000001
+        },
+        "successfulRoots": 0
+      },
+      "ipc": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 0
+      },
+      "db": {
+        "processing": {
+          "count": 2954,
+          "mean": 0.00042464454969523227,
+          "p50": 0.0004000000008090865,
+          "p95": 0.0005999999993946403,
+          "p99": 0.000800000001618173
+        },
+        "queue": {
+          "count": 2954,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 0
+      }
+    },
+    "cache": {},
+    "counters": {
+      "received": 4438,
+      "accepted": 4058,
+      "rejected": 380,
+      "succeeded": 4058,
+      "failed": 0,
+      "invalidRootIds": 0,
+      "duplicateRootIds": 0,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "quotaRejected": 0,
+      "enqueued": 0,
+      "acknowledged": 0,
+      "jobFailed": 0,
+      "abandoned": 0,
+      "httpCompleted": 4438,
+      "recordingOverflow": 0
+    },
+    "predicted": {
+      "offered": 3319,
+      "successful": 0,
+      "failed": 3319,
+      "unresolved": 0,
+      "attempts": 3319,
+      "arrivalCohortRps": 0,
+      "completionWindowRps": 0,
+      "measuredCohortCompletionWindowRps": 0,
+      "allServiceCompletionWindowRps": null,
+      "p50Ms": null,
+      "p95Ms": null,
+      "p99Ms": null,
+      "latencySampleCount": 0,
+      "errorRatio": 1,
+      "timeoutCount": 2996,
+      "notSentCount": 0,
+      "rejectedCount": 323,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0,
+      "maxLatenessMs": 0,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 3319
+      }
+    },
+    "predictedNodes": [
+      {
+        "id": "app",
+        "offered": 3319,
+        "completed": 2996,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 1,
+        "queue": null,
+        "late": 2996
+      },
+      {
+        "id": "controller",
+        "offered": 3319,
+        "completed": 2996,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.1219734849101755,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "db",
+        "offered": 2996,
+        "completed": 2996,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 6.292187500501238e-7,
+        "queue": null,
+        "late": 2996
+      },
+      {
+        "id": "users",
+        "offered": 0,
+        "completed": 0,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": null,
+        "queue": null,
+        "late": 0
+      }
+    ],
+    "predictedSuccessLatencyBands": {
+      "under1": 0,
+      "over100": 0
+    }
+  },
+  {
+    "name": "single-heldout-2-seed3301",
+    "measured": {
+      "offered": 3396,
+      "successful": 0,
+      "failed": 3396,
+      "unresolved": 0,
+      "attempts": 3396,
+      "arrivalCohortRps": 0,
+      "completionWindowRps": 0,
+      "measuredCohortCompletionWindowRps": 0,
+      "allServiceCompletionWindowRps": 0,
+      "p50Ms": null,
+      "p95Ms": null,
+      "p99Ms": null,
+      "latencySampleCount": 0,
+      "errorRatio": 1,
+      "timeoutCount": 2955,
+      "notSentCount": 0,
+      "rejectedCount": 441,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0.34437730310128245,
+      "maxLatenessMs": 16.960247015946152,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 4517
+      }
+    },
+    "byNode": {
+      "controller": {
+        "processing": {
+          "count": 3396,
+          "mean": 0.0006956713781087986,
+          "p50": 0.0006999999968684278,
+          "p95": 0.0011000000013154931,
+          "p99": 0.0014999999984866008
+        },
+        "queue": {
+          "count": 3396,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 0
+      },
+      "http-boundary": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 0
+      },
+      "http": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 0
+      },
+      "app": {
+        "processing": {
+          "count": 2955,
+          "mean": 10.002632622673392,
+          "p50": 10.000200000002224,
+          "p95": 10.000400000000809,
+          "p99": 10.030099999999948
+        },
+        "queue": {
+          "count": 2955,
+          "mean": 1268.1054439932304,
+          "p50": 1275.9775999999983,
+          "p95": 1298.106399999997,
+          "p99": 1299.8928000000014
+        },
+        "successfulRoots": 0
+      },
+      "ipc": {
+        "processing": {
+          "count": 0,
+          "mean": null
+        },
+        "queue": {
+          "count": 0,
+          "mean": null
+        },
+        "successfulRoots": 0
+      },
+      "db": {
+        "processing": {
+          "count": 2955,
+          "mean": 0.00044304568527723674,
+          "p50": 0.0004000000008090865,
+          "p95": 0.0006000000066705979,
+          "p99": 0.0008999999990919605
+        },
+        "queue": {
+          "count": 2955,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0
+        },
+        "successfulRoots": 0
+      }
+    },
+    "cache": {},
+    "counters": {
+      "received": 4517,
+      "accepted": 4066,
+      "rejected": 451,
+      "succeeded": 4066,
+      "failed": 0,
+      "invalidRootIds": 0,
+      "duplicateRootIds": 0,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "quotaRejected": 0,
+      "enqueued": 0,
+      "acknowledged": 0,
+      "jobFailed": 0,
+      "abandoned": 0,
+      "httpCompleted": 4517,
+      "recordingOverflow": 0
+    },
+    "predicted": {
+      "offered": 3396,
+      "successful": 0,
+      "failed": 3396,
+      "unresolved": 0,
+      "attempts": 3396,
+      "arrivalCohortRps": 0,
+      "completionWindowRps": 0,
+      "measuredCohortCompletionWindowRps": 0,
+      "allServiceCompletionWindowRps": null,
+      "p50Ms": null,
+      "p95Ms": null,
+      "p99Ms": null,
+      "latencySampleCount": 0,
+      "errorRatio": 1,
+      "timeoutCount": 3006,
+      "notSentCount": 0,
+      "rejectedCount": 390,
+      "networkErrorCount": 0,
+      "latenessP99Ms": 0,
+      "maxLatenessMs": 0,
+      "timing": {
+        "warmupMs": 10000,
+        "durationMs": 30000,
+        "deadlineMs": 1000
+      },
+      "validation": {
+        "valid": true,
+        "rootManifestVerified": true,
+        "totalRoots": 3396
+      }
+    },
+    "predictedNodes": [
+      {
+        "id": "app",
+        "offered": 3396,
+        "completed": 3006,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 1,
+        "queue": null,
+        "late": 3006
+      },
+      {
+        "id": "controller",
+        "offered": 3396,
+        "completed": 3006,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 0.12252385165147793,
+        "queue": null,
+        "late": 0
+      },
+      {
+        "id": "db",
+        "offered": 3006,
+        "completed": 3006,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": 6.732291666509127e-7,
+        "queue": null,
+        "late": 3006
+      },
+      {
+        "id": "users",
+        "offered": 0,
+        "completed": 0,
+        "cacheHits": 0,
+        "cacheMisses": 0,
+        "utilization": null,
+        "queue": null,
+        "late": 0
+      }
+    ],
+    "predictedSuccessLatencyBands": {
+      "under1": 0,
+      "over100": 0
+    }
+  }
+]

@@ -1,0 +1,133 @@
+{
+  "kind": "synthetic-review-integration-v2",
+  "suite": {
+    "tests": 38,
+    "passed": 38,
+    "originalUnchanged": 25,
+    "priorBoundaryTestsAgainstV2": 7,
+    "newReviewTests": 6,
+    "output": "✔ fixed synthetic campaign registers eighteen plans, preserves order/cooldowns, closes owned fake and hashes artifacts (2057.3398ms)\n✔ invalid first cell retains raw failure, explicit seventeen not-executed entries and still cleans up (225.1766ms)\n✔ source drift and cleanup failure remain inconclusive (440.6428ms)\n✔ physical campaign refuses before source/runtime/cluster/output mutations without separate authorization (0.8195ms)\n✔ owned directory rejects traversal and native port is never a development database (2.4845ms)\n✔ resource failure stops fake collection early and pending SQL timeout never becomes success (112.0977ms)\n✔ cleanup timeout and pre-start abort terminate only the fake endpoint and retain invalid evidence (179.5928ms)\n✔ all-zero query resolution, missing pool-event lineage and foreign worker generation are refused (186.9176ms)\n✔ missing client collections produce invalid summary, and screening equality is inclusive (1457.1211ms)\n✔ malformed raw remains indexed with its byte hash rather than disappearing (245.0173ms)\n✔ unreadable sources after cleanup are reported as inconclusive with a saved report (274.3724ms)\n✔ worker process refuses engineering-only authorization before constructing a live Pool (104.9174ms)\n✔ settled clients cancel expiry handles: zero dead timeout callbacks (135.339ms)\n✔ completion boundary uses one observed instant for outcome and terminal timestamps (127.8362ms)\n✔ collection end rechecks an early finish callback against immutable full drain deadline (104.3516ms)\n✔ multiple early wakeups converge without early sends or early timeouts (296.1255ms)\n✔ physical refusal variants leave endpoint, timers, signal and host untouched (2.9869ms)\n✔ corrected pool and collector compose valid evidence under advancing worker clock (152.537ms)\n✔ advancing pool clock uses exactly one acquisition observation across record/event (2.9378ms)\n✔ fractional deadlines with early timer callbacks never send before schedule (148.6389ms)\n✔ exact scheduling stays exact without extra delay (99.0625ms)\n✔ early callback correction preserves timeout even after late query finishes (130.59ms)\n✔ coarse wakeups expose lateness rather than backdate or clip sends (164.8969ms)\n✔ candidate refuses physical collection before endpoint startup (0.8695ms)\n✔ existing validator still rejects altered acquisition lineage and early sends (121.3975ms)\n✔ exact eighteen plans, paired controls and no changed identity accepted (71.3839ms)\n✔ engineering approval cannot start measured resources; unchanged memory/CPU/power gates (1.8776ms)\n✔ query timing separated from acquisition/connection bounds and complete cohorts retained (131.9103ms)\n✔ handoff inside release is valid; exclusive ownership overlap invalid (129.5179ms)\n✔ missing, duplicate, foreign, wrong-clock, query-error and zero/insufficient evidence invalid (630.8998ms)\n✔ late client success and work beyond drain cannot pass (152.1487ms)\n✔ resource failure, missing samples, outstanding caps and cleanup failure invalidate (452.7836ms)\n✔ lag1 reports constant, insufficient, correlated and anticorrelated sequences (0.3154ms)\n✔ all-case screening produces stable, unstable and inconclusive without acceptance (1397.7591ms)\n✔ two-client prewarm, fixed SQL, and synchronous release/acquire events instrumented (1.8555ms)\n✔ bounded admission rejects job131 and duplicate ids; query errors retain failed record (4.3683ms)\n✔ scheduler uses injected logical time, keeps late query separate from immutable deadline (162.4424ms)\n✔ measured guard refuses before endpoint start; synthetic cannot use physical endpoint (116.3056ms)\nℹ tests 38\nℹ suites 0\nℹ pass 38\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 10745.2575\n"
+  },
+  "faults": [
+    {
+      "name": "original dead timeout callbacks",
+      "status": 1,
+      "caught": true,
+      "output": "✖ settled clients cancel expiry handles: zero dead timeout callbacks (178.3379ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 342.688\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\pg-stability-correction-v2.test.mjs:13:1\n✖ settled clients cancel expiry handles: zero dead timeout callbacks (178.3379ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  605 !== 0\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pg-stability-correction-v2.test.mjs:13:219)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 605,\n    expected: 0,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "original split completion clock",
+      "status": 1,
+      "caught": true,
+      "output": "✖ completion boundary uses one observed instant for outcome and terminal timestamps (152.3975ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 321.6456\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\pg-stability-correction-v2.test.mjs:14:1\n✖ completion boundary uses one observed instant for outcome and terminal timestamps (152.3975ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  + actual - expected\n  \n  + 1047.5830542121053\n  - 1047.5430542121053\n          ^\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pg-stability-correction-v2.test.mjs:18:144)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 1047.5830542121053,\n    expected: 1047.5430542121053,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "original early collection end",
+      "status": 1,
+      "caught": true,
+      "output": "✖ collection end rechecks an early finish callback against immutable full drain deadline (147.3686ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 300.9867\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\pg-stability-correction-v2.test.mjs:20:1\n✖ collection end rechecks an early finish callback against immutable full drain deadline (147.3686ms)\n  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n  \n    assert.ok(raw.endParent>=raw.anchorParent+18000)\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pg-stability-correction-v2.test.mjs:22:57)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: '==',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "overwrite settled timeout",
+      "status": 1,
+      "caught": true,
+      "output": "✖ multiple early wakeups converge without early sends or early timeouts (302.8097ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 457.6778\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\pg-stability-correction-v2.test.mjs:24:1\n✖ multiple early wakeups converge without early sends or early timeouts (302.8097ms)\n  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n  \n    assert.ok(c.clientTerminalParent<c.scheduledParent+1002)\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pg-stability-correction-v2.test.mjs:26:326)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: '==',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "remove physical refusal",
+      "status": 1,
+      "caught": true,
+      "output": "✖ physical refusal variants leave endpoint, timers, signal and host untouched (59.8621ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 217.1915\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\pg-stability-correction-v2.test.mjs:28:1\n✖ physical refusal variants leave endpoint, timers, signal and host untouched (59.8621ms)\n  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /CORRECTION_ENGINEERING_ONLY/. Input:\n  \n  'TypeError: endpoint.terminate is not a function'\n  \n      at async TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pg-stability-correction-v2.test.mjs:30:2)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: TypeError: endpoint.terminate is not a function\n        at collectPgCell (<in-memory-mutant>:53:289)\n        at async waitForActual (node:assert:646:5)\n        at async strict.rejects (node:assert:769:25)\n        at async TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pg-stability-correction-v2.test.mjs:30:2)\n        at async Test.run (node:internal/test_runner/test:1125:7)\n        at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3),\n    expected: /CORRECTION_ENGINEERING_ONLY/,\n    operator: 'rejects',\n    diff: 'simple'\n  }\n"
+    }
+  ],
+  "checks": [
+    {
+      "file": "calibration/region-lab/lib/pg-stability-correction-v2-collector.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    },
+    {
+      "file": "calibration/region-lab/test/pg-stability-correction-v2.test.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    }
+  ],
+  "candidateHashes": {
+    "calibration/region-lab/lib/pg-stability-correction-v2-collector.mjs": "bc47525408f6e2d8a89aae4ae6840b0c0a9c9b697f54383721439d94cbe1b795",
+    "calibration/region-lab/test/pg-stability-correction-v2.test.mjs": "598688156c4c4b2eb130cc32513377d4ab5712bd1a3a5bd818e5291104757b31"
+  },
+  "frozenSourceHashesVerified": 10,
+  "savedArtifactHashesVerified": 22,
+  "reviewedCandidateHashesVerified": 3,
+  "savedTraceAnalysis": {
+    "dispatchDelayMs": {
+      "count": 605,
+      "p50": 6.414295798625972,
+      "p75": 10.297334858605609,
+      "p90": 13.145903282478685,
+      "p95": 13.865828553305619,
+      "p99": 14.786728581842908,
+      "max": 15.453041835022304
+    },
+    "absoluteSendPhaseModulo15point625Ms": [
+      35,
+      41,
+      33,
+      31,
+      31,
+      40,
+      36,
+      34,
+      45,
+      45,
+      40,
+      40,
+      32,
+      56,
+      44,
+      22
+    ],
+    "phaseBinWidthMs": 1,
+    "lastBinWidthMs": 0.625,
+    "nearMemoryCompletionWithin20Ms": {
+      "count": 24,
+      "p50": 2.3764710620926053,
+      "p75": 5.801913110550231,
+      "p90": 8.371289814458578,
+      "p95": 8.816438568534068,
+      "p99": 13.865828553305619,
+      "max": 13.865828553305619
+    },
+    "other": {
+      "count": 581,
+      "p50": 6.534519333981734,
+      "p75": 10.478501508474437,
+      "p90": 13.160184074000426,
+      "p95": 13.896139184864296,
+      "p99": 14.832551020823303,
+      "max": 15.453041835022304
+    },
+    "first20Roots": {
+      "count": 20,
+      "p50": 4.928919387086353,
+      "p75": 6.958806381397153,
+      "p90": 12.461945787898003,
+      "p95": 13.312263041731057,
+      "p99": 14.026686883040384,
+      "max": 14.026686883040384
+    },
+    "remainingRoots": {
+      "count": 585,
+      "p50": 6.416108324439847,
+      "p75": 10.297334858605609,
+      "p90": 13.145903282478685,
+      "p95": 13.865828553305619,
+      "p99": 14.832551020823303,
+      "max": 15.453041835022304
+    },
+    "limits": "Descriptive only. Modulo phase does not establish OS timer resolution; memory samples mark completion, not sampling start. No physical probe or causal conclusion."
+  },
+  "physicalExecution": false,
+  "measurementAuthorization": false,
+  "productionCalibrated": false
+}

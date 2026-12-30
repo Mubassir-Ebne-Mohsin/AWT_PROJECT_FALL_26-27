@@ -1,0 +1,294 @@
+TAP version 13
+# Subtest: original ordering reproduces real parseEnv failure after actual lazy W13 common sanitizer
+ok 1 - original ordering reproduces real parseEnv failure after actual lazy W13 common sanitizer
+  ---
+  duration_ms: 229.2819
+  type: 'test'
+  ...
+# Subtest: corrected real backend authorizes consumed phase before setting fixture env and parses actual app config
+ok 2 - corrected real backend authorizes consumed phase before setting fixture env and parses actual app config
+  ---
+  duration_ms: 15.2529
+  type: 'test'
+  ...
+# Subtest: corrected startup retains actual enforceOfflineBackend dotenv and outbound guards
+ok 3 - corrected startup retains actual enforceOfflineBackend dotenv and outbound guards
+  ---
+  duration_ms: 11.8075
+  type: 'test'
+  ...
+# Subtest: reject inactive receipt before setting runtime env or loading database config
+ok 4 - reject inactive receipt before setting runtime env or loading database config
+  ---
+  duration_ms: 4.5018
+  type: 'test'
+  ...
+# Subtest: reject unused attempt before setting runtime env or loading database config
+ok 5 - reject unused attempt before setting runtime env or loading database config
+  ---
+  duration_ms: 4.7217
+  type: 'test'
+  ...
+# Subtest: reject wrong reused build before setting runtime env or loading database config
+ok 6 - reject wrong reused build before setting runtime env or loading database config
+  ---
+  duration_ms: 5.9363
+  type: 'test'
+  ...
+# Subtest: exact freeze produces only inactive rehearsal receipt and binds unchanged W13 build
+ok 7 - exact freeze produces only inactive rehearsal receipt and binds unchanged W13 build
+  ---
+  duration_ms: 6.3064
+  type: 'test'
+  ...
+# Subtest: exact freeze retains all safety budgets, image/native/runtime identity and consumed lineage
+ok 8 - exact freeze retains all safety budgets, image/native/runtime identity and consumed lineage
+  ---
+  duration_ms: 2.5011
+  type: 'test'
+  ...
+# Subtest: freeze rejects invalid prior inventory without creating approval
+ok 9 - freeze rejects invalid prior inventory without creating approval
+  ---
+  duration_ms: 1.1187
+  type: 'test'
+  ...
+# Subtest: freeze rejects invalid reused build without creating approval
+ok 10 - freeze rejects invalid reused build without creating approval
+  ---
+  duration_ms: 0.5856
+  type: 'test'
+  ...
+# Subtest: freeze rejects existing packet without creating approval
+ok 11 - freeze rejects existing packet without creating approval
+  ---
+  duration_ms: 1.9031
+  type: 'test'
+  ...
+# Subtest: case-insensitive Windows env sanitizer keeps ComSpec, windir, Path, SystemRoot and strips secrets
+ok 12 - case-insensitive Windows env sanitizer keeps ComSpec, windir, Path, SystemRoot and strips secrets
+  ---
+  duration_ms: 2.0365
+  type: 'test'
+  ...
+# Subtest: sanitized environment retains required Windows keys and drops credentials/preloads
+ok 13 - sanitized environment retains required Windows keys and drops credentials/preloads
+  ---
+  duration_ms: 1.9409
+  type: 'test'
+  ...
+# Subtest: PostgreSQL cluster directory is under short space-free TEMP path
+ok 14 - PostgreSQL cluster directory is under short space-free TEMP path
+  ---
+  duration_ms: 1.2164
+  type: 'test'
+  ...
+# Subtest: real backend uses only isolated W13-R7 database/cache and disables all model-facing features
+ok 15 - real backend uses only isolated W13-R7 database/cache and disables all model-facing features
+  ---
+  duration_ms: 0.5628
+  type: 'test'
+  ...
+# Subtest: receipt must authorize exact packet, run, one attempt and no live calls
+ok 16 - receipt must authorize exact packet, run, one attempt and no live calls
+  ---
+  duration_ms: 2.7313
+  type: 'test'
+  ...
+# Subtest: Redis removal identity rejects wrong owner, image, name and malformed IDs
+ok 17 - Redis removal identity rejects wrong owner, image, name and malformed IDs
+  ---
+  duration_ms: 1.6309
+  type: 'test'
+  ...
+# Subtest: Redis plan is bounded, digest pinned, loopback-only and never pulls
+ok 18 - Redis plan is bounded, digest pinned, loopback-only and never pulls
+  ---
+  duration_ms: 0.356
+  type: 'test'
+  ...
+# Subtest: streaming hash detects changed files
+ok 19 - streaming hash detects changed files
+  ---
+  duration_ms: 20.0286
+  type: 'test'
+  ...
+# Subtest: command success waits for actual exit with direct file handles and closes evidence
+ok 20 - command success waits for actual exit with direct file handles and closes evidence
+  ---
+  duration_ms: 8.8691
+  type: 'test'
+  ...
+# Subtest: command deadline fails even when kill races a zero exit
+ok 21 - command deadline fails even when kill races a zero exit
+  ---
+  duration_ms: 109.9912
+  type: 'test'
+  ...
+# Subtest: nonzero and failed spawn cannot become command success
+ok 22 - nonzero and failed spawn cannot become command success
+  ---
+  duration_ms: 14.2824
+  type: 'test'
+  ...
+# Subtest: resource observer enforces 768MiB Rehearsal floor and rejects unreviewed floors
+ok 23 - resource observer enforces 768MiB Rehearsal floor and rejects unreviewed floors
+  ---
+  duration_ms: 7.4761
+  type: 'test'
+  ...
+# Subtest: browser rehearsal uses actual routes/auth and forbids inference rather than fake replies
+ok 24 - browser rehearsal uses actual routes/auth and forbids inference rather than fake replies
+  ---
+  duration_ms: 1.2475
+  type: 'test'
+  ...
+# Subtest: PowerShell launcher is Rehearsal-only with 768MiB floor, temp cluster cleanup and review-only guard
+ok 25 - PowerShell launcher is Rehearsal-only with 768MiB floor, temp cluster cleanup and review-only guard
+  ---
+  duration_ms: 1.5368
+  type: 'test'
+  ...
+# Subtest: browser policy permits reads/manual review but refuses model dispatch and external services
+ok 26 - browser policy permits reads/manual review but refuses model dispatch and external services
+  ---
+  duration_ms: 0.4432
+  type: 'test'
+  ...
+# Subtest: integrity verification checks every file with at most eight in-flight hashes
+ok 27 - integrity verification checks every file with at most eight in-flight hashes
+  ---
+  duration_ms: 35.361
+  type: 'test'
+  ...
+# Subtest: rehearsal preflight checks 768MiB RAM before Docker and verifies exact Redis image and absence
+ok 28 - rehearsal preflight checks 768MiB RAM before Docker and verifies exact Redis image and absence
+  ---
+  duration_ms: 1.0394
+  type: 'test'
+  ...
+# Subtest: rehearsal phase rejects build and requires exact sealed W13 build bindings
+ok 29 - rehearsal phase rejects build and requires exact sealed W13 build bindings
+  ---
+  duration_ms: 0.7797
+  type: 'test'
+  ...
+# Subtest: cleanup authority retains receipt and consumed-ledger checks
+ok 30 - cleanup authority retains receipt and consumed-ledger checks
+  ---
+  duration_ms: 0.4466
+  type: 'test'
+  ...
+# Subtest: phase memory validation enforces 768MiB default and rejects low/mislabelled/discontinuous observations
+ok 31 - phase memory validation enforces 768MiB default and rejects low/mislabelled/discontinuous observations
+  ---
+  duration_ms: 0.4828
+  type: 'test'
+  ...
+# Subtest: one-attempt ledger writes never overwrite prior evidence
+ok 32 - one-attempt ledger writes never overwrite prior evidence
+  ---
+  duration_ms: 3.2309
+  type: 'test'
+  ...
+# Subtest: rehearsal host validation requires clean exit, >=2 records, empty Job and temp cleanup
+ok 33 - rehearsal host validation requires clean exit, >=2 records, empty Job and temp cleanup
+  ---
+  duration_ms: 6.6607
+  type: 'test'
+  ...
+# Subtest: lean control projection contains no pin or source arrays and stays small with 768MiB floor
+ok 34 - lean control projection contains no pin or source arrays and stays small with 768MiB floor
+  ---
+  duration_ms: 0.7754
+  type: 'test'
+  ...
+# Subtest: PowerShell launcher rejects elevated Administrator shells before consumption
+ok 35 - PowerShell launcher rejects elevated Administrator shells before consumption
+  ---
+  duration_ms: 1.0796
+  type: 'test'
+  ...
+# Subtest: REHEARSAL_MINIMUM_MIB is exactly 768
+ok 36 - REHEARSAL_MINIMUM_MIB is exactly 768
+  ---
+  duration_ms: 1.7946
+  type: 'test'
+  ...
+# Subtest: backend.cjs uses local memory-parent.cjs with 768MiB floor, checks S.pgDataDir(), and never loads memory-r3.cjs
+ok 37 - backend.cjs uses local memory-parent.cjs with 768MiB floor, checks S.pgDataDir(), and never loads memory-r3.cjs
+  ---
+  duration_ms: 1.6929
+  type: 'test'
+  ...
+# Subtest: driver.cjs delegates PostgreSQL lifecycle to host PowerShell, verifies postmaster.pid, uses 768MiB parent recorder, and points next start read-only to W13 build with SF_W13_PHASE=build
+not ok 38 - driver.cjs delegates PostgreSQL lifecycle to host PowerShell, verifies postmaster.pid, uses 768MiB parent recorder, and points next start read-only to W13 build with SF_W13_PHASE=build
+  ---
+  duration_ms: 7.6141
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\test\\investigation-workspace-w13r7\\rehearsal-integration.test.cjs:18:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(src.includes('minimumAvailableMiB:S.REHEARSAL_MINIMUM_MIB'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w13r7\rehearsal-integration.test.cjs:20:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: W13 binding assertSnapshot passes read-only for SF_W13_PHASE=build and fails closed for rehearsal
+ok 39 - W13 binding assertSnapshot passes read-only for SF_W13_PHASE=build and fails closed for rehearsal
+  ---
+  duration_ms: 18.4687
+  type: 'test'
+  ...
+# Subtest: verifyBuild passes read-only against the sealed W13 build and matches pinned hashes
+ok 40 - verifyBuild passes read-only against the sealed W13 build and matches pinned hashes
+  ---
+  duration_ms: 758.9253
+  type: 'test'
+  ...
+# Subtest: memory() validates both parent and host logs at 768MiB and rejects 767.99MiB in either role
+ok 41 - memory() validates both parent and host logs at 768MiB and rejects 767.99MiB in either role
+  ---
+  duration_ms: 6.9687
+  type: 'test'
+  ...
+# Subtest: cleanup.cjs requires cleanup authority and verifies Redis identity before removal
+ok 42 - cleanup.cjs requires cleanup authority and verifies Redis identity before removal
+  ---
+  duration_ms: 0.9337
+  type: 'test'
+  ...
+# Subtest: driver.cjs runtime() verifies derived W13 build before and after and checks empty model ledger
+ok 43 - driver.cjs runtime() verifies derived W13 build before and after and checks empty model ledger
+  ---
+  duration_ms: 0.1456
+  type: 'test'
+  ...
+# Subtest: check.cjs verifyRehearsal() enforces pg-stop-host.json pgStopped and postmasterPidAbsent
+ok 44 - check.cjs verifyRehearsal() enforces pg-stop-host.json pgStopped and postmasterPidAbsent
+  ---
+  duration_ms: 0.1112
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 43
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 944.6372

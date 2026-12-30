@@ -1,0 +1,27 @@
+{
+  "good": {
+    "format": "SF_OPERATIONS_V1",
+    "checkedAt": 1797349293847,
+    "dependencies": {
+      "postgres": "up",
+      "redis": "up"
+    },
+    "migrations": "current",
+    "dispatcher": "idle",
+    "queue": {
+      "queued": 0,
+      "running": 0,
+      "failedLastHour": 0
+    },
+    "backup": "verified-fresh",
+    "ready": true,
+    "productionCalibrated": false
+  },
+  "rejectedFaults": [
+    "stale-backup",
+    "unverified-backup",
+    "stale-worker",
+    "quarantined-worker"
+  ],
+  "separateCgroup": true
+}

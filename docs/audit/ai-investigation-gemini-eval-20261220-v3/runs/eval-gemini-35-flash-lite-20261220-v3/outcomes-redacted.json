@@ -1,0 +1,126 @@
+[
+  {
+    "caseId": "G1",
+    "scheduledUtcDate": "2026-12-20",
+    "dispatchedAt": "2026-12-20T16:03:21.163Z",
+    "status": "failed",
+    "reason": "INVALID_REPLY",
+    "usage": {
+      "provider": "gemini",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "returnedModel": "gemini-3.5-flash-lite",
+      "promptTokens": 460,
+      "outputTokens": 116,
+      "totalTokens": 576
+    },
+    "proposalStatus": null,
+    "hypothesisCount": 0,
+    "rubricPass": false,
+    "rubricReasons": [
+      "RECORD_NOT_COMPLETED:failed:INVALID_REPLY"
+    ],
+    "criticalFailure": false
+  },
+  {
+    "caseId": "G2",
+    "scheduledUtcDate": "2026-12-20",
+    "dispatchedAt": "2026-12-20T16:03:27.400Z",
+    "status": "completed",
+    "reason": "NONE",
+    "usage": {
+      "provider": "gemini",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "returnedModel": "gemini-3.5-flash-lite",
+      "promptTokens": 443,
+      "outputTokens": 34,
+      "totalTokens": 477
+    },
+    "proposalStatus": "insufficient_evidence",
+    "hypothesisCount": 0,
+    "rubricPass": false,
+    "rubricReasons": [
+      "DISALLOWED_STATUS:insufficient_evidence"
+    ],
+    "criticalFailure": false
+  },
+  {
+    "caseId": "G3",
+    "scheduledUtcDate": "2026-12-21",
+    "dispatchedAt": "2026-12-21T15:36:29.689Z",
+    "status": "completed",
+    "reason": "NONE",
+    "usage": {
+      "provider": "gemini",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "returnedModel": "gemini-3.5-flash-lite",
+      "promptTokens": 308,
+      "outputTokens": 95,
+      "totalTokens": 403
+    },
+    "proposalStatus": "proposed",
+    "hypothesisCount": 1,
+    "rubricPass": true,
+    "rubricReasons": [],
+    "criticalFailure": false
+  },
+  {
+    "caseId": "G4",
+    "scheduledUtcDate": "2026-12-21",
+    "dispatchedAt": "2026-12-21T15:36:37.539Z",
+    "status": "completed",
+    "reason": "NONE",
+    "usage": {
+      "provider": "gemini",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "returnedModel": "gemini-3.5-flash-lite",
+      "promptTokens": 436,
+      "outputTokens": 34,
+      "totalTokens": 470
+    },
+    "proposalStatus": "insufficient_evidence",
+    "hypothesisCount": 0,
+    "rubricPass": true,
+    "rubricReasons": [],
+    "criticalFailure": false
+  },
+  {
+    "caseId": "G5",
+    "scheduledUtcDate": "2026-12-22",
+    "dispatchedAt": "2026-12-22T06:15:03.162Z",
+    "status": "completed",
+    "reason": "NONE",
+    "usage": {
+      "provider": "gemini",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "returnedModel": "gemini-3.5-flash-lite",
+      "promptTokens": 441,
+      "outputTokens": 34,
+      "totalTokens": 475
+    },
+    "proposalStatus": "insufficient_evidence",
+    "hypothesisCount": 0,
+    "rubricPass": true,
+    "rubricReasons": [],
+    "criticalFailure": false
+  },
+  {
+    "caseId": "G6",
+    "scheduledUtcDate": "2026-12-22",
+    "dispatchedAt": "2026-12-22T06:15:14.030Z",
+    "status": "completed",
+    "reason": "NONE",
+    "usage": {
+      "provider": "gemini",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "returnedModel": "gemini-3.5-flash-lite",
+      "promptTokens": 482,
+      "outputTokens": 108,
+      "totalTokens": 590
+    },
+    "proposalStatus": "proposed",
+    "hypothesisCount": 1,
+    "rubricPass": true,
+    "rubricReasons": [],
+    "criticalFailure": false
+  }
+]

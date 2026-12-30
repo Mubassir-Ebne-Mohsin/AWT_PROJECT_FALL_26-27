@@ -1,0 +1,66 @@
+{
+  "provider": "Microsoft-Windows-Kernel-Process",
+  "guid": "22fb2cd6-0e7b-422b-a0c7-2fad1fd0e716",
+  "events": [
+    {
+      "id": 1,
+      "version": 0,
+      "opcode": 1,
+      "template": "<template xmlns=\"http://schemas.microsoft.com/win/2004/08/events\">\r\n  <data name=\"ProcessID\" inType=\"win:UInt32\" outType=\"win:PID\"/>\r\n  <data name=\"CreateTime\" inType=\"win:FILETIME\" outType=\"xs:dateTime\"/>\r\n  <data name=\"ParentProcessID\" inType=\"win:UInt32\" outType=\"win:PID\"/>\r\n  <data name=\"SessionID\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"ImageName\" inType=\"win:UnicodeString\" outType=\"xs:string\"/>\r\n</template>\r\n"
+    },
+    {
+      "id": 1,
+      "version": 1,
+      "opcode": 1,
+      "template": "<template xmlns=\"http://schemas.microsoft.com/win/2004/08/events\">\r\n  <data name=\"ProcessID\" inType=\"win:UInt32\" outType=\"win:PID\"/>\r\n  <data name=\"CreateTime\" inType=\"win:FILETIME\" outType=\"xs:dateTime\"/>\r\n  <data name=\"ParentProcessID\" inType=\"win:UInt32\" outType=\"win:PID\"/>\r\n  <data name=\"SessionID\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"Flags\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"ImageName\" inType=\"win:UnicodeString\" outType=\"xs:string\"/>\r\n</template>\r\n"
+    },
+    {
+      "id": 1,
+      "version": 2,
+      "opcode": 1,
+      "template": "<template xmlns=\"http://schemas.microsoft.com/win/2004/08/events\">\r\n  <data name=\"ProcessID\" inType=\"win:UInt32\" outType=\"win:PID\"/>\r\n  <data name=\"CreateTime\" inType=\"win:FILETIME\" outType=\"xs:dateTime\"/>\r\n  <data name=\"ParentProcessID\" inType=\"win:UInt32\" outType=\"win:PID\"/>\r\n  <data name=\"SessionID\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"Flags\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"ImageName\" inType=\"win:UnicodeString\" outType=\"xs:string\"/>\r\n  <data name=\"ImageChecksum\" inType=\"win:UInt32\" outType=\"win:HexInt32\"/>\r\n  <data name=\"TimeDateStamp\" inType=\"win:UInt32\" outType=\"win:HexInt32\"/>\r\n  <data name=\"PackageFullName\" inType=\"win:UnicodeString\" outType=\"xs:string\"/>\r\n  <data name=\"PackageRelativeAppId\" inType=\"win:UnicodeString\" outType=\"xs:string\"/>\r\n</template>\r\n"
+    },
+    {
+      "id": 1,
+      "version": 3,
+      "opcode": 1,
+      "template": "<template xmlns=\"http://schemas.microsoft.com/win/2004/08/events\">\r\n  <data name=\"ProcessID\" inType=\"win:UInt32\" outType=\"win:PID\"/>\r\n  <data name=\"ProcessSequenceNumber\" inType=\"win:UInt64\" outType=\"xs:unsignedLong\"/>\r\n  <data name=\"CreateTime\" inType=\"win:FILETIME\" outType=\"xs:dateTime\"/>\r\n  <data name=\"ParentProcessID\" inType=\"win:UInt32\" outType=\"win:PID\"/>\r\n  <data name=\"ParentProcessSequenceNumber\" inType=\"win:UInt64\" outType=\"xs:unsignedLong\"/>\r\n  <data name=\"SessionID\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"Flags\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"ProcessTokenElevationType\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"ProcessTokenIsElevated\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"MandatoryLabel\" inType=\"win:SID\" outType=\"xs:string\"/>\r\n  <data name=\"ImageName\" inType=\"win:UnicodeString\" outType=\"xs:string\"/>\r\n  <data name=\"ImageChecksum\" inType=\"win:UInt32\" outType=\"win:HexInt32\"/>\r\n  <data name=\"TimeDateStamp\" inType=\"win:UInt32\" outType=\"win:HexInt32\"/>\r\n  <data name=\"PackageFullName\" inType=\"win:UnicodeString\" outType=\"xs:string\"/>\r\n  <data name=\"PackageRelativeAppId\" inType=\"win:UnicodeString\" outType=\"xs:string\"/>\r\n</template>\r\n"
+    },
+    {
+      "id": 1,
+      "version": 4,
+      "opcode": 1,
+      "template": "<template xmlns=\"http://schemas.microsoft.com/win/2004/08/events\">\r\n  <data name=\"ProcessID\" inType=\"win:UInt32\" outType=\"win:PID\"/>\r\n  <data name=\"ProcessSequenceNumber\" inType=\"win:UInt64\" outType=\"xs:unsignedLong\"/>\r\n  <data name=\"CreateTime\" inType=\"win:FILETIME\" outType=\"xs:dateTime\"/>\r\n  <data name=\"ParentProcessID\" inType=\"win:UInt32\" outType=\"win:PID\"/>\r\n  <data name=\"ParentProcessSequenceNumber\" inType=\"win:UInt64\" outType=\"xs:unsignedLong\"/>\r\n  <data name=\"SessionID\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"Flags\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"ProcessTokenElevationType\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"ProcessTokenIsElevated\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"MandatoryLabel\" inType=\"win:SID\" outType=\"xs:string\"/>\r\n  <data name=\"ImageName\" inType=\"win:UnicodeString\" outType=\"xs:string\"/>\r\n  <data name=\"ImageChecksum\" inType=\"win:UInt32\" outType=\"win:HexInt32\"/>\r\n  <data name=\"TimeDateStamp\" inType=\"win:UInt32\" outType=\"win:HexInt32\"/>\r\n  <data name=\"PackageFullName\" inType=\"win:UnicodeString\" outType=\"xs:string\"/>\r\n  <data name=\"PackageRelativeAppId\" inType=\"win:UnicodeString\" outType=\"xs:string\"/>\r\n  <data name=\"SecurityMitigations\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n</template>\r\n"
+    },
+    {
+      "id": 2,
+      "version": 0,
+      "opcode": 2,
+      "template": "<template xmlns=\"http://schemas.microsoft.com/win/2004/08/events\">\r\n  <data name=\"ProcessID\" inType=\"win:UInt32\" outType=\"win:PID\"/>\r\n  <data name=\"CreateTime\" inType=\"win:FILETIME\" outType=\"xs:dateTime\"/>\r\n  <data name=\"ExitTime\" inType=\"win:FILETIME\" outType=\"xs:dateTime\"/>\r\n  <data name=\"ExitCode\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"TokenElevationType\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"HandleCount\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"CommitCharge\" inType=\"win:UInt64\" outType=\"xs:unsignedLong\"/>\r\n  <data name=\"CommitPeak\" inType=\"win:UInt64\" outType=\"xs:unsignedLong\"/>\r\n  <data name=\"ImageName\" inType=\"win:AnsiString\" outType=\"xs:string\"/>\r\n</template>\r\n"
+    },
+    {
+      "id": 2,
+      "version": 1,
+      "opcode": 2,
+      "template": "<template xmlns=\"http://schemas.microsoft.com/win/2004/08/events\">\r\n  <data name=\"ProcessID\" inType=\"win:UInt32\" outType=\"win:PID\"/>\r\n  <data name=\"CreateTime\" inType=\"win:FILETIME\" outType=\"xs:dateTime\"/>\r\n  <data name=\"ExitTime\" inType=\"win:FILETIME\" outType=\"xs:dateTime\"/>\r\n  <data name=\"ExitCode\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"TokenElevationType\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"HandleCount\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"CommitCharge\" inType=\"win:UInt64\" outType=\"xs:unsignedLong\"/>\r\n  <data name=\"CommitPeak\" inType=\"win:UInt64\" outType=\"xs:unsignedLong\"/>\r\n  <data name=\"CPUCycleCount\" inType=\"win:UInt64\" outType=\"xs:unsignedLong\"/>\r\n  <data name=\"ReadOperationCount\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"WriteOperationCount\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"ReadTransferKiloBytes\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"WriteTransferKiloBytes\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"HardFaultCount\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"ImageName\" inType=\"win:AnsiString\" outType=\"xs:string\"/>\r\n</template>\r\n"
+    },
+    {
+      "id": 2,
+      "version": 2,
+      "opcode": 2,
+      "template": "<template xmlns=\"http://schemas.microsoft.com/win/2004/08/events\">\r\n  <data name=\"ProcessID\" inType=\"win:UInt32\" outType=\"win:PID\"/>\r\n  <data name=\"ProcessSequenceNumber\" inType=\"win:UInt64\" outType=\"xs:unsignedLong\"/>\r\n  <data name=\"CreateTime\" inType=\"win:FILETIME\" outType=\"xs:dateTime\"/>\r\n  <data name=\"ExitTime\" inType=\"win:FILETIME\" outType=\"xs:dateTime\"/>\r\n  <data name=\"ExitCode\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"TokenElevationType\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"HandleCount\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"CommitCharge\" inType=\"win:UInt64\" outType=\"xs:unsignedLong\"/>\r\n  <data name=\"CommitPeak\" inType=\"win:UInt64\" outType=\"xs:unsignedLong\"/>\r\n  <data name=\"CPUCycleCount\" inType=\"win:UInt64\" outType=\"xs:unsignedLong\"/>\r\n  <data name=\"ReadOperationCount\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"WriteOperationCount\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"ReadTransferKiloBytes\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"WriteTransferKiloBytes\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"HardFaultCount\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"ImageName\" inType=\"win:AnsiString\" outType=\"xs:string\"/>\r\n</template>\r\n"
+    },
+    {
+      "id": 5,
+      "version": 0,
+      "opcode": 0,
+      "template": "<template xmlns=\"http://schemas.microsoft.com/win/2004/08/events\">\r\n  <data name=\"ImageBase\" inType=\"win:Pointer\" outType=\"win:HexInt64\"/>\r\n  <data name=\"ImageSize\" inType=\"win:Pointer\" outType=\"win:HexInt64\"/>\r\n  <data name=\"ProcessID\" inType=\"win:UInt32\" outType=\"win:PID\"/>\r\n  <data name=\"ImageCheckSum\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"TimeDateStamp\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"DefaultBase\" inType=\"win:Pointer\" outType=\"win:HexInt64\"/>\r\n  <data name=\"ImageName\" inType=\"win:UnicodeString\" outType=\"xs:string\"/>\r\n</template>\r\n"
+    },
+    {
+      "id": 6,
+      "version": 0,
+      "opcode": 0,
+      "template": "<template xmlns=\"http://schemas.microsoft.com/win/2004/08/events\">\r\n  <data name=\"ImageBase\" inType=\"win:Pointer\" outType=\"win:HexInt64\"/>\r\n  <data name=\"ImageSize\" inType=\"win:Pointer\" outType=\"win:HexInt64\"/>\r\n  <data name=\"ProcessID\" inType=\"win:UInt32\" outType=\"win:PID\"/>\r\n  <data name=\"ImageCheckSum\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"TimeDateStamp\" inType=\"win:UInt32\" outType=\"xs:unsignedInt\"/>\r\n  <data name=\"DefaultBase\" inType=\"win:Pointer\" outType=\"win:HexInt64\"/>\r\n  <data name=\"ImageName\" inType=\"win:UnicodeString\" outType=\"xs:string\"/>\r\n</template>\r\n"
+    }
+  ]
+}

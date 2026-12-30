@@ -1,16 +1,8 @@
+import { TOPICS } from "@/lib/learn-content";
 // Fixed vocabularies from the prototype (SECTION 3 and SECTION 5). They decide which
 // dynamic URL segments are valid and what their titles and breadcrumbs say.
 
-export const LEARN_TOPICS: Record<string, string> = {
-  p95: "p95 latency",
-  caching: "Caching",
-  queues: "Queues",
-  replicas: "Read replicas",
-  "load-balancing": "Load balancing",
-  utilization: "Utilization (ρ)",
-  cdn: "CDNs",
-  regions: "Regions and latency",
-};
+export const LEARN_TOPICS: Record<string, string> = Object.fromEntries(TOPICS.map(topic => [topic.id, topic.title]));
 
 export const CHALLENGES: Record<string, string> = {
   "flash-sale": "Survive a flash sale",
@@ -75,11 +67,11 @@ export const WS_TABS: WorkspaceTab[] = [
     icon: "sparkle",
     phase: 3,
     fid: "C",
-    desc: "The AI improvement loop: suggestions chosen by the real bottleneck, applied to the canvas, with a before and after comparison.",
+    desc: "Fix the limiting component: engine-checked suggestions, the load ladder, what-if runs and designs other people published.",
     planned: [
-      "Suggestions ranked by impact, streamed in with reasoning",
-      "Apply one to see it on the canvas with a before and after diff",
-      "Keep, revert or try the next suggestion; each step is a version",
+      "See what limits the design and try ordinary fixes there",
+      "Find how far the design can go and what a traffic change does",
+      "Open or remix published designs that pass with the same limit",
     ],
   },
   {
@@ -108,6 +100,7 @@ export const WS_TABS: WorkspaceTab[] = [
       "Exported into the report",
     ],
   },
+  { id: "investigation", label: "Investigation", icon: "search", phase: 3, fid: "S", desc: "Investigate a saved simulation with reviewed hypotheses and bounded experiments.", planned: ["Review recorded evidence", "Approve exact tests", "Inspect every outcome"] },
 ];
 
 export const titleCase = (s: string) =>

@@ -1,0 +1,42 @@
+{
+  "reviewRoot": "C:\\Users\\mubas\\sf9-rc-b82381f-20261230",
+  "sourceSha256": "d088364422e39d5b485cadd657d3905cfe0d26be357cd0ca3553cb29bdd87fd0",
+  "imageSourceSha256": "11c0c1d28366551285cde087e7e11e6ee74f92108768e67df9e392735865843b",
+  "registryByteChecks": "PASS",
+  "uniqueRunIds": true,
+  "buildAndRehearsalInactive": true,
+  "entries": [
+    {
+      "invocation": "INV-04",
+      "runId": "s9-m7-build-20261230-b82381f-run1",
+      "relativePacket": "docs/audit/s9-m7-inv04-v7-20261230/release-packet.proposed.json",
+      "packetSha256": "245a875fa758f818465b168c3ed9eac01f4690c99619cc3b55bb77f923a9ed15",
+      "status": "INACTIVE_REVIEW_ONLY",
+      "readyForExecution": true,
+      "blockedBy": null,
+      "physicalExecution": false,
+      "attemptsAuthorized": 0,
+      "hostPins": 0,
+      "sourcePins": 1645,
+      "controlPins": 14,
+      "policy": "CANDIDATE_SOURCE_V2",
+      "dockerCliSameAsArchive": false
+    },
+    {
+      "invocation": "INV-05",
+      "runId": "s9-m7-rehearsal-20261230-b82381f-run1",
+      "relativePacket": "docs/audit/s9-m7-inv05-v13-20261230/release-packet.proposed.json",
+      "packetSha256": "771f67fa0263ee6be2462eaf0cb291b33efe680888045744722fafe3f0912b63",
+      "status": "INACTIVE_REVIEW_ONLY",
+      "readyForExecution": false,
+      "blockedBy": "INV04_IMAGE_MANIFEST",
+      "physicalExecution": false,
+      "attemptsAuthorized": 0,
+      "hostPins": 489,
+      "sourcePins": 1645,
+      "controlPins": 14,
+      "policy": "CANDIDATE_SOURCE_V2",
+      "dockerCliSameAsArchive": true
+    }
+  ]
+}

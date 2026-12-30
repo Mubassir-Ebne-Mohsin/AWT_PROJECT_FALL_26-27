@@ -1,0 +1,69 @@
+{
+  "format": "RL_SV_ENG_OFFLINE_VERIFICATION_R3",
+  "version": "RL-SV-P1-R3-ENG-1",
+  "head": "ba246e651c7b4adc1f2ebe364bd28dfeb5819f20",
+  "status": "SOURCE_ONLY_VERIFIED_INACTIVE_PACKET_NOT_EXECUTION_READY",
+  "packetId": "rl-sv-p1-r3-eng-screen1",
+  "packetSha256": "7485da1ea82eeda7325f7bd254b7f2d32450340ae28c2e2877265283f6367e66",
+  "inactiveReceiptSha256": "5209a8b11f9b85eed53708c9d0801381d42bfe23a1acbbbe2b8906b6eaac4035",
+  "baselineHash": "7c9d8399bcf7a49f4d4743de31fe2c4b263add127294acca7cfee866eed1f7d9",
+  "sourcePinsSha256": "6f00a85e42314a38bda35cc20ff6a7ae3cc3ed897ea88ba82456eb4e5ba397a8",
+  "sourcePinsCount": 13,
+  "rulesSha256": "475226cd4881c90c97ff921abd71318a04dc5f9d9f173744768bd8418784e005",
+  "rulesCount": 27,
+  "rulesEqualToR2": true,
+  "protectedFilesVerified": 172,
+  "frozenNativeHelpersVerified": 2,
+  "r2UntouchedBaselineRun": {
+    "tests": 46,
+    "passed": 46,
+    "failed": 0,
+    "exit": 0
+  },
+  "retainedRuns": [
+    {
+      "file": "run1.tap",
+      "tests": 30,
+      "passed": 25,
+      "failed": 5,
+      "exit": 1,
+      "note": "Initial run failures fixed in eng.test.mjs only (Zod too_big regex, valid <=200ms stub-timeout trace, idempotent fake ledger for R3_F11, mutable clone for R3_F13)."
+    },
+    {
+      "file": "run2.tap",
+      "tests": 30,
+      "passed": 30,
+      "failed": 0,
+      "exit": 0
+    }
+  ],
+  "deliberateFaults": {
+    "baselineGated": true,
+    "detected": 16,
+    "total": 16,
+    "mode": "DISPOSABLE_IN_MEMORY_MODULE_COPIES"
+  },
+  "syntaxChecks": {
+    "mjsModulesPassed": 7,
+    "packetBuilderPassed": true,
+    "powershellAstErrors": 0,
+    "powershellAstTokens": 337
+  },
+  "packetChecks": {
+    "verifyPacketStructure": true,
+    "inactiveReceiptRejectedCode": "RECEIPT_NOT_AUTHORIZED",
+    "attemptExists": false,
+    "runsExists": false
+  },
+  "launcherExecuted": false,
+  "receiptActivated": false,
+  "physicalExecutions": 0,
+  "physicalRuntimeAdapterBound": false,
+  "servicesStarted": 0,
+  "nativeCompilations": 0,
+  "colabConnected": false,
+  "engineeringValid": false,
+  "numericalAccepted": false,
+  "releaseAccepted": false,
+  "productionCalibrated": false
+}

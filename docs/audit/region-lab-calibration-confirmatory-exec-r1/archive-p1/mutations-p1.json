@@ -1,0 +1,90 @@
+{
+  "format": "RL_SV_CONFIRMATORY_RUNNER_MUTATIONS_R1",
+  "runAt": "2026-12-26T13:24:41.375Z",
+  "baselinePassed": true,
+  "mutationsTotal": 10,
+  "mutationsDetectedBehavioral": 10,
+  "allDetectedBehavioral": true,
+  "results": [
+    {
+      "id": "RM_01_BYPASS_SYNTHETIC_RECEIPT_REJECTION",
+      "file": "runner.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 6 - 6. Runner enforces preflight rejection before attempt consumption, cleanup, timing, bytes, receipts & no-retry"
+    },
+    {
+      "id": "RM_02_BYPASS_PRELAUNCH_RAM_FLOOR",
+      "file": "runner.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 6 - 6. Runner enforces preflight rejection before attempt consumption, cleanup, timing, bytes, receipts & no-retry"
+    },
+    {
+      "id": "RM_03_BYPASS_CLEANUP_VERIFICATION",
+      "file": "runner.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 6 - 6. Runner enforces preflight rejection before attempt consumption, cleanup, timing, bytes, receipts & no-retry"
+    },
+    {
+      "id": "RM_04_BYPASS_HELDOUT_FIT_CONTAMINATION",
+      "file": "pooled-fit.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 3 - 3. Locked 4x pooled fit enforces segment validity, sample floor, family and no held-out contamination"
+    },
+    {
+      "id": "RM_05_BYPASS_CROSS_FAMILY_FIT_GUARD",
+      "file": "pooled-fit.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 3 - 3. Locked 4x pooled fit enforces segment validity, sample floor, family and no held-out contamination"
+    },
+    {
+      "id": "RM_06_RELAX_FIT_SAMPLE_FLOOR",
+      "file": "pooled-fit.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 3 - 3. Locked 4x pooled fit enforces segment validity, sample floor, family and no held-out contamination"
+    },
+    {
+      "id": "RM_07_BYPASS_CONSTANT_CONTROL_PARITY",
+      "file": "evaluator.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 4 - 4. Strict primary evaluator enforces 26/26, 54/54, parity, improvement, and blocks diagnostic override"
+    },
+    {
+      "id": "RM_08_RELAX_54_OF_54_PRIMARY_GATE",
+      "file": "evaluator.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 4 - 4. Strict primary evaluator enforces 26/26, 54/54, parity, improvement, and blocks diagnostic override"
+    },
+    {
+      "id": "RM_09_ALLOW_STORAGE_CAP_EXCEEDED",
+      "file": "storage-store.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 7 - 7. Offline slot skips retained records, stops on time/byte reserve, and enforces post-ack allowance"
+    },
+    {
+      "id": "RM_10_ALLOW_CONTINUATION_BYPASS",
+      "file": "runner.mjs",
+      "syntaxOk": true,
+      "detected": true,
+      "detectionKind": "BEHAVIORAL",
+      "detectedBy": "not ok 6 - 6. Runner enforces preflight rejection before attempt consumption, cleanup, timing, bytes, receipts & no-retry"
+    }
+  ]
+}

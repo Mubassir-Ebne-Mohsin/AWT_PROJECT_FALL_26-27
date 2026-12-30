@@ -1,0 +1,123 @@
+{
+  "scope": "SOURCE_ONLY_COMPILER_STRATEGY_NOT_EXECUTION_PACKET",
+  "installedNext": "16.4.6",
+  "recommendedCandidate": "COLD_TURBOPACK_WITHOUT_FILESYSTEM_BUILD_CACHE",
+  "configurationDelta": {
+    "experimental": {
+      "turbopackFileSystemCacheForBuild": false
+    },
+    "typescript": {
+      "ignoreBuildErrors": false
+    }
+  },
+  "dryConfigurationChecks": {
+    "transpileSyntaxValid": true,
+    "installedSchemaAccepted": true,
+    "oneWorkerPreserved": true,
+    "typescriptErrorsNotIgnored": true,
+    "existingTurbopackCssRulesPreserved": true,
+    "securityHeadersFunctionPreserved": true,
+    "webpackHookAdded": false
+  },
+  "currentBuildCacheDefault": true,
+  "currentMainCompilerSample": {
+    "rssMiB": 381.171875,
+    "mainThreadHeapUsedMiB": 34.1585693359375,
+    "heapTotalMiB": 60.43359375,
+    "externalMiB": 4.117199897766113
+  },
+  "strategies": [
+    {
+      "id": "A",
+      "candidate": "Disable persistent build cache in isolated snapshot only",
+      "status": "RECOMMENDED_FOR_SOURCE_INTEGRATION",
+      "reason": "Fresh snapshots have no warm build cache; installed documentation recommends disabling cache persistence when it will not be reused.",
+      "measuredSavingsMiB": null
+    },
+    {
+      "id": "B",
+      "candidate": "Webpack with memory optimizations and a separate build worker",
+      "status": "COMPATIBILITY_WORK_REQUIRED",
+      "reason": "Supported by installed CLI/config, but the existing CSS pipeline is configured as a Turbopack loader. A switch alone is not qualified; loader integration and CSS parity must be proved.",
+      "measuredSavingsMiB": null
+    },
+    {
+      "id": "C",
+      "candidate": "Turbopack cache garbage collection/eviction",
+      "status": "NOT_FIRST_CHOICE",
+      "reason": "Installed docs limit memory eviction to dev; GC requires persistent cache and removes unreachable work rather than bounding the live cold compilation graph.",
+      "measuredSavingsMiB": null
+    }
+  ],
+  "unchangedSafety": {
+    "minimumAvailableMiB": 2048,
+    "minimumLogicalCpus": 4,
+    "acRequired": true,
+    "compilerV8HeapMiB": 768,
+    "memorySamplingMs": 500,
+    "buildPhaseMs": 540000,
+    "compilerCommandMs": 510000,
+    "preparationCommandMs": 120000,
+    "cleanupMs": 30000,
+    "automaticRetry": false,
+    "liveModelCallsAuthorized": false
+  },
+  "physicalBuildExecuted": false,
+  "nativeLoaded": false,
+  "actualTypeCheckExecuted": false,
+  "applicationFilesEdited": false,
+  "packetPrepared": false,
+  "receiptActivated": false,
+  "sourceReferences": [
+    {
+      "path": "web/next.config.ts",
+      "sha256": "44a06a130670a4d875a88444983bcad251966991423ec6fd799b3b455f5cbb47"
+    },
+    {
+      "path": "web/package.json",
+      "sha256": "ba346e4dfa4099ceefd02e8c4cf5dcc6bbd841c4125e56d0062675f9ee6ccf7a"
+    },
+    {
+      "path": "web/node_modules/@tailwindcss/turbopack/package.json",
+      "sha256": "4b3ca01bdaa01d8b38a785857222b42601a67bc0d900a148845f1118d3315f8d"
+    },
+    {
+      "path": "web/node_modules/.pnpm/next@16.4.6_@babel+core@7.2_60ba6e471d146ed82b7dce31ad70b41a/node_modules/next/dist/docs/01-app/02-guides/memory-usage.md",
+      "sha256": "11d31cb1485bb69f2c48b77e85a4dfdc66a6cd179d8de139b6b9316cd688bfd2"
+    },
+    {
+      "path": "web/node_modules/.pnpm/next@16.4.6_@babel+core@7.2_60ba6e471d146ed82b7dce31ad70b41a/node_modules/next/dist/docs/01-app/03-api-reference/05-config/01-next-config-js/turbopackFileSystemCache.md",
+      "sha256": "f6ae65705b9bc3997e6cc4b1aae3eba255b0af291acedae8f0271ef7ed98bb40"
+    },
+    {
+      "path": "web/node_modules/.pnpm/next@16.4.6_@babel+core@7.2_60ba6e471d146ed82b7dce31ad70b41a/node_modules/next/dist/docs/01-app/03-api-reference/05-config/01-next-config-js/turbopackMemoryEviction.md",
+      "sha256": "47a680b67eb471384b40d2475a7dc8a710daa13b6f469d76a7c4f1e86fd948ca"
+    },
+    {
+      "path": "web/node_modules/.pnpm/next@16.4.6_@babel+core@7.2_60ba6e471d146ed82b7dce31ad70b41a/node_modules/next/dist/docs/01-app/03-api-reference/05-config/01-next-config-js/turbopackGc.md",
+      "sha256": "bbb152e0f0ec2b478a7e0e30150cdc4b7fe08a95c793d8042a5d7fdb652d51db"
+    },
+    {
+      "path": "web/node_modules/.pnpm/next@16.4.6_@babel+core@7.2_60ba6e471d146ed82b7dce31ad70b41a/node_modules/next/dist/server/config-shared.js",
+      "sha256": "cc8b6197fd97a12b0d9257c9d7d4288347053fc8712b021d03c3bfad7a19cdd3"
+    },
+    {
+      "path": "web/node_modules/.pnpm/next@16.4.6_@babel+core@7.2_60ba6e471d146ed82b7dce31ad70b41a/node_modules/next/dist/server/config-schema.js",
+      "sha256": "21f7f8638d6085db6eda0e2f30a3f62902c06afd33c5faa3e074e69c115c690c"
+    },
+    {
+      "path": "web/node_modules/.pnpm/next@16.4.6_@babel+core@7.2_60ba6e471d146ed82b7dce31ad70b41a/node_modules/next/dist/build/turbopack-build/impl.js",
+      "sha256": "4f2b57169e543156bf28ab087565747843169f4104f8bd6fd08d130c75a92a01"
+    },
+    {
+      "path": "web/node_modules/.pnpm/next@16.4.6_@babel+core@7.2_60ba6e471d146ed82b7dce31ad70b41a/node_modules/next/dist/build/type-check.js",
+      "sha256": "09ccafabe63cde0bed5c9a4233efb0f055984ab9244e65449d5c3e59bbee0743"
+    }
+  ],
+  "limitations": [
+    "Schema/transpile checks are not full semantic TypeScript checking or a successful production build.",
+    "No quantitative memory saving or fit on the 8 GiB laptop is established.",
+    "RSS includes native/mapped/shared allocations and other thread heaps; main-thread heap does not attribute all process memory.",
+    "Do not infer a native hard memory cap or undocumented thread controls from experimental.cpus:1."
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "dateLocal": "2026-12-06",
+  "milestone": "S8-M4",
+  "status": "IMPLEMENTED_SOURCE_ONLY_NARROW_REREVIEW_PENDING",
+  "finding": "R3 mandatory acquisition seal/result integration",
+  "inventorySha256": "95ae313ab369018a005cf5019e2a6d9802d3b9d8a911a7903aa6b629cf55de3a",
+  "sourceFiles": 8,
+  "verification": {
+    "newTests": 9,
+    "combinedTests": 530,
+    "passed": 530,
+    "testFiles": 20,
+    "syntaxFiles": 8,
+    "behavioralFaults": 8,
+    "behavioralFaultsDetected": 8,
+    "priorPins": 256,
+    "priorV3Files": 18,
+    "priorV2ManifestUnchanged": true
+  },
+  "scopeLimitations": [
+    "Only journal-held roots and held/adopted postmaster identity are automatically assembled. Any additional descendant identity fails closed; no PID-only synthetic identity. Exact live descendant/configuration readiness remains a qualification-package gate.",
+    "No fresh-context independent reviewer used (solo, no subagents). Source correction requires narrow independent re-review before package acceptance.",
+    "Existing frozen/default paths preserved; prospective native entry must pin versioned session5/parent4/result4/cell5/campaign6 in a fresh package."
+  ],
+  "initialFailuresRetained": [
+    "Initial 0/4: fixture first child before fixed QPC admission snapshot.",
+    "Attempted pre-start clock shift invalidated observer clock intersection; corrected new in-memory fixture to advance only after observer clock binding.",
+    "Expanded 8/9: missing-Job mutation anchor did not match multiline source; corrected and now requires every requested fault to actually change source.",
+    "First fault run 6/8 classified as detected: hash and retention tests failed in their bodies as Error/TypeError, but strict checker requires AssertionError. Strengthened new positive/retention assertions; final 8/8 detects."
+  ],
+  "nativeCompiled": false,
+  "nativeExecuted": false,
+  "realWorker": false,
+  "postgresql": false,
+  "etw": false,
+  "physicalAttempts": 0,
+  "receiptActivation": false,
+  "existingTestsModified": 0,
+  "priorSourceFilesModified": 0,
+  "stage8Complete": false,
+  "historicalAccuracy": {
+    "passed": 29,
+    "failed": 9,
+    "inconclusive": 4,
+    "total": 42
+  },
+  "next": "Narrow independent review of exact eight-file inventory before inactive package/configuration acceptance or separately authorized compilation/qualification"
+}

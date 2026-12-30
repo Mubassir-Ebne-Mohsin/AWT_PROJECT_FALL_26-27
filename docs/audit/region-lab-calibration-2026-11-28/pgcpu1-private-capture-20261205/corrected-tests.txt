@@ -1,0 +1,27 @@
+✔ observation grants are private, immutable and require fresh extra input pins (1662.2223ms)
+✔ native spawn and real hook installation are unavailable to test-only authority (778.4595ms)
+✔ private host handshake, clock probes and raw seal bind actual owned PID and session (757.8202ms)
+✔ system scope is opt-in and malformed host identity cannot arm acquisition (1501.6883ms)
+✔ source loss, missing EOF and a forged transcript keep cleanup incomplete (2293.7419ms)
+✔ a timed-out native call stays invalid and pending ownership survives the wrapper (772.9231ms)
+✔ a host that does not exit cannot pass the original cleanup cutoff (766.967ms)
+✔ entry imports occur after hooks, and unobserved/corrupted entries close both ports (691.436ms)
+✔ an unknown module is refused before its loader runs and closed cells cannot load (728.8503ms)
+✔ worker bootstrap authenticates first, installs observation, then forwards activation once (723.2079ms)
+✔ parent bootstrap connects a private snapshot port and deregisters on cleanup (853.3653ms)
+✔ new launch routes both fake workers through the pinned bootstrap and private observation ports (2111.2258ms)
+✔ process exit before stdout drains does not discard the final native evidence (715.8544ms)
+✔ observation client disconnect deregisters hooks even without a close RPC (778.6547ms)
+✔ spawn failure before a PID exists is retained and cannot escape as an unhandled error (707.653ms)
+✔ observation request timeout is bounded and identity mismatch closes the observer (766.4325ms)
+✔ clock intervals must intersect before the native start command is sent (703.9275ms)
+✔ registered resolution metadata is pinned and unknown resolutions are rejected before lookup (667.3311ms)
+✔ timer setup failure rejects and clears the private observation request (700.9227ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19039.7845

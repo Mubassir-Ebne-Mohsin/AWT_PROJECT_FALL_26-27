@@ -1,0 +1,309 @@
+{
+  "kind": "timing-r2-stage-b-v3-r3-r4-source-verification",
+  "generatedAt": "2026-12-01T18:44:44.642Z",
+  "scope": "R3/R4 source-only Stage B integration and freshly pinned Stage B V3 proposed packet (zero compilation, zero native execution)",
+  "stageBCompilationExecuted": false,
+  "stageBNativeExecuted": false,
+  "stageCExecuted": false,
+  "stage8Complete": false,
+  "stageBV3Packet": {
+    "file": "calibration/region-lab/timing-feasibility-r2-stage-b-v3.proposed.json",
+    "sha256": "d330d3dded94f1dc0ffdf500bfa2cf6f5b98692c462b71df05189a2bbbcf7816",
+    "companionGuideFile": "docs/REGION-LAB-TIMING-R2-STAGE-B-V3-PROPOSAL.md",
+    "companionGuideSha256": "f04f5aecb508b6ba60399d54028502c2f71ed621167c18206d1cc09cf6d1cfb8",
+    "stageBSourceClosurePinCount": 30,
+    "stageBLocalImportClosureCount": 26,
+    "missingLocalImports": [],
+    "stageBSourceClosureInventorySha256": "970966f776ab6bab39049b9bcdf1c4de66fa386e5c72f8b315ed9d05efd8f8b2",
+    "packetPinsMatchLive": true
+  },
+  "changedAndNewFiles": {
+    "calibration/region-lab/lib/timing-r2-stage-b-runner.mjs": "5293f6d80f17e9e8ea0f018e924ba37a13b4c5591051c05deb4a144a9a4902f8",
+    "calibration/region-lab/lib/timing-r2-stage-b-fixtures.mjs": "daa253293d9dfc4b8f840111e95bdb754fd4788fda41af14d49b5e42698ad570",
+    "calibration/region-lab/timing-feasibility-r2-stage-b.mjs": "8f4b494270487b818daeee28f315e2b5ea803e74ffc1576ea5fb4bcdb305dc69",
+    "calibration/region-lab/lib/timing-r2-harness.mjs": "9c58a825bdfe720fbc5c8f0604c4ab4f4e2855eefdd1a285fafc494494207e80",
+    "calibration/region-lab/test/timing-r2-stage-b-runner.test.mjs": "08de1814ad41953747c2f584d0d981a30cc37cebd0734d48138b140d8fd90499",
+    "calibration/region-lab/test/timing-r2-stage-b-scheduling-watchdogs.test.mjs": "809e005051d0a7db63761d51d80cf9ebe280de4ac9846e4576b60e2a080e90a7",
+    "calibration/region-lab/test/timing-r2-stage-b-integration.test.mjs": "ab1f4d8cda8bada79748a6999b0c10c16b592f2900989d5e70facbbd8f6fda92",
+    "calibration/region-lab/timing-feasibility-r2-stage-b-v3.proposed.json": "d330d3dded94f1dc0ffdf500bfa2cf6f5b98692c462b71df05189a2bbbcf7816",
+    "docs/REGION-LAB-TIMING-R2-STAGE-B-V3-PROPOSAL.md": "f04f5aecb508b6ba60399d54028502c2f71ed621167c18206d1cc09cf6d1cfb8"
+  },
+  "archivedR2bBaselines": {
+    "timing-r2-stage-b-runner.mjs": "2c5f4adfa5bb9b29a72738300509276e5a957839b0cffb096159a0d94faf4929",
+    "timing-feasibility-r2-stage-b.mjs": "de53be03acddb7d7c844ce552c9dd5452ebf5d436ed56afb19d02174b5832611",
+    "timing-r2-harness.mjs": "f0c5e2cf9c8b42e049e3125e395df922fdd1f583155b1672b5b6b5a08a489bc5",
+    "timing-r2-stage-b-runner.test.mjs": "da0d7d1ecf21fdec0e3126689bdba08fadf5975241631985a3fc140af6f5e713",
+    "timing-r2-stage-b-scheduling-watchdogs.test.mjs": "cf4ea61d97d6092bef5ca9e6e2d0187e283f2c37df303175a0ac75a421b6681e",
+    "r2b-cleanup-proof-verification-v2.json": "4143805245755ccd5786fed737704404e9585e90c9d90e08d9cd483cde1e0177"
+  },
+  "initialFailuresAndFixesRecorded": [
+    {
+      "stage": "Initial test run after R4 strict observed count & stop-on-first-failure edits",
+      "observed": "3 expected failures across existing mocks: timing-r2-stage-b-runner.test.mjs (missing actualChildLaunches/actualPreLaunchRejectedRpcs & old loop-continue passedCount===9), timing-r2-stage-b-scheduling-watchdogs.test.mjs R2-4 check 1 (missing actualChildLaunches:1), and allowlist closure pending new integration test file.",
+      "fix": "Updated mock check fixtures in those 2 tests to supply observed counts and updated p3Fail to assert R4 stop-on-first-failure (passedCount===3, executedCount===4); preserved all prior watchdog/proof assertions."
+    },
+    {
+      "stage": "Initial R3-1 / R3-3 / R4-2 integration test run",
+      "observed": "Caught 2 real integration defects plus 2 test-harness bugs: (1) runStageBPhase1SequentialR2 / runStageBPhase2DualSamplerR2 and resolveBrokerFactory omitted receipt on createBrokerClient -> TIMING_R2_ENGINEERING_APPROVAL; (2) executeStageBCliR2 defaulted samplerKind to \"stage-b-isolated-native\" instead of \"stageB\" -> fell into OwnedHostSamplerR2 stageC branch -> TIMING_R2_PHYSICAL_NOT_AUTHORIZED; (3) test fixture V1/V2 prior binary hashes were swapped; (4) test virtual clock auto-drained timers without yielding microtasks between fires.",
+      "fix": "Passed receipt through Phase 1/2 and resolveBrokerFactory, fixed executeStageBCliR2 default samplerKind=\"stageB\", fixed V1/V2 pin fixtures in test, and switched virtual clock to single-timer-per-turn / deterministic check3Ready synchronization."
+    }
+  ],
+  "syntaxChecks": {
+    "total": 18,
+    "passed": 18,
+    "allPassed": true
+  },
+  "testSuites": {
+    "r2Suites": {
+      "exitCode": 0,
+      "total": 51,
+      "passed": 51,
+      "failed": 0,
+      "ok": true
+    },
+    "frozenCompatibleSuites": {
+      "exitCode": 1,
+      "total": 34,
+      "passed": 33,
+      "failed": 1,
+      "ok": false
+    },
+    "combinedTotal": 85,
+    "combinedPassed": 84,
+    "combinedFailed": 1
+  },
+  "liveDeferredCliChecks": {
+    "stageBV3BuildAndValidate": {
+      "args": [
+        "--max-old-space-size=192",
+        "calibration/region-lab/timing-feasibility-r2-stage-b.mjs",
+        "--build-and-validate",
+        "calibration/region-lab/timing-feasibility-r2-stage-b-v3.proposed.json"
+      ],
+      "exitCode": 2,
+      "stdout": "{\"allowed\":false,\"error\":\"TIMING_R2_STAGE_B_NOT_AUTHORIZED\",\"binariesExist\":false,\"r2LedgerExists\":false}",
+      "stderr": ""
+    },
+    "stageCPreflight": {
+      "args": [
+        "--max-old-space-size=192",
+        "calibration/region-lab/timing-feasibility-r2.mjs",
+        "--preflight"
+      ],
+      "exitCode": 2,
+      "stdout": "{\"ledgerFile\":\"C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\calibration\\\\region-lab\\\\timing-feasibility-runs\\\\timing-feasibility-r2-attempt-consumed.json\",\"ledgerExists\":false,\"ledgerReadable\":false,\"ledgerRunId\":null,\"attemptConsumed\":false,\"priorAttemptConsumed\":false,\"runDirectory\":null,\"error\":\"TIMING_R2_PHYSICAL_NOT_AUTHORIZED\",\"allowed\":false}",
+      "stderr": ""
+    },
+    "stageCMeasure": {
+      "args": [
+        "--max-old-space-size=192",
+        "calibration/region-lab/timing-feasibility-r2.mjs",
+        "--measure",
+        "--run-id=timing-r2-deferred-probe"
+      ],
+      "exitCode": 2,
+      "stdout": "{\"ledgerFile\":\"C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\calibration\\\\region-lab\\\\timing-feasibility-runs\\\\timing-feasibility-r2-attempt-consumed.json\",\"ledgerExists\":false,\"ledgerReadable\":false,\"ledgerRunId\":null,\"attemptConsumed\":false,\"priorAttemptConsumed\":false,\"runDirectory\":null,\"error\":\"TIMING_R2_PHYSICAL_NOT_AUTHORIZED\",\"allowed\":false}",
+      "stderr": ""
+    }
+  },
+  "mutations": {
+    "runtimeTotal": 8,
+    "runtimeCaught": 6,
+    "runtimeResults": [
+      {
+        "id": "R3M1_CLI_BYPASSES_STAGE_B_AUTH",
+        "exitStatus": 0,
+        "timedOut": false,
+        "assertionFailure": false,
+        "caught": false
+      },
+      {
+        "id": "R3M2_CLI_SKIPS_SOURCE_PIN_CHECK",
+        "exitStatus": 1,
+        "timedOut": false,
+        "assertionFailure": true,
+        "caught": true
+      },
+      {
+        "id": "R3M3_BUILD_THROWS_BEFORE_WRITING_FAILED_PROVENANCE",
+        "exitStatus": 1,
+        "timedOut": false,
+        "assertionFailure": true,
+        "caught": true
+      },
+      {
+        "id": "R3M4_ORCHESTRATOR_SKIPS_PARTIAL_SUMMARY_ON_BUILD_THROW",
+        "exitStatus": 1,
+        "timedOut": false,
+        "assertionFailure": true,
+        "caught": true
+      },
+      {
+        "id": "R4M5_PHASE3_SUBSTITUTES_EXPECTED_FOR_MISSING_ACTUAL_LAUNCHES",
+        "exitStatus": 1,
+        "timedOut": false,
+        "assertionFailure": true,
+        "caught": true
+      },
+      {
+        "id": "R4M6_PHASE3_CONTINUES_LOOP_AFTER_CHECK_FAILURE",
+        "exitStatus": 1,
+        "timedOut": false,
+        "assertionFailure": true,
+        "caught": true
+      },
+      {
+        "id": "R4M7_PHASE3_IGNORES_LAUNCH_COUNT_MISMATCH",
+        "exitStatus": 1,
+        "timedOut": false,
+        "assertionFailure": true,
+        "caught": true
+      },
+      {
+        "id": "R4M8_FIXTURE_ONABORT_FABRICATES_POSITIVE_PROOF",
+        "exitStatus": 0,
+        "timedOut": false,
+        "assertionFailure": false,
+        "caught": false
+      }
+    ],
+    "packetTotal": 7,
+    "packetCaught": 7,
+    "packetResults": [
+      {
+        "id": "PM1_SELF_AUTHORIZE_STAGE_B",
+        "caught": true,
+        "errorMessage": "Expected values to be strictly equal:\n\ntrue !== false\n"
+      },
+      {
+        "id": "PM2_ALLOW_DETERMINISTIC_FLAG",
+        "caught": true,
+        "errorMessage": "The expression evaluated to a falsy value:\n\n  assert.ok(!t.exactCommandArgs.includes('/deterministic'))\n"
+      },
+      {
+        "id": "PM3_OVERWRITE_FROZEN_V2_BROKER",
+        "caught": true,
+        "errorMessage": "The expression evaluated to a falsy value:\n\n  assert.ok(!t.outputBinaryFile.includes('timing-r1-win32-job-broker'))\n"
+      },
+      {
+        "id": "PM4_INVENTORY_HASH_DRIFT",
+        "caught": true,
+        "errorMessage": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '0000000000000000000000000000000000000000000000000000000000000000'\n- '970966f776ab6bab39049b9bcdf1c4de66fa386e5c72f8b315ed9d05efd8f8b2'\n"
+      },
+      {
+        "id": "PM5_PHASE3_LAUNCH_COUNT_MISMATCH",
+        "caught": true,
+        "errorMessage": "Expected values to be strictly equal:\n\n12 !== 13\n"
+      },
+      {
+        "id": "PM6_MARGIN_GATE_RELAXED",
+        "caught": true,
+        "errorMessage": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   limitMs: 300,\n-   limitMs: 250,\n    operator: '<='\n  }\n"
+      },
+      {
+        "id": "PM7_RAM_GATE_RELAXED",
+        "caught": true,
+        "errorMessage": "Expected values to be strictly equal:\n\n1024 !== 2048\n"
+      }
+    ],
+    "combinedTotal": 15,
+    "combinedCaught": 13
+  },
+  "preservationAndIsolation": {
+    "stageBBinariesAbsent": true,
+    "r2LedgerAbsent": true,
+    "screen1FileCount": 6,
+    "frozenV4PinsVerified": 44,
+    "frozenV4PinsTotal": 44,
+    "frozenV4InventorySha256": "c857ca480852f9d2852d57e82792db9c163f9f17e6fcd707921dfd4743182c75",
+    "frozenV4InventoryMatched": true,
+    "allPreservedArtifactsIntact": true,
+    "preservedChecks": {
+      "acceptedR1aTransport": {
+        "file": "calibration/region-lab/lib/timing-r2-win32-broker-client-v3.mjs",
+        "expected": "1a6974e5b6cc189b79f35e003385f53c564c50de626bc94da8afe777fa83c8f0",
+        "actual": "1a6974e5b6cc189b79f35e003385f53c564c50de626bc94da8afe777fa83c8f0",
+        "intact": true
+      },
+      "acceptedR1aTest": {
+        "file": "calibration/region-lab/test/timing-r2-broker-v3-wire-protocol.test.mjs",
+        "expected": "8e2d8bc2cb7491261c5ac55d2d8468d22c339a05794766f5c363afcfb576f68d",
+        "actual": "8e2d8bc2cb7491261c5ac55d2d8468d22c339a05794766f5c363afcfb576f68d",
+        "intact": true
+      },
+      "acceptedR1aAudit": {
+        "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-r1a-schema-fix-20261201/r1a-schema-verification.json",
+        "expected": "a5a2e8bf9ac94a47fb274962d78aa39c5694dc94cdc3c4d4244d202b9c3c5e77",
+        "actual": "a5a2e8bf9ac94a47fb274962d78aa39c5694dc94cdc3c4d4244d202b9c3c5e77",
+        "intact": true
+      },
+      "acceptedR2bAudit": {
+        "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-r2b-cleanup-proof-20261201/r2b-cleanup-proof-verification-v2.json",
+        "expected": "4143805245755ccd5786fed737704404e9585e90c9d90e08d9cd483cde1e0177",
+        "actual": "4143805245755ccd5786fed737704404e9585e90c9d90e08d9cd483cde1e0177",
+        "intact": true
+      },
+      "pinnedBrokerV3Cs": {
+        "file": "calibration/region-lab/native/timing-r2-win32-job-broker-v3.cs",
+        "expected": "cfbade5b7d7448ecf7436a15b14c0b33654dece0bbd840c9249ffedefc7f4723",
+        "actual": "cfbade5b7d7448ecf7436a15b14c0b33654dece0bbd840c9249ffedefc7f4723",
+        "intact": true
+      },
+      "pinnedPowerHelperCs": {
+        "file": "calibration/region-lab/native/timing-r2-win32-power-status.cs",
+        "expected": "c1dc900fefabe45f104e11a83f80bf118e0173e6d3d6ede9ad8159731ad91d36",
+        "actual": "c1dc900fefabe45f104e11a83f80bf118e0173e6d3d6ede9ad8159731ad91d36",
+        "intact": true
+      },
+      "deferredReceipt": {
+        "file": "calibration/region-lab/approval.timing-feasibility-r2.json",
+        "expected": "9debada6a56be5e2da523d8c4c5785a6efb5a0440426358344513d49c9a24a37",
+        "actual": "9debada6a56be5e2da523d8c4c5785a6efb5a0440426358344513d49c9a24a37",
+        "intact": true
+      },
+      "r2MasterProposal": {
+        "file": "calibration/region-lab/timing-feasibility-r2.proposed.json",
+        "expected": "5fd608ea329669fd2a274dcdfb4a955afb4e6ed8b7c0a77b6705523f9aa7af4b",
+        "actual": "5fd608ea329669fd2a274dcdfb4a955afb4e6ed8b7c0a77b6705523f9aa7af4b",
+        "intact": true
+      },
+      "stageBV1Proposal": {
+        "file": "calibration/region-lab/timing-feasibility-r2-stage-b.proposed.json",
+        "expected": "67f42749540d6f1e7f4524229e1e81f7b909a1727996461ba49f07e9307e7c74",
+        "actual": "67f42749540d6f1e7f4524229e1e81f7b909a1727996461ba49f07e9307e7c74",
+        "intact": true
+      },
+      "stageBV2Proposal": {
+        "file": "calibration/region-lab/timing-feasibility-r2-stage-b-v2.proposed.json",
+        "expected": "4965b6139d245270912bb60db6b1541d189fa248363aa7c25d09cba422b35d6d",
+        "actual": "4965b6139d245270912bb60db6b1541d189fa248363aa7c25d09cba422b35d6d",
+        "intact": true
+      },
+      "frozenBrokerV1Bin": {
+        "file": "calibration/region-lab/native/timing-r1-win32-job-broker.exe",
+        "expected": "04bee4e0a56baeceb0769cc6f46795d227350fbcbd6d278b8dffae4da0524871",
+        "actual": "04bee4e0a56baeceb0769cc6f46795d227350fbcbd6d278b8dffae4da0524871",
+        "intact": true
+      },
+      "frozenBrokerV2Bin": {
+        "file": "calibration/region-lab/native/timing-r1-win32-job-broker-v2.exe",
+        "expected": "3981d195e3ed88c73f900cfab19536951a8c390ea6a48b751d62d1e97b7e256f",
+        "actual": "3981d195e3ed88c73f900cfab19536951a8c390ea6a48b751d62d1e97b7e256f",
+        "intact": true
+      },
+      "r1ConsumedLedger": {
+        "file": "calibration/region-lab/timing-feasibility-runs/timing-feasibility-r1-attempt-consumed.json",
+        "expected": "09f2c813a29aaf1f6bbc7146ad66877e55b65d729f96ade73665538782adfe13",
+        "actual": "09f2c813a29aaf1f6bbc7146ad66877e55b65d729f96ade73665538782adfe13",
+        "intact": true
+      },
+      "v4PackageFile": {
+        "file": "docs/audit/stage8-antigravity-takeover/timing-screen-package-20261201-v2/timing-r1-v4-final-package-20261201-v2.json",
+        "expected": "d2593b14c725e3d8fc1cd803bcc056d27504728bfb72bb382a3d12024b388d29",
+        "actual": "d2593b14c725e3d8fc1cd803bcc056d27504728bfb72bb382a3d12024b388d29",
+        "intact": true
+      }
+    }
+  },
+  "overallVerificationPassed": false
+}

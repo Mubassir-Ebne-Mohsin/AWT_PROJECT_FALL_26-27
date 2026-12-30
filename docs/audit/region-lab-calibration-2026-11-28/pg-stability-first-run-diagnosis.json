@@ -1,0 +1,46 @@
+{
+  "kind": "saved-evidence-only-diagnosis",
+  "runId": "pg-stability-20261129-ready",
+  "verifiedManifestFiles": 22,
+  "sourceStable": true,
+  "attemptConsumed": true,
+  "totalClients": 605,
+  "completedQueries": 605,
+  "successfulClients": 605,
+  "unsentOrExpiredLabel": {
+    "earlySends": 49,
+    "actuallyUnsent": 0,
+    "actuallyExpired": 0,
+    "minimumSendDeltaMs": -1.5997035185791901,
+    "explanation": "Validator uses one label for early, absent and expired sends; these are early sends, not missing requests."
+  },
+  "lateness": {
+    "p99Ms": 14.786728581842908,
+    "maxMs": 15.453041835022304,
+    "p99LimitMs": 5,
+    "maxLimitMs": 50,
+    "explanation": "Separate genuine operational gate failure. Host scheduling or timer behavior is plausible; saved data cannot isolate the cause."
+  },
+  "lineage": {
+    "mismatchedAcquireTimestamp": 605,
+    "missingOrDuplicateAcquireEvent": 0,
+    "releaseMismatch": 0,
+    "minimumTimestampDifferenceMs": 0.00009999999747378752,
+    "maximumTimestampDifferenceMs": 0.010200000000622822,
+    "explanation": "Acquire handler samples acquiredAt then event() samples atWorker again. Validator requires exact equality. Evidence records real adjacent observations, not missing identities."
+  },
+  "resources": {
+    "preflightAvailableMiB": 2531.109375,
+    "minObservedMiB": 2378.421875,
+    "maxObservedMiB": 2661.19140625
+  },
+  "cleanup": {
+    "stopped": true,
+    "listenerAbsent": true
+  },
+  "classification": "inconclusive",
+  "notExecutedCells": 17,
+  "acceptance": false,
+  "productionCalibrated": false,
+  "stage8Complete": false
+}

@@ -1,0 +1,70 @@
+﻿TAP version 13
+# Subtest: 1. Design pin, all 27 rules, inactive auth, and 599+1 baseline preservation
+ok 1 - 1. Design pin, all 27 rules, inactive auth, and 599+1 baseline preservation
+  ---
+  duration_ms: 663.4225
+  type: 'test'
+  ...
+# Subtest: 2. Real V2 36-combination legacy 3-seed parity + all 13 new uint32 seeds accepted (zero simulation calls)
+ok 2 - 2. Real V2 36-combination legacy 3-seed parity + all 13 new uint32 seeds accepted (zero simulation calls)
+  ---
+  duration_ms: 1740.6706
+  type: 'test'
+  ...
+# Subtest: 3. Fixed rate anchor, effective utilization, C/M vs C/D parity, paired stub parity (CV 0.01 switch), and provenance guards
+ok 3 - 3. Fixed rate anchor, effective utilization, C/M vs C/D parity, paired stub parity (CV 0.01 switch), and provenance guards
+  ---
+  duration_ms: 4.4906
+  type: 'test'
+  ...
+# Subtest: 4. Planner (144+768=912 across 19 batches), 32 bootstrap specs, error retention, and origin distinction
+ok 4 - 4. Planner (144+768=912 across 19 batches), 32 bootstrap specs, error retention, and origin distinction
+  ---
+  duration_ms: 27.8974
+  type: 'test'
+  ...
+# Subtest: 5. Hand-computed balanced decomposition matches design-checks.json + incomplete grid rejected
+ok 5 - 5. Hand-computed balanced decomposition matches design-checks.json + incomplete grid rejected
+  ---
+  duration_ms: 1.7519
+  type: 'test'
+  ...
+# Subtest: 6. Timing residuals accounting + paired-probe CVVCCV validation & missing-pair INCONCLUSIVE
+ok 6 - 6. Timing residuals accounting + paired-probe CVVCCV validation & missing-pair INCONCLUSIVE
+  ---
+  duration_ms: 4.0506
+  type: 'test'
+  ...
+# Subtest: 7. Budget controller (fake clock/store): deadline persists across batches, 75s reserve, 3 slots, 64 MiB cap, checkpoint continuation
+ok 7 - 7. Budget controller (fake clock/store): deadline persists across batches, 75s reserve, 3 slots, 64 MiB cap, checkpoint continuation
+  ---
+  duration_ms: 4.1447
+  type: 'test'
+  ...
+# Subtest: 8. 10/10 baseline-gated behavioral deliberate faults (FM_01–FM_10)
+ok 8 - 8. 10/10 baseline-gated behavioral deliberate faults (FM_01–FM_10)
+  ---
+  duration_ms: 24.6613
+  type: 'test'
+  ...
+# Subtest: 9. Codex review remediation regressions (CR_01–CR_07)
+ok 9 - 9. Codex review remediation regressions (CR_01–CR_07)
+  ---
+  duration_ms: 22.216
+  type: 'test'
+  ...
+# Subtest: 10. Pass 3 contract corrections: persisted bytes, independent inputHash, frozen fit identity (CR3_01–CR3_08)
+ok 10 - 10. Pass 3 contract corrections: persisted bytes, independent inputHash, frozen fit identity (CR3_01–CR3_08)
+  ---
+  duration_ms: 2581.682
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5374.4732

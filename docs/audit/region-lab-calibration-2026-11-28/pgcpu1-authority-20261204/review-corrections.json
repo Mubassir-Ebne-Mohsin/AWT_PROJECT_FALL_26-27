@@ -1,0 +1,21 @@
+{
+  "initialReviewer": "Popper",
+  "initialP1": 0,
+  "initialP2": 4,
+  "findings": [
+    "Unconfirmed PG start blocked stop",
+    "Close marker failure skipped teardown and did not revoke child",
+    "Mutable child trust inputs",
+    "Control binary drift blocked owned cleanup"
+  ],
+  "regressionsAdded": true,
+  "sourceCorrectionsImplemented": true,
+  "independentFinalReview": "ACCEPTED_SOURCE_ONLY",
+  "reviewerRuntimeFailure": "Popper final re-review unavailable due usage limit; narrow re-review requested from existing Kuhn",
+  "initialHarnessError": "Adapter mutation harness incorrectly resolved node: imports as files; retained initial invalid results/logs, fixed relative-only rewriting and excluded import/syntax errors from detections; 12 final meaningful source mutations detected",
+  "oldTestsEdited": false,
+  "additionalIndependentReviewer": "Kuhn",
+  "additionalP2": "successful start followed by transient PID capture failure skipped reconciliation",
+  "additionalCorrection": "adopt whenever startIssued and pid missing; preserve separate actual startCommandSucceeded flag",
+  "regression": "successful start with a transient PID read failure still adopts and stops owned server"
+}

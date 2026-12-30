@@ -1,0 +1,32 @@
+{
+  "status": "OFFLINE_INVESTIGATION_AND_COMPONENT_REGRESSIONS_COMPLETE",
+  "regressions": 31,
+  "syntaxValidFaultsDetected": 13,
+  "syntaxChecks": 5,
+  "r5SavedChecksVerified": 12,
+  "w7SealedFilesVerified": 13,
+  "w7CompilerSourcesVerified": 48,
+  "allocationFinding": "Installed ReadStream._read allocates a fresh scratch buffer for each read and copies short reads; W7 opens a new stream per pinned file.",
+  "retentionFinding": "Saved helper ArrayBuffers fluctuate up to 65.83773994445801 MiB; heapUsed peaks at 15.881881713867188 MiB. This supports allocation churn but is not a heap-retainer graph or proof of a leak.",
+  "prototype": {
+    "slots": 8,
+    "chunkBytes": 65536,
+    "fixedScratchBytes": 524288,
+    "wholeFileBuffers": false,
+    "perFileHistoryRetained": false,
+    "integrated": false
+  },
+  "limitsChanged": false,
+  "newPacketPrepared": false,
+  "activation": false,
+  "physicalExecution": false,
+  "liveModelCalls": 0,
+  "buildAttempt": "W7_CONSUMED_NO_RETRY",
+  "rehearsal": "INACTIVE",
+  "limitations": [
+    "Saved samples identify allocation churn but not a complete allocation profile or heap-retainer graph.",
+    "No RSS improvement, timing, full build peak or 8 GiB fit was measured.",
+    "Pinned inventory still has its existing streaming parser; prototype targets per-file hash-buffer churn only.",
+    "Pinned files, deadline, observers, original eight-hash cap and all integrity checks remain mandatory."
+  ]
+}

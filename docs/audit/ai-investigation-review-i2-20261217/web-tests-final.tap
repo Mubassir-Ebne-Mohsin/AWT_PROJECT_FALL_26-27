@@ -1,0 +1,274 @@
+TAP version 13
+# Subtest: terminal retry 401 forgets the token and emits session expiry exactly once
+ok 1 - terminal retry 401 forgets the token and emits session expiry exactly once
+  ---
+  duration_ms: 141.5249
+  type: 'test'
+  ...
+# Subtest: refresh 429 preserves credentials and reports a temporary failure
+ok 2 - refresh 429 preserves credentials and reports a temporary failure
+  ---
+  duration_ms: 22.2591
+  type: 'test'
+  ...
+# Subtest: refresh 503 preserves credentials and reports a temporary failure
+ok 3 - refresh 503 preserves credentials and reports a temporary failure
+  ---
+  duration_ms: 20.4958
+  type: 'test'
+  ...
+# Subtest: refresh 403 preserves credentials and reports a temporary failure
+ok 4 - refresh 403 preserves credentials and reports a temporary failure
+  ---
+  duration_ms: 16.5425
+  type: 'test'
+  ...
+# Subtest: refresh credential rejection expires the session without retrying the resource
+ok 5 - refresh credential rejection expires the session without retrying the resource
+  ---
+  duration_ms: 17.5201
+  type: 'test'
+  ...
+# Subtest: refresh network failure preserves credentials and announces outage
+ok 6 - refresh network failure preserves credentials and announces outage
+  ---
+  duration_ms: 17.5447
+  type: 'test'
+  ...
+# Subtest: successful refresh retries once with the new bearer and unwraps data
+ok 7 - successful refresh retries once with the new bearer and unwraps data
+  ---
+  duration_ms: 22.0269
+  type: 'test'
+  ...
+# Subtest: API 404 maps to its system event; silent requests leave UI to caller
+ok 8 - API 404 maps to its system event; silent requests leave UI to caller
+  ---
+  duration_ms: 19.4591
+  type: 'test'
+  ...
+# Subtest: API 403 maps to its system event; silent requests leave UI to caller
+ok 9 - API 403 maps to its system event; silent requests leave UI to caller
+  ---
+  duration_ms: 10.9916
+  type: 'test'
+  ...
+# Subtest: API 429 maps to its system event; silent requests leave UI to caller
+ok 10 - API 429 maps to its system event; silent requests leave UI to caller
+  ---
+  duration_ms: 12.1864
+  type: 'test'
+  ...
+# Subtest: API 500 maps to its system event; silent requests leave UI to caller
+ok 11 - API 500 maps to its system event; silent requests leave UI to caller
+  ---
+  duration_ms: 13.8713
+  type: 'test'
+  ...
+# Subtest: HTML gateway 404 still opens not-found
+ok 12 - HTML gateway 404 still opens not-found
+  ---
+  duration_ms: 12.0305
+  type: 'test'
+  ...
+# Subtest: auth:false 401 is an inline credential failure with no refresh
+ok 13 - auth:false 401 is an inline credential failure with no refresh
+  ---
+  duration_ms: 13.3359
+  type: 'test'
+  ...
+# Subtest: caller cancellation is not an outage
+ok 14 - caller cancellation is not an outage
+  ---
+  duration_ms: 13.5276
+  type: 'test'
+  ...
+# Subtest: same-tab restore callers share one rotating-cookie request
+ok 15 - same-tab restore callers share one rotating-cookie request
+  ---
+  duration_ms: 8.8263
+  type: 'test'
+  ...
+# Subtest: two isolated tab modules serialize cookie rotation via Web Locks without token storage or broadcast
+ok 16 - two isolated tab modules serialize cookie rotation via Web Locks without token storage or broadcast
+  ---
+  duration_ms: 33.8301
+  type: 'test'
+  ...
+# Subtest: direct SESSION_EXPIRED without an in-memory token still announces reauthentication
+ok 17 - direct SESSION_EXPIRED without an in-memory token still announces reauthentication
+  ---
+  duration_ms: 9.7847
+  type: 'test'
+  ...
+# Subtest: malformed successful refresh preserves credentials and announces outage
+ok 18 - malformed successful refresh preserves credentials and announces outage
+  ---
+  duration_ms: 18.5016
+  type: 'test'
+  ...
+# Subtest: logout 503 clears the local token but rejects so the UI cannot claim server success
+ok 19 - logout 503 clears the local token but rejects so the UI cannot claim server success
+  ---
+  duration_ms: 17.7692
+  type: 'test'
+  ...
+# Subtest: invalid refresh envelope null cannot overwrite the current session
+ok 20 - invalid refresh envelope null cannot overwrite the current session
+  ---
+  duration_ms: 11.6386
+  type: 'test'
+  ...
+# Subtest: invalid refresh envelope {} cannot overwrite the current session
+ok 21 - invalid refresh envelope {} cannot overwrite the current session
+  ---
+  duration_ms: 10.2194
+  type: 'test'
+  ...
+# Subtest: invalid refresh envelope {"accessToken":"invalid","user":null} cannot overwrite the current session
+ok 22 - invalid refresh envelope {"accessToken":"invalid","user":null} cannot overwrite the current session
+  ---
+  duration_ms: 8.4606
+  type: 'test'
+  ...
+# Subtest: local scope keeps 429 with the caller; the default scope still announces it
+ok 23 - local scope keeps 429 with the caller; the default scope still announces it
+  ---
+  duration_ms: 8.3175
+  type: 'test'
+  ...
+# Subtest: local scope keeps 503 with the caller; the default scope still announces it
+ok 24 - local scope keeps 503 with the caller; the default scope still announces it
+  ---
+  duration_ms: 13.4217
+  type: 'test'
+  ...
+# Subtest: local scope keeps 403 with the caller; the default scope still announces it
+ok 25 - local scope keeps 403 with the caller; the default scope still announces it
+  ---
+  duration_ms: 7.5063
+  type: 'test'
+  ...
+# Subtest: local scope keeps 404 with the caller; the default scope still announces it
+ok 26 - local scope keeps 404 with the caller; the default scope still announces it
+  ---
+  duration_ms: 10.2332
+  type: 'test'
+  ...
+# Subtest: local scope keeps 500 with the caller; the default scope still announces it
+ok 27 - local scope keeps 500 with the caller; the default scope still announces it
+  ---
+  duration_ms: 8.4128
+  type: 'test'
+  ...
+# Subtest: local scope keeps a network failure local while a caller abort stays distinct
+ok 28 - local scope keeps a network failure local while a caller abort stays distinct
+  ---
+  duration_ms: 7.514
+  type: 'test'
+  ...
+# Subtest: local scope does not weaken session expiry or token refresh
+ok 29 - local scope does not weaken session expiry or token refresh
+  ---
+  duration_ms: 8.1015
+  type: 'test'
+  ...
+# Subtest: execution gets bounded 40 second allowance; generic API default stays 15 seconds
+ok 30 - execution gets bounded 40 second allowance; generic API default stays 15 seconds
+  ---
+  duration_ms: 22.9567
+  type: 'test'
+  ...
+# Subtest: out-of-range or non-finite timeout fails before dispatch
+ok 31 - out-of-range or non-finite timeout fails before dispatch
+  ---
+  duration_ms: 0.5938
+  type: 'test'
+  ...
+# Subtest: owner identity is bearer-derived, not sent in model bodies
+ok 32 - owner identity is bearer-derived, not sent in model bodies
+  ---
+  duration_ms: 3.063
+  type: 'test'
+  ...
+# Subtest: context guard refuses another design or run
+ok 33 - context guard refuses another design or run
+  ---
+  duration_ms: 0.3698
+  type: 'test'
+  ...
+# Subtest: malformed records cannot enter the review view
+ok 34 - malformed records cannot enter the review view
+  ---
+  duration_ms: 1.4728
+  type: 'test'
+  ...
+# Subtest: closed panel makes no request and opening never creates or executes work
+ok 35 - closed panel makes no request and opening never creates or executes work
+  ---
+  duration_ms: 55.9331
+  type: 'test'
+  ...
+# Subtest: default-off model is explicit and disabled while manual review is available
+ok 36 - default-off model is explicit and disabled while manual review is available
+  ---
+  duration_ms: 27.4311
+  type: 'test'
+  ...
+# Subtest: stale or dirty context disables creating new work
+ok 37 - stale or dirty context disables creating new work
+  ---
+  duration_ms: 7.9688
+  type: 'test'
+  ...
+# Subtest: saving a plan and approving experiments are separate explicit actions, all outcomes visible
+ok 38 - saving a plan and approving experiments are separate explicit actions, all outcomes visible
+  ---
+  duration_ms: 91.3556
+  type: 'test'
+  ...
+# Subtest: reopening saved state makes no automatic model or execution request
+ok 39 - reopening saved state makes no automatic model or execution request
+  ---
+  duration_ms: 28.2242
+  type: 'test'
+  ...
+# Subtest: saved investigation from another result is rejected inline
+ok 40 - saved investigation from another result is rejected inline
+  ---
+  duration_ms: 61.9326
+  type: 'test'
+  ...
+# Subtest: cancellation is explicit and outcomes stay in the saved view
+ok 41 - cancellation is explicit and outcomes stay in the saved view
+  ---
+  duration_ms: 17.9454
+  type: 'test'
+  ...
+# Subtest: failed model state retains its reported usage and cannot be mistaken for a proposal
+ok 42 - failed model state retains its reported usage and cannot be mistaken for a proposal
+  ---
+  duration_ms: 13.4781
+  type: 'test'
+  ...
+# Subtest: model prose is rendered as plain text and still needs explicit review
+ok 43 - model prose is rendered as plain text and still needs explicit review
+  ---
+  duration_ms: 18.856
+  type: 'test'
+  ...
+# Subtest: closing unmounts private review state
+ok 44 - closing unmounts private review state
+  ---
+  duration_ms: 19.1873
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3547.5885

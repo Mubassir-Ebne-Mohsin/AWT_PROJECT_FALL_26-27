@@ -1,0 +1,382 @@
+{
+  "format": "SF_S9_M4_RUNTIME_LOAD_PLAN_V1",
+  "status": "PLAN_ONLY_NOT_EXECUTABLE",
+  "date": "2026-12-13",
+  "timezone": "Asia/Dhaka",
+  "milestone": "S9-M4",
+  "milestoneComplete": false,
+  "stage9Complete": false,
+  "executionAuthorized": false,
+  "receiptActivated": false,
+  "nativeBuildRequired": false,
+  "implementationChangesAuthorized": false,
+  "referencePacket": {
+    "path": "docs/audit/region-lab-stage9-m4-workload-v18-20261212/runtime-qualification.proposed.json",
+    "sha256": "52f8a8eb2773e3f50da7a01aee35385f8facfec6494b3312927aa1732bb7e24d"
+  },
+  "measuredPrerequisite": {
+    "path": "docs/audit/s9-m4-memory-verifier-v2-20261213/saved-run-verification.json",
+    "sha256": "27d6e441599d09d894959c37193675c3630a378e6bdbdc3a083e3f53b5472fb7",
+    "qualificationGranted": false,
+    "minimumLocalAvailableMiB": 2371.5,
+    "minimumObserverAvailableMiB": 2372,
+    "parentPeakLocalRssMiB": 159.5859375,
+    "dispatchP99Ms": 0.1396999999997206,
+    "dispatchMaxMs": 4.664600000000064,
+    "sampledPagesOutputPerSecondMax": 0,
+    "wholeJobPeakKnown": false
+  },
+  "futureRegistration": {
+    "proposedRunId": "s9-m4-workload-v18-20261213-screen2",
+    "proposedDirectory": "docs/audit/s9-m4-workload-v18-screen2-20261213",
+    "state": "NOT_CREATED",
+    "attemptsAuthorized": 1,
+    "automaticRetry": false,
+    "rebuild": false,
+    "splicePriorCells": false,
+    "partialResume": false
+  },
+  "cells": [
+    {
+      "id": "control-healthy",
+      "kind": "control",
+      "reason": "DONE",
+      "forceUsed": false,
+      "measurementMs": 10000,
+      "setupMs": 5000,
+      "drainMs": 1000,
+      "cleanupMs": 5000,
+      "normalMs": 1000,
+      "mode": "healthy"
+    },
+    {
+      "id": "control-stall",
+      "kind": "control",
+      "reason": "WORKLOAD_LOOP_STALL",
+      "forceUsed": true,
+      "measurementMs": 10000,
+      "setupMs": 5000,
+      "drainMs": 1000,
+      "cleanupMs": 5000,
+      "normalMs": 1000,
+      "mode": "stall"
+    },
+    {
+      "id": "control-crash-descendant",
+      "kind": "control",
+      "reason": "CHILD_CRASH",
+      "forceUsed": true,
+      "measurementMs": 10000,
+      "setupMs": 5000,
+      "drainMs": 1000,
+      "cleanupMs": 5000,
+      "normalMs": 1000,
+      "mode": "crash-descendant"
+    },
+    {
+      "id": "control-no-hello",
+      "kind": "control",
+      "reason": "ACQUISITION_CUTOFF",
+      "forceUsed": true,
+      "measurementMs": 10000,
+      "setupMs": 5000,
+      "drainMs": 1000,
+      "cleanupMs": 5000,
+      "normalMs": 1000,
+      "mode": "no-hello"
+    },
+    {
+      "id": "control-leak-after-done",
+      "kind": "control",
+      "reason": "DONE",
+      "forceUsed": true,
+      "measurementMs": 10000,
+      "setupMs": 5000,
+      "drainMs": 1000,
+      "cleanupMs": 5000,
+      "normalMs": 1000,
+      "mode": "leak-after-done"
+    },
+    {
+      "id": "control-orphan-after-intermediate-exit",
+      "kind": "control",
+      "reason": "DONE",
+      "forceUsed": true,
+      "measurementMs": 10000,
+      "setupMs": 5000,
+      "drainMs": 1000,
+      "cleanupMs": 5000,
+      "normalMs": 1000,
+      "mode": "orphan-after-intermediate-exit"
+    },
+    {
+      "id": "power-30",
+      "kind": "power",
+      "samples": 30,
+      "measurementMs": 40000,
+      "setupMs": 5000,
+      "drainMs": 1000,
+      "cleanupMs": 5000,
+      "normalMs": 1000,
+      "mode": "power"
+    },
+    {
+      "id": "http-2000",
+      "kind": "http",
+      "variant": "B",
+      "requests": 2000,
+      "rps": 100,
+      "measurementMs": 22000,
+      "setupMs": 5000,
+      "drainMs": 1000,
+      "cleanupMs": 5000,
+      "normalMs": 1000,
+      "mode": "http"
+    },
+    {
+      "id": "overhead-1-A",
+      "kind": "http",
+      "variant": "A",
+      "requests": 2000,
+      "rps": 100,
+      "measurementMs": 22000,
+      "setupMs": 5000,
+      "drainMs": 1000,
+      "cleanupMs": 5000,
+      "normalMs": 1000,
+      "mode": "http"
+    },
+    {
+      "id": "overhead-2-B",
+      "kind": "http",
+      "variant": "B",
+      "requests": 2000,
+      "rps": 100,
+      "measurementMs": 22000,
+      "setupMs": 5000,
+      "drainMs": 1000,
+      "cleanupMs": 5000,
+      "normalMs": 1000,
+      "mode": "http"
+    },
+    {
+      "id": "overhead-3-B",
+      "kind": "http",
+      "variant": "B",
+      "requests": 2000,
+      "rps": 100,
+      "measurementMs": 22000,
+      "setupMs": 5000,
+      "drainMs": 1000,
+      "cleanupMs": 5000,
+      "normalMs": 1000,
+      "mode": "http"
+    },
+    {
+      "id": "overhead-4-A",
+      "kind": "http",
+      "variant": "A",
+      "requests": 2000,
+      "rps": 100,
+      "measurementMs": 22000,
+      "setupMs": 5000,
+      "drainMs": 1000,
+      "cleanupMs": 5000,
+      "normalMs": 1000,
+      "mode": "http"
+    },
+    {
+      "id": "overhead-5-A",
+      "kind": "http",
+      "variant": "A",
+      "requests": 2000,
+      "rps": 100,
+      "measurementMs": 22000,
+      "setupMs": 5000,
+      "drainMs": 1000,
+      "cleanupMs": 5000,
+      "normalMs": 1000,
+      "mode": "http"
+    },
+    {
+      "id": "overhead-6-B",
+      "kind": "http",
+      "variant": "B",
+      "requests": 2000,
+      "rps": 100,
+      "measurementMs": 22000,
+      "setupMs": 5000,
+      "drainMs": 1000,
+      "cleanupMs": 5000,
+      "normalMs": 1000,
+      "mode": "http"
+    }
+  ],
+  "rules": {
+    "status": "DRAFT_NOT_OWNER_APPROVED",
+    "host": {
+      "availableMiB": 2048,
+      "logicalCpus": 4,
+      "acRequired": true
+    },
+    "generator": {
+      "p99Ms": 5,
+      "maxMs": 50
+    },
+    "power": {
+      "count": 30,
+      "maxSampleMs": 1200
+    },
+    "overhead": {
+      "pairs": 3,
+      "timerP99DeltaMaxMs": 2,
+      "responseP50DeltaMaxMs": 1
+    },
+    "retry": false
+  },
+  "limits": {
+    "availableMiB": 2048,
+    "cpus": 4,
+    "readyMs": 1500,
+    "cleanupMs": 500,
+    "stdoutBytes": 4194304,
+    "stderrBytes": 4096,
+    "campaignMs": 450000,
+    "setupMs": 5000,
+    "parentReserveMs": 500,
+    "heartbeatMs": 250,
+    "heartbeatStaleMs": 2000,
+    "snapshotMs": 250,
+    "requestMs": 1000,
+    "eventBytes": 1048576,
+    "frameBytes": 8192,
+    "maxRecords": 22000,
+    "maxPendingHttp": 32
+  },
+  "policy": {
+    "memoryBytes": 268435456,
+    "activeProcessLimit": 32,
+    "killOnClose": true,
+    "breakawayAllowed": false,
+    "jobHandleInheritable": false
+  },
+  "maximumSerialCellBudgetMs": 408000,
+  "campaignCheckedDeadlineMs": 450000,
+  "overheadOrder": [
+    "A",
+    "B",
+    "B",
+    "A",
+    "A",
+    "B"
+  ],
+  "overheadPairs": [
+    [
+      "overhead-1-A",
+      "overhead-2-B"
+    ],
+    [
+      "overhead-4-A",
+      "overhead-3-B"
+    ],
+    [
+      "overhead-5-A",
+      "overhead-6-B"
+    ]
+  ],
+  "criteria": {
+    "allFourteenCellsRequired": true,
+    "allThreeOverheadPairsRequired": true,
+    "rawReplayRequired": true,
+    "hostCoverageRequired": true,
+    "cleanupRequired": true,
+    "freshOwnerApprovalRequired": true,
+    "numericalAcceptance": false,
+    "productionCalibrated": false
+  },
+  "boundaries": {
+    "memoryDiagnostic1536GateApplicable": false,
+    "newObserverDuringMeasurement": false,
+    "lowerRamFloor": false,
+    "changeNodeHeapFlags": false,
+    "changeOsTimerPriorityPowerSettings": false,
+    "keepNativeTopology": true,
+    "singleSerialSlot": true,
+    "fullStackServicesDuringScreen": false
+  },
+  "nextSteps": [
+    "Verify exact source-only registration readiness and bounded complete-suite host/resource retention",
+    "Prepare fresh context-only V18 profiles/nonces/paths, unchanged launcher and inactive receipt",
+    "Review exact pins, receipt-byte persistence and verifier/negative evidence",
+    "Obtain separate explicit owner approval of exact packet/plan/run",
+    "Owner executes one standalone screen with Codex closed and AC connected",
+    "Verify every raw case, all host coverage and three paired-overhead gates; retain all failures",
+    "Only after runtime qualification passes, prepare controlled extension accuracy acceptance and real-stack workflow evidence"
+  ],
+  "sources": [
+    {
+      "path": "docs/audit/region-lab-stage9-m4-workload-v18-20261212/runtime-qualification.proposed.json",
+      "sha256": "52f8a8eb2773e3f50da7a01aee35385f8facfec6494b3312927aa1732bb7e24d"
+    },
+    {
+      "path": "docs/audit/s9-m4-memory-verifier-v2-20261213/saved-run-verification.json",
+      "sha256": "27d6e441599d09d894959c37193675c3630a378e6bdbdc3a083e3f53b5472fb7"
+    },
+    {
+      "path": "docs/audit/s9-m4-memory-verifier-v2-20261213/verification-final.json",
+      "sha256": "e5e7210a5039e50fd7df1ff5688062799a603ae3d8f26b8955b077f1b6350e12"
+    },
+    {
+      "path": "docs/audit/s9-m4-memory-verifier-v2-20261213/artifact-inventory.json",
+      "sha256": "9aea2c9d1a70aa559ad753c3dc1381c9035597b81da8e55a6bfc14ad1865e1ed"
+    },
+    {
+      "path": "docs/REGION-LAB-STAGE9-M4-MEMORY-DIAGNOSTIC2-RESULT-2026-12-13.md",
+      "sha256": "49a7e9fb42554d402da924a04536ae83a0b1bbe64457632d6c4353de683292a3"
+    },
+    {
+      "path": "docs/REGION-LAB-STAGE9-SCOPE.md",
+      "sha256": "053a37efbb547e4d9ddcbae479f61e711e1d75ad17f859073f0f37542bb8ce74"
+    },
+    {
+      "path": "calibration/region-lab/stage9-qualification/workload-contract-v18.mjs",
+      "sha256": "2f41402983833a0b2aa385e2e31de336a530c3bddb173fd876c746863ace7982"
+    },
+    {
+      "path": "calibration/region-lab/stage9-qualification/qualification-preparation-v5.mjs",
+      "sha256": "ceaaf8401c5ba12f24038ffcc45c2659f4862ba9e01cd9d6881f9d7f4fa18ee0"
+    },
+    {
+      "path": "calibration/region-lab/stage9-qualification/workload-campaign-v18.mjs",
+      "sha256": "749644e380f2a0d966cb9ddfd8f148303bf0499f13b491a8f07fdf35c0290cbe"
+    },
+    {
+      "path": "calibration/region-lab/stage9-qualification/workload-cli-v18.mjs",
+      "sha256": "96ce90bf2bb916c32f24012ef5d9eae972b3ae2c4e8d4e34f0b58af168c1767d"
+    },
+    {
+      "path": "calibration/region-lab/stage9-qualification/workload-authority-v18.mjs",
+      "sha256": "af9578792b32eef9e2fe3bd70ebb16402abef4bd0095456e383e6316def1555c"
+    },
+    {
+      "path": "calibration/region-lab/stage9-qualification/workload-evaluation-v18.mjs",
+      "sha256": "c75a0f93a45c9336ffabbcc161611c47077730b045f203006c4dbcaf5dd124d3"
+    },
+    {
+      "path": "calibration/region-lab/stage9-qualification/workload-host-gate-v18.mjs",
+      "sha256": "c772b9bf3a01eb28a845042b55066f431d830b36eabad2e2500f317759e83f5f"
+    },
+    {
+      "path": "calibration/region-lab/stage9-qualification/workload-host-power-v18.mjs",
+      "sha256": "40c920c301e4fd79c4db097c6414918d93594cfdbd32dba0749307bfc90c9c45"
+    },
+    {
+      "path": "calibration/region-lab/stage9-qualification/workload-session-v18.mjs",
+      "sha256": "e3621d675ed44ab57064ba54aa691b8ca04fbdbf8ada3917c0b674d4ace80e64"
+    },
+    {
+      "path": "calibration/region-lab/stage9-qualification/private-spawner-v18.mjs",
+      "sha256": "ae9f14d311cc269ffff1b108acf7abb0c375e0c33e9fd707a249db46d3496e27"
+    }
+  ]
+}

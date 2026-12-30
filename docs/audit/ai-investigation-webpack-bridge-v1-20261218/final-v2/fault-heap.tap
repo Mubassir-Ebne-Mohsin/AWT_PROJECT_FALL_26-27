@@ -1,0 +1,259 @@
+FAULT_APPLIED:heap
+✔ nested CSS chain retains built-in rules, metadata, postcss and plugins (1.4274ms)
+✔ CSS Module and Lightning CSS chains keep their options and import counts (0.3889ms)
+✔ top-level CSS takeover, empty chains and missing built-in metadata reject (1.174ms)
+✔ duplicate, Sass, dynamic and ambiguous chains reject before applying changes (1.3777ms)
+✔ unsupported versions, invalid import counts and cyclic rules reject (0.6836ms)
+✔ Webpack profile keeps typechecking, serial workers and header/Turbopack objects (0.4583ms)
+✔ profile rejects ownership failure, existing hooks and skipped typechecking (6.6887ms)
+✔ profile schema accepts the proposal and preserves unchanged memory limits (160.2515ms)
+✔ worker success needs start, valid handshake, exit, close and raw memory (1.1792ms)
+✔ missing expected worker, handshake or close cannot pass (0.4673ms)
+✔ handshake parent/heap/recorder faults permanently reject success (0.4095ms)
+✔ abnormal exit is retained and cannot be repaired or accepted (0.2144ms)
+✔ unexpected close, duplicate PID and process errors reject (0.2099ms)
+✔ original deadline, backward clocks and missing handshake timeout stop (0.1687ms)
+✔ evidence I/O failures are stop conditions (0.1336ms)
+✔ worker raw memory rejects missing samples, wrong parent, skipped floor and invalid counters (0.6217ms)
+✔ snapshot copies cannot mutate worker truth (0.1049ms)
+✖ argument validation accepts reviewed space-containing preload and rejects lost/extra hooks (0.4948ms)
+✖ fork guard joins actual EventEmitter exit/close and restores only after reconciliation (0.5187ms)
+✔ explicit child env dropping preload fails before fork (0.29ms)
+✔ different executable, native spawn and untracked thread launch reject (0.5567ms)
+✖ closed or expired ledgers refuse launch before calling fork (0.2532ms)
+✔ compiler arguments explicitly bind Webpack, exact heap and complete build (3.6429ms)
+FAULT_APPLIED:heap
+✖ runtime installs explicit owned recorder and fast worker exits reconcile before next poll (2.0444ms)
+✖ missing child recorder handshake stops on exit before close (0.4251ms)
+✖ missing child close or child completion prevents successful root completion (0.2795ms)
+✖ 2047 MiB recorder sample produces stop sentinel and cannot complete (0.2283ms)
+✖ slow missing handshake expires at original bounded handshake time (0.2609ms)
+✖ memory evidence write failure cannot become verified completion (0.2563ms)
+✖ saved tree rejects absent evidence, wrong parent or run, false memory counts and missing journal events (1.1687ms)
+✖ empty compiler worker tree cannot be saved as a qualified root (0.3092ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 20
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 296.7996
+
+✖ failing tests:
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\policy.test.cjs:27:1
+✖ argument validation accepts reviewed space-containing preload and rejects lost/extra hooks (0.4948ms)
+  AssertionError [ERR_ASSERTION]: WORKER_HEAP_BINDING
+      at Object.assertNodeFlags (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\workers.cjs:3:801)
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\policy.test.cjs:27:106)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\policy.test.cjs:29:1
+✖ fork guard joins actual EventEmitter exit/close and restores only after reconciliation (0.5187ms)
+  Error: WORKER_ARGUMENT_BINDING
+      at Object.fail [as reject] (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\workers.cjs:5:498)
+      at Object.wrapped [as fork] (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\workers.cjs:7:917)
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\policy.test.cjs:29:131)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\policy.test.cjs:33:1
+✖ closed or expired ledgers refuse launch before calling fork (0.2532ms)
+  Error: WORKER_ARGUMENT_BINDING
+      at Object.fail [as reject] (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\workers.cjs:5:498)
+      at Object.wrapped [as fork] (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\workers.cjs:7:917)
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\policy.test.cjs:33:104)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:5:1
+✖ runtime installs explicit owned recorder and fast worker exits reconcile before next poll (2.0444ms)
+  AssertionError [ERR_ASSERTION]: WORKER_HEAP_BINDING
+      at Object.assertNodeFlags (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\workers.cjs:3:801)
+      at Object.install (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.cjs:10:17)
+      at Object.install (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:3:1277)
+      at completeTree (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:4:52)
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:5:111)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:6:1
+✖ missing child recorder handshake stops on exit before close (0.4251ms)
+  AssertionError [ERR_ASSERTION]: WORKER_HEAP_BINDING
+      at Object.assertNodeFlags (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\workers.cjs:3:801)
+      at Object.install (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.cjs:10:17)
+      at Object.install (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:3:1277)
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:6:95)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:7:1
+✖ missing child close or child completion prevents successful root completion (0.2795ms)
+  AssertionError [ERR_ASSERTION]: WORKER_HEAP_BINDING
+      at Object.assertNodeFlags (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\workers.cjs:3:801)
+      at Object.install (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.cjs:10:17)
+      at Object.install (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:3:1277)
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:7:151)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:8:1
+✖ 2047 MiB recorder sample produces stop sentinel and cannot complete (0.2283ms)
+  AssertionError [ERR_ASSERTION]: WORKER_HEAP_BINDING
+      at Object.assertNodeFlags (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\workers.cjs:3:801)
+      at Object.install (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.cjs:10:17)
+      at Object.install (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:3:1277)
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:8:103)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:9:1
+✖ slow missing handshake expires at original bounded handshake time (0.2609ms)
+  AssertionError [ERR_ASSERTION]: WORKER_HEAP_BINDING
+      at Object.assertNodeFlags (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\workers.cjs:3:801)
+      at Object.install (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.cjs:10:17)
+      at Object.install (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:3:1277)
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:9:101)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:10:1
+✖ memory evidence write failure cannot become verified completion (0.2563ms)
+  AssertionError [ERR_ASSERTION]: WORKER_HEAP_BINDING
+      at Object.assertNodeFlags (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\workers.cjs:3:801)
+      at Object.install (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.cjs:10:17)
+      at Object.install (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:3:1277)
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:10:99)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:11:1
+✖ saved tree rejects absent evidence, wrong parent or run, false memory counts and missing journal events (1.1687ms)
+  AssertionError [ERR_ASSERTION]: WORKER_HEAP_BINDING
+      at Object.assertNodeFlags (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\workers.cjs:3:801)
+      at Object.install (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.cjs:10:17)
+      at Object.install (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:3:1277)
+      at completeTree (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:4:52)
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:11:829)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:12:1
+✖ empty compiler worker tree cannot be saved as a qualified root (0.3092ms)
+  AssertionError [ERR_ASSERTION]: WORKER_HEAP_BINDING
+      at Object.assertNodeFlags (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\workers.cjs:3:801)
+      at Object.install (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.cjs:10:17)
+      at Object.install (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:3:1277)
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:12:98)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

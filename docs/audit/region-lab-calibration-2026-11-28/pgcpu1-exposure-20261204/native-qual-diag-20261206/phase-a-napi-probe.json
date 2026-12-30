@@ -1,0 +1,45 @@
+{
+  "format": "pgcpu1-napi-thread-probe-qual-v1",
+  "addonPath": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\.runtime\\pgcpu1-review4\\runtime-thread-probe-v1.node",
+  "addonSha256": "5a15a28b8d33a7cac4c48d6636ad24a2baf3ee7cc31c3c8ca1bf9786683cf514",
+  "nodeVersion": "v24.14.1",
+  "mainProof": {
+    "format": "pgcpu1-worker-native-thread-v1",
+    "challenge": "f6a9c65779f83f0b4875d1318d3746736599f2791198ef721815d43355cab299",
+    "pid": 11604,
+    "osThreadId": 11288,
+    "creationToken": "134410399694420614",
+    "threadCreationToken": "134410399694420633",
+    "beforeQpc": "391211898145",
+    "throughQpc": "391211898206",
+    "frequency": "10000000"
+  },
+  "workerProof": {
+    "format": "pgcpu1-worker-native-thread-v1",
+    "challenge": "f7914aaea2480f7f90e43179538e9e7dfa72c32fb63b3a985d07bc23f758406f",
+    "pid": 11604,
+    "osThreadId": 8100,
+    "creationToken": "134410399694420614",
+    "threadCreationToken": "134410399696394185",
+    "beforeQpc": "391212962885",
+    "throughQpc": "391212962932",
+    "frequency": "10000000"
+  },
+  "distinctOsThreads": true,
+  "sameProcess": true,
+  "negativeChallengesRejected": [
+    {
+      "bad": "too-short",
+      "error": "PGCPU1_THREAD_CHALLENGE"
+    },
+    {
+      "bad": "ZZZZZZZZZZZZ",
+      "error": "PGCPU1_THREAD_CHALLENGE"
+    },
+    {
+      "bad": "000000000000",
+      "error": "PGCPU1_THREAD_CHALLENGE"
+    }
+  ],
+  "passed": true
+}

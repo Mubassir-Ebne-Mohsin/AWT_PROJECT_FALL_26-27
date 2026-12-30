@@ -25,6 +25,18 @@ class FakeRedisClient {
     return "OK";
   }
 
+  /** Implements only the atomic cutoff script used by TokenStore; other Lua is a test error. */
+  async eval(script: string, options: { keys: string[]; arguments: string[] }) {
+    this.assertOpen();
+    if (!script.includes("local cutoff = math.max") || options.keys.length !== 1)
+      throw new Error("Unsupported fake Redis script");
+    const key = options.keys[0], existing = this.live(key);
+    const cutoff = Math.max(Number(existing?.value ?? -1), Number(options.arguments[0]));
+    const ttl = Math.max((existing?.expiresAt ?? Date.now()) - Date.now(), Number(options.arguments[1]));
+    this.store.set(key, { value: String(cutoff), expiresAt: Date.now() + ttl });
+    return "OK";
+  }
+
   async get(key: string) {
     this.assertOpen();
     return this.live(key)?.value ?? null;
@@ -35,9 +47,21 @@ class FakeRedisClient {
     return this.live(key) ? 1 : 0;
   }
 
+  async del(key: string) {
+    this.assertOpen();
+    const had = this.live(key) ? 1 : 0;
+    this.store.delete(key);
+    return had;
+  }
+
   async ping() {
     this.assertOpen();
     return "PONG";
+  }
+
+  /** Forget everything, so one test's counters or back-off never reach the next. */
+  clear() {
+    this.store.clear();
   }
 
   private assertOpen() {
@@ -47,6 +71,9 @@ class FakeRedisClient {
 
 export class FakeRedisCacheService {
   readonly client = new FakeRedisClient();
+  reset() {
+    this.client.clear();
+  }
   getClient() {
     return this.client as unknown as ReturnType<RedisCacheService["getClient"]>;
   }

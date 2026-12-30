@@ -1,0 +1,51 @@
+# PG-CPU1 adapter and evidence design — 2026-12-04
+
+Status: source-only engineering/design under active S8-M4. The new integration accepts synthetic engineering artifacts only. No real pg client, HTTP listener, cluster, worker, native helper, settings change, physical run, fitting, receipt or execution registration is created. `assertPgCpu1PhysicalStartAllowed()` always refuses. This document is not a source-frozen physical packet.
+
+The approved source-only method is `m4-postgres-cpu1-method.proposed.json`, SHA256 `7b78939a3880986d4b13809f0fc1e7f9001ef22044e75ec5b2e15fa87c04032b`. Its historical flags remain unchanged; the separate owner source-only approval does not authorize measurements. Keep old sleep/control evidence and consumed ledgers untouched.
+
+## Future physical adapter boundary
+
+The coordinator owns the fixed loopback HTTP transport, immutable planned arrivals/client deadlines, resource monitoring, exclusive ledger and artifact writer. A dedicated worker owns exactly two persistent PostgreSQL clients, the bounded FIFO allocator and complete SQL/lease timeline. The database is a separately initialized, labeled disposable cluster whose ownership/path/port/source/binary pins are checked before startup. No `.env`, owner services/data, arbitrary hostname/SQL or target path is permitted.
+
+Required order, to be implemented and independently reviewed before an executable packet:
+
+1. Verify exact source/binary/protocol/plan/registration hashes and namespace ownership; enforce one-shot receipt/ledger policy. Physical start is unavailable in the current integration.
+2. Perform inherited RAM/CPU/AC checks and start only task-owned frozen containment/pacer/sampler services. Startup, request, drain and teardown waits must be individually bounded; retain uncertain cleanup rather than interpreting a free port as proof of ownership cleanup. No new native build is implied.
+3. Open a fresh pair of dedicated clients. Apply only the four approved session settings, collect actual effective settings, execute exactly one fixed checksum query per client, and validate normalized results. The existing synthetic setup guard is a comparison oracle, not proof that a session was configured. A failed connection/setting/checksum/SQL operation stops the cell; no reconnect/retry or query adjustment.
+4. Freeze generator source and exact Poisson root plans, run the prescribed warmup, then measured exposure. The coordinator retains all scheduled roots including rejection/not-sent/error/timeout; it cannot silently change offered RPS or postpone issuance. The worker retains every admitted job, including jobs whose client timed out. SQL statement timeout is distinct from client deadline and never a success.
+5. Record authoritative ordered offer/admission/reservation/query/completion/release rows, plus client observations, sampler wire proof and cleanup evidence. Transfer root/job identity across IPC, not invented cross-process timestamps. Entire HTTP handler boundaries and client latencies should use the coordinator's clock; lease/query demand stays entirely in the worker's clock. Handler duration includes dispatch, worker queueing and completion messaging, preventing a second IPC residual.
+6. Stop issuance once the planned window ends or a required operational guard fails. Drain only within the approved bound; do not cancel or discard admitted work at client timeout. Close the two clients, stop the owned cluster and verify containment/listener cleanup under bounded failure handling. Partial records remain immutable evidence; incomplete cleanup/drain is inconclusive.
+7. Exclusive-create byte manifests and reports. Recompute lineage, metrics and qualification outside the collector. A favorable qualification result never automatically activates fitting or starts another phase.
+
+The current allocator is a **synthetic command/state reference**, with one synthetic clock and client records. A real adapter needs a separately versioned physical schema and implementation: never relabel its snapshots as physical measurements. The new provenance/analysis entry also refuses physical origin. Operational/native proof validators cannot be replaced by supplied booleans in the physical path.
+
+## Clock integration
+
+`pgcpu1-clock-v1.mjs` computes offset **intervals**, not a fitted midpoint. For a synthetic probe parent-send p0, worker-receive w1, worker-send w2, parent-receive p3, the possible worker→parent offset is [p0−w1,p3−w2], conditional on nonnegative message transit and equal clock rate/constant offset. Intersect all brackets and reject inconsistent, inverted, nonfinite or missing evidence. The engineering profile requires at least two ordered probes, at most 2,000 ms between probe sends, width at most 1 ms, and coverage of the full requested worker interval.
+
+Those 1 ms/2 s limits are an explicit **engineering profile**, not an already approved physical clock policy or proof of bounded oscillator drift. Probe agreement does not establish behavior between probes. `physicalClockVerified` always stays false. Before a physical packet, choose and independently substantiate a monotonic-source/rate/drift/uncertainty contract, freeze its exact byte version, and reject unsupported mappings. Do not infer drift bounds from favorable endpoint samples or change global Windows timers/power settings.
+
+Qualification query/lease statistics use local worker duration differences only. Client outcome/window membership must be tied to the independently registered parent root identities in the future physical schema. Cross-clock resource coverage uses the complete translated interval: host samples must bracket the earliest possible worker start and latest possible worker end, including uncertainty. No mixed-clock scalar subtraction is introduced. The synthetic integration verifies this interval arithmetic; it does not establish a real hardware clock bridge.
+
+## Byte provenance and ownership
+
+`pgcpu1-provenance-v1.mjs` accepts exact proposal, registration and manifest bytes plus nine named cell-artifact byte strings. An external trust object pins registration/manifest SHA256, run ID, source-inventory digest and exposed run/seed/artifact exclusions. It does not accept hashes supplied only by the artifacts themselves. The pinned proposal fixes the exact nine cell identities/order/RPS/seeds. The registration pins each complete plan and parent/worker clock identities. The manifest pins byte lengths and SHA256 of exactly the expected `cells/<cellId>.json` files; no filesystem paths are opened.
+
+Caps: registration 16 MiB, manifest 64 KiB, each cell 16 MiB and all cells together 128 MiB; root plans at most 50,000 per cell. Schema/context/hash/length/plan/count mismatches and known exposure collisions refuse verification. Artifacts cannot silently replace the registration's plans. Expected hash/exposure/source-registry completeness and authenticity remain outside this pure validator: a future physical packet must independently freeze and verify the full source tree and full historical exposure registry. The deterministic fake tests are not a Poisson generator or evidence of real offered rate.
+
+## Qualification integration
+
+`analyzePgCpu1SyntheticQualification()` composes byte verification, the accepted allocator-evidence replay, setup comparison, clock intervals, host coverage and cleanup declarations, then statistics. Every report is labeled synthetic; `acceptance`, `canFit`, `physicalExecutionAuthorized`, `productionCalibrated` and `stage8Complete` remain false.
+
+The fake operational profile checks initial ≥2,048 MiB RAM, during ≥1,536 MiB, ≥4 CPUs, AC Online, monitoring gaps ≤2,000 ms, full translated exposure coverage, clean stopped worker/cluster/listener, zero unresolved jobs/containers and cleanup ≤5,000 ms. Missing/nonfinite/failing data is inconclusive. Real wire-level containment, sampler ownership, shutdown and observed host state remain unimplemented; supplied synthetic cleanup declarations cannot certify physical cleanup.
+
+The analyzer keeps admitted completed work even when its client timed out. Scheduled root identity/window membership controls the measured resource cohort; it does not select successful clients. It checks all three metrics (`queryElapsed`, `leaseLower`, `leaseUpper`) with mean and nearest-rank p95, pooled and separately for each client. For each seed, compare 64 and 256 RPS against 8 RPS: **108 mandatory contrasts**. Numerical thresholds remain max(5%,0.5 ms) for mean and max(10%,1 ms) for diagnostic p95, inclusive.
+
+Every cell requires at least 400 complete measured resource spans and 200 per client; diagnostic p95 needs 200. These do not replace the 1,000-successful-client acceptance p95 gate. Compute pooled/per-client chronological lag-1 query correlations, and acquisition-index client0/client1 correlations at lags −1,0,+1 with ≥200 pairs: **54 required dependence checks** across nine cells. A 200-row client sequence does not necessarily provide 200 lagged cross-client pairs; unavailable support remains inconclusive. Zero variance is reported as constant rather than NaN. |r|>0.2 flags unsupported; these are descriptive screens, not independence/confidence proofs.
+
+Any invalid/missing/under-sampled required evidence takes precedence as `inconclusive`; retain available numerical/dependence flags from other valid evidence. If operational evidence is valid but a screen fails, report `candidate_unsupported`; otherwise the synthetic branch exercises `candidate_for_fresh_fitting_only` but `canFit` remains false. No fitted profiles, query/cardinality tuning, retries, per-load means or automatic phase transition occur.
+
+## What remains before a physical packet
+
+Implement the separately gated real transport/driver/session lifecycle, physical schema and authoritative admission/clock/sampler/cleanup proofs; substantiate the physical clock policy; freeze exact source/binary/plans/exposure registry and byte/startup/cleanup budgets; test the lifecycle and gate faults; independently review the exact package. Request separate owner physical qualification authorization only after that package is concrete. Full fresh fitting/held-out acceptance and the global stochastic/coverage/saturation decisions remain open under M4. This delivery does not create a new milestone or close Stage 8.

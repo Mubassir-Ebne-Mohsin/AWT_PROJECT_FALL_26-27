@@ -1,5 +1,3 @@
-import { RoutePlaceholder } from "@/components/placeholder";
-
-export default function Page() {
-  return <RoutePlaceholder />;
-}
+import "@/styles/challenges.css";
+import { LearnerChallenge } from "@/components/learner/challenges";
+export default function Page(){return <LearnerChallenge/>;}

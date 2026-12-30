@@ -1,0 +1,109 @@
+{
+  "scope": "AI_INVESTIGATION_I2_SQL_R3_OFFLINE_CORRECTION_ONLY",
+  "date": "2026-12-17",
+  "featureComplete": false,
+  "liveModelCallsAuthorized": false,
+  "productionCalibrated": false,
+  "physicalExecution": false,
+  "confirmedCause": {
+    "file": "nest-boilerplate/nest-boilerplate/src/database/migrations/1797500002000-InvestigationGlobalUsage.ts",
+    "pgCode": "42601",
+    "error": "unterminated dollar-quoted string at or near  ... END; $",
+    "r2PacketSha256": "892eb01f56d236ef8f0ab317a3d2cc1cc54f8ce320265341f6d52fe117ae031b",
+    "r2RunId": "investigation-i2-e24609268e9b494db97e8bcad1560ded",
+    "r2AttemptConsumed": true,
+    "r2MemoryMinAvailableMiB": 2527.28125,
+    "r2ResourceFailure": false,
+    "r2CleanupAllTrue": true
+  },
+  "offlineVerification": {
+    "jestSuitesPassed": 5,
+    "jestTestsPassed": 43,
+    "jestExistingTestsUnchanged": 40,
+    "jestNewSqlTests": 3,
+    "nodeDriverTestsPassed": 8,
+    "nodeGuardTestsPassed": 7,
+    "nodeSqlLintTestsPassed": 4,
+    "deliberateFaultsDetected": [
+      "IN_MEMORY_SINGLE_DOLLAR_MUTATION",
+      "PRESERVED_V3_COMPILED_MIGRATION_SINGLE_DOLLAR",
+      "TAGGED_DOLLAR_MISMATCH",
+      "UNCLOSED_QUOTES_COMMENTS_PARENS"
+    ],
+    "focusedMigrationTscPass": true,
+    "jsSyntaxPass": true,
+    "psSyntaxPass": true,
+    "compiledMigrationsSqlVerified": 29,
+    "initialRunnerStubAdjustments": [
+      "Support1794700000000.down SELECT destructure proxy",
+      "SocialIdentities1795300000000.down numeric 0 falsy check"
+    ]
+  },
+  "runtimeLineage": {
+    "v3RuntimeRoot": "nest-boilerplate/nest-boilerplate/test/investigation-qualification-i2/_runtime_i2_v3",
+    "v4RuntimeRoot": "nest-boilerplate/nest-boilerplate/test/investigation-qualification-i2-r3/_runtime_i2_v4",
+    "v3FilesVerifiedUntouched": 476,
+    "v4FilesTotal": 477,
+    "v4InputsTotal": 472,
+    "changedFromV3": [
+      {
+        "file": "src/database/migrations/1797500002000-InvestigationGlobalUsage.js",
+        "v3Sha256": "7331b2c53056609ff7cde5ab90f3cc5beab4655414873e2e7cf7d3f9d726245a",
+        "v4Sha256": "7a6b800acb88a8e4cfc718d6649a91b3449cc59158642ee607bc223bbafab0d2"
+      }
+    ],
+    "addedFromV3": [
+      "src/modules/ai/investigation/investigation-global-usage-sql.spec.js"
+    ],
+    "removedFromV3": [],
+    "migrationSourceToOutput": {
+      "inputPath": "nest-boilerplate/nest-boilerplate/src/database/migrations/1797500002000-InvestigationGlobalUsage.ts",
+      "inputSha256": "fdcd734c96f6417f02e687dd762a3f23f7beb697ebe0414591ec5f9391b66929",
+      "outputPath": "nest-boilerplate/nest-boilerplate/test/investigation-qualification-i2-r3/_runtime_i2_v4/src/database/migrations/1797500002000-InvestigationGlobalUsage.js",
+      "kind": "transpiled",
+      "outputSha256": "7a6b800acb88a8e4cfc718d6649a91b3449cc59158642ee607bc223bbafab0d2",
+      "v3CompiledSha256": "7331b2c53056609ff7cde5ab90f3cc5beab4655414873e2e7cf7d3f9d726245a"
+    },
+    "nativeCompilation": false
+  },
+  "packet": {
+    "path": "docs/audit/ai-investigation-sql-r3-20261217/packet.json",
+    "sha256": "e531da1f12bb8cebe64b7e6fb7825d5969ff07a1074775c511e9a435e9f6f1de",
+    "runId": "investigation-i2-0f497e08d7fd4e9f80e19f14943b0e17",
+    "pins": 1170,
+    "approvalPath": "docs/audit/ai-investigation-sql-r3-20261217/approval.json",
+    "approvalAuthorized": false,
+    "attemptConsumed": false,
+    "failClosedApprovalExitCode": 2
+  },
+  "preservation": {
+    "r2SealedFilesVerified": 21,
+    "r2TotalRunFilesVerified": 22,
+    "r2TempAbsent": true,
+    "r1InventoryVerified": 22,
+    "v3RuntimeFilesVerified": 476,
+    "stage9ClosureHashes": [
+      {
+        "path": "docs/REGION-LAB-STAGE9-CLOSURE-2026-12-15.md",
+        "sha256": "417f8fed2843e46c7deae9f94caef7e96de9dc68c02c7023ea7f02a0a34b3c8b"
+      },
+      {
+        "path": "docs/audit/s9-m7-closure-20261215/stage9-closure-verification.json",
+        "sha256": "191d3e9959ac0786a70ae042c994c1b0368bfcf3b059bbd1984b02ec624c090f"
+      },
+      {
+        "path": "docs/REGION-LAB-STAGE9-MAN01-RECORD-2026-12-15.md",
+        "sha256": "b4fc876e172c86f7369359fc9ee01ce54e4265b73a615492ff6a60b0b6636be2"
+      },
+      {
+        "path": "docs/audit/s9-m7-closure-20261215/man01-observation-record.json",
+        "sha256": "a9a03c19094643c19b0df182ae4a33610cdf753c03b65151d9565016110a8d99"
+      },
+      {
+        "path": "docs/audit/s9-m7-inv05-v12-run1-result-20261215/result-verification.json",
+        "sha256": "cd82c206b4cc7272568f7a6619fb8645cb6cde656b56611b2d929ecf1872dd53"
+      }
+    ],
+    "priorR2VerificationRef": null
+  }
+}

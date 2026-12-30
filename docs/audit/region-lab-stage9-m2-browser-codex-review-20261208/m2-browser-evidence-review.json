@@ -1,0 +1,66 @@
+{
+  "scope": "Saved evidence review plus offline actual geometry/model/canonicalization checks; no fresh live browser/services/SQL/worker run.",
+  "sourcePins": {
+    "web/src/lib/region-lab/contract.ts": "7c63ed23b8f275e5db714d18e95ecca47d9cc6547f3385a1d78b673593eeebcc",
+    "web/src/lib/region-lab/editor-model.ts": "3e33f357711328894b60b7076549868129ec5aea45452fdeddc16973a7efa3d2",
+    "web/src/components/region-lab/region-lab.tsx": "0e55ada361e121b23ca0ec0e355ac742d8d84b5a4c8138e2c7c9814231228952",
+    "web/tests/region-lab-m2-editor.test.cjs": "d67f3c676072831b2be79288962bb3495700695beea3bd070cd16aeaac46041f",
+    "web/tests/browser/region-lab-m2-editor.spec.ts": "b4fbd43a9b95fa2c2aed9aba1ef0301ba61efb07749963af4532d6e82214a37e",
+    "docs/audit/region-lab-stage9-m2-browser-20261208/browser-verification.json": "848ddbe599a16eb20f4edfaff292268c2cf49dc2a406088420acbc7c8c75bb45"
+  },
+  "followUpFixes": {
+    "rejectedConnectClearsAnchor": true,
+    "reorderedObjectKeysCompareEqual": true
+  },
+  "regionCounterexample": {
+    "command": "MOVE_NODE_REGION to eu-west without coordinates, as used by inspector",
+    "node": {
+      "id": "us_cache",
+      "region": "eu-west",
+      "x": 500,
+      "y": 24
+    },
+    "point": {
+      "x": 592,
+      "y": 56
+    },
+    "lanes": [
+      {
+        "region": "us-east",
+        "active": true,
+        "x": -36,
+        "y": -44,
+        "w": 756,
+        "h": 148
+      },
+      {
+        "region": "eu-west",
+        "active": true,
+        "x": -36,
+        "y": -20,
+        "w": 756,
+        "h": 312
+      },
+      {
+        "region": "ap-south",
+        "active": false,
+        "x": -36,
+        "y": 324,
+        "w": 756,
+        "h": 112
+      }
+    ],
+    "containingRegions": [
+      "us-east",
+      "eu-west"
+    ],
+    "actualHitRegion": "us-east",
+    "expectedHitRegion": "eu-west",
+    "wrongRegionSelected": true,
+    "validDraft": true
+  },
+  "missingFocusSelected": {
+    "scopeRequirement": "docs/REGION-LAB-STAGE9-SCOPE.md:34",
+    "canvasHasNamedFocusAction": false
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "verdict": "ACCEPTED_SOURCE_ONLY",
+  "packetSha256": "134493fd6676c409a807db74dfb3029a00357e42637c3845e1e005fc35ba4082",
+  "runId": "investigation-workspace-w7-20261218-screen1",
+  "pins": 64290,
+  "compilerBindingSources": 48,
+  "packetBytes": 71793,
+  "offlineTests": 143,
+  "embeddedSyntaxValidFaults": 8,
+  "outerSyntaxValidFaults": 29,
+  "syntaxChecks": 22,
+  "fakePowerShellChecks": 8,
+  "exactPowerShellReview": {
+    "verified": true,
+    "packetSha256": "134493fd6676c409a807db74dfb3029a00357e42637c3845e1e005fc35ba4082",
+    "pins": 64290,
+    "runId": "investigation-workspace-w7-20261218-screen1",
+    "phases": [
+      "build",
+      "rehearsal"
+    ],
+    "buildAttemptConsumed": false,
+    "rehearsalAttemptConsumed": false,
+    "liveModelCallsAuthorized": false
+  },
+  "unchangedSafetyFields": [
+    "minimumAvailableMiB",
+    "minimumLogicalCpus",
+    "memoryIntervalMs",
+    "phases",
+    "activeWallBudgetMs",
+    "automaticRetry",
+    "liveModelCallsAuthorized",
+    "compilerProfile",
+    "nativeHostTree",
+    "ports",
+    "power"
+  ],
+  "r5SavedChecksVerified": 12,
+  "w6SealedHashesVerified": 25,
+  "receiptsActive": false,
+  "ledgers": 0,
+  "runs": 0,
+  "nativeLoaded": false,
+  "physicalExecuted": false,
+  "liveModelCalls": 0,
+  "reviewKind": "SOLO_SOURCE_AND_OFFLINE_REVIEW_NOT_INDEPENDENT_AGENT_OR_PHYSICAL_ACCEPTANCE",
+  "limitations": [
+    "Historical W6 arguments were not captured; installed configuration and typecheck paths reproduced offline.",
+    "Actual full-build success, CSS parity and 8 GiB host memory fit remain unqualified.",
+    "Native proof binds compiler parent to owned Job root and empty-Job closure; no historical per-worker OS trace is claimed.",
+    "Rehearsal requires a separate reviewed successful Build binding and authorization; both current receipts remain inactive."
+  ]
+}

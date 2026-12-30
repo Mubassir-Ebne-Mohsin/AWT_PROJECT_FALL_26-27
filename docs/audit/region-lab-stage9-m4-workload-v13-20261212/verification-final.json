@@ -1,0 +1,131 @@
+{
+  "tests": [
+    "contained-watchdog-v5.test.mjs",
+    "qualification-preparation-v5.test.mjs",
+    "native-job-wire-v6.test.mjs",
+    "windows-control-host-v7.test.mjs",
+    "windows-wire-v8.test.mjs",
+    "windows-wire-takeover-v8.test.mjs",
+    "private-bootstrap-v9.test.mjs",
+    "bootstrap-corrections-v10.test.mjs",
+    "workload-v11.test.mjs",
+    "workload-package-v11.test.mjs",
+    "workload-v12.test.mjs",
+    "workload-package-v12.test.mjs",
+    "workload-bindings-v12.test.mjs",
+    "workload-v13.test.mjs",
+    "workload-package-v13.test.mjs",
+    "workload-bindings-v13.test.mjs",
+    "workload-orphan-v13.test.mjs"
+  ],
+  "passed": 303,
+  "faults": {
+    "scope": "INJECTED_BINDING_BEHAVIOR_ONLY",
+    "baselinePassed": true,
+    "baselineChecks": 17,
+    "total": 11,
+    "detected": 11,
+    "results": [
+      {
+        "id": "R1-exchange-anchor",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R1-rpc-deadline",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R1-arm-cutoff",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R2-canonical-identity",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R1-send-boundary",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R1-receive-boundary",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R1-reply-boundary",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R3-snapshot-arrival",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R3-close-event",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R3-close-time",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R3-snapshot-order",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      }
+    ],
+    "nativeExecuted": false
+  },
+  "syntaxFiles": [
+    "check-workload-v13.mjs",
+    "managed-wire-session-v13.mjs",
+    "prepare-workload-package-v13.mjs",
+    "private-spawner-v13.mjs",
+    "real-workload-collector-v13.mjs",
+    "real-workload-entry-v13.mjs",
+    "workload-authority-v13.mjs",
+    "workload-bindings-v13.test.mjs",
+    "workload-campaign-v13.mjs",
+    "workload-cli-v13.mjs",
+    "workload-contract-v13.mjs",
+    "workload-evaluation-v13.mjs",
+    "workload-fixture-v13.mjs",
+    "workload-host-gate-v13.mjs",
+    "workload-host-power-v13.mjs",
+    "workload-orphan-v13.test.mjs",
+    "workload-package-v13.test.mjs",
+    "workload-session-v13.mjs",
+    "workload-v13.test.mjs"
+  ],
+  "preservedPins": 182,
+  "preservedV12ArtifactHashes": 13,
+  "packet": {
+    "packetSha256": "0c1094bff2780fa8e4806511917d23c934fc09ea2b894757d0d7c9e726601fcd",
+    "verified": true,
+    "pins": 203,
+    "runtimeClosure": 18,
+    "nativeExecuted": false,
+    "receiptActivated": false
+  },
+  "planSha256": "e32ef4cdd35295ffbcfaa730910857eee1b4da06dba9fb885ac32b62924cec0d",
+  "attemptsConsumed": 0
+}

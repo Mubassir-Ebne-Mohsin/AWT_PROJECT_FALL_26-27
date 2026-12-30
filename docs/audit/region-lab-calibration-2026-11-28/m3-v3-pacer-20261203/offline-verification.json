@@ -1,0 +1,184 @@
+{
+  "format": "stressforge-m3-v3-offline-verification-v1",
+  "generatedAtUtc": "2026-12-03T15:37:32.545Z",
+  "compiledBinaries": false,
+  "nativeExecuted": false,
+  "receiptActivated": false,
+  "engineeringManifest": {
+    "file": "calibration/region-lab/timing-r2-m3-engineering.v3.proposed.json",
+    "sha256": "b0f99f07095303536a3c86d227575cc5fe1faf5992d5905b53a6abd74ff0a28b"
+  },
+  "physicalPacket": {
+    "file": "calibration/region-lab/timing-r2-m3-measurement.v3.proposed.json",
+    "sha256": "386041fff98b434b62751f4aabba359b46932dc3979776a57b3d3d8e19b98cbc",
+    "runId": "timing-r2-m3-20261203-v3-pacer-screen1"
+  },
+  "activationPlanDraft": {
+    "file": "docs/audit/region-lab-calibration-2026-11-28/m3-v3-pacer-20261203/activation-plan.NOT-ACTIVE.json",
+    "sha256": "5c64022662904f849171b7de95ad7b8c43e2d163997f50b2287fe79b8752f776"
+  },
+  "sourceCount": 69,
+  "inventorySha256": "617e5cd01ffcb8b96bddb82d80fe3d514d8ee64db468d51cc543706ebe461028",
+  "positiveChecks": {
+    "cliVerifyEngineering": {
+      "exitCode": 0,
+      "verified": true,
+      "sourceCount": 69
+    },
+    "cliVerifyPacket": {
+      "exitCode": 0,
+      "verified": true,
+      "sourceCount": 69
+    },
+    "psVerifyEngineering": {
+      "exitCode": 0,
+      "verified": true
+    },
+    "psVerifyPacket": {
+      "exitCode": 0,
+      "verified": true
+    }
+  },
+  "failClosedCliChecks": {
+    "buildAndMeasureNoHeapFlag": {
+      "exitCode": 2,
+      "error": "M3_V3_PARENT_HEAP_FLAG"
+    },
+    "buildAndMeasurePendingRegistration": {
+      "exitCode": 2,
+      "error": "TIMING_R2_M3_V3_PHYSICAL_REGISTRATION_PENDING"
+    }
+  },
+  "negativeChecks": {
+    "total": 11,
+    "allRejected": true,
+    "results": [
+      {
+        "name": "executable_true",
+        "rejected": true,
+        "error": "TIMING_R2_M3_V3_PROPOSAL_ONLY"
+      },
+      {
+        "name": "attempts_nonzero",
+        "rejected": true,
+        "error": "TIMING_R2_M3_V3_PROPOSAL_ONLY"
+      },
+      {
+        "name": "global_timer_mutation_allowed",
+        "rejected": true,
+        "error": "TIMING_R2_M3_V3_PROPOSAL_ONLY"
+      },
+      {
+        "name": "relaxed_p99_gate",
+        "rejected": true,
+        "error": "TIMING_R2_M3_V3_METHOD_CHANGED"
+      },
+      {
+        "name": "pacer_cui_target_exe",
+        "rejected": true,
+        "error": "TIMING_R2_M3_V3_PACER_BUILD_SPEC"
+      },
+      {
+        "name": "pacer_deterministic_flag",
+        "rejected": true,
+        "error": "TIMING_R2_M3_V3_PACER_BUILD_SPEC"
+      },
+      {
+        "name": "missing_closure_pin",
+        "rejected": true,
+        "error": "TIMING_R2_M3_V3_COMPLETE_EXECUTION_CLOSURE"
+      },
+      {
+        "name": "tampered_pacer_source_pin",
+        "rejected": true,
+        "error": "TIMING_R2_M3_V3_PIN:calibration/region-lab/native/timing-r2-win32-highres-pacer-v1.cs"
+      },
+      {
+        "name": "tampered_preserved_v2_ledger",
+        "rejected": true,
+        "error": "TIMING_R2_M3_V3_PRESERVED_V2_ARTIFACTS"
+      },
+      {
+        "name": "pending_registration_blocks_binding",
+        "rejected": true,
+        "error": "TIMING_R2_M3_V3_PHYSICAL_REGISTRATION_PENDING"
+      },
+      {
+        "name": "engineering_wrong_inventory",
+        "rejected": true,
+        "error": "TIMING_R2_M3_V3_ENGINEERING_INVENTORY"
+      }
+    ]
+  },
+  "fullV3TestSuite": {
+    "exitCode": 0,
+    "passed": true
+  },
+  "mutationSummary": {
+    "total": 10,
+    "caught": 10,
+    "allRestoredExactBytes": true
+  },
+  "preservedChecks": {
+    "total": 10,
+    "allIntact": true,
+    "files": {
+      "calibration/region-lab/native/timing-r2-win32-power-status-v2.exe": {
+        "expected": "78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a91",
+        "actual": "78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a91",
+        "intact": true
+      },
+      "calibration/region-lab/native/timing-r2-win32-job-broker-v5.exe": {
+        "expected": "4f472660be7d958311c9505dba64322efe50c424c6a35c58813ab9ea1599bf83",
+        "actual": "4f472660be7d958311c9505dba64322efe50c424c6a35c58813ab9ea1599bf83",
+        "intact": true
+      },
+      "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v8-run-20261203/helper-v2-build-provenance.json": {
+        "expected": "5d67521179c1ac94c81a3b032f68225b90ad259b29f97a823d7f244018bed1a7",
+        "actual": "5d67521179c1ac94c81a3b032f68225b90ad259b29f97a823d7f244018bed1a7",
+        "intact": true
+      },
+      "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v8-run-20261203/broker-v5-build-provenance.json": {
+        "expected": "6c897341da2936ed6ee0667d91093bb20ff060fc045160d667ad25fd4f132621",
+        "actual": "6c897341da2936ed6ee0667d91093bb20ff060fc045160d667ad25fd4f132621",
+        "intact": true
+      },
+      "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v8-review-20261203/independent-m2-evidence-decision.json": {
+        "expected": "2fd638b834fba38487a73b4d229d0d6a676e3c2b205fd72f529c01e491383082",
+        "actual": "2fd638b834fba38487a73b4d229d0d6a676e3c2b205fd72f529c01e491383082",
+        "intact": true
+      },
+      "calibration/region-lab/timing-r2-m3-engineering.v2.proposed.json": {
+        "expected": "5eb7ba611787f4a3b631eed4f64557885cc7f99766a2e77d87a4ee9b7216f401",
+        "actual": "5eb7ba611787f4a3b631eed4f64557885cc7f99766a2e77d87a4ee9b7216f401",
+        "intact": true
+      },
+      "calibration/region-lab/timing-r2-m3-measurement.v2.proposed.json": {
+        "expected": "0e9ed1c8cfefca6472d92187bdb031d84cb81e94d74f1892182b7fe1333aef4c",
+        "actual": "0e9ed1c8cfefca6472d92187bdb031d84cb81e94d74f1892182b7fe1333aef4c",
+        "intact": true
+      },
+      "calibration/region-lab/timing-feasibility-runs/timing-feasibility-r2-attempt-consumed.json": {
+        "expected": "163682f68c363d6afb01d83bcb8d14e7877958f87411ab1c20ed7ac9e24994ee",
+        "actual": "163682f68c363d6afb01d83bcb8d14e7877958f87411ab1c20ed7ac9e24994ee",
+        "intact": true
+      },
+      "calibration/region-lab/approval.timing-r2-m3-v2.json": {
+        "expected": "4b6d6f9af05398754f6242c040eee71f4ae7016c436f7f30eb957dad194631a1",
+        "actual": "4b6d6f9af05398754f6242c040eee71f4ae7016c436f7f30eb957dad194631a1",
+        "intact": true
+      },
+      "calibration/region-lab/timing-feasibility-runs/timing-r2-m3-20261203-cleanup2-screen1/manifest.json": {
+        "expected": "1a5222885af046efe4b521af32ab54476343495c29193ab7290ea8ab6f5fc1ab",
+        "actual": "1a5222885af046efe4b521af32ab54476343495c29193ab7290ea8ab6f5fc1ab",
+        "intact": true
+      }
+    }
+  },
+  "absentChecks": {
+    "liveV3ReceiptAbsent": true,
+    "pacerBinaryAbsent": true,
+    "v3LedgerAbsent": true,
+    "v3RunDirAbsent": true
+  }
+}

@@ -1,0 +1,84 @@
+FAULT_APPLIED:helloTimeout
+✔ nested CSS chain retains built-in rules, metadata, postcss and plugins (1.6413ms)
+✔ CSS Module and Lightning CSS chains keep their options and import counts (0.4044ms)
+✔ top-level CSS takeover, empty chains and missing built-in metadata reject (2.0355ms)
+✔ duplicate, Sass, dynamic and ambiguous chains reject before applying changes (0.8533ms)
+✔ unsupported versions, invalid import counts and cyclic rules reject (0.6491ms)
+✔ Webpack profile keeps typechecking, serial workers and header/Turbopack objects (0.5318ms)
+✔ profile rejects ownership failure, existing hooks and skipped typechecking (0.3691ms)
+✔ profile schema accepts the proposal and preserves unchanged memory limits (142.93ms)
+✔ worker success needs start, valid handshake, exit, close and raw memory (1.2025ms)
+✔ missing expected worker, handshake or close cannot pass (0.341ms)
+✔ handshake parent/heap/recorder faults permanently reject success (0.4276ms)
+✔ abnormal exit is retained and cannot be repaired or accepted (0.2076ms)
+✔ unexpected close, duplicate PID and process errors reject (0.213ms)
+✖ original deadline, backward clocks and missing handshake timeout stop (0.2922ms)
+✔ evidence I/O failures are stop conditions (0.1274ms)
+✔ worker raw memory rejects missing samples, wrong parent, skipped floor and invalid counters (0.6027ms)
+✔ snapshot copies cannot mutate worker truth (0.1192ms)
+✔ argument validation accepts reviewed space-containing preload and rejects lost/extra hooks (0.7893ms)
+✔ fork guard joins actual EventEmitter exit/close and restores only after reconciliation (0.7433ms)
+✔ explicit child env dropping preload fails before fork (0.2111ms)
+✔ different executable, native spawn and untracked thread launch reject (0.3608ms)
+✔ closed or expired ledgers refuse launch before calling fork (0.2824ms)
+✔ compiler arguments explicitly bind Webpack, exact heap and complete build (3.2195ms)
+FAULT_APPLIED:helloTimeout
+✔ runtime installs explicit owned recorder and fast worker exits reconcile before next poll (5.032ms)
+✔ missing child recorder handshake stops on exit before close (1.5873ms)
+✔ missing child close or child completion prevents successful root completion (1.8485ms)
+✔ 2047 MiB recorder sample produces stop sentinel and cannot complete (0.4967ms)
+✖ slow missing handshake expires at original bounded handshake time (4.0499ms)
+✔ memory evidence write failure cannot become verified completion (0.4904ms)
+✔ saved tree rejects absent evidence, wrong parent or run, false memory counts and missing journal events (6.252ms)
+✔ empty compiler worker tree cannot be saved as a qualified root (0.3511ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 29
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 265.2754
+
+✖ failing tests:
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\policy.test.cjs:22:1
+✖ original deadline, backward clocks and missing handshake timeout stop (0.2922ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\policy.test.cjs:22:136)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:9:1
+✖ slow missing handshake expires at original bounded handshake time (4.0499ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(p.runtime.status().stopped)
+  
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:9:190)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

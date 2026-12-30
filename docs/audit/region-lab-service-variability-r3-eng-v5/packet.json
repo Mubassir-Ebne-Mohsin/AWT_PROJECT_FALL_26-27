@@ -1,0 +1,81 @@
+{
+  "format": "RL_SV_ENG_PACKET_R3_V5",
+  "id": "rl-sv-p1-r3-eng-screen5",
+  "version": "RL-SV-P1-R3-ENG-1",
+  "adapterVersion": "RL-SV-P1-R3-ENG-5",
+  "supersedes": {
+    "packetPath": "docs/audit/region-lab-service-variability-r3-eng-v4/packet.json",
+    "packetSha256": "f656d4a6feb150a69cbe7208ec620c2e5de24711455784f2c2f6998ef8030ec5",
+    "attemptPath": "docs/audit/region-lab-service-variability-r3-eng-v4/attempt.engineering.json",
+    "attemptSha256": "714a0a28f3cf8731f9af7ca3b92d17c497dc1440be20d5ca2835a0ccb1b24820",
+    "runResultPath": "docs/audit/region-lab-service-variability-r3-eng-v4/runs/screen4-20261225T082414Z/run-result.json",
+    "runResultSha256": "d2d368a3c7253abda03f9e2c81458b08a5c4bfc7557c3a0e7662347290713d9d",
+    "reason": "SCREEN4_COLLECT_ENG_CASE_FAIL_GENERATOR_LAG_AND_HARNESS_ACCOUNTING"
+  },
+  "rulesSha256": "475226cd4881c90c97ff921abd71318a04dc5f9d9f173744768bd8418784e005",
+  "caseOrder": [
+    "eng/C/low",
+    "eng/V/low",
+    "eng/V/stress",
+    "eng/V/deadline"
+  ],
+  "nodeWorkerOsJobContainmentBound": true,
+  "physicalRuntimeAdapterBound": true,
+  "timingStrategy": {
+    "mode": "hybrid-setTimeout-plus-monotonic-hrtime-spin",
+    "spinWindowMs": 18
+  },
+  "v6Host": {
+    "dllPath": "C:\\Users\\mubas\\AppData\\Local\\Temp\\stressforge-rl-v6-build-v2-b1ba893f9bd095d43b6228838d7f3e0f\\stressforge-owned-host-v6.dll",
+    "dllSha256": "dc936f9380819f0596fdeda6b623e98dce80e39054e4d141599f21b0a5e3a77a",
+    "qualPacketSha256": "78821455f3786ed9d38cfc70d68173c8de692de4aa9172dbcae198b0a5e17886",
+    "qualResultSha256": "c50286fddae5f7470c821431e1bfa15dd1d152791f33143bcf0ee3cf3ce59311",
+    "jobLimits": {
+      "flags": 8968,
+      "jobCommitBytes": 268435456,
+      "processCommitBytes": 268435456,
+      "activeProcessLimit": 2
+    },
+    "ioContract": "exclusive-stdout-stderr-files-nul-stdin"
+  },
+  "runtime": {
+    "nodeExe": "C:\\Program Files\\nodejs\\node.exe",
+    "nodeVersion": "v24.14.1",
+    "nodeSha256": "58e74bf02fc5bbacc41dcb8bef089961cd5bddd37830b87784e4fc624d145d1f"
+  },
+  "powerHelper": {
+    "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\native\\timing-r2-win32-power-status-v2.exe",
+    "sha256": "78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a91"
+  },
+  "sources": {
+    "workerEntry": "calibration/region-lab/pilots/service-variability-r3-eng-v5/v5-worker-entry.mjs",
+    "workerEntrySha256": "a8289314f29992e367474cd63fc045066678fff0cb4ca7c56580e893f2a65024"
+  },
+  "harness": {
+    "path": "docs/audit/region-lab-service-variability-r3-eng-v5/Run-EngineeringQualification-v5.ps1",
+    "sha256": "48e6afb5522e794c03305437c99840f773388b52e47ba145baaa31da5c66a9a4"
+  },
+  "workingDirectory": "C:\\Users\\mubas\\AppData\\Local\\Temp\\stressforge-rl-r3-screen5-89ca2a31623f3ca222966fe238d632de",
+  "workingDirectoryExistsAtReview": false,
+  "limits": {
+    "minAvailableBeforeMiB": 2048,
+    "minAvailableDuringMiB": 1536,
+    "minCpus": 4,
+    "acRequired": true,
+    "monitorIntervalMs": 500,
+    "monitorMaxGapMs": 1000,
+    "totalWorkTimeoutMs": 300000,
+    "caseWallTimeoutMs": 90000,
+    "cleanupTimeoutMs": 30000,
+    "maxTotalArtifactBytes": 67108864,
+    "automaticRetry": false
+  },
+  "authorization": {
+    "authorized": false,
+    "physicalExecutionAuthorized": false,
+    "attemptsAuthorized": 0
+  },
+  "productionCalibrated": false,
+  "protectedInventorySha256": "b16a18017f82ce3d29f203dcadc18d254e29cc54c15f21b00d567800682a794c",
+  "protectedFilesCount": 224
+}

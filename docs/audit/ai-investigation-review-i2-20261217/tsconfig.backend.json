@@ -1,0 +1,17 @@
+{
+  "extends": "../../../nest-boilerplate/nest-boilerplate/tsconfig.build.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "incremental": false
+  },
+  "include": [
+    "../../../nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation-model.service.ts",
+    "../../../nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation-model.store.ts",
+    "../../../nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation-model.controller.ts",
+    "../../../nest-boilerplate/nest-boilerplate/src/database/migrations/1797500001000-InvestigationModelRequests.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}

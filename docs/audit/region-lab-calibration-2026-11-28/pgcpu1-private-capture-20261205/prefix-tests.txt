@@ -1,0 +1,28 @@
+✔ observation grants are private, immutable and require fresh extra input pins (1623.7969ms)
+✔ native spawn and real hook installation are unavailable to test-only authority (774.7562ms)
+✔ private host handshake, clock probes and raw seal bind actual owned PID and session (1188.3419ms)
+✔ system scope is opt-in and malformed host identity cannot arm acquisition (2490.5708ms)
+✔ source loss, missing EOF and a forged transcript keep cleanup incomplete (3398.9014ms)
+✔ a timed-out native call stays invalid and pending ownership survives the wrapper (1100.254ms)
+✔ a host that does not exit cannot pass the original cleanup cutoff (1259.6802ms)
+✔ entry imports occur after hooks, and unobserved/corrupted entries close both ports (1196.2014ms)
+✔ an unknown module is refused before its loader runs and closed cells cannot load (1210.6435ms)
+✔ worker bootstrap authenticates first, installs observation, then forwards activation once (952.2838ms)
+✔ parent bootstrap connects a private snapshot port and deregisters on cleanup (1115.9721ms)
+✔ new launch routes both fake workers through the pinned bootstrap and private observation ports (2946.9623ms)
+✔ process exit before stdout drains does not discard the final native evidence (1104.3388ms)
+✔ observation client disconnect deregisters hooks even without a close RPC (1056.3661ms)
+✔ spawn failure before a PID exists is retained and cannot escape as an unhandled error (1136.684ms)
+✔ observation request timeout is bounded and identity mismatch closes the observer (1037.8334ms)
+✔ clock intervals must intersect before the native start command is sent (1237.1719ms)
+✔ registered resolution metadata is pinned and unknown resolutions are rejected before lookup (1153.7898ms)
+✔ timer setup failure rejects and clears the private observation request (1230.2918ms)
+✔ the bootstrap prefix must close over every declared eager dependency (1157.4861ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28798.2814

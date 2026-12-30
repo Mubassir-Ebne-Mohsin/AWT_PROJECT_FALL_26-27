@@ -1,0 +1,240 @@
+Ran check HEAD and list occupied-CPU files
+Analyzed PROJECT-STATE.md:L1-35
+Analyzed PROJECT-STATE.md:L244-260
+Analyzed HANDOFF-LOG.md:L1-30
+Analyzed REGION-LAB-OCCUPIED-CPU-R1.md:L1-92
+Analyzed REGION-LAB-OCCUPIED-CPU-ENGINEERING.md:L1-26
+Analyzed REGION-LAB-V4-DIAGNOSIS.md:L1-123
+Ran hash occupied-CPU implementation and test files
+Analyzed occupied-cpu-r1.mjs:L1-54
+Analyzed occupied-cpu-engineering.mjs:L1-30
+Analyzed occupied-cpu-r1.test.mjs:L1-12
+Analyzed occupied-cpu-r1.proposed.json:L1-123
+Analyzed approval.occupied-cpu-r1.json:L1-7
+Ran list occupied-CPU audit files
+Analyzed occupied-cpu-input.ts:L1-168
+Analyzed occupied-cpu-engine.ts:L1-139
+Analyzed occupied-cpu-component-engine.ts:L1-800
+Analyzed occupied-cpu.spec.ts:L1-256
+Analyzed occupied-cpu-component-engine.ts:L801-1281
+Analyzed occupied-cpu-engineering-checks.json:L1-46
+Analyzed occupied-fault-results.json:L1-37
+Analyzed run-occupied-faults.cjs:L1-15
+Analyzed empirical-calibration.ts:L1-126
+Analyzed measured-calibration.ts:L1-59
+Analyzed occupied-transform.cjs:L1-15
+Analyzed fixture.mjs:L1-480
+Analyzed fixture-worker.mjs:L1-100
+Analyzed v3-method.mjs:L1-235
+Analyzed random.ts:L1-49
+Analyzed fixture.mjs:L481-1063
+Analyzed model-adapter.mjs:L1-654
+Analyzed model-adapter-v3.mjs:L1-123
+Analyzed occupied-cpu-proposal-checks.json:L1-28
+Ran diff component-engine against occupied-cpu fork · Exited with code 1
+Analyzed empirical-fit.mjs:L1-67
+Analyzed regional-engine.ts:L1-120
+Analyzed output.txt:L80-407
+Ran list calibration library modules
+Analyzed fixture-host.mjs:L1-119
+Analyzed fixture-process.mjs:L1-67
+Analyzed model-adapter-v4.mjs:L1-34
+Ran confirm occupied-CPU hashes unchanged after audit
+
+### Inspected Version & File Hashes (Read-Only Audit)
+
+- **HEAD:** `f22701d` (`docs: record platform and Region Lab verification evidence`), uncommitted working tree.
+- **Active claims:** All Codex claims released in [PROJECT-STATE.md](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/PROJECT-STATE.md#L251-L259); no files changed during this audit (all hashes re-verified identical before and after inspection).
+- **Stage 8 status:** Incomplete; v4 remains `FAIL`; no physical integration or measurement is authorized by this review.
+
+| File | SHA-256 |
+| --- | --- |
+| [occupied-cpu-r1.proposed.json](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/occupied-cpu-r1.proposed.json) | `a33bf3eeed8ed9135931a665f5c53d4cab291fd4992c9bb3074d7a98ca6ee9b3` |
+| [approval.occupied-cpu-r1.json](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/approval.occupied-cpu-r1.json) | `4e09f391a577b611968da0065e8cdc444219c7a8c26816cbbc4673b6f51283bc` |
+| [occupied-cpu-engineering.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/occupied-cpu-engineering.mjs) | `d54fc04c5313bd54d1b3bf0abb3cfef5046822ec66719e13b00ef952f76ed0f1` |
+| [occupied-cpu-r1.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/occupied-cpu-r1.mjs) | `21e11b641b32143a59534340d9b2397c20d08fa389bf7e235bbe057e13e3c5d7` |
+| [occupied-cpu-r1.test.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/occupied-cpu-r1.test.mjs) | `f8048c5e93e2316bb2a384b9128b814f2b7d293dc5293c74bfd286c0eaa514ad` |
+| [occupied-cpu-input.ts](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-input.ts) | `fe586af1da44be6c496ce04cf57ab3de23dc54d029d71ed47c4e3f32edc86b92` |
+| [occupied-cpu-component-engine.ts](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-component-engine.ts) | `1a2fd1afb414ca5ea065160916d7d7b4a1a7766f6041ff65164213f0677db9c3` |
+| [occupied-cpu-engine.ts](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-engine.ts) | `3277932458a184772e14a50fe37b6bac9813ca72df32922a0edec2ea829fb74d` |
+| [occupied-cpu.spec.ts](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu.spec.ts) | `0bb41fb7daa01da8b592681b9ad53c183cadddd75aa441852c7610d87b034d56` |
+
+---
+
+### A. Findings Ranked by Severity
+
+#### 1. [High] End-of-drain `busyMs` accounting ignores `c.slotOwned` and double-counts released slots (plus child duration) for calls still in `children` state at `stop`
+- **File & lines:** [occupied-cpu-component-engine.ts](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-component-engine.ts#L1081-L1082) (interacts with `releaseSlot` at [lines 425–436](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-component-engine.ts#L425-L436) and utilization guard at [lines 1196–1207](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-component-engine.ts#L1196-L1207))
+- **Code:**
+  ```ts
+  for (const c of live)
+    if (c.state !== "queued") c.node.busyMs += clipped(c.started, stop);
+  ```
+- **Trigger:** Any affected CPU call (`single/app`, `replicas/app-*`, `cache/backend`, `queue/worker`, `failover/primary|fallback`) finishes its occupied CPU demand (`releaseSlot(c, true)` sets `c.slotOwned = false` and already adds `clipped(c.started, releaseTime)` to `c.node.busyMs`), transitions to `c.state = "children"` while awaiting a slow downstream child (e.g., saturated `db` or `queue_ack`), and is still in `live` when the simulation reaches `stop = end + drainMs`. None of the 11 existing tests reach `stop` with `live.size > 0`.
+- **Consequence:**
+  1. Violates `modelSemantics.utilization` (*"Accumulate occupied slot time once up to release; do not add child duration"*) by adding `clipped(c.started, stop)` **a second time**—double-counting the occupied CPU interval and adding downstream child waiting time.
+  2. When multiple calls finish CPU occupancy and pile up in `children` before `stop` (especially under overload or slow `queue_ack`), `n.busyMs` exceeds `w.durationMs * replicas * serviceSlotsPerReplica` (`utilizationRatio > 1 + 1e-9`), crashing the run at [line 1207](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-component-engine.ts#L1207) with `FoundationError("NUMERICAL_ERROR", "Invalid utilization")`.
+- **Proposed correction:** Change [line 1082](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-component-engine.ts#L1082) from `if (c.state !== "queued")` to `if (c.slotOwned)`. For unaffected (blocking) nodes, `slotOwned` stays `true` through `processing` and `children` until `finishCall`, preserving legacy behavior; for affected nodes, `slotOwned` becomes `false` on `releaseSlot`, preventing double-counting.
+
+#### 2. [High] Physical `worker_threads` `performance.now()` does not share `timeOrigin` with the parent thread, breaking `s <= b <= e <= f` on physical integration
+- **File & lines:** [occupied-cpu-r1.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/occupied-cpu-r1.mjs#L17-L18) & [line 28](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/occupied-cpu-r1.mjs#L28); physical counterparts [fixture.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/fixture.mjs#L23) & [lines 174–187, 897](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/fixture.mjs#L174-L187); [fixture-worker.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/fixture-worker.mjs#L72-L88)
+- **Trigger:** `OccupiedCpuTrace` enforces `clockId === workerClockId` as a string-label check and requires `j.s <= b && b <= e && e <= this.now()`. In Node.js, however, each `worker_threads` `Worker` initializes its **own** `performance.timeOrigin` at thread creation—offset tens of milliseconds after the parent thread's `performance.timeOrigin`, and reset to `~0` whenever `failover` respawns `primary` at `outageDurationMs` ([fixture.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/fixture.mjs#L897)).
+- **Consequence:** Passing `fixture-worker.mjs`'s `performance.now()` as `b, e` alongside `fixture.mjs`'s `performance.now()` as `q, s, f` will immediately fail `j.s <= b` (`b < s` by the worker spawn offset, and `b < s` by >5,000 ms after a `failover` restart), even if both threads are labeled with the same `clockId` string.
+- **Proposed correction:** For physical integration, use a true single process-wide monotonic coordinate—`process.hrtime.bigint()` converted to ms relative to one frozen parent `anchorNs` passed in `workerData` (or explicit `timeOrigin` verification)—rather than `performance.now()` across threads. In `OccupiedCpuTrace`, require a declared monotonic coordinate contract (e.g., `clockCoordinate: "hrtime-bigint-relative"` or verified origin equality) rather than trusting identical arbitrary strings.
+
+#### 3. [High] `mapOccupiedCpuSynthetic` requires all resources of a family in a single session, blocking two-cell physical `failover` fitting
+- **File & lines:** [occupied-cpu-r1.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/occupied-cpu-r1.mjs#L2), [lines 9, 41, 48](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/occupied-cpu-r1.mjs#L41-L49); physical protocol [v3-method.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/v3-method.mjs#L62-L66), [line 155](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/v3-method.mjs#L155); [fixture.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/fixture.mjs#L99-L104)
+- **Trigger:** Physical `failover` fitting runs two separate sessions with `outageDurationMs: 0`: `failover-fit` (seed 41, `forceEntry: "primary"`) exercises only `primary` (0 `fallback` spans), and `failover-fallback-fit` (seed 43, `forceEntry: "fallback"`) exercises only `fallback` (0 `primary` spans). Yet `mapOccupiedCpuSynthetic(evidence)` iterates `for (const resourceId of CPU_RESOURCES[evidence.family])` (requiring `>= 200` samples for **both** `primary` and `fallback`) inside one single `evidence` object with a single `sessionId`, `clockId`, and `fixtureEndMs`.
+- **Consequence:** Neither physical failover fitting cell can be mapped individually (fails `OCCUPIED_CPU_SAMPLE_COUNT_OR_ZERO`), and the two cells cannot be merged into one `evidence` object without violating `s.sessionId === context.sessionId` and `s.clockId === context.clockId`.
+- **Proposed correction:** Support per-cell resource scoping (e.g., `expectedResources: ["primary"]` for `failover-fit` and `["fallback"]` for `failover-fallback-fit`, keeping full family coverage enforcement at envelope assembly / `parseOccupiedCpuInput` where both bindings are combined and hashed).
+
+#### 4. [Medium] `clientComplement` enforces cross-process timestamp ordering across parent and fixture clocks and omits the `60000 ms` upper bound
+- **File & lines:** [occupied-cpu-r1.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/occupied-cpu-r1.mjs#L52-L54) (contrast with [v3-method.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/v3-method.mjs#L138-L139) and [model-adapter.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/model-adapter.mjs#L178-L179))
+- **Code:**
+  ```js
+  check([scheduledMs,completedMs,handlerEntryMs,serverPreEndMs].every(finite)&&scheduledMs<=handlerEntryMs&&handlerEntryMs<=serverPreEndMs&&serverPreEndMs<=completedMs,"CLIENT_BOUNDARY");
+  return (completedMs-scheduledMs)-(serverPreEndMs-handlerEntryMs);
+  ```
+- **Trigger:** In physical runs (`FixtureProcess`), `scheduledMs`/`completedMs` come from the parent load-generator process while `handlerEntryMs`/`serverPreEndMs` come from the forked child fixture process whose relative zero (`begin()`) has up to `uncertaintyBoundMs` (allowed up to `10 ms`) offset from the parent's relative zero. For fast local requests (e.g., cache hits completing in `~0.3 ms`), clock offset routinely produces `handlerEntryMs < scheduledMs` or `serverPreEndMs > completedMs` even when both within-process durations are valid and `(completedMs - scheduledMs) >= (serverPreEndMs - handlerEntryMs)`.
+- **Consequence:** Using `clientComplement` on physical two-process traces will falsely reject valid observations (`OCCUPIED_CPU_CLIENT_BOUNDARY`). Simultaneously, it fails to reject an absurdly large residual `> 60000 ms` (unlike [v3-method.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/v3-method.mjs#L139)).
+- **Proposed correction:** Validate within-process monotonicity only (`scheduledMs <= completedMs` and `handlerEntryMs <= serverPreEndMs`) and validate the resulting duration difference directly (`finite(residual) && residual >= 0 && residual <= 60000`), matching `v3-method.mjs`.
+
+#### 5. [Medium] Order-dependent slot-overlap check for zero-duration spans sharing a start timestamp
+- **File & line:** [occupied-cpu-r1.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/occupied-cpu-r1.mjs#L46)
+- **Code:**
+  ```js
+  for(const span of [...evidence.spans].sort((a,b)=>a.s-b.s)){const slot=span.resourceId+":"+span.slotId;check(!occupiedSlots.has(slot)||span.s>=occupiedSlots.get(slot),"OVERLAPPING_SLOT");occupiedSlots.set(slot,span.f);}
+  ```
+- **Trigger:** Two spans on the same `resourceId:slotId` share the same `s` where one has zero duration (`[10, 10]`) and the other has positive duration (`[10, 20]`). Because the comparator only checks `a.s - b.s`, `[10, 10]` followed by `[10, 20]` passes (`10 >= 10`), whereas `[10, 20]` followed by `[10, 10]` throws `OVERLAPPING_SLOT` (`10 < 20`).
+- **Consequence:** Non-canonical, input-order-dependent validation verdict at the zero-duration boundary.
+- **Proposed correction:** Use deterministic tie-breaking `(a, b) => a.s - b.s || a.f - b.f` if zero-duration boundary touches are permitted, or explicitly forbid equal `s` on the same slot when either span has `f > s`.
+
+#### 6. [Low] Non-canonical JSON hashing in `parseOccupiedCpuInput` couples `fitHash`/`profileHash` to JS object key order
+- **File & lines:** [occupied-cpu-input.ts](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-input.ts#L68-L92) vs [occupied-cpu-r1.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/occupied-cpu-r1.mjs#L3), [lines 49–50](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/occupied-cpu-r1.mjs#L49-L50)
+- **Trigger:** `occupiedHash` hashes raw `JSON.stringify(v)` without canonical key sorting. [Line 78](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-input.ts#L78) hashes raw unparsed `value.bindings`, while [line 90](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-input.ts#L90) hashes Zod-parsed `body` (whose keys follow `bindingSchema`'s declaration order). In [occupied-cpu-r1.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/occupied-cpu-r1.mjs#L49), `profileHash` is placed last, whereas `bindingSchema` places `profileHash` before `demand`.
+- **Consequence:** Any JSON canonicalizer or serializer that sorts object keys (such as `canonical()` in `v3-method.mjs` or `contentHash()` in `protocol.mjs`) will break `profileHash` or `fitHash` validation on semantically identical bindings.
+- **Proposed correction:** Use recursive key-sorted canonical JSON hashing on both sides (`occupied-cpu-r1.mjs` and `occupied-cpu-input.ts`), matching `protocol.mjs` `contentHash()`.
+
+#### 7. [Low] Several boundary assertions in the synthetic tests are weaker than the claimed coverage
+- **File & lines:** [occupied-cpu.spec.ts](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu.spec.ts#L121-L138), [occupied-cpu-r1.test.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/occupied-cpu-r1.test.mjs#L6), and [occupied-fault-results.json](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-2026-11-28/occupied-fault-results.json#L1-L37)
+- **Trigger & consequence:**
+  1. **Outage test ([occupied-cpu.spec.ts](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu.spec.ts#L121-L134)):** Outage starts at `5 ms` with `occupied = 10.2 ms` and `childMs = 0.01 ms`, so zero calls are in `children` state (post-release) when the outage aborts `app`; it never exercises outage-after-early-release.
+  2. **Cancellation test ([occupied-cpu.spec.ts](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu.spec.ts#L135-L137)):** `ac.abort()` fires *before* `run()` starts, throwing on initial `guard()` before any call or slot exists.
+  3. **Duplicate-span test ([occupied-cpu-r1.test.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/occupied-cpu-r1.test.mjs#L6)):** `assert.throws(() => mapOccupiedCpuSynthetic(e))` omits an error-code regex; because `e.spans[0] = e.spans[1]` also trips `OVERLAPPING_SLOT`, the duplicate-identity guard is masked on that vector (only `rootId = 49999` actually caught the `foreign` fault).
+  4. **Fault evidence log ([occupied-fault-results.json](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-2026-11-28/occupied-fault-results.json)):** Records only `detected: true, exitCode: 1` without capturing the failing assertion message (though [run-occupied-faults.cjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-2026-11-28/run-occupied-faults.cjs#L5) checks `OCCUPIED_FAULT_INJECTED:` and `Tests:` in output).
+- **Proposed correction:** Tighten the assertions and fixtures listed in Section C below, and save truncated assertion stderr in `occupied-fault-results.json`.
+
+---
+
+### B. Implementation-to-Test Coverage Matrix
+
+| # | Investigation Dimension | Implementation Status | Test & Fault Coverage | Audit Verdict |
+| --- | --- | --- | --- | --- |
+| 1 | Measured occupancy boundaries (`q, s, b, e, f`) include dispatch/completion overhead | `OccupiedCpuTrace` records `q, s, b, e, f`; `occupiedMs = f - s`, `overheadMs = (b - s) + (f - e)` ([occupied-cpu-r1.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/occupied-cpu-r1.mjs#L8-L34)). **Not wired into `fixture.mjs`**. | Covered synthetically ([occupied-cpu-r1.test.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/occupied-cpu-r1.test.mjs#L4-L5)). | Synthetic math OK; **unwired physically**; release-to-next-dispatch gap not explicitly computed/exported. |
+| 2 | CPU demand replaced rather than double-counted | `parseOccupiedCpuInput` overwrites `node.properties.serviceTime = b.demand` ([occupied-cpu-input.ts](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-input.ts#L107-L108)); engine samples once under `"occupied-cpu-r1"` ([occupied-cpu-component-engine.ts](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-component-engine.ts#L608-L617)). | Covered by Test 1 + `processing` and `double` faults ([occupied-cpu.spec.ts](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu.spec.ts#L83-L88)). | **Verified** in engine; `pool` family explicitly excluded. |
+| 3 | Resource-slot identity, exclusive ownership, FIFO behavior | Trace enforces per-`resourceId:slotId` exclusivity (`SLOT_BUSY`/`SLOT_OWNER`), non-overlapping intervals ([occupied-cpu-r1.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/occupied-cpu-r1.mjs#L27-L32), [line 46](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/occupied-cpu-r1.mjs#L46)). Engine enforces FIFO `pool.waiting.shift()` and `c.slotOwned`. | Covered for `single` (1 & 2 slots) and `SLOT_BUSY`/`OVERLAPPING_SLOT` ([occupied-cpu.spec.ts](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu.spec.ts#L89-L99), [occupied-cpu-r1.test.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/occupied-cpu-r1.test.mjs#L9), [line 12](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/occupied-cpu-r1.test.mjs#L12)). | **Defect (Finding 5):** tie-break order sensitivity on zero-duration spans. `replicas`, `external`, `failover` untested. |
+| 4 | Release ordering relative to downstream work | `releaseSlot(c, true)` runs at service completion before `dispatch(c)` ([occupied-cpu-component-engine.ts](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-component-engine.ts#L622), [line 641](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-component-engine.ts#L641)). Matches physical `Fleet` (`this.dispatch()` runs synchronously before `await work` microtask resumes). | Covered by Tests 3 & 11 + `children` and `release` faults ([occupied-cpu.spec.ts](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu.spec.ts#L100-L108), [lines 241–256](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu.spec.ts#L241-L256)). | **Verified** during run; **broken at drain cutoff `stop` (Finding 1)**. |
+| 5 | Separation of logical request, worker occupation & queue ACK lifetimes | Logical counters (`completed`/`failed`) and callbacks run in `finishCall` after children; `worker` slot releases and pumps next job before `queue_ack`; `q.inFlight`/`q.jobCompleted` wait for `queue_ack`. | Covered by Tests 3 & 7 ([occupied-cpu.spec.ts](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu.spec.ts#L100-L108), [lines 171–198](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu.spec.ts#L171-L198)). | **Verified** when all work finishes before `stop`; **broken if `queue_ack` is still in flight at `stop` (Finding 1)**. Downstream-failure-after-release untested. |
+| 6 | Timeout, cancellation, late completion, outage & drain behavior | Retained work keeps `slotOwned` after client deadline (`expire` only notifies client). Outage `finishCall` checks `slotOwned`. Drain end ([line 1082](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-component-engine.ts#L1082)) checks `c.state !== "queued"`. | Covered partially by Tests 4 & 5 + `timeout` fault ([occupied-cpu.spec.ts](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu.spec.ts#L109-L138)). | **Defect (Finding 1)** at drain end; **test gaps (Finding 7)** for outage-in-`children`, mid-flight cancellation, late-timeout-during-`observationDelay`, and `failover` switch/failback. |
+| 7 | Client residual latency cannot duplicate modeled overhead | Formula `(completedMs - scheduledMs) - (serverPreEndMs - handlerEntryMs)` excludes full server handler (including worker IPC and failover proxy delays). Applied once at return without holding server slots. | Covered by Test 1 + [occupied-cpu-r1.test.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/occupied-cpu-r1.test.mjs#L11) + `complement` fault. | Formula semantics **confirmed** across all 6 families; **boundary check broken for two-process clocks (Finding 4)**. |
+| 8 | Clock-origin compatibility & cross-clock subtraction | `OccupiedCpuTrace` checks string equality `clockId === workerClockId` ([line 18](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/occupied-cpu-r1.mjs#L18)) and monotonic `now()`. | Covered synthetically by string mismatch test ([occupied-cpu-r1.test.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/occupied-cpu-r1.test.mjs#L11)). | **High physical gap (Finding 2):** real `worker_threads` `performance.now()` has distinct `timeOrigin` per worker and resets on restart. **Medium defect (Finding 4)** in `clientComplement`. |
+| 9 | Missing, duplicate, overlapping, censored or foreign samples | `mapOccupiedCpuSynthetic` checks `openJobs === 0`, `spans.length === admitted.length`, `admitted.has(key(s))`, `!seen.has(key(s))`, `outcome === "success"`, finite ordering, `<= 60000`, `200..10000`, non-all-zero, `<= 6 MiB`, and slot overlap. | Covered by [occupied-cpu-r1.test.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/occupied-cpu-r1.test.mjs#L6-L12) + `foreign` fault. | Core guards solid; **gaps:** no warmup vs measured-arrival root filtering, **Finding 3** (single-session failover), **Finding 5** (zero-duration overlap tie-break), **Finding 7** (no error-code regex on duplicate test). |
+| 10 | Synthetic tests exercise boundaries meaningfully | 11 engine specs + 9 trace/mapping tests + 7 in-memory faults + standalone CLI smoke. | 155 reported passes (135 legacy + 20 new), 7/7 faults caught. | Meaningful for `single`, `cache`, `queue` happy/basic paths; **blind** to `stop`-time `children` utilization (Finding 1), `replicas`/`external`/`failover`, outage-in-`children`, and mid-run abort. |
+| 11 | Existing evidence supports stated claims | [occupied-cpu-engineering-checks.json](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-2026-11-28/occupied-cpu-engineering-checks.json), [occupied-fault-results.json](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-2026-11-28/occupied-fault-results.json), [run-occupied-faults.cjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-2026-11-28/run-occupied-faults.cjs). | CLI arithmetic verified (`(10.51 + 20.709999)/2 = 15.6099995`); 7 fault anchors verified in `occupied-transform.cjs` and `run-occupied-faults.cjs`. | Claims are appropriately scoped as synthetic-only and honest about limitations, except overstating outage/cancellation single-release coverage (Finding 7) and omitting raw failure assertions in `occupied-fault-results.json`. |
+| 12 | Unwired / unverified before fresh physical campaign | Completely isolated behind `synthetic-engineering` literals, private build marker, and standalone runner. | Zero physical fixture, worker, collector, v4/v5 adapter, or campaign wiring. | See Section D checklist. |
+
+---
+
+### C. Missing Tests (With Precise Assertions)
+
+1. **Drain-cutoff (`stop`) utilization with calls still in `children` state (regression for Finding 1):**
+   - *Setup:* `single` (1 slot, `occupied = 10`, `durationMs = 100`, `drainMs = 10`, `childMs = 500`, 5 arrivals at `0..4e-6`) and `queue` (`worker` 1 slot, `occupied = 10`, `durationMs = 100`, `drainMs = 10`, `ack = 500`, 4 arrivals).
+   - *Assertions:* `run(p)` does **not** throw `"Invalid utilization"`; `app.utilizationRatio` equals `(5 * 10) / 100 = 0.5` (within `1e-8`), **not** `> 1`; `worker.utilizationRatio` equals `(4 * 10) / 100 = 0.4`; `diagnostics.remainingCalls > 0`.
+2. **Outage abort while calls are in `children` state (post-slot-release):**
+   - *Setup:* `single` (`occupied = 10`, `childMs = 100`, 2 arrivals at `0, 1e-6`), outage on `app` at `startMs = 25, durationMs = 50` (when both calls have already released `app`'s slot and are waiting on `db`).
+   - *Assertions:* `run(p)` does not throw `"Occupied slot released twice"`; `app.utilizationRatio` is `0.02` (within `1e-8`); `app.failedCalls === 2`; `app.completedCalls === 0`; `summary.successfulRequests === 0`; `diagnostics.remainingCalls === 0`.
+3. **Downstream child failure (`QUEUE_FULL` / `UNAVAILABLE`) after early slot release:**
+   - *Setup:* `single` (`app` 1 slot, `occupied = 10`), `db` with `serviceSlotsPerReplica = 1, waitingCapacity = 0, readServiceTime = 100`, 2 arrivals at `0, 1e-6` so request 1 releases `app` at `t = 20` and gets `QUEUE_FULL` from `db`.
+   - *Assertions:* Request 0 succeeds (`observations.length === 1`), Request 1 fails with `QUEUE_FULL` (`summary.failures.QUEUE_FULL === 1`), `app.completedCalls === 1`, `app.failedCalls === 1`, `app.utilizationRatio` is `0.02`, no double-release error.
+4. **Mid-simulation `AbortController` cancellation while slots are owned / in `children`:**
+   - *Setup:* Abort `signal` inside `onRootEvent` after root 0 is `offered` (or after root 0 completes while root 1 is active).
+   - *Assertions:* Throws `FoundationError` with code `CANCELLED`.
+5. **Client deadline expiring *during* `observationDelay`:**
+   - *Setup:* `occupied = 10`, `db = 0.01`, `observationDelay = 0.3`, `deadlineMs = 10.2` (server finishes at `10.01`, client return scheduled at `10.31 > 10.2`).
+   - *Assertions:* `summary.successfulRequests === 0`, `summary.failures.DEADLINE === 1`, `observations.length === 0`, `calibrationObservation.completedReturns === 1`, `calibrationWork.pendingCalls === 0`.
+6. **Untested affected families (`replicas`, `external`, `failover`):**
+   - `replicas`: Bind `["app-1", "app-2"]`, verify both slots release before `db`, per-node utilization excludes `db` and `observationDelay`, `peakBusySlots <= slots`.
+   - `external`: Bind `["external"]` behind `quota` (`rateLimitRps`/`rateLimitBurstRequests`), verify quota-rejected requests (`429`/`RATE_LIMITED`) never increment `external.offeredCalls` or `external.utilizationRatio`, while admitted requests replace `external.serviceTime` with `occupiedMs`.
+   - `failover`: Bind `["primary", "fallback"]` with `clientChannels.primary` and `clientChannels.fallback` including `proxyRequestDelay` and `proxyResponseDelay` and an active outage; verify `primary` aborts cleanly, traffic switches to `fallback`, both use occupied demand, and `proxyRequestDelay` + `proxyResponseDelay` + `observationDelay` apply without double-counting.
+7. **Two-process clock-offset test for `clientComplement` (regression for Finding 4):**
+   - *Setup:* `scheduledMs = 100, completedMs = 100.5` (parent duration `0.5 ms`), `handlerEntryMs = 99.8, serverPreEndMs = 100.0` (child duration `0.2 ms`, shifted by `-0.2 ms` IPC anchor offset).
+   - *Assertions:* `clientComplement(...)` returns `0.3` (within `1e-9`); rejects `residual < 0`, `residual > 60000`, `completedMs < scheduledMs`, and `serverPreEndMs < handlerEntryMs`.
+8. **Per-resource failover session mapping (regression for Finding 3):**
+   - *Setup:* One session with 200 `primary` spans (`0` `fallback` spans) and a second session with 200 `fallback` spans (`0` `primary` spans).
+   - *Assertions:* Each session validates and maps its declared target resource cleanly, and combining them yields a valid `failover` binding set covering `["primary", "fallback"]`.
+9. **Zero-duration same-start overlap order invariance (regression for Finding 5) and explicit duplicate-span error-code check (Finding 7):**
+   - *Assertions:* `[10, 10]` + `[10, 20]` produces the identical accept/reject outcome regardless of span array order; a non-overlapping duplicate `(sessionId, rootId, jobId, resourceId)` throws matching `/OCCUPIED_CPU_FOREIGN_OR_DUPLICATE_SPAN/`.
+10. **Canonical key-order hash invariance (regression for Finding 6):**
+    - *Assertions:* Reordering object keys in `bindings` / `bindings[id]` / `demand` preserves `profileHash` and `fitHash` validation in `parseOccupiedCpuInput`.
+11. **Warmup-vs-measured root filtering in physical-candidate mapper (when extended beyond synthetic):**
+    - *Assertions:* Warmup spans are validated for slot exclusivity and completeness, excluded from fitted `samplesMs`, and not counted toward the `200` measured-sample minimum.
+
+---
+
+### D. Physical-Integration Checklist (Insertion Points & Required Provenance)
+
+Before any separately authorized physical campaign (none is authorized now), every item below must be wired into **new versioned modules** (preserving frozen v4 sources and saved artifacts):
+
+1. **Shared process-wide monotonic clock across fixture parent and CPU workers:**
+   - *Insertion points:* [fixture.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/fixture.mjs#L23), [lines 173–187](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/fixture.mjs#L173-L187), [line 865](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/fixture.mjs#L865); [fixture-worker.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/fixture-worker.mjs#L72-L89).
+   - *Requirement:* Capture a single parent `anchorNs = process.hrtime.bigint()` (or pass a monotonic origin/coordinate shared across all `worker_threads`), and express `q, s, b, e, f` in ms from that single `hrtime.bigint()` coordinate so `0 <= q <= s <= b <= e <= f <= fixtureEndMs` holds across initial spawn and `failover` worker restarts without epoch subtraction.
+2. **Slot-generation identity & `q / s / b / e / f` instrumentation inside `Fleet`:**
+   - *Insertion points:* [fixture.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/fixture.mjs#L173-L306) (`Fleet.spawn`, `exit`, `message`, `enqueue`, `dispatch`, `close`).
+   - *Requirements:*
+     - Assign an immutable `slotId` including worker generation (e.g., `gen${spawnEpoch}-slot${slotIndex}`) on every `spawn(nodeId)` so `failover` restarts create fresh generations.
+     - Record `q` in `Fleet.enqueue` ([line 271](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/fixture.mjs#L271)); record `s` in `Fleet.dispatch` immediately before `item.worker.postMessage` ([line 297–300](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/fixture.mjs#L297-L300)); receive `b, e` from `fixture-worker.mjs` ([line 80–89](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/fixture-worker.mjs#L80-L89)); capture `f` in `message` handler ([lines 222–247](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/fixture.mjs#L222-L247)) after completion bookkeeping and immediately before `this.dispatch()`, appending the occupancy record after dispatch bookkeeping without altering `f`.
+     - Emit terminal `interrupted`/`failed` occupancy records in `worker.once("exit")` ([lines 204–209](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/fixture.mjs#L204-L209)) and `Fleet.close()` ([lines 333–335](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/fixture.mjs#L333-L335)) for running jobs; emit no occupied span for `waiting` jobs rejected before reservation.
+     - Record `release-to-next-dispatch` scheduling gaps (`next.s - prev.f`) separately as diagnostic metadata, never folded into `occupiedMs`.
+     - Keep `family === "pool"` excluded from CPU occupancy replacement.
+     - Export `occupiedSpans` and `occupiedAdmitted` (bounded by `LIMITS.records` and [fixture-process.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/fixture-process.mjs#L46) 64 MiB cap) in `fixture.metrics()`.
+3. **Physical fitting-cell eligibility, warmup filtering, and two-cell `failover` composition:**
+   - *Insertion points:* New versioned fitter/method alongside [v3-method.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/v3-method.mjs) / [model-adapter-v4.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/model-adapter-v4.mjs) and updated mapper derived from [occupied-cpu-r1.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/occupied-cpu-r1.mjs).
+   - *Requirements:*
+     - Join `occupiedSpans` against `raw.records` (`rootId` identity, `arrivalPlanSha256`, transport lifecycle validity).
+     - Validate *all* spans (including warmup) for completeness, exclusivity, and ordering, then select **only eligible measured-arrival roots** (`scheduledMs >= warmupMs && scheduledMs < warmupMs + durationMs`) for fitted `occupiedMs` samples (`200..10000`, non-all-zero, `<= 60000 ms`, no trimming/clipping/fallback).
+     - Fit `primary` from `failover-fit` and `fallback` from `failover-fallback-fit` independently (fixing Finding 3), and fit `clientComplement` via within-process duration subtraction (`v3-method.mjs` semantics, fixing Finding 4).
+     - Compute `referenceCapacityRps` for saturation ladders ([v3-method.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/v3-method.mjs#L190-L195)) consistently using the fitted occupied mean (explicitly declared in the new protocol).
+4. **Versioned physical engine envelope & provenance binding:**
+   - *Insertion points:* New physical-capable envelope/entry alongside [occupied-cpu-input.ts](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-input.ts), [occupied-cpu-engine.ts](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-engine.ts), and compiled backend dist (preserving `simulateRegional`, `simulateRegionalEmpirical`, `simulateRegionalMeasured`, and public API/worker parser rejection).
+   - *Required provenance fields:*
+     - Full `stressforge-region-arrival-plan-v3` (or v5) verification with `sha256` and deterministic root regeneration (currently absent in `occupied-cpu-input.ts`).
+     - `protocolSemanticSha256`, `frozenFitSha256`, `rawSha256`, `metricsSha256`, `sourceHash`, `rawOrderHash`, canonical `profileHash`, canonical `fitHash`, `fixtureSessionId`, `clockCoordinate`, and verified `proposalSha256` byte-hash match against the proposal file on disk (not only build-marker equality as in [occupied-cpu-engineering.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/occupied-cpu-engineering.mjs#L13-L14)).
+     - Combined stage/sample/byte budgets (`<= 32` stages/profile, `<= 50000` samples/profile, `<= 250000` expanded samples, `<= 6 MiB` input, `<= maxResultBytes` output) retained unchanged.
+     - Explicit refusal of any v4/old-run data refit or fallback to processing-only profiles.
+5. **Remaining Stage 8 prerequisites outside this slice (still open):**
+   - PostgreSQL demand stability / representability (owned by Codex).
+   - Host timer feasibility under unchanged 5 ms p99 / 50 ms max dispatch limits (owned by Codex).
+   - Stochastic routing/cache variability around deadline/percentile cliffs, overloaded successful-sample sufficiency, and saturation-bracket resolution from [REGION-LAB-V4-DIAGNOSIS.md](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/REGION-LAB-V4-DIAGNOSIS.md#L117-L121).
+   - Complete new protocol SHA, exact owner approval, fresh fitting/validation seeds, and separate measurement authorization.
+
+---
+
+### E. Concise Handoff (Proven Defects vs. Hypotheses vs. Unverified Behavior)
+
+#### Proven Defects (Direct Code Evidence)
+1. **[High] Drain-end `busyMs` double-counting / utilization crash:** [occupied-cpu-component-engine.ts](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-component-engine.ts#L1081-L1082) uses `if (c.state !== "queued")` instead of `if (c.slotOwned)`, double-counting released slots and adding child duration for calls still in `children` at `stop`.
+2. **[High] Cross-thread `performance.now()` origin mismatch on physical integration:** [occupied-cpu-r1.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/occupied-cpu-r1.mjs#L18) & [line 28](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/occupied-cpu-r1.mjs#L28) require `s <= b <= e <= f` with only a string `clockId` match, whereas real Node `worker_threads` `performance.now()` has a per-worker `timeOrigin` that lags parent time and resets on `failover` restart.
+3. **[High] Single-session failover mapping impossibility:** [occupied-cpu-r1.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/occupied-cpu-r1.mjs#L2), [lines 41, 48](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/occupied-cpu-r1.mjs#L41-L49) demand both `primary` and `fallback` samples inside one session, incompatible with two-cell physical failover fitting.
+4. **[Medium] Invalid cross-process ordering check in `clientComplement`:** [occupied-cpu-r1.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/occupied-cpu-r1.mjs#L52-L54) enforces `scheduledMs <= handlerEntryMs` and `serverPreEndMs <= completedMs` across parent and fixture child processes and omits `<= 60000`.
+5. **[Medium] Order-dependent zero-duration slot overlap check:** [occupied-cpu-r1.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/occupied-cpu-r1.mjs#L46) sorts only by `a.s - b.s`.
+6. **[Low] Key-order-sensitive `fitHash`/`profileHash` hashing & weak test assertions:** [occupied-cpu-input.ts](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-input.ts#L78-L92), [occupied-cpu.spec.ts](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu.spec.ts#L121-L138), [occupied-cpu-r1.test.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/occupied-cpu-r1.test.mjs#L6).
+
+#### Hypotheses (Plausible, Not Proven by Current Evidence)
+- Replacing processing-only CPU demand with occupied-slot duration (`f - s`) should materially close the queue-backlog underestimation seen in v4 `replicas`/`cache`/`single`, **but** the size of the remaining unmodeled release-to-next-dispatch controller scheduling gap (`next.s - prev.f`) under high-rate load (e.g., 220–550 rps) is not yet measured or bounded.
+- Whether `occupiedMs` itself remains load-invariant across fitting vs. overload rates (note [REGION-LAB-V4-DIAGNOSIS.md](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/REGION-LAB-V4-DIAGNOSIS.md#L28-L33) observed ~0.20 ms round-trip residual during fitting vs. ~0.10–0.15 ms under high load) is unproven and may require empirical verification in a future protocol.
+
+#### Unverified Behavior
+- Entire physical trace path (`fixture.mjs`, `fixture-worker.mjs`, `fixture-process.mjs`, `v3-method.mjs`/v5 adapter, and `dist/` build) is completely unwired and unverified.
+- Engine behavior on `replicas`, `external`, and `failover` topologies with occupied bindings has zero automated test coverage.
+- Drain-end unfinished work (`live.size > 0`), outage-in-`children`, downstream child rejection after early slot release, mid-flight cancellation, and deadline expiration during `observationDelay` are unverified by tests.
+- Stage 8 accuracy, calibration, and physical timing feasibility remain unverified and incomplete.

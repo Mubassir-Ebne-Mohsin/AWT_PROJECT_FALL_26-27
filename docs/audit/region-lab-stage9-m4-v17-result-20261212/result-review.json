@@ -1,0 +1,101 @@
+{
+  "status": "FAILED_OR_INCOMPLETE",
+  "classification": "HOST_RAM_GATE_BEFORE_HTTP",
+  "packetSha256": "6a6c7066531dc647dda6453c804587b9437185a19ff5f3caef90c93981125637",
+  "receiptSha256": "865d207991b3223bdd46c66c3cf261243b338d3329a92614d56893f2f33d6a70",
+  "verifiedPins": 304,
+  "verifiedRunArtifactHashes": 13,
+  "attemptConsumed": true,
+  "measureInvocations": 1,
+  "firstRecordedRamMiB": 2156.76953125,
+  "minimumRamMiB": 2027.7265625,
+  "requiredRamMiB": 2048,
+  "shortfallMiB": 20.2734375,
+  "firstInvalidObservation": {
+    "availableMiB": 2027.7265625,
+    "cpus": 12,
+    "observedParentMs": 3387.7222
+  },
+  "resourceObservations": 51,
+  "powerSamples": 5,
+  "powerSamplesAllOnline": true,
+  "casesExecuted": 2,
+  "casesPassed": 1,
+  "casesHostAborted": 1,
+  "casesNotExecuted": 12,
+  "rows": [
+    {
+      "index": 0,
+      "cellId": "control-healthy",
+      "reason": "DONE",
+      "evaluation": {
+        "cellId": "control-healthy",
+        "variant": null,
+        "sourceChecksPass": true,
+        "failures": [],
+        "metrics": {},
+        "acceptance": false,
+        "productionCalibrated": false
+      },
+      "rawReplay": true,
+      "rawReplayFailure": null,
+      "closureVerified": true,
+      "proof": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true
+      },
+      "forceUsed": false,
+      "joined": true,
+      "controlMessages": 7,
+      "rootRecords": 0,
+      "pendingRpc": 0,
+      "pendingTimers": 0,
+      "faults": []
+    },
+    {
+      "index": 1,
+      "cellId": "control-stall",
+      "reason": "HOST_INVALID",
+      "evaluation": {
+        "cellId": "control-stall",
+        "variant": null,
+        "sourceChecksPass": false,
+        "failures": [
+          "CONTROL_OUTCOME_OR_CLOSURE",
+          "DESCENDANT_NOT_EXERCISED",
+          "RAW_REPLAY:CHILD_RAW_EOF"
+        ],
+        "metrics": {},
+        "acceptance": false,
+        "productionCalibrated": false
+      },
+      "rawReplay": false,
+      "rawReplayFailure": "CHILD_RAW_EOF",
+      "closureVerified": true,
+      "proof": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true
+      },
+      "forceUsed": true,
+      "joined": true,
+      "controlMessages": 0,
+      "rootRecords": 0,
+      "pendingRpc": 0,
+      "pendingTimers": 0,
+      "faults": []
+    }
+  ],
+  "httpExecuted": false,
+  "precisionDriverExercised": false,
+  "acceptance": false,
+  "productionCalibrated": false,
+  "stage9Complete": false,
+  "newNativeExecuted": false,
+  "newMeasurementExecuted": false
+}

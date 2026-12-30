@@ -1,0 +1,347 @@
+{
+  "checkpoint": "timing-r2-stage-b-r1a-schema-fix-20261201",
+  "scope": "R1A_RAW_REMAINING_PIDS_SCHEMA_VALIDATION_ONLY",
+  "generatedAtUtc": "2026-12-01T15:58:44.979Z",
+  "reviewReference": "docs/CODEX-R2-R1-TRANSPORT-FIX-REVIEW-2026-12-01.md",
+  "remainingStageBFindingsDeferredToNextCheckpoints": [
+    "R2: anchored scheduling / bounded watchdogs (Phase 1 & Phase 2)",
+    "R3: real Stage B CLI & Phase 3 fixture wiring",
+    "R4: Phase 3 invocation-count accounting & repinned Stage B V3 packet"
+  ],
+  "initialFailureAndFixRecord": [
+    {
+      "finding": "R1a (docs/CODEX-R2-R1-TRANSPORT-FIX-REVIEW-2026-12-01.md)",
+      "initialDefect": "verifyJob normalized missing or non-array reply.remainingPids to [] before evaluating remainingEmpty and completeExit, allowing missing/null/string/object remainingPids to produce verified exit proofs and remove activeJobIds.",
+      "fix": "Validated Object.prototype.hasOwnProperty.call(reply, \"remainingPids\") && Array.isArray(reply.remainingPids) on the original wire reply before deriving completeExit; non-array/missing values now fail closed with ok:false, verified:false, exited:false, remainingPids:null, remainingPidsValid:false, rawRemainingPidsType, reason:\"VERIFY_REMAINING_PIDS_INVALID_SCHEMA\", and retain activeJobIds.",
+      "retestResult": "PASS (37/37 R2 synthetic tests, 90/90 combined tests, 7/7 runtime mutations caught via AssertionError/non-timeout failures)"
+    }
+  ],
+  "syntaxChecks": [
+    {
+      "file": "calibration/region-lab/lib/timing-r2-win32-broker-client-v3.mjs",
+      "ok": true,
+      "status": 0,
+      "sha256": "1a6974e5b6cc189b79f35e003385f53c564c50de626bc94da8afe777fa83c8f0"
+    },
+    {
+      "file": "calibration/region-lab/test/timing-r2-broker-v3-wire-protocol.test.mjs",
+      "ok": true,
+      "status": 0,
+      "sha256": "8e2d8bc2cb7491261c5ac55d2d8468d22c339a05794766f5c363afcfb576f68d"
+    },
+    {
+      "file": "calibration/region-lab/test/timing-r2-stage-b-runner.test.mjs",
+      "ok": true,
+      "status": 0,
+      "sha256": "ee44f613a7b1554af70f7177d9cd2c80eb7411453e74a535f91ea71c04a1b693"
+    }
+  ],
+  "r2SyntheticSuites": {
+    "suites": [
+      "calibration/region-lab/test/timing-r2-core-and-parser.test.mjs",
+      "calibration/region-lab/test/timing-r2-host-sampler.test.mjs",
+      "calibration/region-lab/test/timing-r2-ownership-deadlines.test.mjs",
+      "calibration/region-lab/test/timing-r2-package-binding.test.mjs",
+      "calibration/region-lab/test/timing-r2-csharp-contract.test.mjs",
+      "calibration/region-lab/test/timing-r2-stage-b-runner.test.mjs",
+      "calibration/region-lab/test/timing-r2-broker-v3-wire-protocol.test.mjs"
+    ],
+    "exitStatus": 0,
+    "counts": {
+      "tests": 37,
+      "pass": 37,
+      "fail": 0,
+      "skipped": 0
+    },
+    "ok": true
+  },
+  "frozenR1CompatibleSuites": {
+    "suites": [
+      "calibration/region-lab/test/timing-r1-host-sampler.test.mjs",
+      "calibration/region-lab/test/timing-r1-win32-broker-v2.test.mjs",
+      "calibration/region-lab/test/timing-r1-integration-v4-correction.test.mjs",
+      "calibration/region-lab/test/timing-r1-integration-v4-r1-fix.test.mjs"
+    ],
+    "exitStatus": 0,
+    "counts": {
+      "tests": 53,
+      "pass": 53,
+      "fail": 0,
+      "skipped": 0
+    },
+    "ok": true
+  },
+  "totalCombinedTests": {
+    "tests": 90,
+    "pass": 90,
+    "fail": 0
+  },
+  "runtimeMutations": {
+    "total": 7,
+    "caught": 7,
+    "allCaught": true,
+    "results": [
+      {
+        "id": "R1M1_LISTEN_FOR_JOB_EXIT_INSTEAD_OF_JOB_EXITED",
+        "description": "Re-introduce fictional job-exit listener instead of pinned C# job-exited event",
+        "targetSuite": "calibration/region-lab/test/timing-r2-broker-v3-wire-protocol.test.mjs",
+        "caught": true,
+        "exitStatus": 1,
+        "timedOut": false,
+        "hasAssertionError": true,
+        "counts": {
+          "tests": 7,
+          "pass": 4,
+          "fail": 3,
+          "skipped": 0
+        },
+        "targetMissing": false
+      },
+      {
+        "id": "R1M2_DELETE_ACTIVE_JOB_ON_JOB_EXITED_BEFORE_VERIFY",
+        "description": "Re-introduce premature activeJobIds.delete on job-exited before verifyJob confirms exit",
+        "targetSuite": "calibration/region-lab/test/timing-r2-broker-v3-wire-protocol.test.mjs",
+        "caught": true,
+        "exitStatus": 1,
+        "timedOut": false,
+        "hasAssertionError": true,
+        "counts": {
+          "tests": 7,
+          "pass": 5,
+          "fail": 2,
+          "skipped": 0
+        },
+        "targetMissing": false
+      },
+      {
+        "id": "R1M3_REQUIRE_NONEXISTENT_VERIFY_INBUDGET_KEY",
+        "description": "Re-introduce reply.inBudget === true requirement incompatible with C# HandleVerify success format",
+        "targetSuite": "calibration/region-lab/test/timing-r2-broker-v3-wire-protocol.test.mjs",
+        "caught": true,
+        "exitStatus": 1,
+        "timedOut": false,
+        "hasAssertionError": true,
+        "counts": {
+          "tests": 7,
+          "pass": 4,
+          "fail": 3,
+          "skipped": 0
+        },
+        "targetMissing": false
+      },
+      {
+        "id": "R1M4_IGNORE_VERIFY_ASSIGNED_COUNT_ZERO",
+        "description": "Drop assignedCount === 0 verification on HandleVerify reply",
+        "targetSuite": "calibration/region-lab/test/timing-r2-broker-v3-wire-protocol.test.mjs",
+        "caught": true,
+        "exitStatus": 1,
+        "timedOut": false,
+        "hasAssertionError": true,
+        "counts": {
+          "tests": 7,
+          "pass": 6,
+          "fail": 1,
+          "skipped": 0
+        },
+        "targetMissing": false
+      },
+      {
+        "id": "R1M5_IGNORE_VERIFY_POST_CUTOFF_EXPIRY",
+        "description": "Drop !expiredAfter local cutoff check on HandleVerify reply",
+        "targetSuite": "calibration/region-lab/test/timing-r2-broker-v3-wire-protocol.test.mjs",
+        "caught": true,
+        "exitStatus": 1,
+        "timedOut": false,
+        "hasAssertionError": true,
+        "counts": {
+          "tests": 7,
+          "pass": 6,
+          "fail": 1,
+          "skipped": 0
+        },
+        "targetMissing": false
+      },
+      {
+        "id": "R1M6_IGNORE_SHUTDOWN_UNRESOLVED_OR_EXPIRED",
+        "description": "Weaken HandleShutdown expiredBeforeOrDuringShutdown/inBudgetVerified check",
+        "targetSuite": "calibration/region-lab/test/timing-r2-broker-v3-wire-protocol.test.mjs",
+        "caught": true,
+        "exitStatus": 1,
+        "timedOut": false,
+        "hasAssertionError": true,
+        "counts": {
+          "tests": 7,
+          "pass": 6,
+          "fail": 1,
+          "skipped": 0
+        },
+        "targetMissing": false
+      },
+      {
+        "id": "R1AM7_BYPASS_RAW_REMAINING_PIDS_ARRAY_GUARD",
+        "description": "Bypass raw Array.isArray(reply.remainingPids) guard by coercing malformed/missing remainingPids to []",
+        "targetSuite": "calibration/region-lab/test/timing-r2-broker-v3-wire-protocol.test.mjs",
+        "caught": true,
+        "exitStatus": 1,
+        "timedOut": false,
+        "hasAssertionError": true,
+        "counts": {
+          "tests": 7,
+          "pass": 6,
+          "fail": 1,
+          "skipped": 0
+        },
+        "targetMissing": false
+      }
+    ]
+  },
+  "deferredCliChecks": {
+    "stageBCli": {
+      "exitStatus": 2,
+      "hasExpectedReason": true
+    },
+    "stageCCli": {
+      "exitStatus": 2,
+      "hasExpectedReason": true
+    }
+  },
+  "forbiddenAbsentFiles": [
+    {
+      "file": "calibration/region-lab/native/timing-r2-win32-power-status.exe",
+      "exists": false
+    },
+    {
+      "file": "calibration/region-lab/native/timing-r2-win32-job-broker-v3.exe",
+      "exists": false
+    },
+    {
+      "file": "calibration/region-lab/timing-feasibility-runs/timing-feasibility-r2-attempt-consumed.json",
+      "exists": false
+    }
+  ],
+  "allForbiddenAbsent": true,
+  "preservedChecks": [
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-r1a-schema-fix-20261201/baseline/timing-r2-win32-broker-client-v3.mjs",
+      "expected": "3af364c55cb2de94ab24ca8ec7bc4bed113e96d34b6365723037f2685d0d54aa",
+      "actual": "3af364c55cb2de94ab24ca8ec7bc4bed113e96d34b6365723037f2685d0d54aa",
+      "match": true
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-r1a-schema-fix-20261201/baseline/timing-r2-broker-v3-wire-protocol.test.mjs",
+      "expected": "429fe375fdcbc172d956890522a1b2821ab005c66062c27a5ed38ca16e2d4c43",
+      "actual": "429fe375fdcbc172d956890522a1b2821ab005c66062c27a5ed38ca16e2d4c43",
+      "match": true
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-r1a-schema-fix-20261201/baseline/r1-transport-verification-v2.json",
+      "expected": "d7931e626a93e52aa5b563acd3466f2775c7b7d2ad6578f212c6cd622cda4325",
+      "actual": "d7931e626a93e52aa5b563acd3466f2775c7b7d2ad6578f212c6cd622cda4325",
+      "match": true
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-r1-transport-fix-20261201/r1-transport-verification-v2.json",
+      "expected": "d7931e626a93e52aa5b563acd3466f2775c7b7d2ad6578f212c6cd622cda4325",
+      "actual": "d7931e626a93e52aa5b563acd3466f2775c7b7d2ad6578f212c6cd622cda4325",
+      "match": true
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-r1-transport-fix-20261201/r1-transport-verification.json",
+      "expected": "daf45f62fa6e046e4e293ba6d9d50dc36340779a6e957d7dd92e2d14e92c5a2f",
+      "actual": "daf45f62fa6e046e4e293ba6d9d50dc36340779a6e957d7dd92e2d14e92c5a2f",
+      "match": true
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-r1-transport-fix-20261201/baseline/timing-r2-win32-broker-client-v3.mjs",
+      "expected": "3f94366ade0b18b3ef5f9c90ff5acd7b43feca1a03df614ce4c63147babf0615",
+      "actual": "3f94366ade0b18b3ef5f9c90ff5acd7b43feca1a03df614ce4c63147babf0615",
+      "match": true
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-r1-transport-fix-20261201/baseline/timing-r2-stage-b-runner.test.mjs",
+      "expected": "59a64a87e7fc1bf1f078c1204f26d956e0abcee612dab0209c7d02420e150262",
+      "actual": "59a64a87e7fc1bf1f078c1204f26d956e0abcee612dab0209c7d02420e150262",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/native/timing-r2-win32-job-broker-v3.cs",
+      "expected": "cfbade5b7d7448ecf7436a15b14c0b33654dece0bbd840c9249ffedefc7f4723",
+      "actual": "cfbade5b7d7448ecf7436a15b14c0b33654dece0bbd840c9249ffedefc7f4723",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/native/timing-r2-win32-power-status.cs",
+      "expected": "c1dc900fefabe45f104e11a83f80bf118e0173e6d3d6ede9ad8159731ad91d36",
+      "actual": "c1dc900fefabe45f104e11a83f80bf118e0173e6d3d6ede9ad8159731ad91d36",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/approval.timing-feasibility-r2.json",
+      "expected": "9debada6a56be5e2da523d8c4c5785a6efb5a0440426358344513d49c9a24a37",
+      "actual": "9debada6a56be5e2da523d8c4c5785a6efb5a0440426358344513d49c9a24a37",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/timing-feasibility-r2.proposed.json",
+      "expected": "5fd608ea329669fd2a274dcdfb4a955afb4e6ed8b7c0a77b6705523f9aa7af4b",
+      "actual": "5fd608ea329669fd2a274dcdfb4a955afb4e6ed8b7c0a77b6705523f9aa7af4b",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/timing-feasibility-r2-stage-b.proposed.json",
+      "expected": "67f42749540d6f1e7f4524229e1e81f7b909a1727996461ba49f07e9307e7c74",
+      "actual": "67f42749540d6f1e7f4524229e1e81f7b909a1727996461ba49f07e9307e7c74",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/timing-feasibility-r2-stage-b-v2.proposed.json",
+      "expected": "4965b6139d245270912bb60db6b1541d189fa248363aa7c25d09cba422b35d6d",
+      "actual": "4965b6139d245270912bb60db6b1541d189fa248363aa7c25d09cba422b35d6d",
+      "match": true
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v2-20261201/stage-b-v2-verification.json",
+      "expected": "068bfd39d07a05fde85a4b847631762137750f309fd7c4b08ba9e919e7e1e537",
+      "actual": "068bfd39d07a05fde85a4b847631762137750f309fd7c4b08ba9e919e7e1e537",
+      "match": true
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-a-v3-20261201/stage-a-v3-verification.json",
+      "expected": "e055e127284d4af53785aec01525f03c0d62e9d07122bb62c7c92030bf1bf31c",
+      "actual": "e055e127284d4af53785aec01525f03c0d62e9d07122bb62c7c92030bf1bf31c",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/timing-feasibility-runs/timing-feasibility-r1-attempt-consumed.json",
+      "expected": "09f2c813a29aaf1f6bbc7146ad66877e55b65d729f96ade73665538782adfe13",
+      "actual": "09f2c813a29aaf1f6bbc7146ad66877e55b65d729f96ade73665538782adfe13",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/native/timing-r1-win32-job-broker-v2.exe",
+      "expected": "3981d195e3ed88c73f900cfab19536951a8c390ea6a48b751d62d1e97b7e256f",
+      "actual": "3981d195e3ed88c73f900cfab19536951a8c390ea6a48b751d62d1e97b7e256f",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/native/timing-r1-win32-job-broker.exe",
+      "expected": "04bee4e0a56baeceb0769cc6f46795d227350fbcbd6d278b8dffae4da0524871",
+      "actual": "04bee4e0a56baeceb0769cc6f46795d227350fbcbd6d278b8dffae4da0524871",
+      "match": true
+    }
+  ],
+  "allPreservedMatched": true,
+  "frozenV4Inventory": {
+    "expectedSourceInventorySha256": "c857ca480852f9d2852d57e82792db9c163f9f17e6fcd707921dfd4743182c75",
+    "actualSourceInventorySha256": "c857ca480852f9d2852d57e82792db9c163f9f17e6fcd707921dfd4743182c75",
+    "pinCount": 44,
+    "matched": true
+  },
+  "screen1Verification": {
+    "verified": true,
+    "fileCount": 13
+  },
+  "stage8Status": "INCOMPLETE",
+  "latestFullReportedAccuracyResult": "29 passed, 9 failed, 4 inconclusive of 42",
+  "overallPass": true
+}

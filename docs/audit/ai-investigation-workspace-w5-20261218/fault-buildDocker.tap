@@ -1,0 +1,87 @@
+FAULT_APPLIED:buildDocker
+✔ streamed inventory checks all targets with no more than eight active hashes (20.3664ms)
+✔ wrong inventory digest rejects before reading target files (4.1658ms)
+✔ changed pinned target is rejected (5.5065ms)
+✔ count mismatches and truncated final records reject (19.1665ms)
+✔ duplicate and unsorted inventory records reject (11.8813ms)
+✔ malformed records, secret paths, long lines and oversized counts reject (27.0828ms)
+FAULT_APPLIED:buildDocker
+✔ mid-verification observer failure aborts remaining work (7.4964ms)
+✔ actual helper projects only snapshot inputs after full verification (5.2819ms)
+✔ saved acceptance requires actual helper/start/parent PID linkage and complete parse stages (2.6338ms)
+✔ helper command deadline is passed prospectively without extending compiler or phase limits (1.5662ms)
+FAULT_APPLIED:buildDocker
+✔ snapshot allowlist excludes secrets, owner caches, traversal and arbitrary files (2.6378ms)
+✔ sanitized environment has no credential or inherited Node preload passthrough (0.2985ms)
+✔ real backend uses only isolated database/cache and disables all model-facing features (0.2447ms)
+✔ receipt must authorize exact packet, run, one attempt and no live calls (1.6095ms)
+✔ Redis removal identity rejects wrong owner, image, name and malformed IDs (1.4271ms)
+✔ Redis plan is bounded, digest pinned, loopback-only and never pulls (0.4501ms)
+✔ snapshot config uses exact reviewed profile while preserving all source text (260.194ms)
+✔ streaming hash detects changed files and walk rejects undeclared links (24.1861ms)
+✔ command success waits for actual exit with direct file handles and closes evidence (7.3115ms)
+✔ command deadline fails even when kill races a zero exit (111.4897ms)
+✔ nonzero and failed spawn cannot become command success (14.1698ms)
+✔ resource observer preserves 2048MiB boundary and reports a low sample (5.1441ms)
+✔ browser rehearsal uses actual routes/auth and forbids inference rather than fake replies (0.9269ms)
+✔ PowerShell review mode returns before native, Docker, preflight or consumption (1.1705ms)
+✔ browser policy permits reads/manual review but refuses model dispatch and external services (0.4247ms)
+✔ integrity verification checks every file with at most eight in-flight hashes (21.2355ms)
+✖ build preflight never invokes Docker even when Docker is unavailable (0.5896ms)
+✔ rehearsal alone checks the exact Redis image and absence (0.2303ms)
+✔ low memory and CPU errors report the actual observation before any Docker query (0.2466ms)
+✔ Docker and image failures are explicit and never trigger a pull (0.1664ms)
+✔ phase receipts cannot cross-authorize and rehearsal requires the exact sealed build (0.5727ms)
+✔ cleanup authority retains receipt/consumed-ledger checks without depending on intact build output (0.3267ms)
+✔ phase memory validation rejects low/mislabelled or discontinuous observations (0.3518ms)
+✔ one-attempt ledger writes never overwrite prior evidence (3.1618ms)
+✔ each phase verifies its own native process proof and failed builds cannot qualify (4.4412ms)
+✔ failed, resource-invalid or incomplete build results cannot qualify the rehearsal (0.4182ms)
+✔ PowerShell uses only the verified lean control file, never ConvertFrom-Json on the pin manifest (2.0076ms)
+✔ lean control projection contains no pin or source arrays and stays small (0.5625ms)
+✔ short-lived preparation ends before compilation and final verification follows compiler exit (1.0186ms)
+✔ preserved W2 implementation reproduces large manifest retention under the same guard (1.7224ms)
+✔ compiler sampler writes bounded process memory and closes on normal exit without a service (3.5595ms)
+✔ compiler sampler preserves the exact memory floor and reports low memory (0.6036ms)
+✔ compiler rows reject wrong PID, broken sequence and invalid allocation evidence (1.217ms)
+✔ long-lived build controller has no pin-array parsing and retains original compiler/typecheck flags (0.4119ms)
+✔ installed Node accepts reviewed preload paths containing Windows spaces (99.1237ms)
+✔ actual derived config disables only build cache, retains CSS and security headers and typecheck (467.0017ms)
+✔ profile refuses cache enablement, ignored type errors, extra workers and a compiler switch (1.3774ms)
+✔ derivation refuses prior skipped checks or incompatible compiler hooks and ambiguous exports (19.3652ms)
+✔ finished TypeScript evidence is mandatory and skip/error-only logs cannot qualify (0.8358ms)
+✔ snapshot profile identity, config source pin and derived byte hashes are bound (4.3056ms)
+✔ actual build orchestration validates profile before compilation and TypeScript before finalization (1.0561ms)
+✔ installed Next success marker and stdout spinner are checked without running a build (1.2473ms)
+✔ profile descriptor binds the exact compiler, cache, typecheck, worker and heap identity (0.278ms)
+ℹ tests 53
+ℹ suites 0
+ℹ pass 52
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 698.8197
+
+✖ failing tests:
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-workspace-w5\policy.test.cjs:26:1
+✖ build preflight never invokes Docker even when Docker is unavailable (0.5896ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w5\policy.test.cjs:26:331)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

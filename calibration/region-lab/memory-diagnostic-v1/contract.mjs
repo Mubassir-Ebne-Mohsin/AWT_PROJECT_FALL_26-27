@@ -1,0 +1,7 @@
+import {workloadCellsV18 as frozenCells,workloadLimitsV18 as originalLimits,workloadRulesV18,workloadPolicyV18} from '../stage9-qualification/workload-contract-v18.mjs';
+export {workloadRulesV18,workloadPolicyV18};
+// Separate ENGINEERING-ONLY proposed safety profile. Frozen qualification still requires2048MiB.
+export const memoryLimits=Object.freeze({availableMiB:1536,minimumCommitHeadroomMiB:1024,cpus:4,campaignMs:90000,baselineMs:5000,recoveryMs:5000,hostPollMs:100,observerMaximumAgeMs:5000,observerIntervalMs:1000,parentRssStopMiB:192,observerRssStopMiB:192,maximumOwnedIdentities:4,maximumObserverSamples:100,maximumArtifactBytes:33554432});
+export const workloadLimitsV18=Object.freeze({...originalLimits,availableMiB:memoryLimits.availableMiB,campaignMs:memoryLimits.campaignMs});
+export const workloadCellsV18=Object.freeze([frozenCells[0],frozenCells[7]]);
+export function parseWorkloadArgsV18(argv){const a={};for(const s of argv){const m=/^--([a-z-]+)=(.+)$/.exec(s);if(!m||m[1] in a)throw Error('MEMORY_ARGUMENT');a[m[1]]=m[2];}const keys=['private-workload','run-id','nonce','cell','variant','role','packet','receipt','attempt','case-attempt'];if(Object.keys(a).sort().join('|')!==keys.sort().join('|')||a['private-workload']!=='memory1'||!/^[-a-z0-9]{1,96}$/.test(a['run-id'])||!/^[a-f0-9]{32}$/.test(a.nonce)||a.role!=='root'||!['B','-'].includes(a.variant)||!workloadCellsV18.some(c=>c.id===a.cell))throw Error('MEMORY_ARGUMENT_BINDING');return Object.freeze(a);}

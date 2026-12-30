@@ -1,0 +1,84 @@
+{
+  "status": "CONSUMED_PREPARATION_MEMORY_GATE",
+  "sealedHashesVerified": 13,
+  "r5SavedChecksVerified": 12,
+  "compilerStarted": false,
+  "stop": {
+    "reason": "PREPARE_MEMORY_FLOOR",
+    "role": "prepare",
+    "pid": 11440,
+    "parentPid": 3440
+  },
+  "samples": [
+    {
+      "file": "memory-parent-3440.jsonl",
+      "samples": 21,
+      "minimumAvailableMiB": 2057.5390625,
+      "maximumRssMiB": 37.625,
+      "last": {
+        "sequence": 21,
+        "role": "parent",
+        "pid": 3440,
+        "phase": "iw7.build.start",
+        "utc": "2026-12-18T14:13:02.298Z",
+        "elapsedMs": 10072.0096,
+        "availableBytes": 2157486080,
+        "availableMiB": 2057.5390625,
+        "requiredAvailableMiB": 2048,
+        "underFloor": false,
+        "rssBytes": 39452672,
+        "heapUsedBytes": 5793440,
+        "heapTotalBytes": 7417856,
+        "externalBytes": 2598399,
+        "arrayBuffersBytes": 16655
+      }
+    },
+    {
+      "file": "memory-prepare-11440.jsonl",
+      "samples": 26,
+      "minimumAvailableMiB": 2013.8515625,
+      "maximumRssMiB": 134.9375,
+      "last": {
+        "sequence": 26,
+        "role": "prepare",
+        "pid": 11440,
+        "parentPid": 3440,
+        "stage": "packet.after-parse",
+        "elapsedMs": 10500.462599999999,
+        "availableBytes": 2111676416,
+        "availableMiB": 2013.8515625,
+        "requiredAvailableMiB": 2048,
+        "underFloor": true,
+        "rssBytes": 138432512,
+        "heapUsedBytes": 8314856,
+        "heapTotalBytes": 41234432,
+        "externalBytes": 18724916,
+        "arrayBuffersBytes": 16472805
+      }
+    }
+  ],
+  "cleanup": {
+    "hostDescendantsVerifiedEmpty": true,
+    "records": [
+      {
+        "id": 3440,
+        "exitCode": 2,
+        "outcome": "completed",
+        "rootExited": true,
+        "activeProcesses": 0,
+        "verified": true,
+        "prefix": "build"
+      }
+    ]
+  },
+  "temporaryDataRemoved": true,
+  "rootCauseObserved": "Preparation helper available RAM fell below 2048 MiB during inventory verification checkpoint; underlying whole-host demand not fully attributed.",
+  "limitations": [
+    "Stage packet.after-parse remains the current stage during inventory hashing; it does not prove JSON parsing caused the drop.",
+    "Helper RSS and host available RAM cannot be subtracted to attribute all pressure to the helper.",
+    "W7 typed launch/recorder fix was not reached and remains physically untested."
+  ],
+  "retryAuthorized": false,
+  "rehearsalAuthorized": false,
+  "liveModelCalls": 0
+}

@@ -1,0 +1,2701 @@
+{
+  "format": "RL_SV_QUEUE_UNCERTAINTY_1",
+  "cells": [
+    {
+      "cellId": "heldout/C/0.20/1",
+      "captureHash": "bbbc6cdbed7c891d8ffcc601d5f92ae68efa235d4a969db07bcfd90c2f71fd69",
+      "fitHash": "c04a6fe31c20231856a933483905f92fce4654bfb934653892b6a76fa1015ee1",
+      "n": 1494,
+      "measurementMs": 189000,
+      "measured": {
+        "offered": 1494,
+        "successes": 1494,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 7.904761904761905,
+        "windowCompletionRps": 7.904761904761905,
+        "errorRate": 0,
+        "p50Ms": 25.042294152008253,
+        "p95Ms": 46.2561524818957,
+        "timerP99Ms": 1.356799771398073,
+        "timerMaxMs": 8.29921539479983
+      },
+      "service": {
+        "app": {
+          "n": 1494,
+          "mean": 20.124665528781822,
+          "sd": 0.6603778433831167,
+          "cv": 0.03281435124666593
+        },
+        "stub": {
+          "n": 1494,
+          "mean": 5.0362835341366665,
+          "sd": 0.150312248913176,
+          "cv": 0.029845867075262458
+        },
+        "hold": {
+          "n": 1494,
+          "mean": 25.16094906291849,
+          "sd": 0.678191149120055,
+          "cv": 0.026954116373915097
+        }
+      },
+      "target": {
+        "n": 1494,
+        "mean": 20,
+        "sd": 0,
+        "cv": 0
+      },
+      "queuedFraction": 0.20414993306559573,
+      "waitingLagCorrelations": {
+        "1": 0.24278474774398373,
+        "32": 0.009240545806857825,
+        "128": 0.022813642671750893,
+        "512": 0.03783544354925425
+      },
+      "quarters": [
+        {
+          "quarter": 1,
+          "n": 381,
+          "p50Ms": 25.04777994843971,
+          "p95Ms": 44.27935617618641,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 2,
+          "n": 359,
+          "p50Ms": 25.038214481726754,
+          "p95Ms": 48.37768340703042,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 3,
+          "n": 396,
+          "p50Ms": 25.034871956551797,
+          "p95Ms": 46.228305753989844,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 4,
+          "n": 358,
+          "p50Ms": 25.032821677072207,
+          "p95Ms": 46.70025040040491,
+          "descriptiveOnly": true
+        }
+      ],
+      "fitHoldExcessFraction": 0.0013386005107116627,
+      "blocks": [
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 32,
+          "nominalBlocks": 46,
+          "replicates": 256,
+          "seed": 771215564,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 25.038481927222165,
+            "high": 25.04698631154315
+          },
+          "p95Ms": {
+            "low": 44.32615984702716,
+            "high": 48.65550540591357
+          }
+        },
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 128,
+          "nominalBlocks": 11,
+          "replicates": 256,
+          "seed": 1831510288,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 25.035826489445753,
+            "high": 25.047808292642003
+          },
+          "p95Ms": {
+            "low": 44.32615984702716,
+            "high": 48.37768340703042
+          }
+        },
+        {
+          "status": "INSUFFICIENT_BLOCKS",
+          "blockRoots": 512,
+          "nominalBlocks": 2,
+          "replicates": 256,
+          "seed": 2433756379,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE"
+        }
+      ],
+      "sameArrivalReplays": {
+        "target": {
+          "p50Ms": 25,
+          "p95Ms": 46.15121807542164,
+          "diagnosticOnly": true
+        },
+        "observedHold": {
+          "p50Ms": 25.02070000000822,
+          "p95Ms": 46.23790797332185,
+          "diagnosticOnly": true
+        },
+        "fittedMeanRescaledTargets": {
+          "p50Ms": 25.194629522186005,
+          "p95Ms": 46.54047711979365,
+          "diagnosticOnly": true
+        }
+      },
+      "acceptanceEffect": "NONE"
+    },
+    {
+      "cellId": "heldout/C/0.20/2",
+      "captureHash": "c6a1cb6cc19946d78ae55a169c09e001458d458fb218c4c5b42d92399a3682ba",
+      "fitHash": "c04a6fe31c20231856a933483905f92fce4654bfb934653892b6a76fa1015ee1",
+      "n": 1488,
+      "measurementMs": 189000,
+      "measured": {
+        "offered": 1488,
+        "successes": 1488,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 7.873015873015873,
+        "windowCompletionRps": 7.873015873015873,
+        "errorRate": 0,
+        "p50Ms": 25.043911825010582,
+        "p95Ms": 47.862486416852335,
+        "timerP99Ms": 1.5020852003071923,
+        "timerMaxMs": 5.846155364041806
+      },
+      "service": {
+        "app": {
+          "n": 1488,
+          "mean": 20.142300067204538,
+          "sd": 0.6653381806870702,
+          "cv": 0.03303188704701933
+        },
+        "stub": {
+          "n": 1488,
+          "mean": 5.042099932795633,
+          "sd": 0.1656905291579402,
+          "cv": 0.03286141317434614
+        },
+        "hold": {
+          "n": 1488,
+          "mean": 25.184400000000174,
+          "sd": 0.6856934007347297,
+          "cv": 0.027226910338730523
+        }
+      },
+      "target": {
+        "n": 1488,
+        "mean": 20,
+        "sd": 0,
+        "cv": 0
+      },
+      "queuedFraction": 0.2157258064516129,
+      "waitingLagCorrelations": {
+        "1": 0.36116034130514985,
+        "32": -0.018416565553944955,
+        "128": -0.0266252398098433,
+        "512": -0.032942237490423534
+      },
+      "quarters": [
+        {
+          "quarter": 1,
+          "n": 396,
+          "p50Ms": 25.047435569889785,
+          "p95Ms": 46.084052618687565,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 2,
+          "n": 354,
+          "p50Ms": 25.037058739515487,
+          "p95Ms": 48.42621953447815,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 3,
+          "n": 359,
+          "p50Ms": 25.04573918337701,
+          "p95Ms": 48.80022630858002,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 4,
+          "n": 379,
+          "p50Ms": 25.037330698454753,
+          "p95Ms": 47.862486416852335,
+          "descriptiveOnly": true
+        }
+      ],
+      "fitHoldExcessFraction": 0.00040618486777255214,
+      "blocks": [
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 32,
+          "nominalBlocks": 46,
+          "replicates": 256,
+          "seed": 653169972,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 25.040215938090114,
+            "high": 25.04942385853792
+          },
+          "p95Ms": {
+            "low": 46.15193819112028,
+            "high": 49.172954175272025
+          }
+        },
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 128,
+          "nominalBlocks": 11,
+          "replicates": 256,
+          "seed": 2133743111,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 25.037330698454753,
+            "high": 25.04908025788609
+          },
+          "p95Ms": {
+            "low": 46.3650159391691,
+            "high": 49.12170569061709
+          }
+        },
+        {
+          "status": "INSUFFICIENT_BLOCKS",
+          "blockRoots": 512,
+          "nominalBlocks": 2,
+          "replicates": 256,
+          "seed": 2762393431,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE"
+        }
+      ],
+      "sameArrivalReplays": {
+        "target": {
+          "p50Ms": 25,
+          "p95Ms": 47.72214857507788,
+          "diagnosticOnly": true
+        },
+        "observedHold": {
+          "p50Ms": 25.021799999987707,
+          "p95Ms": 47.85223426052835,
+          "diagnosticOnly": true
+        },
+        "fittedMeanRescaledTargets": {
+          "p50Ms": 25.194629522186005,
+          "p95Ms": 48.11140761944989,
+          "diagnosticOnly": true
+        }
+      },
+      "acceptanceEffect": "NONE"
+    },
+    {
+      "cellId": "heldout/C/0.20/3",
+      "captureHash": "da60f047551a52555b56af339be523e8f6e1288af3bb1c621c8d34f7bbf7b540",
+      "fitHash": "c04a6fe31c20231856a933483905f92fce4654bfb934653892b6a76fa1015ee1",
+      "n": 1519,
+      "measurementMs": 189000,
+      "measured": {
+        "offered": 1519,
+        "successes": 1519,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 8.037037037037036,
+        "windowCompletionRps": 8.042328042328043,
+        "errorRate": 0,
+        "p50Ms": 25.037567909792415,
+        "p95Ms": 47.35990410852537,
+        "timerP99Ms": 1.3640307254099753,
+        "timerMaxMs": 8.837889658345375
+      },
+      "service": {
+        "app": {
+          "n": 1519,
+          "mean": 20.101889927584,
+          "sd": 0.5669937003435567,
+          "cv": 0.028205989704755206
+        },
+        "stub": {
+          "n": 1519,
+          "mean": 5.036815141540411,
+          "sd": 0.19264110953494162,
+          "cv": 0.03824661102730606
+        },
+        "hold": {
+          "n": 1519,
+          "mean": 25.138705069124413,
+          "sd": 0.5983617932818017,
+          "cv": 0.023802411128038378
+        }
+      },
+      "target": {
+        "n": 1519,
+        "mean": 20,
+        "sd": 0,
+        "cv": 0
+      },
+      "queuedFraction": 0.19618169848584596,
+      "waitingLagCorrelations": {
+        "1": 0.29203608309254486,
+        "32": 0.022085864004424593,
+        "128": -0.018970869138562517,
+        "512": -0.0016343247781875792
+      },
+      "quarters": [
+        {
+          "quarter": 1,
+          "n": 348,
+          "p50Ms": 25.04714108636108,
+          "p95Ms": 47.78408025622048,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 2,
+          "n": 386,
+          "p50Ms": 25.035422859407845,
+          "p95Ms": 47.35990410852537,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 3,
+          "n": 395,
+          "p50Ms": 25.031879026035313,
+          "p95Ms": 49.1871125465841,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 4,
+          "n": 390,
+          "p50Ms": 25.030538345890818,
+          "p95Ms": 43.10221347899642,
+          "descriptiveOnly": true
+        }
+      ],
+      "fitHoldExcessFraction": 0.00222463539414286,
+      "blocks": [
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 32,
+          "nominalBlocks": 47,
+          "replicates": 256,
+          "seed": 482174118,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 25.0336652960832,
+            "high": 25.043755347596743
+          },
+          "p95Ms": {
+            "low": 45.672273434080125,
+            "high": 48.70267799391877
+          }
+        },
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 128,
+          "nominalBlocks": 11,
+          "replicates": 256,
+          "seed": 4044259089,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 25.032805721537443,
+            "high": 25.045768571344524
+          },
+          "p95Ms": {
+            "low": 45.84851357652224,
+            "high": 48.537872107641306
+          }
+        },
+        {
+          "status": "INSUFFICIENT_BLOCKS",
+          "blockRoots": 512,
+          "nominalBlocks": 2,
+          "replicates": 256,
+          "seed": 1230913789,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE"
+        }
+      ],
+      "sameArrivalReplays": {
+        "target": {
+          "p50Ms": 25,
+          "p95Ms": 47.071347655932186,
+          "diagnosticOnly": true
+        },
+        "observedHold": {
+          "p50Ms": 25.019899999984773,
+          "p95Ms": 47.308453554120206,
+          "diagnosticOnly": true
+        },
+        "fittedMeanRescaledTargets": {
+          "p50Ms": 25.194629522186005,
+          "p95Ms": 47.55373707372928,
+          "diagnosticOnly": true
+        }
+      },
+      "acceptanceEffect": "NONE"
+    },
+    {
+      "cellId": "heldout/C/0.50/1",
+      "captureHash": "b0312a8d1dcacc2377d663f7d9e36cc11d34d3c2d0316f70adda1fe1eb41a001",
+      "fitHash": "c04a6fe31c20231856a933483905f92fce4654bfb934653892b6a76fa1015ee1",
+      "n": 3750,
+      "measurementMs": 189000,
+      "measured": {
+        "offered": 3750,
+        "successes": 3750,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 19.841269841269842,
+        "windowCompletionRps": 19.835978835978835,
+        "errorRate": 0,
+        "p50Ms": 26.230801677302225,
+        "p95Ms": 76.46797303260246,
+        "timerP99Ms": 1.2192869679856813,
+        "timerMaxMs": 7.989480055257445
+      },
+      "service": {
+        "app": {
+          "n": 3750,
+          "mean": 20.06684469333308,
+          "sd": 0.4240281118755908,
+          "cv": 0.021130781563105834
+        },
+        "stub": {
+          "n": 3750,
+          "mean": 5.032635200000248,
+          "sd": 0.15034096016513396,
+          "cv": 0.02987320840682562
+        },
+        "hold": {
+          "n": 3750,
+          "mean": 25.099479893333328,
+          "sd": 0.4540093349816864,
+          "cv": 0.018088396130561884
+        }
+      },
+      "target": {
+        "n": 3750,
+        "mean": 20,
+        "sd": 0,
+        "cv": 0
+      },
+      "queuedFraction": 0.4944,
+      "waitingLagCorrelations": {
+        "1": 0.6532063283141288,
+        "32": 0.020008582947163126,
+        "128": 0.005300751136773474,
+        "512": -0.053775559537766734
+      },
+      "quarters": [
+        {
+          "quarter": 1,
+          "n": 915,
+          "p50Ms": 25.826246013093623,
+          "p95Ms": 71.59452152396989,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 2,
+          "n": 950,
+          "p50Ms": 26.9162688953802,
+          "p95Ms": 76.22293946961872,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 3,
+          "n": 895,
+          "p50Ms": 25.255904391451622,
+          "p95Ms": 71.94652880955255,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 4,
+          "n": 990,
+          "p50Ms": 28.736410756740952,
+          "p95Ms": 86.77939532828168,
+          "descriptiveOnly": true
+        }
+      ],
+      "fitHoldExcessFraction": 0.003790900419257337,
+      "blocks": [
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 32,
+          "nominalBlocks": 117,
+          "replicates": 256,
+          "seed": 3216390879,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 25.71592388304998,
+            "high": 27.34111278913042
+          },
+          "p95Ms": {
+            "low": 72.55328649154399,
+            "high": 82.81064910750865
+          }
+        },
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 128,
+          "nominalBlocks": 29,
+          "replicates": 256,
+          "seed": 975558565,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 25.57041680367547,
+            "high": 27.915590005810373
+          },
+          "p95Ms": {
+            "low": 70.92897496122168,
+            "high": 86.04101066635121
+          }
+        },
+        {
+          "status": "INSUFFICIENT_BLOCKS",
+          "blockRoots": 512,
+          "nominalBlocks": 7,
+          "replicates": 256,
+          "seed": 2108414326,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE"
+        }
+      ],
+      "sameArrivalReplays": {
+        "target": {
+          "p50Ms": 25,
+          "p95Ms": 76.04718082737963,
+          "diagnosticOnly": true
+        },
+        "observedHold": {
+          "p50Ms": 25.924786777584814,
+          "p95Ms": 76.45837665996805,
+          "diagnosticOnly": true
+        },
+        "fittedMeanRescaledTargets": {
+          "p50Ms": 25.194629522186005,
+          "p95Ms": 77.39516997651663,
+          "diagnosticOnly": true
+        }
+      },
+      "acceptanceEffect": "NONE"
+    },
+    {
+      "cellId": "heldout/C/0.50/2",
+      "captureHash": "b7b07dc282e068e68aaa7f9cdc16d0959118ea3c76c9dcc85dd6d21c4bc1d2ee",
+      "fitHash": "c04a6fe31c20231856a933483905f92fce4654bfb934653892b6a76fa1015ee1",
+      "n": 3830,
+      "measurementMs": 189000,
+      "measured": {
+        "offered": 3830,
+        "successes": 3830,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 20.264550264550266,
+        "windowCompletionRps": 20.264550264550266,
+        "errorRate": 0,
+        "p50Ms": 26.986295274749864,
+        "p95Ms": 75.89161039917963,
+        "timerP99Ms": 1.1127946058404632,
+        "timerMaxMs": 7.9272399695982685
+      },
+      "service": {
+        "app": {
+          "n": 3830,
+          "mean": 20.09332195822455,
+          "sd": 0.5351848720652654,
+          "cv": 0.026634962261489314
+        },
+        "stub": {
+          "n": 3830,
+          "mean": 5.032619425587564,
+          "sd": 0.14248731628737812,
+          "cv": 0.028312754102351494
+        },
+        "hold": {
+          "n": 3830,
+          "mean": 25.125941383812116,
+          "sd": 0.5603400929970143,
+          "cv": 0.0223012576698131
+        }
+      },
+      "target": {
+        "n": 3830,
+        "mean": 20,
+        "sd": 0,
+        "cv": 0
+      },
+      "queuedFraction": 0.5122715404699739,
+      "waitingLagCorrelations": {
+        "1": 0.6544267406490557,
+        "32": 0.00941502716821871,
+        "128": -0.026360079872051093,
+        "512": -0.00047565931536080466
+      },
+      "quarters": [
+        {
+          "quarter": 1,
+          "n": 977,
+          "p50Ms": 30.253754028191906,
+          "p95Ms": 84.20417290115438,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 2,
+          "n": 938,
+          "p50Ms": 26.547065594306332,
+          "p95Ms": 66.01507759536617,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 3,
+          "n": 946,
+          "p50Ms": 26.469989003351657,
+          "p95Ms": 69.63305212956038,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 4,
+          "n": 969,
+          "p50Ms": 26.360578944178997,
+          "p95Ms": 84.38197258368018,
+          "descriptiveOnly": true
+        }
+      ],
+      "fitHoldExcessFraction": 0.0027337538252891758,
+      "blocks": [
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 32,
+          "nominalBlocks": 119,
+          "replicates": 256,
+          "seed": 779443664,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 26.123688506166218,
+            "high": 28.77726182105107
+          },
+          "p95Ms": {
+            "low": 69.25993510021362,
+            "high": 83.05480797331256
+          }
+        },
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 128,
+          "nominalBlocks": 29,
+          "replicates": 256,
+          "seed": 2829869863,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 26.232201142935082,
+            "high": 28.601446820481215
+          },
+          "p95Ms": {
+            "low": 69.25993510021362,
+            "high": 84.20417290115438
+          }
+        },
+        {
+          "status": "INSUFFICIENT_BLOCKS",
+          "blockRoots": 512,
+          "nominalBlocks": 7,
+          "replicates": 256,
+          "seed": 2367087972,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE"
+        }
+      ],
+      "sameArrivalReplays": {
+        "target": {
+          "p50Ms": 25.827849666093243,
+          "p95Ms": 75.32030450602178,
+          "diagnosticOnly": true
+        },
+        "observedHold": {
+          "p50Ms": 26.668100000009872,
+          "p95Ms": 75.88360968717461,
+          "diagnosticOnly": true
+        },
+        "fittedMeanRescaledTargets": {
+          "p50Ms": 26.354787473741453,
+          "p95Ms": 77.16483508486999,
+          "diagnosticOnly": true
+        }
+      },
+      "acceptanceEffect": "NONE"
+    },
+    {
+      "cellId": "heldout/C/0.50/3",
+      "captureHash": "7a811db8dbbdd8f93242e5ca9f22ac15dc19cce9dac79faa932871cfc6fdee72",
+      "fitHash": "c04a6fe31c20231856a933483905f92fce4654bfb934653892b6a76fa1015ee1",
+      "n": 3725,
+      "measurementMs": 189000,
+      "measured": {
+        "offered": 3725,
+        "successes": 3725,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 19.70899470899471,
+        "windowCompletionRps": 19.70899470899471,
+        "errorRate": 0,
+        "p50Ms": 26.985541621688753,
+        "p95Ms": 78.51748658064753,
+        "timerP99Ms": 1.3269838226406137,
+        "timerMaxMs": 7.817629515862791
+      },
+      "service": {
+        "app": {
+          "n": 3725,
+          "mean": 20.08398016107391,
+          "sd": 0.503004047952754,
+          "cv": 0.025045038081030344
+        },
+        "stub": {
+          "n": 3725,
+          "mean": 5.037038093959642,
+          "sd": 0.15305692150408612,
+          "cv": 0.030386294216760087
+        },
+        "hold": {
+          "n": 3725,
+          "mean": 25.12101825503355,
+          "sd": 0.5256521617937554,
+          "cv": 0.020924795183747354
+        }
+      },
+      "target": {
+        "n": 3725,
+        "mean": 20,
+        "sd": 0,
+        "cv": 0
+      },
+      "queuedFraction": 0.5122147651006711,
+      "waitingLagCorrelations": {
+        "1": 0.6469661015546704,
+        "32": 0.00888091283792215,
+        "128": -0.0025646468475131025,
+        "512": 0.006877827775273673
+      },
+      "quarters": [
+        {
+          "quarter": 1,
+          "n": 932,
+          "p50Ms": 28.87760354045895,
+          "p95Ms": 94.53245944237278,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 2,
+          "n": 891,
+          "p50Ms": 26.253451197684626,
+          "p95Ms": 70.80926820309833,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 3,
+          "n": 917,
+          "p50Ms": 26.106534079823177,
+          "p95Ms": 75.28644261485897,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 4,
+          "n": 985,
+          "p50Ms": 27.83165826345794,
+          "p95Ms": 76.04073825382511,
+          "descriptiveOnly": true
+        }
+      ],
+      "fitHoldExcessFraction": 0.0029302660586143503,
+      "blocks": [
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 32,
+          "nominalBlocks": 116,
+          "replicates": 256,
+          "seed": 1674217541,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 26.09619973966619,
+            "high": 28.990238462312846
+          },
+          "p95Ms": {
+            "low": 72.8647259179852,
+            "high": 83.53871183104638
+          }
+        },
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 128,
+          "nominalBlocks": 29,
+          "replicates": 256,
+          "seed": 1935631424,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 26.106534079823177,
+            "high": 28.793288999571814
+          },
+          "p95Ms": {
+            "low": 72.35003810771741,
+            "high": 83.77212029680959
+          }
+        },
+        {
+          "status": "INSUFFICIENT_BLOCKS",
+          "blockRoots": 512,
+          "nominalBlocks": 7,
+          "replicates": 256,
+          "seed": 4167223700,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE"
+        }
+      ],
+      "sameArrivalReplays": {
+        "target": {
+          "p50Ms": 25.782590625050943,
+          "p95Ms": 77.18981250109209,
+          "diagnosticOnly": true
+        },
+        "observedHold": {
+          "p50Ms": 26.578131159156328,
+          "p95Ms": 77.81279842283402,
+          "diagnosticOnly": true
+        },
+        "fittedMeanRescaledTargets": {
+          "p50Ms": 26.391372861515265,
+          "p95Ms": 78.62696159014013,
+          "diagnosticOnly": true
+        }
+      },
+      "acceptanceEffect": "NONE"
+    },
+    {
+      "cellId": "heldout/C/0.80/1",
+      "captureHash": "8645429a891c1dae960566bffe002f5ce7ba47b92e4439c6cf3c5ca507965b9b",
+      "fitHash": "c04a6fe31c20231856a933483905f92fce4654bfb934653892b6a76fa1015ee1",
+      "n": 6163,
+      "measurementMs": 189000,
+      "measured": {
+        "offered": 6163,
+        "successes": 6163,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 32.60846560846561,
+        "windowCompletionRps": 32.6031746031746,
+        "errorRate": 0,
+        "p50Ms": 55.777097893020255,
+        "p95Ms": 188.33611332763394,
+        "timerP99Ms": 1.0221283506716645,
+        "timerMaxMs": 9.571533644243125
+      },
+      "service": {
+        "app": {
+          "n": 6163,
+          "mean": 20.062525539510137,
+          "sd": 0.43419796887668693,
+          "cv": 0.02164223881094128
+        },
+        "stub": {
+          "n": 6163,
+          "mean": 5.024529385039559,
+          "sd": 0.11205913313863937,
+          "cv": 0.02230241372899387
+        },
+        "hold": {
+          "n": 6163,
+          "mean": 25.087054924549694,
+          "sd": 0.4495664141516403,
+          "cv": 0.01792025470920078
+        }
+      },
+      "target": {
+        "n": 6163,
+        "mean": 20,
+        "sd": 0,
+        "cv": 0
+      },
+      "queuedFraction": 0.8116177186435177,
+      "waitingLagCorrelations": {
+        "1": 0.9262672824877445,
+        "32": 0.12908201900483754,
+        "128": -0.08715328184561678,
+        "512": -0.049687380710426235
+      },
+      "quarters": [
+        {
+          "quarter": 1,
+          "n": 1514,
+          "p50Ms": 53.748975667935156,
+          "p95Ms": 233.88579952541477,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 2,
+          "n": 1553,
+          "p50Ms": 57.00764865288511,
+          "p95Ms": 171.7695809647994,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 3,
+          "n": 1528,
+          "p50Ms": 50.87057867099065,
+          "p95Ms": 159.78477606357774,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 4,
+          "n": 1568,
+          "p50Ms": 60.626722051092656,
+          "p95Ms": 196.3146803288837,
+          "descriptiveOnly": true
+        }
+      ],
+      "fitHoldExcessFraction": 0.004288052063422532,
+      "blocks": [
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 32,
+          "nominalBlocks": 192,
+          "replicates": 256,
+          "seed": 3251382717,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 51.720515516761225,
+            "high": 60.281056046515005
+          },
+          "p95Ms": {
+            "low": 161.37366113410826,
+            "high": 223.30529768201814
+          }
+        },
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 128,
+          "nominalBlocks": 48,
+          "replicates": 256,
+          "seed": 249527853,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 51.97322459029965,
+            "high": 59.93280533904908
+          },
+          "p95Ms": {
+            "low": 157.10820010359748,
+            "high": 228.83744187428965
+          }
+        },
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 512,
+          "nominalBlocks": 12,
+          "replicates": 256,
+          "seed": 4169068568,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 52.25685924114077,
+            "high": 59.95067642859067
+          },
+          "p95Ms": {
+            "low": 159.07940273699933,
+            "high": 223.9137906632168
+          }
+        }
+      ],
+      "sameArrivalReplays": {
+        "target": {
+          "p50Ms": 55.08983726405859,
+          "p95Ms": 185.6717788368842,
+          "diagnosticOnly": true
+        },
+        "observedHold": {
+          "p50Ms": 55.74250341131119,
+          "p95Ms": 188.332164477295,
+          "diagnosticOnly": true
+        },
+        "fittedMeanRescaledTargets": {
+          "p50Ms": 56.73956182486654,
+          "p95Ms": 191.94313071930083,
+          "diagnosticOnly": true
+        }
+      },
+      "acceptanceEffect": "NONE"
+    },
+    {
+      "cellId": "heldout/C/0.80/2",
+      "captureHash": "491f0ffbcc4c88d25a0a2b05aba3ea54ddb9db2534864f517f4d58f0a2305029",
+      "fitHash": "c04a6fe31c20231856a933483905f92fce4654bfb934653892b6a76fa1015ee1",
+      "n": 5943,
+      "measurementMs": 189000,
+      "measured": {
+        "offered": 5943,
+        "successes": 5943,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 31.444444444444443,
+        "windowCompletionRps": 31.444444444444443,
+        "errorRate": 0,
+        "p50Ms": 52.04620486994099,
+        "p95Ms": 171.5840416707215,
+        "timerP99Ms": 1.1323737437196542,
+        "timerMaxMs": 7.642362971935654
+      },
+      "service": {
+        "app": {
+          "n": 5943,
+          "mean": 20.071424398451942,
+          "sd": 0.4796109356057973,
+          "cv": 0.02389521172412599
+        },
+        "stub": {
+          "n": 5943,
+          "mean": 5.030953340064033,
+          "sd": 0.14257339792257412,
+          "cv": 0.02833924075327629
+        },
+        "hold": {
+          "n": 5943,
+          "mean": 25.102377738515976,
+          "sd": 0.504137140588337,
+          "cv": 0.02008324254537893
+        }
+      },
+      "target": {
+        "n": 5943,
+        "mean": 20,
+        "sd": 0,
+        "cv": 0
+      },
+      "queuedFraction": 0.7856301531213192,
+      "waitingLagCorrelations": {
+        "1": 0.9173409294269224,
+        "32": 0.26169334730436483,
+        "128": 0.09674065681762599,
+        "512": -0.06845418314374527
+      },
+      "quarters": [
+        {
+          "quarter": 1,
+          "n": 1465,
+          "p50Ms": 54.085825987313,
+          "p95Ms": 173.3707424364111,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 2,
+          "n": 1487,
+          "p50Ms": 51.770584250436514,
+          "p95Ms": 155.85102580551757,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 3,
+          "n": 1471,
+          "p50Ms": 47.42549051652895,
+          "p95Ms": 134.89741733763367,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 4,
+          "n": 1520,
+          "p50Ms": 56.43794494349277,
+          "p95Ms": 227.62824282384827,
+          "descriptiveOnly": true
+        }
+      ],
+      "fitHoldExcessFraction": 0.0036750217301757537,
+      "blocks": [
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 32,
+          "nominalBlocks": 185,
+          "replicates": 256,
+          "seed": 883132181,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 48.788946054992266,
+            "high": 56.25918368817656
+          },
+          "p95Ms": {
+            "low": 149.54146824804775,
+            "high": 208.07570177907473
+          }
+        },
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 128,
+          "nominalBlocks": 46,
+          "replicates": 256,
+          "seed": 844463238,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 49.08660567118204,
+            "high": 56.15292995782511
+          },
+          "p95Ms": {
+            "low": 140.57853599110967,
+            "high": 213.06512932726764
+          }
+        },
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 512,
+          "nominalBlocks": 11,
+          "replicates": 256,
+          "seed": 1066707103,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 48.51440677148639,
+            "high": 58.151374244640465
+          },
+          "p95Ms": {
+            "low": 139.8293325902996,
+            "high": 221.9327395473374
+          }
+        }
+      ],
+      "sameArrivalReplays": {
+        "target": {
+          "p50Ms": 51.266220562916715,
+          "p95Ms": 169.98596659657778,
+          "diagnosticOnly": true
+        },
+        "observedHold": {
+          "p50Ms": 52.020430061777006,
+          "p95Ms": 171.58048958168365,
+          "diagnosticOnly": true
+        },
+        "fittedMeanRescaledTargets": {
+          "p50Ms": 52.89493932390906,
+          "p95Ms": 175.22616362904955,
+          "diagnosticOnly": true
+        }
+      },
+      "acceptanceEffect": "NONE"
+    },
+    {
+      "cellId": "heldout/C/0.80/3",
+      "captureHash": "d06b67fad361ebdce08be3c9ef7c6f8b4f0c0f7799f7b0ffa9cc646271513acd",
+      "fitHash": "c04a6fe31c20231856a933483905f92fce4654bfb934653892b6a76fa1015ee1",
+      "n": 6029,
+      "measurementMs": 189000,
+      "measured": {
+        "offered": 6029,
+        "successes": 6029,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 31.8994708994709,
+        "windowCompletionRps": 31.92063492063492,
+        "errorRate": 0,
+        "p50Ms": 54.71011558995451,
+        "p95Ms": 181.18170377478236,
+        "timerP99Ms": 1.1049362676567398,
+        "timerMaxMs": 10.629462862727465
+      },
+      "service": {
+        "app": {
+          "n": 6029,
+          "mean": 20.072124249460856,
+          "sd": 0.4909007279250031,
+          "cv": 0.024456839835384582
+        },
+        "stub": {
+          "n": 6029,
+          "mean": 5.029039442693757,
+          "sd": 0.17356799351930952,
+          "cv": 0.03451315017452706
+        },
+        "hold": {
+          "n": 6029,
+          "mean": 25.101163692154614,
+          "sd": 0.5222192067617039,
+          "cv": 0.020804581539178753
+        }
+      },
+      "target": {
+        "n": 6029,
+        "mean": 20,
+        "sd": 0,
+        "cv": 0
+      },
+      "queuedFraction": 0.7898490628628296,
+      "waitingLagCorrelations": {
+        "1": 0.9184091023946775,
+        "32": 0.07541044048107023,
+        "128": 0.09313469415350138,
+        "512": -0.030888908109585042
+      },
+      "quarters": [
+        {
+          "quarter": 1,
+          "n": 1501,
+          "p50Ms": 49.938605885799916,
+          "p95Ms": 155.53238515393605,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 2,
+          "n": 1519,
+          "p50Ms": 60.00138862773019,
+          "p95Ms": 199.36937545255932,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 3,
+          "n": 1438,
+          "p50Ms": 48.71697112327092,
+          "p95Ms": 135.311787851213,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 4,
+          "n": 1571,
+          "p50Ms": 60.82259576310753,
+          "p95Ms": 211.89584834335255,
+          "descriptiveOnly": true
+        }
+      ],
+      "fitHoldExcessFraction": 0.003723565615354474,
+      "blocks": [
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 32,
+          "nominalBlocks": 188,
+          "replicates": 256,
+          "seed": 1043082646,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 50.13667967893707,
+            "high": 59.25541191443335
+          },
+          "p95Ms": {
+            "low": 161.91930516985303,
+            "high": 206.91989162671962
+          }
+        },
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 128,
+          "nominalBlocks": 47,
+          "replicates": 256,
+          "seed": 852472657,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 49.95953405814362,
+            "high": 59.76929262885824
+          },
+          "p95Ms": {
+            "low": 155.53238515393605,
+            "high": 205.3790756072267
+          }
+        },
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 512,
+          "nominalBlocks": 11,
+          "replicates": 256,
+          "seed": 1274548414,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 49.143884444842115,
+            "high": 60.61641713892459
+          },
+          "p95Ms": {
+            "low": 142.94017406579223,
+            "high": 211.69731894171127
+          }
+        }
+      ],
+      "sameArrivalReplays": {
+        "target": {
+          "p50Ms": 53.52099254361383,
+          "p95Ms": 178.8974839849543,
+          "diagnosticOnly": true
+        },
+        "observedHold": {
+          "p50Ms": 54.645930337544996,
+          "p95Ms": 181.14641546172788,
+          "diagnosticOnly": true
+        },
+        "fittedMeanRescaledTargets": {
+          "p50Ms": 55.460417843096366,
+          "p95Ms": 184.07247447079862,
+          "diagnosticOnly": true
+        }
+      },
+      "acceptanceEffect": "NONE"
+    },
+    {
+      "cellId": "heldout/V/0.20/1",
+      "captureHash": "2b837e0bf0d547090ec8c0e465d27bd119d8c648f23dec69e6d55c84cb26bdb5",
+      "fitHash": "0e546211b28a8ce545a39f0ad20f24cd182d9255e0a8556b8a1d95e4a91eec7f",
+      "n": 1526,
+      "measurementMs": 190000,
+      "measured": {
+        "offered": 1526,
+        "successes": 1526,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 8.031578947368422,
+        "windowCompletionRps": 8.031578947368422,
+        "errorRate": 0,
+        "p50Ms": 24.070713680179324,
+        "p95Ms": 75.06471246661386,
+        "timerP99Ms": 1.7431484938861104,
+        "timerMaxMs": 6.893579700314149
+      },
+      "service": {
+        "app": {
+          "n": 1526,
+          "mean": 20.456196657929244,
+          "sd": 16.075727711829426,
+          "cv": 0.7858610268883068
+        },
+        "stub": {
+          "n": 1526,
+          "mean": 5.0479909567501196,
+          "sd": 0.2090386882934428,
+          "cv": 0.04141027392569285
+        },
+        "hold": {
+          "n": 1526,
+          "mean": 25.504187614679367,
+          "sd": 16.073421566531874,
+          "cv": 0.6302267615566215
+        }
+      },
+      "target": {
+        "n": 1526,
+        "mean": 20.39335611261706,
+        "sd": 16.05682458276241,
+        "cv": 0.7873556708416569
+      },
+      "queuedFraction": 0.19855832241153343,
+      "waitingLagCorrelations": {
+        "1": 0.5019158697793297,
+        "32": -0.04144760146157437,
+        "128": -0.02734880920696171,
+        "512": -0.014666882573316551
+      },
+      "quarters": [
+        {
+          "quarter": 1,
+          "n": 381,
+          "p50Ms": 23.325834196708456,
+          "p95Ms": 65.52736371692299,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 2,
+          "n": 383,
+          "p50Ms": 23.834490323555656,
+          "p95Ms": 73.95886326543405,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 3,
+          "n": 387,
+          "p50Ms": 24.426437797548715,
+          "p95Ms": 97.82104857661761,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 4,
+          "n": 375,
+          "p50Ms": 24.442694381898036,
+          "p95Ms": 66.52726568799699,
+          "descriptiveOnly": true
+        }
+      ],
+      "fitHoldExcessFraction": -0.008826466383295428,
+      "blocks": [
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 32,
+          "nominalBlocks": 47,
+          "replicates": 256,
+          "seed": 1384373413,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 23.189312194270315,
+            "high": 24.815653485275107
+          },
+          "p95Ms": {
+            "low": 65.27268569162334,
+            "high": 85.8517354218784
+          }
+        },
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 128,
+          "nominalBlocks": 11,
+          "replicates": 256,
+          "seed": 678259394,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 23.189312194270315,
+            "high": 24.6519201437186
+          },
+          "p95Ms": {
+            "low": 66.52726568799699,
+            "high": 86.58785259339493
+          }
+        },
+        {
+          "status": "INSUFFICIENT_BLOCKS",
+          "blockRoots": 512,
+          "nominalBlocks": 2,
+          "replicates": 256,
+          "seed": 186875756,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE"
+        }
+      ],
+      "sameArrivalReplays": {
+        "target": {
+          "p50Ms": 23.81396852635953,
+          "p95Ms": 74.99005763968307,
+          "diagnosticOnly": true
+        },
+        "observedHold": {
+          "p50Ms": 23.99890000000596,
+          "p95Ms": 75.05570000001171,
+          "diagnosticOnly": true
+        },
+        "fittedMeanRescaledTargets": {
+          "p50Ms": 23.704806067587924,
+          "p95Ms": 74.49426079836121,
+          "diagnosticOnly": true
+        }
+      },
+      "acceptanceEffect": "NONE"
+    },
+    {
+      "cellId": "heldout/V/0.20/2",
+      "captureHash": "78a395ddfd5e533acced6c699acd7eaa78e26f6d78e5e42e57a1c0ea6fb8929d",
+      "fitHash": "0e546211b28a8ce545a39f0ad20f24cd182d9255e0a8556b8a1d95e4a91eec7f",
+      "n": 1462,
+      "measurementMs": 190000,
+      "measured": {
+        "offered": 1462,
+        "successes": 1462,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 7.6947368421052635,
+        "windowCompletionRps": 7.6947368421052635,
+        "errorRate": 0,
+        "p50Ms": 23.457331758749206,
+        "p95Ms": 71.648512893531,
+        "timerP99Ms": 1.5778383478027536,
+        "timerMaxMs": 7.070855294994544
+      },
+      "service": {
+        "app": {
+          "n": 1462,
+          "mean": 20.206664432285,
+          "sd": 15.556322519529713,
+          "cv": 0.7698609818389794
+        },
+        "stub": {
+          "n": 1462,
+          "mean": 5.04848139534847,
+          "sd": 0.18624319821212648,
+          "cv": 0.03689093484304523
+        },
+        "hold": {
+          "n": 1462,
+          "mean": 25.255145827633466,
+          "sd": 15.559550653845154,
+          "cv": 0.6160942708483723
+        }
+      },
+      "target": {
+        "n": 1462,
+        "mean": 20.153492533759593,
+        "sd": 15.548210008095118,
+        "cv": 0.7714896056874482
+      },
+      "queuedFraction": 0.2024623803009576,
+      "waitingLagCorrelations": {
+        "1": 0.39991074499203066,
+        "32": -0.008682540471587136,
+        "128": -0.03475971268309539,
+        "512": -0.010138798551487032
+      },
+      "quarters": [
+        {
+          "quarter": 1,
+          "n": 381,
+          "p50Ms": 26.012388540220854,
+          "p95Ms": 81.67258064147609,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 2,
+          "n": 383,
+          "p50Ms": 22.663175176247023,
+          "p95Ms": 66.32200750576158,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 3,
+          "n": 330,
+          "p50Ms": 23.457331758749206,
+          "p95Ms": 73.35612855589716,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 4,
+          "n": 368,
+          "p50Ms": 22.064065471553477,
+          "p95Ms": 70.99962458346272,
+          "descriptiveOnly": true
+        }
+      ],
+      "fitHoldExcessFraction": 0.0009475269948941989,
+      "blocks": [
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 32,
+          "nominalBlocks": 45,
+          "replicates": 256,
+          "seed": 2998030096,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 22.55125274308375,
+            "high": 24.57706144207623
+          },
+          "p95Ms": {
+            "low": 66.35155839908839,
+            "high": 77.99174930495792
+          }
+        },
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 128,
+          "nominalBlocks": 11,
+          "replicates": 256,
+          "seed": 2652599723,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 22.37103080781526,
+            "high": 25.336914149986114
+          },
+          "p95Ms": {
+            "low": 68.39456239259744,
+            "high": 76.86502872350684
+          }
+        },
+        {
+          "status": "INSUFFICIENT_BLOCKS",
+          "blockRoots": 512,
+          "nominalBlocks": 2,
+          "replicates": 256,
+          "seed": 3423617596,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE"
+        }
+      ],
+      "sameArrivalReplays": {
+        "target": {
+          "p50Ms": 23.266617498931737,
+          "p95Ms": 71.41355694120284,
+          "diagnosticOnly": true
+        },
+        "observedHold": {
+          "p50Ms": 23.331999999994878,
+          "p95Ms": 71.63488772032724,
+          "diagnosticOnly": true
+        },
+        "fittedMeanRescaledTargets": {
+          "p50Ms": 23.384430749068997,
+          "p95Ms": 71.75863069493789,
+          "diagnosticOnly": true
+        }
+      },
+      "acceptanceEffect": "NONE"
+    },
+    {
+      "cellId": "heldout/V/0.20/3",
+      "captureHash": "991556d9a62858e6a9c54114fe1f6ff413b9286bbad6fa3bcc98616cc9acaf77",
+      "fitHash": "0e546211b28a8ce545a39f0ad20f24cd182d9255e0a8556b8a1d95e4a91eec7f",
+      "n": 1538,
+      "measurementMs": 190000,
+      "measured": {
+        "offered": 1538,
+        "successes": 1538,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 8.094736842105263,
+        "windowCompletionRps": 8.1,
+        "errorRate": 0,
+        "p50Ms": 23.826464731188025,
+        "p95Ms": 70.80326707239146,
+        "timerP99Ms": 1.4682306134782266,
+        "timerMaxMs": 7.226546517737006
+      },
+      "service": {
+        "app": {
+          "n": 1538,
+          "mean": 19.822919570871452,
+          "sd": 14.634264889732306,
+          "cv": 0.7382497233776022
+        },
+        "stub": {
+          "n": 1538,
+          "mean": 5.046296488946649,
+          "sd": 0.18434640128730245,
+          "cv": 0.03653102858523924
+        },
+        "hold": {
+          "n": 1538,
+          "mean": 24.8692160598181,
+          "sd": 14.643984320707544,
+          "cv": 0.5888398044186139
+        }
+      },
+      "target": {
+        "n": 1538,
+        "mean": 19.776281377024677,
+        "sd": 14.617455501139151,
+        "cv": 0.7391407526250687
+      },
+      "queuedFraction": 0.2048114434330299,
+      "waitingLagCorrelations": {
+        "1": 0.42192156343055226,
+        "32": -0.017313994680935668,
+        "128": 0.0267502525757831,
+        "512": -0.019897324413818144
+      },
+      "quarters": [
+        {
+          "quarter": 1,
+          "n": 368,
+          "p50Ms": 23.92845028492593,
+          "p95Ms": 68.26700993871782,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 2,
+          "n": 395,
+          "p50Ms": 23.551095716684358,
+          "p95Ms": 70.68161533778766,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 3,
+          "n": 367,
+          "p50Ms": 23.826464731188025,
+          "p95Ms": 78.67404408301809,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 4,
+          "n": 408,
+          "p50Ms": 23.872396096790908,
+          "p95Ms": 72.80618222412886,
+          "descriptiveOnly": true
+        }
+      ],
+      "fitHoldExcessFraction": 0.016480603942689687,
+      "blocks": [
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 32,
+          "nominalBlocks": 48,
+          "replicates": 256,
+          "seed": 3156574027,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 22.757202152373793,
+            "high": 24.7600319175981
+          },
+          "p95Ms": {
+            "low": 64.41167043568566,
+            "high": 80.55205075750564
+          }
+        },
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 128,
+          "nominalBlocks": 12,
+          "replicates": 256,
+          "seed": 1806592308,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 23.31965442429646,
+            "high": 24.590294724097475
+          },
+          "p95Ms": {
+            "low": 64.51002941504703,
+            "high": 78.03882704625721
+          }
+        },
+        {
+          "status": "INSUFFICIENT_BLOCKS",
+          "blockRoots": 512,
+          "nominalBlocks": 3,
+          "replicates": 256,
+          "seed": 2112828282,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE"
+        }
+      ],
+      "sameArrivalReplays": {
+        "target": {
+          "p50Ms": 23.590904188196873,
+          "p95Ms": 70.770913217013,
+          "diagnosticOnly": true
+        },
+        "observedHold": {
+          "p50Ms": 23.750599999999395,
+          "p95Ms": 70.7899803807959,
+          "diagnosticOnly": true
+        },
+        "fittedMeanRescaledTargets": {
+          "p50Ms": 24.145312109823863,
+          "p95Ms": 73.56948378411835,
+          "diagnosticOnly": true
+        }
+      },
+      "acceptanceEffect": "NONE"
+    },
+    {
+      "cellId": "heldout/V/0.50/1",
+      "captureHash": "7c6ad13a9bd455c932da9978ff5f0ce9ea203bd646d0f55586a17d8d9ede2b86",
+      "fitHash": "0e546211b28a8ce545a39f0ad20f24cd182d9255e0a8556b8a1d95e4a91eec7f",
+      "n": 3730,
+      "measurementMs": 190000,
+      "measured": {
+        "offered": 3730,
+        "successes": 3730,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 19.63157894736842,
+        "windowCompletionRps": 19.642105263157895,
+        "errorRate": 0,
+        "p50Ms": 30.310970113423537,
+        "p95Ms": 107.04398585250237,
+        "timerP99Ms": 0.17196001826960128,
+        "timerMaxMs": 1.1398884594887022
+      },
+      "service": {
+        "app": {
+          "n": 3730,
+          "mean": 19.726332225201173,
+          "sd": 14.87887387628749,
+          "cv": 0.7542645894039611
+        },
+        "stub": {
+          "n": 3730,
+          "mean": 5.011068579088374,
+          "sd": 0.08114457705849344,
+          "cv": 0.016193068559691406
+        },
+        "hold": {
+          "n": 3730,
+          "mean": 24.737400804289546,
+          "sd": 14.882856076943694,
+          "cv": 0.601633784999876
+        }
+      },
+      "target": {
+        "n": 3730,
+        "mean": 19.71448807666372,
+        "sd": 14.876771510151638,
+        "cv": 0.7546110988172934
+      },
+      "queuedFraction": 0.4804289544235925,
+      "waitingLagCorrelations": {
+        "1": 0.7298620564092486,
+        "32": -0.0045642216725117314,
+        "128": -0.04276409790961777,
+        "512": 0.005076760463266907
+      },
+      "quarters": [
+        {
+          "quarter": 1,
+          "n": 942,
+          "p50Ms": 31.617749995588383,
+          "p95Ms": 104.75276584618405,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 2,
+          "n": 909,
+          "p50Ms": 27.22521872840298,
+          "p95Ms": 101.38172959905933,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 3,
+          "n": 982,
+          "p50Ms": 33.71773940845742,
+          "p95Ms": 120.52064781627269,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 4,
+          "n": 897,
+          "p50Ms": 28.573822565347655,
+          "p95Ms": 90.40978525622631,
+          "descriptiveOnly": true
+        }
+      ],
+      "fitHoldExcessFraction": 0.0218970036529329,
+      "blocks": [
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 32,
+          "nominalBlocks": 116,
+          "replicates": 256,
+          "seed": 2896812436,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 29.046719172562007,
+            "high": 31.83074812174891
+          },
+          "p95Ms": {
+            "low": 96.89494750433369,
+            "high": 118.4746814241953
+          }
+        },
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 128,
+          "nominalBlocks": 29,
+          "replicates": 256,
+          "seed": 3187494354,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 28.375925491011003,
+            "high": 31.812126065517077
+          },
+          "p95Ms": {
+            "low": 95.28299159862217,
+            "high": 117.98291784222238
+          }
+        },
+        {
+          "status": "INSUFFICIENT_BLOCKS",
+          "blockRoots": 512,
+          "nominalBlocks": 7,
+          "replicates": 256,
+          "seed": 756735224,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE"
+        }
+      ],
+      "sameArrivalReplays": {
+        "target": {
+          "p50Ms": 30.216959240904544,
+          "p95Ms": 106.9848742295253,
+          "diagnosticOnly": true
+        },
+        "observedHold": {
+          "p50Ms": 30.300552436849102,
+          "p95Ms": 107.02578293165425,
+          "diagnosticOnly": true
+        },
+        "fittedMeanRescaledTargets": {
+          "p50Ms": 31.43144381516322,
+          "p95Ms": 111.02150785399135,
+          "diagnosticOnly": true
+        }
+      },
+      "acceptanceEffect": "NONE"
+    },
+    {
+      "cellId": "heldout/V/0.50/2",
+      "captureHash": "61dc93f061e249a87d3b97faa5bec1bc17186455e13d85b6a50e4ebc9a54217a",
+      "fitHash": "0e546211b28a8ce545a39f0ad20f24cd182d9255e0a8556b8a1d95e4a91eec7f",
+      "n": 3765,
+      "measurementMs": 190000,
+      "measured": {
+        "offered": 3765,
+        "successes": 3765,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 19.81578947368421,
+        "windowCompletionRps": 19.810526315789474,
+        "errorRate": 0,
+        "p50Ms": 31.249549125001067,
+        "p95Ms": 103.3562034717761,
+        "timerP99Ms": 0.19765378992451588,
+        "timerMaxMs": 2.8045029025815893
+      },
+      "service": {
+        "app": {
+          "n": 3765,
+          "mean": 20.017830146082535,
+          "sd": 14.901901587687064,
+          "cv": 0.7444314133419375
+        },
+        "stub": {
+          "n": 3765,
+          "mean": 5.011206268260057,
+          "sd": 0.08237438318010057,
+          "cv": 0.016438034830424532
+        },
+        "hold": {
+          "n": 3765,
+          "mean": 25.029036414342592,
+          "sd": 14.902335223570667,
+          "cv": 0.5954018755205078
+        }
+      },
+      "target": {
+        "n": 3765,
+        "mean": 20.005234638996157,
+        "sd": 14.900227497504343,
+        "cv": 0.7448164326180591
+      },
+      "queuedFraction": 0.4860557768924303,
+      "waitingLagCorrelations": {
+        "1": 0.6589825429134528,
+        "32": 0.003239569655671246,
+        "128": -0.0192757033470296,
+        "512": 0.003406820289077322
+      },
+      "quarters": [
+        {
+          "quarter": 1,
+          "n": 920,
+          "p50Ms": 28.80367354649934,
+          "p95Ms": 92.97201109350863,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 2,
+          "n": 938,
+          "p50Ms": 31.577838443146902,
+          "p95Ms": 105.89476431798539,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 3,
+          "n": 947,
+          "p50Ms": 31.591308397313696,
+          "p95Ms": 108.84005120414076,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 4,
+          "n": 960,
+          "p50Ms": 32.75955447633169,
+          "p95Ms": 108.06834890585742,
+          "descriptiveOnly": true
+        }
+      ],
+      "fitHoldExcessFraction": 0.009989970911515655,
+      "blocks": [
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 32,
+          "nominalBlocks": 117,
+          "replicates": 256,
+          "seed": 1058292771,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 30.140772284656123,
+            "high": 32.59388457550085
+          },
+          "p95Ms": {
+            "low": 95.62865200104716,
+            "high": 112.61147694542888
+          }
+        },
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 128,
+          "nominalBlocks": 29,
+          "replicates": 256,
+          "seed": 461342170,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 30.002772392268525,
+            "high": 32.562840597936884
+          },
+          "p95Ms": {
+            "low": 96.87343425661675,
+            "high": 112.60620260756696
+          }
+        },
+        {
+          "status": "INSUFFICIENT_BLOCKS",
+          "blockRoots": 512,
+          "nominalBlocks": 7,
+          "replicates": 256,
+          "seed": 1756339578,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE"
+        }
+      ],
+      "sameArrivalReplays": {
+        "target": {
+          "p50Ms": 31.195614927099086,
+          "p95Ms": 103.20398544706404,
+          "diagnosticOnly": true
+        },
+        "observedHold": {
+          "p50Ms": 31.23550000000978,
+          "p95Ms": 103.3475508072006,
+          "diagnosticOnly": true
+        },
+        "fittedMeanRescaledTargets": {
+          "p50Ms": 31.733330233808374,
+          "p95Ms": 105.80312268230773,
+          "diagnosticOnly": true
+        }
+      },
+      "acceptanceEffect": "NONE"
+    },
+    {
+      "cellId": "heldout/V/0.50/3",
+      "captureHash": "546a256405932ff1de475770d8e927abd056d7be2f86d36809c03aa0817e88b5",
+      "fitHash": "0e546211b28a8ce545a39f0ad20f24cd182d9255e0a8556b8a1d95e4a91eec7f",
+      "n": 3843,
+      "measurementMs": 190000,
+      "measured": {
+        "offered": 3843,
+        "successes": 3843,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 20.226315789473684,
+        "windowCompletionRps": 20.210526315789473,
+        "errorRate": 0,
+        "p50Ms": 32.392750506900484,
+        "p95Ms": 112.62679215584649,
+        "timerP99Ms": 0.16935988783370703,
+        "timerMaxMs": 1.0782348824795918
+      },
+      "service": {
+        "app": {
+          "n": 3843,
+          "mean": 19.908566276346615,
+          "sd": 14.596868774344827,
+          "cv": 0.7331953778955634
+        },
+        "stub": {
+          "n": 3843,
+          "mean": 5.008324303929265,
+          "sd": 0.03132010059380259,
+          "cv": 0.0062536087308145165
+        },
+        "hold": {
+          "n": 3843,
+          "mean": 24.916890580275883,
+          "sd": 14.597758640265313,
+          "cv": 0.5858579582085112
+        }
+      },
+      "target": {
+        "n": 3843,
+        "mean": 19.8978446971319,
+        "sd": 14.596772310443088,
+        "cv": 0.7335855984717321
+      },
+      "queuedFraction": 0.5120999219359875,
+      "waitingLagCorrelations": {
+        "1": 0.7216735481032609,
+        "32": 0.058357618680460493,
+        "128": 0.04158645575314969,
+        "512": 0.03985059941717378
+      },
+      "quarters": [
+        {
+          "quarter": 1,
+          "n": 922,
+          "p50Ms": 31.162717295599577,
+          "p95Ms": 105.52527559896407,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 2,
+          "n": 982,
+          "p50Ms": 34.55702654781635,
+          "p95Ms": 108.56953075293859,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 3,
+          "n": 953,
+          "p50Ms": 31.67945414292626,
+          "p95Ms": 109.84951360829291,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 4,
+          "n": 986,
+          "p50Ms": 32.35347534320317,
+          "p95Ms": 125.46763866691617,
+          "descriptiveOnly": true
+        }
+      ],
+      "fitHoldExcessFraction": 0.014535729433108324,
+      "blocks": [
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 32,
+          "nominalBlocks": 120,
+          "replicates": 256,
+          "seed": 3240902060,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 31.08524376229616,
+            "high": 33.96651859177655
+          },
+          "p95Ms": {
+            "low": 101.29385470438865,
+            "high": 123.04894229097408
+          }
+        },
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 128,
+          "nominalBlocks": 30,
+          "replicates": 256,
+          "seed": 241386807,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 31.225810061383527,
+            "high": 33.89898566791089
+          },
+          "p95Ms": {
+            "low": 101.55074462310586,
+            "high": 125.36865725302778
+          }
+        },
+        {
+          "status": "INSUFFICIENT_BLOCKS",
+          "blockRoots": 512,
+          "nominalBlocks": 7,
+          "replicates": 256,
+          "seed": 378758512,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE"
+        }
+      ],
+      "sameArrivalReplays": {
+        "target": {
+          "p50Ms": 32.3319757002173,
+          "p95Ms": 112.56499242506106,
+          "diagnosticOnly": true
+        },
+        "observedHold": {
+          "p50Ms": 32.378899999996065,
+          "p95Ms": 112.62216095571057,
+          "diagnosticOnly": true
+        },
+        "fittedMeanRescaledTargets": {
+          "p50Ms": 33.32183149667253,
+          "p95Ms": 116.70379340427462,
+          "diagnosticOnly": true
+        }
+      },
+      "acceptanceEffect": "NONE"
+    },
+    {
+      "cellId": "heldout/V/0.80/1",
+      "captureHash": "3f38e9066e6eb65ed08c54c5a578377b8d99787b9664bdebc81a59e330db97f2",
+      "fitHash": "0e546211b28a8ce545a39f0ad20f24cd182d9255e0a8556b8a1d95e4a91eec7f",
+      "n": 6008,
+      "measurementMs": 190000,
+      "measured": {
+        "offered": 6008,
+        "successes": 6008,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 31.621052631578948,
+        "windowCompletionRps": 31.610526315789475,
+        "errorRate": 0,
+        "p50Ms": 62.20188923922251,
+        "p95Ms": 243.82341760967392,
+        "timerP99Ms": 0.12626237243557625,
+        "timerMaxMs": 1.119458308625326
+      },
+      "service": {
+        "app": {
+          "n": 6008,
+          "mean": 19.925253095872094,
+          "sd": 15.033279140041232,
+          "cv": 0.7544837231279973
+        },
+        "stub": {
+          "n": 6008,
+          "mean": 5.009114397470117,
+          "sd": 0.05103950340711442,
+          "cv": 0.010189326766602141
+        },
+        "hold": {
+          "n": 6008,
+          "mean": 24.934367493342215,
+          "sd": 15.03467687229043,
+          "cv": 0.6029700523305784
+        }
+      },
+      "target": {
+        "n": 6008,
+        "mean": 19.91455855686421,
+        "sd": 15.03215577151971,
+        "cv": 0.7548324874285692
+      },
+      "queuedFraction": 0.7821238348868176,
+      "waitingLagCorrelations": {
+        "1": 0.9426373828693888,
+        "32": 0.26036848104166027,
+        "128": 0.05235011922951815,
+        "512": 0.011167958804053657
+      },
+      "quarters": [
+        {
+          "quarter": 1,
+          "n": 1522,
+          "p50Ms": 67.24523725239123,
+          "p95Ms": 235.24898207072692,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 2,
+          "n": 1522,
+          "p50Ms": 65.42360849407851,
+          "p95Ms": 243.5314393421868,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 3,
+          "n": 1446,
+          "p50Ms": 56.59205882938113,
+          "p95Ms": 283.77751442822046,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 4,
+          "n": 1518,
+          "p50Ms": 60.349009624362225,
+          "p95Ms": 221.1356973637885,
+          "descriptiveOnly": true
+        }
+      ],
+      "fitHoldExcessFraction": 0.013824624459191304,
+      "blocks": [
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 32,
+          "nominalBlocks": 187,
+          "replicates": 256,
+          "seed": 1902480879,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 57.015198616631096,
+            "high": 68.45516637651599
+          },
+          "p95Ms": {
+            "low": 218.1065178886347,
+            "high": 283.82705705160333
+          }
+        },
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 128,
+          "nominalBlocks": 46,
+          "replicates": 256,
+          "seed": 874610938,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 56.45637939032167,
+            "high": 70.62887556647183
+          },
+          "p95Ms": {
+            "low": 208.68441849260125,
+            "high": 298.4121672870533
+          }
+        },
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 512,
+          "nominalBlocks": 11,
+          "replicates": 256,
+          "seed": 2939995690,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 54.50644717038085,
+            "high": 70.60135865317716
+          },
+          "p95Ms": {
+            "low": 196.49312105000718,
+            "high": 288.6891497215256
+          }
+        }
+      ],
+      "sameArrivalReplays": {
+        "target": {
+          "p50Ms": 61.91294603685674,
+          "p95Ms": 243.12017523853865,
+          "diagnosticOnly": true
+        },
+        "observedHold": {
+          "p50Ms": 62.19211713649565,
+          "p95Ms": 243.81042231655738,
+          "diagnosticOnly": true
+        },
+        "fittedMeanRescaledTargets": {
+          "p50Ms": 66.34805691431393,
+          "p95Ms": 267.5387122904649,
+          "diagnosticOnly": true
+        }
+      },
+      "acceptanceEffect": "NONE"
+    },
+    {
+      "cellId": "heldout/V/0.80/2",
+      "captureHash": "91d1cd1732ea9c9766262dd86b367abe6138753dc998f5f1b2c75dc0c3b7a194",
+      "fitHash": "0e546211b28a8ce545a39f0ad20f24cd182d9255e0a8556b8a1d95e4a91eec7f",
+      "n": 6058,
+      "measurementMs": 190000,
+      "measured": {
+        "offered": 6058,
+        "successes": 6058,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 31.88421052631579,
+        "windowCompletionRps": 31.9,
+        "errorRate": 0,
+        "p50Ms": 67.19740891274705,
+        "p95Ms": 262.86371828831034,
+        "timerP99Ms": 0.13327525653949124,
+        "timerMaxMs": 1.250947889086092
+      },
+      "service": {
+        "app": {
+          "n": 6058,
+          "mean": 19.964613189171406,
+          "sd": 14.679962160761141,
+          "cv": 0.7352991025502762
+        },
+        "stub": {
+          "n": 6058,
+          "mean": 5.008809210960698,
+          "sd": 0.040810621122953084,
+          "cv": 0.008147769141145933
+        },
+        "hold": {
+          "n": 6058,
+          "mean": 24.9734224001321,
+          "sd": 14.680018149159032,
+          "cv": 0.5878256457585637
+        }
+      },
+      "target": {
+        "n": 6058,
+        "mean": 19.95375728635902,
+        "sd": 14.678913274783303,
+        "cv": 0.7356465784425594
+      },
+      "queuedFraction": 0.8037306041597887,
+      "waitingLagCorrelations": {
+        "1": 0.9561467940247691,
+        "32": 0.3792591561779455,
+        "128": -0.05191083448069888,
+        "512": -0.000760379099755781
+      },
+      "quarters": [
+        {
+          "quarter": 1,
+          "n": 1558,
+          "p50Ms": 71.92261325945583,
+          "p95Ms": 263.1004651746043,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 2,
+          "n": 1470,
+          "p50Ms": 62.09639481744671,
+          "p95Ms": 220.29763965417806,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 3,
+          "n": 1499,
+          "p50Ms": 68.43347584607545,
+          "p95Ms": 426.10267035788274,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 4,
+          "n": 1531,
+          "p50Ms": 65.64034869030002,
+          "p95Ms": 206.6185822794796,
+          "descriptiveOnly": true
+        }
+      ],
+      "fitHoldExcessFraction": 0.012239145882200875,
+      "blocks": [
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 32,
+          "nominalBlocks": 189,
+          "replicates": 256,
+          "seed": 3851097412,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 62.202687888988294,
+            "high": 74.3716486760095
+          },
+          "p95Ms": {
+            "low": 212.00582124307402,
+            "high": 347.08363857369113
+          }
+        },
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 128,
+          "nominalBlocks": 47,
+          "replicates": 256,
+          "seed": 1079538669,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 61.96243225332,
+            "high": 74.36645128966484
+          },
+          "p95Ms": {
+            "low": 199.116176058189,
+            "high": 398.6229635614436
+          }
+        },
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 512,
+          "nominalBlocks": 11,
+          "replicates": 256,
+          "seed": 2152561638,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 63.09962780325441,
+            "high": 72.12429861331475
+          },
+          "p95Ms": {
+            "low": 199.83730569452018,
+            "high": 407.5997774076677
+          }
+        }
+      ],
+      "sameArrivalReplays": {
+        "target": {
+          "p50Ms": 66.99363099434413,
+          "p95Ms": 262.32718342609587,
+          "diagnosticOnly": true
+        },
+        "observedHold": {
+          "p50Ms": 67.18907607177971,
+          "p95Ms": 262.8077150178142,
+          "diagnosticOnly": true
+        },
+        "fittedMeanRescaledTargets": {
+          "p50Ms": 70.53505986442906,
+          "p95Ms": 274.7765452036547,
+          "diagnosticOnly": true
+        }
+      },
+      "acceptanceEffect": "NONE"
+    },
+    {
+      "cellId": "heldout/V/0.80/3",
+      "captureHash": "4d4ae36fccc0ed23022cd6196610dc09ef03c10a149afde067a5832cd28e0a3a",
+      "fitHash": "0e546211b28a8ce545a39f0ad20f24cd182d9255e0a8556b8a1d95e4a91eec7f",
+      "n": 6007,
+      "measurementMs": 190000,
+      "measured": {
+        "offered": 6007,
+        "successes": 6007,
+        "failures": 0,
+        "unresolved": 0,
+        "throughputRps": 31.61578947368421,
+        "windowCompletionRps": 31.605263157894736,
+        "errorRate": 0,
+        "p50Ms": 61.307020688647754,
+        "p95Ms": 213.58800026163226,
+        "timerP99Ms": 0.16580549682839774,
+        "timerMaxMs": 8.472339540743226
+      },
+      "service": {
+        "app": {
+          "n": 6007,
+          "mean": 19.870618644914366,
+          "sd": 14.994784959040322,
+          "cv": 0.7546209419543185
+        },
+        "stub": {
+          "n": 6007,
+          "mean": 5.007513800565979,
+          "sd": 0.03814668659214485,
+          "cv": 0.007617889458004746
+        },
+        "hold": {
+          "n": 6007,
+          "mean": 24.878132445480343,
+          "sd": 14.99615859763993,
+          "cv": 0.6027847399921817
+        }
+      },
+      "target": {
+        "n": 6007,
+        "mean": 19.861321695201934,
+        "sd": 14.99392265175333,
+        "cv": 0.7549307584789555
+      },
+      "queuedFraction": 0.7842517063426003,
+      "waitingLagCorrelations": {
+        "1": 0.9248342894810054,
+        "32": 0.16956269176155073,
+        "128": 0.02477092238051469,
+        "512": -0.06084387183817127
+      },
+      "quarters": [
+        {
+          "quarter": 1,
+          "n": 1501,
+          "p50Ms": 63.93309792593209,
+          "p95Ms": 198.10990053647765,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 2,
+          "n": 1517,
+          "p50Ms": 67.49448117418797,
+          "p95Ms": 294.5138367669715,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 3,
+          "n": 1495,
+          "p50Ms": 57.948030038620345,
+          "p95Ms": 170.7545730927668,
+          "descriptiveOnly": true
+        },
+        {
+          "quarter": 4,
+          "n": 1494,
+          "p50Ms": 54.73558039154159,
+          "p95Ms": 198.6449030986987,
+          "descriptiveOnly": true
+        }
+      ],
+      "fitHoldExcessFraction": 0.01611629472041165,
+      "blocks": [
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 32,
+          "nominalBlocks": 187,
+          "replicates": 256,
+          "seed": 3980805210,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 55.99813456161064,
+            "high": 66.93021612885059
+          },
+          "p95Ms": {
+            "low": 190.10559463760728,
+            "high": 240.8572912751988
+          }
+        },
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 128,
+          "nominalBlocks": 46,
+          "replicates": 256,
+          "seed": 3877143585,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 55.76108441138058,
+            "high": 68.35731488474994
+          },
+          "p95Ms": {
+            "low": 181.9866371352109,
+            "high": 271.7581728263467
+          }
+        },
+        {
+          "status": "EXPLORATORY",
+          "blockRoots": 512,
+          "nominalBlocks": 11,
+          "replicates": 256,
+          "seed": 1818109034,
+          "conditionalOnly": true,
+          "acceptanceEffect": "NONE",
+          "p50Ms": {
+            "low": 54.59947717529576,
+            "high": 70.108128953696
+          },
+          "p95Ms": {
+            "low": 176.45412699921872,
+            "high": 273.00505397538655
+          }
+        }
+      ],
+      "sameArrivalReplays": {
+        "target": {
+          "p50Ms": 61.08584555154084,
+          "p95Ms": 213.0953294980427,
+          "diagnosticOnly": true
+        },
+        "observedHold": {
+          "p50Ms": 61.2986005917337,
+          "p95Ms": 213.57858818370732,
+          "diagnosticOnly": true
+        },
+        "fittedMeanRescaledTargets": {
+          "p50Ms": 65.59897563214327,
+          "p95Ms": 228.20192439795937,
+          "diagnosticOnly": true
+        }
+      },
+      "acceptanceEffect": "NONE"
+    }
+  ],
+  "diagnosticOnly": true,
+  "acceptanceEffect": "NONE"
+}

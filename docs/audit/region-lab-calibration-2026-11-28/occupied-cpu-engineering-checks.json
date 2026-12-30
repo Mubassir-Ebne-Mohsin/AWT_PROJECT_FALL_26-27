@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-29",
+  "proposalSha256": "a33bf3eeed8ed9135931a665f5c53d4cab291fd4992c9bb3074d7a98ca6ee9b3",
+  "engineeringStatus": "verified-synthetic-only",
+  "tests": {
+    "unchangedNumerical": 135,
+    "newEngine": 11,
+    "newSpanMapping": 9,
+    "total": 155,
+    "deliberateFaultsDetected": 7
+  },
+  "typecheck": "scoped TypeScript check passed",
+  "lint": "scoped existing lint rules passed with zero warnings",
+  "build": "scoped typed compilation into private engineering directory passed; registered dist untouched",
+  "standaloneRunner": {
+    "kind": "synthetic-engineering",
+    "successful": 2,
+    "meanLatencyMs": 15.609999499999955,
+    "remainingCalls": 0,
+    "measurementArgumentRejected": true
+  },
+  "preservation": {
+    "registeredSourceHashesVerified": 94,
+    "artifactByteHashesVerified": 323,
+    "reportAndMeasurementsUnchanged": true,
+    "proposalUnchanged": true
+  },
+  "initialFailures": [
+    "First new test copy destination duplicated backend path; corrected",
+    "Whole-project ts-jest exhausted320MiB and full-project typed ESLint exhausted256MiB; separate isolated runtime compilation and scoped320MiB type/lint/build checks passed",
+    "New parser normalized binding key order before hashing and required empirical demand before replacing processing demand; corrected raw-byte binding hash and validation order",
+    "Private fork version constant initially omitted; corrected",
+    "New zero-demand/cache-entry/two-slot timing fixture assumptions corrected to preserve existing graph validation and precise assertions",
+    "First double-count fault targeted an unrelated earlier event; tightened to service-completion event; all seven faults then detected",
+    "Windows brace-glob test discovery found no suites; explicit new path list used"
+  ],
+  "subagentsUsed": false,
+  "physicalMeasurements": false,
+  "profileRefit": false,
+  "oldPredictionReplay": false,
+  "publicApiActivation": false,
+  "productionCalibrated": false,
+  "stage8Status": "fail",
+  "stage8Complete": false,
+  "commitPush": false
+}

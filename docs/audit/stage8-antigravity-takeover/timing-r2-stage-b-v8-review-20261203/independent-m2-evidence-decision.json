@@ -1,0 +1,97 @@
+{
+  "format": "stressforge-stage-b-v8-m2-evidence-acceptance-decision-v1",
+  "dateLocal": "2026-12-03",
+  "recordedAtUtc": "2026-12-03T11:37:30Z",
+  "milestone": "S8-M2",
+  "decision": "ACCEPTED",
+  "reviewerType": "owner-authorized-isolated-fresh-context-read-only-subagent",
+  "reviewerConversationId": "8f9ff18e-adef-4a06-a567-95760f3dce62",
+  "notCodexReview": true,
+  "reviewScope": "Read-only independent forensic acceptance review of all 7 saved Stage B V8 native run artifacts, 2 newly frozen V8 PE binaries, build provenance, authorization lineage, raw Phase 1-3 samples and containment checks, and frozen-file preservation for S8-M2 closure.",
+  "findingsSummary": {
+    "p1Blocking": 0,
+    "p2Material": 0,
+    "p3NonBlocking": 3
+  },
+  "p3Observations": [
+    "P3-1: verify-v8-native-result.mjs read s.samplerId instead of s.role for Phase 2 role breakdown (resulting in samplerCounts:{unknown:30} in verified-result.json); raw phase2-dual-sampler-real-helper.json independently confirmed exact split {common:15, parent:15} with 15/15 concurrent tick pairs.",
+    "P3-2: verify-v8-native-result.mjs skipped standalone phase1/phase2/phase3 deep-equality checks against summary, sub-phase timestamp math, aggregate inventory hash recomputation, and lp1 manifest self-hash; all independently verified and passed by reviewer.",
+    "P3-3: 3,223 MiB cited in prose was owner-reported pre-launch Node console output (not persisted in the 7 JSON files); first persisted RAM reading is Phase 1 sample 0 = 3,173.12 MiB (>= 2,048 MiB gate), with persisted Phase 1 range 3,173.12-3,237.31 MiB and Phase 2 range 3,218.75-3,230.87 MiB."
+  ],
+  "verifiedEvidence": {
+    "activatedReceipt": {
+      "file": "calibration/region-lab/approval.timing-feasibility-r2-stage-b-v8.json",
+      "sha256": "d5a52ab06af9007f68be52278919cca80bf86c6bf5d21b65d38c85e35f7f3c18",
+      "attemptConsumed": true
+    },
+    "ownerAuthorizationRecord": {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v8-activation-20261203/owner-authorization-20261203.json",
+      "sha256": "719ab6bcd98501cb07aa5c0125eab4d07342090c3e9632e0d14037e0773ebdf5"
+    },
+    "stageBV8Packet": {
+      "file": "calibration/region-lab/timing-feasibility-r2-stage-b-v8.proposed.json",
+      "sha256": "035a4fae09ca9ec0c46b9fd296c5d9a1400c6f0334b80cde2a2d02c47aaf360f",
+      "sourceClosureInventorySha256": "5c815552e98f801f5b80ac520c44d2aa5bc5a580a45885f18381761f7b784b9f"
+    },
+    "newlyFrozenBinaries": {
+      "helperV2": {
+        "file": "calibration/region-lab/native/timing-r2-win32-power-status-v2.exe",
+        "bytes": 5120,
+        "sha256": "78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a91",
+        "machine": "0x8664",
+        "subsystem": "IMAGE_SUBSYSTEM_WINDOWS_GUI"
+      },
+      "brokerV5": {
+        "file": "calibration/region-lab/native/timing-r2-win32-job-broker-v5.exe",
+        "bytes": 51200,
+        "sha256": "4f472660be7d958311c9505dba64322efe50c424c6a35c58813ab9ea1599bf83",
+        "machine": "0x8664",
+        "subsystem": "IMAGE_SUBSYSTEM_WINDOWS_CUI"
+      }
+    },
+    "runDirectory": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v8-run-20261203",
+    "runFileCount": 7,
+    "runTotalBytes": 176326,
+    "classification": "STAGE_B_NATIVE_VALIDATION_PASSED_SUFFICIENT_MARGIN",
+    "phase1": {
+      "validCount": 30,
+      "firstSample0Ms": 91.8752,
+      "warmP95Ms": 32.3753,
+      "warmMaxMs": 32.4275,
+      "unresolvedContainers": 0,
+      "brokerExitCode": 0
+    },
+    "phase2": {
+      "validCount": 30,
+      "roleCounts": {
+        "common": 15,
+        "parent": 15
+      },
+      "concurrentTickPairs": 15,
+      "maxMs": 51.5215,
+      "identityCollisions": 0,
+      "unresolvedContainers": 0,
+      "brokerExitCode": 0
+    },
+    "phase3": {
+      "passedCount": 10,
+      "totalCount": 10,
+      "actualChildLaunches": 13,
+      "actualPreLaunchRejectedRpcs": 6,
+      "unresolvedContainers": 0
+    },
+    "verifyDiagnosticsCount": 0,
+    "reportFile": "docs/REGION-LAB-STAGE-B-V8-NATIVE-RESULT-2026-12-03.md",
+    "reportSha256": "7eda08e9869dea0b8344c7b17e04095a2e660a29fcac6b10fbaf3fdf2b5fcf84",
+    "verifiedResultFile": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v8-review-20261203/verified-result.json",
+    "verifiedResultSha256": "5d13637bbb8e886f03cbf8a88d3adc56e2f2a9778b21cb650ee3e5ea81586787"
+  },
+  "scopeConfirmation": {
+    "s8M2Complete": true,
+    "s8M3Started": false,
+    "s8M4Started": false,
+    "stageCAuthorized": false,
+    "r2ConsumptionLedgerAbsent": true,
+    "stage8Complete": false
+  }
+}

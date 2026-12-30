@@ -1,0 +1,172 @@
+{
+  "scope": "SOURCE_OFFLINE_AUTHOR_CHECKPOINT_NOT_PHYSICAL_ACCEPTANCE",
+  "priorFullSuite": {
+    "files": 34,
+    "exitCode": 0,
+    "passed": 345,
+    "failed": 0
+  },
+  "currentChecks": {
+    "exitCode": 0,
+    "tests": 18
+  },
+  "disjointPassingChecks": {
+    "preservedPrior": 328,
+    "current": 18,
+    "total": 346,
+    "note": "Initial full suite345 passed before request-cutoff correction; final18 checks rerun after correction; prior82 files unchanged. This is not a second full346 run."
+  },
+  "syntax": {
+    "preservedEsm": 82,
+    "currentEsm": [
+      {
+        "file": "windows-control-host-v7.mjs",
+        "exitCode": 0
+      },
+      {
+        "file": "windows-control-host-v7.test.mjs",
+        "exitCode": 0
+      },
+      {
+        "file": "windows-control-transport-v7.mjs",
+        "exitCode": 0
+      }
+    ],
+    "totalEsm": 85,
+    "cSharpCompiled": false
+  },
+  "preservedPrior82": true,
+  "faults": {
+    "baseline": {
+      "exitCode": 0,
+      "tests": 18
+    },
+    "results": [
+      {
+        "id": "immutable-request-cutoff",
+        "category": "JS_INJECTED_BEHAVIOR",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "failed": 1,
+        "assertions": 1,
+        "detected": true
+      },
+      {
+        "id": "atomic-job-birth",
+        "category": "JS_INJECTED_BEHAVIOR",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "failed": 1,
+        "assertions": 1,
+        "detected": true
+      },
+      {
+        "id": "explicit-membership",
+        "category": "JS_INJECTED_BEHAVIOR",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "failed": 1,
+        "assertions": 1,
+        "detected": true
+      },
+      {
+        "id": "late-root-fence",
+        "category": "JS_INJECTED_BEHAVIOR",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "failed": 2,
+        "assertions": 2,
+        "detected": true
+      },
+      {
+        "id": "parent-loss",
+        "category": "JS_INJECTED_BEHAVIOR",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "failed": 1,
+        "assertions": 1,
+        "detected": true
+      },
+      {
+        "id": "reader-join",
+        "category": "JS_INJECTED_BEHAVIOR",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "failed": 1,
+        "assertions": 1,
+        "detected": true
+      },
+      {
+        "id": "pending-write",
+        "category": "JS_INJECTED_BEHAVIOR",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "failed": 1,
+        "assertions": 1,
+        "detected": true
+      },
+      {
+        "id": "profile",
+        "category": "JS_INJECTED_BEHAVIOR",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "failed": 1,
+        "assertions": 1,
+        "detected": true
+      },
+      {
+        "id": "kernel-snapshot",
+        "category": "JS_INJECTED_BEHAVIOR",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "failed": 1,
+        "assertions": 1,
+        "detected": true
+      },
+      {
+        "id": "pending-commands",
+        "category": "JS_INJECTED_BEHAVIOR",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "failed": 1,
+        "assertions": 1,
+        "detected": true
+      },
+      {
+        "id": "immutable-arm",
+        "category": "JS_INJECTED_BEHAVIOR",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "failed": 1,
+        "assertions": 1,
+        "detected": true
+      }
+    ],
+    "behaviorDetected": 11,
+    "behaviorTotal": 11,
+    "nativeText": {
+      "category": "C_SHARP_TEXT_ONLY_NOT_COMPILATION_OR_RUNTIME",
+      "exitCode": 1,
+      "detected": true
+    },
+    "sourceUnchanged": true
+  },
+  "stage8ProtocolExit": 0,
+  "priorPacketExit": 0,
+  "nativeEvidence": {
+    "kernelSourceImplemented": true,
+    "cSharpTextOnly": true,
+    "nativeCompilation": false,
+    "abiVerified": false,
+    "executableWireShimImplemented": false,
+    "privateLiveBootstrapImplemented": false,
+    "clockMappingQualified": false
+  },
+  "physicalExecution": false,
+  "receiptActivated": false,
+  "acceptance": false,
+  "physicalProvenanceVerified": false,
+  "productionCalibrated": false,
+  "stage9Complete": false,
+  "sourceVerified": true
+}

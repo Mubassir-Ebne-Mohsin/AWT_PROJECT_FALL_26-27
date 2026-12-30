@@ -1,0 +1,76 @@
+{
+  "format": "WORKSPACE_W8_LEAN_CONTROL",
+  "runId": "investigation-workspace-w8-20261218-screen1",
+  "compilerProfile": {
+    "id": "WEBPACK_SERIAL_TAILWIND_V1",
+    "bundler": "webpack",
+    "typeChecking": true,
+    "buildWorkers": 1,
+    "workerThreads": false,
+    "webpackBuildWorker": true,
+    "webpackMemoryOptimizations": true,
+    "parallelServerCompiles": false,
+    "parallelServerBuildTraces": false,
+    "compilerV8HeapMiB": 768,
+    "minimumAvailableMiB": 2048,
+    "memoryIntervalMs": 500
+  },
+  "typedLaunchPolicy": {
+    "id": "OWNED_TYPESCRIPT_CLI_V1",
+    "queryLimit": 3,
+    "typecheckLimit": 1,
+    "outputBytesPerChild": 1048576,
+    "compilerV8HeapMiB": 768,
+    "inheritOriginalDeadline": true,
+    "recorderRequired": true,
+    "rawMemoryAndClosureRequired": true
+  },
+  "ports": {
+    "web": 55447,
+    "api": 55448,
+    "postgres": 55449,
+    "redis": 55450
+  },
+  "power": {
+    "path": "calibration/region-lab/native/timing-r2-win32-power-status-v2.exe",
+    "sha256": "78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a91"
+  },
+  "nativeHostTree": {
+    "frozen": true,
+    "qualified": true,
+    "binaryPath": "calibration/region-lab/native/inv03-owned-host-tree-v5.dll",
+    "binarySha256": "5c7402ea32472d310f7dc0f9f6448d397ecc40b35d139f1e2015f65d5c895e20",
+    "sourcePath": "docs/audit/s9-m6-inv03-v9-20261215/OwnedHostTree.cs",
+    "sourceSha256": "29b08ff11192e8261e2943d29b202775a7b51e67d69be693e210faad97acea43",
+    "compilerPath": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe",
+    "compilerSha256": "eca02e6b15cde93009a59a3d129d5a77fb5008f2e1cf62cf573b6737c747ecc3",
+    "buildTranscriptPath": "docs/audit/s9-m6-inv03-v5-native-qual-20261213/build-transcript.log",
+    "buildTranscriptSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "buildManifestPath": "docs/audit/s9-m6-inv03-v5-native-qual-20261213/build-manifest.json",
+    "buildManifestSha256": "e401320d0efe7c8b343c2d7fcd1d61baa9f81142a5182f5e261e323ad721534f",
+    "qualificationPath": "docs/audit/s9-m6-inv03-v5-native-qual-20261213/native-qualification.json",
+    "qualificationSha256": "b099d7bb6298ef8533e248af6d39061fdc72d0163fc3b6951880d60b198636de",
+    "qualificationCasesPassed": 8,
+    "qualificationCasesTotal": 8
+  },
+  "docker": {
+    "path": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+    "sha256": "4726a71db9216b18ca4b7608dfcd49b9ef403c2f1c15e6f576d4c4a2db2bac1e"
+  },
+  "phases": {
+    "build": {
+      "dockerRequired": false,
+      "workMs": 540000,
+      "cleanupMs": 30000,
+      "attempts": 1
+    },
+    "rehearsal": {
+      "dockerRequired": true,
+      "workMs": 360000,
+      "cleanupMs": 90000,
+      "attempts": 1,
+      "verifiedBuildRequired": true
+    }
+  },
+  "activeWallBudgetMs": 1080000
+}

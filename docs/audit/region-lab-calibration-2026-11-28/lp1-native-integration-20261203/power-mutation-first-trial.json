@@ -1,0 +1,7 @@
+{
+  "mutation": "M17-wire-power",
+  "initiallyCaught": false,
+  "reason": "Test tampering changed stdout length without updating completion.outputBytes; redundant byte-count gate still rejected it",
+  "correction": "Keep each raw completion byte count coherent so only frozen-parser power agreement rejects the counterexample;original assertion retained",
+  "nativeExecuted": false
+}

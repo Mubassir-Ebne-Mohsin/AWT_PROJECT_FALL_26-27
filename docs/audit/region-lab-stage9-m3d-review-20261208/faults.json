@@ -1,0 +1,125 @@
+{
+  "method": "In-memory syntax-valid TS loader mutations; actual new M3d regression assertions; baseline first; no implementation/test file changes",
+  "allSourceBytesUnchanged": true,
+  "results": [
+    {
+      "name": "baseline",
+      "exitCode": 0,
+      "valid": true,
+      "tests": 11,
+      "failures": []
+    },
+    {
+      "name": "exact-evaluations",
+      "exitCode": 1,
+      "valid": true,
+      "tests": 11,
+      "failures": [
+        {
+          "name": "R1 rejects impossible lifecycle counters and preserves warmup, truncated and omitted telemetry",
+          "error": "Error: expect(received).toThrow()\n\nReceived function did not throw\n    at C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\src\\modules\\region-lab\\engine\\v2\\autoscale-controller.spec.ts:231:88\n    at C:\\Users\\mubas\\.codex\\visualizations\\2026\\10\\22\\01a16359-aa40-7850-81b4-7b0b3f49cda9\\m3d-r1-faults.cjs:20:69"
+        }
+      ]
+    },
+    {
+      "name": "timeline-conservation",
+      "exitCode": 1,
+      "valid": true,
+      "tests": 11,
+      "failures": [
+        {
+          "name": "R1 rejects impossible lifecycle counters and preserves warmup, truncated and omitted telemetry",
+          "error": "Error: expect(received).toThrow()\n\nReceived function did not throw\n    at C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\src\\modules\\region-lab\\engine\\v2\\autoscale-controller.spec.ts:231:88\n    at C:\\Users\\mubas\\.codex\\visualizations\\2026\\10\\22\\01a16359-aa40-7850-81b4-7b0b3f49cda9\\m3d-r1-faults.cjs:20:69"
+        }
+      ]
+    },
+    {
+      "name": "forced-abort-capacity",
+      "exitCode": 1,
+      "valid": true,
+      "tests": 11,
+      "failures": [
+        {
+          "name": "R1 rejects impossible lifecycle counters and preserves warmup, truncated and omitted telemetry",
+          "error": "Error: expect(received).toThrow()\n\nReceived function did not throw\n    at C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\src\\modules\\region-lab\\engine\\v2\\autoscale-controller.spec.ts:231:88\n    at C:\\Users\\mubas\\.codex\\visualizations\\2026\\10\\22\\01a16359-aa40-7850-81b4-7b0b3f49cda9\\m3d-r1-faults.cjs:20:69"
+        }
+      ]
+    },
+    {
+      "name": "startup",
+      "exitCode": 1,
+      "valid": true,
+      "tests": 11,
+      "failures": [
+        {
+          "name": "uses past-only occupancy, startup readiness, step limits and clean drain without serving STARTING replicas",
+          "error": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 3\n\n- Array []\n+ Array [\n+   1,\n+ ]\n    at C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\src\\modules\\region-lab\\engine\\v2\\autoscale-controller.spec.ts:54:23\n    at C:\\Users\\mubas\\.codex\\visualizations\\2026\\10\\22\\01a16359-aa40-7850-81b4-7b0b3f49cda9\\m3d-r1-faults.cjs:20:69"
+        },
+        {
+          "name": "captures READY transitions exactly at end without counting drain transitions",
+          "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 0\nReceived: 1\n    at C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\src\\modules\\region-lab\\engine\\v2\\autoscale-controller.spec.ts:194:33\n    at C:\\Users\\mubas\\.codex\\visualizations\\2026\\10\\22\\01a16359-aa40-7850-81b4-7b0b3f49cda9\\m3d-r1-faults.cjs:20:69"
+        }
+      ]
+    },
+    {
+      "name": "force-priority",
+      "exitCode": 1,
+      "valid": true,
+      "tests": 11,
+      "failures": [
+        {
+          "name": "selects fewest-active replicas then highest index and force terminates at priority zero grace expiry",
+          "error": "Error: expect(received).toBeDefined()\n\nReceived: undefined\n    at C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\src\\modules\\region-lab\\engine\\v2\\autoscale-controller.spec.ts:81:23\n    at C:\\Users\\mubas\\.codex\\visualizations\\2026\\10\\22\\01a16359-aa40-7850-81b4-7b0b3f49cda9\\m3d-r1-faults.cjs:20:69"
+        }
+      ]
+    },
+    {
+      "name": "cooldown",
+      "exitCode": 1,
+      "valid": true,
+      "tests": 11,
+      "failures": [
+        {
+          "name": "uses the trailing window rather than instantaneous load and honors scale-up cooldown",
+          "error": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 3\n\n  Array [\n    1000,\n-   6000,\n+   2000,\n+   3000,\n+   4000,\n  ]\n    at C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\src\\modules\\region-lab\\engine\\v2\\autoscale-controller.spec.ts:143:27\n    at C:\\Users\\mubas\\.codex\\visualizations\\2026\\10\\22\\01a16359-aa40-7850-81b4-7b0b3f49cda9\\m3d-r1-faults.cjs:20:69"
+        }
+      ]
+    },
+    {
+      "name": "end-snapshot",
+      "exitCode": 1,
+      "valid": true,
+      "tests": 11,
+      "failures": [
+        {
+          "name": "captures READY transitions exactly at end without counting drain transitions",
+          "error": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n    \"desired\": 2,\n    \"draining\": 0,\n-   \"ready\": 2,\n-   \"starting\": 0,\n+   \"ready\": 1,\n+   \"starting\": 1,\n  }\n    at C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\src\\modules\\region-lab\\engine\\v2\\autoscale-controller.spec.ts:193:31\n    at C:\\Users\\mubas\\.codex\\visualizations\\2026\\10\\22\\01a16359-aa40-7850-81b4-7b0b3f49cda9\\m3d-r1-faults.cjs:20:69"
+        }
+      ]
+    },
+    {
+      "name": "event-admission",
+      "exitCode": 1,
+      "valid": true,
+      "tests": 11,
+      "failures": [
+        {
+          "name": "accounts controller event and observation budgets before returning accepted output",
+          "error": "Error: expect(received).toThrow(expected)\n\nExpected pattern: /budget/i\n\nReceived function did not throw\n    at C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\src\\modules\\region-lab\\engine\\v2\\autoscale-controller.spec.ts:125:135\n    at C:\\Users\\mubas\\.codex\\visualizations\\2026\\10\\22\\01a16359-aa40-7850-81b4-7b0b3f49cda9\\m3d-r1-faults.cjs:20:69"
+        }
+      ]
+    },
+    {
+      "name": "metric-observations",
+      "exitCode": 1,
+      "valid": true,
+      "tests": 11,
+      "failures": [
+        {
+          "name": "aborts real calls on forced drain and accounts metric history even when all roots fail",
+          "error": "Error: expect(received).toThrow(expected)\n\nExpected pattern: /budget/i\n\nReceived function did not throw\n    at C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\src\\modules\\region-lab\\engine\\v2\\autoscale-controller.spec.ts:178:121\n    at C:\\Users\\mubas\\.codex\\visualizations\\2026\\10\\22\\01a16359-aa40-7850-81b4-7b0b3f49cda9\\m3d-r1-faults.cjs:20:69"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "format": "stressforge-stage9-m2-r4-canonical-fixtures-v3",
+  "note": "Isolated non-production canonical-shape queue multiplicity & profile-adapter fixtures for S9-M2 R4 V3 correction.",
+  "cases": [
+    {
+      "id": "R4_V3_1_codex_4_visit_counterexample",
+      "description": "Codex independent counterexample: app -> p1 -> db and app -> queue(properties.maxDeliveryAttempts=3) -> worker -> p2 -> db",
+      "normalizedNodes": [
+        { "id": "app", "type": "app" },
+        { "id": "p1", "type": "connection_pool" },
+        { "id": "p2", "type": "connection_pool" },
+        { "id": "q", "type": "queue", "properties": { "maxDeliveryAttempts": 3 } },
+        { "id": "w", "type": "worker" },
+        { "id": "db", "type": "db" }
+      ],
+      "edges": [
+        { "from": "app", "to": "p1" },
+        { "from": "app", "to": "q" },
+        { "from": "q", "to": "w" },
+        { "from": "w", "to": "p2" },
+        { "from": "p1", "to": "db" },
+        { "from": "p2", "to": "db" }
+      ],
+      "entryIds": ["app"],
+      "expectedPoolVisits": 4
+    },
+    {
+      "id": "R4_V3_2_default_delivery_explicit_1",
+      "description": "Canonical queue node with explicit properties.maxDeliveryAttempts = 1 yields 1 + 1 = 2 pool visits",
+      "normalizedNodes": [
+        { "id": "app", "type": "app" },
+        { "id": "p1", "type": "connection_pool" },
+        { "id": "p2", "type": "connection_pool" },
+        { "id": "q", "type": "queue", "properties": { "maxDeliveryAttempts": 1 } },
+        { "id": "w", "type": "worker" },
+        { "id": "db", "type": "db" }
+      ],
+      "edges": [
+        { "from": "app", "to": "p1" },
+        { "from": "app", "to": "q" },
+        { "from": "q", "to": "w" },
+        { "from": "w", "to": "p2" },
+        { "from": "p1", "to": "db" },
+        { "from": "p2", "to": "db" }
+      ],
+      "entryIds": ["app"],
+      "expectedPoolVisits": 2
+    },
+    {
+      "id": "R4_V3_3_default_delivery_omitted_property",
+      "description": "Canonical queue node with omitted maxDeliveryAttempts defaults cleanly to 1 delivery attempt (1 + 1 = 2)",
+      "normalizedNodes": [
+        { "id": "app", "type": "app" },
+        { "id": "p1", "type": "connection_pool" },
+        { "id": "p2", "type": "connection_pool" },
+        { "id": "q", "type": "queue", "properties": {} },
+        { "id": "w", "type": "worker" },
+        { "id": "db", "type": "db" }
+      ],
+      "edges": [
+        { "from": "app", "to": "p1" },
+        { "from": "app", "to": "q" },
+        { "from": "q", "to": "w" },
+        { "from": "w", "to": "p2" },
+        { "from": "p1", "to": "db" },
+        { "from": "p2", "to": "db" }
+      ],
+      "entryIds": ["app"],
+      "expectedPoolVisits": 2
+    },
+    {
+      "id": "R4_V3_4_nested_queue_multiplication",
+      "description": "Nested queues multiply along path: app -> p1 (1) + app -> q1(3) -> w1 -> q2(2) -> w2 -> p2 (3*2=6) = 7",
+      "normalizedNodes": [
+        { "id": "app", "type": "app" },
+        { "id": "p1", "type": "connection_pool" },
+        { "id": "p2", "type": "connection_pool" },
+        { "id": "q1", "type": "queue", "properties": { "maxDeliveryAttempts": 3 } },
+        { "id": "w1", "type": "worker" },
+        { "id": "q2", "type": "queue", "properties": { "maxDeliveryAttempts": 2 } },
+        { "id": "w2", "type": "worker" },
+        { "id": "db", "type": "db" }
+      ],
+      "edges": [
+        { "from": "app", "to": "p1" },
+        { "from": "app", "to": "q1" },
+        { "from": "q1", "to": "w1" },
+        { "from": "w1", "to": "q2" },
+        { "from": "q2", "to": "w2" },
+        { "from": "w2", "to": "p2" },
+        { "from": "p1", "to": "db" },
+        { "from": "p2", "to": "db" }
+      ],
+      "entryIds": ["app"],
+      "expectedPoolVisits": 7
+    }
+  ],
+  "scenarioAdapterCase": {
+    "id": "R4_V3_5_profile_adapter_scenario_to_normalized",
+    "description": "Raw scenario graph.nodes + profiles[] resolved via normalizeNodesForAdmission into canonical normalized nodes",
+    "profiles": [
+      { "id": "sf_region_app", "version": 1, "component": "app", "origin": "reference" },
+      { "id": "sf_region_worker", "version": 1, "component": "worker", "origin": "reference" },
+      { "id": "sf_region_db", "version": 1, "component": "db", "origin": "reference" },
+      { "id": "sf_region_queue", "version": 1, "component": "queue", "origin": "reference", "properties": { "maxDeliveryAttempts": 3 } },
+      {
+        "id": "sf_region_connection_pool",
+        "version": 1,
+        "component": "connection_pool",
+        "origin": "reference",
+        "properties": {
+          "maxConnections": 8,
+          "initialReadyConnections": 2,
+          "maxWaitingRequests": 100,
+          "acquireTimeoutMs": 500,
+          "connectionSetupTime": { "kind": "constant", "valueMs": 5 },
+          "idleEvictionMs": 10000
+        }
+      }
+    ],
+    "graphNodes": [
+      { "id": "us_clients", "type": "client", "region": "us-east" },
+      { "id": "app", "type": "app", "region": "us-east", "profileId": "sf_region_app", "profileVersion": 1, "replicas": 2 },
+      { "id": "p1", "type": "connection_pool", "region": "us-east", "targetDbNodeId": "db", "profileId": "sf_region_connection_pool", "profileVersion": 1, "replicas": 1 },
+      { "id": "p2", "type": "connection_pool", "region": "us-east", "targetDbNodeId": "db", "profileId": "sf_region_connection_pool", "profileVersion": 1, "replicas": 1 },
+      { "id": "q", "type": "queue", "region": "us-east", "profileId": "sf_region_queue", "profileVersion": 1, "replicas": 1 },
+      { "id": "w", "type": "worker", "region": "us-east", "profileId": "sf_region_worker", "profileVersion": 1, "replicas": 2 },
+      { "id": "db", "type": "db", "region": "us-east", "profileId": "sf_region_db", "profileVersion": 1, "replicas": 1 }
+    ],
+    "edges": [
+      { "from": "app", "to": "p1" },
+      { "from": "app", "to": "q" },
+      { "from": "q", "to": "w" },
+      { "from": "w", "to": "p2" },
+      { "from": "p1", "to": "db" },
+      { "from": "p2", "to": "db" }
+    ],
+    "entryIds": ["app"],
+    "expectedPoolVisits": 4
+  }
+}

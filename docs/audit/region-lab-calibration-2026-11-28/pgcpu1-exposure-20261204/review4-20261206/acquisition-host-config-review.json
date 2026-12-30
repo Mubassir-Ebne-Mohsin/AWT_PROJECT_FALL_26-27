@@ -1,0 +1,111 @@
+{
+  "format": "pgcpu1-acquisition-host-config-v8",
+  "inactiveReviewOnly": true,
+  "hostFileId": null,
+  "nativeImagePath": null,
+  "nativeSources": [
+    {
+      "role": "acquisition-host-source",
+      "sha256": "1855466e6c54ffc7bcf4e13be12b336a04d8cf7e9d31780ae5f6ca3bdd6cd0b2"
+    },
+    {
+      "role": "acquisition-kernel-source",
+      "sha256": "cd81f7d765a1eb2183ed6398bb0bcf4be9b19257db26a95d411f028a5f8559e1"
+    },
+    {
+      "role": "held-descendant-capture-source",
+      "sha256": "fde0ac560a18c55db5385fcdd653558454a0a78c1ece28d0069417b7c884b20f"
+    }
+  ],
+  "rpcBudget": {
+    "total": 16384,
+    "normal": 8192
+  },
+  "profiles": [
+    {
+      "id": "initdb",
+      "role": "native-control",
+      "image": "C:\\Program Files\\PostgreSQL\\17\\bin\\initdb.exe",
+      "imageSha256": "d385519a50d2cd5e143e86c2c10acfe0d44d3039d714c8211b804011bca2409f",
+      "imageBytes": "245248",
+      "imageFileId": null,
+      "dependenciesSha256": null,
+      "maxInstances": 1,
+      "status": "BINARY_HASHED_FILE_ID_AND_DEPS_PENDING"
+    },
+    {
+      "id": "pgctl-start",
+      "role": "native-control",
+      "image": "C:\\Program Files\\PostgreSQL\\17\\bin\\pg_ctl.exe",
+      "imageSha256": "9885ac53af9d67c76c1ddde87c19e6b15539d7c482bca70cd5ead5dad0b7ce3c",
+      "imageBytes": "132096",
+      "imageFileId": null,
+      "dependenciesSha256": null,
+      "maxInstances": 1,
+      "status": "BINARY_HASHED_FILE_ID_AND_DEPS_PENDING"
+    },
+    {
+      "id": "createdb",
+      "role": "native-control",
+      "image": "C:\\Program Files\\PostgreSQL\\17\\bin\\createdb.exe",
+      "imageSha256": "b0fa5901c3e26e858c8d5882a78b71fa4afc4d38ced45781f13f610717cb03e2",
+      "imageBytes": "134656",
+      "imageFileId": null,
+      "dependenciesSha256": null,
+      "maxInstances": 1,
+      "status": "BINARY_HASHED_FILE_ID_AND_DEPS_PENDING"
+    },
+    {
+      "id": "power-helper",
+      "role": "power-helper",
+      "image": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\native\\timing-r2-win32-power-status-v2.exe",
+      "imageSha256": "78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a91",
+      "imageBytes": "5120",
+      "imageFileId": null,
+      "dependenciesSha256": null,
+      "maxInstances": 1024,
+      "status": "BINARY_HASHED_FILE_ID_AND_DEPS_PENDING"
+    },
+    {
+      "id": "emergency-stop",
+      "role": "emergency-control",
+      "image": null,
+      "imageSha256": null,
+      "imageBytes": null,
+      "imageFileId": null,
+      "dependenciesSha256": null,
+      "maxInstances": 1,
+      "status": "FROZEN_COPY_PENDING_BUILD"
+    },
+    {
+      "id": "safety-control",
+      "role": "native-control",
+      "image": "C:\\Program Files\\PostgreSQL\\17\\bin\\pg_ctl.exe",
+      "imageSha256": "9885ac53af9d67c76c1ddde87c19e6b15539d7c482bca70cd5ead5dad0b7ce3c",
+      "imageBytes": "132096",
+      "imageFileId": null,
+      "dependenciesSha256": null,
+      "maxInstances": 1024,
+      "status": "BINARY_HASHED_FILE_ID_AND_DEPS_PENDING"
+    }
+  ],
+  "normalStop": {
+    "id": "pgctl-stop",
+    "role": "native-control",
+    "image": "C:\\Program Files\\PostgreSQL\\17\\bin\\pg_ctl.exe",
+    "imageSha256": "9885ac53af9d67c76c1ddde87c19e6b15539d7c482bca70cd5ead5dad0b7ce3c",
+    "imageBytes": "132096",
+    "imageFileId": null,
+    "dependenciesSha256": null,
+    "timeoutSeconds": 2,
+    "maxInstances": 1,
+    "status": "BINARY_HASHED_FILE_ID_AND_DEPS_PENDING"
+  },
+  "postgresImage": {
+    "path": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+    "sha256": "f5dbfd059f8088b9511a02fc014e659369996fc7d3e88e47658b1cfa2fbb02d2",
+    "bytes": 9939456,
+    "imageFileId": null,
+    "status": "BINARY_HASHED_FILE_ID_PENDING"
+  }
+}

@@ -1,0 +1,304 @@
+TAP version 13
+# Subtest: binding derives six exact profiles, actual host identity, private policy and journal
+ok 1 - binding derives six exact profiles, actual host identity, private policy and journal
+  ---
+  duration_ms: 8.0971
+  type: 'test'
+  ...
+# Subtest: binding refuses method bytes
+ok 2 - binding refuses method bytes
+  ---
+  duration_ms: 2.2673
+  type: 'test'
+  ...
+# Subtest: binding refuses revision bytes
+ok 3 - binding refuses revision bytes
+  ---
+  duration_ms: 2.9355
+  type: 'test'
+  ...
+# Subtest: binding refuses command hash
+ok 4 - binding refuses command hash
+  ---
+  duration_ms: 4.5751
+  type: 'test'
+  ...
+# Subtest: binding refuses environment hash
+ok 5 - binding refuses environment hash
+  ---
+  duration_ms: 1.7744
+  type: 'test'
+  ...
+# Subtest: binding refuses duplicate profile
+ok 6 - binding refuses duplicate profile
+  ---
+  duration_ms: 1.4583
+  type: 'test'
+  ...
+# Subtest: binding refuses extra profile field
+ok 7 - binding refuses extra profile field
+  ---
+  duration_ms: 1.284
+  type: 'test'
+  ...
+# Subtest: binding refuses unsafe data directory
+ok 8 - binding refuses unsafe data directory
+  ---
+  duration_ms: 1.6094
+  type: 'test'
+  ...
+# Subtest: binding refuses catalog mismatch
+ok 9 - binding refuses catalog mismatch
+  ---
+  duration_ms: 3.9133
+  type: 'test'
+  ...
+# Subtest: binding refuses false complete
+ok 10 - binding refuses false complete
+  ---
+  duration_ms: 1.7679
+  type: 'test'
+  ...
+# Subtest: native exports reject a fabricated permit without launching anything
+ok 11 - native exports reject a fabricated permit without launching anything
+  ---
+  duration_ms: 0.4718
+  type: 'test'
+  ...
+# Subtest: test exports require the explicit test tag and private test binding
+ok 12 - test exports require the explicit test tag and private test binding
+  ---
+  duration_ms: 2.5513
+  type: 'test'
+  ...
+# Subtest: session V2 missing primitives is an explicit pre-prepare blocker
+ok 13 - session V2 missing primitives is an explicit pre-prepare blocker
+  ---
+  duration_ms: 5.1649
+  type: 'test'
+  ...
+# Subtest: refuses a foreign/mixed host descriptor plan
+ok 14 - refuses a foreign/mixed host descriptor plan
+  ---
+  duration_ms: 1.8817
+  type: 'test'
+  ...
+# Subtest: refuses a foreign/mixed host descriptor policy
+ok 15 - refuses a foreign/mixed host descriptor policy
+  ---
+  duration_ms: 1.5856
+  type: 'test'
+  ...
+# Subtest: refuses a foreign/mixed host descriptor journal
+ok 16 - refuses a foreign/mixed host descriptor journal
+  ---
+  duration_ms: 1.739
+  type: 'test'
+  ...
+# Subtest: refuses a foreign/mixed host descriptor clock
+ok 17 - refuses a foreign/mixed host descriptor clock
+  ---
+  duration_ms: 4.0332
+  type: 'test'
+  ...
+# Subtest: refuses a foreign/mixed host descriptor broker
+ok 18 - refuses a foreign/mixed host descriptor broker
+  ---
+  duration_ms: 2.6972
+  type: 'test'
+  ...
+# Subtest: refuses a foreign/mixed host descriptor parentOwnedBrokerCount
+ok 19 - refuses a foreign/mixed host descriptor parentOwnedBrokerCount
+  ---
+  duration_ms: 2.4879
+  type: 'test'
+  ...
+# Subtest: refuses a foreign/mixed host descriptor resourceWorkerBrokerCount
+ok 20 - refuses a foreign/mixed host descriptor resourceWorkerBrokerCount
+  ---
+  duration_ms: 1.6664
+  type: 'test'
+  ...
+# Subtest: refuses a foreign/mixed host descriptor coordinatorOwnership
+ok 21 - refuses a foreign/mixed host descriptor coordinatorOwnership
+  ---
+  duration_ms: 4.1554
+  type: 'test'
+  ...
+# Subtest: preparation uses same host, binds held identity/baseline before one resume, registers postgres
+ok 22 - preparation uses same host, binds held identity/baseline before one resume, registers postgres
+  ---
+  duration_ms: 5.7006
+  type: 'test'
+  ...
+# Subtest: preparation rejects occupied port
+ok 23 - preparation rejects occupied port
+  ---
+  duration_ms: 4.508
+  type: 'test'
+  ...
+# Subtest: preparation rejects foreign marker
+ok 24 - preparation rejects foreign marker
+  ---
+  duration_ms: 2.5256
+  type: 'test'
+  ...
+# Subtest: preparation rejects missing containment
+ok 25 - preparation rejects missing containment
+  ---
+  duration_ms: 1.9605
+  type: 'test'
+  ...
+# Subtest: preparation rejects foreign held identity
+ok 26 - preparation rejects foreign held identity
+  ---
+  duration_ms: 3.5027
+  type: 'test'
+  ...
+# Subtest: preparation rejects second resume
+ok 27 - preparation rejects second resume
+  ---
+  duration_ms: 3.5351
+  type: 'test'
+  ...
+# Subtest: preparation rejects failed root
+ok 28 - preparation rejects failed root
+  ---
+  duration_ms: 3.3223
+  type: 'test'
+  ...
+# Subtest: preparation rejects unverified postgres child
+ok 29 - preparation rejects unverified postgres child
+  ---
+  duration_ms: 5.5474
+  type: 'test'
+  ...
+# Subtest: caller mutation cannot change Worker configuration; launch preserves clock tuple
+ok 30 - caller mutation cannot change Worker configuration; launch preserves clock tuple
+  ---
+  duration_ms: 4.4619
+  type: 'test'
+  ...
+# Subtest: legacy coordinator cannot silently coerce typed host into V5 broker proof
+ok 31 - legacy coordinator cannot silently coerce typed host into V5 broker proof
+  ---
+  duration_ms: 4.8805
+  type: 'test'
+  ...
+# Subtest: power helper requires Online bytes and verified held job from same host
+ok 32 - power helper requires Online bytes and verified held job from same host
+  ---
+  duration_ms: 9.3196
+  type: 'test'
+  ...
+# Subtest: power refuses offline output
+ok 33 - power refuses offline output
+  ---
+  duration_ms: 4.6183
+  type: 'test'
+  ...
+# Subtest: power refuses stderr
+ok 34 - power refuses stderr
+  ---
+  duration_ms: 4.9444
+  type: 'test'
+  ...
+# Subtest: power refuses oversized output
+ok 35 - power refuses oversized output
+  ---
+  duration_ms: 4.7168
+  type: 'test'
+  ...
+# Subtest: power refuses unverified job
+ok 36 - power refuses unverified job
+  ---
+  duration_ms: 5.693
+  type: 'test'
+  ...
+# Subtest: cleanup uses one cutoff, starts both Worker closes, stops postgres, preserves typed proof
+ok 37 - cleanup uses one cutoff, starts both Worker closes, stops postgres, preserves typed proof
+  ---
+  duration_ms: 3.4664
+  type: 'test'
+  ...
+# Subtest: cleanup cannot accept worker close error
+ok 38 - cleanup cannot accept worker close error
+  ---
+  duration_ms: 5.944
+  type: 'test'
+  ...
+# Subtest: cleanup cannot accept worker false close
+ok 39 - cleanup cannot accept worker false close
+  ---
+  duration_ms: 3.8123
+  type: 'test'
+  ...
+# Subtest: cleanup cannot accept remaining listener
+ok 40 - cleanup cannot accept remaining listener
+  ---
+  duration_ms: 5.3355
+  type: 'test'
+  ...
+# Subtest: cleanup cannot accept unsealed evidence
+ok 41 - cleanup cannot accept unsealed evidence
+  ---
+  duration_ms: 3.4408
+  type: 'test'
+  ...
+# Subtest: cleanup cannot accept foreign host evidence
+ok 42 - cleanup cannot accept foreign host evidence
+  ---
+  duration_ms: 4.559
+  type: 'test'
+  ...
+# Subtest: legacy cleanup evidence is refused, never rebranded
+ok 43 - legacy cleanup evidence is refused, never rebranded
+  ---
+  duration_ms: 5.8626
+  type: 'test'
+  ...
+# Subtest: cleanup during pending arm fences all later process creation
+ok 44 - cleanup during pending arm fences all later process creation
+  ---
+  duration_ms: 5.4912
+  type: 'test'
+  ...
+# Subtest: timeout retains pending creation and cleanup does not invent settled ownership
+ok 45 - timeout retains pending creation and cleanup does not invent settled ownership
+  ---
+  duration_ms: 2.2453
+  type: 'test'
+  ...
+# Subtest: late worker is closed at the original cutoff after cleanup has started
+ok 46 - late worker is closed at the original cutoff after cleanup has started
+  ---
+  duration_ms: 2.8871
+  type: 'test'
+  ...
+# Subtest: invalid power evidence fences subsequent launch work and cleanup remains uncertain
+ok 47 - invalid power evidence fences subsequent launch work and cleanup remains uncertain
+  ---
+  duration_ms: 3.6421
+  type: 'test'
+  ...
+# Subtest: cleanup lock acknowledgment is issued exactly once for a repeated original cutoff
+ok 48 - cleanup lock acknowledgment is issued exactly once for a repeated original cutoff
+  ---
+  duration_ms: 4.5376
+  type: 'test'
+  ...
+# Subtest: reused worker thread cannot become ready and both owned threads are closed
+ok 49 - reused worker thread cannot become ready and both owned threads are closed
+  ---
+  duration_ms: 3.0163
+  type: 'test'
+  ...
+1..49
+# tests 49
+# suites 0
+# pass 49
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 328.6892

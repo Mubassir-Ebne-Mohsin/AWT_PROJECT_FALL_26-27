@@ -1,0 +1,67 @@
+FAULT_APPLIED:compilerGate
+✔ snapshot allowlist excludes secrets, owner caches, traversal and arbitrary files (1.8364ms)
+✔ sanitized environment has no credential or inherited Node preload passthrough (0.1743ms)
+✔ real backend uses only isolated database/cache and disables all model-facing features (0.1775ms)
+✔ receipt must authorize exact packet, run, one attempt and no live calls (1.1446ms)
+✔ Redis removal identity rejects wrong owner, image, name and malformed IDs (0.545ms)
+✔ Redis plan is bounded, digest pinned, loopback-only and never pulls (0.1662ms)
+✔ snapshot config preserves original settings and adds only explicit bundler root (216.8153ms)
+✔ streaming hash detects changed files and walk rejects undeclared links (17.545ms)
+✔ command success waits for actual exit with direct file handles and closes evidence (5.9333ms)
+✔ command deadline fails even when kill races a zero exit (106.9621ms)
+✔ nonzero and failed spawn cannot become command success (9.1247ms)
+✔ resource observer preserves 2048MiB boundary and reports a low sample (5.0514ms)
+✔ browser rehearsal uses actual routes/auth and forbids inference rather than fake replies (0.9776ms)
+✔ PowerShell review mode returns before native, Docker, preflight or consumption (2.6754ms)
+✔ browser policy permits reads/manual review but refuses model dispatch and external services (0.3363ms)
+✔ integrity verification checks every file with at most eight in-flight hashes (28.9145ms)
+✔ build preflight never invokes Docker even when Docker is unavailable (0.3181ms)
+✔ rehearsal alone checks the exact Redis image and absence (0.2414ms)
+✔ low memory and CPU errors report the actual observation before any Docker query (0.2059ms)
+✔ Docker and image failures are explicit and never trigger a pull (0.1148ms)
+✔ phase receipts cannot cross-authorize and rehearsal requires the exact sealed build (0.581ms)
+✔ cleanup authority retains receipt/consumed-ledger checks without depending on intact build output (0.3138ms)
+✔ phase memory validation rejects low/mislabelled or discontinuous observations (0.2849ms)
+✔ one-attempt ledger writes never overwrite prior evidence (2.483ms)
+✔ each phase verifies its own native process proof and failed builds cannot qualify (3.601ms)
+✔ failed, resource-invalid or incomplete build results cannot qualify the rehearsal (0.3286ms)
+✔ PowerShell uses only the verified lean control file, never ConvertFrom-Json on the pin manifest (1.555ms)
+✔ lean control projection contains no pin or source arrays and stays small (0.5648ms)
+✔ short-lived preparation ends before compilation and final verification follows compiler exit (0.7903ms)
+✔ preserved W2 implementation reproduces large manifest retention under the same guard (0.468ms)
+✔ compiler sampler writes bounded process memory and closes on normal exit without a service (0.6367ms)
+✖ compiler sampler preserves the exact memory floor and reports low memory (0.5653ms)
+✔ compiler rows reject wrong PID, broken sequence and invalid allocation evidence (0.8282ms)
+✔ long-lived build controller has no pin-array parsing and retains original compiler/typecheck flags (0.7957ms)
+✔ installed Node accepts reviewed preload paths containing Windows spaces (64.4004ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 34
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 570.9989
+
+✖ failing tests:
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-workspace-w3\policy.test.cjs:44:1
+✖ compiler sampler preserves the exact memory floor and reports low memory (0.5653ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok([...f.contents.keys()].some(n=>n.endsWith('resource-stop.json')))
+  
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w3\policy.test.cjs:44:125)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

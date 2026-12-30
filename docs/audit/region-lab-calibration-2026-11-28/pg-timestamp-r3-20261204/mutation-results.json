@@ -1,0 +1,65 @@
+{
+  "total": 8,
+  "caught": 8,
+  "inMemoryOnly": true,
+  "sourceBytesUnchanged": true,
+  "nativeExecuted": false,
+  "results": [
+    {
+      "id": "event-second-clock",
+      "file": "pg-stability-pool-v2.mjs",
+      "pattern": "STAMP-1",
+      "exitCode": 1,
+      "caught": true
+    },
+    {
+      "id": "event-ignores-capture",
+      "file": "pg-stability-pool-v2.mjs",
+      "pattern": "STAMP-2",
+      "exitCode": 1,
+      "caught": true
+    },
+    {
+      "id": "query-second-clock",
+      "file": "pg-stability-pool-v2.mjs",
+      "pattern": "STAMP-2",
+      "exitCode": 1,
+      "caught": true
+    },
+    {
+      "id": "endpoint-old-worker",
+      "file": "pg-stability-collector-v2.mjs",
+      "pattern": "STAMP-4",
+      "exitCode": 1,
+      "caught": true
+    },
+    {
+      "id": "cancel-as-drift",
+      "file": "pg-stability-r3-binding.mjs",
+      "pattern": "STAMP-5",
+      "exitCode": 1,
+      "caught": true
+    },
+    {
+      "id": "missing-execution-fence",
+      "file": "pg-stability-r3-binding.mjs",
+      "pattern": "STAMP-5",
+      "exitCode": 1,
+      "caught": true
+    },
+    {
+      "id": "ignore-real-byte-drift",
+      "file": "pg-stability-r3-binding.mjs",
+      "pattern": "STAMP-5",
+      "exitCode": 1,
+      "caught": true
+    },
+    {
+      "id": "weaken-lineage-validator",
+      "file": "pg-stability-core.mjs",
+      "pattern": "STAMP-3",
+      "exitCode": 1,
+      "caught": true
+    }
+  ]
+}

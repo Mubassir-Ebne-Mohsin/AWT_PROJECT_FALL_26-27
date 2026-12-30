@@ -1,0 +1,22 @@
+/** Bounded absolute arrival scheduler. No native timer changes, processes or I/O. */
+const check=(v,c)=>{if(!v)throw Error(`PGCPU1_SCHEDULER_${c}`);};
+export class PgCpu1ArrivalScheduler {
+ #plan;#now;#set;#clear;#offer;#fault;#origin;#last=-Infinity;#next=0;#timer=null;#early=0;#state='NEW';#rows=[];#issues=[];#batch;
+ constructor({plan,originMs,now,setTimer,clearTimer,onOffer,onFailure,batchSize=256}){
+  check(Array.isArray(plan)&&plan.length>0&&plan.length<=50000&&new Set(plan.map(x=>x.id)).size===plan.length&&plan.every((x,i)=>typeof x.id==='string'&&/^[a-z0-9-]{1,96}$/.test(x.id)&&Number.isFinite(x.scheduledMs)&&x.scheduledMs>=0&&x.scheduledMs<70000&&(!i||x.scheduledMs>=plan[i-1].scheduledMs)),'PLAN');
+  check(Number.isFinite(originMs)&&originMs>=0&&Number.isInteger(batchSize)&&batchSize>=1&&batchSize<=256&&[now,setTimer,clearTimer,onOffer,onFailure].every(x=>typeof x==='function'),'CONFIG');
+  this.#plan=plan.map(x=>Object.freeze({...x}));this.#origin=originMs;this.#now=now;this.#set=setTimer;this.#clear=clearTimer;this.#offer=onOffer;this.#fault=onFailure;this.#batch=batchSize;
+ }
+ #time(){const t=this.#now();check(Number.isFinite(t)&&t>=this.#last&&t>=0&&t<=1e9,'CLOCK');this.#last=t;return t;}
+ #fail(code){this.#issues.push(code);this.stop();this.#state='FAILED';try{this.#fault(code);}catch{this.#issues.push('FAILURE_CALLBACK');}}
+ #arm(){if(this.#state!=='RUNNING')return;if(this.#next===this.#plan.length){this.#state='DRAINED';return;}check(this.#timer===null,'DUPLICATE_TIMER');const delay=Math.max(0,this.#origin+this.#plan[this.#next].scheduledMs-this.#time());this.#timer=this.#set(()=>{this.#timer=null;this.#tick();},delay);}
+ #tick(){if(this.#state!=='RUNNING')return;try{let count=0;while(this.#state==='RUNNING'&&this.#next<this.#plan.length&&count<this.#batch){const index=this.#next,r=this.#plan[index],target=this.#origin+r.scheduledMs,observed=this.#time();if(observed<target){check(++this.#early<=32,'EARLY_TIMER');break;}this.#early=0;const lateness=observed-target;check(observed<this.#origin+70000,'WINDOW');check(lateness<=50,'LATENESS_MAX');this.#rows.push({id:r.id,index,scheduledMs:r.scheduledMs,observedParentMs:observed,latenessMs:lateness});this.#next++;count++;this.#offer(index,Object.freeze({...r}));}this.#arm();}catch(e){this.#fail(e.message);}}
+ start(){check(this.#state==='NEW','START_ONCE');this.#state='RUNNING';try{this.#arm();}catch(e){this.#fail(e.message);}return this;}
+ stop(){if(this.#timer!==null){const timer=this.#timer;this.#timer=null;try{this.#clear(timer);}catch{this.#issues.push('CLEAR_TIMER');}}if(this.#state==='RUNNING'||this.#state==='NEW')this.#state='STOPPED';}
+ snapshot(){const values=this.#rows.map(r=>r.latenessMs).sort((a,b)=>a-b),p99=values.length?values[Math.ceil(.99*values.length)-1]:null;return {format:'pgcpu1-arrival-scheduler-v1',state:this.#state,originMs:this.#origin,offered:this.#next,planned:this.#plan.length,pendingArrivalTimers:this.#timer===null?0:1,batchSize:this.#batch,rows:structuredClone(this.#rows),issues:[...this.#issues],p99LatenessMs:p99,maximumLatenessMs:values.at(-1)??null,complete:this.#state==='DRAINED'&&this.#next===this.#plan.length&&this.#issues.length===0,latenessGate:values.length===this.#plan.length&&this.#issues.length===0&&p99<=5&&values.at(-1)<=50,physicalQualified:false};}
+}
+/** Replay against the exact registered plan; never trusts saved summary fields. */
+export function verifyPgCpu1ArrivalSchedule(plan,proof,originMs){
+ check(Array.isArray(plan)&&plan.length>0&&plan.length<=50000&&proof?.format==='pgcpu1-arrival-scheduler-v1'&&proof.state==='DRAINED'&&proof.originMs===originMs&&proof.pendingArrivalTimers===0&&Number.isInteger(proof.batchSize)&&proof.batchSize>=1&&proof.batchSize<=256&&Array.isArray(proof.issues)&&proof.issues.length===0&&Array.isArray(proof.rows)&&proof.rows.length===plan.length,'PROOF');
+ let previous=-Infinity;const values=proof.rows.map((x,i)=>{const p=plan[i];check(x.id===p.id&&x.index===i&&x.scheduledMs===p.scheduledMs&&Number.isFinite(x.observedParentMs)&&x.observedParentMs>=previous&&x.observedParentMs>=originMs+p.scheduledMs&&x.observedParentMs<originMs+70000,'ROW');previous=x.observedParentMs;const late=x.observedParentMs-(originMs+p.scheduledMs);check(x.latenessMs===late&&late<=50,'ROW_LATENESS');return late;}).sort((a,b)=>a-b);const p99=values[Math.ceil(.99*values.length)-1];check(p99<=5,'LATENESS_P99');return {sourceEvidenceConsistent:true,offered:values.length,p99LatenessMs:p99,maximumLatenessMs:values.at(-1),physicalQualified:false};
+}

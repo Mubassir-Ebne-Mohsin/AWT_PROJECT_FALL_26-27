@@ -1,0 +1,41 @@
+import { frozenSnapshot } from "./region-policy";
+import { buildAllFiveV2Scenario } from "../../../test/region-lab-m6.fixture";
+import { RegionJobs } from "./region-jobs.service";
+import { RegionExecutionError } from "./worker/region-executor";
+describe("OFF-03 workflow preparation invariants", () => {
+  it("all-five fixture passes the real V2 admission policy before live E2E", () => {
+    const snapshot = frozenSnapshot(buildAllFiveV2Scenario() as any);
+    expect(snapshot).toBeDefined();
+    expect((snapshot.scenario as any).schemaVersion).toBe(2);
+    expect(snapshot.inputHash).toMatch(/^[a-f0-9]{64}$/);
+    expect(frozenSnapshot(buildAllFiveV2Scenario() as any).inputHash).toBe(
+      snapshot.inputHash,
+    );
+  });
+  it("quarantined execution never publishes or frees the durable slot for another claim", async () => {
+    let quarantined = false;
+    const store: any = {
+        claim: jest.fn(async () => ({
+          id: "id",
+          lease_token: "t",
+          snapshot: {},
+        })),
+        finish: jest.fn(),
+        canContinue: jest.fn(async () => true),
+      },
+      executor: any = {
+        isQuarantined: () => quarantined,
+        run: async () => {
+          quarantined = true;
+          throw new RegionExecutionError("WORKER_INTERRUPTED");
+        },
+      };
+    const jobs = new RegionJobs(store, executor);
+    await jobs.tick();
+    await new Promise((r) => setImmediate(r));
+    await jobs.tick();
+    expect(store.finish).not.toHaveBeenCalled();
+    expect(store.claim).toHaveBeenCalledTimes(1);
+    await jobs.onModuleDestroy();
+  });
+});

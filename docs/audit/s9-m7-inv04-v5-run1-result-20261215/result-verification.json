@@ -1,0 +1,75 @@
+{
+    "scope":  "INV04_V5_RUN1_RESULT_VERIFICATION",
+    "auditedUtc":  "2026-12-15T08:49:24.1144067Z",
+    "status":  "FAILED_MID_BUILD_HOST_RAM_GATE",
+    "attemptConsumed":  true,
+    "buildsPassed":  false,
+    "imagesProduced":  false,
+    "inv05StillBlocked":  true,
+    "stage8Complete":  true,
+    "stage9Complete":  false,
+    "productionCalibrated":  false,
+    "phasesCompleted":  [
+                            "init"
+                        ],
+    "phaseInterrupted":  "api",
+    "preflightAvailableMiB":  2956,
+    "minimumObservedAvailableMiB":  1934,
+    "ramDropMiB":  911,
+    "rootCause":  "V5 relative -Packet, 5-phase bounded OwnedTree launch, init snapshot (1,231 files), and api tag-absence check all succeeded cleanly. 5.3 seconds into docker build of api (RUN pnpm install --frozen-lockfile, 842 packages), WSL 2 vmmemWSL expanded by ~911 MiB on this 8 GiB laptop, dropping Windows FreePhysicalMemory from 2,845 MiB to 1,934 MiB (114 MiB below the continuous 2,048 MiB gate). OwnedTree terminated api cleanly with zero survivors.",
+    "verifyBuildExitCode":  1,
+    "verifyBuildFailedClosed":  true,
+    "verifyBuildMessage":  "FAIL_CLOSED:ENOENT: no such file or directory, open \u0027C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\s9-m7-inv04-v5-20261215\\s9-m7-build-20261215-run1\\build-result.json\u0027",
+    "hostResult":  {
+                       "failure":  "Release host resource gate failed; no retry",
+                       "resourceSamples":  [
+                                               {
+                                                   "ac":  "Online",
+                                                   "availableMiB":  2956,
+                                                   "observedAt":  "2026-12-15T08:47:48.0379009Z",
+                                                   "logicalCpus":  12
+                                               },
+                                               {
+                                                   "availableMiB":  2899,
+                                                   "observedAt":  "2026-12-15T08:47:48.4683232Z",
+                                                   "ac":  "Online"
+                                               },
+                                               {
+                                                   "availableMiB":  2845,
+                                                   "observedAt":  "2026-12-15T08:47:53.7038188Z",
+                                                   "ac":  "Online"
+                                               },
+                                               {
+                                                   "availableMiB":  1934,
+                                                   "observedAt":  "2026-12-15T08:47:59.0657237Z",
+                                                   "ac":  "Online"
+                                               }
+                                           ],
+                       "cleanupErrors":  [
+
+                                         ],
+                       "stage9Complete":  false,
+                       "hostDescendantsVerifiedEmpty":  true,
+                       "records":  [
+                                       {
+                                           "id":  14308,
+                                           "exitCode":  0,
+                                           "outcome":  "completed",
+                                           "rootExited":  true,
+                                           "activeProcesses":  0,
+                                           "verified":  true,
+                                           "prefix":  "inv04-init"
+                                       },
+                                       {
+                                           "id":  2656,
+                                           "exitCode":  125,
+                                           "outcome":  "terminated-or-failure-cleanup",
+                                           "rootExited":  true,
+                                           "activeProcesses":  0,
+                                           "verified":  true,
+                                           "prefix":  "inv04-api"
+                                       }
+                                   ]
+                   },
+    "inventorySha256":  "80a0bab8e0031e8818f8cf6e5197d215a52e18314a54bd0dbd48f837c1fc1179"
+}

@@ -1,12 +1,13 @@
 "use client";
 
+import { confirmDraftNavigation } from "@/lib/draft-navigation";
 import dynamic from "next/dynamic";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ReactNode, Suspense, useEffect, useMemo, useRef } from "react";
+import { ReactNode, Suspense, useCallback, useEffect, useMemo, useRef } from "react";
 import { useAuth } from "@/components/auth/auth-provider";
 import { AiPanel } from "@/components/shell/ai-panel";
 import { CommandPalette } from "@/components/shell/command-palette";
-import { FeedbackModal } from "@/components/shell/feedback-modal";
+import { ReportDialog } from "@/components/support/report-dialog";
 import { HelpDrawer } from "@/components/shell/help-drawer";
 import { ShortcutsSheet } from "@/components/shell/shortcuts-sheet";
 import { TopBar } from "@/components/shell/top-bar";
@@ -57,13 +58,78 @@ function AuthGate({ children }: { children: ReactNode }) {
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { ui, setUI } = useUi();
+  const { ui, setUI, closeSystem } = useUi();
   const { status } = useAuth();
   const resolved = useMemo(() => resolveRoute(pathname), [pathname]);
+  const mainRef = useRef<HTMLElement | null>(null);
   const stateRef = useRef({ ui, status, pathname });
   useEffect(() => {
     stateRef.current = { ui, status, pathname };
   });
+
+  const focusMainIfSafe = useCallback((onlyWhenDroppedToBody: boolean) => {
+    const main = mainRef.current;
+    if (!main) return;
+    const u = stateRef.current.ui;
+    if (u.palette || u.shortcuts || u.feedback || u.system === "session") return;
+    const active = document.activeElement;
+    if (onlyWhenDroppedToBody) {
+      if (active && active !== document.body && active !== document.documentElement) return;
+    } else {
+      if (active && active !== document.body && active !== document.documentElement && main.contains(active)) return;
+      if (typeof window !== "undefined" && window.location.hash.length > 1) {
+        try {
+          const hashTarget = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+          if (hashTarget && active === hashTarget) return;
+        } catch {
+          // Ignore malformed hash fragments.
+        }
+      }
+    }
+    main.focus({ preventScroll: true });
+  }, []);
+
+  // An error screen belongs to the page that raised it. Once the person navigates anywhere else (a menu link, Log in, Back), it must not
+  // stay on top of the new page: it used to cover the login form with a "belongs to another account" message. "Waking up" and the
+  // session dialog are left alone, because they have their own way out.
+  const lastPath = useRef(pathname);
+  useEffect(() => {
+    if (lastPath.current === pathname) return;
+    lastPath.current = pathname;
+    const open = stateRef.current.ui.system;
+    if (open === "403" || open === "404" || open === "500" || open === "ratelimited") closeSystem();
+    focusMainIfSafe(false);
+    if (typeof requestAnimationFrame !== "function") return;
+    const raf = requestAnimationFrame(() => focusMainIfSafe(true));
+    return () => cancelAnimationFrame(raf);
+  }, [pathname, closeSystem, focusMainIfSafe]);
+
+  // Restore focus to #main if browser Back/Forward drops focus onto <body>.
+  useEffect(() => {
+    let pendingRaf: number | null = null;
+    let pendingTimer: ReturnType<typeof setTimeout> | null = null;
+    const onPopState = () => {
+      if (typeof requestAnimationFrame === "function") {
+        if (pendingRaf !== null) cancelAnimationFrame(pendingRaf);
+        pendingRaf = requestAnimationFrame(() => {
+          pendingRaf = null;
+          focusMainIfSafe(true);
+        });
+      } else {
+        if (pendingTimer !== null) clearTimeout(pendingTimer);
+        pendingTimer = setTimeout(() => {
+          pendingTimer = null;
+          focusMainIfSafe(true);
+        }, 0);
+      }
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => {
+      window.removeEventListener("popstate", onPopState);
+      if (pendingRaf !== null) cancelAnimationFrame(pendingRaf);
+      if (pendingTimer !== null) clearTimeout(pendingTimer);
+    };
+  }, [focusMainIfSafe]);
 
   // Close transient UI whenever the route changes.
   useEffect(() => {
@@ -105,8 +171,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       }
       if (gAt && Date.now() - gAt < 1200) {
         gAt = 0;
-        if (k === "d") router.push("/dashboard");
-        else if (k === "n") router.push("/new");
+        if (k === "d" && confirmDraftNavigation("/dashboard")) router.push("/dashboard");
+        else if (k === "n" && confirmDraftNavigation("/new")) router.push("/new");
         return;
       }
       if (k === "g") gAt = Date.now();
@@ -125,17 +191,18 @@ export function AppShell({ children }: { children: ReactNode }) {
     };
   }, [router, setUI]);
 
-  const showSystem = ui.system && ui.system !== "session";
+  // The public introduction remains usable when a stale session cannot reach the API.
+  const showSystem = ui.system && ui.system !== "session" && (pathname !== "/" || ui.systemFromDev);
 
   return (
-    <div className="shell">
+    <div className={pathname === "/" ? "shell sf-landing-shell" : pathname.startsWith("/region-lab") ? "shell rl-app-shell" : "shell"}>
       {/* React 19 hoists this into <head>; it survives client navigations, unlike a document.title write. */}
       <title>{`${showSystem && ui.system === "404" ? "Page not found" : resolved.title} · StressForge`}</title>
-      <TopBar pathname={pathname} />
-      <main className="main" id="main" tabIndex={-1}>
+      {pathname !== "/" && !pathname.startsWith("/region-lab") && <TopBar pathname={pathname} />}
+      <main ref={mainRef} className={pathname === "/" ? "main sf-landing-main" : "main"} id="main" tabIndex={-1}>
         {showSystem ? (
           <SystemScreen key={`sys-${ui.system}`} kind={ui.system!} fromDev={ui.systemFromDev} />
-        ) : (
+        ) : pathname === "/" ? children : (
           <Suspense fallback={null}>
             <AuthGate>{children}</AuthGate>
           </Suspense>
@@ -145,8 +212,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       {ui.help && !ui.ai && <HelpDrawer resolved={resolved} />}
       {ui.palette && <CommandPalette />}
       {ui.shortcuts && <ShortcutsSheet />}
-      {ui.feedback && <FeedbackModal path={pathname} />}
-      {ui.system === "session" && <SessionModal />}
+      {ui.feedback && <ReportDialog path={pathname} />}
+      {ui.system === "session" && pathname !== "/" && <SessionModal />}
       <DevSwitcher />
     </div>
   );

@@ -1,0 +1,72 @@
+{
+  "format": "pgcpu1-native-completion-contract-v2-proposal",
+  "dateLocal": "2026-12-05",
+  "status": "REQUIRES_EXACT_OWNER_METHOD_APPROVAL",
+  "executable": false,
+  "attemptsAuthorized": 0,
+  "nativeExecutionAuthorized": false,
+  "compilationAuthorized": false,
+  "fittingAuthorized": false,
+  "basePins": [
+    {
+      "path": "calibration/region-lab/protocol.v4.proposed.json",
+      "bytes": 29020,
+      "sha256": "7b2a97f7cac4e3ec62cd6eb24cee2a4037825e99d0b4218c7235d333659f3694"
+    },
+    {
+      "path": "calibration/region-lab/pgcpu1-live-producer-contract.v1.proposed.json",
+      "bytes": 2643,
+      "sha256": "ebe56d873f612053a898b1c4260f0c32d785094bdf66fcba1e5e90ffa421592a"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-native-lifetime-journal-v1.mjs",
+      "bytes": 5383,
+      "sha256": "72acbc89ea697ac9b39da1a76648fcf350c074a6221c6d3bd41e0ec9df62e578"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-lifecycle-capture-v1.mjs",
+      "bytes": 9723,
+      "sha256": "a266513bbeef0adde93ee016efb64a3d75472c434d22dc3993173a294ee96640"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-runtime-capture-v1.mjs",
+      "bytes": 10857,
+      "sha256": "837d2c3e6a5fa7a4e29d7440ff4db6f919a392603c249104d6e6a36ea68f140c"
+    }
+  ],
+  "decision": "Use ETW acquisition armed before owned child creation and before parent phase entry; final sealed-trace reconciliation instead of claiming a live complete watermark from FlushTrace.",
+  "explicitMethodChange": {
+    "beforeExposureWas": "All native channels complete at the live checkpoint.",
+    "beforeExposureProposed": "Native acquisition/baseline/identity readiness must be verified before exposure; native history completeness remains explicitly pending until final seal.",
+    "finalAcceptance": "Every original checkpoint must receive a complete identity-bound native slice from one immutable fully consumed trace before the original cleanup cutoff. Pending is never success; missing/late/lost/unknown evidence invalidates the entire cell."
+  },
+  "unchanged": [
+    "All workload, RPS, SQL, sampling, accuracy, RAM, CPU, AC and lateness thresholds",
+    "Original immutable five-second cleanup cutoff including stop, drain, decoding, validation and observer closure; no new budget",
+    "Early timely JavaScript/package checkpoints and pinned bytes",
+    "Helper and ordinary control image birth/module/exit lifetime coverage, no exclusions",
+    "No old evidence reuse, refitting, gate relaxation, silent fallback, automatic retry or receipt reuse"
+  ],
+  "implementationScope": [
+    "Additive ETW controller/consumer/TDH decoder, no polling or debugger fallback",
+    "New versioned journal permits bounded final-drain events until seal; preserves all raw and failed records",
+    "New versioned lifecycle/runtime capture preserves checkpoint boundaries separately from acquisition/validation times and resolves pending native evidence only at final validation",
+    "Process creation identity plus explicit process-wide DLL and per-Node-thread module bindings; never copy OS thread ID into Node worker ID",
+    "Early pinned Node parent/worker preloader and private bounded observation transport",
+    "Actual-source mutation checks, compiler-only verification of new sources, independent source review and fresh static/exposure inventory"
+  ],
+  "acquisitionRequirements": {
+    "ownership": "Private permit and exact package pins before any session; unique task-owned session, no attach-to-existing session, no global privilege changes; failure cannot stop user sessions or services.",
+    "scope": "Determine minimum ETW provider/filter scope from the installed manifest, pin provider GUID/event/version schema. Unsupported schemas invalidate. Filter and retain only explicitly owned lifetimes; any unavoidable collection of unrelated process metadata requires disclosure and separate owner approval before execution.",
+    "identity": "Bind PID plus creation identity, role, image nonce, run, cell, generation and scope. Explicitly join process-wide native records to shared-PID Node roles without pretending an OS TID equals a Node worker ID.",
+    "completion": "Stop only the owned acquisition, consume all buffers to EOF, require successful native consumer completion plus final session/buffer/event-loss counters and bounded raw bytes. A flush acknowledgement, quiet interval, PID lookup or asserted boolean is never completion evidence.",
+    "clock": "Retain native QPC/event timestamps and explicit anchored conversion with uncertainty; delivery time cannot substitute for event occurrence. Any ordering ambiguity or boundary uncertainty stays inconclusive.",
+    "bounds": "Existing cell event/byte/image/path caps and original absolute cleanup deadline apply to producer and replay. Overflow/loss/decode error stays sticky. No uncancellable pending capture may skip owned teardown."
+  },
+  "noActivation": "Approval of these bytes would authorize engineering integration only. No trace session, application launch, PostgreSQL workload, physical preflight, qualification screen, fitting, receipt activation or measurement is authorized. An independently reviewed exact executable package and separate owner authorization remain mandatory.",
+  "alternatives": {
+    "keepLiveGate": "If the owner retains the existing live completeness gate, do not implement this deferred path. First establish a documented and defensible live native watermark; no backend currently satisfies it.",
+    "debugger": "Not selected: DebugActiveProcess starts after birth, pauses threads and cannot silently certify full pre-creation helper/control lifetimes."
+  },
+  "stage8Complete": false
+}

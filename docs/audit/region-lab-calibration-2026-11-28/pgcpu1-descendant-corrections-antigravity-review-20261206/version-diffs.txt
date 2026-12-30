@@ -1,0 +1,634 @@
+
+==================== DIFF: calibration/region-lab/native/pgcpu1-acquisition-kernel-v7.cs -> calibration/region-lab/native/pgcpu1-acquisition-kernel-v8.cs ====================
+diff --git a/calibration/region-lab/native/pgcpu1-acquisition-kernel-v7.cs b/calibration/region-lab/native/pgcpu1-acquisition-kernel-v8.cs
+index 93b7254..8a79ea2 100644
+--- a/calibration/region-lab/native/pgcpu1-acquisition-kernel-v7.cs
++++ b/calibration/region-lab/native/pgcpu1-acquisition-kernel-v8.cs
+@@ -15,5 +15,5 @@ using System.Text;
+ using Microsoft.Win32.SafeHandles;
+ 
+-namespace StressForge.PgCpu1.AcquisitionV7 {
++namespace StressForge.PgCpu1.AcquisitionV8 {
+  internal static class LaunchNative {
+   internal const uint Suspended = 0x4, UnicodeEnvironment = 0x400, ExtendedStartup = 0x80000, NoWindow = 0x08000000;
+@@ -99,5 +99,5 @@ namespace StressForge.PgCpu1.AcquisitionV7 {
+  }
+ 
+- internal sealed class HeldLaunch : IDisposable {
++ internal sealed class HeldLaunch {
+   private readonly object gate = new object();
+   private readonly List<string> cleanupFaults = new List<string>();
+@@ -111,5 +111,5 @@ namespace StressForge.PgCpu1.AcquisitionV7 {
+    }
+   }
+-  private HeldDescendantCaptureV1 descendants;
++  private HeldDescendantCaptureV2 descendants;
+   private object[] sealedDescendants;
+   private long descendantCutoff;
+@@ -171,5 +171,5 @@ namespace StressForge.PgCpu1.AcquisitionV7 {
+      owned.jobEvidence = new JobEvidenceEmitterV4(owned.job, container, 1024U);
+      owned.jobEvidence.SetOnce();
+-     if (spec.Id == "initdb" || spec.Id == "pgctl-start") owned.descendants = new HeldDescendantCaptureV1(owned.job, container, cutoffQpc);
++     if (spec.Id == "initdb" || spec.Id == "pgctl-start") owned.descendants = new HeldDescendantCaptureV2(owned.job, container, cutoffQpc);
+ 
+      int attrCount = spec.CaptureOutput ? 2 : 1;
+@@ -231,5 +231,5 @@ namespace StressForge.PgCpu1.AcquisitionV7 {
+      if (stdoutWrite != IntPtr.Zero) LaunchNative.CloseHandle(stdoutWrite);
+      if (stderrWrite != IntPtr.Zero) LaunchNative.CloseHandle(stderrWrite);
+-     owned.failed = true; owned.Dispose(); throw;
++     owned.failed = true; owned.DisposeUntil(cutoffQpc); throw;
+     } finally {
+      if (attributesInitialized) LaunchNative.DeleteProcThreadAttributeList(attrs);
+@@ -254,5 +254,5 @@ namespace StressForge.PgCpu1.AcquisitionV7 {
+      Deadline(originalDeadlineQpc);
+      return resumeQpc;
+-    } catch { failed = true; Dispose(); throw; }
++    } catch { failed = true; DisposeUntil(originalDeadlineQpc); throw; }
+    }
+   }
+@@ -408,4 +408,5 @@ namespace StressForge.PgCpu1.AcquisitionV7 {
+     Need(!closed && job != IntPtr.Zero && Now() < originalCutoffQpc, "DESCENDANT_SEAL_HANDLE");
+     var a = Accounting(); Need(a.ActiveProcesses == 0, "DESCENDANT_JOB_NOT_EMPTY");
++    BindCleanupCutoff(originalCutoffQpc);
+     descendantCutoff = originalCutoffQpc;
+     if (descendants == null) { Need(a.TotalProcesses == 1, "UNARMED_JOB_DESCENDANT"); sealedDescendants = new object[0]; }
+@@ -431,4 +432,5 @@ namespace StressForge.PgCpu1.AcquisitionV7 {
+     if (cleanupCutoffQpc == 0) cleanupCutoffQpc = originalCutoffQpc;
+     Need(cleanupCutoffQpc == originalCutoffQpc, "CLEANUP_CUTOFF_RESET");
++    BindCleanupCutoff(originalCutoffQpc);
+     Deadline(originalCutoffQpc);
+     Win(LaunchNative.TerminateJobObject(job, 1), "JOB_TERMINATE");
+@@ -444,10 +446,19 @@ namespace StressForge.PgCpu1.AcquisitionV7 {
+   }
+ 
+-  public void Dispose() {
++  private void BindCleanupCutoff(long originalCutoffQpc) {
++   Need(originalCutoffQpc > 0, "CLEANUP_CUTOFF");
++   if (cleanupCutoffQpc == 0) cleanupCutoffQpc = originalCutoffQpc;
++   Need(cleanupCutoffQpc == originalCutoffQpc, "CLEANUP_CUTOFF_RESET");
++   if (descendants != null) descendants.BindCleanupCutoff(originalCutoffQpc);
++  }
++  internal long BoundCleanupCutoff { get { lock (gate) { return cleanupCutoffQpc; } } }
++  internal void DisposeUntil(long originalCutoffQpc) { lock (gate) { BindCleanupCutoff(originalCutoffQpc); DisposeCore(); } }
++  private void DisposeCore() {
+    lock (gate) {
+     if (closed) return;
++    Need(cleanupCutoffQpc > 0, "EXPLICIT_CLEANUP_CUTOFF_REQUIRED");
+     closed = true;
+     if (job != IntPtr.Zero && !LaunchNative.TerminateJobObject(job, 1)) cleanupFaults.Add("TERMINATE:" + Marshal.GetLastWin32Error().ToString(CultureInfo.InvariantCulture));
+-    if (descendants != null) { try { descendants.Dispose(); if (!descendants.HandlesClosed) { cleanupFaults.Add("DESCENDANT_PENDING"); closed = false; return; } } catch (Exception e) { cleanupFaults.Add("DESCENDANT_CLOSE:" + e.GetType().Name); } }
++    if (descendants != null) { try { descendants.DisposeUntil(cleanupCutoffQpc); if (!descendants.HandlesClosed) { cleanupFaults.Add("DESCENDANT_PENDING"); closed = false; return; } } catch (Exception e) { cleanupFaults.Add("DESCENDANT_CLOSE:" + e.GetType().Name); } }
+     CloseOwned(ref job, "JOB_CLOSE");
+     CloseOwned(ref thread, "THREAD_CLOSE");
+
+==================== DIFF: calibration/region-lab/native/pgcpu1-acquisition-private-host-v7.cs -> calibration/region-lab/native/pgcpu1-acquisition-private-host-v8.cs ====================
+diff --git a/calibration/region-lab/native/pgcpu1-acquisition-private-host-v7.cs b/calibration/region-lab/native/pgcpu1-acquisition-private-host-v8.cs
+index c8322a3..6afcd94 100644
+--- a/calibration/region-lab/native/pgcpu1-acquisition-private-host-v7.cs
++++ b/calibration/region-lab/native/pgcpu1-acquisition-private-host-v8.cs
+@@ -18,6 +18,6 @@ using System.Threading;
+ using System.Web.Script.Serialization;
+ 
+-namespace StressForge.PgCpu1.AcquisitionV7 {
+- internal static class AcquisitionPrivateHostV7 {
++namespace StressForge.PgCpu1.AcquisitionV8 {
++ internal static class AcquisitionPrivateHostV8 {
+   static readonly JavaScriptSerializer Json = new JavaScriptSerializer { MaxJsonLength = 16384, RecursionLimit = 32 };
+   static readonly OwnedLaunchRegistry Registry = new OwnedLaunchRegistry();
+@@ -36,4 +36,6 @@ namespace StressForge.PgCpu1.AcquisitionV7 {
+   static Dictionary<string, object> Context, Broker;
+   static string Nonce, PlanHash;
++  const long RpcTotalLimit = 16384, RpcNormalLimit = 8192;
++  static bool CleanupOperation(string op) { return Array.IndexOf(new string[] { "lock-cutoff", "fence-normal", "stop-postgres", "descendant-page", "terminate", "accounting", "job-evidence", "fence", "bootstrap-evidence", "release", "shutdown" }, op) >= 0; }
+   static long serial, hardStop, operationStop;
+   static Thread ownerWatch;
+@@ -426,5 +428,5 @@ namespace StressForge.PgCpu1.AcquisitionV7 {
+    if (op == "fence") { Fields(p, "deadlineQpc"); Deadline(p); Need(commandsFencedQpc == 0, "FENCE_ONCE"); commandsFencedQpc = Stopwatch.GetTimestamp(); return O("commandsFencedQpc", T(commandsFencedQpc)); }
+    if (op == "bootstrap-evidence") { Fields(p, "deadlineQpc"); Deadline(p); Need(commandsFencedQpc > 0, "FENCE_REQUIRED"); foreach (var x in Registry.Snapshot()) Need(x.Accounting().ActiveProcesses == 0, "CHILD_NOT_EMPTY"); return O("admission", bootstrapEvidence.Admission(CoverageHash, PlanHash, Context, Broker), "job", bootstrapEvidence.Snapshot(CoverageHash), "commandsFencedQpc", T(commandsFencedQpc), "outerInspectionComplete", true, "unknownOuterJobs", 0); }
+-   if (op == "shutdown") { Fields(p, "deadlineQpc"); Deadline(p); if (commandsFencedQpc == 0) commandsFencedQpc = Stopwatch.GetTimestamp(); foreach (var x in Registry.Snapshot()) x.Dispose(); foreach (var x in Registry.Snapshot()) Need(x.HandlesClosed, "CLEANUP_FAULT"); return O("handlesClosed", true); }
++   if (op == "shutdown") { Fields(p, "deadlineQpc"); Deadline(p); if (commandsFencedQpc == 0) commandsFencedQpc = Stopwatch.GetTimestamp(); foreach (var x in Registry.Snapshot()) x.DisposeUntil(L(p, "deadlineQpc")); foreach (var x in Registry.Snapshot()) Need(x.HandlesClosed, "CLEANUP_FAULT"); return O("handlesClosed", true); }
+ 
+    string key = S(p, "launchKey"); Need(System.Text.RegularExpressions.Regex.IsMatch(key, "^[a-z0-9][a-z0-9-]{0,127}$"), "LAUNCH_KEY");
+@@ -451,5 +453,8 @@ namespace StressForge.PgCpu1.AcquisitionV7 {
+     Fields(p, "launchKey", "deadlineQpc", "offset", "max");
+     int offset = I(p,"offset"), max = I(p,"max"); Need(offset >= 0 && max >= 1 && max <= 8, "DESCENDANT_PAGE");
+-    var rows = held.SealDescendants(deadline); Need(offset <= rows.Length, "DESCENDANT_OFFSET");
++    object[] rows;
++    try { rows = held.SealDescendants(deadline); }
++    catch (Exception failure) { return O("format", "pgcpu1-held-descendant-invalid-v2", "context", Context, "launchKey", key, "reason", failure.Message, "complete", false, "physicalQualified", false); }
++    Need(offset <= rows.Length, "DESCENDANT_OFFSET");
+     var page = new List<object>(); int pageBytes = 0; for (int i = offset; i < Math.Min(rows.Length, offset + max); i++) { int rowBytes = Encoding.UTF8.GetByteCount(Canon(rows[i])); Need(rowBytes <= 8192, "DESCENDANT_ROW_BUDGET"); if (page.Count > 0 && pageBytes + rowBytes > 10000) break; page.Add(rows[i]); pageBytes += rowBytes; }
+     var a = held.Accounting();
+@@ -464,5 +469,5 @@ namespace StressForge.PgCpu1.AcquisitionV7 {
+    if (op == "accounting") { Fields(p, "launchKey", "deadlineQpc"); var a = held.Accounting(); return O("containerId", held.ContainerId, "totalProcesses", a.TotalProcesses, "activeProcesses", a.ActiveProcesses, "totalTerminatedProcesses", a.TotalTerminatedProcesses, "limitEvidencePending", true); }
+    if (op == "terminate") { Fields(p, "launchKey", "deadlineQpc"); return O("empty", held.StopUntil(deadline)); }
+-   if (op == "release") { Fields(p, "launchKey", "deadlineQpc"); held.Dispose(); return O("handlesClosed", held.HandlesClosed, "faults", held.CleanupFaults); }
++   if (op == "release") { Fields(p, "launchKey", "deadlineQpc"); held.DisposeUntil(deadline); return O("handlesClosed", held.HandlesClosed, "faults", held.CleanupFaults); }
+    throw new InvalidOperationException("PGCPU1_HOST_OPERATION");
+   }
+@@ -476,5 +481,5 @@ namespace StressForge.PgCpu1.AcquisitionV7 {
+      var m = Read(); Need(m != null, "PARENT_EOF");
+      Fields(m, "format", "context", "nonce", "id", "op", "payload");
+-     Need(S(m, "format") == "pgcpu1-acquisition-rpc-v1" && Canon(D(m["context"])) == Canon(Context) && S(m, "nonce") == Nonce && Convert.ToInt64(m["id"], CultureInfo.InvariantCulture) == serial + 1 && serial < 1024, "ENVELOPE");
++     Need(S(m, "format") == "pgcpu1-acquisition-rpc-v1" && Canon(D(m["context"])) == Canon(Context) && S(m, "nonce") == Nonce && Convert.ToInt64(m["id"], CultureInfo.InvariantCulture) == serial + 1 && serial < RpcTotalLimit && (CleanupOperation(S(m, "op")) || serial < RpcNormalLimit), "ENVELOPE");
+      Need(m["id"] is int || m["id"] is long, "ID_TYPE");
+      serial++; string op = S(m, "op"); var payload = D(m["payload"]);
+@@ -487,5 +492,7 @@ namespace StressForge.PgCpu1.AcquisitionV7 {
+    } catch { return 2; }
+    finally {
+-    foreach (var x in Registry.Snapshot()) x.Dispose();
++    long finalCutoff = lockedCutoffQpc > 0 ? lockedCutoffQpc : (Interlocked.Read(ref operationStop) > 0 ? Interlocked.Read(ref operationStop) : Math.Min(Interlocked.Read(ref hardStop), Stopwatch.GetTimestamp() + 5 * Stopwatch.Frequency));
++    foreach (var x in Registry.Snapshot()) if (x.BoundCleanupCutoff > 0) finalCutoff = Math.Min(finalCutoff, x.BoundCleanupCutoff);
++    foreach (var x in Registry.Snapshot()) { try { x.DisposeUntil(finalCutoff); } catch { } }
+     finishing = true;
+     if (ownerWatch != null && !ownerWatch.Join(50)) ExitProcess(75);
+
+==================== DIFF: calibration/region-lab/lib/pgcpu1-acquisition-private-pipe-v8.mjs -> calibration/region-lab/lib/pgcpu1-acquisition-private-pipe-v9.mjs ====================
+diff --git a/calibration/region-lab/lib/pgcpu1-acquisition-private-pipe-v8.mjs b/calibration/region-lab/lib/pgcpu1-acquisition-private-pipe-v9.mjs
+index ddc1254..ead9ffe 100644
+--- a/calibration/region-lab/lib/pgcpu1-acquisition-private-pipe-v8.mjs
++++ b/calibration/region-lab/lib/pgcpu1-acquisition-private-pipe-v9.mjs
+@@ -1,2 +1,3 @@
++import {verifyNativeDescendantClosureV1,nextDescendantRpcIdV1,PGCPU1_RPC_TOTAL_V1,PGCPU1_RPC_NORMAL_V1} from './pgcpu1-native-descendant-closure-v1.mjs';
+ /** Private scoped pipe v7: binds the prospectively declared pgctl-stop normal-stop contract
+  * alongside the 6 V1 profiles on the same single typed acquisition host (AcquisitionV6).
+@@ -137,6 +138,8 @@ function createPipe({context,nonce,ownerPid,ownerBirth,hostSha256,hostFileId,clo
+   invoke(op,payload,{deadlineMs}){
+    const cleanup=cleanupOp(op);assertAuthority(cleanup);
+-   demand(started&&!closed&&(!closing||cleanup)&&(!invalid||cleanup)&&serial<2048&&pending.size<4&&ALLOWED_OPS.has(op)&&Number.isFinite(deadlineMs)&&deadlineMs>clock.now()&&deadlineMs-clock.now()<=5000,'PIPE_REQUEST');
+-   const id=++serial;
++   demand(started&&!closed&&(!closing||cleanup)&&(!invalid||cleanup)&&serial<PGCPU1_RPC_TOTAL_V1&&pending.size<4&&ALLOWED_OPS.has(op)&&Number.isFinite(deadlineMs)&&deadlineMs>clock.now()&&deadlineMs-clock.now()<=5000,'PIPE_REQUEST');
++   const id=nextDescendantRpcIdV1({serial,op});
++   demand(cleanup||bytes<4194304,'PIPE_NORMAL_BYTE_RESERVE');
++   serial=id;
+    return new Promise((resolve,reject)=>{
+     const entry={op,resolve,reject,deadline:deadlineMs,timer:null};
+@@ -182,5 +185,5 @@ function createPipe({context,nonce,ownerPid,ownerBirth,hostSha256,hostFileId,clo
+ }
+ 
+-export function acquisitionPipeBindingV8(pipe,plan,policy,normalStop){
++export function acquisitionPipeBindingV9(pipe,plan,policy,normalStop){
+  const s=pipes.get(pipe);
+  demand(s&&s.plan===plan&&s.policy===policy&&s.normalStop===normalStop,'PRIVATE_ACQUISITION_PIPE');
+@@ -188,9 +191,9 @@ export function acquisitionPipeBindingV8(pipe,plan,policy,normalStop){
+  return {testOnly:s.testOnly,context:s.context};
+ }
+-export function createAcquisitionPipeForTestV8(options){
++export function createAcquisitionPipeForTestV9(options){
+  demand(options.io?.kind==='offline-test','PIPE_TEST_IO');
+  return createPipe({...options,testOnly:true,assertAuthority:()=>{}});
+ }
+-export async function createNativeAcquisitionPipeV8({executionPermit,observationGrant,observationTransport,clock,deadlineMs}){
++export async function createNativeAcquisitionPipeV9({executionPermit,observationGrant,observationTransport,clock,deadlineMs}){
+  assertPgCpu1CellPermit(executionPermit,{action:'verify',native:true});verifyPgCpu1CellSource(executionPermit);
+  const grant=verifyPgCpu1ObservationGrant(observationGrant,{native:true,parentOnly:true});
+@@ -203,9 +206,10 @@ export async function createNativeAcquisitionPipeV8({executionPermit,observation
+  for(const [role,name] of [['tdh-evidence-emitter-source','pgcpu1-tdh-evidence-emitter-v4.cs'],['tdh-property-reader-source','pgcpu1-tdh-property-reader-v2.cs'],['coverage-observer-source','pgcpu1-win32-etw-v5.cs']])
+   demand(input(role).path.endsWith('/'+name),'PIPE_EVIDENCE_SOURCE_PATH');
+- const host=input('acquisition-host-binary'),source=input('acquisition-host-source'),kernel=input('acquisition-kernel-source'),configPin=input('acquisition-host-config');
+- demand(source.path.endsWith('/pgcpu1-acquisition-private-host-v6.cs')&&kernel.path.endsWith('/pgcpu1-acquisition-kernel-v6.cs'),'PIPE_SOURCE_PATH');
++ const host=input('acquisition-host-binary'),source=input('acquisition-host-source'),kernel=input('acquisition-kernel-source'),capture=input('held-descendant-capture-source'),configPin=input('acquisition-host-config');
++
+  const config=dec(readPgCpu1PinnedRuntimeFile({...configPin,path:configPin.absolutePath}),131072);
+- fields(config,['format','hostFileId','nativeImagePath','profiles','normalStop']);
+- demand(config.format==='pgcpu1-acquisition-host-config-v6'&&Array.isArray(config.profiles)&&config.profiles.length===6&&config.normalStop?.id==='pgctl-stop','PIPE_CONFIG');
++ fields(config,['format','hostFileId','nativeImagePath','profiles','normalStop','nativeSources','rpcBudget']);
++ verifyNativeDescendantClosureV1({inputs:{'acquisition-host-source':source,'acquisition-kernel-source':kernel,'held-descendant-capture-source':capture},config});
++ demand(config.format==='pgcpu1-acquisition-host-config-v8'&&Array.isArray(config.profiles)&&config.profiles.length===6&&config.normalStop?.id==='pgctl-stop','PIPE_CONFIG');
+  const parent=observationTransport.nodeIdentity({role:'parent',threadId:0,nonce:observationGrant.nonce});
+  demand(parent.pid===executionPermit.ownerPid&&parent.creationToken,'PIPE_PARENT');
+@@ -234,5 +238,5 @@ export async function createNativeAcquisitionPipeV8({executionPermit,observation
+  }catch(e){child.stdin?.end();throw e;}
+ }
+-export async function closeNativeAcquisitionHostsV8({executionPermit,deadlineMs}){
++export async function closeNativeAcquisitionHostsV9({executionPermit,deadlineMs}){
+  assertPgCpu1CellPermit(executionPermit,{action:'verify',native:true});
+  const results=[];
+
+==================== DIFF: calibration/region-lab/lib/pgcpu1-acquisition-host-provider-v8.mjs -> calibration/region-lab/lib/pgcpu1-acquisition-host-provider-v9.mjs ====================
+diff --git a/calibration/region-lab/lib/pgcpu1-acquisition-host-provider-v8.mjs b/calibration/region-lab/lib/pgcpu1-acquisition-host-provider-v9.mjs
+index 017bb2c..a0e2050 100644
+--- a/calibration/region-lab/lib/pgcpu1-acquisition-host-provider-v8.mjs
++++ b/calibration/region-lab/lib/pgcpu1-acquisition-host-provider-v9.mjs
+@@ -3,5 +3,5 @@
+ import {inspectAcquisitionPlan,encodeAcquisitionDto as enc,acquisitionHash as sha,fields,demand,validateIdentity,sameContext,pathKey,qpc} from './pgcpu1-acquisition-plan-v1.mjs';
+ import {inspectNormalStopContractV1} from './pgcpu1-normal-stop-profile-v1.mjs';
+-import {acquisitionPipeBindingV8} from './pgcpu1-acquisition-private-pipe-v8.mjs';
++import {acquisitionPipeBindingV9} from './pgcpu1-acquisition-private-pipe-v9.mjs';
+ import {assertAcquisitionProcessDecoder} from './pgcpu1-acquisition-process-decoder-v1.mjs';
+ import {computePgCpu1OwnershipMarkerV1} from './pgcpu1-acquisition-host-provider-v6.mjs';
+@@ -10,6 +10,6 @@ export {computePgCpu1OwnershipMarkerV1};
+ const same=(a,b)=>enc(a).equals(enc(b));
+ 
+-export function createAcquisitionHostProviderV8({pipe,plan,policy,normalStop,decoder,clock}){
+- const state=acquisitionPipeBindingV8(pipe,plan,policy,normalStop);
++export function createAcquisitionHostProviderV9({pipe,plan,policy,normalStop,decoder,clock}){
++ const state=acquisitionPipeBindingV9(pipe,plan,policy,normalStop);
+  const p=inspectAcquisitionPlan(plan);
+  const ns=inspectNormalStopContractV1(normalStop,plan);
+@@ -26,5 +26,5 @@ export function createAcquisitionHostProviderV8({pipe,plan,policy,normalStop,dec
+   clockSample(){return pipe.clockSample();},
+   beginCreate(request){
+-   acquisitionPipeBindingV8(pipe,plan,policy,normalStop);
++   acquisitionPipeBindingV9(pipe,plan,policy,normalStop);
+    demand(request.planSha256===p.planSha256&&!keys.has(request.launchKey),'PROVIDER_REQUEST');
+    const profile=request.profile==='pgctl-stop'?ns.profile:p.profiles.find(x=>x.id===request.profile);
+@@ -88,5 +88,5 @@ export function createAcquisitionHostProviderV8({pipe,plan,policy,normalStop,dec
+   },
+   async prepareOwnedDirectory({context,cluster,ownedRoot,database,deadlineParentMs}){
+-   acquisitionPipeBindingV8(pipe,plan,policy,normalStop);
++   acquisitionPipeBindingV9(pipe,plan,policy,normalStop);
+    demand(!dirPrepared&&sameContext(context,p.context)&&pathKey(ownedRoot)===pathKey(p.ownedRoot)&&pathKey(cluster.dataDir)===pathKey(p.cluster.dataDir)&&cluster.markerSha256===p.cluster.markerSha256&&database?.host==='127.0.0.1'&&database?.port===55470,'PROVIDER_DIR_INPUT');
+    const expectedMarker=computePgCpu1OwnershipMarkerV1({context:p.context,clusterKey:p.cluster.key,dataDir:p.cluster.dataDir,port:database.port});
+@@ -101,5 +101,5 @@ export function createAcquisitionHostProviderV8({pipe,plan,policy,normalStop,dec
+   },
+   async inspectOwnedPostgres({context,ancestor,expectedImage,cluster,deadlineParentMs}){
+-   acquisitionPipeBindingV8(pipe,plan,policy,normalStop);
++   acquisitionPipeBindingV9(pipe,plan,policy,normalStop);
+    demand(dirPrepared&&preparedMarkerFileId&&!adoptedPostgres&&sameContext(context,p.context)&&pathKey(cluster.dataDir)===pathKey(p.cluster.dataDir)&&cluster.markerSha256===p.cluster.markerSha256&&expectedImage?.sha256===p.postgresImage.sha256&&expectedImage?.imageFileId===p.postgresImage.imageFileId,'PROVIDER_PG_INPUT');
+    const slot=[...keys.values()].find(x=>x.profile==='pgctl-start'&&x.identity&&same(x.identity,ancestor));
+@@ -113,5 +113,5 @@ export function createAcquisitionHostProviderV8({pipe,plan,policy,normalStop,dec
+   },
+   async readHeldPowerOutput({launchKey,identity,maxBytes,deadlineParentMs}){
+-   acquisitionPipeBindingV8(pipe,plan,policy,normalStop);
++   acquisitionPipeBindingV9(pipe,plan,policy,normalStop);
+    demand(Number.isSafeInteger(maxBytes)&&maxBytes>0&&maxBytes<=1024,'PROVIDER_POWER_CAP');
+    const slot=keys.get(launchKey);
+@@ -124,5 +124,5 @@ export function createAcquisitionHostProviderV8({pipe,plan,policy,normalStop,dec
+   },
+   async verifyHelperJob({launchKey,identity,deadlineParentMs}){
+-   acquisitionPipeBindingV8(pipe,plan,policy,normalStop);
++   acquisitionPipeBindingV9(pipe,plan,policy,normalStop);
+    const slot=keys.get(launchKey);
+    demand(slot&&slot.profile==='power-helper'&&slot.identity&&same(slot.identity,identity),'PROVIDER_HELPER_LEASE');
+@@ -134,5 +134,5 @@ export function createAcquisitionHostProviderV8({pipe,plan,policy,normalStop,dec
+   },
+   async lockWorkloadCutoff({context,cutoffParentMs,parentDomain}){
+-   acquisitionPipeBindingV8(pipe,plan,policy,normalStop);
++   acquisitionPipeBindingV9(pipe,plan,policy,normalStop);
+    demand(sameContext(context,p.context)&&Number.isFinite(cutoffParentMs)&&cutoffParentMs>clock.now()&&cutoffParentMs-clock.now()<=5000,'PROVIDER_CUTOFF_INPUT');
+    if(cutoffLocked!==null)demand(cutoffLocked.cutoffParentMs===cutoffParentMs,'PROVIDER_CUTOFF_RESET');
+@@ -147,5 +147,5 @@ export function createAcquisitionHostProviderV8({pipe,plan,policy,normalStop,dec
+   },
+   async fenceNormalControl({deadlineParentMs}){
+-   acquisitionPipeBindingV8(pipe,plan,policy,normalStop);
++   acquisitionPipeBindingV9(pipe,plan,policy,normalStop);
+    demand(cutoffLocked!==null&&normalStopCount===0,'PROVIDER_FENCE_CUTOFF_REQUIRED');
+    const r=await pipe.invoke('fence-normal',{deadlineQpc:pipe.toQpc(deadlineParentMs)},{deadlineMs:deadlineParentMs});
+@@ -159,5 +159,5 @@ export function createAcquisitionHostProviderV8({pipe,plan,policy,normalStop,dec
+   },
+   async stopOwnedPostgres({context,mode='normal',normalStopLaunchKey=null,cutoffParentMs}){
+-   acquisitionPipeBindingV8(pipe,plan,policy,normalStop);
++   acquisitionPipeBindingV9(pipe,plan,policy,normalStop);
+    demand(sameContext(context,p.context)&&(mode==='normal'||mode==='emergency')&&Number.isFinite(cutoffParentMs)&&cutoffParentMs>clock.now(),'PROVIDER_STOP_INPUT');
+    let stopSlot=null;
+
+==================== DIFF: calibration/region-lab/lib/pgcpu1-coverage-provider-lifecycle-v8.mjs -> calibration/region-lab/lib/pgcpu1-coverage-provider-lifecycle-v9.mjs ====================
+diff --git a/calibration/region-lab/lib/pgcpu1-coverage-provider-lifecycle-v8.mjs b/calibration/region-lab/lib/pgcpu1-coverage-provider-lifecycle-v9.mjs
+index 13ff3db..11117fd 100644
+--- a/calibration/region-lab/lib/pgcpu1-coverage-provider-lifecycle-v8.mjs
++++ b/calibration/region-lab/lib/pgcpu1-coverage-provider-lifecycle-v9.mjs
+@@ -6,14 +6,14 @@ import {encodeAcquisitionDto as enc,decodeAcquisitionDto as dec,acquisitionHash
+ import {inspectCoveragePolicyV2} from './pgcpu1-coverage-policy-v2.mjs';
+ import {inspectNormalStopContractV1} from './pgcpu1-normal-stop-profile-v1.mjs';
+-import {acquisitionPipeBindingV8} from './pgcpu1-acquisition-private-pipe-v8.mjs';
+-import {createAcquisitionHostProviderV8} from './pgcpu1-acquisition-host-provider-v8.mjs';
++import {acquisitionPipeBindingV9} from './pgcpu1-acquisition-private-pipe-v9.mjs';
++import {createAcquisitionHostProviderV9} from './pgcpu1-acquisition-host-provider-v9.mjs';
+ import {createAcquisitionProcessDecoder} from './pgcpu1-acquisition-process-decoder-v1.mjs';
+ import {createCoverageCaptureV4,coverageAccountingV4} from './pgcpu1-coverage-capture-v4.mjs';
+ import {compileTdhCatalogV2,decodeTdhPropertiesV2} from './pgcpu1-tdh-schema-v2.mjs';
+ 
+-export function createCoverageProviderLifecycleV8({pipe,plan,policy,normalStop,journal,catalogBytes,catalogSha256,clock}){
+- const binding=acquisitionPipeBindingV8(pipe,plan,policy,normalStop),p=inspectAcquisitionPlan(plan),coverage=inspectCoveragePolicyV2(policy),ns=inspectNormalStopContractV1(normalStop,plan);
++export function createCoverageProviderLifecycleV9({pipe,plan,policy,normalStop,journal,catalogBytes,catalogSha256,clock}){
++ const binding=acquisitionPipeBindingV9(pipe,plan,policy,normalStop),p=inspectAcquisitionPlan(plan),coverage=inspectCoveragePolicyV2(policy),ns=inspectNormalStopContractV1(normalStop,plan);
+  demand(coverage.basePlan===plan,'LIFECYCLE_POLICY');
+- const capture=createCoverageCaptureV4({policy,normalStop,journal,catalogBytes,catalogSha256}),catalog=compileTdhCatalogV2({policy,catalogBytes,catalogSha256}),decoder=createAcquisitionProcessDecoder(plan),provider=createAcquisitionHostProviderV8({pipe,plan,policy,normalStop,decoder,clock});
++ const capture=createCoverageCaptureV4({policy,normalStop,journal,catalogBytes,catalogSha256}),catalog=compileTdhCatalogV2({policy,catalogBytes,catalogSha256}),decoder=createAcquisitionProcessDecoder(plan),provider=createAcquisitionHostProviderV9({pipe,plan,policy,normalStop,decoder,clock});
+  const leases=[],decoded=[],projected=new Set(),faults=[],jobs=[];
+  let heldLedger=null;
+
+==================== DIFF: calibration/region-lab/lib/pgcpu1-observer-provider-bridge-v5.mjs -> calibration/region-lab/lib/pgcpu1-observer-provider-bridge-v6.mjs ====================
+diff --git a/calibration/region-lab/lib/pgcpu1-observer-provider-bridge-v5.mjs b/calibration/region-lab/lib/pgcpu1-observer-provider-bridge-v6.mjs
+index 843af62..7617ca8 100644
+--- a/calibration/region-lab/lib/pgcpu1-observer-provider-bridge-v5.mjs
++++ b/calibration/region-lab/lib/pgcpu1-observer-provider-bridge-v6.mjs
+@@ -6,12 +6,12 @@ import {inspectCoveragePolicyV2} from './pgcpu1-coverage-policy-v2.mjs';
+ import {inspectNormalStopContractV1} from './pgcpu1-normal-stop-profile-v1.mjs';
+ import {assertPrivateObserverRpcV3} from './pgcpu1-private-observer-rpc-v3.mjs';
+-import {createCoverageProviderLifecycleV8} from './pgcpu1-coverage-provider-lifecycle-v8.mjs';
++import {createCoverageProviderLifecycleV9} from './pgcpu1-coverage-provider-lifecycle-v9.mjs';
+ import {BOOTSTRAP_CHRONOLOGY_V3_SHA256} from './pgcpu1-bootstrap-admission-v3.mjs';
+ 
+-export async function createObserverProviderBridgeV5({observer,grant=null,pipe,plan,policy,normalStop,journal,catalogBytes,catalogSha256,clock,deadlineParentMs}){
++export async function createObserverProviderBridgeV6({observer,grant=null,pipe,plan,policy,normalStop,journal,catalogBytes,catalogSha256,clock,deadlineParentMs}){
+  assertPrivateObserverRpcV3(observer,grant);
+  const p=inspectCoveragePolicyV2(policy);
+  inspectNormalStopContractV1(normalStop,plan);
+- const lifecycle=createCoverageProviderLifecycleV8({pipe,plan,policy,normalStop,journal,catalogBytes,catalogSha256,clock});
++ const lifecycle=createCoverageProviderLifecycleV9({pipe,plan,policy,normalStop,journal,catalogBytes,catalogSha256,clock});
+  try{await observer.bindPolicy(policy,{deadlineParentMs});}
+  catch(e){try{await lifecycle.finalize({cutoffMs:deadlineParentMs});}finally{await observer.close({deadlineParentMs}).catch(()=>{});}throw e;}
+
+==================== DIFF: calibration/region-lab/lib/pgcpu1-typed-campaign-session-v6.mjs -> calibration/region-lab/lib/pgcpu1-typed-campaign-session-v7.mjs ====================
+diff --git a/calibration/region-lab/lib/pgcpu1-typed-campaign-session-v6.mjs b/calibration/region-lab/lib/pgcpu1-typed-campaign-session-v7.mjs
+index 1e85726..019d4e0 100644
+--- a/calibration/region-lab/lib/pgcpu1-typed-campaign-session-v6.mjs
++++ b/calibration/region-lab/lib/pgcpu1-typed-campaign-session-v7.mjs
+@@ -1,9 +1,9 @@
+-import {encodeEvidenceDagV1,evidenceJsonRecipeV1} from './pgcpu1-evidence-dag-v1.mjs';
++import {encodeEvidenceDagV2,evidenceJsonRecipeV2} from './pgcpu1-evidence-dag-v2.mjs';
+ import {buildRequiredAcquisitionSealV2,encodeRequiredAcquisitionSealV2,encodeFailedAcquisitionSealV2,sealChunks} from './pgcpu1-required-acquisition-seal-v2.mjs';
+ /** Typed runtime session v5 (mandatory acquisition sealing): wires pipe-v7, bridge-v4, worker-v2 (observed real transport),
+  * and prospectively declared pgctl-stop normal-stop contract while preserving F1/F3/F5 guarantees. */
+ import {createNativeObserverRpcV3,assertPrivateObserverRpcV3,closeOwnedObserverRpcsV3} from './pgcpu1-private-observer-rpc-v3.mjs';
+-import {createNativeAcquisitionPipeV8,closeNativeAcquisitionHostsV8} from './pgcpu1-acquisition-private-pipe-v8.mjs';
+-import {createObserverProviderBridgeV5} from './pgcpu1-observer-provider-bridge-v5.mjs';
++import {createNativeAcquisitionPipeV9,closeNativeAcquisitionHostsV9} from './pgcpu1-acquisition-private-pipe-v9.mjs';
++import {createObserverProviderBridgeV6} from './pgcpu1-observer-provider-bridge-v6.mjs';
+ import {createTypedRuntimeCollectorV3} from './pgcpu1-typed-runtime-collector-v3.mjs';
+ import {createPgCpu1OwnedParentBootstrapV3,assertOwnedParentBootstrapV3} from './pgcpu1-owned-parent-bootstrap-v3.mjs';
+@@ -18,5 +18,5 @@ import {inspectNormalStopContractV1} from './pgcpu1-normal-stop-profile-v1.mjs';
+ import {isPgCpu1SourceClosure} from './pgcpu1-source-closure-v1.mjs';
+ 
+-const check=(v,c)=>{if(!v)throw Error('PGCPU1_TYPED_SESSION_V6_'+c);};
++const check=(v,c)=>{if(!v)throw Error('PGCPU1_TYPED_SESSION_V7_'+c);};
+ const sessions=new WeakMap();
+ const persistent=['parent','sql-worker','resource-worker','postgres','broker','native-observer'];
+@@ -41,6 +41,6 @@ function create({context,ownerPid,grant,plan,policy,normalStop,journal,makeBindi
+    let done=false,timer,rearms=0;
+    const end=(e,v)=>{if(done)return;done=true;if(timer!==undefined)clock.clearTimer(timer);e?reject(e):resolve(v);};
+-   const expire=()=>{const left=deadline-clock.now();if(left>0&&++rearms<=32){timer=clock.setTimer(expire,left);return;}end(Error('PGCPU1_TYPED_SESSION_V6_TIMEOUT:'+label));};
+-   Promise.resolve(source).then(v=>{row.state='fulfilled';row.late=done||clock.now()>=deadline;end(row.late?Error('PGCPU1_TYPED_SESSION_V6_LATE:'+label):null,v);},e=>{row.state='rejected';row.late=done;end(e);});
++   const expire=()=>{const left=deadline-clock.now();if(left>0&&++rearms<=32){timer=clock.setTimer(expire,left);return;}end(Error('PGCPU1_TYPED_SESSION_V7_TIMEOUT:'+label));};
++   Promise.resolve(source).then(v=>{row.state='fulfilled';row.late=done||clock.now()>=deadline;end(row.late?Error('PGCPU1_TYPED_SESSION_V7_LATE:'+label):null,v);},e=>{row.state='rejected';row.late=done;end(e);});
+    if(clock.now()>=deadline)expire();else timer=clock.setTimer(expire,deadline-clock.now());
+   });
+@@ -92,5 +92,5 @@ function create({context,ownerPid,grant,plan,policy,normalStop,journal,makeBindi
+      check(sameContext(context,p.context)&&coverage.basePlan===boundPlan&&coverage.catalogSha256===catalogSha256,'PLAN_SCOPE');
+      await step('control-bind',()=>control.pipe.bindPlan({value:boundPlan,policy:boundPolicy,normalStop:boundNormalStop,profiles:control.profiles,deadlineMs:deadlineParentMs,hardStopMs}),deadlineParentMs);
+-     bridge=await step('bridge-bind',()=>createObserverProviderBridgeV5({observer,grant,pipe:control.pipe,plan:boundPlan,policy:boundPolicy,normalStop:boundNormalStop,journal:boundJournal,catalogBytes,catalogSha256,clock,deadlineParentMs}),deadlineParentMs);
++     bridge=await step('bridge-bind',()=>createObserverProviderBridgeV6({observer,grant,pipe:control.pipe,plan:boundPlan,policy:boundPolicy,normalStop:boundNormalStop,journal:boundJournal,catalogBytes,catalogSha256,clock,deadlineParentMs}),deadlineParentMs);
+      await register({imageId:'broker',role:'broker',pid:p.broker.pid,threadId:0,creationToken:p.broker.creationFileTime,nonce:p.broker.nonce,scopeToken:context.scopeToken},deadlineParentMs);
+      phase='ready';return {ready:true,complete:false,physicalQualified:false};
+@@ -357,5 +357,5 @@ function create({context,ownerPid,grant,plan,policy,normalStop,journal,makeBindi
+   },
+   pump(options){ready(true);return bridge.pump(options);},
+-  sealBridgeEvidence(){throw Error('PGCPU1_TYPED_SESSION_V6_AUTOMATIC_SEAL_ONLY');},
++  sealBridgeEvidence(){throw Error('PGCPU1_TYPED_SESSION_V7_AUTOMATIC_SEAL_ONLY');},
+   close({deadlineParentMs,exposureStartParentMs=null,exposureEndParentMs=null}){
+    if(closing){check(cutoff===deadlineParentMs,'CUTOFF_RESET');return closing;}
+@@ -399,6 +399,6 @@ function create({context,ownerPid,grant,plan,policy,normalStop,journal,makeBindi
+    check(closed&&closing,'CAPTURE_BEFORE_CLOSE');
+    if(!cached){
+-    const payload={format:'pgcpu1-typed-campaign-runtime-v5',context,cutoffParentMs:cutoff,exposureStartParentMs:closed.exposureStartParentMs,exposureEndParentMs:closed.exposureEndParentMs,metadataConsistent:closed.metadataConsistent,cleanupComplete:closed.closed,sourceRuntime:closed.runtime?evidenceJsonRecipeV1(closed.runtime.evidenceBytes):null,sourceRuntimeSha256:closed.runtime?.evidenceSha256??null,acquisitionSealConsistent:acquisition?.metadataConsistent===true,sourceAcquisition:acquisition?evidenceJsonRecipeV1(acquisition.evidenceBytes):null,sourceAcquisitionSha256:acquisition?.evidenceSha256??null,releases:closed.releases,operations:ops,faults,complete:false,physicalQualified:false};
+-    const evidenceBytes=encodeEvidenceDagV1(payload);check(evidenceBytes.length<=16777216,'CAPTURE_BUDGET');
++    const payload={format:'pgcpu1-typed-campaign-runtime-v6',context,cutoffParentMs:cutoff,exposureStartParentMs:closed.exposureStartParentMs,exposureEndParentMs:closed.exposureEndParentMs,metadataConsistent:closed.metadataConsistent,cleanupComplete:closed.closed,sourceRuntime:closed.runtime?evidenceJsonRecipeV2(closed.runtime.evidenceBytes):null,sourceRuntimeSha256:closed.runtime?.evidenceSha256??null,acquisitionSealConsistent:acquisition?.metadataConsistent===true,sourceAcquisition:acquisition?evidenceJsonRecipeV2(acquisition.evidenceBytes):null,sourceAcquisitionSha256:acquisition?.evidenceSha256??null,releases:closed.releases,operations:ops,faults,complete:false,physicalQualified:false};
++    const evidenceBytes=encodeEvidenceDagV2(payload);check(evidenceBytes.length<=16777216,'CAPTURE_BUDGET');
+     cached={evidenceBytes,evidenceSha256:hash(evidenceBytes),savedEvidenceConsistent:closed.metadataConsistent,metadataConsistent:closed.metadataConsistent,complete:false,physicalQualified:false};
+    }
+@@ -412,9 +412,9 @@ function create({context,ownerPid,grant,plan,policy,normalStop,journal,makeBindi
+ }
+ 
+-export function createTypedCampaignSessionForTestV6(options){
++export function createTypedCampaignSessionForTestV7(options){
+  check(options.kind==='offline-test','TEST_ONLY');
+  return create({...options,testOnly:true,grant:null,assertActive:()=>{}});
+ }
+-export function createNativeTypedCampaignSessionV6({executionPermit,observationGrant,sourceBinding,catalogBytes,catalogSha256,trust,clock}){
++export function createNativeTypedCampaignSessionV7({executionPermit,observationGrant,sourceBinding,catalogBytes,catalogSha256,trust,clock}){
+  assertPgCpu1CellPermit(executionPermit,{action:'verify',native:true});verifyPgCpu1CellSource(executionPermit);
+  const s=verifyPgCpu1ObservationGrant(observationGrant,{native:true,parentOnly:true});
+@@ -428,17 +428,17 @@ export function createNativeTypedCampaignSessionV6({executionPermit,observationG
+   verifyBinding:binding=>{verifyPgCpu1CellSource(executionPermit);check(isPgCpu1SourceClosure(binding)&&binding.manifestSha256===sourceBinding.manifestSha256,'SOURCE_BINDING');return {stable:true,manifestSha256:binding.manifestSha256};},
+   openObserver:o=>createNativeObserverRpcV3({executionPermit,observationGrant,clock,...o}),
+-  openControl:({observer,deadlineParentMs})=>createNativeAcquisitionPipeV8({executionPermit,observationGrant,observationTransport:observer,clock,deadlineMs:deadlineParentMs}),
++  openControl:({observer,deadlineParentMs})=>createNativeAcquisitionPipeV9({executionPermit,observationGrant,observationTransport:observer,clock,deadlineMs:deadlineParentMs}),
+   makeParent:({observer})=>createPgCpu1OwnedParentBootstrapV3({grant:observationGrant,nativeTransport:observer,clock}),
+   makeParentProbe:({identity})=>createParentRuntimeThreadProbeV1({executionPermit,identity,context,clock}),
+   makeWorker:o=>createNativeTypedRuntimeWorkerV2({executionPermit,observationGrant,clock,...o}),
+   makeBinding:({control,parentEntry})=>{
+-   const fn=parentEntry.bindTypedPgCpu1AcquisitionV5;
++   const fn=parentEntry.bindTypedPgCpu1AcquisitionV6;
+    check(typeof fn==='function','BINDING_ENTRY');
+    return fn({startup:control.startup,profiles:control.profiles,normalStop:control.normalStop,context,executionPermit});
+   },
+-  closeOwned:({deadlineParentMs})=>[closeNativeAcquisitionHostsV8({executionPermit,deadlineMs:deadlineParentMs}),closeOwnedObserverRpcsV3({executionPermit,deadlineParentMs})]
++  closeOwned:({deadlineParentMs})=>[closeNativeAcquisitionHostsV9({executionPermit,deadlineMs:deadlineParentMs}),closeOwnedObserverRpcsV3({executionPermit,deadlineParentMs})]
+  });
+ }
+-export function assertTypedCampaignSessionV6(session,{native=false}={}){
++export function assertTypedCampaignSessionV7(session,{native=false}={}){
+  const s=sessions.get(session);check(s&&(!native||!s.testOnly),'PRIVATE_SESSION');return s;
+ }
+
+==================== DIFF: calibration/region-lab/lib/pgcpu1-typed-parent-entry-v5.mjs -> calibration/region-lab/lib/pgcpu1-typed-parent-entry-v6.mjs ====================
+diff --git a/calibration/region-lab/lib/pgcpu1-typed-parent-entry-v5.mjs b/calibration/region-lab/lib/pgcpu1-typed-parent-entry-v6.mjs
+index 99c9601..c1f6090 100644
+--- a/calibration/region-lab/lib/pgcpu1-typed-parent-entry-v5.mjs
++++ b/calibration/region-lab/lib/pgcpu1-typed-parent-entry-v6.mjs
+@@ -10,5 +10,5 @@ import {validateAcquisitionEmergencyProof,assertAcquisitionEmergencyProof} from
+ import {assertPgCpu1CellPermit,verifyPgCpu1CellSource,pgCpu1CellInput} from './pgcpu1-execution-authority-v1.mjs';
+ import {readPgCpu1PinnedRuntimeFile} from './pgcpu1-runtime-capture-v1.mjs';
+-import {assertTypedCampaignSessionV6} from './pgcpu1-typed-campaign-session-v6.mjs';
++import {assertTypedCampaignSessionV7} from './pgcpu1-typed-campaign-session-v7.mjs';
+ import {assertPgCpu1ParentClock} from './pgcpu1-parent-clock-v1.mjs';
+ import {attachPgCpu1PowerService} from './pgcpu1-power-port-v1.mjs';
+@@ -16,5 +16,5 @@ import {isPgCpu1SourceClosure} from './pgcpu1-source-closure-v1.mjs';
+ import {TYPED_OWNERSHIP_PROTOCOL} from './pgcpu1-typed-ownership-v2.mjs';
+ 
+-const check=(v,c)=>{if(!v)throw Error('PGCPU1_TYPED_PARENT_V5_'+c);};
++const check=(v,c)=>{if(!v)throw Error('PGCPU1_TYPED_PARENT_V6_'+c);};
+ const bindings=new WeakMap(),permits=new WeakMap();
+ const same=(a,b)=>{try{return enc(a).equals(enc(b));}catch{return false;}};
+@@ -59,5 +59,5 @@ function bind({startup,profiles,normalStop,context,configurationBytes,proposalBy
+ }
+ 
+-export function bindTypedPgCpu1AcquisitionV5({startup,profiles,normalStop,context,executionPermit}){
++export function bindTypedPgCpu1AcquisitionV6({startup,profiles,normalStop,context,executionPermit}){
+  assertPgCpu1CellPermit(executionPermit,{action:'verify',native:true});verifyPgCpu1CellSource(executionPermit);
+  check(!permits.has(executionPermit),'BIND_ONCE');
+@@ -66,5 +66,5 @@ export function bindTypedPgCpu1AcquisitionV5({startup,profiles,normalStop,contex
+  permits.set(executionPermit,binding);return binding;
+ }
+-export function bindTypedPgCpu1AcquisitionForTestV5(options){check(options.kind==='offline-test','TEST_ONLY');return bind({...options,testOnly:true});}
++export function bindTypedPgCpu1AcquisitionForTestV6(options){check(options.kind==='offline-test','TEST_ONLY');return bind({...options,testOnly:true});}
+ 
+ export function inspectTypedParentHostReadinessV5(runtime,binding,clock){
+@@ -98,5 +98,5 @@ function workload({binding,runtime,runtimeHooks,clock,configuration,assertActive
+    let done=false,timer,rearms=0;
+    const end=(error,value)=>{if(done)return;done=true;if(timer!==undefined)try{clock.clearTimer(timer);}catch(e){error??=e;}if(error){faults.push(error.message);reject(error);}else resolve(value);};
+-   const expire=()=>{let left;try{left=deadline-now();if(left>0&&++rearms<=32){timer=clock.setTimer(expire,left);return;}}catch(e){end(e);return;}end(Error('PGCPU1_TYPED_PARENT_V5_TIMEOUT:'+label));};
++   const expire=()=>{let left;try{left=deadline-now();if(left>0&&++rearms<=32){timer=clock.setTimer(expire,left);return;}}catch(e){end(e);return;}end(Error('PGCPU1_TYPED_PARENT_V6_TIMEOUT:'+label));};
+    Promise.resolve().then(()=>{check(now()<deadline,'DEADLINE');if(!cleanup)active();return fn();}).then(value=>{op.state='fulfilled';try{op.late=done||now()>=deadline;check(!op.late,'LATE:'+label);if(!cleanup)active();end(null,value);}catch(e){end(e);}},e=>{op.state='rejected';end(e);});
+    try{check(Number.isFinite(deadline)&&deadline>now(),'DEADLINE');timer=clock.setTimer(expire,deadline-now());}catch(e){end(e);}
+@@ -407,7 +407,7 @@ function workload({binding,runtime,runtimeHooks,clock,configuration,assertActive
+ }
+ 
+-export function createTypedPgCpu1WorkloadV5({executionPermit,runtime,runtimeHooks,clock}){
++export function createTypedPgCpu1WorkloadV6({executionPermit,runtime,runtimeHooks,clock}){
+  assertPgCpu1CellPermit(executionPermit,{action:'verify',native:true});verifyPgCpu1CellSource(executionPermit);
+- assertPgCpu1ParentClock(clock,{...clock,native:true});assertTypedCampaignSessionV6(runtime,{native:true});
++ assertPgCpu1ParentClock(clock,{...clock,native:true});assertTypedCampaignSessionV7(runtime,{native:true});
+  const binding=permits.get(executionPermit);check(binding,'BINDING_REQUIRED');
+  const ready=inspectTypedParentHostReadinessV5(runtime,binding,clock);
+@@ -417,3 +417,3 @@ export function createTypedPgCpu1WorkloadV5({executionPermit,runtime,runtimeHook
+  return workload({binding,runtime,runtimeHooks,clock,configuration:{ownerPid:executionPermit.ownerPid,launchToken:executionPermit.launchToken,parentDomain:executionPermit.context.parentDomain,inventoryBytes,inventorySha256:sha(inventoryBytes),manifestSha256:source.manifestSha256,helperSha256:pgCpu1CellInput(executionPermit,'helper-binary').sha256,binding:source,rootIds:executionPermit.plan.roots.map(x=>x.id)},assertActive:()=>{assertPgCpu1CellPermit(executionPermit,{action:'verify',native:true});verifyPgCpu1CellSource(executionPermit);}});
+ }
+-export function createTypedPgCpu1WorkloadForTestV5(options){check(options.kind==='offline-test'&&bindings.get(options.binding)?.testOnly===true,'TEST_ONLY');return workload({...options,assertActive:()=>{}});}
++export function createTypedPgCpu1WorkloadForTestV6(options){check(options.kind==='offline-test'&&bindings.get(options.binding)?.testOnly===true,'TEST_ONLY');return workload({...options,assertActive:()=>{}});}
+
+==================== DIFF: calibration/region-lab/lib/pgcpu1-typed-campaign-result-v5.mjs -> calibration/region-lab/lib/pgcpu1-typed-campaign-result-v6.mjs ====================
+diff --git a/calibration/region-lab/lib/pgcpu1-typed-campaign-result-v5.mjs b/calibration/region-lab/lib/pgcpu1-typed-campaign-result-v6.mjs
+index f589bb8..d87f6d7 100644
+--- a/calibration/region-lab/lib/pgcpu1-typed-campaign-result-v5.mjs
++++ b/calibration/region-lab/lib/pgcpu1-typed-campaign-result-v6.mjs
+@@ -1,11 +1,11 @@
+-import {decodeEvidenceDagV1,verifyEvidenceJsonRecipeV1} from './pgcpu1-evidence-dag-v1.mjs';
++import {decodeEvidenceDagV2,verifyEvidenceJsonRecipeV2} from './pgcpu1-evidence-dag-v2.mjs';
+ /** Private combined runtime/acquisition result v4 for typed session v5. Not native qualification or execution authority. */
+-import {assertTypedCampaignSessionV6} from './pgcpu1-typed-campaign-session-v6.mjs';
++import {assertTypedCampaignSessionV7} from './pgcpu1-typed-campaign-session-v7.mjs';
+ import {acquisitionHash as hash,sameContext} from './pgcpu1-acquisition-plan-v1.mjs';
+ 
+-const results=new WeakMap(),check=(v,c)=>{if(!v)throw Error('PGCPU1_TYPED_RESULT_V5_'+c);};
++const results=new WeakMap(),check=(v,c)=>{if(!v)throw Error('PGCPU1_TYPED_RESULT_V6_'+c);};
+ 
+-export function captureTypedCampaignRuntimeV5(session){
+- const s=assertTypedCampaignSessionV6(session),capture=session.capture();
++export function captureTypedCampaignRuntimeV6(session){
++ const s=assertTypedCampaignSessionV7(session),capture=session.capture();
+  const value={...capture,evidenceBytes:Buffer.from(capture.evidenceBytes)};
+  results.set(value,{session,testOnly:s.testOnly,context:s.context,sha256:hash(value.evidenceBytes)});
+@@ -13,17 +13,17 @@ export function captureTypedCampaignRuntimeV5(session){
+ }
+ 
+-export function verifyTypedCampaignRuntimeV5({runtime,permit,artifact,cleanup}){
++export function verifyTypedCampaignRuntimeV6({runtime,permit,artifact,cleanup}){
+  const s=results.get(runtime);
+  check(s&&(!permit.testOnly?!s.testOnly:true),'PRIVATE_RESULT');
+  check(runtime.savedEvidenceConsistent===true&&runtime.metadataConsistent===true&&runtime.complete===false&&runtime.physicalQualified===false&&Buffer.isBuffer(runtime.evidenceBytes)&&runtime.evidenceBytes.length<=16777216&&hash(runtime.evidenceBytes)===s.sha256&&runtime.evidenceSha256===s.sha256,'BYTES');
+  check(cleanup.complete===true,'CLEANUP_REQUIRED');
+- const p=decodeEvidenceDagV1(runtime.evidenceBytes);
+- check(p.format==='pgcpu1-typed-campaign-runtime-v5'&&sameContext(p.context,s.context)&&p.context.runId===permit.context.runId&&p.context.cellId===permit.cellId&&p.context.generation===permit.context.generation&&p.context.scopeToken===permit.context.scopeToken&&p.metadataConsistent===true&&p.cleanupComplete===true&&p.complete===false&&p.physicalQualified===false,'CONTEXT');
++ const p=decodeEvidenceDagV2(runtime.evidenceBytes);
++ check(p.format==='pgcpu1-typed-campaign-runtime-v6'&&sameContext(p.context,s.context)&&p.context.runId===permit.context.runId&&p.context.cellId===permit.cellId&&p.context.generation===permit.context.generation&&p.context.scopeToken===permit.context.scopeToken&&p.metadataConsistent===true&&p.cleanupComplete===true&&p.complete===false&&p.physicalQualified===false,'CONTEXT');
+  check(p.cutoffParentMs===cleanup.cutoffParentMs&&p.exposureStartParentMs===artifact.exposureStartParentMs&&p.exposureEndParentMs===artifact.exposureEndParentMs&&p.exposureStartParentMs!==null&&p.exposureEndParentMs!==null,'WINDOW');
+- const bytes=verifyEvidenceJsonRecipeV1(p.sourceRuntime);check(hash(bytes)===p.sourceRuntimeSha256,'RUNTIME_HASH');
++ const bytes=verifyEvidenceJsonRecipeV2(p.sourceRuntime);check(hash(bytes)===p.sourceRuntimeSha256,'RUNTIME_HASH');
+  const data=JSON.parse(bytes);
+  check(data.metadataConsistent===true&&data.complete===false&&data.physicalQualified===false&&sameContext(data.context,p.context),'RUNTIME_CONSISTENCY');
+  check(p.acquisitionSealConsistent===true,'ACQUISITION_REQUIRED');
+- const ab=verifyEvidenceJsonRecipeV1(p.sourceAcquisition);check(hash(ab)===p.sourceAcquisitionSha256,'ACQUISITION_HASH');
++ const ab=verifyEvidenceJsonRecipeV2(p.sourceAcquisition);check(hash(ab)===p.sourceAcquisitionSha256,'ACQUISITION_HASH');
+  const acquisition=JSON.parse(ab);
+  check(acquisition.format==='pgcpu1-required-acquisition-evidence-v1'&&sameContext(acquisition.context,p.context)&&acquisition.cutoffParentMs===p.cutoffParentMs&&acquisition.metadataConsistent===true&&acquisition.seal?.metadataConsistent===true&&acquisition.complete===false&&acquisition.physicalQualified===false&&acquisition.boundSealInput&&acquisition.sources,'ACQUISITION_SCOPE');
+
+==================== DIFF: calibration/region-lab/lib/pgcpu1-typed-campaign-cell-v6.mjs -> calibration/region-lab/lib/pgcpu1-typed-campaign-cell-v7.mjs ====================
+diff --git a/calibration/region-lab/lib/pgcpu1-typed-campaign-cell-v6.mjs b/calibration/region-lab/lib/pgcpu1-typed-campaign-cell-v7.mjs
+index d498e03..431d276 100644
+--- a/calibration/region-lab/lib/pgcpu1-typed-campaign-cell-v6.mjs
++++ b/calibration/region-lab/lib/pgcpu1-typed-campaign-cell-v7.mjs
+@@ -1,11 +1,11 @@
+ /** Versioned cell wiring v5; connects required-seal session v5, parent entry v4 and campaign v6. */
+-import {assertTypedCampaignSessionV6,createNativeTypedCampaignSessionV6} from './pgcpu1-typed-campaign-session-v6.mjs';
+-import {captureTypedCampaignRuntimeV5} from './pgcpu1-typed-campaign-result-v5.mjs';
+-import {runPgCpu1ObservedCampaignV7} from './pgcpu1-observed-campaign-v7.mjs';
++import {assertTypedCampaignSessionV7,createNativeTypedCampaignSessionV7} from './pgcpu1-typed-campaign-session-v7.mjs';
++import {captureTypedCampaignRuntimeV6} from './pgcpu1-typed-campaign-result-v6.mjs';
++import {runPgCpu1ObservedCampaignV8} from './pgcpu1-observed-campaign-v8.mjs';
+ 
+-const check=(v,c)=>{if(!v)throw Error('PGCPU1_TYPED_CELL_V6_'+c);};
++const check=(v,c)=>{if(!v)throw Error('PGCPU1_TYPED_CELL_V7_'+c);};
+ 
+-export function createTypedCampaignCellV6({session,clock,binding,hardStopMs,createWorkload}){
+- assertTypedCampaignSessionV6(session);check(Number.isFinite(hardStopMs)&&typeof createWorkload==='function','CONFIG');
++export function createTypedCampaignCellV7({session,clock,binding,hardStopMs,createWorkload}){
++ assertTypedCampaignSessionV7(session);check(Number.isFinite(hardStopMs)&&typeof createWorkload==='function','CONFIG');
+  let workload=null,prepared=false,preparing=null;
+  const runtimeHooks=Object.freeze({beforeExposure:o=>session.beforeExposure(o),afterDrain:o=>session.afterDrain(o),close:o=>session.close(o),snapshot:()=>session.snapshot()});
+@@ -40,6 +40,6 @@ export function createTypedCampaignCellV6({session,clock,binding,hardStopMs,crea
+       source.then(resolve,reject);
+       const left=cutoffParentMs-clock.now();
+-      if(left<=0)return reject(Error('PGCPU1_TYPED_CELL_V6_CLEANUP_DEADLINE'));
+-      timer=clock.setTimer(()=>reject(Error('PGCPU1_TYPED_CELL_V6_CLEANUP_TIMEOUT')),left);
++      if(left<=0)return reject(Error('PGCPU1_TYPED_CELL_V7_CLEANUP_DEADLINE'));
++      timer=clock.setTimer(()=>reject(Error('PGCPU1_TYPED_CELL_V7_CLEANUP_TIMEOUT')),left);
+      });
+      okay=result.cleanupComplete===true&&clock.now()<cutoffParentMs;
+@@ -48,20 +48,20 @@ export function createTypedCampaignCellV6({session,clock,binding,hardStopMs,crea
+    return {cleanupComplete:okay,complete:false,physicalQualified:false};
+   },
+-  capture:()=>captureTypedCampaignRuntimeV5(session),
++  capture:()=>captureTypedCampaignRuntimeV6(session),
+   snapshot:()=>({runtime:session.snapshot(),workload:workload?.snapshot?.()??null,prepared})
+  });
+ }
+ 
+-export function runPgCpu1TypedObservedCampaignV6({typedInputs,...options}){
++export function runPgCpu1TypedObservedCampaignV7({typedInputs,...options}){
+  check(typeof typedInputs==='function'&&!Object.hasOwn(options,'createCell'),'FACTORY');
+- return runPgCpu1ObservedCampaignV7({
++ return runPgCpu1ObservedCampaignV8({
+   ...options,
+   createCell:({permit,clock})=>{
+    const inputs=typedInputs({permit,clock});check(inputs&&!inputs.then,'INPUTS');
+-   const session=createNativeTypedCampaignSessionV6({...inputs,sourceBinding:inputs.binding,executionPermit:permit,clock});
+-   return createTypedCampaignCellV6({
++   const session=createNativeTypedCampaignSessionV7({...inputs,sourceBinding:inputs.binding,executionPermit:permit,clock});
++   return createTypedCampaignCellV7({
+     session,clock,binding:inputs.binding,hardStopMs:inputs.hardStopMs,
+     createWorkload:({parentEntry,runtime,runtimeHooks})=>{
+-     const fn=parentEntry.createTypedPgCpu1WorkloadV5;
++     const fn=parentEntry.createTypedPgCpu1WorkloadV6;
+      check(typeof fn==='function','WORKLOAD_ENTRY');
+      return fn({executionPermit:permit,clock,runtime,runtimeHooks});
+
+==================== DIFF: calibration/region-lab/lib/pgcpu1-observed-campaign-v7.mjs -> calibration/region-lab/lib/pgcpu1-observed-campaign-v8.mjs ====================
+diff --git a/calibration/region-lab/lib/pgcpu1-observed-campaign-v7.mjs b/calibration/region-lab/lib/pgcpu1-observed-campaign-v8.mjs
+index 02f7739..bb60d5d 100644
+--- a/calibration/region-lab/lib/pgcpu1-observed-campaign-v7.mjs
++++ b/calibration/region-lab/lib/pgcpu1-observed-campaign-v8.mjs
+@@ -1,5 +1,5 @@
+ /** Ordered campaign orchestration v6: wires PgCpu1ObservedQualificationCoordinatorV3,
+- * verifyPgCpu1SavedCellV2, and verifyTypedCampaignRuntimeV5. No CLI, native defaults, or receipt writer. */
+-import {verifyTypedCampaignRuntimeV5} from './pgcpu1-typed-campaign-result-v5.mjs';
++ * verifyPgCpu1SavedCellV2, and verifyTypedCampaignRuntimeV6. No CLI, native defaults, or receipt writer. */
++import {verifyTypedCampaignRuntimeV6} from './pgcpu1-typed-campaign-result-v6.mjs';
+ import {consumePgCpu1Attempt,beginPgCpu1Cell,finishPgCpu1Cell,closePgCpu1Cell,inspectPgCpu1Authority,abortPgCpu1Authority,verifyPgCpu1CellSource,pgCpu1CellInput} from './pgcpu1-execution-authority-v1.mjs';
+ import {PgCpu1ObservedQualificationCoordinatorV3} from './pgcpu1-observed-coordinator-v3.mjs';
+@@ -11,9 +11,9 @@ import {analyzePgCpu1NineCellQualification} from './pgcpu1-nine-cell-analysis-v1
+ import {pgCpu1Hash,PGCPU1_PROPOSAL_SHA256} from './pgcpu1-spec-v1.mjs';
+ 
+-const check=(v,c)=>{if(!v)throw Error(`PGCPU1_CAMPAIGN_V7_${c}`);};
++const check=(v,c)=>{if(!v)throw Error(`PGCPU1_CAMPAIGN_V8_${c}`);};
+ const json=x=>Buffer.from(JSON.stringify(x)+'\n');
+ const active=new WeakSet();
+ 
+-export async function runPgCpu1ObservedCampaignV7({authority,createClock,createCell,store,methodBytes,sourceManifestSha256}){
++export async function runPgCpu1ObservedCampaignV8({authority,createClock,createCell,store,methodBytes,sourceManifestSha256}){
+  check(authority&&typeof createClock==='function'&&typeof createCell==='function'&&store&&typeof store.writeExclusive==='function'&&typeof store.read==='function'&&Buffer.isBuffer(methodBytes)&&pgCpu1Hash(methodBytes)===PGCPU1_PROPOSAL_SHA256&&/^[a-f0-9]{64}$/.test(sourceManifestSha256),'CONFIG');
+  const initial=inspectPgCpu1Authority(authority);check(!active.has(authority)&&!initial.attemptConsumed&&!initial.fenced,'ONCE');active.add(authority);
+@@ -30,6 +30,6 @@ export async function runPgCpu1ObservedCampaignV7({authority,createClock,createC
+    let done=false,timer=null,rearms=0;const source={label,state:'pending',late:false};sources.push(source);
+    return new Promise((resolve,reject)=>{
+-    const finish=(ok,value)=>{if(done)return;done=true;if(timer!==null){try{clock.clearTimer(timer);}catch(e){issues.push('TIMER_CANCEL:'+label);ok=false;value=Error('PGCPU1_CAMPAIGN_V7_TIMER_CANCEL:'+label);}}ok?resolve(value):reject(value instanceof Error?value:Error(`PGCPU1_CAMPAIGN_V7_${label}`));};
+-    const expire=()=>{try{const t=clock.now();if(t<deadline){check(++rearms<=32,'EARLY_TIMER');timer=clock.setTimer(expire,deadline-t);return;}}catch{}finish(false,Error(`PGCPU1_CAMPAIGN_V7_TIMEOUT:${label}`));};
++    const finish=(ok,value)=>{if(done)return;done=true;if(timer!==null){try{clock.clearTimer(timer);}catch(e){issues.push('TIMER_CANCEL:'+label);ok=false;value=Error('PGCPU1_CAMPAIGN_V8_TIMER_CANCEL:'+label);}}ok?resolve(value):reject(value instanceof Error?value:Error(`PGCPU1_CAMPAIGN_V8_${label}`));};
++    const expire=()=>{try{const t=clock.now();if(t<deadline){check(++rearms<=32,'EARLY_TIMER');timer=clock.setTimer(expire,deadline-t);return;}}catch{}finish(false,Error(`PGCPU1_CAMPAIGN_V8_TIMEOUT:${label}`));};
+     try{check(clock.now()<deadline,'DEADLINE');timer=clock.setTimer(expire,deadline-clock.now());}catch(e){source.state='not-started';finish(false,e);return;}
+     Promise.resolve().then(()=>{check(clock.now()<deadline,'DEADLINE');return fn();}).then(v=>{source.state='fulfilled';source.late=done;try{check(clock.now()<deadline,'LATE_RESULT');finish(true,v);}catch(e){finish(false,e);}},e=>{source.state='rejected';source.late=done;finish(false,e);});
+@@ -77,5 +77,5 @@ export async function runPgCpu1ObservedCampaignV7({authority,createClock,createC
+     verifyPgCpu1SavedCellV2(artifact,registration);check(mapped.reasons.length===0,'CELL_INVALID');
+    }catch(e){issues.push(e.message);stopped=true;}
+-   try{check(parts&&clock&&cleanup,'NO_CAPTURE_STATE');const runtime=await bound('runtime-cached-copy',()=>parts.capture({permit,artifact,cleanup,cachedOnly:true}),clock.now()+5000);runtimeResult=runtime;verifyTypedCampaignRuntimeV5({runtime,permit,artifact,cleanup});}catch(e){issues.push(e.message);stopped=true;}
++   try{check(parts&&clock&&cleanup,'NO_CAPTURE_STATE');const runtime=await bound('runtime-cached-copy',()=>parts.capture({permit,artifact,cleanup,cachedOnly:true}),clock.now()+5000);runtimeResult=runtime;verifyTypedCampaignRuntimeV6({runtime,permit,artifact,cleanup});}catch(e){issues.push(e.message);stopped=true;}
+    const entry={cellId:permit.cellId,seed:permit.plan.seed,rps:permit.plan.rps,repetition:permit.plan.repetition};
+    try{
+@@ -100,4 +100,4 @@ export async function runPgCpu1ObservedCampaignV7({authority,createClock,createC
+  }catch(e){saveFailed=true;events.push({label:'FINAL_SAVE_OR_ANALYSIS_FAILED',reason:e.message});}
+  if(analysis&&(saveFailed||cells.some(x=>x.issues.length)))analysis={...analysis,classification:'inconclusive',issues:[...(analysis.issues??[]),{reason:'CAMPAIGN_OPERATION_OR_SAVE_FAILURE'}]};
+- return {format:'pgcpu1-observed-campaign-v7',runId:initial.runId,stopped,saveFailed,cells,events,manifestRef,analysis,physicalQualificationAccepted:false,fittingAuthorized:false,stage8Complete:false};
++ return {format:'pgcpu1-observed-campaign-v8',runId:initial.runId,stopped,saveFailed,cells,events,manifestRef,analysis,physicalQualificationAccepted:false,fittingAuthorized:false,stage8Complete:false};
+ }

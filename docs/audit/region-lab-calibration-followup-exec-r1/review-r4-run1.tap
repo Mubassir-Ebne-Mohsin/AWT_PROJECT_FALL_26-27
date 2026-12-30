@@ -1,0 +1,120 @@
+﻿TAP version 13
+# Subtest: 1. fs-store: atomic writes, exact byte accounting, immutability, tamper detection, lockfile, caps
+ok 1 - 1. fs-store: atomic writes, exact byte accounting, immutability, tamper detection, lockfile, caps
+  ---
+  duration_ms: 323.9726
+  type: 'test'
+  ...
+# Subtest: 2. fs-store: provisional checkpoint & sealed finalization immutability + traversal rejection
+ok 2 - 2. fs-store: provisional checkpoint & sealed finalization immutability + traversal rejection
+  ---
+  duration_ms: 126.583
+  type: 'test'
+  ...
+# Subtest: 3. receipt-gate: packet pin PASS, inactive receipt fails closed, atomic single-slot attempt
+ok 3 - 3. receipt-gate: packet pin PASS, inactive receipt fails closed, atomic single-slot attempt
+  ---
+  duration_ms: 34.9088
+  type: 'test'
+  ...
+# Subtest: 4. CLI & old-space enforcement: fails closed before creating study dir or consuming attempt
+ok 4 - 4. CLI & old-space enforcement: fails closed before creating study dir or consuming attempt
+  ---
+  duration_ms: 1014.4078
+  type: 'test'
+  ...
+# Subtest: 5. offline-executor end-to-end (real fs-store, real frozen fits, real V2 binding, fake fast engine): slot 1 stop/reserve + slot 2 resume/skip
+ok 5 - 5. offline-executor end-to-end (real fs-store, real frozen fits, real V2 binding, fake fast engine): slot 1 stop/reserve + slot 2 resume/skip
+  ---
+  duration_ms: 16371.527
+  type: 'test'
+  ...
+# Subtest: 6. Gap 1: studyDir relocation & studyId binding rejected across CLI, executor, and receipt gate
+ok 6 - 6. Gap 1: studyDir relocation & studyId binding rejected across CLI, executor, and receipt gate
+  ---
+  duration_ms: 699.6042
+  type: 'test'
+  ...
+# Subtest: 7. Gap 2: admitted construction/profile/adaptation failure retained durably without retry
+ok 7 - 7. Gap 2: admitted construction/profile/adaptation failure retained durably without retry
+  ---
+  duration_ms: 6028.8484
+  type: 'test'
+  ...
+# Subtest: 8. Gap 3: slow checkpoint and summary persistence included in elapsed-time wall limits
+ok 8 - 8. Gap 3: slow checkpoint and summary persistence included in elapsed-time wall limits
+  ---
+  duration_ms: 5311.661
+  type: 'test'
+  ...
+# Subtest: 9. Gap 4: redirected ancestor junction/symlink rejected before directory creation (fsOps spy)
+ok 9 - 9. Gap 4: redirected ancestor junction/symlink rejected before directory creation (fsOps spy)
+  ---
+  duration_ms: 12.2023
+  type: 'test'
+  ...
+# Subtest: 10. Finalization regressions 1 & 6: slow persistence carried into next slot & multi-slot cumulative cap enforced
+ok 10 - 10. Finalization regressions 1 & 6: slow persistence carried into next slot & multi-slot cumulative cap enforced
+  ---
+  duration_ms: 9248.1774
+  type: 'test'
+  ...
+# Subtest: 11. Positive-evidence regressions: post-seal timing failure WITH failure-marker byte-cap/IO failures ALL block continuation
+ok 11 - 11. Positive-evidence regressions: post-seal timing failure WITH failure-marker byte-cap/IO failures ALL block continuation
+  ---
+  duration_ms: 13444.1233
+  type: 'test'
+  ...
+# Subtest: 12. Interruption at every terminal transition & tampered/mismatched/replayed evidence ALL rejected
+not ok 12 - 12. Interruption at every terminal transition & tampered/mismatched/replayed evidence ALL rejected
+  ---
+  duration_ms: 21795.3815
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\pilots\\service-variability-followup-exec-r1\\exec.test.mjs:747:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /INVALID_CONTINUATION_SLOT/. Input:
+    
+    'Error: CONTINUATION_PENDING_SEAL_MISSING'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: 'CONTINUATION_PENDING_SEAL_MISSING'
+  stack: |-
+    check (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-r2/contract.mjs:7:50)
+    executeOfflineSlot (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-followup-exec-r1/offline-executor.mjs:168:7)
+    file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-followup-exec-r1/exec.test.mjs:839:25
+    getActual (node:assert:611:5)
+    strict.throws (node:assert:759:24)
+    TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-followup-exec-r1/exec.test.mjs:839:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-followup-exec-r1/exec.test.mjs:839:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 13. Finalization byte cap: provisional, pending-seal, commit, and failure-marker writes obey cumulative byte cap
+ok 13 - 13. Finalization byte cap: provisional, pending-seal, commit, and failure-marker writes obey cumulative byte cap
+  ---
+  duration_ms: 237.5826
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 12
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 75171.6814

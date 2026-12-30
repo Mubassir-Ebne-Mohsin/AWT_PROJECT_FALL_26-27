@@ -1,0 +1,30 @@
+✖ LP03 exact bytes: split UTF8/CRLF,coalesced frames,copied buffer immunity and fragmented real protocol (3.7039ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 151.3469
+
+✖ failing tests:
+
+test at calibration\region-lab\test\timing-r2-low-perturbation-diag.test.mjs:353:1
+✖ LP03 exact bytes: split UTF8/CRLF,coalesced frames,copied buffer immunity and fragmented real protocol (3.7039ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  134 !== 174
+  
+      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r2-low-perturbation-diag.test.mjs:355:379)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 134,
+    expected: 174,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

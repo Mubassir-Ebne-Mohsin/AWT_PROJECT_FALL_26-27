@@ -1,0 +1,16 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import{pathToFileURL}from'node:url';
+const root='C:/ADVANCED WEB TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE';
+const{runStageBValidationR2,runStageBPhase3ControlledSuiteR2}=await import(pathToFileURL(root+'/calibration/region-lab/lib/timing-r2-stage-b-runner.mjs'));
+const receipt={...JSON.parse(fs.readFileSync(root+'/calibration/region-lab/approval.timing-feasibility-r2.json')),stageBCompilationAndNativeAuthorized:true,stageBPacketSha256:'d'.repeat(64)};
+let at=0,id=0;const timers=new Map();const now=()=>at,setTimer=(fn,ms)=>{timers.set(++id,{fn,target:at+ms});return id;},clearTimer=i=>timers.delete(i);
+const settle=async()=>{for(let i=0;i<30;i++)await Promise.resolve();};
+let finishCleanup;const cleanupGate=new Promise(r=>finishCleanup=r);let cleanupStarted=false,cleanupFinished=false,returned=false,saved=false;
+const checks=Array.from({length:10},(_,i)=>({id:'c'+i,order:i+1,run:()=>new Promise(()=>{}),onAbort:async()=>{cleanupStarted=true;await cleanupGate;cleanupFinished=true;}}));
+const p=runStageBValidationR2({receipt,packetSha256:'d'.repeat(64),root,now,setTimer,clearTimer,existsFn:()=>false,writeExclusiveFn:()=>{saved=true;},packet:{hostGatesAndResourceBudgets:{maxStageBWallClockBudgetMs:180000,exclusiveSummaryFile:'synthetic-only.json'},decisionAndStoppingRules:{numericalSufficientMarginCriterion:{}}},runBuild:async()=>({}),runPhase1:async()=>({operationalFailures:0}),runPhase2:async()=>({operationalFailures:0}),runPhase3:({totalDeadlineAt})=>runStageBPhase3ControlledSuiteR2({checks,now,setTimer,clearTimer,timeOrigin:1000000,phaseWatchdogMs:200000,totalDeadlineAt})}).then(s=>{returned=true;return s;});
+await settle();at=180000;for(const [i,t]of[...timers]){if(t.target<=at){timers.delete(i);t.fn();}}await settle();
+const snapshot={summaryReturned:returned,summarySaved:saved,cleanupStarted,cleanupFinished,activeTimerCount:timers.size};
+assert.equal(snapshot.summaryReturned,true);assert.equal(snapshot.summarySaved,true);assert.equal(cleanupStarted,true);assert.equal(cleanupFinished,false);assert.ok(timers.size>0);
+const summary=await p;assert.equal(summary.phase3,null);assert.equal(summary.decision.passed,false);
+finishCleanup();await settle();assert.equal(cleanupFinished,true);assert.equal(timers.size,0);
+const evidence={finding:'Outer total watchdog returns and writes final summary before actual Phase3 bounded owned cleanup completes',snapshotAtReturn:snapshot,summaryPhase3:summary.phase3,decision:summary.decision,afterReleasingCleanup:{cleanupFinished,activeTimerCount:timers.size},nativeExecutions:0};
+fs.writeFileSync(new URL('./codex-r2-independent-cleanup.json',import.meta.url),JSON.stringify(evidence,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify(evidence,null,2));

@@ -1,0 +1,96 @@
+[
+  {
+    "cell": {
+      "cellId": "pg-stability-r1-sleep-40-seed6011",
+      "query": "sleep",
+      "rps": 40,
+      "seed": 6011,
+      "repetition": 1,
+      "position": 1
+    },
+    "validity": {
+      "valid": false,
+      "reasons": [
+        "unsent/expired root",
+        "send lateness",
+        "pool event lineage"
+      ]
+    },
+    "statistics": {
+      "queryElapsed": {
+        "count": 392,
+        "mean": 16.052159183673528,
+        "p50": 15.951700000001438,
+        "p95": 16.70600000000195,
+        "p99": 24.333299999998417
+      },
+      "checkoutWait": {
+        "count": 392,
+        "mean": 1.845830102040685,
+        "p50": 0.06619999999747961,
+        "p95": 15.890500000001339,
+        "p99": 31.68419999999969
+      },
+      "connectionHeldLower": {
+        "count": 392,
+        "mean": 16.07936581632644,
+        "p50": 15.972799999999552,
+        "p95": 16.73110000000088,
+        "p99": 24.34219999999914
+      },
+      "connectionHeldUpper": {
+        "count": 392,
+        "mean": 16.131854081632532,
+        "p50": 16.016200000001845,
+        "p95": 16.792900000000373,
+        "p99": 24.392400000000634
+      },
+      "release": {
+        "count": 392,
+        "mean": 0.05248826530608924,
+        "p50": 0.03749999999854481,
+        "p95": 0.10540000000037253,
+        "p99": 0.2199000000000524
+      },
+      "workerRoundtrip": {
+        "count": 392,
+        "mean": 18.353395663265335,
+        "p50": 16.487300000000687,
+        "p95": 32.38330000000133,
+        "p99": 47.93760000000111
+      }
+    },
+    "correlations": {
+      "global": {
+        "status": "available",
+        "count": 392,
+        "r": 0.07007925971546808
+      },
+      "connections": {
+        "worker-generation-1:c1": {
+          "status": "available",
+          "count": 202,
+          "r": -0.023660296170694164
+        },
+        "worker-generation-1:c2": {
+          "status": "available",
+          "count": 190,
+          "r": 0.09990590196517991
+        }
+      }
+    },
+    "clientOutcomes": {
+      "success": 605,
+      "timeout": 0,
+      "queue_full": 0,
+      "error": 0,
+      "not_sent": 0
+    },
+    "connectionEvents": {
+      "connected": 2,
+      "removed": 2
+    },
+    "acceptance": false,
+    "productionCalibrated": false
+  }
+]

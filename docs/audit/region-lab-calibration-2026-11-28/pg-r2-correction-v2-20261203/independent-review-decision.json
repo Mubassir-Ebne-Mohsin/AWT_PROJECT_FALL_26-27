@@ -1,0 +1,37 @@
+{
+  "dateLocal": "2026-12-03",
+  "reviewer": "Averroes",
+  "agentId": "01a23d06-26e4-7c82-8579-1f47f14286fe",
+  "verdict": "ACCEPTED_SOURCE_ONLY_PACKET",
+  "packageSha256": "c2c778f8b03b371a99f3bc4958ed187b0275da8eef8568b6b465a79838a79a2c",
+  "inventorySha256": "8ec7c2e6fe4565230b1f9de826d90fd0ac66b4461adcd058fa072550b3721f40",
+  "sourcePinsVerified": 49,
+  "p1": 0,
+  "p2": 0,
+  "scope": "Five PostgreSQL diagnostic corrections, conservative unresolved late-startup cleanup, then narrow final integration-test/pin delta review. Not native containment or physical acceptance.",
+  "initialReview": {
+    "p1": 0,
+    "p2": 1,
+    "finding": "Aborted pg_ctl may leave PostgreSQL still starting; free-port snapshot cannot prove quiescence.",
+    "correction": "Track start-issued vs startup-confirmed; unconfirmed start remains unresolved even if port currently free.",
+    "regression": "FIX-12 fake-process race"
+  },
+  "independentlyRun": {
+    "selectedSyntheticTestsBeforeFinalDelta": 17,
+    "excluded": "PGR2-06 invokes --measure in a fail-closed fixture; reviewer intentionally did not execute it.",
+    "finalDeltaTest": "FIX-13 PASS",
+    "mutationsRerun": false
+  },
+  "mainEvidence": {
+    "tests": 19,
+    "mutations": 15,
+    "offlineChecks": 13
+  },
+  "finalStatement": "ACCEPTED for the current exact source-only packet:0P1/P2in reviewed delta.49/49pins match.Only test-file pin changed from preserved candidate1.Production sources,gates,namespace unchanged. Prior five-correction and conservative late-startup acceptance carries forward.",
+  "auditMetadataNote": "Reviewer noted stale preparation.json candidate1 identity; reconciled to current final-verification.json without source/proposal changes; original metadata remains candidate1-preparation.json.",
+  "nativeExecuted": false,
+  "postgresStarted": false,
+  "receiptActivated": false,
+  "physicalExecutionAuthorized": false,
+  "stage8Complete": false
+}

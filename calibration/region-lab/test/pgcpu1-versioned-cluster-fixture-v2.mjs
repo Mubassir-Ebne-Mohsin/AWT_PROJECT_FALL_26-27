@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';import path from 'node:path';
+import {authorityFixture} from './pgcpu1-authority-fixture-v1.mjs';
+import {createPgCpu1ObservedClusterV2} from '../lib/pgcpu1-observed-cluster-v2.mjs';
+import {consumePgCpu1Attempt,beginPgCpu1Cell,pgCpu1CellWorkspace} from '../lib/pgcpu1-execution-authority-v1.mjs';
+import {Clock} from './pgcpu1-deferred-cell-fixture-v2.mjs';
+import {pgCpu1Hash as hash} from '../lib/pgcpu1-spec-v1.mjs';
+export function versionedClusterFixture(options={}){
+ const authority=authorityFixture(),parent=authority.make();consumePgCpu1Attempt(parent);const permit=beginPgCpu1Cell(parent,0),scope=pgCpu1CellWorkspace(permit),files=new Map(),dirs=new Set([path.resolve(scope.workspace),scope.runtimeRoot]),commands=[],norm=p=>path.resolve(p),bin='C:/Program Files/PostgreSQL/17/bin';
+ let failedRead=false;const fakeFs={existsSync:p=>files.has(norm(p))||dirs.has(norm(p)),mkdirSync:p=>dirs.add(norm(p)),realpathSync:n=>norm(n),writeFileSync:(p,b,o)=>{if(o.flag==='wx'&&files.has(norm(p)))throw Error('exists');files.set(norm(p),Buffer.from(b));},readFileSync:(p,e)=>{if(options.pidReadFailOnce&&!failedRead&&norm(p).endsWith('postmaster.pid')){failedRead=true;throw Error('transient PID read failure');}const b=files.get(norm(p));if(!b)throw Error('missing:'+p);return e?b.toString():b;}};
+ const pins=Object.fromEntries(['initdb.exe','postgres.exe','pg_ctl.exe','createdb.exe'].map(n=>{const b=Buffer.from(n);files.set(norm(path.join(bin,n)),b);return [n,hash(b)];}));
+ const data=path.join(scope.runtimeRoot,permit.context.runId,'data');
+ const clock=new Clock(),events=[];let nativePid=100;const body=async(file,args)=>{commands.push({file,args});if(file.endsWith('initdb.exe'))dirs.add(norm(data));if(args.at(-1)==='start'){files.set(norm(path.join(data,'postmaster.pid')),Buffer.from('900\n'+data+'\n1796330000\n'));files.set(norm(path.join(data,'postmaster.opts')),Buffer.from('"'+path.resolve(bin,'postgres.exe')+'" "-D" "'+(options.foreignData?'C:/other':data)+'" "-h" "127.0.0.1" "-p" "55470"'));if(options.startFailed)throw Error('start timed out after server launch');}if(args.at(-1)==='status')return {stdout:'pg_ctl: server is running (PID: '+(options.foreignPid?901:900)+')\n',stderr:''};if(args.at(-1)==='stop')files.delete(norm(path.join(data,'postmaster.pid')));return {stdout:'',stderr:''};};
+ const execute=(file,args,opts)=>{const operation=body(file,args,opts);operation.child={pid:++nativePid};return operation;};
+ const cluster=createPgCpu1ObservedClusterV2({executionPermit:permit,mode:'source-engineering',...scope,runId:permit.context.runId,generation:permit.context.generation,scopeToken:permit.context.scopeToken,launchToken:permit.launchToken,now:clock.now,setTimer:clock.set,clearTimer:clock.clear,commandObserver:{event:e=>{events.push(e);return options.observer?options.observer(e):Promise.resolve({complete:true});}},portFree:async()=>true,fs:fakeFs,execute,binaryPins:pins});return {cluster,files,commands,clock,events,bin,data,emergency:path.join(scope.runtimeRoot,permit.context.runId,'emergency-pg_ctl.exe')};
+}

@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-17",
+  "scope": "I2_OWNER_BOUND_REQUEST_USAGE_AND_REVIEW_UI",
+  "status": "SOURCE_AND_DOM_VERIFIED_PENDING_ISOLATED_DB_HTTP_BROWSER",
+  "featureComplete": false,
+  "liveModelCalls": 0,
+  "liveEnabledBinding": false,
+  "credentialsRead": false,
+  "ownerServicesTouched": false,
+  "migrationApplied": false,
+  "fullIntegrationRerun": false,
+  "tests": {
+    "backend": 37,
+    "newUi": 10,
+    "newApi": 5,
+    "unchangedClient": 29
+  },
+  "focusedTypechecks": {
+    "backend": "PASS",
+    "frontend": "PASS"
+  },
+  "faults": {
+    "backend": 6,
+    "ui": 2,
+    "sourceFilesMutated": false
+  },
+  "historicalEvidence": {
+    "originalRunArtifactsUnchanged": 47,
+    "closureArtifactsUnchanged": 5,
+    "previousAdapterPinsUnchanged": 6,
+    "priorSourceRuntimeAndNativePins": 1030,
+    "intentionalSourceDrift": [
+      "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/investigation-lifecycle.schema.ts",
+      "nest-boilerplate/nest-boilerplate/src/modules/ai/ai.module.ts"
+    ],
+    "unexpectedDrift": 0
+  },
+  "files": [
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/ai.module.ts",
+      "sha256": "565098f81fa66b1150a44b7b5dc3b424b329114f25c92d1de0aadf458d5e08c8"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/investigation-lifecycle.schema.ts",
+      "sha256": "3217997133eeffc14f6b17288df16c777ddc6b46f3ad8ba77bc1e381552b6d17"
+    },
+    {
+      "path": "web/src/components/workspace/workspace.tsx",
+      "sha256": "cc6186d7aa0f209b01fb326ca50712915de055af604bcf41b45c9feb78ab4b27"
+    },
+    {
+      "path": "web/src/lib/api/client.ts",
+      "sha256": "e660b50d3b2ea003ce8ae6b19010354e9164808524dd9f9471adec65059a1f7b"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/investigation-model-request.schema.ts",
+      "sha256": "492d5025bd21f9dc5ed27209380fe72d7cb593ddb2b4c05fe6a985edac745812"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/database/migrations/1797500001000-InvestigationModelRequests.ts",
+      "sha256": "36b94210f212240240ea6a1c1de5f61127fb35e816884c60a9ea5d6d2fc242c7"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/entities/investigation-model-request.entity.ts",
+      "sha256": "68bdc132795d2aa16736b7753d8f561869ebea10200b5744ec9e30b777cf0fa3"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation-model.service.ts",
+      "sha256": "8a294a310c63b4783612f4558d4a98f1cd355e92677ca0550cef148ae3fa1e23"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation-model.service.spec.ts",
+      "sha256": "c6356802f4b77801efac8f90f86e97d4aecff4873f48352d1e6a460c710a34cf"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation-model.store.ts",
+      "sha256": "c5e1ad09059c77dd1303c70fd3ef6aa61846e743c52250c115b390dd245590d9"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation-model.store.spec.ts",
+      "sha256": "93c314dae42eade9f6a7f8c852a2efbff8e9f08ff9979cd8fdd20fee6a6ed5cf"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation-model.controller.ts",
+      "sha256": "962992e000f80626a6473b2afe199b3ac00a131fd274523a3d3c3de2d77031ac"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation-model.controller.spec.ts",
+      "sha256": "b20de1183666aa7a5393f3b0870c646c4fad4ca50a54295731cc7ace1fdc3e68"
+    },
+    {
+      "path": "web/src/lib/api/investigation.ts",
+      "sha256": "64aeead43c0436e2215b6de6dc0bebf8063daeb3ca99b8242b31d623f8c7cb9f"
+    },
+    {
+      "path": "web/src/components/workspace/investigation-review.tsx",
+      "sha256": "4a11cfec9e8f077916f454eb4253838f3d78ed85d414607fd30f793c3790a22f"
+    },
+    {
+      "path": "web/src/components/workspace/investigation-review.module.css",
+      "sha256": "141c16ec30def2cedf0da909c23f4d380397baa95f90c459df04f9640d6cc233"
+    },
+    {
+      "path": "web/tests/investigation-review.test.cjs",
+      "sha256": "0323caadbea8b11e8b8821def4486b6581b7719fb43184a608b48f7663dca80e"
+    },
+    {
+      "path": "web/tests/investigation-api.test.cjs",
+      "sha256": "a7c473e1351c53ad6372cbd631a240ee70c30596d3699e05eab3c7a24629a824"
+    }
+  ],
+  "limitations": [
+    "No new database migration, registered-HTTP, real browser, production build or live provider qualification was run.",
+    "SQL-adapter/migration checks use injected fakes; PostgreSQL17 column-specific SET NULL behavior still needs isolated execution qualification.",
+    "Existing investigation flags remain default-off; live model calls are hard-disabled independently in production wiring.",
+    "Reservations are conservative usage controls, not a verified monetary cap or API entitlement.",
+    "Historical source manifests remain unchanged and describe their exact earlier versions; intentional new source drift means old pinned execution packets must not be reused for this revision.",
+    "Account data export and broader privacy/release qualification are outside this source/DOM slice."
+  ]
+}

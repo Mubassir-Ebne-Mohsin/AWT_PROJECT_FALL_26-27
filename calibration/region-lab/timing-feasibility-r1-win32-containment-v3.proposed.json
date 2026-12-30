@@ -1,0 +1,230 @@
+{
+  "format": "stressforge-timing-feasibility-containment-addendum-v3",
+  "id": "timing-feasibility-r1-win32-containment-v3",
+  "date": "2026-11-30",
+  "status": "proposed-not-approved-not-executable",
+  "supersedesProposals": [
+    {
+      "file": "calibration/region-lab/timing-feasibility-r1-win32-containment.proposed.json",
+      "sha256": "7126a0ada0e10421a71fb79f0f721dc0aea59d7ce4d76f39c3c86adea0a9b739",
+      "supersededReason": "Original v1 specified unsupported /deterministic flag for Framework csc.exe 4.8.9221.0 (preserved byte-for-byte)."
+    },
+    {
+      "file": "calibration/region-lab/timing-feasibility-r1-win32-containment-v2.proposed.json",
+      "sha256": "8da2c6c92d9ab318eb062d2f5416f61524589474b8ec24963be3e0de2b2b337b",
+      "supersededReason": "V2 lockRule still permitted relative remainingMsFromCutoffLock converted at receipt on the first set-cleanup-cutoff message, which can extend the parent cutoff under delayed first delivery (preserved byte-for-byte)."
+    }
+  ],
+  "parent": {
+    "file": "calibration/region-lab/timing-feasibility-r1.proposed.json",
+    "sha256": "d8f0cd263d6790a2b78642bd617dabaa3f752fefb2510a8427cf175a40088d0a"
+  },
+  "authorization": {
+    "exactOwnerApprovalBeforeImplementationOrCompilation": true,
+    "approvalRequestedScope": "win32_job_broker_engineering_and_isolated_controlled_native_containment_tests_only",
+    "physicalTimingCampaignAuthorized": false,
+    "requiresSeparateMeasurementAuthorizationAfterNativeReview": true,
+    "attemptsAuthorized": 0,
+    "automaticRetry": false,
+    "dependencyInstall": false,
+    "modelOrThresholdChange": false,
+    "commitPushDeploy": false
+  },
+  "toolchain": {
+    "selectedCompiler": {
+      "executable": "C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe",
+      "version": "Microsoft (R) Visual C# Compiler version 4.8.9221.0 for C# 5",
+      "sha256": "46809206887326d2d24db1eff1f3064de972c3451abe766b49111450a5e08e00",
+      "sourceLanguage": "C# 5 (strictly compatible with Framework csc.exe 4.8.9221.0; no C# 6+ syntax)",
+      "supportedFlags": [
+        "/nologo",
+        "/target:exe",
+        "/platform:x64",
+        "/optimize+",
+        "/warnaserror+",
+        "/debug-"
+      ],
+      "forbiddenFlags": [
+        "/deterministic"
+      ],
+      "outputFlag": "/out:calibration/region-lab/native/timing-r1-win32-job-broker.exe",
+      "sourceInput": "calibration/region-lab/native/timing-r1-win32-job-broker.cs",
+      "dependencies": "Windows OS built-in kernel32.dll P/Invoke and .NET Framework 4.x BCL only; zero NuGet/npm installs and zero sidecar .runtimeconfig.json/.deps.json files."
+    },
+    "rejectedInstalledAlternative": {
+      "executable": "C:/Program Files/dotnet/dotnet.exe",
+      "roslynCscDll": "C:/Program Files/dotnet/sdk/10.0.301/Roslyn/bincore/csc.dll",
+      "roslynCscSha256": "db6584e0d66af6b5c7bbc7cc7c1d75eb47f9b50c8d629c6e537b710badc172d4",
+      "whyNotSelected": "Although Roslyn 5.6.0 accepts /deterministic, building a runnable .NET 10 executable requires SDK project/runtimeconfig/apphost or explicit BCL reference assembly lists and invokes the dotnet host CLI (which emits ServiceControlManager errors under restricted sandboxes). Built-in Framework csc.exe produces a standalone single-file Win64 .exe with zero runtime wrappers or package restores."
+    },
+    "provenanceAndBuildDeterminism": {
+      "reproducibleSourceAndCommandProvenance": true,
+      "deterministicBinaryRebuilds": false,
+      "explanation": "Framework csc.exe 4.8.9221.0 embeds PE timestamp and MVID bytes, so separate rebuilds do not yield identical binary bytes. This proposal does not promise byte-identical rebuilds.",
+      "binaryFreezePolicy": "Compile timing-r1-win32-job-broker.exe ONCE after explicit owner approval, save the exact compiler command, compiler SHA-256, source SHA-256, stdout/stderr build log, and compiled binary SHA-256 in an exclusive build-provenance audit file. Freeze the compiled binary SHA-256 before controlled native verification and before any registration; forbid silent rebuilds after freeze; pin both .cs source and frozen .exe binary hashes in TIMING_SOURCE_ALLOWLIST and registration.json and re-verify before/after every run."
+    }
+  },
+  "processInventoryDelta": {
+    "addedProcessCount": 1,
+    "processRole": "One hidden, parent-owned timing-r1-win32-job-broker.exe process per cell (and per preflight), started before anchor and shut down inside the shared 5000ms cleanup deadline.",
+    "unchangedWorkload": "Every power query executes the exact approved hidden PowerShell command (POWER_COMMAND) with 1024-byte stdout+stderr cap, 5000ms host call deadline, and scrubbed TEMP/TMP/SystemRoot env. All broker and PowerShell overhead is included in measured timing, never subtracted."
+  },
+  "brokerContract": {
+    "transport": {
+      "kind": "line-delimited-json-over-private-parent-stdin-stdout-pipes",
+      "spawnOptions": {
+        "shell": false,
+        "windowsHide": true,
+        "stdio": ["pipe", "pipe", "pipe"],
+        "envAllowlist": ["TEMP", "TMP", "SystemRoot"]
+      },
+      "maxControlRequestLineBytes": 4096,
+      "maxControlResponseLineBytes": 4096,
+      "maxChildOutputBytesPerJob": 1024,
+      "maxConcurrentInFlightJobs": 2,
+      "maxPowerQueriesInFlightPerSampler": 1,
+      "malformedOrOversizedControlPolicy": "Reject immediately with explicit error JSON; never spawn a child or keep partial parser state."
+    },
+    "allowedControlCommands": [
+      "hello",
+      "set-cleanup-cutoff",
+      "launch",
+      "terminate",
+      "verify",
+      "shutdown"
+    ],
+    "arbitraryCommandEscapeHatch": false,
+    "workloadProfiles": {
+      "powerQueryMode": {
+        "cliFlag": "--mode=power-query",
+        "usedBy": ["preflight", "timing-feasibility-campaign"],
+        "allowedProfiles": [
+          {
+            "id": "power_query_exact",
+            "executable": "<SystemRoot>\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "args": [
+              "-NoProfile",
+              "-NonInteractive",
+              "-Command",
+              "Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SystemInformation]::PowerStatus.PowerLineStatus.ToString()"
+            ]
+          }
+        ],
+        "rejectsAllTestProfilesAndFaultHooks": true
+      },
+      "controlledSelfTestMode": {
+        "cliFlag": "--mode=controlled-self-test",
+        "usedBy": ["isolated-controlled-native-containment-tests-only"],
+        "forbiddenInPreflightAndMeasure": true,
+        "allowedProfiles": [
+          {
+            "id": "test_power_query_exact",
+            "purpose": "Verify normal contained execution, 1024-byte cap, and Job empty proof with exact approved POWER_COMMAND."
+          },
+          {
+            "id": "test_spawn_grandchild_and_exit_root",
+            "purpose": "Hardcoded hidden PowerShell script inside broker spawns one sleeping grandchild powershell.exe, prints grandchild PID within 1024 bytes, and exits root immediately to verify descendant tracking, TerminateJobObject, QueryInformationJobObject, forced worker.terminate() survival, and broker stdin EOF KILL_ON_JOB_CLOSE."
+          },
+          {
+            "id": "test_breakaway_attempt",
+            "purpose": "Hardcoded hidden PowerShell script inside broker attempts child creation with breakaway/detached flags to prove omitted JOB_OBJECT_LIMIT_BREAKAWAY_OK / JOB_OBJECT_LIMIT_SILENT_BREAKAWAY_OK prevent Job escape."
+          }
+        ],
+        "allowedFaultHooks": [
+          {
+            "id": "simulateAssignFailure",
+            "purpose": "Triggers rollback path (TerminateProcess + CloseHandle while still CREATE_SUSPENDED, before ResumeThread) to verify 0 leaked processes."
+          }
+        ]
+      }
+    },
+    "kernelContainmentGuarantees": {
+      "jobFlags": [
+        "JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE"
+      ],
+      "explicitlyOmittedJobFlags": [
+        "JOB_OBJECT_LIMIT_BREAKAWAY_OK",
+        "JOB_OBJECT_LIMIT_SILENT_BREAKAWAY_OK"
+      ],
+      "createProcessFlags": [
+        "CREATE_SUSPENDED",
+        "CREATE_NO_WINDOW",
+        "EXTENDED_STARTUPINFO_PRESENT"
+      ],
+      "handleInheritance": "Use STARTUPINFOEX with PROC_THREAD_ATTRIBUTE_HANDLE_LIST restricting child handle inheritance strictly to the per-query stdout/stderr write pipe handles; parent broker control stdin/stdout pipes and Win32 Job handles are never marked inheritable or passed to child processes.",
+      "assignmentAndRollback": "Call AssignProcessToJobObject(jobHandle, pi.hProcess) while main thread is suspended. On ANY assign or pre-resume failure, immediately call TerminateProcess(pi.hProcess, 1) and close thread/process/job/pipe handles before returning error.",
+      "resumeOrder": "Call ResumeThread(pi.hThread) ONLY after AssignProcessToJobObject succeeds and the parent coordinator records ownership.",
+      "terminationAndProof": "TerminateJobObject(jobHandle, 1) kills root and all descendants atomically regardless of root exit order. verify calls QueryInformationJobObject(jobHandle, JobObjectBasicProcessIdList) plus WaitForSingleObject(pi.hProcess, 0) for handle-bound exit proof (never PID-only inference or global process-name kill).",
+      "eofAndParentDeath": "Dedicated stdin reader detects parent pipe EOF; on EOF broker immediately calls TerminateJobObject on all active jobs, closes all Job handles (triggering kernel KILL_ON_JOB_CLOSE), and exits cleanly."
+    },
+    "monotonicCleanupCutoffEnforcement": {
+      "allowRelativeRemainingAtReceipt": false,
+      "forbiddenFields": [
+        "remainingMs",
+        "remainingMsFromCutoffLock",
+        "timeoutMs"
+      ],
+      "clocks": {
+        "parentClock": "Node performance.now() monotonic milliseconds (no wall-clock equality assumed).",
+        "brokerClock": "System.Diagnostics.Stopwatch.GetTimestamp() and Stopwatch.Frequency (Win32 QueryPerformanceCounter monotonic ticks).",
+        "zeroTransportDelayAssumed": false,
+        "wallClockEqualityAssumed": false
+      },
+      "helloCoordinateHandshake": {
+        "maxHelloRoundTripMs": 1000,
+        "parentObservations": [
+          "helloSentParentMs: captured immediately before writing hello request",
+          "helloRecvParentMs: captured immediately after reading hello-ack"
+        ],
+        "brokerObservations": [
+          "sessionId: unique per-broker-instance identifier bound at hello and never mutable",
+          "brokerHelloTick: Stopwatch.GetTimestamp() captured while handling hello",
+          "brokerTickFrequency: Stopwatch.Frequency (positive integer ticks per second)"
+        ],
+        "causalBracketInvariant": "helloSentParentMs <= t_hello_parent <= helloRecvParentMs, with 0 <= helloRecvParentMs - helloSentParentMs <= 1000. Any missing, nonfinite, inverted, or >1000ms handshake fails closed before anchor or any job launch."
+      },
+      "absoluteCutoffMappingRule": {
+        "parentPayloadFields": [
+          "sessionId",
+          "brokerHelloTick",
+          "brokerTickFrequency",
+          "helloSentParentMs",
+          "helloRecvParentMs",
+          "cleanupDeadlineParentMs",
+          "cutoffDeltaFromHelloRecvMs"
+        ],
+        "formula": "deltaConservativeMs = cleanupDeadlineParentMs - helloRecvParentMs; brokerMappedTicks = brokerHelloTick + floor(deltaConservativeMs * brokerTickFrequency / 1000); brokerCutoffTicks = min(brokerMappedTicks, brokerNowTicks + floor(5000 * brokerTickFrequency / 1000)).",
+        "conservativeUncertaintyProof": "Because the broker read brokerHelloTick no later than helloRecvParentMs (t_hello_parent <= helloRecvParentMs), deltaConservativeMs = cleanupDeadlineParentMs - helloRecvParentMs <= cleanupDeadlineParentMs - t_hello_parent for every possible asymmetric hello transport delay. Floor rounding to integer Stopwatch ticks can only tighten the cutoff. Therefore the translated brokerCutoffTicks is guaranteed never later than the original immutable parent cleanupDeadlineParentMs, regardless of delayed first delivery.",
+        "firstLockRule": "No fresh remaining-duration conversion at receipt is permitted, including on the FIRST set-cleanup-cutoff message. Broker validates helloCompleted === true, exact sessionId, exact brokerHelloTick, exact brokerTickFrequency, 0 <= helloRecvParentMs - helloSentParentMs <= 1000, exact cutoffDeltaFromHelloRecvMs === cleanupDeadlineParentMs - helloRecvParentMs, and finite values. On any mismatch or missing mapping, fail closed with CLOCK_MAPPING_INVALID or SESSION_MISMATCH without setting or extending a cutoff or starting any action.",
+        "expiredFirstLockRule": "If brokerNowTicks >= brokerCutoffTicks on arrival of the FIRST set-cleanup-cutoff message (or deltaConservativeMs <= 0), broker writes the immutable expired cutoffTicks, refuses to start any launch/terminate/verify action, and returns { ok: false, expiredBeforeReceipt: true, reason: 'CLEANUP_ALREADY_EXPIRED' }.",
+        "duplicateAndReplayRule": "brokerCutoffTicks is write-once immutable. Any repeated or replayed set-cleanup-cutoff message (whether identical or attempting an extension or coordinate change) fails closed with CUTOFF_ALREADY_LOCKED and NEVER modifies or extends brokerCutoffTicks.",
+        "postCutoffBehavior": "Once Stopwatch.GetTimestamp() >= brokerCutoffTicks, broker refuses to start any new launch, terminate, or verify action (returning CLEANUP_ALREADY_EXPIRED) and closes remaining handles on shutdown/EOF."
+      }
+    }
+  },
+  "unchangedParentLimits": {
+    "maxSendLatenessP99Ms": 5,
+    "maxSendLatenessMs": 50,
+    "minFreeMemoryMiB": 2048,
+    "minAvailableDuringRunMiB": 1536,
+    "minLogicalCpus": 4,
+    "rearmLimit": 128,
+    "ownedCleanupMs": 5000,
+    "hostCallDeadlineMs": 5000,
+    "powerQueryTimeoutMs": 5000,
+    "powerQueryOutputBytes": 1024,
+    "maxRawBytesPerCell": 67108864,
+    "maxRecordsPerCell": 400000
+  },
+  "requiredControlledNativeVerificationAfterApproval": [
+    "Build provenance check: single compilation with pinned Framework csc.exe (46809206...), build log preserved, frozen .exe SHA-256 recorded before running any test.",
+    "Mode isolation check: --mode=power-query rejects all test_* profiles, arbitrary commands, and simulateAssignFailure.",
+    "Pre-resume rollback check: simulateAssignFailure terminates suspended process and closes handles with 0 live PIDs.",
+    "Grandchild-after-root-exit check: test_spawn_grandchild_and_exit_root proves QueryInformationJobObject observes live grandchild after root exit, TerminateJobObject kills it, and subsequent QueryInformationJobObject proves 0 live PIDs.",
+    "No-breakaway check: test_breakaway_attempt proves child cannot escape Job Object and TerminateJobObject leaves 0 live PIDs.",
+    "Forced Node worker.terminate() survival check: real Node resource worker launches contained grandchild via parent broker, parent forcibly calls worker.terminate(), parent coordinator terminates Job and proves 0 live PIDs within shared 5000ms deadline.",
+    "Broker stdin EOF / KILL_ON_JOB_CLOSE check: closing parent stdin while grandchild is alive triggers immediate Job termination and broker exit within 5000ms with 0 surviving PIDs.",
+    "Absolute monotonic cutoff enforcement check: delayed first set-cleanup-cutoff, expired first lock delivery, duplicate/replayed lock, and mismatched session/clock coordinates all fail closed without extending cutoff or starting post-cutoff launch/terminate/verify actions.",
+    "Handle-inheritance check: child process does not hold broker control stdin/stdout pipe handles."
+  ]
+}

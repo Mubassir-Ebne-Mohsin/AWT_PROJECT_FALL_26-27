@@ -1,0 +1,291 @@
+{
+  "format": "stressforge-timing-feasibility-proposal-v2",
+  "id": "timing-feasibility-r2",
+  "date": "2026-12-01",
+  "status": "proposed-not-approved-not-executable",
+  "parentsAndPreservedEvidence": {
+    "priorTimingProposal": {
+      "file": "calibration/region-lab/timing-feasibility-r1.proposed.json",
+      "sha256": "d8f0cd263d6790a2b78642bd617dabaa3f752fefb2510a8427cf175a40088d0a"
+    },
+    "priorContainmentProposal": {
+      "file": "calibration/region-lab/timing-feasibility-r1-win32-containment-v4.proposed.json",
+      "sha256": "4f616fd84766adb18c6b7aae824532f2430fe5c84d1249e279b082641a011bf3"
+    },
+    "preservedFrozenBrokerV2Source": {
+      "file": "calibration/region-lab/native/timing-r1-win32-job-broker-v2.cs",
+      "sha256": "145b476fb0c23937d1e40a15ccd79b8eff34e4276781bdfb5c327f6b4b30e7e8"
+    },
+    "preservedFrozenBrokerV2Binary": {
+      "file": "calibration/region-lab/native/timing-r1-win32-job-broker-v2.exe",
+      "sha256": "3981d195e3ed88c73f900cfab19536951a8c390ea6a48b751d62d1e97b7e256f"
+    },
+    "consumedScreen1Report": {
+      "file": "calibration/region-lab/timing-feasibility-runs/timing-r1-20261201-screen1/report.json",
+      "sha256": "076ab7ea9deb1b8182b4b2217b5cb07328606b06a6a2d91fcaf832f847fcd483"
+    },
+    "consumedScreen1Ledger": {
+      "file": "calibration/region-lab/timing-feasibility-runs/timing-feasibility-r1-attempt-consumed.json",
+      "sha256": "09f2c813a29aaf1f6bbc7146ad66877e55b65d729f96ade73665538782adfe13"
+    },
+    "codexDiagnosisReview": {
+      "file": "docs/CODEX-SCREEN1-DIAGNOSIS-REVIEW-2026-12-01.md",
+      "sha256": "396fe1b04bd191c80100215a62fd448c510002786ab1107474dcd38f90f4a5e4"
+    },
+    "correctedDiagnosisV2Report": {
+      "file": "docs/REGION-LAB-TIMING-R1-SCREEN1-DIAGNOSIS-V2-2026-12-01.md",
+      "sha256": "05ac1dfae8e6dbe33940ede3678ba71b76366041a1e640720fecb7115b00894a"
+    },
+    "correctedDiagnosisV2Evidence": {
+      "file": "docs/audit/stage8-antigravity-takeover/checkpoint3-diagnosis-v2-20261201/diagnosis-v2-evidence.json",
+      "sha256": "20968037555cc01e8553128ef38c414e181c2e23eecac9aaf8f5ce4d127ac7db"
+    }
+  },
+  "authorization": {
+    "exactOwnerApprovalBeforeEngineering": true,
+    "engineeringApprovalRequested": true,
+    "compilationOrNativeExecutionAuthorized": false,
+    "physicalExecution": false,
+    "requiresSeparateCompilationAndIsolatedNativeApproval": true,
+    "requiresSeparateMeasurementAuthorizationAfterNativeReview": true,
+    "attemptsAuthorized": 0,
+    "automaticRetry": false,
+    "oldDataRefit": false,
+    "modelOrThresholdChange": false,
+    "dependencyInstall": false,
+    "commitPushDeploy": false,
+    "stagedPermissionGates": [
+      {
+        "stage": "StageA_EngineeringAndSyntheticTestsOnly",
+        "requires": "Codex review of this R2 proposal + exact owner authorization of this packet SHA-256.",
+        "permits": "Author NEW versioned R2 source modules (calibration/region-lab/lib/timing-r2-*.mjs, timing-feasibility-r2.mjs), NEW C# 5 source files (timing-r2-win32-power-status.cs, timing-r2-win32-job-broker-v3.cs), synthetic tests, and assertion-based fault checks while leaving all frozen R1/V3/V4 modules, binaries, receipts, and consumed run untouched.",
+        "forbids": "C# compilation, native binary execution, physical preflight, physical timing measurement, receipt activation, or ledger changes."
+      },
+      {
+        "stage": "StageB_SingleBuildFreezeAndIsolatedControlledNativeValidation",
+        "requires": "Codex review of Stage A engineering + separate exact owner authorization referencing pinned Stage A source SHA-256s.",
+        "permits": "Compile timing-r2-win32-power-status.exe and timing-r2-win32-job-broker-v3.exe ONCE with pinned Framework csc.exe 4.8.9221.0 (46809206...), save exclusive build-provenance JSONs, freeze both binaries, and run isolated controlled native validation tests (containment, parsing, unknown-status, error handling, cleanup bounds, and empirical measurement of complete host-sampler lifecycle duration).",
+        "forbids": "Any 9-cell physical timing screen, silent rebuilds after freeze, or reuse of consumed R1 authorization."
+      },
+      {
+        "stage": "StageC_SingleNineCellPhysicalScreen",
+        "requires": "Codex review of Stage B isolated native evidence + finalized R2 measurement package with all pinned hashes + separate exact owner measurement authorization and NEW R2 receipt.",
+        "permits": "At most ONE physical host preflight and ONE 9-cell timing-r2 screen under a fresh timing-r2-* runId, fresh seed 9209, and brand-new exclusive consumption ledger.",
+        "forbids": "Automatic retry, threshold relaxation, reusing R1 receipt/ledger/seed, or claiming Stage 8 completion."
+      }
+    ]
+  },
+  "purpose": "Engineering-only prospective R2 proposal to investigate replacing the per-tick WindowsPowerShell + System.Windows.Forms power-status workload with a tiny single-purpose Win32 GetSystemPowerStatus executable under the existing Win32 Job Object containment architecture, while preserving the 1000ms cadence and 100% of timing, resource, power, and cleanup gates. Not PostgreSQL demand evidence, fitting, simulator acceptance, or Stage 8 completion.",
+  "noPromisedLatencyGuarantee": true,
+  "latencyHonestyStatement": "This proposal makes ZERO guaranteed latency or contention-free claims (no 10-30ms claim). Because timing-r2-win32-power-status.exe is a separate Win32/.NET Framework process launched inside a Win32 Job Object, its actual complete host-sampler lifecycle duration (Win32 CreateProcess + CLR startup + GetSystemPowerStatus + broker IPC + exit verification + cleanup) is unmeasured and must be empirically validated during separately authorized Stage B isolated controlled native tests before any Stage C physical screen is proposed.",
+  "methodDelta": {
+    "summary": "Replace only the Windows per-tick power-status child workload (powershell.exe + Add-Type System.Windows.Forms) with a dedicated frozen x64 C# 5 Win32 GetSystemPowerStatus executable launched by a new versioned Win32 Job Object broker (v3), and add monotonic sub-phase timestamps to commonResources while keeping the 1000ms cadence and all timing/resource/power/cleanup gates identical.",
+    "unchangedFromR1AndContainmentV4": [
+      "1000ms common monitoring cadence (pre-anchor + ticks 0,1000,...,14000ms) with non-overlapping single-in-flight guard.",
+      "2000ms capture freshness limit (memory captured at host-adapter invocation, not async query completion).",
+      "All resource and timing gates: >=2048 MiB pre-cell RAM, >=1536 MiB during-run RAM, >=4 logical CPUs, p99<=5ms (observation & full), max<=50ms, 0 early sends, rearmLimit=128.",
+      "Unknown-power policy: Offline/false always invalidates; preflight readable true followed by null invalidates; all-null marks powerUnverified=true.",
+      "Process ownership and containment: 1 parent-owned Win32 Job Object broker per preflight/cell, 0 worker-owned brokers, real MessageChannel from resource worker to parent containment coordinator, CREATE_SUSPENDED -> onPreResume -> explicit resume, identity-bound fail-closed rollback, 4096-byte symmetric framing, 1024-byte child output budget, omitted breakaway flags, KILL_ON_JOB_CLOSE, single immutable hello-anchored 5000ms shared cleanup cutoff.",
+      "No OS timer-resolution changes (no timeBeginPeriod), no thread/process priority boosts, no busy-wait spinning, no silent fallback to PowerShell or mocks.",
+      "Exact 9-cell matrix structure (rates 40/80/220 x modes baseline/monitoring/messaging, warmup 3000ms, observation 10000ms, drain 2000ms, cooldown 2000ms, scheduledTotalMs 151000ms)."
+    ],
+    "changedInR2": [
+      "Windows power-status child workload replaced: powershell.exe + Add-Type System.Windows.Forms -> frozen x64 C# 5 helper calibration/region-lab/native/timing-r2-win32-power-status.exe invoking kernel32.dll!GetSystemPowerStatus directly.",
+      "New versioned Win32 Job Object broker: calibration/region-lab/native/timing-r2-win32-job-broker-v3.cs -> timing-r2-win32-job-broker-v3.exe (preserving frozen V2 broker 3981d195... untouched). Production mode --mode=power-status-v2 allows exactly one fixed profile (power_status_v2_exact) that verifies the helper binary SHA-256 against the pinned hash before launching it with zero CLI arguments.",
+      "New versioned R2 JS modules (timing-r2-*) and fresh R2 protocol namespace: fresh seed 9209, fresh arrival hash domain timing-feasibility-r2:9209:r:i, fresh cell IDs timer-r2-<mode>-<rps>-seed9209, fresh run ID regex ^timing-r2-[a-z0-9-]{1,50}$, fresh receipt file approval.timing-feasibility-r2.json, and fresh exclusive consumption ledger timing-feasibility-r2-attempt-consumed.json.",
+      "Sub-phase monotonic timestamps added to R2 host-sampler observations (memoryCapturedAt, queryLaunchRequestedAt, queryResumedAt, queryCompletedAt, cleanupCompletedAt, callEnd) accounted inside serialized byte budgets so future runs partition lifecycle phases directly without extra OS calls."
+    ],
+    "preservedFrozenArtifactsNeverModified": [
+      "calibration/region-lab/timing-feasibility-r1.proposed.json",
+      "calibration/region-lab/timing-feasibility-r1-win32-containment-v4.proposed.json",
+      "calibration/region-lab/native/timing-r1-win32-job-broker.exe",
+      "calibration/region-lab/native/timing-r1-win32-job-broker-v2.cs",
+      "calibration/region-lab/native/timing-r1-win32-job-broker-v2.exe",
+      "calibration/region-lab/lib/timing-r1-*.mjs",
+      "calibration/region-lab/test/timing-r1-*.test.mjs",
+      "calibration/region-lab/timing-feasibility-runs/timing-r1-20261201-screen1/",
+      "calibration/region-lab/timing-feasibility-runs/timing-feasibility-r1-attempt-consumed.json"
+    ]
+  },
+  "helperArchitecture": {
+    "childExecutable": {
+      "sourceFile": "calibration/region-lab/native/timing-r2-win32-power-status.cs",
+      "frozenBinaryFile": "calibration/region-lab/native/timing-r2-win32-power-status.exe",
+      "language": "C# 5 (strictly compatible with Framework csc.exe 4.8.9221.0; zero C# 6+ syntax)",
+      "win32Api": "kernel32.dll!GetSystemPowerStatus([Out] out SYSTEM_POWER_STATUS lpSystemPowerStatus) with [DllImport(\"kernel32.dll\", SetLastError = true)]",
+      "structLayout": "Sequential 12-byte SYSTEM_POWER_STATUS (byte ACLineStatus, byte BatteryFlag, byte BatteryLifePercent, byte SystemStatusFlag, uint BatteryLifeTime, uint BatteryFullLifeTime)",
+      "cliArguments": "Zero arguments accepted in production mode; if args.Length != 0, print bounded error to stderr and exit code 2 (fail closed).",
+      "dependencies": "Windows OS built-in kernel32.dll P/Invoke and .NET Framework 4.x System core only; zero System.Windows.Forms, zero PowerShell, zero NuGet/npm installs, zero sidecar files.",
+      "outputAndExitContract": {
+        "acLineStatus1": "stdout exact ASCII 'Online\\n', stderr empty, exit code 0 -> sampler maps to acPower = true.",
+        "acLineStatus0": "stdout exact ASCII 'Offline\\n', stderr empty, exit code 0 -> sampler maps to acPower = false (always invalidates cell/preflight).",
+        "acLineStatus255OrOtherByte": "stdout exact ASCII 'Unknown\\n', stderr empty, exit code 0 -> sampler maps to acPower = null (follows unchanged R1 unknown-power policy).",
+        "win32ApiReturnsFalse": "stdout empty, stderr bounded 'ERROR:GET_SYSTEM_POWER_STATUS:<lastError>\\n' (<= 128 bytes), exit code 1 -> sampler fails closed (HOST_QUERY_FAILED).",
+        "unexpectedException": "stdout empty, stderr bounded 'ERROR:UNEXPECTED_EXCEPTION\\n', exit code 3 -> sampler fails closed (HOST_QUERY_FAILED).",
+        "maxStdoutPlusStderrBytes": 1024,
+        "childProcessSpawningForbidden": true,
+        "networkAndFilesystemWritesForbidden": true
+      }
+    },
+    "brokerV3Boundary": {
+      "sourceFile": "calibration/region-lab/native/timing-r2-win32-job-broker-v3.cs",
+      "frozenBinaryFile": "calibration/region-lab/native/timing-r2-win32-job-broker-v3.exe",
+      "parentOwnedCountPerPreflightOrCell": 1,
+      "workerOwnedBrokerCount": 0,
+      "productionModeFlag": "--mode=power-status-v2",
+      "selfTestModeFlag": "--mode=controlled-self-test-v2",
+      "selfTestForbiddenInPreflightAndMeasure": true,
+      "productionAllowedProfiles": [
+        {
+          "id": "power_status_v2_exact",
+          "executable": "calibration/region-lab/native/timing-r2-win32-power-status.exe",
+          "args": [],
+          "pinnedBinarySha256VerifiedBeforeLaunch": true,
+          "rejectsAnyCustomExecutableOrArgs": true
+        }
+      ],
+      "controlledSelfTestProfiles": [
+        {
+          "id": "test_power_status_v2_exact",
+          "purpose": "Verify real GetSystemPowerStatus child launch->register->resume, strict stdout/stderr/exit parsing, and Job empty proof."
+        },
+        {
+          "id": "test_helper_nonzero_exit_and_malformed_output",
+          "purpose": "Verify fail-closed rejection on non-zero exit, unexpected stdout token, non-empty stderr on exit 0, and >1024B output cap."
+        },
+        {
+          "id": "test_helper_unknown_and_offline_parsing_fixture",
+          "purpose": "Controlled self-test only: verify exact Online/Offline/Unknown mapping and R1 unknown-power transition rules."
+        },
+        {
+          "id": "test_containment_v4_regression_suite",
+          "purpose": "Re-verify all V4 Job Object guarantees on broker V3: pre-resume hold, assign-failure rollback, duplicate-scope rollback identity, no-breakaway, grandchild termination, shared remaining-budget clamping, and 4096B immediate framing."
+        }
+      ],
+      "conservativeWorstCaseHandling": {
+        "strictOutputParsing": "Trim single trailing CRLF/LF only; accept strictly exact 'Online', 'Offline', or 'Unknown' with empty stderr and exitCode === 0. Any other stdout, any stderr bytes on exit 0, or any non-zero exitCode fails closed (HOST_QUERY_FAILED / HOST_QUERY_OUTPUT_INVALID).",
+        "noSilentFallback": "Never fall back to powershell.exe, cached prior power state, or mock AC=true on error or timeout.",
+        "singleInFlightPerSampler": true,
+        "sharedImmutableCleanupCutoffMs": 5000,
+        "unverifiedExitOrLateProofInvalidates": true,
+        "stageBContingencyIfClrOverheadTooHigh": "If Stage B isolated native measurements show complete host-sampler lifecycle p99 or max leaves insufficient margin inside the 1000ms cadence on this host, STOP before Stage C and open a separate proposal (e.g., native non-CLR Win32 helper or reviewed in-broker query) rather than relaxing cadence or gates."
+      }
+    }
+  },
+  "toolchain": {
+    "selectedCompiler": {
+      "executable": "C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe",
+      "version": "Microsoft (R) Visual C# Compiler version 4.8.9221.0 for C# 5",
+      "sha256": "46809206887326d2d24db1eff1f3064de972c3451abe766b49111450a5e08e00",
+      "sourceLanguage": "C# 5 (strictly compatible with Framework csc.exe 4.8.9221.0; no C# 6+ syntax)",
+      "supportedFlags": [
+        "/nologo",
+        "/target:exe",
+        "/platform:x64",
+        "/optimize+",
+        "/warnaserror+",
+        "/debug-"
+      ],
+      "forbiddenFlags": [
+        "/deterministic"
+      ],
+      "dependencies": "Windows OS built-in kernel32.dll P/Invoke and .NET Framework 4.x BCL only; zero NuGet/npm installs and zero sidecar files."
+    },
+    "provenanceAndBuildDeterminism": {
+      "reproducibleSourceAndCommandProvenance": true,
+      "deterministicBinaryRebuilds": false,
+      "binaryFreezePolicy": "Compile timing-r2-win32-power-status.exe and timing-r2-win32-job-broker-v3.exe ONCE only AFTER separate Stage B owner approval, preserving all prior R1/V3/V4 binaries untouched. Save compiler command, compiler SHA-256, source SHA-256s, stdout/stderr build logs, and compiled binary SHA-256s in exclusive build-provenance JSONs; forbid silent rebuilds after freeze; pin both .cs and frozen .exe SHA-256s in the R2 source allowlist and pre-native binding guard."
+    }
+  },
+  "workload": {
+    "rates": [40, 80, 220],
+    "seed": 9209,
+    "repetitions": 1,
+    "warmupMs": 3000,
+    "observationMs": 10000,
+    "drainMs": 2000,
+    "cooldownMs": 2000,
+    "scheduledTotalMs": 151000,
+    "arrival": "For rate r and root i: h=SHA256 UTF8 timing-feasibility-r2:9209:r:i; u=(h.readUInt32BE(0)+0.5)/4294967296; incrementMs=-log1p(-u)*1000/r. Cumulative offsets strictly below 13000ms; same exact root list for every mode at that rate. No arrivals during drain.",
+    "rootIds": "Zero-based schedule index; root identity includes run/cell/id. Never reseed, shift, trim or substitute a schedule after registration.",
+    "order": [
+      { "cellId": "timer-r2-baseline-40-seed9209", "mode": "baseline", "rps": 40, "seed": 9209, "position": 1 },
+      { "cellId": "timer-r2-monitoring-80-seed9209", "mode": "monitoring", "rps": 80, "seed": 9209, "position": 2 },
+      { "cellId": "timer-r2-messaging-220-seed9209", "mode": "messaging", "rps": 220, "seed": 9209, "position": 3 },
+      { "cellId": "timer-r2-baseline-80-seed9209", "mode": "baseline", "rps": 80, "seed": 9209, "position": 4 },
+      { "cellId": "timer-r2-monitoring-220-seed9209", "mode": "monitoring", "rps": 220, "seed": 9209, "position": 5 },
+      { "cellId": "timer-r2-messaging-40-seed9209", "mode": "messaging", "rps": 40, "seed": 9209, "position": 6 },
+      { "cellId": "timer-r2-baseline-220-seed9209", "mode": "baseline", "rps": 220, "seed": 9209, "position": 7 },
+      { "cellId": "timer-r2-monitoring-40-seed9209", "mode": "monitoring", "rps": 40, "seed": 9209, "position": 8 },
+      { "cellId": "timer-r2-messaging-80-seed9209", "mode": "messaging", "rps": 80, "seed": 9209, "position": 9 }
+    ]
+  },
+  "commonMonitoring": {
+    "cadenceMs": 1000,
+    "plannedTickOffsetsMs": [0, 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000, 12000, 13000, 14000],
+    "freshnessLimitMs": 2000,
+    "nonOverlappingSingleInFlight": true,
+    "powerPolicy": "Unchanged from R1: Online->true, Offline->false (always invalidates), Unknown->null (invalidates if preflight was readable true; all-null marks powerUnverified=true)."
+  },
+  "limits": {
+    "minFreeMemoryMiB": 2048,
+    "minAvailableDuringRunMiB": 1536,
+    "minLogicalCpus": 4,
+    "maxSendLatenessP99Ms": 5,
+    "maxSendLatenessMs": 50,
+    "maxBeginHandshakeMs": 10,
+    "maxOutstandingRequests": 1000,
+    "maxRootsPerCell": 50000,
+    "maxRecordsPerCell": 400000,
+    "maxRawBytesPerCell": 67108864,
+    "maxSummaryBytes": 2097152,
+    "maxNodeOldSpaceMiB": 192,
+    "workerOldSpaceMiB": 192,
+    "workerYoungSpaceMiB": 16,
+    "workerStackMiB": 1,
+    "maxPowerQueriesInFlightPerSampler": 1,
+    "powerQueryTimeoutMs": 5000,
+    "powerQueryOutputBytes": 1024,
+    "cellWatchdogMs": 60000,
+    "campaignWatchdogMs": 300000,
+    "ownedCleanupMs": 5000,
+    "hostCallDeadlineMs": 5000,
+    "rearmLimit": 128,
+    "minimumObservationRoots": 200
+  },
+  "registrationAndLedgerPolicy": {
+    "runIdPattern": "^timing-r2-[a-z0-9-]{1,50}$",
+    "outputRoot": "calibration/region-lab/timing-feasibility-runs",
+    "exclusiveConsumptionLedgerFile": "calibration/region-lab/timing-feasibility-runs/timing-feasibility-r2-attempt-consumed.json",
+    "receiptFilePattern": "calibration/region-lab/approval.timing-feasibility-r2.json",
+    "neverReuseConsumedR1LedgerOrReceipt": true,
+    "preNativePackageBindingRequired": "Exact R2 proposal SHA, R2 finalized package SHA, explicit R2 source allowlist inventory SHA (including both new .cs and frozen .exe hashes), all 9 R2 plan hashes, runId, and active Stage C receipt verified BEFORE spawning any native broker or Node worker.",
+    "sourceDriftPolicy": "Verify every pinned source and frozen binary before and after collection; any drift invalidates."
+  },
+  "prospectiveValidationPlan": {
+    "stageASyntheticRequired": [
+      "Pre-native R2 package/receipt/source/runId/ledger binding guard and 6+ binding fault checks (rejecting reused R1 receipt, R1 ledger, wrong runId prefix, tampered helper/broker hash, or inactive receipt).",
+      "Strict stdout/stderr/exit parsing matrix: Online/Offline/Unknown, malformed token, trailing junk, non-empty stderr with exit 0, non-zero exit code, >1024B output cap, and R1 unknown-power transition rules.",
+      "Sub-phase timestamp monotonicity and serialization byte-budget accounting.",
+      "Duplicate-scope rollback identity, pre-resume registration hold, shared remaining-budget clamping, and 4096B symmetric framing regressions.",
+      "Verification that all frozen R1/V3/V4 sources, tests, binaries, receipts, and consumed screen1 artifacts remain byte-identical."
+    ],
+    "stageBIsolatedControlledNativeRequired": [
+      "Single-build provenance capture for timing-r2-win32-power-status.exe and timing-r2-win32-job-broker-v3.exe using pinned csc.exe 4.8.9221.0 (46809206...).",
+      "Real controlled invocation of timing-r2-win32-power-status.exe inside timing-r2-win32-job-broker-v3.exe across repeated isolated samples (e.g. 20 sequential ticks at 1000ms cadence without running the 9-cell screen) measuring actual complete lifecycle duration (min/p50/p95/p99/max) and sub-phase breakdown (readMem, launch/resume, child completion, verify/cleanup).",
+      "Mode isolation check: --mode=power-status-v2 rejects all test profiles, arbitrary executables, non-empty args, and helper binary SHA-256 mismatch.",
+      "Controlled fault verification on broker V3 + helper: pre-resume rollback, assign-failure rollback, no-breakaway, grandchild termination, near-cutoff multi-job clamping, 4096B immediate framing rejection, and stdin EOF KILL_ON_JOB_CLOSE."
+    ]
+  },
+  "documentedAlternativesNotSelected": [
+    {
+      "id": "OptionB_1500msCadenceWithPowerShell",
+      "description": "Retain powershell.exe + Add-Type System.Windows.Forms and relax common monitoring cadence from 1000ms to 1500ms (with staggered start).",
+      "status": "deferred_not_selected",
+      "reasons": [
+        "Changes the experimental monitoring cadence relative to R1.",
+        "With observed complete sampler lifecycles of 888.67-989.77ms and unpartitioned host variance, 1500ms cadence leaves tight margin against the unchanged 2000ms final-capture freshness limit and does not reduce per-tick PowerShell/WinForms host work."
+      ]
+    }
+  ]
+}

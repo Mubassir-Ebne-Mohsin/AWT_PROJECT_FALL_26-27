@@ -1,0 +1,196 @@
+{
+  "kind": "occupied-cpu-review-v2-synthetic-engineering",
+  "generatedAt": "2026-11-29T18:11:33.403Z",
+  "physicalMeasurementAuthorized": false,
+  "physicalMeasurementsExecuted": false,
+  "stage8Complete": false,
+  "baselines": {
+    "preRunAllMatch": true,
+    "postRunAllMatch": true,
+    "review": {
+      "expected": "487a99d6844c800d06b1b0064baef179506d00c6220975a8529301d19c3ab4fd",
+      "actual": "487a99d6844c800d06b1b0064baef179506d00c6220975a8529301d19c3ab4fd",
+      "match": true
+    },
+    "files": {
+      "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-component-engine.ts": {
+        "expected": "1a2fd1afb414ca5ea065160916d7d7b4a1a7766f6041ff65164213f0677db9c3",
+        "actual": "1a2fd1afb414ca5ea065160916d7d7b4a1a7766f6041ff65164213f0677db9c3",
+        "match": true
+      },
+      "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-engine.ts": {
+        "expected": "3277932458a184772e14a50fe37b6bac9813ca72df32922a0edec2ea829fb74d",
+        "actual": "3277932458a184772e14a50fe37b6bac9813ca72df32922a0edec2ea829fb74d",
+        "match": true
+      },
+      "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-input.ts": {
+        "expected": "fe586af1da44be6c496ce04cf57ab3de23dc54d029d71ed47c4e3f32edc86b92",
+        "actual": "fe586af1da44be6c496ce04cf57ab3de23dc54d029d71ed47c4e3f32edc86b92",
+        "match": true
+      },
+      "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu.spec.ts": {
+        "expected": "0bb41fb7daa01da8b592681b9ad53c183cadddd75aa441852c7610d87b034d56",
+        "actual": "0bb41fb7daa01da8b592681b9ad53c183cadddd75aa441852c7610d87b034d56",
+        "match": true
+      },
+      "calibration/region-lab/lib/occupied-cpu-r1.mjs": {
+        "expected": "21e11b641b32143a59534340d9b2397c20d08fa389bf7e235bbe057e13e3c5d7",
+        "actual": "21e11b641b32143a59534340d9b2397c20d08fa389bf7e235bbe057e13e3c5d7",
+        "match": true
+      },
+      "calibration/region-lab/occupied-cpu-r1.proposed.json": {
+        "expected": "a33bf3eeed8ed9135931a665f5c53d4cab291fd4992c9bb3074d7a98ca6ee9b3",
+        "actual": "a33bf3eeed8ed9135931a665f5c53d4cab291fd4992c9bb3074d7a98ca6ee9b3",
+        "match": true
+      }
+    }
+  },
+  "suites": {
+    "existingOccupiedCpuEngine": {
+      "exitCode": 0,
+      "numTotalTests": 11,
+      "numPassedTests": 11,
+      "numFailedTests": 0
+    },
+    "existingOccupiedCpuTrace": {
+      "exitCode": 0,
+      "summary": [
+        "# tests 9",
+        "# pass 9",
+        "# fail 0"
+      ]
+    },
+    "newOccupiedCpuReviewV2": {
+      "exitCode": 0,
+      "numTotalTests": 10,
+      "numPassedTests": 10,
+      "numFailedTests": 0,
+      "testNames": [
+        {
+          "fullName": "drain cutoff accounts only currently owned slots for app and blocking db, reproducing original failure",
+          "status": "passed"
+        },
+        {
+          "fullName": "queue worker slow-ACK cutoff preserves exact worker utilization across background deadlines and drain",
+          "status": "passed"
+        },
+        {
+          "fullName": "outage after CPU release while calls await children does not double release",
+          "status": "passed"
+        },
+        {
+          "fullName": "child queue-full and child unavailable after early release record exact outcomes and occupancy",
+          "status": "passed"
+        },
+        {
+          "fullName": "mid-simulation cancellation after live work exists throws CANCELLED",
+          "status": "passed"
+        },
+        {
+          "fullName": "deadline expiring during client observation delay records timeout and retains physical/return diagnostics",
+          "status": "passed"
+        },
+        {
+          "fullName": "replicas release both occupied bindings before slow downstream work with exact per-node occupancy",
+          "status": "passed"
+        },
+        {
+          "fullName": "external quota rejects excess requests without occupying external slots; admitted requests use occupied demand",
+          "status": "passed"
+        },
+        {
+          "fullName": "failover binds primary and fallback with outage reroute and separate proxy/observation delays without double counting",
+          "status": "passed"
+        },
+        {
+          "fullName": "candidate preserves private input refusal and synthetic-only provenance rules",
+          "status": "passed"
+        }
+      ]
+    }
+  },
+  "faults": [
+    {
+      "fault": "drain_bug",
+      "testNamePattern": "drain cutoff accounts only currently owned slots",
+      "exitCode": 1,
+      "injected": true,
+      "failedTestNames": [
+        "drain cutoff accounts only currently owned slots for app and blocking db, reproducing original failure"
+      ],
+      "numFailedTests": 1,
+      "numTotalTests": 10,
+      "matchedExpectedAssertion": true,
+      "failureMessages": [
+        "FoundationError: Invalid utilization\n    at C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\src\\modules\\region-lab\\engine\\occupied-cpu-review-v2\\occupied-cpu-review-v2-component-engine.ts:933:23\n    at Array.map (<anonymous>)\n    at executeOccupiedCpuReviewV2Model (C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\src\\modules\\region-lab\\engine\\occupied-cpu-review-v2\\occupied-cpu-review-v2-component-engine.ts:923:27)\n    at executeValidatedRegional (C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boil"
+      ],
+      "detectedAsIntended": true
+    },
+    {
+      "fault": "skip_owned_drain",
+      "testNamePattern": "drain cutoff accounts only currently owned slots",
+      "exitCode": 1,
+      "injected": true,
+      "failedTestNames": [
+        "drain cutoff accounts only currently owned slots for app and blocking db, reproducing original failure"
+      ],
+      "numFailedTests": 1,
+      "numTotalTests": 10,
+      "matchedExpectedAssertion": true,
+      "failureMessages": [
+        "Error: expect(received).toBeCloseTo(expected, precision)\n\nExpected: 0.035\nReceived: 0\n\nExpected precision:    8\nExpected difference: < 0.000000005\nReceived difference:   0.035\n    at Object.<anonymous> (C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\test\\occupied-cpu-review-v2\\occupied-cpu-review-v2.spec.ts:106:67)\n    at Promise.finally.completed (C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\jest-circus@30.5.2\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)\n    at new Promise "
+      ],
+      "detectedAsIntended": true
+    },
+    {
+      "fault": "hold_children",
+      "testNamePattern": "replicas release both occupied bindings",
+      "exitCode": 1,
+      "injected": true,
+      "failedTestNames": [
+        "replicas release both occupied bindings before slow downstream work with exact per-node occupancy"
+      ],
+      "numFailedTests": 1,
+      "numTotalTests": 10,
+      "matchedExpectedAssertion": true,
+      "failureMessages": [
+        "Error: expect(received).toBeCloseTo(expected, precision)\n\nExpected: 0.1326\nReceived: 0.99999\n\nExpected precision:    8\nExpected difference: < 0.000000005\nReceived difference:   0.8673900000000001\n    at Object.<anonymous> (C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\test\\occupied-cpu-review-v2\\occupied-cpu-review-v2.spec.ts:386:33)\n    at Promise.finally.completed (C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\jest-circus@30.5.2\\node_modules\\jest-circus\\build\\jestAdapterInit.js:1834:28)"
+      ],
+      "detectedAsIntended": true
+    },
+    {
+      "fault": "double_release",
+      "testNamePattern": "outage after CPU release while calls await children",
+      "exitCode": 1,
+      "injected": true,
+      "failedTestNames": [
+        "outage after CPU release while calls await children does not double release"
+      ],
+      "numFailedTests": 1,
+      "numTotalTests": 10,
+      "matchedExpectedAssertion": true,
+      "failureMessages": [
+        "FoundationError: Occupied slot released twice\n    at releaseSlot (C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\src\\modules\\region-lab\\engine\\occupied-cpu-review-v2\\occupied-cpu-review-v2-component-engine.ts:251:19)\n    at finishCall (C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\src\\modules\\region-lab\\engine\\occupied-cpu-review-v2\\occupied-cpu-review-v2-component-engine.ts:273:13)\n    at C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\src\\modules\\region-lab\\engine\\"
+      ],
+      "detectedAsIntended": true
+    }
+  ],
+  "typecheck": {
+    "exitCode": 0,
+    "output": ""
+  },
+  "lint": {
+    "exitCode": 0,
+    "output": ""
+  },
+  "createdHashes": {
+    "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-review-v2/occupied-cpu-review-v2-component-engine.ts": "017891d5078901cd95bed589c0db7bce260002b01fe60681e15bd9823b417131",
+    "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-review-v2/occupied-cpu-review-v2-engine.ts": "d4d278fb23ffe7be92933c92de2c2603f59cca148743193b224d1bdd5f135cf2",
+    "nest-boilerplate/nest-boilerplate/test/occupied-cpu-review-v2/occupied-cpu-review-v2.spec.ts": "326c19e794e62b33d70f13461750c0095e786cade781ad8615a66d3c46e1423b",
+    "nest-boilerplate/nest-boilerplate/test/occupied-cpu-review-v2/occupied-cpu-review-v2-transform.cjs": "dbdc18e8e606fa03bcc93870c6e366f0182ccb707a72444ff9ed8e512d948703",
+    "nest-boilerplate/nest-boilerplate/test/occupied-cpu-review-v2/jest.config.json": "10ede0fd85445f70917589c9685d027dfcd516d11f2c44f05dc6ef4a00802433",
+    "nest-boilerplate/nest-boilerplate/test/occupied-cpu-review-v2/tsconfig.json": "9531662e2a15183e036ccc3269d5f3c5b276d5193eafd22e8f33f87fba748ca7",
+    "nest-boilerplate/nest-boilerplate/test/occupied-cpu-review-v2/eslint.config.cjs": "230df6dc68c16d73872782a0bb920f0006207839eb5115d3f07f9bad8a5b9561",
+    "docs/audit/occupied-cpu-review-v2/run-verification.cjs": "dc1268d41c0c4fc0d0f45cb3bade41ee941f1562bcbcf616104b6a7478800593"
+  }
+}

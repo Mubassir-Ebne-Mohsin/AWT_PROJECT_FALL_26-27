@@ -1,0 +1,61 @@
+{
+  "status": "CONSUMED_STATIC_WORKER_ISOLATED_MEMORY_FLAG_GUARD",
+  "packetSha256": "7dd9caa4a4bd22d3f838629e184f61a7cbc0b21038ae7d68079de3c64aed2b09",
+  "runId": "investigation-workspace-w12-20261220-screen1",
+  "compilerProfile": "WEBPACK_SERIAL_TAILWIND_V2_BUILD_FLOOR_1024",
+  "buildMinimumAvailableMiB": 1024,
+  "attemptConsumed": true,
+  "sealedHashesVerified": 51,
+  "r5SavedChecksVerified": 12,
+  "memoryFiles": 11,
+  "globalMinAvailableMiB": 1805.25,
+  "globalPeakRssMiB": 904.91796875,
+  "peakRssFile": "memory-compiler-7772.jsonl",
+  "compilerProgress": {
+    "webpackCompiled": true,
+    "webpackDuration": "16.1s",
+    "typescriptFinished": true,
+    "typescriptDuration": "10.6s",
+    "cssBridgeV2Passed": true,
+    "sigintTeardownReconciliationPassed": true,
+    "stageAtStop": "Collecting page data using 1 worker ..."
+  },
+  "primaryError": "WORKER_ARGUMENT_BINDING",
+  "exactMechanism": {
+    "stderrFile": "next-build.stderr.log",
+    "throwSite": "nest-boilerplate/nest-boilerplate/test/investigation-workspace-w12/workers-w12.cjs:262",
+    "installedNextSources": [
+      "web/node_modules/next/dist/build/index.js:410 (createStaticWorker sets isolatedMemory: true)",
+      "web/node_modules/next/dist/lib/worker.js:73-76 (deletes max-old-space-size and max_old_space_size from worker nodeOptions while keeping --require preload and setting IS_NEXT_WORKER: 'true')"
+    ],
+    "note": "guardFork called assertNodeFlags(...), which asserts heaps.length && heaps.every(n => n === 768). When Next.js stripped --max-old-space-size for createStaticWorker, heaps.length became 0 and guardFork threw WORKER_ARGUMENT_BINDING."
+  },
+  "cleanup": {
+    "proof": {
+      "hostDescendantsVerifiedEmpty": true,
+      "records": [
+        {
+          "id": 4320,
+          "exitCode": 2,
+          "outcome": "completed",
+          "rootExited": true,
+          "activeProcesses": 0,
+          "verified": true,
+          "prefix": "build"
+        }
+      ]
+    },
+    "liveModelCalls": 0,
+    "failure": "PHASE_FAILED_NO_RETRY:build",
+    "featureComplete": false,
+    "phase": "build",
+    "temporaryDataRemoved": true
+  },
+  "limitations": [
+    "No BUILD_ID or completed static page data / prerendering stage yet.",
+    "Full-build peak memory during static generation remains unmeasured.",
+    "Rehearsal receipt stays inactive pending exact successful-build review."
+  ],
+  "retryAuthorized": false,
+  "rehearsalActive": false
+}

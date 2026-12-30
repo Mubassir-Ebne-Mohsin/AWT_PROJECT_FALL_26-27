@@ -1,0 +1,20 @@
+{
+  "kind": "proposal-review-needs-cutoff-disambiguation",
+  "date": "2026-11-30",
+  "proposalSha256": "8da2c6c92d9ab318eb062d2f5416f61524589474b8ec24963be3e0de2b2b337b",
+  "independentReplay": "containment-proposal-v2-review-replay.json",
+  "compilerIssueResolved": true,
+  "protocolField": "brokerContract.monotonicCleanupCutoffEnforcement.lockRule",
+  "ambiguity": "Parent sends immutable set-cleanup-cutoff with remainingMsFromCutoffLock bounded to <=5000ms (or absolute cutoff delta anchored to hello); broker converts ONCE to a single immutable monotonic Stopwatch cutoffTick and never extends or resets it on later or delayed messages.",
+  "modelCounterexample": {
+    "parentCutoff": 5000,
+    "parentSendAt": 2000,
+    "remainingAtSend": 3000,
+    "brokerReceiptAt": 3000,
+    "deadlineIfConvertedAtReceipt": 6000,
+    "extensionMs": 1000
+  },
+  "brokerImplementationExecuted": false,
+  "approvalGranted": false,
+  "next": "Antigravity proposal-only absolute-cutoff revision and direct regression checks"
+}

@@ -1,0 +1,52 @@
+FAULT_APPLIED:pendingClose
+✔ nested CSS chain retains built-in rules, metadata, postcss and plugins (1.6142ms)
+✔ CSS Module and Lightning CSS chains keep their options and import counts (0.4257ms)
+✔ top-level CSS takeover, empty chains and missing built-in metadata reject (1.2323ms)
+✔ duplicate, Sass, dynamic and ambiguous chains reject before applying changes (2.4872ms)
+✔ unsupported versions, invalid import counts and cyclic rules reject (2.445ms)
+✔ Webpack profile keeps typechecking, serial workers and header/Turbopack objects (0.9736ms)
+✔ profile rejects ownership failure, existing hooks and skipped typechecking (0.459ms)
+✔ profile schema accepts the proposal and preserves unchanged memory limits (156.4626ms)
+✔ worker success needs start, valid handshake, exit, close and raw memory (1.3326ms)
+✖ missing expected worker, handshake or close cannot pass (0.5053ms)
+✔ handshake parent/heap/recorder faults permanently reject success (0.3821ms)
+✔ abnormal exit is retained and cannot be repaired or accepted (0.1784ms)
+✔ unexpected close, duplicate PID and process errors reject (0.2575ms)
+✔ original deadline, backward clocks and missing handshake timeout stop (0.1813ms)
+✔ evidence I/O failures are stop conditions (0.1457ms)
+✔ worker raw memory rejects missing samples, wrong parent, skipped floor and invalid counters (0.5638ms)
+✔ snapshot copies cannot mutate worker truth (0.1153ms)
+✔ argument validation accepts reviewed space-containing preload and rejects lost/extra hooks (0.6914ms)
+✔ fork guard joins actual EventEmitter exit/close and restores only after reconciliation (1.0857ms)
+✔ explicit child env dropping preload fails before fork (0.2688ms)
+✔ different executable, native spawn and untracked thread launch reject (0.486ms)
+✔ closed or expired ledgers refuse launch before calling fork (0.4136ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 21
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 448.5169
+
+✖ failing tests:
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\policy.test.cjs:18:1
+✖ missing expected worker, handshake or close cannot pass (0.5053ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\policy.test.cjs:18:272)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }

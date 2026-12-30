@@ -1,0 +1,35 @@
+{
+  "moduleFileExtensions": [
+    "js",
+    "json",
+    "ts"
+  ],
+  "rootDir": "C:/ADVANCED WEB TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/nest-boilerplate/nest-boilerplate/src",
+  "testRegex": ".*.spec.ts$",
+  "transform": {
+    "^.+.ts$": [
+      "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\ai-investigation-gemini-readiness\\fault-transformer.cjs",
+      {
+        "tsconfig": {
+          "target": "ES2022",
+          "module": "CommonJS",
+          "experimentalDecorators": true,
+          "emitDecoratorMetadata": true,
+          "esModuleInterop": true,
+          "isolatedModules": true
+        },
+        "diagnostics": false,
+        "fault": "F2_ignore_live_gate"
+      }
+    ]
+  },
+  "testEnvironment": "node",
+  "setupFiles": [
+    "<rootDir>/../test/setup-env.ts"
+  ],
+  "moduleNameMapper": {
+    "^@/src/(.*)$": "<rootDir>/$1",
+    "^@/(.*)$": "<rootDir>/$1"
+  },
+  "cache": false
+}

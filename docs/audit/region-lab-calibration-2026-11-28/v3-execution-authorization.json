@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-29",
+  "protocolSha256": "a6faddb9cf4fce7962e6952b64d53091d5f26221b000ed3d7d54db8cc8902eb9",
+  "executionAuthorization": {
+    "approvedBy": "owner",
+    "date": "2026-11-29",
+    "instruction": "Proceed",
+    "context": "Owner replied Proceed after the verified v3 engineering/documentation completion and explicit next step of one separately authorized measured campaign",
+    "maximumFreshAttempts": 1,
+    "attemptsStarted": 0,
+    "preflightRefusalConsumesAttempt": false,
+    "conditions": "Unchanged approved protocol, sources frozen before registration, all memory/power/CPU and per-cell validity gates; no automatic retry or resume"
+  },
+  "previousApprovalArchive": "docs/audit/region-lab-calibration-2026-11-28/v3-integration-approval-deferred.json",
+  "previousApprovalSha256": "08e2f43b6cfeede70f32b968a5fa10ce3ec1292c6291432e1d1965debcb93ba9",
+  "currentApprovalSha256": "a45ef0174b1ed53d1a83505ad534046ac62fb76206450fc5167354e07ab87270",
+  "measurementsStarted": false,
+  "registrationCreated": false,
+  "ownedPostgresStarted": false,
+  "productionCalibrated": false,
+  "attemptConsumed": false,
+  "reason": "Authorized preflight refused: At least 2048 MiB available memory required",
+  "latestPreflight": {
+    "stage": 8,
+    "calibrationMethodVersion": 3,
+    "protocolApproved": true,
+    "protocolSha256": "a6faddb9cf4fce7962e6952b64d53091d5f26221b000ed3d7d54db8cc8902eb9",
+    "measurementExecution": "explicitly_authorized",
+    "host": {
+      "availableMiB": 629.9140625,
+      "totalMiB": 7916.0546875,
+      "logicalCpus": 12,
+      "node": "v24.14.1",
+      "platform": "win32",
+      "arch": "x64",
+      "osRelease": "10.0.26200",
+      "cpuModel": "12th Gen Intel(R) Core(TM) i5-12450H",
+      "acPower": true,
+      "acPowerNote": "Windows PowerLineStatus observed"
+    },
+    "executionGate": {
+      "allowed": false,
+      "reasons": [
+        "At least 2048 MiB available memory required"
+      ]
+    },
+    "initialCellCount": 16,
+    "derivedValidationCellCount": 96,
+    "maximumTotalCells": 112,
+    "acceptance": "not run",
+    "productionCalibrated": false
+  },
+  "affectedFixtureTests": {
+    "passed": 28,
+    "failed": 0
+  },
+  "preflightSha256": "acffeba5bf14d6ac2437ccefd25c249b004ab3429ce82555b0dd19bd79f0165f"
+}

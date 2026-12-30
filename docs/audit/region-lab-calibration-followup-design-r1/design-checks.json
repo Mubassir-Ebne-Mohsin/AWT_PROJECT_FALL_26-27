@@ -1,0 +1,77 @@
+{
+  "format": "RL_SV_FOLLOWUP_DESIGN_CHECKS_1",
+  "status": "DESIGN_CONSISTENT_NOT_IMPLEMENTED_OR_REGISTERED",
+  "designSha256": "d6b1da79d4701c5bd333c842901c051d162605f1ed728b429783bee716e8a1c8",
+  "reportSha256": "813b20d8224b810985484205e2a8d96a82c02273b3135e995001bffe87205224",
+  "checksPassed": 24,
+  "checks": [
+    "DESIGN_ONLY_FORMAT",
+    "NO_AUTHORIZATION",
+    "NO_PROMOTION",
+    "ALL_27_RULES_EXACT",
+    "SEED_PANEL_COUNTS",
+    "SEED_DERIVATION",
+    "TRAINING_ONLY_PROFILES",
+    "PROFILE_IDENTITIES",
+    "UINT32_DOMAIN_AND_COLLISION_CHECK",
+    "EXPOSURE_AND_GUARD_SEPARATION",
+    "EXACT_FROZEN_EXPOSURES",
+    "FACTORIAL_COUNTS",
+    "BOUNDED_BATCH_COUNTS",
+    "NO_DUPLICATE_ROLE_RECORDS",
+    "BALANCED_NOMINAL_PANEL",
+    "BALANCED_JOINT_PANEL",
+    "SEQUENTIAL_ENGINE_BOUNDS",
+    "NO_BATCH_DEADLINE_RESET",
+    "NO_UNCERTAINTY_GATE_SUBSTITUTION",
+    "PAIRED_PROBE_ORDER_INACTIVE",
+    "PROBE_WORKLOAD_AND_WORK_BOUND",
+    "PROBE_PURPOSE_AND_TOTAL",
+    "PHYSICAL_LIMITS_UNCHANGED",
+    "CUMULATIVE_BYTE_RESERVE"
+  ],
+  "invalidDesignsRejected": 9,
+  "rejections": [
+    "authorized prediction",
+    "lower RAM",
+    "selected replacement legacy seed",
+    "renormalized load",
+    "batch deadline reset",
+    "increased byte cap",
+    "longer invocation",
+    "long physical work",
+    "new pass gate"
+  ],
+  "handComputedDecompositionVectors": [
+    {
+      "fit": 1,
+      "seed": 0.25,
+      "interaction": 0,
+      "total": 1.25
+    },
+    {
+      "fit": 0,
+      "seed": 0,
+      "interaction": 0.25,
+      "total": 0.25
+    },
+    {
+      "fit": 3.3611111111111103,
+      "seed": 4.166666666666667,
+      "interaction": 0.3888888888888889,
+      "total": 7.916666666666667
+    }
+  ],
+  "protectedFilesVerified": 599,
+  "externalV6HashesVerified": 1,
+  "plannedOfflineRecords": 912,
+  "plannedLogicalBatches": 19,
+  "prospectivePhysicalProbes": 6,
+  "authorizedPhysicalProbes": 0,
+  "newPredictionsExecuted": 0,
+  "nativeCompiled": false,
+  "nativeLoaded": false,
+  "physicalExecuted": false,
+  "numericalAccepted": false,
+  "productionCalibrated": false
+}

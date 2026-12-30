@@ -1,0 +1,32 @@
+TAP version 13
+# Subtest: R3 count: contradictory retained native Job evidence rejects actual result after cleanup
+not ok 1 - R3 count: contradictory retained native Job evidence rejects actual result after cleanup
+  ---
+  duration_ms: 540.0559
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\test\\pgcpu1-required-seal-v1\\required-seal.test.mjs:61:95'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pgcpu1-required-seal-v1/required-seal.test.mjs:63:9)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 900.2005

@@ -1,0 +1,874 @@
+{
+  "format": "pgcpu1-inactive-qualification-review-v3",
+  "dateLocal": "2026-12-06",
+  "status": "BLOCKED_REVIEW_ONLY",
+  "executable": false,
+  "activationAllowed": false,
+  "compilationAuthorized": false,
+  "nativeExecutionAuthorized": false,
+  "fittingAuthorized": false,
+  "attemptsAuthorized": 0,
+  "automaticRetry": false,
+  "physicalQualificationAccepted": false,
+  "stage8Complete": false,
+  "blockers": [
+    "NATIVE_ASSEMBLIES_NOT_BUILT_OR_QUALIFIED",
+    "QUALIFIED_TDH_CATALOG_AND_PATH_ALIASES_MISSING",
+    "PRIVATE_CONFIG_AND_DYNAMIC_IMPORT_TARGETS_UNBOUND",
+    "TYPED_OBSERVER_NOT_COMPOSED_IN_CAMPAIGN_ENTRY",
+    "LEGACY_OBSERVER_COLLECTOR_CONTRACT_MISMATCH",
+    "RUNTIME_DLL_THREAD_AND_CLEANUP_CLOSURE_UNQUALIFIED",
+    "EXECUTION_PACKAGE_NOT_REGISTERED",
+    "BUILD_AND_MEASUREMENT_NOT_AUTHORIZED"
+  ],
+  "methodSha256": "7b78939a3880986d4b13809f0fc1e7f9001ef22044e75ec5b2e15fa87c04032b",
+  "protocolSha256": "7b2a97f7cac4e3ec62cd6eb24cee2a4037825e99d0b4218c7235d333659f3694",
+  "chronologySha256": "adb5a0addd803b849b98b0b0333278e81289c9013420e6f6ae96cc100d49522d",
+  "qualificationCells": 9,
+  "stabilityComparisons": 108,
+  "dependenceChecks": 54,
+  "workload": {
+    "sql": "SELECT sum((g * 48271::bigint) % 2147483647::bigint)::text AS checksum FROM pg_catalog.generate_series(1::bigint, $1::bigint) AS series(g)",
+    "parameters": [
+      "200000"
+    ],
+    "expectedRows": 1,
+    "expectedField": "checksum",
+    "expectedChecksum": "202810434377360",
+    "nodePgQueryMode": "unnamed parameterized extended query; no named prepared-statement cache",
+    "scope": "PostgreSQL executor/SQL protocol and controlled reusable-client lease queue; not table I/O, transaction contention, production throughput or pure server CPU",
+    "noQueryTuning": "Fixed cardinality/expression/settings; no selecting N, another query or per-load demands from qualification results",
+    "settings": {
+      "jit": "off",
+      "max_parallel_workers_per_gather": "0",
+      "work_mem": "16MB",
+      "statement_timeout": "2000ms"
+    },
+    "settingsScope": "session-local on exactly two dedicated clients of a disposable cluster; verify SHOW results before collection; never ALTER SYSTEM or modify user services",
+    "checksumOracle": "BigInt direct sum and independent quotient-block closed form agree; live SQL result still unverified"
+  },
+  "allocator": {
+    "clients": 2,
+    "connections": "two persistent genuine PostgreSQL Client connections; application-owned reusable SQL client pool, not node-pg Pool internal acquire/release semantics",
+    "waitingCapacity": 128,
+    "discipline": "FIFO; first assignment client0; round-robin among ready clients, preserve waiting order; ties use allocator event order",
+    "transport": "fixed task-owned loopback only; no user data, tables, arbitrary SQL or network targets",
+    "setup": "new client pair per cell; open/configure both before traffic; run one identical checksum query per client, then fixed warmup; no re-connect/retry on errors",
+    "deadline": "client1000ms terminal is immutable; admitted jobs retain leases and execute to actual SQL completion/error; 2000ms server statement timeout is a separate safety error, not a successful response",
+    "ownership": "reserveBegin/reserveEnd bracket allocator ownership acquisition; releaseBegin/releaseEnd bracket final completion bookkeeping and ready publication in the same monotonic worker clock",
+    "demand": "upper=releaseEnd-reserveBegin is conservative controller lease demand, not exact PostgreSQL CPU/service; lower=max(0,releaseBegin-reserveEnd) is diagnostic; do not add either to query elapsed as extra demand",
+    "bracketGate": "each reservation and release bracket finite/ordered and width<=0.25ms; actual sampler/source must establish these transition boundaries before a physical packet can be reviewed",
+    "subsequentDispatch": "all mandatory completion/control work precedes releaseBegin; releaseEnd precedes the next reservation on that client; no unaccounted occupied work after ready publication",
+    "record": "authoritative offered/client/admission/query/checksum/lease/transition/connection-sequence logs with hashed complete manifests; full admitted work including client timeouts; same-client upper spans cannot overlap",
+    "clock": "local duration arithmetic only until separately reviewed parent/worker monotonic clock mapping has finite uncertainty and containment proofs; a clock label alone is insufficient"
+  },
+  "validity": {
+    "minFreeMemoryMiB": 2048,
+    "minAvailableDuringRunMiB": 1536,
+    "minLogicalCpus": 4,
+    "maxSendLatenessP99Ms": 5,
+    "maxSendLatenessMs": 50,
+    "maxFixtureBeginRoundTripMs": 10,
+    "maxOutstandingRequests": 1000,
+    "intervalMemorySampleMs": 1000,
+    "unresolvedAllowed": 0,
+    "requireACPowerIfReadable": true,
+    "paging": "record as diagnostic, never exclude by page counter alone",
+    "retry": "retain every invalid attempt; no best-of retries and no automatic acceptance rerun. Failed start/resource invalidation yields inconclusive, not a model pass.",
+    "monitoring": "Missing/nonfinite memory samples, sample gaps>2000ms, non-AC readable battery, generator outstanding cap or response byte cap exhaustion invalidate the attempt. Retain all scheduled roots and raw errors. Missing disposable PostgreSQL blocks required pool family, never substitutes a sleep."
+  },
+  "qualification": {
+    "phase": "new diagnostic only, not fitting or acceptance",
+    "cells": [
+      {
+        "cellId": "pgcpu1-qual-8-seed82009",
+        "seed": 82009,
+        "rps": 8,
+        "repetition": 1
+      },
+      {
+        "cellId": "pgcpu1-qual-64-seed82009",
+        "seed": 82009,
+        "rps": 64,
+        "repetition": 1
+      },
+      {
+        "cellId": "pgcpu1-qual-256-seed82009",
+        "seed": 82009,
+        "rps": 256,
+        "repetition": 1
+      },
+      {
+        "cellId": "pgcpu1-qual-256-seed82037",
+        "seed": 82037,
+        "rps": 256,
+        "repetition": 2
+      },
+      {
+        "cellId": "pgcpu1-qual-8-seed82037",
+        "seed": 82037,
+        "rps": 8,
+        "repetition": 2
+      },
+      {
+        "cellId": "pgcpu1-qual-64-seed82037",
+        "seed": 82037,
+        "rps": 64,
+        "repetition": 2
+      },
+      {
+        "cellId": "pgcpu1-qual-64-seed82073",
+        "seed": 82073,
+        "rps": 64,
+        "repetition": 3
+      },
+      {
+        "cellId": "pgcpu1-qual-256-seed82073",
+        "seed": 82073,
+        "rps": 256,
+        "repetition": 3
+      },
+      {
+        "cellId": "pgcpu1-qual-8-seed82073",
+        "seed": 82073,
+        "rps": 8,
+        "repetition": 3
+      }
+    ],
+    "arrival": "independent seeded Poisson open loop; freeze exact root plans and generator source before execution",
+    "warmupMs": 10000,
+    "durationMs": 60000,
+    "deadlineMs": 1000,
+    "drainMs": 3000,
+    "cooldownMs": 5000,
+    "maximumPlannedRootsPerCell": 50000,
+    "minimumCompleteGlobalSpans": 400,
+    "minimumCompletePerConnectionSpans": 200,
+    "scheduledWorkMs": 702000,
+    "contrasts": "For the one CPU query, each repetition compares64 and256RPS against8RPS, pooled and separately by client, for EACH required metric queryElapsed/leaseLower/leaseUpper mean and nearest-rank p95. No averaging away failures.",
+    "stabilityRules": {
+      "meanRelative": 0.05,
+      "meanAbsoluteFloorMs": 0.5,
+      "p95Relative": 0.1,
+      "p95AbsoluteFloorMs": 1,
+      "arithmetic": "abs(high-low)<=max(absoluteFloor,relative*abs(low)); inclusive boundary. Apply independently to queryElapsed, leaseLower and leaseUpper for the one CPU query, pooled and per-client in every repetition. leaseLower is a mandatory diagnostic stability gate, not fitted service demand.",
+      "nature": "Prospective descriptive screening criteria for the newly proposed single-query fixture, not substituted accuracy targets, statistical confidence bounds or proof of enterprise realism. Numerical thresholds inherited unchanged; metric/fixture scope explicitly versioned."
+    },
+    "dependence": "lag1 Pearson on chronological pooled sequence and each client sequence; plus per-acquisition-index client0/client1 cross-correlations at lags -1,0,+1 with at least200 paired samples each. Zero variance explicitly constant; any missing required sequence inconclusive; abs(r)>0.2 unsupported",
+    "nonacceptance": "Screens are prospective descriptive refusal rules, not confidence intervals or proof of independence. Qualification at8/64/256 does not establish all intermediate loads; fresh held-out accuracy remains mandatory.",
+    "invalid": "missing/invalid/insufficient required evidence, SQL/checksum/connection error, transition bracket failure, incomplete drain, resource/clock/lateness gate or byte/record cap failure => inconclusive; stop remaining cells, retain every failure",
+    "decisionOrder": [
+      "any invalid/missing required evidence -> inconclusive; preserve other numerical/dependence failures",
+      "all cells operationally valid and any failed screen/flag -> candidate_unsupported",
+      "all cells operationally valid and every screen passed -> candidate_for_fresh_fitting_only"
+    ],
+    "stopAfter": "no automatic fitting, refit, source/fixture change, retry or next phase, even when all screens pass",
+    "requiredStabilityMetrics": [
+      "queryElapsed",
+      "leaseLower",
+      "leaseUpper"
+    ]
+  },
+  "binding": {
+    "activationAllowed": false,
+    "attemptsAuthorized": 0,
+    "receipt": "calibration/region-lab/qualification-review3.receipt.NOT-ACTIVE",
+    "registration": "calibration/region-lab/qualification-review3.registration.NOT-ACTIVE",
+    "ledger": "calibration/region-lab/qualification-review3.ledger.NOT-ACTIVE",
+    "output": "calibration/region-lab/qualification-review3.output.NOT-ACTIVE"
+  },
+  "inventoryLimitations": [
+    "AST literal dependencies plus exactly listed native sources/runtime candidates; two dynamic targets remain unbound",
+    "Hashing compiler, executable and DLL files is data-only inspection, never a build/load/run",
+    "Observer/broker outputs are not built and no binary hashes are guessed",
+    "Runtime-loaded DLL/module closure requires later physical qualification",
+    "Exposure coverage is the unchanged declared local JSON universe, not external/deleted observations; exact future heldout plans remain unassigned",
+    "This review packet is outside the historical JSON corpus to avoid a circular snapshot hash; no run or seed is registered by it"
+  ],
+  "inputs": [
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-parent-clock-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 1476,
+      "sha256": "922220fc1822d24105849606f658df1c22887960abf76bdbf8483a999d42dda8"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-execution-authority-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 15769,
+      "sha256": "fa79b92f0c892861feeb513642078a7a579ccc57df3e4e83589df70d937389ec"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-qualification-review-binding-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 5103,
+      "sha256": "81ca1e1c4aac0336c06b3a0eedca198eda0ab700378b84d186e74adead30b924"
+    },
+    {
+      "path": "calibration/region-lab/lib/collector.mjs",
+      "role": "source-or-runtime",
+      "bytes": 13242,
+      "sha256": "b04b38ed9542daf4f3fff7e9e53dc3cfc937bc9a71002b7cdc67e627f6379d82"
+    },
+    {
+      "path": "calibration/region-lab/lib/v3-method.mjs",
+      "role": "source-or-runtime",
+      "bytes": 15786,
+      "sha256": "496b7a11d0c13d5c6fed162ffd3fc2b121770d7718863cd524ac5e05bdaa4d42"
+    },
+    {
+      "path": "calibration/region-lab/lib/empirical-fit.mjs",
+      "role": "source-or-runtime",
+      "bytes": 2677,
+      "sha256": "dda86f56d4712ec1f870bd36f79099ef8523187abd0a743e5eed630241e56fb9"
+    },
+    {
+      "path": "calibration/region-lab/lib/protocol.mjs",
+      "role": "source-or-runtime",
+      "bytes": 13060,
+      "sha256": "d452e2ad865b7146d396dd8471bfcf9bd103359efbec8ddf517e5d0bde8c24d9"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/pg@8.23.1/node_modules/pg/package.json",
+      "role": "source-or-runtime",
+      "bytes": 1668,
+      "sha256": "b1e53333a3d0c2c47c49a5cb919d221135dc03145df740925b899bc2baacc435"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-runtime-closure-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 6081,
+      "sha256": "c86a27cae143b7a984457ab8c6ac3089765147764ae8ec19ab04cf20af23e22e"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-spec-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 2237,
+      "sha256": "1a4c61c9bcdab883f75052af0473f3e572823753ddc7d73446b0016e18a1ee5a"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-nine-cell-analysis-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 10158,
+      "sha256": "03a07bb82149ffd44e8a845e96e86e7d15c7aed54f067cd01b9ba44b5debfc83"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-saved-cell-verifier-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 7728,
+      "sha256": "28bd8d3aa98ae005e6cf7b13797703c7017b6ce8c530d0dead76774991d29bae"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-resource-bridges-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 12458,
+      "sha256": "25229fbddc44791426b4baf94727228854cb424b5968e48712aa66cd1ebfbcb7"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-lifecycle-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 11620,
+      "sha256": "91ea9109d63d6527ec2b7bd80380f43f5da08b874c0cddfd4bc53c74f401f4c2"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-physical-clock-contract-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 2529,
+      "sha256": "4d2f01e1f4a116eac609327bba1ae8f7288e5c694bc9fb58a987d063d087db60"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-typed-ownership-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 6148,
+      "sha256": "06cf62b4eac35fb90891547ea10d72dac18fd06117e8ad44f305a2a7de3369cc"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-parent-ledger-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 3778,
+      "sha256": "1d817f3af536a47f213a6546a8931ebfc46fd9334ea66d3dc95cbed2fccc03f4"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-diagnostic-spans-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 3239,
+      "sha256": "a1171541652c172b7158602bdfa95ae693d2d11f15cbbaa398efbf622ab2c975"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-windowed-qualification-map-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 9265,
+      "sha256": "a64337a150ec2b72a7241cf5fb889fce233c35ebf389daf45633a99d1350d204"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-qualification-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 7068,
+      "sha256": "1b05ff2cdd9afca483715a9fd8e142cc2e361845f72ec74f7bad859cd0d756ad"
+    },
+    {
+      "path": "calibration/region-lab/lib/analysis.mjs",
+      "role": "source-or-runtime",
+      "bytes": 33988,
+      "sha256": "a4b1637373358b0d5c05a932c9bc54564790aa85529a43c38b6b95336bf1ccb5"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-provenance-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 3748,
+      "sha256": "7d2afca88f48e80dd33ad37b6643d75aeafcc3d813166275c435dba292eafca8"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-clock-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 2323,
+      "sha256": "66e32d9d14f3b9936887fb03672686bf70e714fb753a4029eee581ff47e80ba2"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-allocator-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 13920,
+      "sha256": "15e667f35bf2597872a08c27137a3d3d05d87db581a51f46993308e5a1e50353"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observed-thread-bootstrap-v2.mjs",
+      "role": "source-or-runtime",
+      "bytes": 1968,
+      "sha256": "fe1a967e2fda462a7dbca2b15c8b0df120883a6e5faa1744b12c161bc623a6ea"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-early-entry-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 1567,
+      "sha256": "d26c11f3170f21733550f750d7326c223f0b32fce6c90cd38e2a237ee0c734be"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observation-port-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 4344,
+      "sha256": "88bfae4433304798c3520d34e4d72d257757f4e5b2e65d364e260142533265ff"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observation-authority-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 7430,
+      "sha256": "6e85c91755d8a83681189085d5a68907ed552ff046075c7e564911b6637aaf21"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-runtime-capture-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 10857,
+      "sha256": "837d2c3e6a5fa7a4e29d7440ff4db6f919a392603c249104d6e6a36ea68f140c"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-early-observer-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 6438,
+      "sha256": "a71469e2720cf2c7f2eb0e6c47dc1c4458af59ebc03523a053fa83aa93be86a2"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-owned-parent-bootstrap-v2.mjs",
+      "role": "source-or-runtime",
+      "bytes": 2880,
+      "sha256": "968a45e2ee5b3c41adead3133e384a0eed4ca73bdeb139e7791a8846f9bfd27b"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-private-native-transport-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 12908,
+      "sha256": "299ccca60f0ee38fcf8bc2bc06ae18aee42f7c76f2ddc59f5e659ba41d3e0705"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observed-campaign-v2.mjs",
+      "role": "source-or-runtime",
+      "bytes": 11536,
+      "sha256": "4c1589b9f8d03cfba32118972a1a9cf4596fc319b9df60cf3999c01d015b3f53"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-arrival-scheduler-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 4535,
+      "sha256": "1e353a4be81eacbabf7a9cb47c7e4d44e6f919ed82c26c027cf0cbf8b11c4c93"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observed-coordinator-v2.mjs",
+      "role": "source-or-runtime",
+      "bytes": 19427,
+      "sha256": "61de01309f6f02d2332c7544c8f16e50c10e327628f4af595a63a8d08d527ab3"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-source-closure-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 2940,
+      "sha256": "2835b397f231d39172d8663472d9070862daf4568bd6e679d5a023fa2d7d04ef"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-wire-bridge-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 4986,
+      "sha256": "9df33831f27008fbbdda0d0e45c038e3e32b35603038d9ffe8fe2b640b601429"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observed-bridge-lifecycle-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 711,
+      "sha256": "b9bb3042785c2310efc8a9731df2410d347fa05b8658a8d24c8b3ffee3d5cdf4"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-fixed-cleanup-lifecycle-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 12010,
+      "sha256": "32ed83018ef0905cee03f9c3f388e8d985c14f7b6a96f395c0b64f1e51503305"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-live-cell-binding-v2.mjs",
+      "role": "source-or-runtime",
+      "bytes": 10222,
+      "sha256": "ba85b03bbd145ce42f9d7abe896b1aa1793cc334476076a71e9f9fd1af2fcfea"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observation-close-v2.mjs",
+      "role": "source-or-runtime",
+      "bytes": 1343,
+      "sha256": "4401083d0731ddd396c9a2dc218401901f9f95abb585dd40bbc5113b3495ed18"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-authorized-broker-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 2067,
+      "sha256": "2b4061d181d6e591f3a825d891251e1146cf51c6d7aeb3849b1185692dffd24a"
+    },
+    {
+      "path": "calibration/region-lab/lib/timing-r2-core.mjs",
+      "role": "source-or-runtime",
+      "bytes": 9943,
+      "sha256": "a64039db7879f7c468c9127b028fb0c054f053ba02bf13c2271e9ce61590d0fa"
+    },
+    {
+      "path": "calibration/region-lab/lib/timing-r2-win32-broker-client-v5.mjs",
+      "role": "source-or-runtime",
+      "bytes": 9290,
+      "sha256": "1022988a02a4504386e670120eaea658d1222391877c6981f118c8fe8725528d"
+    },
+    {
+      "path": "calibration/region-lab/lib/timing-r2-win32-broker-client-v4.mjs",
+      "role": "source-or-runtime",
+      "bytes": 19071,
+      "sha256": "be0d8e857ecc40d4fc4289bae8fe826ffd56d65d1c2d0482daaac159e9bd05d4"
+    },
+    {
+      "path": "calibration/region-lab/lib/timing-r2-win32-broker-client-v3.mjs",
+      "role": "source-or-runtime",
+      "bytes": 29363,
+      "sha256": "1a6974e5b6cc189b79f35e003385f53c564c50de626bc94da8afe777fa83c8f0"
+    },
+    {
+      "path": "calibration/region-lab/lib/timing-r2-host-sampler.mjs",
+      "role": "source-or-runtime",
+      "bytes": 36848,
+      "sha256": "53a084cd7266d33b8cd148a234b52572d01b025f39273ebcb68b96c9ff676691"
+    },
+    {
+      "path": "calibration/region-lab/lib/timing-r1-timers.mjs",
+      "role": "source-or-runtime",
+      "bytes": 3553,
+      "sha256": "53ed824f06bf13e24db2bae3b8dcb785e8872ea15065204b5df20bf64b57094a"
+    },
+    {
+      "path": "calibration/region-lab/lib/timing-r1-core.mjs",
+      "role": "source-or-runtime",
+      "bytes": 6381,
+      "sha256": "bf8123265fed98badeda6ac627f76406f2dbba65688b63b5301ef48983614d0e"
+    },
+    {
+      "path": "calibration/region-lab/lib/timing-r1-native-v3.mjs",
+      "role": "source-or-runtime",
+      "bytes": 38971,
+      "sha256": "3747023c659f5b2255afc434aee19fd6be93c156f34d9383ace79213cf1c6c1a"
+    },
+    {
+      "path": "calibration/region-lab/lib/timing-r1-host-sampler.mjs",
+      "role": "source-or-runtime",
+      "bytes": 9265,
+      "sha256": "dda55aec4c32cdb83d66cfef4cf1dbc3ed36c2c9e6fd0f27ee2f4a39bd9a9a67"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observed-cluster-v2.mjs",
+      "role": "source-or-runtime",
+      "bytes": 12521,
+      "sha256": "c31c1f76b94452c817f36602a646d64debaa2d0e08717121642b21ae80bf30b2"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-deferred-command-capture-v2.mjs",
+      "role": "source-or-runtime",
+      "bytes": 3663,
+      "sha256": "8a97cdc449c7207ab305443113f42389e93c3584f6887f83682ab47724ae1a6d"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-deferred-lifecycle-v2.mjs",
+      "role": "source-or-runtime",
+      "bytes": 9483,
+      "sha256": "046f2c51aa8db78aaa32d727e9ba0bf58879b82b88e9feb2ddfb5c54e5a3c1ba"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-live-collector-v3.mjs",
+      "role": "source-or-runtime",
+      "bytes": 19207,
+      "sha256": "e6b520d8901936f707502227979ee186dacb837ad1e447bee0acfbcd25ae4245"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-deferred-runtime-v3.mjs",
+      "role": "source-or-runtime",
+      "bytes": 15070,
+      "sha256": "e0ea8b6fe424d2605b34ae0557c5320646903671a9c3ae5b90d5e9b6446803c8"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-deferred-native-journal-v3.mjs",
+      "role": "source-or-runtime",
+      "bytes": 12121,
+      "sha256": "1066f5f93f26c57c66d2da64973fe6dc25e92824776cf02df3af2ce081fc2e54"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-early-observed-launch-v2.mjs",
+      "role": "source-or-runtime",
+      "bytes": 17504,
+      "sha256": "6dbc576a711cb2ee52040239e018958d2e1ab3cb390d57178b67803ed05ee2d8"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-parent-broker-cutoff-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 1742,
+      "sha256": "63efbb39226dfee6be797382ba582136f7640e3616d1434b4c02a29ea6adfe89"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-power-port-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 2466,
+      "sha256": "36e7570c42a2073a3e17c6c15d274c49c0c2637e58c1d71b258d4aa1502351bd"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-message-transport-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 4453,
+      "sha256": "2c2606709cc2c1a02c99433695d9d5a4a3c432578f3853020ebd62e6cdc3813d"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-private-pipe-v4.mjs",
+      "role": "source-or-runtime",
+      "bytes": 15767,
+      "sha256": "ec2661dff2267ad2acb2211e539bef84b393fd01068f5a375b8439b074ffc3b3"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-private-observer-rpc-v2.mjs",
+      "role": "source-or-runtime",
+      "bytes": 18911,
+      "sha256": "021972a2c7c69715e889674d6bc2508bbb1fc0b66e7e04ccdba2f2e110d9a3a9"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-tdh-schema-v2.mjs",
+      "role": "source-or-runtime",
+      "bytes": 6305,
+      "sha256": "e81c5ed8aae9c70553d85cbd09a66a5f66157c6f7d95ada733fb43c4a227db33"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-coverage-policy-v2.mjs",
+      "role": "source-or-runtime",
+      "bytes": 3291,
+      "sha256": "e8108252d021b3cd0c70dadb0648e2d0447edc6eb279919b89d473910663da41"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-plan-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 6125,
+      "sha256": "d8c8ecd19d45af6541e5e8b44ea9ec17f754b652152167b4a40eefa1a940df0e"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observer-catalog-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 2925,
+      "sha256": "58278e3576603427e6b217d9c65906c10f9ad89c0a025efd479341a96e1ee82d"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-bootstrap-admission-v3.mjs",
+      "role": "source-or-runtime",
+      "bytes": 5165,
+      "sha256": "8a417f1d50c6dfa71d0268e24a604785604d810944f6e857c2762270c9bf8427"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-descendants-v2.mjs",
+      "role": "source-or-runtime",
+      "bytes": 8491,
+      "sha256": "eb8bf6c3256f68bf0ac08cec22d37a6115145a8d08a98aed180314b99688a63d"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-journal-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 6084,
+      "sha256": "ba70bfd807f9e6aa065cfbf9c68ea8d8b358865e929a382c6d2df0d76862e0be"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observer-provider-bridge-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 4860,
+      "sha256": "189b31bd10b2430cc180c4437173bd3da78dff810c3143b6e67f4235b7c941b6"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-coverage-provider-lifecycle-v4.mjs",
+      "role": "source-or-runtime",
+      "bytes": 7871,
+      "sha256": "1e8e02a26b7a18a435e4704f1287dfc5d731859e70712d5b0a11594a2db08e98"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-coverage-capture-v3.mjs",
+      "role": "source-or-runtime",
+      "bytes": 9010,
+      "sha256": "662f173f5e3b7a981110df2763d43144b4ea1f2b0b877bf772382bf6a0b54950"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-active-cap-proof-v3.mjs",
+      "role": "source-or-runtime",
+      "bytes": 5230,
+      "sha256": "904be2ff45fb9b6a068d644a09412da9ad9a568b179209fa4270878cd0d3e287"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-process-decoder-v1.mjs",
+      "role": "source-or-runtime",
+      "bytes": 3823,
+      "sha256": "5b24ded1402d6fb17ce859cbcc45077b10b4c71fea928baad81b1eac47c13060"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-acquisition-host-provider-v4.mjs",
+      "role": "source-or-runtime",
+      "bytes": 3570,
+      "sha256": "a3e06298ab80e552297a5e31347f81c70ce8c6cca01865f58140f0be3a76cddf"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-private-etw-host-v2.cs",
+      "role": "source-or-runtime",
+      "bytes": 15782,
+      "sha256": "801873687853fc387dfca5f599153ee464fbe3f804e9fd1951ae544898a110ef"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-win32-etw-v4.cs",
+      "role": "source-or-runtime",
+      "bytes": 17992,
+      "sha256": "70b13860fd7255be064ea600c91a1ea6888d07e640abc1441cdc0714ebc639e1"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-tdh-evidence-emitter-v3.cs",
+      "role": "source-or-runtime",
+      "bytes": 8732,
+      "sha256": "01d92db32595043d78a6d613fd1dd92d20209e199aafe2bedfdb4654b41b957c"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-tdh-property-reader-v2.cs",
+      "role": "source-or-runtime",
+      "bytes": 3782,
+      "sha256": "03ae587a30263a2921aed0a0a96c31e1bdeb3275294ca730f26251649f0e923c"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-acquisition-private-host-v4.cs",
+      "role": "source-or-runtime",
+      "bytes": 16281,
+      "sha256": "8dca724cbcbc7938bef8c0c914e465cdf36bd3412e37e938d41170b1d320e27d"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-acquisition-kernel-v4.cs",
+      "role": "source-or-runtime",
+      "bytes": 16548,
+      "sha256": "266a7c61aeb64bc60cffec208c89ee3c1951dbc7e3c252c5ba565d75a56b34a8"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-job-evidence-emitter-v3.cs",
+      "role": "source-or-runtime",
+      "bytes": 5522,
+      "sha256": "16c2bb85da3d18b80343d01a59df33c53e456664fe28eaaa3f1a6c3072fb5f4c"
+    },
+    {
+      "path": "calibration/region-lab/native/timing-r2-win32-job-broker-v5.cs",
+      "role": "source-or-runtime",
+      "bytes": 98938,
+      "sha256": "4dff4f556704288fa35c03b356efa6395592f5343d2d0dc918486fb1debaf43d"
+    },
+    {
+      "path": "calibration/region-lab/native/timing-r2-win32-power-status-v2.cs",
+      "role": "source-or-runtime",
+      "bytes": 4824,
+      "sha256": "abb69c3207d23fbf020279722b44f921d4d630034bb7c6ea3f95efccf67c5cc5"
+    },
+    {
+      "path": "C:\\Program Files\\nodejs\\node.exe",
+      "role": "source-or-runtime",
+      "bytes": 91426304,
+      "sha256": "58e74bf02fc5bbacc41dcb8bef089961cd5bddd37830b87784e4fc624d145d1f"
+    },
+    {
+      "path": "C:\\Program Files\\PostgreSQL\\17\\bin\\initdb.exe",
+      "role": "source-or-runtime",
+      "bytes": 245248,
+      "sha256": "d385519a50d2cd5e143e86c2c10acfe0d44d3039d714c8211b804011bca2409f"
+    },
+    {
+      "path": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+      "role": "source-or-runtime",
+      "bytes": 9939456,
+      "sha256": "f5dbfd059f8088b9511a02fc014e659369996fc7d3e88e47658b1cfa2fbb02d2"
+    },
+    {
+      "path": "C:\\Program Files\\PostgreSQL\\17\\bin\\pg_ctl.exe",
+      "role": "source-or-runtime",
+      "bytes": 132096,
+      "sha256": "9885ac53af9d67c76c1ddde87c19e6b15539d7c482bca70cd5ead5dad0b7ce3c"
+    },
+    {
+      "path": "C:\\Program Files\\PostgreSQL\\17\\bin\\createdb.exe",
+      "role": "source-or-runtime",
+      "bytes": 134656,
+      "sha256": "b0fa5901c3e26e858c8d5882a78b71fa4afc4d38ced45781f13f610717cb03e2"
+    },
+    {
+      "path": "calibration/region-lab/pgcpu1-discover-qualification-v3.mjs",
+      "role": "discovery-tool",
+      "bytes": 5965,
+      "sha256": "ffd13a9d9df5982cff07145eb824d99e7662d05508b558c54edba0d55faa0f2d"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/typescript@5.9.3/node_modules/typescript/lib/typescript.js",
+      "role": "ast-parser",
+      "bytes": 9112572,
+      "sha256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/node_modules/.pnpm/typescript@5.9.3/node_modules/typescript/package.json",
+      "role": "ast-parser-package",
+      "bytes": 3620,
+      "sha256": "822ef7ca6452205657b6288b066481ecf508bfbf43455d715cf7d3ec457561e6"
+    },
+    {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe",
+      "role": "compiler-hash-only",
+      "bytes": 2569576,
+      "sha256": "eca02e6b15cde93009a59a3d129d5a77fb5008f2e1cf62cf573b6737c747ecc3"
+    },
+    {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\mscorlib.dll",
+      "role": "framework-mscorlib.dll",
+      "bytes": 5495096,
+      "sha256": "94715f6991e2b9dc7481532c05aa99e74a5fff4ee147be541bca27f99e003fc7"
+    },
+    {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\System.dll",
+      "role": "framework-System.dll",
+      "bytes": 3561272,
+      "sha256": "09787b4f38f4f020c6b8a3894146085d4df7b8ae337577ed42d9acf1419660e8"
+    },
+    {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\System.Core.dll",
+      "role": "framework-System.Core.dll",
+      "bytes": 1540408,
+      "sha256": "d1bafee1a4dd7e7bd9adf6859e7b1b654d1b4e0d031a38795e33ba040508c09d"
+    },
+    {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\System.Web.Extensions.dll",
+      "role": "framework-System.Web.Extensions.dll",
+      "bytes": 1832288,
+      "sha256": "6f2545e5ba378f6836ea0fed1067d089181e27dbd3c81e9db418c8bb32e6af51"
+    },
+    {
+      "path": "calibration/region-lab/native/timing-r2-win32-job-broker-v5.exe",
+      "role": "legacy-runtime-timing-r2-win32-job-broker-v5.exe",
+      "bytes": 51200,
+      "sha256": "4f472660be7d958311c9505dba64322efe50c424c6a35c58813ab9ea1599bf83"
+    },
+    {
+      "path": "calibration/region-lab/native/timing-r2-win32-power-status-v2.exe",
+      "role": "legacy-runtime-timing-r2-win32-power-status-v2.exe",
+      "bytes": 5120,
+      "sha256": "78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a91"
+    },
+    {
+      "path": "calibration/region-lab/m4-postgres-cpu1-method.proposed.json",
+      "role": "method",
+      "bytes": 14970,
+      "sha256": "7b78939a3880986d4b13809f0fc1e7f9001ef22044e75ec5b2e15fa87c04032b"
+    },
+    {
+      "path": "calibration/region-lab/protocol.v4.proposed.json",
+      "role": "protocol",
+      "bytes": 29020,
+      "sha256": "7b2a97f7cac4e3ec62cd6eb24cee2a4037825e99d0b4218c7235d333659f3694"
+    },
+    {
+      "path": "calibration/region-lab/pgcpu1-bootstrap-chronology.v3.proposed.json",
+      "role": "chronology",
+      "bytes": 5651,
+      "sha256": "adb5a0addd803b849b98b0b0333278e81289c9013420e6f6ae96cc100d49522d"
+    },
+    {
+      "path": "calibration/region-lab/pgcpu1-preparation-coverage.v2.proposed.json",
+      "role": "coverage-method",
+      "bytes": 20572,
+      "sha256": "5af3b8e3e4ac57a785b7bdd75b6af534ba5b94bb65facf5b48b3360a15a19947"
+    },
+    {
+      "path": "calibration/region-lab/pgcpu1-qualification-review1.plans.json",
+      "role": "plans",
+      "bytes": 8691943,
+      "sha256": "fcdc661e4634b448d6258ad1aaa2df87330f6a4a96b537af253f29f4b4c32138"
+    },
+    {
+      "path": "calibration/region-lab/pgcpu1-qualification-review-v3.mjs",
+      "role": "review-cli",
+      "bytes": 843,
+      "sha256": "ed8dcd0398a2453b5217cab7a27a5928e527494f00210a1548d1222dcc3d7570"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-inactive-review-v3.mjs",
+      "role": "review-verifier",
+      "bytes": 5922,
+      "sha256": "59864bdd93ab22676b3c25c75a5cfbd1224c802202761fe24528e83bd1a28f51"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-inactive-review-v3.test.mjs",
+      "role": "review-tests",
+      "bytes": 3684,
+      "sha256": "d82d1239a090867fe30060e2f81a7946a5f1d2c46662fcf51a6f47c37837ebc4"
+    },
+    {
+      "path": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-exposure-20261204/review3-20261206/static-discovery.normalized.json",
+      "role": "static-discovery",
+      "bytes": 37841,
+      "sha256": "eee967222a4bd63fefdb38191ce6a25e5eafcfb16f7bb262a22fab83b89365a3"
+    },
+    {
+      "path": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-exposure-20261204/review3-20261206/build-manifest.json",
+      "role": "build-manifest",
+      "bytes": 3108,
+      "sha256": "5fcba781b1a6339e779f9e11417c04e9e820d896f7e78909eba1e047a5516acf"
+    },
+    {
+      "path": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-exposure-20261204/review3-20261206/readiness.json",
+      "role": "readiness",
+      "bytes": 2902,
+      "sha256": "3c5b97f7434acc0df56ed2a7615baa2b4e001aca01fa3e8353c7e85a467ffd6e"
+    },
+    {
+      "path": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-exposure-20261204/review3-20261206/exposure-summary.json",
+      "role": "exposure-summary",
+      "bytes": 1561,
+      "sha256": "6bf7fdfb55ee4c350f0d2b5d8761af6141c806cce16b4f4cc37498b93e24befd"
+    },
+    {
+      "path": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-exposure-20261204/review3-20261206/exposure-snapshot.json",
+      "role": "exposure-snapshot",
+      "bytes": 36841344,
+      "sha256": "9f96ab162fde8ccfc9771898396c3dc6ed6ad0d57792c6e94ae361ecbb6de64a"
+    },
+    {
+      "path": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-exposure-20261204/review3-20261206/exposure-stability.json",
+      "role": "exposure-stability",
+      "bytes": 259,
+      "sha256": "a136856211dea60ffed9a8a14cb04bf64d9fff705eca0432a7f28cc62fb32db8"
+    }
+  ]
+}

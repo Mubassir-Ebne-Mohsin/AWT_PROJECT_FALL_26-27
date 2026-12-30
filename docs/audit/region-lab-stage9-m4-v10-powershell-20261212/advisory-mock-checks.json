@@ -1,0 +1,23 @@
+{
+  "classification": "EXTRACTED_POWERSHELL_ADVISORY_WITH_MOCKED_CIM_CPU_AND_SLEEP_ONLY",
+  "checks": [
+    {
+      "test": "1536 MiB rejected before invocation",
+      "passed": true
+    },
+    {
+      "test": "2048 MiB accepted with 3 samples and 2 mocked waits",
+      "passed": true
+    },
+    {
+      "test": "Read-only path samples once",
+      "passed": true
+    }
+  ],
+  "baselineChecksPassed": 3,
+  "deliberateThresholdFaultDetected": true,
+  "realResourceAdvisoryExecuted": false,
+  "nativeExecuted": false,
+  "receiptActivated": false,
+  "attemptsConsumed": 0
+}

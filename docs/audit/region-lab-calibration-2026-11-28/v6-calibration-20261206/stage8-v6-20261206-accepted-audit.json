@@ -1,0 +1,331 @@
+{
+  "format": "stressforge-region-v6-accepted-audit-v1",
+  "runId": "stage8-v6-20261206",
+  "auditedAt": "2026-12-07",
+  "status": "pass",
+  "acceptance": true,
+  "stage8M4Complete": true,
+  "protocolSha256": "1baef7141c80251dcfbb3cca6d9f6b4f877a0ccb99e4ec682d4fc5048fcfc0c0",
+  "sourceManifestHash": "3cefca0d3a1ad49d20bb5c9260a6784105b60d2e9ffa30a959cffb119ee42183",
+  "frozenFitHash": "7f05704ad467d8c9bb3d212d0d70e4528bae3d13cccb486895865c3830c75115",
+  "cleanupComplete": true,
+  "runtimeDirCleaned": false,
+  "stopReason": null,
+  "totalArtifacts": 166,
+  "validArtifacts": 166,
+  "summary": {
+    "heldout": {
+      "pass": 42,
+      "fail": 0,
+      "inconclusive": 0,
+      "total": 42
+    },
+    "saturation": {
+      "pass": 18,
+      "fail": 0,
+      "inconclusive": 0,
+      "total": 18
+    },
+    "outage": {
+      "pass": 6,
+      "fail": 0,
+      "inconclusive": 0,
+      "total": 6
+    }
+  },
+  "artifactHashes": {
+    "registrationSha256": "c74bcef0f39e749ca32366cebeb36e2803702c772f1c4eb8ee95c8c90e6d1e51",
+    "fitManifestSha256": "3bdd30af521c811bcf83d184839e1e7c532bd180e6ad961aa3870501f2d9faa5",
+    "derivedPlanSha256": "e584fdc274255de5e57bf20d996b2512e3494ea689add36407968ae3cc174a6f",
+    "measurementsSha256": "d8347c8a8e94d77b00695f06f13f3c9f67a91944254972ea1ba284ea0b284334",
+    "reportSha256": "31fcd758d32f5ea6e9b611e8087847b8b615f89484258b3ef9b17a555008f206"
+  },
+  "fittedStageMeansMs": {
+    "single-fit": {
+      "controller": 0.0005,
+      "app": 10.1961,
+      "db": 0.0005
+    },
+    "replicas-fit": {
+      "controller": 0.0184,
+      "db": 0.0004,
+      "app-1": 10.1879,
+      "app-2": 10.1831
+    },
+    "pool-fit": {
+      "controller": 0.0003,
+      "app": 0.0005,
+      "db": 23.5914
+    },
+    "cache-fit": {
+      "controller": 0.0178,
+      "app": 0.0004,
+      "cache": 0.001,
+      "backend": 10.2004,
+      "db": 0.0004
+    },
+    "queue-fit": {
+      "controller": 0.0005,
+      "app": 0.0006,
+      "db": 0.0005,
+      "queue": 0.0186,
+      "worker": 10.2203,
+      "queue-ack": 0.0006
+    },
+    "external-fit": {
+      "controller": 0.0005,
+      "app": 0.0006,
+      "db": 0.0004,
+      "quota": 0.0012,
+      "external": 10.199
+    },
+    "failover-fit": {
+      "controller": 0.0007,
+      "db": 0.0004,
+      "primary": 10.1902
+    },
+    "failover-fallback-fit": {
+      "controller": 0.0005,
+      "db": 0.0004,
+      "fallback": 10.1982
+    }
+  },
+  "saturationBrackets": [
+    {
+      "name": "[\"single-heldout-1\",7703]:saturation",
+      "status": "pass",
+      "measuredBracket": {
+        "lowerRps": 94.15383135076397,
+        "upperRps": 98.0769076570458
+      },
+      "predictedBracket": {
+        "lowerRps": 94.15383135076397,
+        "upperRps": 98.0769076570458
+      },
+      "dmax": 0.04166666666666652
+    },
+    {
+      "name": "[\"single-heldout-1\",8803]:saturation",
+      "status": "pass",
+      "measuredBracket": {
+        "lowerRps": 105.92306026960946,
+        "upperRps": 109.8461365758913
+      },
+      "predictedBracket": {
+        "lowerRps": 105.92306026960946,
+        "upperRps": 109.8461365758913
+      },
+      "dmax": 0.03703703703703698
+    },
+    {
+      "name": "[\"single-heldout-1\",9901]:saturation",
+      "status": "pass",
+      "measuredBracket": {
+        "lowerRps": 105.92306026960946,
+        "upperRps": 109.8461365758913
+      },
+      "predictedBracket": {
+        "lowerRps": 105.92306026960946,
+        "upperRps": 109.8461365758913
+      },
+      "dmax": 0.03703703703703698
+    },
+    {
+      "name": "[\"single-heldout-2\",7703]:saturation",
+      "status": "pass",
+      "measuredBracket": {
+        "lowerRps": 94.15383135076397,
+        "upperRps": 98.0769076570458
+      },
+      "predictedBracket": {
+        "lowerRps": 94.15383135076397,
+        "upperRps": 98.0769076570458
+      },
+      "dmax": 0.04166666666666652
+    },
+    {
+      "name": "[\"single-heldout-2\",8803]:saturation",
+      "status": "pass",
+      "measuredBracket": {
+        "lowerRps": 105.92306026960946,
+        "upperRps": 109.8461365758913
+      },
+      "predictedBracket": {
+        "lowerRps": 105.92306026960946,
+        "upperRps": 109.8461365758913
+      },
+      "dmax": 0.03703703703703698
+    },
+    {
+      "name": "[\"single-heldout-2\",9901]:saturation",
+      "status": "pass",
+      "measuredBracket": {
+        "lowerRps": 105.92306026960946,
+        "upperRps": 109.8461365758913
+      },
+      "predictedBracket": {
+        "lowerRps": 105.92306026960946,
+        "upperRps": 109.8461365758913
+      },
+      "dmax": 0.03703703703703698
+    },
+    {
+      "name": "[\"replicas-heldout-1\",7703]:saturation",
+      "status": "pass",
+      "measuredBracket": {
+        "lowerRps": 204.16417000432514,
+        "upperRps": 212.01663808141458
+      },
+      "predictedBracket": {
+        "lowerRps": 196.3117019272357,
+        "upperRps": 204.16417000432514
+      },
+      "dmax": 0.07407407407407418
+    },
+    {
+      "name": "[\"replicas-heldout-1\",8803]:saturation",
+      "status": "pass",
+      "measuredBracket": {
+        "lowerRps": 204.16417000432514,
+        "upperRps": 212.01663808141458
+      },
+      "predictedBracket": {
+        "lowerRps": 204.16417000432514,
+        "upperRps": 212.01663808141458
+      },
+      "dmax": 0.03846153846153855
+    },
+    {
+      "name": "[\"replicas-heldout-1\",9901]:saturation",
+      "status": "pass",
+      "measuredBracket": {
+        "lowerRps": 204.16417000432514,
+        "upperRps": 212.01663808141458
+      },
+      "predictedBracket": {
+        "lowerRps": 204.16417000432514,
+        "upperRps": 212.01663808141458
+      },
+      "dmax": 0.03846153846153855
+    },
+    {
+      "name": "[\"replicas-heldout-2\",7703]:saturation",
+      "status": "pass",
+      "measuredBracket": {
+        "lowerRps": 204.16417000432514,
+        "upperRps": 212.01663808141458
+      },
+      "predictedBracket": {
+        "lowerRps": 196.3117019272357,
+        "upperRps": 204.16417000432514
+      },
+      "dmax": 0.07407407407407418
+    },
+    {
+      "name": "[\"replicas-heldout-2\",8803]:saturation",
+      "status": "pass",
+      "measuredBracket": {
+        "lowerRps": 204.16417000432514,
+        "upperRps": 212.01663808141458
+      },
+      "predictedBracket": {
+        "lowerRps": 204.16417000432514,
+        "upperRps": 212.01663808141458
+      },
+      "dmax": 0.03846153846153855
+    },
+    {
+      "name": "[\"replicas-heldout-2\",9901]:saturation",
+      "status": "pass",
+      "measuredBracket": {
+        "lowerRps": 204.16417000432514,
+        "upperRps": 212.01663808141458
+      },
+      "predictedBracket": {
+        "lowerRps": 204.16417000432514,
+        "upperRps": 212.01663808141458
+      },
+      "dmax": 0.03846153846153855
+    },
+    {
+      "name": "[\"pool-heldout-1\",7703]:saturation",
+      "status": "pass",
+      "measuredBracket": {
+        "lowerRps": 77.99450247586488,
+        "upperRps": 81.38556780090248
+      },
+      "predictedBracket": {
+        "lowerRps": 81.38556780090248,
+        "upperRps": 84.77663312594008
+      },
+      "dmax": 0.08695652173913038
+    },
+    {
+      "name": "[\"pool-heldout-1\",8803]:saturation",
+      "status": "pass",
+      "measuredBracket": {
+        "lowerRps": 84.77663312594008,
+        "upperRps": 88.16769845097768
+      },
+      "predictedBracket": {
+        "lowerRps": 91.5587637760153,
+        "upperRps": 94.9498291010529
+      },
+      "dmax": 0.1200000000000001
+    },
+    {
+      "name": "[\"pool-heldout-1\",9901]:saturation",
+      "status": "pass",
+      "measuredBracket": {
+        "lowerRps": 88.16769845097768,
+        "upperRps": 91.5587637760153
+      },
+      "predictedBracket": {
+        "lowerRps": 91.5587637760153,
+        "upperRps": 94.9498291010529
+      },
+      "dmax": 0.0769230769230771
+    },
+    {
+      "name": "[\"pool-heldout-2\",7703]:saturation",
+      "status": "pass",
+      "measuredBracket": {
+        "lowerRps": 77.99450247586488,
+        "upperRps": 81.38556780090248
+      },
+      "predictedBracket": {
+        "lowerRps": 81.38556780090248,
+        "upperRps": 84.77663312594008
+      },
+      "dmax": 0.08695652173913038
+    },
+    {
+      "name": "[\"pool-heldout-2\",8803]:saturation",
+      "status": "pass",
+      "measuredBracket": {
+        "lowerRps": 84.77663312594008,
+        "upperRps": 88.16769845097768
+      },
+      "predictedBracket": {
+        "lowerRps": 91.5587637760153,
+        "upperRps": 94.9498291010529
+      },
+      "dmax": 0.1200000000000001
+    },
+    {
+      "name": "[\"pool-heldout-2\",9901]:saturation",
+      "status": "pass",
+      "measuredBracket": {
+        "lowerRps": 88.16769845097768,
+        "upperRps": 91.5587637760153
+      },
+      "predictedBracket": {
+        "lowerRps": 91.5587637760153,
+        "upperRps": 94.9498291010529
+      },
+      "dmax": 0.0769230769230771
+    }
+  ],
+  "nonPassChecks": [],
+  "postmasterPidAbsent": true
+}

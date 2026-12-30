@@ -1,0 +1,331 @@
+{
+  "status": "FAILED_OR_INCOMPLETE",
+  "runtimeQualified": false,
+  "attemptsConsumed": 1,
+  "automaticRetry": false,
+  "caseCount": 5,
+  "passed": 4,
+  "failed": 1,
+  "unexecuted": 9,
+  "artifactHashesVerified": 25,
+  "packet": {
+    "verified": true,
+    "pins": 225,
+    "runtimeClosure": 18,
+    "nativeExecuted": false,
+    "receiptActivated": false
+  },
+  "minimumRecordedRamMiB": 2431.5703125,
+  "rows": [
+    {
+      "cellId": "control-healthy",
+      "evaluation": {
+        "cellId": "control-healthy",
+        "variant": null,
+        "sourceChecksPass": true,
+        "failures": [],
+        "metrics": {},
+        "acceptance": false,
+        "productionCalibrated": false
+      },
+      "rawReplay": {
+        "rawReplay": true,
+        "rootExitCodeKnown": false
+      },
+      "closureVerified": true,
+      "forceUsed": false,
+      "shimExit": {
+        "code": 0,
+        "signal": null
+      }
+    },
+    {
+      "cellId": "control-stall",
+      "evaluation": {
+        "cellId": "control-stall",
+        "variant": null,
+        "sourceChecksPass": true,
+        "failures": [],
+        "metrics": {},
+        "acceptance": false,
+        "productionCalibrated": false
+      },
+      "rawReplay": {
+        "rawReplay": true,
+        "rootExitCodeKnown": false
+      },
+      "closureVerified": true,
+      "forceUsed": true,
+      "shimExit": {
+        "code": 0,
+        "signal": null
+      }
+    },
+    {
+      "cellId": "control-crash-descendant",
+      "evaluation": {
+        "cellId": "control-crash-descendant",
+        "variant": null,
+        "sourceChecksPass": true,
+        "failures": [],
+        "metrics": {},
+        "acceptance": false,
+        "productionCalibrated": false
+      },
+      "rawReplay": {
+        "rawReplay": true,
+        "rootExitCodeKnown": false
+      },
+      "closureVerified": true,
+      "forceUsed": true,
+      "shimExit": {
+        "code": 0,
+        "signal": null
+      }
+    },
+    {
+      "cellId": "control-no-hello",
+      "evaluation": {
+        "cellId": "control-no-hello",
+        "variant": null,
+        "sourceChecksPass": true,
+        "failures": [],
+        "metrics": {},
+        "acceptance": false,
+        "productionCalibrated": false
+      },
+      "rawReplay": {
+        "rawReplay": true,
+        "rootExitCodeKnown": false
+      },
+      "closureVerified": true,
+      "forceUsed": true,
+      "shimExit": {
+        "code": 0,
+        "signal": null
+      }
+    },
+    {
+      "cellId": "control-leak-after-done",
+      "evaluation": {
+        "cellId": "control-leak-after-done",
+        "variant": null,
+        "sourceChecksPass": false,
+        "failures": [
+          "CONTROL_OUTCOME_OR_CLOSURE"
+        ],
+        "metrics": {},
+        "acceptance": false,
+        "productionCalibrated": false
+      },
+      "rawReplay": {
+        "rawReplay": true,
+        "rootExitCodeKnown": false
+      },
+      "closureVerified": true,
+      "forceUsed": false,
+      "shimExit": {
+        "code": 0,
+        "signal": null
+      }
+    }
+  ],
+  "failedCase": {
+    "reason": "DONE",
+    "forceUsed": false,
+    "closureVerified": true,
+    "faults": [],
+    "doneParentMs": 14132.3916,
+    "requestStop": {
+      "request": {
+        "v": 6,
+        "kind": "request",
+        "runId": "s9-m4-workload-v14-20261212-screen1-4",
+        "nonce": "0e47cff811197c6a6694774c6e7296e7",
+        "jobKey": "s9-m4-workload-v14-20261212-screen1-4:0e47cff811197c6a6694774c6e7296e7",
+        "profileSha256": "39105515797bfa38e13978453e6b530296e2573872fe89e00abb63c76afac504",
+        "requestId": 11,
+        "method": "requestStop",
+        "requestedMs": 14134.8348,
+        "deadlineMs": 19132.6747,
+        "jobId": "4f2dace6a8c20961e23bbd37d06ce6010a4cd45d77aed76d3927a9e8e1cfd7d7",
+        "root": {
+          "pid": 2396,
+          "creationFileTime": "134415374611869226"
+        },
+        "payload": {}
+      },
+      "reply": {
+        "v": 6,
+        "kind": "reply",
+        "runId": "s9-m4-workload-v14-20261212-screen1-4",
+        "nonce": "0e47cff811197c6a6694774c6e7296e7",
+        "jobKey": "s9-m4-workload-v14-20261212-screen1-4:0e47cff811197c6a6694774c6e7296e7",
+        "profileSha256": "39105515797bfa38e13978453e6b530296e2573872fe89e00abb63c76afac504",
+        "requestId": 11,
+        "method": "requestStop",
+        "observedMs": 14137.3837,
+        "clockDomain": "PARENT_MONOTONIC_MS_MAPPED",
+        "ok": true,
+        "body": {
+          "sent": true
+        }
+      },
+      "receivedParentMs": 14137.3837
+    },
+    "finalSnapshots": [
+      {
+        "observedParentMs": 14139.2816,
+        "body": {
+          "verified": true,
+          "kernelMembership": true,
+          "activeProcesses": 4,
+          "rootExited": false,
+          "pendingLaunches": 0,
+          "pendingCommands": 0,
+          "root": {
+            "pid": 2396,
+            "creationFileTime": "134415374611869226"
+          }
+        }
+      },
+      {
+        "observedParentMs": 14165.3833,
+        "body": {
+          "verified": true,
+          "kernelMembership": true,
+          "activeProcesses": 0,
+          "rootExited": true,
+          "pendingLaunches": 0,
+          "pendingCommands": 0,
+          "root": {
+            "pid": 2396,
+            "creationFileTime": "134415374611869226"
+          }
+        }
+      }
+    ],
+    "release": {
+      "request": {
+        "v": 6,
+        "kind": "request",
+        "runId": "s9-m4-workload-v14-20261212-screen1-4",
+        "nonce": "0e47cff811197c6a6694774c6e7296e7",
+        "jobKey": "s9-m4-workload-v14-20261212-screen1-4:0e47cff811197c6a6694774c6e7296e7",
+        "profileSha256": "39105515797bfa38e13978453e6b530296e2573872fe89e00abb63c76afac504",
+        "requestId": 15,
+        "method": "release",
+        "requestedMs": 14168.1311,
+        "deadlineMs": 19132.6747,
+        "jobId": "4f2dace6a8c20961e23bbd37d06ce6010a4cd45d77aed76d3927a9e8e1cfd7d7",
+        "root": {
+          "pid": 2396,
+          "creationFileTime": "134415374611869226"
+        },
+        "payload": {}
+      },
+      "reply": {
+        "v": 6,
+        "kind": "reply",
+        "runId": "s9-m4-workload-v14-20261212-screen1-4",
+        "nonce": "0e47cff811197c6a6694774c6e7296e7",
+        "jobKey": "s9-m4-workload-v14-20261212-screen1-4:0e47cff811197c6a6694774c6e7296e7",
+        "profileSha256": "39105515797bfa38e13978453e6b530296e2573872fe89e00abb63c76afac504",
+        "requestId": 15,
+        "method": "release",
+        "observedMs": 14171.1488,
+        "clockDomain": "PARENT_MONOTONIC_MS_MAPPED",
+        "ok": true,
+        "body": {
+          "released": true,
+          "scopeClosed": true,
+          "brokerResourcesClosed": true
+        }
+      },
+      "receivedParentMs": 14171.1488
+    }
+  },
+  "analysis": {
+    "runtimeQualified": false,
+    "failures": [
+      "MISSING_CELLS",
+      "CELL_FAILED:control-leak-after-done"
+    ],
+    "acceptance": false,
+    "productionCalibrated": false,
+    "status": "FAILED_OR_INCOMPLETE",
+    "casesExecuted": 5,
+    "rows": [
+      {
+        "cellId": "control-healthy",
+        "variant": null,
+        "sourceChecksPass": true,
+        "failures": [],
+        "metrics": {},
+        "acceptance": false,
+        "productionCalibrated": false
+      },
+      {
+        "cellId": "control-stall",
+        "variant": null,
+        "sourceChecksPass": true,
+        "failures": [],
+        "metrics": {},
+        "acceptance": false,
+        "productionCalibrated": false
+      },
+      {
+        "cellId": "control-crash-descendant",
+        "variant": null,
+        "sourceChecksPass": true,
+        "failures": [],
+        "metrics": {},
+        "acceptance": false,
+        "productionCalibrated": false
+      },
+      {
+        "cellId": "control-no-hello",
+        "variant": null,
+        "sourceChecksPass": true,
+        "failures": [],
+        "metrics": {},
+        "acceptance": false,
+        "productionCalibrated": false
+      },
+      {
+        "cellId": "control-leak-after-done",
+        "variant": null,
+        "sourceChecksPass": false,
+        "failures": [
+          "CONTROL_OUTCOME_OR_CLOSURE"
+        ],
+        "metrics": {},
+        "acceptance": false,
+        "productionCalibrated": false
+      }
+    ],
+    "windows": [
+      {
+        "startParentMs": 993.9935,
+        "endParentMs": 2284.2613
+      },
+      {
+        "startParentMs": 2678.797,
+        "endParentMs": 6092.8365
+      },
+      {
+        "startParentMs": 6482.8414,
+        "endParentMs": 7835.6952
+      },
+      {
+        "startParentMs": 8221.9796,
+        "endParentMs": 12790.3668
+      },
+      {
+        "startParentMs": 13156.3923,
+        "endParentMs": 14175.5138
+      }
+    ]
+  },
+  "diagnosis": "Case expected forced termination; Job became empty during normal stop. Descendant exit cause is not established by the captured ABI."
+}

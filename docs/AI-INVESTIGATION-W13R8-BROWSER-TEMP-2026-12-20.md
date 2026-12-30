@@ -1,0 +1,17 @@
+# W13-R8 owned browser temp correction — 2026-12-20
+
+**Source fix and offline regressions complete. No packet, rebuild or physical execution.**
+
+Diagnosis confirmed in installed Playwright1.64.1: profile creation calls fs.promises.mkdtemp(path.join(os.tmpdir(), playwright_<name>dev_profile-)) in the Node parent. Supplying TEMP/TMP only in launchServer child env does not affect that parent lookup. R7 failed its retained OWNED_BROWSER_PROFILE_REQUIRED assertion before browser check1.
+
+The additive R8 browser entry wraps the existing launchServer call in browser-temp.cjs.withOwnedTemp. It verifies the exact owned browser-temp directory, scopes parent TEMP/TMP through the awaited launch, and restores their original presence and values in finally. Originally absent variables are deleted rather than assigned undefined (which becomes a string in process.env). Empty and literal undefined-string values are preserved distinctly. Concurrent scopes on the same environment reject; all restoration attempts run even if one fails.
+
+The launched server is assigned inside the callback before restoration, so a restoration failure still leaves it reachable by the existing browser finally cleanup. The original profile realpath/inside guard, child env, launch timeout/flags, API/browser policies, resource floors, authorization and cleanup remain intact. No arbitrary profile reuse, escaped-profile allowance or guard deletion was added. The R7 backend environment-order fix is retained.
+
+Validation:57/57 offline tests, including13new temp/browser regressions;32/32 syntax-valid deliberate faults;16/16JavaScript syntax checks. The regressions execute the actual installed Playwright profile expression and actual Node Windows tmpdir source with injected filesystem/browser adapters, through the actual versioned browser entry point. They reproduce the old escape and verify the owned path, exact restoration across awaited success/failure, absent/mixed/empty variables, partial setter failure, concurrency, escaped-profile rejection and cleanup after restoration failure. Initial fixture regex syntax error was recorded and corrected using line-boundary reconstruction; frozen implementations and ownership assertions were unchanged.
+
+Preservation:66/66R7sealed hashes,63/63W13sealed hashes and638/638W13build artifacts match; build manifest/evidence remain2e1e74b3.../54d79ab3.... R5saved verifier still passes12checks. R7 minimum available RAM1135.2773MiB(parent45samples),1146.5234MiB(host11samples), both underFloorfalse against existing768MiB rehearsal contract. api-ready confirms real AppModule/Redis with live model disabled; saved Job proof reports root exit2 and verified0active/empty, temporaryDataRemovedtrue. These observations establish startup/cleanup progress, not completion of browser workflows or every future infrastructure gate.
+
+Next: prepare and review an exact inactive R8 Rehearsal-only packet reusing the verified W13 build, then obtain separate execution authorization. Do not rebuild W13 or retry consumed R7. No existing threshold, deadline, observer, profile guard, ownership, native containment or no-retry rule was relaxed.
+
+Uncommitted: additive test/investigation-workspace-w13r8/, audit docs/audit/ai-investigation-workspace-w13r8-20261220/, this report and shared docs. Source-only launcher scaffolding exists but no packet, receipt, ledger or run directory was created. No browser launch, native loading, services, physical experiment, model call, commit or push. AI Investigation incomplete/live-off. Claim released.

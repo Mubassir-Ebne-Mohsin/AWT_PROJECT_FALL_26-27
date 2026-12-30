@@ -1,0 +1,79 @@
+FAULT_APPLIED:fastExit
+✔ nested CSS chain retains built-in rules, metadata, postcss and plugins (1.4963ms)
+✔ CSS Module and Lightning CSS chains keep their options and import counts (0.577ms)
+✔ top-level CSS takeover, empty chains and missing built-in metadata reject (6.7292ms)
+✔ duplicate, Sass, dynamic and ambiguous chains reject before applying changes (1.3341ms)
+✔ unsupported versions, invalid import counts and cyclic rules reject (0.7802ms)
+✔ Webpack profile keeps typechecking, serial workers and header/Turbopack objects (0.4543ms)
+✔ profile rejects ownership failure, existing hooks and skipped typechecking (0.2836ms)
+✔ profile schema accepts the proposal and preserves unchanged memory limits (190.5448ms)
+✔ worker success needs start, valid handshake, exit, close and raw memory (1.2408ms)
+✔ missing expected worker, handshake or close cannot pass (0.3807ms)
+✔ handshake parent/heap/recorder faults permanently reject success (0.6244ms)
+✔ abnormal exit is retained and cannot be repaired or accepted (0.4087ms)
+✔ unexpected close, duplicate PID and process errors reject (0.3284ms)
+✔ original deadline, backward clocks and missing handshake timeout stop (0.2411ms)
+✔ evidence I/O failures are stop conditions (0.1735ms)
+✔ worker raw memory rejects missing samples, wrong parent, skipped floor and invalid counters (0.9998ms)
+✔ snapshot copies cannot mutate worker truth (0.1775ms)
+✔ argument validation accepts reviewed space-containing preload and rejects lost/extra hooks (0.8637ms)
+✔ fork guard joins actual EventEmitter exit/close and restores only after reconciliation (0.8253ms)
+✔ explicit child env dropping preload fails before fork (0.2827ms)
+✔ different executable, native spawn and untracked thread launch reject (0.4006ms)
+✔ closed or expired ledgers refuse launch before calling fork (0.4678ms)
+✔ compiler arguments explicitly bind Webpack, exact heap and complete build (3.1881ms)
+FAULT_APPLIED:fastExit
+✖ runtime installs explicit owned recorder and fast worker exits reconcile before next poll (5.373ms)
+✔ missing child recorder handshake stops on exit before close (1.107ms)
+✔ missing child close or child completion prevents successful root completion (1.849ms)
+✔ 2047 MiB recorder sample produces stop sentinel and cannot complete (0.4895ms)
+✔ slow missing handshake expires at original bounded handshake time (1.4558ms)
+✔ memory evidence write failure cannot become verified completion (0.7279ms)
+✖ saved tree rejects absent evidence, wrong parent or run, false memory counts and missing journal events (3.6308ms)
+✔ empty compiler worker tree cannot be saved as a qualified root (0.5451ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 29
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 334.8392
+
+✖ failing tests:
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:5:1
+✖ runtime installs explicit owned recorder and fast worker exits reconcile before next poll (5.373ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'WORKER_ABNORMAL_OR_UNOBSERVED_EXIT'
+  - null
+  
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:5:133)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'WORKER_ABNORMAL_OR_UNOBSERVED_EXIT',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:11:1
+✖ saved tree rejects absent evidence, wrong parent or run, false memory counts and missing journal events (3.6308ms)
+  SyntaxError: "undefined" is not valid JSON
+      at JSON.parse (<anonymous>)
+      at C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:11:393
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\runtime.test.cjs:11:844)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)

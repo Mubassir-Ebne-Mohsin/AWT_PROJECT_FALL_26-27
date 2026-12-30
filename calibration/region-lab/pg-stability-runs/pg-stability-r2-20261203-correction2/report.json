@@ -1,0 +1,314 @@
+{
+  "format": "stressforge-pg-stability-r2-report-v1",
+  "parentProposalSha256": "1cec056df593e8dbd200391251bb274abb4e9f195ea59055ba815c1c0496974d",
+  "runId": "pg-stability-r2-20261203-correction2",
+  "packageSha256": "c2c778f8b03b371a99f3bc4958ed187b0275da8eef8568b6b465a79838a79a2c",
+  "registrationSha256": "002d4c7289d6a946f24c50a137e22d6204bb4513964af8b4cb121fd0e4fc7ff9",
+  "attemptConsumed": true,
+  "started": true,
+  "testOnly": false,
+  "classification": "inconclusive",
+  "issues": [
+    "required cell count",
+    "missing/invalid pg-stability-r1-sleep-40-seed6011",
+    "missing/invalid pg-stability-r1-control-80-seed6011",
+    "missing/invalid pg-stability-r1-sleep-220-seed6011",
+    "missing/invalid pg-stability-r1-control-40-seed6011",
+    "missing/invalid pg-stability-r1-sleep-80-seed6011",
+    "missing/invalid pg-stability-r1-control-220-seed6011",
+    "missing/invalid pg-stability-r1-control-220-seed6029",
+    "missing/invalid pg-stability-r1-sleep-80-seed6029",
+    "missing/invalid pg-stability-r1-control-40-seed6029",
+    "missing/invalid pg-stability-r1-sleep-220-seed6029",
+    "missing/invalid pg-stability-r1-control-80-seed6029",
+    "missing/invalid pg-stability-r1-sleep-40-seed6029",
+    "missing/invalid pg-stability-r1-control-40-seed6047",
+    "missing/invalid pg-stability-r1-sleep-80-seed6047",
+    "missing/invalid pg-stability-r1-control-220-seed6047",
+    "missing/invalid pg-stability-r1-sleep-40-seed6047",
+    "missing/invalid pg-stability-r1-control-80-seed6047",
+    "missing/invalid pg-stability-r1-sleep-220-seed6047",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "missing contrast",
+    "PG_STABILITY_R2_INVALID_CELL:pg-stability-r1-sleep-40-seed6011",
+    "PG_R2_SOURCE_DRIFT"
+  ],
+  "flags": [],
+  "contrasts": [],
+  "reason": "PG_STABILITY_R2_INVALID_CELL:pg-stability-r1-sleep-40-seed6011",
+  "preflight": {
+    "preflight": true,
+    "availableMiB": 3353,
+    "logicalCpus": 12,
+    "acPower": true,
+    "valid": true,
+    "cleanupComplete": true,
+    "scopeId": "pg-r2-preflight-q1",
+    "pid": 22784,
+    "reasons": [],
+    "platform": "win32",
+    "node": "v24.14.1",
+    "osRelease": "10.0.26300",
+    "hostBroker": {
+      "cleanupComplete": true,
+      "cutoffEpoch": 1796321127419.8945,
+      "sampleCount": 1,
+      "unverifiedQueries": 0,
+      "shutdown": {
+        "exited": true,
+        "exitCode": 0,
+        "inBudgetVerified": true,
+        "cleanupComplete": true,
+        "unresolvedJobIds": [],
+        "protocolFault": null,
+        "reply": {
+          "reqId": 6,
+          "ok": true,
+          "shutdown": true,
+          "expiredBeforeOrDuringShutdown": false,
+          "inBudgetVerified": true,
+          "allVerifiedEmpty": true,
+          "unresolvedCount": 0
+        }
+      },
+      "unresolvedContainers": 0,
+      "faults": [],
+      "brokerPid": 8728
+    }
+  },
+  "clusterCleanup": {
+    "stopped": true,
+    "listenerAbsent": true,
+    "cleanupDeadlineEpochMs": 1796321164407.6616
+  },
+  "abortProof": {
+    "cleanupComplete": true,
+    "workers": [],
+    "sessions": [],
+    "pacers": [],
+    "noOwnedResources": true
+  },
+  "cleanupDeadlineEpochMs": 1796321164407.6616,
+  "sourceStable": false,
+  "artifacts": [
+    {
+      "cellId": "pg-stability-r1-sleep-40-seed6011",
+      "executed": true,
+      "valid": false,
+      "file": "raw/pg-stability-r1-sleep-40-seed6011.json",
+      "sha256": "28db7aa7cccdc0445a97bbceafb723d3774e5dd9b57b84b40276ef2d531cb85c",
+      "reasons": [
+        "pool event lineage"
+      ]
+    },
+    {
+      "cellId": "pg-stability-r1-control-80-seed6011",
+      "notExecuted": true,
+      "valid": false,
+      "reasons": [
+        "PG_STABILITY_R2_INVALID_CELL:pg-stability-r1-sleep-40-seed6011"
+      ]
+    },
+    {
+      "cellId": "pg-stability-r1-sleep-220-seed6011",
+      "notExecuted": true,
+      "valid": false,
+      "reasons": [
+        "PG_STABILITY_R2_INVALID_CELL:pg-stability-r1-sleep-40-seed6011"
+      ]
+    },
+    {
+      "cellId": "pg-stability-r1-control-40-seed6011",
+      "notExecuted": true,
+      "valid": false,
+      "reasons": [
+        "PG_STABILITY_R2_INVALID_CELL:pg-stability-r1-sleep-40-seed6011"
+      ]
+    },
+    {
+      "cellId": "pg-stability-r1-sleep-80-seed6011",
+      "notExecuted": true,
+      "valid": false,
+      "reasons": [
+        "PG_STABILITY_R2_INVALID_CELL:pg-stability-r1-sleep-40-seed6011"
+      ]
+    },
+    {
+      "cellId": "pg-stability-r1-control-220-seed6011",
+      "notExecuted": true,
+      "valid": false,
+      "reasons": [
+        "PG_STABILITY_R2_INVALID_CELL:pg-stability-r1-sleep-40-seed6011"
+      ]
+    },
+    {
+      "cellId": "pg-stability-r1-control-220-seed6029",
+      "notExecuted": true,
+      "valid": false,
+      "reasons": [
+        "PG_STABILITY_R2_INVALID_CELL:pg-stability-r1-sleep-40-seed6011"
+      ]
+    },
+    {
+      "cellId": "pg-stability-r1-sleep-80-seed6029",
+      "notExecuted": true,
+      "valid": false,
+      "reasons": [
+        "PG_STABILITY_R2_INVALID_CELL:pg-stability-r1-sleep-40-seed6011"
+      ]
+    },
+    {
+      "cellId": "pg-stability-r1-control-40-seed6029",
+      "notExecuted": true,
+      "valid": false,
+      "reasons": [
+        "PG_STABILITY_R2_INVALID_CELL:pg-stability-r1-sleep-40-seed6011"
+      ]
+    },
+    {
+      "cellId": "pg-stability-r1-sleep-220-seed6029",
+      "notExecuted": true,
+      "valid": false,
+      "reasons": [
+        "PG_STABILITY_R2_INVALID_CELL:pg-stability-r1-sleep-40-seed6011"
+      ]
+    },
+    {
+      "cellId": "pg-stability-r1-control-80-seed6029",
+      "notExecuted": true,
+      "valid": false,
+      "reasons": [
+        "PG_STABILITY_R2_INVALID_CELL:pg-stability-r1-sleep-40-seed6011"
+      ]
+    },
+    {
+      "cellId": "pg-stability-r1-sleep-40-seed6029",
+      "notExecuted": true,
+      "valid": false,
+      "reasons": [
+        "PG_STABILITY_R2_INVALID_CELL:pg-stability-r1-sleep-40-seed6011"
+      ]
+    },
+    {
+      "cellId": "pg-stability-r1-control-40-seed6047",
+      "notExecuted": true,
+      "valid": false,
+      "reasons": [
+        "PG_STABILITY_R2_INVALID_CELL:pg-stability-r1-sleep-40-seed6011"
+      ]
+    },
+    {
+      "cellId": "pg-stability-r1-sleep-80-seed6047",
+      "notExecuted": true,
+      "valid": false,
+      "reasons": [
+        "PG_STABILITY_R2_INVALID_CELL:pg-stability-r1-sleep-40-seed6011"
+      ]
+    },
+    {
+      "cellId": "pg-stability-r1-control-220-seed6047",
+      "notExecuted": true,
+      "valid": false,
+      "reasons": [
+        "PG_STABILITY_R2_INVALID_CELL:pg-stability-r1-sleep-40-seed6011"
+      ]
+    },
+    {
+      "cellId": "pg-stability-r1-sleep-40-seed6047",
+      "notExecuted": true,
+      "valid": false,
+      "reasons": [
+        "PG_STABILITY_R2_INVALID_CELL:pg-stability-r1-sleep-40-seed6011"
+      ]
+    },
+    {
+      "cellId": "pg-stability-r1-control-80-seed6047",
+      "notExecuted": true,
+      "valid": false,
+      "reasons": [
+        "PG_STABILITY_R2_INVALID_CELL:pg-stability-r1-sleep-40-seed6011"
+      ]
+    },
+    {
+      "cellId": "pg-stability-r1-sleep-220-seed6047",
+      "notExecuted": true,
+      "valid": false,
+      "reasons": [
+        "PG_STABILITY_R2_INVALID_CELL:pg-stability-r1-sleep-40-seed6011"
+      ]
+    }
+  ],
+  "acceptance": false,
+  "productionCalibrated": false,
+  "stage8Complete": false
+}

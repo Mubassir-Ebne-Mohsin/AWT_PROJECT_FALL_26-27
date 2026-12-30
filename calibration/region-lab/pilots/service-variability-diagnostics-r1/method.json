@@ -1,0 +1,26 @@
+{
+  "format": "RL_SV_DIAGNOSTIC_METHOD_1",
+  "scope": "POST_HOC_OFFLINE_DIAGNOSTICS_NOT_ACCEPTANCE",
+  "campaignRunId": "campaign-r2-20261225T094536Z",
+  "replicates": 256,
+  "rootBlockLengths": [32, 128, 512],
+  "minimumNominalBlocks": 8,
+  "percentiles": [0.025, 0.975],
+  "seedNamespace": "rl-sv-diagnostic-circular-block-r1",
+  "maxRoots": 20000,
+  "maxRecordBytes": 3145728,
+  "maxArtifactBytes": 67108864,
+  "maxTotalWallMs": 300000,
+  "maxEngineWallMs": 45000,
+  "maxEngineBytes": 268435456,
+  "physicalExecutionAuthorized": false,
+  "changeAcceptanceAuthorized": false,
+  "limitations": [
+    "Post-hoc method chosen after campaign outcomes; not preregistered confirmation.",
+    "Circular moving-root blocks preserve within-block order but introduce artificial joins and end-to-start wrapping.",
+    "Block-size sensitivity is reported in full; no best interval or new pass threshold is selected.",
+    "Intervals are conditional exploratory percentile-bootstrap ranges, not calibrated coverage guarantees.",
+    "No joint propagation of fitting, prediction-stream and host nonstationarity uncertainty is claimed.",
+    "Full saved-cohort sample floors remain unchanged; short blocks are not acceptance samples."
+  ]
+}

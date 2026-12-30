@@ -9,7 +9,16 @@ import {
 import { ThrottlerException } from "@nestjs/throttler";
 import { ZodValidationException } from "nestjs-zod";
 import { ZodError } from "zod";
+import {
+  TimeoutError as RedisTimeoutError,
+  SocketTimeoutError,
+  SocketClosedUnexpectedlyError,
+  ClientOfflineError,
+  ClientClosedError,
+  ConnectionTimeoutError,
+} from "redis";
 import type { Response } from "express";
+import { databaseUnavailable } from "@/common/filters/database-unavailable";
 import { AppException, ErrorCode } from "@/common/errors";
 
 interface ErrorBody {
@@ -17,6 +26,7 @@ interface ErrorBody {
 }
 
 const CODE_BY_STATUS: Record<number, ErrorCode> = {
+  [HttpStatus.CONFLICT]: "CONFLICT",
   [HttpStatus.UNAUTHORIZED]: "UNAUTHENTICATED",
   [HttpStatus.FORBIDDEN]: "FORBIDDEN",
   [HttpStatus.NOT_FOUND]: "NOT_FOUND",
@@ -34,6 +44,15 @@ const REDIS_DOWN_ERRORS = [
   "ConnectionTimeoutError",
   "MaxRetriesPerRequestError",
 ];
+
+/** PostgreSQL error 23505 (unique_violation), whether it arrives wrapped by TypeORM or straight from pg. */
+export function isUniqueViolation(exception: unknown): boolean {
+  if (!(exception instanceof Error)) return false;
+  const direct = (exception as { code?: unknown }).code;
+  const wrapped = (exception as { driverError?: { code?: unknown } })
+    .driverError?.code;
+  return direct === "23505" || wrapped === "23505";
+}
 
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {
@@ -116,13 +135,25 @@ export class AllExceptionsFilter implements ExceptionFilter {
     }
     if (
       exception instanceof Error &&
-      REDIS_DOWN_ERRORS.includes(exception.name)
+      (exception instanceof RedisTimeoutError ||
+        exception instanceof SocketTimeoutError ||
+        exception instanceof SocketClosedUnexpectedlyError ||
+        exception instanceof ClientOfflineError ||
+        exception instanceof ClientClosedError ||
+        exception instanceof ConnectionTimeoutError ||
+        REDIS_DOWN_ERRORS.includes(exception.name) ||
+        databaseUnavailable(exception))
     ) {
       return this.build(
         503,
         "UNAVAILABLE",
         "A required service is temporarily unavailable",
       );
+    }
+    // A unique constraint nobody checked for first (a race, or a path without its own check) is the caller's
+    // conflict, not a server fault. The message is generic: constraint and column names stay in the database.
+    if (isUniqueViolation(exception)) {
+      return this.build(409, "CONFLICT", "That value already exists");
     }
     return this.build(500, "INTERNAL", "Something went wrong");
   }

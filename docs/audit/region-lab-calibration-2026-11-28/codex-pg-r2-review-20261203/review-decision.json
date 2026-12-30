@@ -1,0 +1,75 @@
+{
+  "dateLocal": "2026-12-03",
+  "verdict": "CHANGES_REQUIRED",
+  "physicalApprovalReady": false,
+  "packageSha256": "983cc55063e5276371d0f450783d4de8a30ed11c5dee59322d4abc72842c2502",
+  "inventorySha256": "d722ac7e5bc24d4dd747f26d4c5e01a7a811462a2814fb0d3d561bb77bef7aaf",
+  "p1": 0,
+  "p2": 5,
+  "findings": [
+    {
+      "id": "PGR2-R1",
+      "priority": "P2",
+      "file": "calibration/region-lab/lib/pg-stability-r2-campaign.mjs",
+      "line": 137,
+      "title": "Watchdog does not bound awaited operations",
+      "evidence": "Source-controlled short watchdog fired and aborted preflight signal, but campaign remained pending and abortCleanup was not invoked until fake preflight was manually released.",
+      "fix": "Race awaited operations against a referenced cancellation/watchdog promise and enforce one shared bounded cleanup cutoff; retain partial results. Include hung-preflight/collect/start/cleanup tests."
+    },
+    {
+      "id": "PGR2-R2",
+      "priority": "P2",
+      "file": "calibration/region-lab/lib/pg-stability-r2-campaign.mjs",
+      "line": 174,
+      "title": "Executed raw lost before lineage validation failure",
+      "evidence": "One fake collection returned raw with wrong run identity; campaign saved zero raw files and marked all18cells notExecuted.",
+      "fix": "Register execution before collection, persist returned raw before validation and retain executed/rawUnavailable state if collection fails; never relabel executed work notExecuted."
+    },
+    {
+      "id": "PGR2-R3",
+      "priority": "P2",
+      "file": "calibration/region-lab/lib/pg-stability-r2-verifier.mjs",
+      "line": 89,
+      "title": "Invalid saved preflight does not invalidate classification",
+      "evidence": "A fully synthetic18cell saved run with preflight valid/acPower/cleanupComplete false, both preflight copies and manifest hashes updated consistently, still verified as synthetic_stationary_candidate_only.",
+      "limitation": "Not a demonstrated forged physical authorization chain.",
+      "fix": "For non-inconclusive classification reconcile preflight gates and detailed owned-resource cleanup, rather than only comparing serialized copies."
+    },
+    {
+      "id": "PGR2-R4",
+      "priority": "P2",
+      "file": "calibration/region-lab/lib/pg-stability-r2-runtime.mjs",
+      "line": 53,
+      "title": "Rearm exhaustion dispatches early",
+      "evidence": "After6earlyrearms, callback invoked at9ms for10msdeadline. Independently found and reproduced again by Codex.",
+      "fix": "Never invoke user callback while before deadline. On exhausted bounded rearm fail/abort with retained reason, or enforce reviewed bounded non-early behavior."
+    },
+    {
+      "id": "PGR2-R5",
+      "priority": "P2",
+      "file": "calibration/region-lab/lib/pg-stability-r2-runtime.mjs",
+      "line": 373,
+      "title": "Invalid periodic host samples are not enforced",
+      "evidence": "Independent runtime reviewer fake broker returned verified-empty helper exitCode1, sample valid:false/acPower:null/cleanupComplete:true and HOST_QUERY_FAILED/HELPER_NONZERO_EXIT. Inherited collector rejects acPower===false only and drops valid/reasons; sampler final cleanup may pass.",
+      "fix": "Enforce valid===true, cleanupComplete===true and acPower===true at the R2 periodic wrapper boundary and retain failure details. Add a failed periodic helper regression after valid preflight."
+    }
+  ],
+  "reviewers": {
+    "main": "Codex: campaign/verifier,6existingtests and3counterexamples,adapter reproduction; sourceonly",
+    "runtime": "Planck isolated read-only subagent01a23ce7-cb35-7cf1-b19a-2ee5b9602a0a: runtime/timer/samplerinterface,2independentlyexecutedfakecounterexamples"
+  },
+  "checks": {
+    "existingSyntheticTestsPassed": 6,
+    "sourcePinsVerified": 39,
+    "sourceUnchanged": true,
+    "savedV3ScreenVerified": true,
+    "savedV3Files": 23,
+    "savedV3Classification": "timing_screen_passed_on_this_host_once",
+    "prior8MutationEvidenceRerun": false
+  },
+  "nativeExecuted": false,
+  "postgresStarted": false,
+  "receiptActivated": false,
+  "realLedgerCreated": false,
+  "stage8Complete": false
+}

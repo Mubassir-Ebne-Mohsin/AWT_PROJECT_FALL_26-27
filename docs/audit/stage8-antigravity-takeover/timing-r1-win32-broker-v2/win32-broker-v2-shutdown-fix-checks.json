@@ -1,0 +1,108 @@
+{
+  "kind": "timing-r1-win32-broker-v2-shutdown-fix-synthetic-checks",
+  "generatedAt": "2026-11-29T20:33:45.209Z",
+  "prospectiveProposalV4Sha256": "4f616fd84766adb18c6b7aae824532f2430fe5c84d1249e279b082641a011bf3",
+  "brokerV2SourceSha256": "145b476fb0c23937d1e40a15ccd79b8eff34e4276781bdfb5c327f6b4b30e7e8",
+  "priorAuditSha256": "987f947d96e725b04c2e47e2cfbbd640862fe40781b336a103c78f8b6794a0ed",
+  "authorization": {
+    "v4ProtocolDeltaApproved": false,
+    "brokerV2Compiled": false,
+    "brokerV2NativeExecuted": false,
+    "physicalTimingCampaignAuthorized": false,
+    "timingAttemptsAuthorized": 0,
+    "timingAttemptConsumed": false
+  },
+  "syntheticSuite": {
+    "file": "calibration/region-lab/test/timing-r1-win32-broker-v2.test.mjs",
+    "exitCode": 0,
+    "expectedTotal": 18,
+    "tests": 18,
+    "pass": 18,
+    "fail": 0
+  },
+  "adapterFaults": [
+    {
+      "name": "Finding 1 fault: remove state!==suspended gate before onPreResume",
+      "pattern": "4. Finding 1: non-suspended broker launch reply",
+      "status": 1,
+      "caught": true,
+      "assertionError": true
+    },
+    {
+      "name": "Finding 2 fault: fabricate rolledBack:true on unverified rollback",
+      "pattern": "7. Finding 2: negative/missing exit proof",
+      "status": 1,
+      "caught": true,
+      "assertionError": true
+    },
+    {
+      "name": "Finding 3 fault: ignore post-receipt cutoff expiry on verify",
+      "pattern": "10. Finding 3: near-cutoff terminate/verify",
+      "status": 1,
+      "caught": true,
+      "assertionError": true
+    },
+    {
+      "name": "Finding 3 fault: shutdown uses fresh timeoutMs for exit wait instead of sharedEnd",
+      "pattern": "12. Finding 3: slow-exit shutdown shares ONE deadline",
+      "status": 1,
+      "caught": true,
+      "assertionError": true
+    },
+    {
+      "name": "Finding 4 fault: disable 4096-byte unterminated receive frame cap",
+      "pattern": "14. Finding 4: 8192-byte unterminated stream",
+      "status": 1,
+      "caught": true,
+      "assertionError": true
+    },
+    {
+      "name": "Auth fault: allow wrong proposalSha256 on V2/V4 adapter",
+      "pattern": "1. V4 proposal contract",
+      "status": 1,
+      "caught": true,
+      "assertionError": true
+    },
+    {
+      "name": "Shutdown early-return fault: fabricate inBudgetVerified:!this.protocolFault on already-exited broker",
+      "pattern": "17. Shutdown early-return fail-closed",
+      "status": 1,
+      "caught": true,
+      "assertionError": true
+    }
+  ],
+  "syntaxAndLint": [
+    {
+      "file": "calibration/region-lab/lib/timing-r1-win32-broker-adapter-v2.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    },
+    {
+      "file": "calibration/region-lab/test/timing-r1-win32-broker-v2.test.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    }
+  ],
+  "preservation": {
+    "registeredDiagnosticSourcesVerified": 10,
+    "savedMeasuredArtifactsVerified": 22,
+    "priorCandidateFilesVerified": 19,
+    "v1CandidateFilesVerified": 9,
+    "v2CandidateFilesVerified": 9,
+    "v3CandidateFilesVerified": 10,
+    "proposalV2FilesVerified": 3,
+    "proposalV3FilesVerified": 3,
+    "frozenV3BrokerFilesVerified": 10,
+    "unchangedV4AndPriorV2FilesVerified": 5
+  },
+  "updatedHashes": {
+    "calibration/region-lab/lib/timing-r1-win32-broker-adapter-v2.mjs": "8a0b94769d25c6ba9c24d9077f586f4d2c8a84911ca58d74263811d0d6ad3a80",
+    "calibration/region-lab/test/timing-r1-win32-broker-v2.test.mjs": "85d6e581983ab87e87687a5067a0f6f63d0cef53da16a7a0c02467f023a66d54",
+    "docs/audit/stage8-antigravity-takeover/timing-r1-win32-broker-v2/run-win32-broker-v2-shutdown-fix-checks.cjs": "7bd650e0c2fdd3d01955bbe42c1659a0e1238beeb63e038bfa65ff6b94fb43cf"
+  },
+  "nativeV2ContainmentPhysicallyVerified": false,
+  "physicalNineCellTimingCampaignExecuted": false,
+  "acceptance": false,
+  "productionCalibrated": false,
+  "stage8Complete": false
+}

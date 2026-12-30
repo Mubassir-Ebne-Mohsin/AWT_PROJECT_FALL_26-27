@@ -1,0 +1,54 @@
+{
+  "format": "RL_SV_FOLLOWUP_VERIFICATION_R1",
+  "revision": "R3_PASS3_THREE_GAPS_REMEDIATED",
+  "verifiedAt": "2026-12-25T13:50:08.484Z",
+  "designSha256": "d6b1da79d4701c5bd333c842901c051d162605f1ed728b429783bee716e8a1c8",
+  "rulesSha256": "475226cd4881c90c97ff921abd71318a04dc5f9d9f173744768bd8418784e005",
+  "protectedFilesVerified": 599,
+  "externalVerified": 1,
+  "sourceSha256": {
+    "contract.mjs": "7c1d17710bba914f02071837123ba72be50bb6df592e88838cde926fc8fa863f",
+    "builder.mjs": "9769abda0c148aa933f8e3999050a7cd7ff3e09383835d81bf527abddff531d7",
+    "planner.mjs": "de3ac00e5c60fd6d96aa6ed5ec15823b5569ae17d83d01c05cbeaab8486a328c",
+    "analysis.mjs": "a559fae1a1b0da594364d50b7d05016352116b711ffa8456d1fe0a1bbfd800c7",
+    "budget.mjs": "84fde14cd6218db1cd3f9b26c3837efd6bbb6df84a0627ea21d62497a9f053a1",
+    "followup.test.mjs": "49bbc109fcbcd1983d1f9a88142108aa0d5bf3bac9d8d222a5452c4adcad0235"
+  },
+  "auditSha256": {
+    "run1.tap": "fe99923eb1ed380bff0c7c3fee06fb6d5d151dc56aeb88cc112252b745ce6154",
+    "review-r1.tap": "4b3ff2acf0e9de9a4dad434759f908611158eb83db99282275aed4e3744971db",
+    "mutations-r1.json": "f3ac34609807371dc9d974b471ff3cc63de50cc58f5567ca460b6d9416f68e14",
+    "review-r2.tap": "7cc6de914f389e25b6812367fb715e343944cb886a80c59b073f37a3ece7d8d0",
+    "mutations-r2.json": "38851a0f6f0273231319f64fa9e50bcb41f40c475dbeb7397a06f97d6808d693",
+    "verification-r2.json": "d27e5a407594e85d8f42e76acd6fde9023bf613682f325c7a97b175615fe563c",
+    "repro-r3-before.json": "1159c7c78c13107a8bd2164d6f5a10e8b72bf4ced4bad874c56b12d9a47037aa",
+    "review-r3-run1.tap": "0f55ba6e3c79ef28e9c0eaf05cbbb4abf795aff349378f78a7bdf731dcb7fcbb",
+    "review.tap": "d497f4a9dba6613db48d52af855fa03e9af5aa0c7d0331b23620c3d7643880ae",
+    "mutations.json": "6ca227c14b6ca5de3c55813a960c1d812535748202a807a046dc646f2ae93bdd",
+    "mutation-check.mjs": "4f18adc22fb893f86d7e0ff14d9fad87c26effe45fd4abb1d8b9d1d32671e4fa"
+  },
+  "tests": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "file": "docs/audit/region-lab-calibration-followup-r1/review.tap"
+  },
+  "mutations": {
+    "baselinePassed": true,
+    "run": 22,
+    "detected": 22,
+    "file": "docs/audit/region-lab-calibration-followup-r1/mutations.json"
+  },
+  "reproductionBeforeFix": "docs/audit/region-lab-calibration-followup-r1/repro-r3-before.json",
+  "historicalKnownLimitation": "calibration/region-lab/pilots/service-variability-campaign-r2/campaign.test.mjs:366 inactive-receipt assertion untouched and expected to fail after completed authorized campaign",
+  "newPredictionsExecuted": 0,
+  "empiricalAnalysesExecuted": 0,
+  "physicalExecuted": false,
+  "nativeCompiled": false,
+  "nativeLoaded": false,
+  "receiptCreated": false,
+  "authorized": false,
+  "numericalAccepted": false,
+  "releaseAccepted": false,
+  "productionCalibrated": false
+}

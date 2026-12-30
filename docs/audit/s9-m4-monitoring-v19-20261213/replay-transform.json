@@ -1,0 +1,55 @@
+{
+  "source": "calibration/region-lab/stage9-qualification/workload-evaluation-v18.mjs",
+  "method": "Exact12anchored edits: generator/checkpoints and asynchronous decode/arrival iteration; predicates unchanged",
+  "changes": [
+    {
+      "before": "for(const [i,x]of t.events.entries()){",
+      "after": "for(const [i,x]of t.events.entries()){yield 'transcript';"
+    },
+    {
+      "before": "const decode=a=>{",
+      "after": "const decode=function*(a){"
+    },
+    {
+      "before": "return s.trimEnd().split('\\n').map(line=>{need(Buffer.byteLength(line)<=16384,'WIRE_FRAME_BYTES');return parseStrictJson(line);});};",
+      "after": "const frames=[];for(const line of s.trimEnd().split('\\n')){yield 'wire-frame';need(Buffer.byteLength(line)<=16384,'WIRE_FRAME_BYTES');frames.push(parseStrictJson(line));}return frames;};"
+    },
+    {
+      "before": "const input=decode(chunks.stdin),output=decode(chunks.stdout);",
+      "after": "const input=yield*decode(chunks.stdin),output=yield*decode(chunks.stdout);"
+    },
+    {
+      "before": "const arrivalTimes=kind=>{",
+      "after": "const arrivalTimes=function*(kind){"
+    },
+    {
+      "before": "for(const ev of t.events.filter(x=>x.kind===kind)){",
+      "after": "for(const ev of t.events.filter(x=>x.kind===kind)){yield 'arrival-chunk';"
+    },
+    {
+      "before": "while((end=partial.indexOf(10))>=0){",
+      "after": "while((end=partial.indexOf(10))>=0){yield 'arrival-frame';"
+    },
+    {
+      "before": "const frameTimes=arrivalTimes('stdout'),inputTimes=arrivalTimes('stdin');",
+      "after": "const frameTimes=yield*arrivalTimes('stdout'),inputTimes=yield*arrivalTimes('stdin');"
+    },
+    {
+      "before": "for(let i=0;i<5;i++){",
+      "after": "for(let i=0;i<5;i++){yield 'clock-probe';"
+    },
+    {
+      "before": "for(const [i,q]of requests.entries()){",
+      "after": "for(const [i,q]of requests.entries()){yield 'rpc';"
+    },
+    {
+      "before": "for(const x of output.filter(x=>x.ch==='event'||x.ch==='stderr')){",
+      "after": "for(const x of output.filter(x=>x.ch==='event'||x.ch==='stderr')){yield 'child-chunk';"
+    },
+    {
+      "before": "for(const line of (text.length?text.trimEnd().split('\\n'):[])){",
+      "after": "for(const line of (text.length?text.trimEnd().split('\\n'):[])){yield 'child-frame';"
+    }
+  ],
+  "physicalRun": false
+}

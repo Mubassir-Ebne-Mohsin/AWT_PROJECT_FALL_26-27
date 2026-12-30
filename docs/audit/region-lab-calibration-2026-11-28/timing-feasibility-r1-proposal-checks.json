@@ -1,0 +1,48 @@
+{
+  "kind": "proposal-contract-checks-only",
+  "proposal": "calibration/region-lab/timing-feasibility-r1.proposed.json",
+  "sha256": "d8f0cd263d6790a2b78642bd617dabaa3f752fefb2510a8427cf175a40088d0a",
+  "checks": [
+    "packet semantic bounds and authorization",
+    "fixed exact proposal byte hash",
+    "parent packet bytes pinned",
+    "resource/timing gates match old packet",
+    "new seed not old PostgreSQL seed",
+    "deterministic valid plan and >=200 observations at40",
+    "deterministic valid plan and >=200 observations at80",
+    "deterministic valid plan and >=200 observations at220",
+    "deliberate proposal fault caught: execution enabled",
+    "deliberate proposal fault caught: timing weakened",
+    "deliberate proposal fault caught: duplicate matrix cell",
+    "deliberate proposal fault caught: resource freshness omitted",
+    "deliberate proposal fault caught: full cohort gate omitted",
+    "all10 registered source hashes unchanged",
+    "all22 measured artifact hashes unchanged",
+    "all reviewed candidate source hashes unchanged"
+  ],
+  "passed": 16,
+  "faultChecks": 5,
+  "previewPlans": [
+    {
+      "rps": 40,
+      "roots": 519,
+      "observationRoots": 400,
+      "rootListSha256": "b1021a367ab2c7e415f48f124645074c7129b6b425a665b9bbbd67669e7f4814"
+    },
+    {
+      "rps": 80,
+      "roots": 1063,
+      "observationRoots": 816,
+      "rootListSha256": "40c195eb3cfd6123a1ad036eb0852a34b822628410c42ef3f2604160e2bf3c06"
+    },
+    {
+      "rps": 220,
+      "roots": 2819,
+      "observationRoots": 2145,
+      "rootListSha256": "49780388c5a0f42e362694f4f900c3638cfe06f908e25515915751ba75c8eb9a"
+    }
+  ],
+  "engineeringImplemented": false,
+  "physicalProbeExecuted": false,
+  "stage8Complete": false
+}

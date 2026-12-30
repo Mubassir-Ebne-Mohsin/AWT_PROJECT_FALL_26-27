@@ -1,0 +1,124 @@
+{
+  "dateLocal": "2026-12-06",
+  "reviewer": "Antigravity (solo, no subagents)",
+  "milestone": "S8-M4",
+  "target": "Codex PG17 held-descendant integration and deduplicated evidence (18-file inventory)",
+  "verdict": "CHANGES_REQUIRED",
+  "p1Findings": 3,
+  "p2Findings": 2,
+  "findings": [
+    {
+      "id": "D1",
+      "severity": "P1",
+      "area": "Native V8 pipe factory source-pin mismatch",
+      "locations": [
+        "calibration/region-lab/lib/pgcpu1-acquisition-private-pipe-v8.mjs:205-209"
+      ],
+      "summary": "createNativeAcquisitionPipeV8 still demands superseded V6 native sources (/pgcpu1-acquisition-private-host-v6.cs, /pgcpu1-acquisition-kernel-v6.cs) and config format pgcpu1-acquisition-host-config-v6, and never pins pgcpu1-held-descendant-capture-v1.cs. A valid V7 3-source native package fails PIPE_SOURCE_PATH, while V6 native host lacks descendant-page.",
+      "reproduced": "P05-COUNTEREXAMPLE-pipe-v8-pins-stale-v6-native-sources"
+    },
+    {
+      "id": "D2",
+      "severity": "P1",
+      "area": "Native descendant-capture handle cleanup & missed-notice cutoff exhaustion",
+      "locations": [
+        "calibration/region-lab/native/pgcpu1-held-descendant-capture-v1.cs:33-34",
+        "calibration/region-lab/native/pgcpu1-held-descendant-capture-v1.cs:75-80",
+        "calibration/region-lab/native/pgcpu1-held-descendant-capture-v1.cs:93-96",
+        "calibration/region-lab/native/pgcpu1-acquisition-kernel-v7.cs:405-415",
+        "calibration/region-lab/native/pgcpu1-acquisition-kernel-v7.cs:426-460"
+      ],
+      "summary": "Direct native source defect (uncompiled analysis): (A) HeldDescendantCaptureV1 initializes stopCutoff to launchCutoffQpc (t+5s) and only updates it inside Seal(); StopUntil() and Dispose() never update stopCutoff, and no PostQueuedCompletionStatus wake signal is posted. Any unsealed Dispose() after launchCutoffQpc computes timeout=0ms (pump.Join(0)) while Pump sleeps up to 10ms in GetQueuedCompletionStatus -> DISPOSE_PUMP_PENDING -> HeldLaunch.Dispose() resets closed=false and returns early leaking all handles. (B) On a missed Job notice (rows.Count < expectedTotal), Seal() busy-sleeps until originalCutoffQpc expires, leaving left=0 for pump.Join(0), failing PUMP_JOIN_TIMEOUT, stranding handles on Dispose(), and starving all remaining leases of cleanup cutoff.",
+      "reproduced": "Direct C# source analysis (no compile/run)"
+    },
+    {
+      "id": "D3",
+      "severity": "P1",
+      "area": "DAG decoder bypasses 16 MiB unique-node-content limit and unbounded depth crashes stringify",
+      "locations": [
+        "calibration/region-lab/lib/pgcpu1-evidence-dag-v1.mjs:27-54"
+      ],
+      "summary": "(D3a) decodeEvidenceDagV1 never enforces the 16 MiB UNIQUE_BUDGET enforced on encode: a 26,352 B gzipped DAG with 18,001,451 B (>16 MiB) unique node content is rejected by encodeEvidenceDagV1 (UNIQUE_BUDGET) yet accepted by decodeEvidenceDagV1. (D3b) decodeEvidenceDagV1 never enforces the depth<=40 bound enforced on encode: a valid 15,000-deep DAG passes decodeEvidenceDagV1 and crashes JSON.stringify with RangeError: Maximum call stack size exceeded.",
+      "reproduced": "P02-COUNTEREXAMPLE-dag-decode-bypasses-16MiB-unique-node-budget & P03-COUNTEREXAMPLE-dag-decode-unbounded-depth-crashes-stringify"
+    },
+    {
+      "id": "D4",
+      "severity": "P2",
+      "area": "DAG encoder getter/accessor hazard & decoder unreferenced orphan nodes",
+      "locations": [
+        "calibration/region-lab/lib/pgcpu1-evidence-dag-v1.mjs:14-16",
+        "calibration/region-lab/lib/pgcpu1-evidence-dag-v1.mjs:53"
+      ],
+      "summary": "(D4a) encodeEvidenceDagV1 accesses v.type/v.data/Object.entries(v) without Object.getOwnPropertyDescriptor value-only checks, executing enumerable getters. (D4b) decodeEvidenceDagV1 checks table.size===p.nodes.length (tautological after dedup) without verifying reachability from p.root, allowing unreferenced orphan nodes to be smuggled.",
+      "reproduced": "P04-COUNTEREXAMPLE-dag-accessor-invocation-and-orphan-nodes"
+    },
+    {
+      "id": "D5",
+      "severity": "P2",
+      "area": "Native host RPC serial<1024 cap mismatch vs JS pipe serial<2048 amplified by descendant-page",
+      "locations": [
+        "calibration/region-lab/native/pgcpu1-acquisition-private-host-v7.cs:478",
+        "calibration/region-lab/lib/pgcpu1-acquisition-private-pipe-v8.mjs:139"
+      ],
+      "summary": "Adding descendant-page for every lease brings even the single-poll synthetic 73s+5s fixture to 794 RPCs (79 descendant-page RPCs), leaving only 230 RPCs before native host serial<1024 aborts ENVELOPE while JS pipe-v8 allows serial<2048. Real Windows 10ms polling across initdb/pgctl-start/createdb and 75 power-helper runs will deterministically exceed 1024 RPCs.",
+      "reproduced": "P01-distinct-postmaster-alias-rpc-count-and-held-proof-labels (794 RPCs in synthetic 1-poll cell)"
+    }
+  ],
+  "inventoryPath": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-descendants-live-20261206/source-inventory.json",
+  "inventorySha256": "82d67c9c419d63b78d42492e25f28e615d002f55a917c412e1307c10a80bf9cb",
+  "inventoryShaMatched": true,
+  "files18Matched": 18,
+  "independentVerification": {
+    "newRegressions": { "passed": 13, "failed": 0, "total": 13 },
+    "combinedOfflineSuite": { "testFiles": 21, "passed": 543, "failed": 0, "cancelled": 0, "skipped": 0, "todo": 0, "total": 543 },
+    "esmSyntaxChecks": { "passed": 15, "total": 15 },
+    "faultChecks": {
+      "jsBehavioralDetected": 8,
+      "jsBehavioralTotal": 8,
+      "nativeTextOnlyDetected": 2,
+      "nativeTextOnlyTotal": 2,
+      "nativeTextNote": "Native TEXT-only checks do not establish C# syntax, compilation, ABI, or OS behavior.",
+      "outputDirectory": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-descendants-live-antigravity-review-20261206/mutation-check"
+    },
+    "priorPins": {
+      "enumeratedPrior256Matched": 256,
+      "reviewedV3FilesMatched": 18,
+      "acceptedR3FilesMatched": 8,
+      "totalPriorMatched": 282,
+      "existingTestsModified": 0,
+      "priorSourceFilesModified": 0
+    },
+    "independentAdversarialProbes": {
+      "passed": 7,
+      "total": 7,
+      "syntheticSidecarBytes": {
+        "smallTree": 1723749,
+        "smallTreeDistinctAlias": 1724349,
+        "wideTree": 2761993,
+        "note": "Synthetic offline fixtures only; does not establish real Windows DLL trace headroom or qualification."
+      }
+    }
+  },
+  "implementationEdits": 0,
+  "existingTestEdits": 0,
+  "nativeCompiled": false,
+  "nativeExecuted": false,
+  "realWorker": false,
+  "postgresql": false,
+  "etw": false,
+  "preflight": false,
+  "receiptActivation": false,
+  "fitting": false,
+  "physicalAttempts": 0,
+  "packageAccepted": false,
+  "physicalAuthorized": false,
+  "stage8M4Status": "ACTIVE",
+  "stage8Complete": false,
+  "historicalAccuracy": {
+    "passed": 29,
+    "failed": 9,
+    "inconclusive": 4,
+    "total": 42
+  },
+  "nextTask": "Codex (implementation owner) corrects D1-D5 with focused regressions/fault checks and returns a fresh exact inventory for narrow independent re-review BEFORE assembling or accepting the inactive qualification package or authorizing compilation/physical qualification."
+}

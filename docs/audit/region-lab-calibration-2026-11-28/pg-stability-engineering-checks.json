@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-29",
+  "proposalSha256": "1cec056df593e8dbd200391251bb274abb4e9f195ea59055ba815c1c0496974d",
+  "sourceCandidateSha256": "00c12eeefe0644653744da56b3f17d680fff821158941bad327655d9b44f46fe",
+  "engineering": "verified-with-synthetic-sql-and-guard-tests",
+  "tests": 25,
+  "deliberateFaultsDetected": 8,
+  "syntaxLintFiles": 10,
+  "syntaxLintErrors": 0,
+  "build": "Native ESM syntax/import validation; no transpilation/dependency installation required",
+  "realWorkerEntry": "engineering-only authorization rejected before live Pool construction",
+  "syntheticCampaign": "18 fixed cells; all plan/order/cooldown/hash checks passed; not measured evidence",
+  "cli": {
+    "helpPassed": true,
+    "engineeringOnlyPreflightRefused": true,
+    "noRunDirectoryCreated": true,
+    "measuredExecution": false,
+    "reasons": [
+      "Measured diagnostic is not authorized",
+      "Insufficient or unavailable memory"
+    ]
+  },
+  "preservation": {
+    "registeredSources": 94,
+    "artifactByteHashes": 323,
+    "oldReportMeasurementsAndProposalUnchanged": true,
+    "occupiedCpuModulesNotEdited": true
+  },
+  "initialIssues": [
+    "Windows rg literal wildcard rejected; folder/glob search used",
+    "A long inline Node integration command contained invalid quote escapes and failed at parse time before mutations; replaced with a checked script",
+    "Scoped lint found unused callback/import names and missing structuredClone in the checker Node-global list; corrected without changing existing tests"
+  ],
+  "limitations": [
+    "No real PostgreSQL cluster or SQL workload executed in this phase",
+    "Native startup, live query instrumentation and real performance remain unverified until separate measured authorization",
+    "Preflight reports insufficient free memory as well as deferred measurement permission",
+    "A diagnostic stationarity candidate cannot establish simulator accuracy or complete Stage8"
+  ],
+  "subagents": false,
+  "measuredRuns": 0,
+  "profileRefit": false,
+  "oldPredictionReplay": false,
+  "stage8Complete": false,
+  "productionCalibrated": false,
+  "commitPush": false
+}

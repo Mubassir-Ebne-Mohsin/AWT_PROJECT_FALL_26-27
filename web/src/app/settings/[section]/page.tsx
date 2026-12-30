@@ -1,5 +1,6 @@
-import { RoutePlaceholder } from "@/components/placeholder";
+import "@/styles/social-auth.css";
+import { SettingsPage } from "@/components/settings/settings";
 
 export default function Page() {
-  return <RoutePlaceholder />;
+  return <SettingsPage />;
 }

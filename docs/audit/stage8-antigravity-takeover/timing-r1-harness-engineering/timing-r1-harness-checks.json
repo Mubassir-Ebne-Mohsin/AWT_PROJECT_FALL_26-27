@@ -1,0 +1,149 @@
+{
+  "kind": "timing-r1-full-harness-synthetic-engineering",
+  "generatedAt": "2026-11-29T18:30:46.025Z",
+  "proposalSha256": "d8f0cd263d6790a2b78642bd617dabaa3f752fefb2510a8427cf175a40088d0a",
+  "authorization": {
+    "engineering": true,
+    "measurementExecution": "deferred_pending_separate_authorization",
+    "attemptsAuthorized": 0,
+    "attemptConsumed": false
+  },
+  "suite": {
+    "files": [
+      "calibration/region-lab/test/timing-r1-core.test.mjs",
+      "calibration/region-lab/test/timing-r1-host-sampler.test.mjs",
+      "calibration/region-lab/test/timing-r1-harness.test.mjs"
+    ],
+    "exitCode": 0,
+    "expectedTotal": 52,
+    "tests": 52,
+    "pass": 52,
+    "fail": 0,
+    "breakdown": {
+      "core": 16,
+      "sampler": 18,
+      "harness": 18
+    }
+  },
+  "faults": [
+    {
+      "name": "native physical guard removed",
+      "file": "calibration/region-lab/lib/timing-r1-native.mjs",
+      "pattern": "physical guards refuse before side effects",
+      "status": 1,
+      "caught": true,
+      "output": "✖ physical guards refuse before side effects across native sampler, workers, collector, campaign and CLI (2.5803ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 153.3315\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-harness.test.mjs:116:1\n✖ physical guards refuse before side effects across native sampler, workers, collector, campaign and CLI (2.5803ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception.\n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-harness.test.mjs:118:9)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.start (node:internal/test_runner/test:1015:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: /PHYSICAL_NOT_AUTHORIZED/,\n    operator: 'throws',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "env scrub disabled",
+      "file": "calibration/region-lab/lib/timing-r1-native.mjs",
+      "pattern": "createOwnedChildScope scrubs env",
+      "status": 1,
+      "caught": true,
+      "output": "✖ createOwnedChildScope scrubs env, pins fixed power spec, tracks owned PID tree kill and verifies descendants (2.5033ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 132.7523\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-harness.test.mjs:136:1\n✖ createOwnedChildScope scrubs env, pins fixed power spec, tracks owned PID tree kill and verifies descendants (2.5033ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n  + actual - expected\n  \n    [\n  +   'GROQ_API_KEY',\n  +   'PGPASSWORD',\n      'SystemRoot',\n      'TEMP',\n      'TMP'\n    ]\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-harness.test.mjs:138:9)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.start (node:internal/test_runner/test:1015:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: [ 'GROQ_API_KEY', 'PGPASSWORD', 'SystemRoot', 'TEMP', 'TMP' ],\n    expected: [ 'SystemRoot', 'TEMP', 'TMP' ],\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "duplicate echo check removed",
+      "file": "calibration/region-lab/lib/timing-r1-collector.mjs",
+      "pattern": "foreign and duplicate echoes",
+      "status": 1,
+      "caught": true,
+      "output": "✖ foreign and duplicate echoes abort and invalidate echo identity (467.7572ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 605.9051\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-harness.test.mjs:290:1\n✖ foreign and duplicate echoes abort and invalidate echo identity (467.7572ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  + actual - expected\n  \n  + null\n  - 'DUPLICATE_ECHO'\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-harness.test.mjs:306:9)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: null,\n    expected: 'DUPLICATE_ECHO',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "late echo overwrites immutable timeout",
+      "file": "calibration/region-lab/lib/timing-r1-collector.mjs",
+      "pattern": "immutable timeout survives late echo",
+      "status": 1,
+      "caught": true,
+      "output": "✖ immutable timeout survives late echo arrival without overwriting outcome or terminal instant (469.7629ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 613.0144\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-harness.test.mjs:273:1\n✖ immutable timeout survives late echo arrival without overwriting outcome or terminal instant (469.7629ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  + actual - expected\n  \n  + 'success'\n  - 'timeout'\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-harness.test.mjs:281:9)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 'success',\n    expected: 'timeout',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "whole-cell raw byte budget check removed",
+      "file": "calibration/region-lab/lib/timing-r1-collector.mjs",
+      "pattern": "whole-cell raw byte budget",
+      "status": 1,
+      "caught": true,
+      "output": "✖ whole-cell raw byte budget and post-close late messages invalidate cell (138.6458ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 278.7777\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-harness.test.mjs:364:1\n✖ whole-cell raw byte budget and post-close late messages invalidate cell (138.6458ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  true !== false\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-harness.test.mjs:370:9)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: true,\n    expected: false,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "campaign operational failure stop removed",
+      "file": "calibration/region-lab/lib/timing-r1-campaign.mjs",
+      "pattern": "campaign stops remaining cells",
+      "status": 1,
+      "caught": true,
+      "output": "✖ campaign stops remaining cells on operational failure or source drift and retains notExecuted entries (4896.1562ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 5056.9462\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-harness.test.mjs:436:1\n✖ campaign stops remaining cells on operational failure or source drift and retains notExecuted entries (4896.1562ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  + actual - expected\n  \n  + null\n  - 'INVALID_CELL'\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-harness.test.mjs:444:10)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: null,\n    expected: 'INVALID_CELL',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "campaign source drift check removed",
+      "file": "calibration/region-lab/lib/timing-r1-campaign.mjs",
+      "pattern": "campaign stops remaining cells",
+      "status": 1,
+      "caught": true,
+      "output": "✖ campaign stops remaining cells on operational failure or source drift and retains notExecuted entries (5183.7433ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 5352.6246\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-harness.test.mjs:436:1\n✖ campaign stops remaining cells on operational failure or source drift and retains notExecuted entries (5183.7433ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  + actual - expected\n  \n  + 'timing_screen_passed_on_this_host_once'\n  - 'inconclusive'\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-harness.test.mjs:452:10)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 'timing_screen_passed_on_this_host_once',\n    expected: 'inconclusive',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    }
+  ],
+  "checks": [
+    {
+      "file": "calibration/region-lab/lib/timing-r1-native.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    },
+    {
+      "file": "calibration/region-lab/lib/timing-r1-workers.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    },
+    {
+      "file": "calibration/region-lab/lib/timing-r1-resource-worker.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    },
+    {
+      "file": "calibration/region-lab/lib/timing-r1-echo-worker.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    },
+    {
+      "file": "calibration/region-lab/lib/timing-r1-collector.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    },
+    {
+      "file": "calibration/region-lab/lib/timing-r1-campaign.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    },
+    {
+      "file": "calibration/region-lab/timing-feasibility.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    },
+    {
+      "file": "calibration/region-lab/test/timing-r1-harness.test.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    }
+  ],
+  "preservation": {
+    "registeredDiagnosticSourcesVerified": 10,
+    "savedMeasuredArtifactsVerified": 22,
+    "priorCandidateFilesVerified": 19
+  },
+  "candidateHashes": {
+    "calibration/region-lab/lib/timing-r1-native.mjs": "3d98ab070a02224a0ea83a44a9e9ddc34fea2e0a66721f2c6a43be210d93628d",
+    "calibration/region-lab/lib/timing-r1-workers.mjs": "73115114084c74282ba1ad40ccdd5d032d26dd9a62913f9dbcf7ccb28f30ded9",
+    "calibration/region-lab/lib/timing-r1-resource-worker.mjs": "9b7923cf0423734fd46dc50194884f577afd9c3e04e96b572d1010e71ec24a96",
+    "calibration/region-lab/lib/timing-r1-echo-worker.mjs": "d97cbc637995afe685b10ec80ab277ee3d0809cc38e5fae25bd82ae949176507",
+    "calibration/region-lab/lib/timing-r1-collector.mjs": "9f5b3d123478a2306462da551bda9a3ebee6919c55df52c9309b79ac47bfd44a",
+    "calibration/region-lab/lib/timing-r1-campaign.mjs": "ea7c665177bf2c1886ef5526cc1bab4908093865825e4fdb3a74ba97437cf423",
+    "calibration/region-lab/timing-feasibility.mjs": "247e693bc5b52b438d93a2d9bba86b7059bce616a93c13039d04ecf13d11946a",
+    "calibration/region-lab/test/timing-r1-harness.test.mjs": "85ff49c14eba633130a7f266b203deab61bb1fc00e738422269955a052a0595a",
+    "docs/audit/stage8-antigravity-takeover/timing-r1-harness-engineering/run-timing-r1-harness-checks.cjs": "572ce844c6f024468f6a98dd9a42e2fad06720b68f96700f7b0d51750b45f523"
+  },
+  "nativeOsContainmentPhysicallyTested": false,
+  "physicalProbeExecuted": false,
+  "acceptance": false,
+  "productionCalibrated": false,
+  "stage8Complete": false
+}

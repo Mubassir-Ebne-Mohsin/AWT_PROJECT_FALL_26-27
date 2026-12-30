@@ -1,0 +1,28 @@
+✖ LP11 clean and H1 outcomes preserve uncertainty and missing-error provenance (212.5415ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 346.4185
+
+✖ failing tests:
+
+test at calibration\region-lab\test\timing-r2-low-perturbation-diag.test.mjs:391:1
+✖ LP11 clean and H1 outcomes preserve uncertainty and missing-error provenance (212.5415ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r2-low-perturbation-diag.test.mjs:392:212)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

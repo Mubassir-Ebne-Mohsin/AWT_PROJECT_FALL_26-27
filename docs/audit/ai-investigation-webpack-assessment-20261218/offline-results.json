@@ -1,0 +1,76 @@
+{
+  "scope": "OFFLINE_SOURCE_AND_MOCK_CONTRACT_NOT_CSS_COMPILATION",
+  "nextVersion": "16.4.6",
+  "loaderVersion": "4.3.3",
+  "checks": [
+    {
+      "name": "plain CSS bypass uses no compiler",
+      "passed": true
+    },
+    {
+      "name": "actual directive-loader protocol uses async/options/dependencies with fake native modules",
+      "passed": true
+    },
+    {
+      "name": "production optimization option forwards",
+      "passed": true
+    },
+    {
+      "name": "CSS Modules retain loader polyfill selection",
+      "passed": true
+    },
+    {
+      "name": "compile errors propagate",
+      "passed": true
+    },
+    {
+      "name": "top-level CSS preloader triggers Next built-in CSS removal detector",
+      "passed": true
+    },
+    {
+      "name": "existing nested loader-chain insertion preserves detector and extraction metadata",
+      "passed": true
+    },
+    {
+      "name": "installed Next schema accepts memory-worker-serial configuration with typecheck required",
+      "passed": true
+    }
+  ],
+  "nativeLoaded": false,
+  "actualCssCompiled": false,
+  "buildExecuted": false,
+  "sourcePins": [
+    {
+      "path": "web/node_modules/.pnpm/@tailwindcss+turbopack@4.3.3/node_modules/@tailwindcss/turbopack/dist/index.js",
+      "sha256": "0c0aa95fe33c1fd72d72b96e4eb37f321249eee9c76576a069e1aa96d8be1eea"
+    },
+    {
+      "path": "web/node_modules/.pnpm/next@16.4.6_@babel+core@7.2_60ba6e471d146ed82b7dce31ad70b41a/node_modules/next/dist/build/webpack-build/index.js",
+      "sha256": "f7836066ffc7432ee0baf92eb77f004363ff2d11ac1650647c4f28da09c28e18"
+    },
+    {
+      "path": "web/node_modules/.pnpm/next@16.4.6_@babel+core@7.2_60ba6e471d146ed82b7dce31ad70b41a/node_modules/next/dist/lib/worker.js",
+      "sha256": "cfee9a75e3064e841c8df646c8731ec7fd550a059518d12577c2ad376f9d9a0a"
+    },
+    {
+      "path": "web/node_modules/.pnpm/next@16.4.6_@babel+core@7.2_60ba6e471d146ed82b7dce31ad70b41a/node_modules/next/dist/build/type-check.js",
+      "sha256": "09ccafabe63cde0bed5c9a4233efb0f055984ab9244e65449d5c3e59bbee0743"
+    },
+    {
+      "path": "web/node_modules/.pnpm/next@16.4.6_@babel+core@7.2_60ba6e471d146ed82b7dce31ad70b41a/node_modules/next/dist/server/lib/utils.js",
+      "sha256": "74cc2da0166f527cfffc9b87d05def503aa4b62874617a70f55feb36843a740b"
+    },
+    {
+      "path": "web/node_modules/.pnpm/next@16.4.6_@babel+core@7.2_60ba6e471d146ed82b7dce31ad70b41a/node_modules/next/dist/build/webpack-config.js",
+      "sha256": "d00cede2bac1e10f26406c07e6356d0635d615b0600fd276ee43633e92a05e06"
+    },
+    {
+      "path": "web/node_modules/.pnpm/next@16.4.6_@babel+core@7.2_60ba6e471d146ed82b7dce31ad70b41a/node_modules/next/dist/build/webpack/config/blocks/css/loaders/global.js",
+      "sha256": "40a08dce4ebab4de223ef505547908fc5b2cfbbf8872227a8c1c2125708baaeb"
+    },
+    {
+      "path": "web/node_modules/.pnpm/next@16.4.6_@babel+core@7.2_60ba6e471d146ed82b7dce31ad70b41a/node_modules/next/dist/docs/01-app/02-guides/memory-usage.md",
+      "sha256": "11d31cb1485bb69f2c48b77e85a4dfdc66a6cd179d8de139b6b9316cd688bfd2"
+    }
+  ]
+}

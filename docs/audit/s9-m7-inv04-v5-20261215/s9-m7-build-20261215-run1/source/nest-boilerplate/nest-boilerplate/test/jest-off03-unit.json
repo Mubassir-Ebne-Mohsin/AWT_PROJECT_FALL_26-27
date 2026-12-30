@@ -1,0 +1,29 @@
+{
+  "moduleFileExtensions": [
+    "js",
+    "json",
+    "ts"
+  ],
+  "rootDir": "..",
+  "testRegex": ".*.spec.ts$",
+  "transform": {
+    "^.+.ts$": [
+      "ts-jest",
+      {
+        "tsconfig": "<rootDir>/tsconfig.test.json",
+        "diagnostics": true
+      }
+    ]
+  },
+  "testEnvironment": "node",
+  "setupFiles": [
+    "<rootDir>/test/setup-off03.cjs"
+  ],
+  "moduleNameMapper": {
+    "^@/src/(.*)$": "<rootDir>/src/$1",
+    "^@/(.*)$": "<rootDir>/src/$1"
+  },
+  "roots": [
+    "<rootDir>/src"
+  ]
+}

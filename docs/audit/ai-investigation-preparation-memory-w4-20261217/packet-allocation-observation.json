@@ -1,0 +1,48 @@
+{
+  "scope": "OFFLINE_JSON_ALLOCATION_PROBE_NOT_WORKLOAD",
+  "recording": "Captured from the successful read-only packet-probe.cjs tool output; no forced GC.",
+  "packetSha256": "e11e6fa7844ed2521f614d632ff48b71a40166356e0fae814220d92c2701156d",
+  "packetBytes": 15431200,
+  "pins": 64081,
+  "webSources": 376,
+  "rows": [
+    {
+      "stage": "before-read",
+      "rssBytes": 49168384,
+      "heapUsedBytes": 5165640,
+      "heapTotalBytes": 6369280,
+      "externalBytes": 1822824,
+      "arrayBuffersBytes": 16655
+    },
+    {
+      "stage": "after-read",
+      "rssBytes": 65486848,
+      "heapUsedBytes": 20603944,
+      "heapTotalBytes": 21803008,
+      "externalBytes": 1822864,
+      "arrayBuffersBytes": 16655
+    },
+    {
+      "stage": "after-parse",
+      "rssBytes": 97214464,
+      "heapUsedBytes": 37826560,
+      "heapTotalBytes": 70029312,
+      "externalBytes": 1822864,
+      "arrayBuffersBytes": 16655
+    },
+    {
+      "stage": "text-reference-released-no-forced-gc",
+      "rssBytes": 97214464,
+      "heapUsedBytes": 37827016,
+      "heapTotalBytes": 70029312,
+      "externalBytes": 1822864,
+      "arrayBuffersBytes": 16655
+    }
+  ],
+  "limitations": [
+    "Checkpoint observations in a different read-only inspection process, not a reproduction of W3.",
+    "No full hash verification, snapshot, build, services, host eligibility or qualification attempted.",
+    "No total-tree peak, unique physical memory, actual W3 helper RSS, or causality conclusion.",
+    "Releasing the text reference did not lower the immediately sampled RSS."
+  ]
+}

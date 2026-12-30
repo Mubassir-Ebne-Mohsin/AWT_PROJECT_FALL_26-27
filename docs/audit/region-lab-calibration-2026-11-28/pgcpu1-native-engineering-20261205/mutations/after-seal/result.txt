@@ -1,0 +1,52 @@
+✔ before exposure is ready/pending and only final loss-free EOF resolves history (3.3778ms)
+✖ final-drain delivery is accepted before sealing and rejected after seal (1.0511ms)
+✔ controller stop, consumer EOF/close, status and all loss counters are mandatory (1.6271ms)
+✔ original cutoff is strict and cannot be reset or extended (0.3464ms)
+✔ a transcript hash, sequence gap, bad scope or unmapped QPC never seals successfully (0.6916ms)
+✔ clock uncertainty crossing an original checkpoint is inconclusive (0.3678ms)
+✔ process-wide native events join all three Node roles without overwriting worker IDs (0.8368ms)
+✔ missing birth, exit, unknown ordinary control lifetime and post-exit modules invalidate (2.3369ms)
+✔ saved transcript replays and tampered derived event timestamps or paths are refused (3.4706ms)
+✔ all fourteen runtime observations reconcile without changing timely source records (4.7006ms)
+✔ late JS, altered boundary and incomplete early package coverage are never repaired by native seal (3.0979ms)
+✔ native files still require exact pins and required module coverage (4.28ms)
+✔ reconciliation IO cannot pass at or after the original cleanup cutoff (2.4144ms)
+✔ wrong method and incomplete native history cannot enter the existing semantic verifier (1.3723ms)
+✔ native seal cannot predate the checkpoints it is supposed to cover (0.2714ms)
+✔ native acquisition rejects a regressing delivery clock and post-birth baseline fabrication (0.6561ms)
+✔ JavaScript validation must finish before exposure and every native event must be pinned (3.153ms)
+✔ shared-process aliases cannot invent another birth or reuse the same Node thread ID (0.3005ms)
+✔ oversized or unexpected-schema source frames remain sticky invalid evidence (0.3451ms)
+✔ ordinary native controls have separately verified full lifetimes without emergency relabeling (2.6776ms)
+✔ generation and unique ETW session identifiers are bound in every frame and seal (1.3662ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 20
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 132.0133
+
+✖ failing tests:
+
+test at ..\..\..\..\.codex\visualizations\2026\10\22\01a16359-aa40-7850-81b4-7b0b3f49cda9\pgcpu1-native-engineering-20261205\mutations\after-seal\test\deferred.test.mjs:56:1
+✖ final-drain delivery is accepted before sealing and rejected after seal (1.0511ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///C:/Users/mubas/.codex/visualizations/2026/10/22/01a16359-aa40-7850-81b4-7b0b3f49cda9/pgcpu1-native-engineering-20261205/mutations/after-seal/test/deferred.test.mjs:58:74)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

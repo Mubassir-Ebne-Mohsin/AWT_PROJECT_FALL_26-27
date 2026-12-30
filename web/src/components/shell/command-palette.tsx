@@ -1,6 +1,7 @@
 "use client";
 
 import { THEME_OPTIONS } from "@/components/shell/theme-select";
+import { confirmDraftNavigation } from "@/lib/draft-navigation";
 import { Command } from "cmdk";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
@@ -34,7 +35,7 @@ export function CommandPalette() {
     const out: Cmd[] = [];
     const add = (group: string, label: string, run: () => void, o: Partial<Cmd> = {}) =>
       out.push({ group, label, run, ...o });
-    const go = (path: string) => () => router.push(path);
+    const go = (path: string) => () => { if (confirmDraftNavigation(path)) router.push(path); };
 
     if (authed) add("Actions", "New design", go("/new"), { icon: "plus", hint: "/new" });
     for (const theme of THEME_OPTIONS) {
@@ -43,7 +44,7 @@ export function CommandPalette() {
     if (authed) add("Actions", "Ask the AI assistant", () => setUI({ ai: true, help: false }), { icon: "sparkle", hint: "." });
     add("Actions", "Help for this screen", () => setUI({ help: true, ai: false }), { icon: "help" });
     add("Actions", "Keyboard shortcuts", () => setUI({ shortcuts: true }), { icon: "keyboard", hint: "?" });
-    add("Actions", "Send feedback", () => setUI({ feedback: true }), { icon: "msg" });
+    add("Actions", "Report a problem", () => setUI({ feedback: true, reportRef: null }), { icon: "msg" });
     if (authed) add("Actions", "Log out", () => void signOut(), { icon: "logout" });
     else add("Actions", "Log in", go("/login"), { icon: "user" });
 
@@ -51,7 +52,7 @@ export function CommandPalette() {
       const group = r.area === "public" ? "Public pages" : r.area === "dev" ? "Developer" : "App";
       add(group, r.title as string, go(r.path), { icon: "arrowR", hint: r.phase > 2 ? `Phase ${r.phase}` : r.path });
     }
-    add("App", "Evaluation", go("/evaluation/simulator"), { icon: "arrowR", hint: "Phase 5" });
+    add("App", "Region Lab", go("/region-lab"), { icon: "arrowR", hint: "Phase 5" });
     add("App", "Settings", go("/settings/profile"), { icon: "arrowR", hint: "Phase 5" });
     for (const [k, v] of Object.entries(LEARN_TOPICS)) add("Learn", v, go(`/learn/${k}`), { icon: "book", hint: "Phase 4", keywords: "concept" });
     for (const [k, v] of Object.entries(CHALLENGES)) add("Challenges", v, go(`/challenges/${k}`), { icon: "flag", hint: "Phase 4" });

@@ -1,0 +1,54 @@
+FAULT_APPLIED:unblockedDraft
+✔ actual Results workspace keeps report/compare links and Investigation closed with no dispatch (225.9907ms)
+✔ full workspace sends selected run/revision and requires separate plan review and execution approval (261.6677ms)
+✖ historical stale result blocks new draft inside Workspace (126.8022ms)
+✔ pending and failed runs never mount Investigation (110.7866ms)
+✔ switching completed run unmounts private review and aborts old requests (269.2213ms)
+✔ switching account clears the private review even for the same design/run (270.7402ms)
+✔ leaving Results removes review and returning does not restore consent or dispatch (371.0265ms)
+✖ unsaved workspace edit blocks creating an investigation without sending draft data (137.829ms)
+✔ saved investigation can be reopened and cancelled from the actual workspace without execution (200.8499ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 7
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4844.2759
+
+✖ failing tests:
+
+test at web\tests\investigation-workspace.test.cjs:54:1
+✖ historical stale result blocks new draft inside Workspace (126.8022ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:54:194)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at web\tests\investigation-workspace.test.cjs:59:1
+✖ unsaved workspace edit blocks creating an investigation without sending draft data (137.829ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\web\tests\investigation-workspace.test.cjs:59:270)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

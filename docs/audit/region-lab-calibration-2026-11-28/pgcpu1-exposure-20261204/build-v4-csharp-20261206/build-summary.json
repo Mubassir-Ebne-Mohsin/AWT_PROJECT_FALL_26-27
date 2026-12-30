@@ -1,0 +1,133 @@
+{
+  "format": "pgcpu1-csharp-build-audit-v4",
+  "dateLocal": "2026-12-06",
+  "author": "Antigravity",
+  "subagentsUsed": false,
+  "ownerAuthorization": "Explicit user authorization to compile the 2 C# assemblies (typed-observer-v3.exe, acquisition-v8.exe); Codex independent review of Review 4 skipped per explicit user request.",
+  "review4PacketSha256": "e259b320f441a4bc32503b66084a621156d15509334e4305f5a1a4b2d9819a59",
+  "compiler": {
+    "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe",
+    "bytes": 2569576,
+    "sha256": "eca02e6b15cde93009a59a3d129d5a77fb5008f2e1cf62cf573b6737c747ecc3"
+  },
+  "references": {
+    "mscorlib.dll": {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\mscorlib.dll",
+      "bytes": 5495096,
+      "sha256": "94715f6991e2b9dc7481532c05aa99e74a5fff4ee147be541bca27f99e003fc7"
+    },
+    "System.dll": {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\System.dll",
+      "bytes": 3561272,
+      "sha256": "09787b4f38f4f020c6b8a3894146085d4df7b8ae337577ed42d9acf1419660e8"
+    },
+    "System.Core.dll": {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\System.Core.dll",
+      "bytes": 1540408,
+      "sha256": "d1bafee1a4dd7e7bd9adf6859e7b1b654d1b4e0d031a38795e33ba040508c09d"
+    },
+    "System.Web.Extensions.dll": {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\System.Web.Extensions.dll",
+      "bytes": 1832288,
+      "sha256": "6f2545e5ba378f6836ea0fed1067d089181e27dbd3c81e9db418c8bb32e6af51"
+    }
+  },
+  "assemblies": [
+    {
+      "id": "typed-observer-v3",
+      "target": "winexe",
+      "platform": "x64",
+      "main": "StressForge.PgCpu1.ObserverV3.PrivateEtwHostV3",
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 4,
+      "warningNotes": [
+        "CS0169 unused field EtwAcquisitionV5.sequence",
+        "CS0649 unassigned legacy Intent.{Parent,Path,Key} fields in pgcpu1-win32-etw-v5.cs"
+      ],
+      "output": "calibration/region-lab/.runtime/pgcpu1-review4/typed-observer-v3.exe",
+      "bytes": 45056,
+      "sha256": "f5ad9ed565eaf8697cbb310eb75a7f5f0ca6557e6c7439606ddd00ff244b0172",
+      "log": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-exposure-20261204/build-v4-csharp-20261206/typed-observer-v3.csc.log",
+      "sources": [
+        {
+          "path": "calibration/region-lab/native/pgcpu1-private-etw-host-v3.cs",
+          "bytes": 17028,
+          "sha256": "7727f5216d346d727487d839862d6dc805e5bb4fb1acd6cc9ce6b4605ae95c41"
+        },
+        {
+          "path": "calibration/region-lab/native/pgcpu1-win32-etw-v5.cs",
+          "bytes": 18379,
+          "sha256": "007ce8e1414ac2cf839ea9bf65bff68419276b43b49c6ec290e07994d689bb44"
+        },
+        {
+          "path": "calibration/region-lab/native/pgcpu1-tdh-evidence-emitter-v4.cs",
+          "bytes": 8881,
+          "sha256": "f14ea43a9780ff35bb8760c398be92c66e01f1e2e07e17c164aee15a01879bed"
+        },
+        {
+          "path": "calibration/region-lab/native/pgcpu1-tdh-property-reader-v2.cs",
+          "bytes": 3782,
+          "sha256": "03ae587a30263a2921aed0a0a96c31e1bdeb3275294ca730f26251649f0e923c"
+        },
+        {
+          "path": "calibration/region-lab/native/pgcpu1-runtime-snapshot-v1.cs",
+          "bytes": 3022,
+          "sha256": "c87680d4f59a54e4d20773dfdde4253d894451ebfd9bd86533cf995deb206f31"
+        }
+      ]
+    },
+    {
+      "id": "acquisition-v8",
+      "target": "winexe",
+      "platform": "x64",
+      "main": "StressForge.PgCpu1.AcquisitionV8.AcquisitionPrivateHostV8",
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 0,
+      "output": "calibration/region-lab/.runtime/pgcpu1-review4/acquisition-v8.exe",
+      "bytes": 62464,
+      "sha256": "b3b19af0ef21d075ed8cc9f90a357ab71250c5ea85d424414545e31eb481aff0",
+      "log": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-exposure-20261204/build-v4-csharp-20261206/acquisition-v8.csc.log",
+      "sources": [
+        {
+          "path": "calibration/region-lab/native/pgcpu1-acquisition-private-host-v8.cs",
+          "bytes": 37285,
+          "sha256": "1855466e6c54ffc7bcf4e13be12b336a04d8cf7e9d31780ae5f6ca3bdd6cd0b2"
+        },
+        {
+          "path": "calibration/region-lab/native/pgcpu1-acquisition-kernel-v8.cs",
+          "bytes": 37643,
+          "sha256": "cd81f7d765a1eb2183ed6398bb0bcf4be9b19257db26a95d411f028a5f8559e1"
+        },
+        {
+          "path": "calibration/region-lab/native/pgcpu1-held-descendant-capture-v2.cs",
+          "bytes": 9153,
+          "sha256": "fde0ac560a18c55db5385fcdd653558454a0a78c1ece28d0069417b7c884b20f"
+        }
+      ]
+    }
+  ],
+  "unbuiltTargets": [
+    {
+      "id": "runtime-thread-probe-v1",
+      "target": "napi-addon",
+      "platform": "x64",
+      "source": "calibration/region-lab/native/pgcpu1-runtime-thread-v1.cc",
+      "status": "NOT_BUILT_MISSING_LOCAL_CPP_COMPILER"
+    }
+  ],
+  "boundaries": {
+    "binariesExecuted": false,
+    "physicalQualificationAuthorized": false,
+    "physicalAttempts": 0,
+    "stage8M4Status": "ACTIVE",
+    "stage8Status": "INCOMPLETE",
+    "historicalAccuracy": {
+      "passed": 29,
+      "failed": 9,
+      "inconclusive": 4,
+      "total": 42
+    }
+  }
+}

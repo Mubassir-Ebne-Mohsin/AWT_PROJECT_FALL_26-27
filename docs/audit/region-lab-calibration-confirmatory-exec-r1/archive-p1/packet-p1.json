@@ -1,0 +1,237 @@
+{
+  "authorization": {
+    "attemptsAuthorized": 0,
+    "authorized": false,
+    "authorizedOfflinePredictions": 0,
+    "authorizedPhysicalCaptures": 0,
+    "authorizedProbes": 0,
+    "automaticRetry": false,
+    "gateChangesAuthorized": false,
+    "nativeCompilationAuthorized": false,
+    "nativeLoadingAuthorized": false,
+    "productionPromotionAuthorized": false,
+    "releasePromotionAuthorized": false
+  },
+  "blockerReason": "UNRESOLVED_WORST_CASE_EXCEEDS_64MIB_CAP",
+  "createdAt": "2026-12-26T13:22:33.681Z",
+  "designSha256": "a242cc97077bb4840dc33ecf03dbab3df6cfa9e94d6d3b1eb6a2da915b573bac",
+  "format": "RL_SV_CONFIRMATORY_EXEC_PACKET_R1",
+  "limits": {
+    "acRequired": true,
+    "automaticRetry": false,
+    "cleanupMaxMs": 30000,
+    "concurrency": 1,
+    "maxCumulativeStudyBytes": 67108864,
+    "maxFullRecordBytes": 3145728,
+    "maxOfflineInvocationWallMs": 300000,
+    "maxSingleWorkMs": 300000,
+    "minAvailableBeforeMiB": 2048,
+    "minAvailableDuringMiB": 1536,
+    "minFitSamplesPerSegment": 1000,
+    "minLogicalCpus": 4,
+    "monitorIntervalMs": 500,
+    "monitorMaxGapMs": 1000,
+    "nodeOldSpaceMiB": 256,
+    "offlineLogicalBatches": 6,
+    "offlineRecordsPerBatch": 42,
+    "requiredFitSegmentsPerFamily": 4,
+    "requiredPrimaryPasses": 54,
+    "reserveOfflineBytes": 3211264,
+    "reserveOfflineWallMs": 75000,
+    "supervisorAckAllowanceMs": 5000,
+    "totalOfflineRecords": 252,
+    "totalPhysicalCaptures": 26,
+    "totalPlannedWorkMs": 5981000,
+    "totalPrimaryChecks": 54,
+    "v6ActiveProcessLimit": 2,
+    "v6JobCommitMiB": 256,
+    "v6JobLimitsFlags": "0x2308"
+  },
+  "offlinePlanSummary": {
+    "ablationExtraRecords": 72,
+    "logicalBatches": 6,
+    "panel15SeedRecords": 180,
+    "planHash": "0ee18105527c34726e8eab1ced6f348d3bf39c129cb61ab651a430047afeca41",
+    "primaryConfirmatoryRecords": 36,
+    "totalUniqueRecords": 252
+  },
+  "packetId": "rl-sv-confirmatory-r1-blocked-p1",
+  "packetStatus": "BLOCKED_STORAGE_FEASIBILITY_UNRESOLVED",
+  "physicalPlanSummary": {
+    "fitUnits": 8,
+    "heldoutUnits": 18,
+    "planHash": "3dc25305c4fc7a4a7b727ea8516f06c15f97eb6fe5b117858ecf752c3f23167a",
+    "totalPlannedWorkMs": 5981000,
+    "totalUnits": 26
+  },
+  "pinnedFiles": [
+    {
+      "path": "docs/audit/region-lab-calibration-confirmatory-design-r1/design.json",
+      "sha256": "a242cc97077bb4840dc33ecf03dbab3df6cfa9e94d6d3b1eb6a2da915b573bac"
+    },
+    {
+      "path": "docs/audit/region-lab-calibration-confirmatory-design-r1/verify-design.mjs",
+      "sha256": "75a6d815d027f9abe1e443e7ed74d5597285f2b102e10797a63ec03ff3aeb566"
+    },
+    {
+      "path": "docs/audit/region-lab-calibration-confirmatory-design-r1/design-checks.json",
+      "sha256": "318c4a9ca414eb542e3416bea936abc6cdb71faf8c9d653994aedcf847887e32"
+    },
+    {
+      "path": "docs/audit/region-lab-calibration-confirmatory-design-r1/mutations.json",
+      "sha256": "e8d2c3ce5260c0cf078aa22bccfdff3e2df37c7e5e26eee74e158d9d854274f4"
+    },
+    {
+      "path": "docs/audit/region-lab-calibration-confirmatory-design-r1/repro-v2-three-verifier-gaps.json",
+      "sha256": "54ad575b55730cd157bb44441e9a07baf510a31ec98278b67b845bc6d72bd8f1"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-confirmatory-r1/contract.mjs",
+      "sha256": "9ea6be98ff530cf0cb03e555602605f814d1b07795df2c27827c5775d1a9dfec"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-confirmatory-r1/planner.mjs",
+      "sha256": "78a908249e7a398528c550bb8a6ae515610a2f009bb0e2135f7c7c58a98c9172"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-confirmatory-r1/storage-store.mjs",
+      "sha256": "7ed68dab3afbc712c275086ad68a4a0e782c1397cb4cf1aaca1f10331263f145"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-confirmatory-r1/pooled-fit.mjs",
+      "sha256": "ee72f3f28c277876ef4d2903b5df9f562647482fae7efca4ee66cd32f5f0571d"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-confirmatory-r1/evaluator.mjs",
+      "sha256": "f3dd39a0f85d5e13d431e0995eee877cf0e8e5ceed16237162c47d3f0a26822e"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-confirmatory-r1/runner.mjs",
+      "sha256": "660bab8089a8bf3811dbb24b1fbd8625c2120ee749c84ee0540fa6712c2e2089"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-confirmatory-r1/confirmatory.test.mjs",
+      "sha256": "a98f3044efd5fe6f4762bebefd565455d524decbbb37c701f438b5328c983f03"
+    },
+    {
+      "path": "docs/audit/region-lab-calibration-confirmatory-exec-r1/run-confirmatory-offline.mjs",
+      "sha256": "d1f3502ff706ab3ac79268ba5d532e3f6a7fac4d2c4fd0d85b5763e5309932cf"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r2/contract.mjs",
+      "sha256": "9e97cf38471bd2086dcd467beea31aacad7cb0711500c04c174e57505523f583"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r2/plan.mjs",
+      "sha256": "e2d4724e0c55811846cfae4d2b69f59a972223f4f45ac2c676beacbd1151b49d"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r2/collector.mjs",
+      "sha256": "7425d3a855cb3f3cae80d9d2d5086cea3533f6dec526e71ad0deb2a5194debdc"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r2/analysis.mjs",
+      "sha256": "6ab592cd22bb449a829c485bb9fec6ebb45c899dd36032bfe209fabb8ef0e48f"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng/eng-contract.mjs",
+      "sha256": "3600091bad7cd5d1ca7eab2f83e1fe414741bce2a24d2e7fe3f9c0457d0923f4"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng-v3/v6-host-adapter.mjs",
+      "sha256": "0d6c687e847370995f2b1b16b40ff3c16903915962fe651f8f17d3dbe133e1d0"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-followup-r1/contract.mjs",
+      "sha256": "7c1d17710bba914f02071837123ba72be50bb6df592e88838cde926fc8fa863f"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-followup-r1/analysis.mjs",
+      "sha256": "a559fae1a1b0da594364d50b7d05016352116b711ffa8456d1fe0a1bbfd800c7"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-followup-exec-r1/fs-store.mjs",
+      "sha256": "e6d7d5788730cea1218f8ab753c9c83c746c400a62f724d22d5fb44a825af6a9"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-diagnostics-r1/uncertainty.mjs",
+      "sha256": "069214c52e5d8da3fd2c3168e4b3f6ab09d1ac70367474cf09f97d87834a182a"
+    }
+  ],
+  "qualifiedV6DllSha256": "dc936f9380819f0596fdeda6b623e98dce80e39054e4d141599f21b0a5e3a77a",
+  "registered": false,
+  "rulesSha256": "475226cd4881c90c97ff921abd71318a04dc5f9d9f173744768bd8418784e005",
+  "storageFeasibility": {
+    "capBytes": 67108864,
+    "feasibleRegisteredWorstCase": false,
+    "feasibleTightDualWorstCase": false,
+    "feasibleTightSingleCopy": true,
+    "feasibleUnderWorstCase": false,
+    "optionsForOwnerReview": [
+      "Option A: Eliminate duplicate stdout.ndjson persistence after verified compact collection.json write (reduces typical ~60.16 MB -> ~36.09 MB and tight IEEE-754 worst case ~78.60 MB -> ~45.80 MB; still requires separate design amendment if RULES.maxRowBytes=2048 ceiling applies).",
+      "Option B: Approve an explicit storage-cap amendment above 64 MiB for dual-copy retention with full worst-case headroom.",
+      "Option C: Define a tighter verified maxRowBytes + maxRoots bound derived from fixed plans so worst-case admission fits inside 64 MiB."
+    ],
+    "projectedRoots26": 85458,
+    "registeredMaxRowBytes": 2048,
+    "registeredWorstCasePhysicalDualBytes": 350206884,
+    "registeredWorstCasePhysicalTotalBytes": 351255460,
+    "singleCopyTightWorstCaseBytes": 45784828,
+    "status": "UNRESOLVED_WORST_CASE_EXCEEDS_64MIB_CAP",
+    "tightRowBytesObservedUpperBound": 384,
+    "tightWorstCasePhysicalDualBytes": 75032124,
+    "tightWorstCaseTotalWithOfflineBytes": 78600700,
+    "typicalDualTotalBytes": 60160473,
+    "typicalProjectionIsWorstCaseGuarantee": false,
+    "typicalSingleCopyTotalBytes": 36091916
+  },
+  "version": "RL-SV-CONFIRMATORY-R1",
+  "workflowEstimate": {
+    "estimatedOfflineComputeMs": 78120,
+    "measuredFollowupPaceMsPerRecord": 310,
+    "offlineEffectiveWorkWindowMs": 225000,
+    "offlineLogicalBatches": 6,
+    "offlineRecordsPerLogicalBatch": 42,
+    "offlineSlotBudgetMs": 300000,
+    "offlineStandaloneInvocationsContingency": 2,
+    "offlineStandaloneInvocationsNominal": 1,
+    "offlineUniqueRecords": 252,
+    "physicalBatches": [
+      {
+        "approxMinutesWithOverhead": 18.5,
+        "batchId": "fit-1",
+        "captures": 4,
+        "plannedWorkMs": 1060000
+      },
+      {
+        "approxMinutesWithOverhead": 18.5,
+        "batchId": "fit-2",
+        "captures": 4,
+        "plannedWorkMs": 1060000
+      },
+      {
+        "approxMinutesWithOverhead": 22,
+        "batchId": "heldout-1",
+        "captures": 6,
+        "plannedWorkMs": 1287000
+      },
+      {
+        "approxMinutesWithOverhead": 22,
+        "batchId": "heldout-2",
+        "captures": 6,
+        "plannedWorkMs": 1287000
+      },
+      {
+        "approxMinutesWithOverhead": 22,
+        "batchId": "heldout-3",
+        "captures": 6,
+        "plannedWorkMs": 1287000
+      }
+    ],
+    "physicalCaptures": 26,
+    "physicalStandaloneInvocations": 5,
+    "totalStandaloneInvocationsContingency": 7,
+    "totalStandaloneInvocationsNominal": 6,
+    "uncertaintyNote": "Derived from measured followup-r1 pace (~310 ms/record on this laptop, including binding verification). Because 252 records (~78 s) sits below the 225 s effective work window (300 s - 75 s reserve), 1 offline invocation is expected nominally, with 1 contingency slot if host slowdown exceeds ~2.9x. Storage feasibility under registered worst-case bounds remains UNRESOLVED inside 64 MiB."
+  }
+}

@@ -1,0 +1,105 @@
+FAULT_APPLIED:wrongLoaderOrder
+✔ W8 offline reproduction: frozen bridge-v1 rejects actual installed Client+App+Prod CSS config (127.0861ms)
+✖ installed Client+App+Prod: augments 4 CSS chains and preserves all 4 error-loader rules, Sass, font, assets and plugins (3.1028ms)
+✖ installed Server+App+Prod: preserves string ignore-loader and 4 error-loader rules, augments 2 CSS module chains (2.7634ms)
+✔ installed Server+App+Dev: preserves flight-only object rule, ignore-loader string rule, and error-loader rules (1.176ms)
+✖ installed Client+Pages+customApp+Prod: preserves include, issuer, issuerLayer and customAppFile rule (1.3322ms)
+✖ installed Client+App+Prod+useLightningcss: augments 4 lightningcss-loader chains with importLoaders incremented (2.5192ms)
+✔ synthetic fail-closed rejections leave preceding valid chain completely unmutated (1.9555ms)
+✔ synthetic graph bounds, top-level override, cycles, zero chains, and version bindings reject cleanly (6.4234ms)
+✔ wire returns accurate classification counts and is idempotent-safe by rejecting a second run (1.4178ms)
+FAULT_APPLIED:wrongLoaderOrder
+✔ profile-v2 descriptor preserves unchanged safety budgets and passes Next config schema (220.8925ms)
+✔ profile-v2 rejects ownership failure, existing webpack hook, typecheck bypass, and dev mode (106.1542ms)
+✔ config-derive-v2 derives from actual web/next.config.ts and wires css-bridge-v2 (not v1) (5.8448ms)
+✔ config-derive-v2 validates build log typechecking markers and rejects missing binding (0.5808ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 9
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 456.2834
+
+✖ failing tests:
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v2\css-bridge-v2.test.cjs:143:1
+✖ installed Client+App+Prod: augments 4 CSS chains and preserves all 4 error-loader rules, Sass, font, assets and plugins (3.1028ms)
+  AssertionError [ERR_ASSERTION]: Tailwind must run last in use array (first in Webpack execution)
+  + actual - expected
+  
+  + 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\web\\node_modules\\.pnpm\\next@16.4.6_@babel+core@7.2_60ba6e471d146ed82b7dce31ad70b41a\\node_modules\\next\\dist\\build\\webpack\\loaders\\postcss-loader\\src\\index.js'
+  - 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\web\\node_modules\\.pnpm\\@tailwindcss+turbopack@4.3.3\\node_modules\\@tailwindcss\\turbopack\\dist\\index.js'
+  
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v2\css-bridge-v2.test.cjs:199:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\web\\node_modules\\.pnpm\\next@16.4.6_@babel+core@7.2_60ba6e471d146ed82b7dce31ad70b41a\\node_modules\\next\\dist\\build\\webpack\\loaders\\postcss-loader\\src\\index.js',
+    expected: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\web\\node_modules\\.pnpm\\@tailwindcss+turbopack@4.3.3\\node_modules\\@tailwindcss\\turbopack\\dist\\index.js',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v2\css-bridge-v2.test.cjs:223:1
+✖ installed Server+App+Prod: preserves string ignore-loader and 4 error-loader rules, augments 2 CSS module chains (2.7634ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\web\\node_modules\\.pnpm\\next@16.4.6_@babel+core@7.2_60ba6e471d146ed82b7dce31ad70b41a\\node_modules\\next\\dist\\build\\webpack\\loaders\\postcss-loader\\src\\index.js'
+  - 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\web\\node_modules\\.pnpm\\@tailwindcss+turbopack@4.3.3\\node_modules\\@tailwindcss\\turbopack\\dist\\index.js'
+  
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v2\css-bridge-v2.test.cjs:254:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\web\\node_modules\\.pnpm\\next@16.4.6_@babel+core@7.2_60ba6e471d146ed82b7dce31ad70b41a\\node_modules\\next\\dist\\build\\webpack\\loaders\\postcss-loader\\src\\index.js',
+    expected: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\web\\node_modules\\.pnpm\\@tailwindcss+turbopack@4.3.3\\node_modules\\@tailwindcss\\turbopack\\dist\\index.js',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v2\css-bridge-v2.test.cjs:286:1
+✖ installed Client+Pages+customApp+Prod: preserves include, issuer, issuerLayer and customAppFile rule (1.3322ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\web\\node_modules\\.pnpm\\next@16.4.6_@babel+core@7.2_60ba6e471d146ed82b7dce31ad70b41a\\node_modules\\next\\dist\\build\\webpack\\loaders\\postcss-loader\\src\\index.js'
+  - 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\web\\node_modules\\.pnpm\\@tailwindcss+turbopack@4.3.3\\node_modules\\@tailwindcss\\turbopack\\dist\\index.js'
+  
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v2\css-bridge-v2.test.cjs:318:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\web\\node_modules\\.pnpm\\next@16.4.6_@babel+core@7.2_60ba6e471d146ed82b7dce31ad70b41a\\node_modules\\next\\dist\\build\\webpack\\loaders\\postcss-loader\\src\\index.js',
+    expected: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\web\\node_modules\\.pnpm\\@tailwindcss+turbopack@4.3.3\\node_modules\\@tailwindcss\\turbopack\\dist\\index.js',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v2\css-bridge-v2.test.cjs:322:1
+✖ installed Client+App+Prod+useLightningcss: augments 4 lightningcss-loader chains with importLoaders incremented (2.5192ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\web\\node_modules\\.pnpm\\next@16.4.6_@babel+core@7.2_60ba6e471d146ed82b7dce31ad70b41a\\node_modules\\next\\dist\\build\\webpack\\loaders\\lightningcss-loader\\src\\index.js'
+  - 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\web\\node_modules\\.pnpm\\@tailwindcss+turbopack@4.3.3\\node_modules\\@tailwindcss\\turbopack\\dist\\index.js'
+  
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v2\css-bridge-v2.test.cjs:345:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\web\\node_modules\\.pnpm\\next@16.4.6_@babel+core@7.2_60ba6e471d146ed82b7dce31ad70b41a\\node_modules\\next\\dist\\build\\webpack\\loaders\\lightningcss-loader\\src\\index.js',
+    expected: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\web\\node_modules\\.pnpm\\@tailwindcss+turbopack@4.3.3\\node_modules\\@tailwindcss\\turbopack\\dist\\index.js',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

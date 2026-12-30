@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-03",
+  "initialFixtureFailure": {
+    "test": "M3-5",
+    "reason": "Automatic virtual clock advanced past timeout before real MessageChannel delivery",
+    "correction": "Use manual virtual clock and allow IPC event-loop turns before advancing; retain original assertions",
+    "physicalRun": false
+  },
+  "independentReviewCorrections": [
+    "Complete recursive source closure",
+    "Continue cleanup after cutoff establishment failure",
+    "Preserve and validate query subphases/identity",
+    "Bound every awaited campaign step",
+    "Bound IPC retained state",
+    "Retain executed raw evidence on source-check failure",
+    "Retain ownership until endpoint termination is proven",
+    "Coalesce concurrent endpoint close",
+    "Reject synthetic-to-physical evidence promotion",
+    "Require standalone/report preflight equality",
+    "Bind saved evidence to exact proposal run and inventory"
+  ],
+  "finalTests": 24,
+  "finalMutationChecks": 17,
+  "nativeExecuted": false
+}

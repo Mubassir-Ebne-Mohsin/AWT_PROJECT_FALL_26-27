@@ -1,8 +1,19 @@
+import "@/styles/m8.css";
+import "@/styles/m12.css";
+import "@/styles/m15.css";
+import "@/styles/m16.css";
+import "@/styles/r2.css";
+import "@/styles/dash.css";
+import "@/styles/support.css";
+import "@/styles/m7.css";
+import "@/styles/m5.css";
+import "@/styles/m4.css";
 import type { Metadata } from "next";
 import { Archivo, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import { AppShell } from "@/components/shell/app-shell";
 import { Providers } from "@/components/providers";
 import "./globals.css";
+import "@/styles/investigation.css";
 
 // Archivo's width axis drives the prototype's wide display headings (font-stretch).
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });

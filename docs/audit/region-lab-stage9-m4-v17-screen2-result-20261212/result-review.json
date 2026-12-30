@@ -1,0 +1,385 @@
+{
+  "classification": "POLLING_BUDGET_EXHAUSTED_TIMER_FALLBACK_RECORDED",
+  "packetSha256": "66a0e5cbe525c1c70039ea5d99f8f1d5233963eefc02c91bb8f45d45b303bd0d",
+  "receiptSha256": "7f68c6ce992907becae423f6d1a0a1fe853100b15bc6f3c13cb69569fadc0932",
+  "verifiedPins": 307,
+  "verifiedRunArtifactHashes": 37,
+  "rawReplaysPassed": 8,
+  "evaluationsMatched": 8,
+  "attemptConsumed": true,
+  "measureInvocations": 1,
+  "casesPassed": 7,
+  "casesFailed": 1,
+  "casesNotExecuted": 6,
+  "minimumRamMiB": 2244.62109375,
+  "requiredRamMiB": 2048,
+  "resourceObservations": 636,
+  "powerSamples": 56,
+  "powerSamplesAllOnline": true,
+  "rows": [
+    {
+      "index": 0,
+      "cellId": "control-healthy",
+      "evaluation": {
+        "cellId": "control-healthy",
+        "variant": null,
+        "sourceChecksPass": true,
+        "failures": [],
+        "metrics": {},
+        "acceptance": false,
+        "productionCalibrated": false
+      },
+      "rawReplay": true,
+      "closureVerified": true,
+      "forceUsed": false,
+      "proof": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true
+      },
+      "pendingRpc": 0,
+      "pendingTimers": 0
+    },
+    {
+      "index": 1,
+      "cellId": "control-stall",
+      "evaluation": {
+        "cellId": "control-stall",
+        "variant": null,
+        "sourceChecksPass": true,
+        "failures": [],
+        "metrics": {},
+        "acceptance": false,
+        "productionCalibrated": false
+      },
+      "rawReplay": true,
+      "closureVerified": true,
+      "forceUsed": true,
+      "proof": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true
+      },
+      "pendingRpc": 0,
+      "pendingTimers": 0
+    },
+    {
+      "index": 2,
+      "cellId": "control-crash-descendant",
+      "evaluation": {
+        "cellId": "control-crash-descendant",
+        "variant": null,
+        "sourceChecksPass": true,
+        "failures": [],
+        "metrics": {},
+        "acceptance": false,
+        "productionCalibrated": false
+      },
+      "rawReplay": true,
+      "closureVerified": true,
+      "forceUsed": true,
+      "proof": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true
+      },
+      "pendingRpc": 0,
+      "pendingTimers": 0
+    },
+    {
+      "index": 3,
+      "cellId": "control-no-hello",
+      "evaluation": {
+        "cellId": "control-no-hello",
+        "variant": null,
+        "sourceChecksPass": true,
+        "failures": [],
+        "metrics": {},
+        "acceptance": false,
+        "productionCalibrated": false
+      },
+      "rawReplay": true,
+      "closureVerified": true,
+      "forceUsed": true,
+      "proof": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true
+      },
+      "pendingRpc": 0,
+      "pendingTimers": 0
+    },
+    {
+      "index": 4,
+      "cellId": "control-leak-after-done",
+      "evaluation": {
+        "cellId": "control-leak-after-done",
+        "variant": null,
+        "sourceChecksPass": true,
+        "failures": [],
+        "metrics": {},
+        "acceptance": false,
+        "productionCalibrated": false
+      },
+      "rawReplay": true,
+      "closureVerified": true,
+      "forceUsed": true,
+      "proof": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true
+      },
+      "pendingRpc": 0,
+      "pendingTimers": 0
+    },
+    {
+      "index": 5,
+      "cellId": "control-orphan-after-intermediate-exit",
+      "evaluation": {
+        "cellId": "control-orphan-after-intermediate-exit",
+        "variant": null,
+        "sourceChecksPass": true,
+        "failures": [],
+        "metrics": {},
+        "acceptance": false,
+        "productionCalibrated": false
+      },
+      "rawReplay": true,
+      "closureVerified": true,
+      "forceUsed": true,
+      "proof": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true
+      },
+      "pendingRpc": 0,
+      "pendingTimers": 0
+    },
+    {
+      "index": 6,
+      "cellId": "power-30",
+      "evaluation": {
+        "cellId": "power-30",
+        "variant": null,
+        "sourceChecksPass": true,
+        "failures": [],
+        "metrics": {},
+        "acceptance": false,
+        "productionCalibrated": false
+      },
+      "rawReplay": true,
+      "closureVerified": true,
+      "forceUsed": false,
+      "proof": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true
+      },
+      "pendingRpc": 0,
+      "pendingTimers": 0
+    },
+    {
+      "index": 7,
+      "cellId": "http-2000",
+      "evaluation": {
+        "cellId": "http-2000",
+        "variant": "B",
+        "sourceChecksPass": false,
+        "failures": [
+          "GENERATOR_LAG"
+        ],
+        "metrics": {
+          "timerP99Ms": 14.953600000000733,
+          "timerMaxMs": 15.769400000001042,
+          "responseP50Ms": 0.43540000000029977
+        },
+        "acceptance": false,
+        "productionCalibrated": false
+      },
+      "rawReplay": true,
+      "closureVerified": true,
+      "forceUsed": false,
+      "proof": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true
+      },
+      "pendingRpc": 0,
+      "pendingTimers": 0
+    }
+  ],
+  "summary": {
+    "requests": 2000,
+    "lateResponses": 0,
+    "resources": {
+      "closed": true,
+      "requests": 0,
+      "sockets": 0,
+      "observerEvents": 8000,
+      "variant": "B"
+    },
+    "wakeups": {
+      "active": 0,
+      "peakActive": 4,
+      "immediatePolls": 10000000,
+      "callbacks": 10002284,
+      "fallbackWakeups": 563,
+      "closed": true
+    }
+  },
+  "successfulResponses": 2000,
+  "earlySends": 0,
+  "firstAbove5Ms": {
+    "id": "q1156",
+    "scheduledMs": 11560,
+    "sentMs": 11570.4141,
+    "endMs": 11572.550000000001,
+    "status": 200,
+    "bodyVerified": true,
+    "outcome": "success"
+  },
+  "lagTimeline": [
+    {
+      "second": 0,
+      "count": 100,
+      "above5Ms": 0,
+      "maximumLagMs": 0.4282999999999788
+    },
+    {
+      "second": 1,
+      "count": 100,
+      "above5Ms": 0,
+      "maximumLagMs": 1.1797999999998865
+    },
+    {
+      "second": 2,
+      "count": 100,
+      "above5Ms": 0,
+      "maximumLagMs": 0.8665000000000873
+    },
+    {
+      "second": 3,
+      "count": 100,
+      "above5Ms": 0,
+      "maximumLagMs": 0.9899000000000342
+    },
+    {
+      "second": 4,
+      "count": 100,
+      "above5Ms": 0,
+      "maximumLagMs": 1.0333000000000538
+    },
+    {
+      "second": 5,
+      "count": 100,
+      "above5Ms": 0,
+      "maximumLagMs": 0.21630000000004657
+    },
+    {
+      "second": 6,
+      "count": 100,
+      "above5Ms": 0,
+      "maximumLagMs": 0.7134999999998399
+    },
+    {
+      "second": 7,
+      "count": 100,
+      "above5Ms": 0,
+      "maximumLagMs": 0.9398000000001048
+    },
+    {
+      "second": 8,
+      "count": 100,
+      "above5Ms": 0,
+      "maximumLagMs": 0.12600000000020373
+    },
+    {
+      "second": 9,
+      "count": 100,
+      "above5Ms": 0,
+      "maximumLagMs": 0.2530000000006112
+    },
+    {
+      "second": 10,
+      "count": 100,
+      "above5Ms": 0,
+      "maximumLagMs": 0.16790000000037253
+    },
+    {
+      "second": 11,
+      "count": 100,
+      "above5Ms": 30,
+      "maximumLagMs": 15.769400000001042
+    },
+    {
+      "second": 12,
+      "count": 100,
+      "above5Ms": 65,
+      "maximumLagMs": 15.098400000000765
+    },
+    {
+      "second": 13,
+      "count": 100,
+      "above5Ms": 67,
+      "maximumLagMs": 15.491400000000795
+    },
+    {
+      "second": 14,
+      "count": 100,
+      "above5Ms": 66,
+      "maximumLagMs": 15.24750000000131
+    },
+    {
+      "second": 15,
+      "count": 100,
+      "above5Ms": 62,
+      "maximumLagMs": 14.692000000000917
+    },
+    {
+      "second": 16,
+      "count": 100,
+      "above5Ms": 64,
+      "maximumLagMs": 15.2492000000002
+    },
+    {
+      "second": 17,
+      "count": 100,
+      "above5Ms": 63,
+      "maximumLagMs": 15.058199999999488
+    },
+    {
+      "second": 18,
+      "count": 100,
+      "above5Ms": 65,
+      "maximumLagMs": 15.069700000000012
+    },
+    {
+      "second": 19,
+      "count": 100,
+      "above5Ms": 62,
+      "maximumLagMs": 15.192500000001019
+    }
+  ],
+  "budgetExhaustionTimestampRecorded": false,
+  "interpretation": "Aggregate raw counters prove global polling ceiling was reached and timer fallback occurred. The later lag transition is consistent with fallback; per-fallback timing and OS scheduling/CPU causal attribution were not recorded.",
+  "acceptance": false,
+  "productionCalibrated": false,
+  "newNativeExecuted": false,
+  "newMeasurementExecuted": false
+}

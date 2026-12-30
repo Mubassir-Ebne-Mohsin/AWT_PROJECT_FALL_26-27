@@ -1,0 +1,53 @@
+{
+  "format": "INV03_OWNED_HOST_TREE_BUILD_PLAN_V2",
+  "status": "INACTIVE_SOURCE_REVIEW_ONLY",
+  "nativeBuildAuthorized": false,
+  "nativeLoadAuthorized": false,
+  "physicalExecutionAuthorized": false,
+  "sourcePath": "docs/audit/s9-m6-inv03-v5-20261213/OwnedHostTree.cs",
+  "sourceSha256": "29b08ff11192e8261e2943d29b202775a7b51e67d69be693e210faad97acea43",
+  "namespace": "StressForge.Inv03.HostV5",
+  "target": "C#5 .NET Framework 4.8 x64 library on Windows 10+",
+  "compiler": {
+    "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe",
+    "sha256": "eca02e6b15cde93009a59a3d129d5a77fb5008f2e1cf62cf573b6737c747ecc3",
+    "bytes": 2569576
+  },
+  "references": [
+    {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\System.dll",
+      "sha256": "5e61f29bfbd4737eb43ad0c2d89b578b378aa8104a23dcd6698f2cb3ee8d7d7a",
+      "bytes": 3562336
+    }
+  ],
+  "outputProposedPath": "calibration/region-lab/native/inv03-owned-host-tree-v5.dll",
+  "forbidsOverwritingFrozenBinaries": true,
+  "compilerCommandProposed": [
+    "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe",
+    "/nologo",
+    "/noconfig",
+    "/target:library",
+    "/platform:x64",
+    "/optimize+",
+    "/reference:C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\System.dll",
+    "/out:calibration/region-lab/native/inv03-owned-host-tree-v5.dll",
+    "docs/audit/s9-m6-inv03-v5-20261213/OwnedHostTree.cs"
+  ],
+  "freezingRequirements": [
+    "exact source SHA-256 and rooted compiler + System.dll SHA-256 verified before compilation",
+    "build stdout/stderr transcript saved and SHA-256 hashed",
+    "compiled output binary SHA-256 frozen at calibration/region-lab/native/inv03-owned-host-tree-v5.dll without overwriting any Stage 8/V8 binary",
+    "fresh V6 executable packet registration binding frozen:true, qualified:true, binaryPath, binarySha256, compilerSha256, and buildTranscriptSha256 (V5 packet remains permanently INACTIVE)"
+  ],
+  "requiredNativeQualificationCases": [
+    "x64 Win32 struct-size ABI verification: JOBOBJECT_EXTENDED_LIMIT_INFORMATION == 144, Accounting == 48, STARTUPINFOEX == 112",
+    "atomic suspended Job assignment via PROC_THREAD_ATTRIBUTE_JOB_LIST (0x2000D) before ResumeThread",
+    "failed Resume() and expired-before-Resume refusal with verified clean teardown",
+    "independent native watchdog expiry firing TerminateJobObject(job, 124) while caller is idle/not polling (TimedOut == true, ActiveProcesses == 0)",
+    "multi-level descendant tree (root + child + grandchild) where root exits early: HasExited stays false while grandchild lives, Kill() terminates entire Job and verifies ActiveProcesses == 0",
+    "breakaway refusal: child attempting CREATE_BREAKAWAY_FROM_JOB is denied and cannot escape Job",
+    "non-inherited Job handle and exclusive CREATE_NEW stdio capture via PROC_THREAD_ATTRIBUTE_HANDLE_LIST (0x20002)",
+    "unexpected parent termination kills entire owned process tree via JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE (0x2000)"
+  ],
+  "thresholdsUnchanged": true
+}

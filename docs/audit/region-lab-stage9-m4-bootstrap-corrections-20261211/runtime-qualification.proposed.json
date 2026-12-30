@@ -1,0 +1,815 @@
+{
+  "format": "S9_M4_BOOTSTRAP_V10_PROPOSAL",
+  "status": "INACTIVE_REVIEW_ONLY",
+  "runId": "s9-m4-bootstrap-v10-20261211-screen1",
+  "attemptsAuthorized": 1,
+  "automaticRetry": false,
+  "rebuild": false,
+  "workloadLaunch": false,
+  "productionCalibrated": false,
+  "cases": [
+    "empty-job",
+    "fragmented-empty-job",
+    "duplicate-json",
+    "parent-eof",
+    "emergency"
+  ],
+  "limits": {
+    "availableMiB": 2048,
+    "cpus": 4,
+    "caseMs": 5000,
+    "readyMs": 1500,
+    "cleanupMs": 500,
+    "powerMs": 1000,
+    "screenMs": 40000,
+    "stdoutBytes": 131072,
+    "stderrBytes": 4096
+  },
+  "coverageLimits": {
+    "resourceMaximumGapMs": 1000,
+    "powerMaximumGapMs": 2000,
+    "powerFreshnessMs": 2000
+  },
+  "clockLimits": {
+    "minProbes": 3,
+    "maxProbes": 8,
+    "maxRttMs": 20,
+    "maxBaseUncertaintyMs": 25,
+    "maxDriftPpm": 500,
+    "validityMs": 70000,
+    "maxTotalUncertaintyMs": 60
+  },
+  "shim": {
+    "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-stage9-m4-wire-takeover-20261211\\build-2\\WindowsWireShimV8.exe",
+    "sha256": "e4eeed9716aaeecbbe8ec5f0e3ddc26d20d512a39095361fdd583feb6a62129f"
+  },
+  "node": {
+    "path": "C:\\Program Files\\nodejs\\node.exe",
+    "sha256": "58e74bf02fc5bbacc41dcb8bef089961cd5bddd37830b87784e4fc624d145d1f"
+  },
+  "power": {
+    "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\native\\timing-r2-win32-power-status-v2.exe",
+    "sha256": "78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a91"
+  },
+  "profiles": [
+    {
+      "runId": "s9-m4-bootstrap-v10-20261211-screen1-0",
+      "nonce": "755abba4f7dd60f9e30eb262da655bb8",
+      "shim": {
+        "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-stage9-m4-wire-takeover-20261211\\build-2\\WindowsWireShimV8.exe",
+        "sha256": "e4eeed9716aaeecbbe8ec5f0e3ddc26d20d512a39095361fdd583feb6a62129f"
+      },
+      "node": {
+        "path": "C:\\Program Files\\nodejs\\node.exe",
+        "sha256": "58e74bf02fc5bbacc41dcb8bef089961cd5bddd37830b87784e4fc624d145d1f"
+      },
+      "entry": {
+        "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\bootstrap-entry-v10.mjs",
+        "sha256": "4e367310c15949d8a08ffccd98c3df759d0dbb9256241ad9d2f5b9751aebd2a9"
+      },
+      "arguments": [],
+      "environment": {
+        "SystemRoot": "C:\\Windows",
+        "WINDIR": "C:\\Windows"
+      },
+      "nativeSources": {
+        "kernelSha256": "f3c6bc1f93d4347f8304ff5d8862906c940eb9795dec36f2d2ca46611c97acf6",
+        "shimSha256": "c2b946551bd8f6b1e9e1141a6951862c736180d61a9daed2a97074e8414e39b7"
+      },
+      "build": {
+        "compiler": "frozen authorized build2 / no rebuild",
+        "framework": ".NET Framework 4.8",
+        "architecture": "x64",
+        "outputs": [
+          "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-stage9-m4-wire-takeover-20261211\\build-2\\WindowsWireShimV8.exe"
+        ]
+      },
+      "dependencies": [],
+      "protocol": {
+        "wire": 8,
+        "held": 6,
+        "frameSha256": "2987933aa6b6a6d5fa10bea4cc008ac6dc0c182081e1aa77f17f1783a0d8a882"
+      }
+    },
+    {
+      "runId": "s9-m4-bootstrap-v10-20261211-screen1-1",
+      "nonce": "c062abf97f37ebdbb941901b0d9d512a",
+      "shim": {
+        "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-stage9-m4-wire-takeover-20261211\\build-2\\WindowsWireShimV8.exe",
+        "sha256": "e4eeed9716aaeecbbe8ec5f0e3ddc26d20d512a39095361fdd583feb6a62129f"
+      },
+      "node": {
+        "path": "C:\\Program Files\\nodejs\\node.exe",
+        "sha256": "58e74bf02fc5bbacc41dcb8bef089961cd5bddd37830b87784e4fc624d145d1f"
+      },
+      "entry": {
+        "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\bootstrap-entry-v10.mjs",
+        "sha256": "4e367310c15949d8a08ffccd98c3df759d0dbb9256241ad9d2f5b9751aebd2a9"
+      },
+      "arguments": [],
+      "environment": {
+        "SystemRoot": "C:\\Windows",
+        "WINDIR": "C:\\Windows"
+      },
+      "nativeSources": {
+        "kernelSha256": "f3c6bc1f93d4347f8304ff5d8862906c940eb9795dec36f2d2ca46611c97acf6",
+        "shimSha256": "c2b946551bd8f6b1e9e1141a6951862c736180d61a9daed2a97074e8414e39b7"
+      },
+      "build": {
+        "compiler": "frozen authorized build2 / no rebuild",
+        "framework": ".NET Framework 4.8",
+        "architecture": "x64",
+        "outputs": [
+          "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-stage9-m4-wire-takeover-20261211\\build-2\\WindowsWireShimV8.exe"
+        ]
+      },
+      "dependencies": [],
+      "protocol": {
+        "wire": 8,
+        "held": 6,
+        "frameSha256": "2987933aa6b6a6d5fa10bea4cc008ac6dc0c182081e1aa77f17f1783a0d8a882"
+      }
+    },
+    {
+      "runId": "s9-m4-bootstrap-v10-20261211-screen1-2",
+      "nonce": "02dde3b1d1dea2592f265de4d8d98eda",
+      "shim": {
+        "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-stage9-m4-wire-takeover-20261211\\build-2\\WindowsWireShimV8.exe",
+        "sha256": "e4eeed9716aaeecbbe8ec5f0e3ddc26d20d512a39095361fdd583feb6a62129f"
+      },
+      "node": {
+        "path": "C:\\Program Files\\nodejs\\node.exe",
+        "sha256": "58e74bf02fc5bbacc41dcb8bef089961cd5bddd37830b87784e4fc624d145d1f"
+      },
+      "entry": {
+        "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\bootstrap-entry-v10.mjs",
+        "sha256": "4e367310c15949d8a08ffccd98c3df759d0dbb9256241ad9d2f5b9751aebd2a9"
+      },
+      "arguments": [],
+      "environment": {
+        "SystemRoot": "C:\\Windows",
+        "WINDIR": "C:\\Windows"
+      },
+      "nativeSources": {
+        "kernelSha256": "f3c6bc1f93d4347f8304ff5d8862906c940eb9795dec36f2d2ca46611c97acf6",
+        "shimSha256": "c2b946551bd8f6b1e9e1141a6951862c736180d61a9daed2a97074e8414e39b7"
+      },
+      "build": {
+        "compiler": "frozen authorized build2 / no rebuild",
+        "framework": ".NET Framework 4.8",
+        "architecture": "x64",
+        "outputs": [
+          "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-stage9-m4-wire-takeover-20261211\\build-2\\WindowsWireShimV8.exe"
+        ]
+      },
+      "dependencies": [],
+      "protocol": {
+        "wire": 8,
+        "held": 6,
+        "frameSha256": "2987933aa6b6a6d5fa10bea4cc008ac6dc0c182081e1aa77f17f1783a0d8a882"
+      }
+    },
+    {
+      "runId": "s9-m4-bootstrap-v10-20261211-screen1-3",
+      "nonce": "aa26ce8285adb3557d2c938cf2a2eab6",
+      "shim": {
+        "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-stage9-m4-wire-takeover-20261211\\build-2\\WindowsWireShimV8.exe",
+        "sha256": "e4eeed9716aaeecbbe8ec5f0e3ddc26d20d512a39095361fdd583feb6a62129f"
+      },
+      "node": {
+        "path": "C:\\Program Files\\nodejs\\node.exe",
+        "sha256": "58e74bf02fc5bbacc41dcb8bef089961cd5bddd37830b87784e4fc624d145d1f"
+      },
+      "entry": {
+        "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\bootstrap-entry-v10.mjs",
+        "sha256": "4e367310c15949d8a08ffccd98c3df759d0dbb9256241ad9d2f5b9751aebd2a9"
+      },
+      "arguments": [],
+      "environment": {
+        "SystemRoot": "C:\\Windows",
+        "WINDIR": "C:\\Windows"
+      },
+      "nativeSources": {
+        "kernelSha256": "f3c6bc1f93d4347f8304ff5d8862906c940eb9795dec36f2d2ca46611c97acf6",
+        "shimSha256": "c2b946551bd8f6b1e9e1141a6951862c736180d61a9daed2a97074e8414e39b7"
+      },
+      "build": {
+        "compiler": "frozen authorized build2 / no rebuild",
+        "framework": ".NET Framework 4.8",
+        "architecture": "x64",
+        "outputs": [
+          "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-stage9-m4-wire-takeover-20261211\\build-2\\WindowsWireShimV8.exe"
+        ]
+      },
+      "dependencies": [],
+      "protocol": {
+        "wire": 8,
+        "held": 6,
+        "frameSha256": "2987933aa6b6a6d5fa10bea4cc008ac6dc0c182081e1aa77f17f1783a0d8a882"
+      }
+    },
+    {
+      "runId": "s9-m4-bootstrap-v10-20261211-screen1-4",
+      "nonce": "847e443bdd09fb248e7d8b26c11f4cd3",
+      "shim": {
+        "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-stage9-m4-wire-takeover-20261211\\build-2\\WindowsWireShimV8.exe",
+        "sha256": "e4eeed9716aaeecbbe8ec5f0e3ddc26d20d512a39095361fdd583feb6a62129f"
+      },
+      "node": {
+        "path": "C:\\Program Files\\nodejs\\node.exe",
+        "sha256": "58e74bf02fc5bbacc41dcb8bef089961cd5bddd37830b87784e4fc624d145d1f"
+      },
+      "entry": {
+        "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\bootstrap-entry-v10.mjs",
+        "sha256": "4e367310c15949d8a08ffccd98c3df759d0dbb9256241ad9d2f5b9751aebd2a9"
+      },
+      "arguments": [],
+      "environment": {
+        "SystemRoot": "C:\\Windows",
+        "WINDIR": "C:\\Windows"
+      },
+      "nativeSources": {
+        "kernelSha256": "f3c6bc1f93d4347f8304ff5d8862906c940eb9795dec36f2d2ca46611c97acf6",
+        "shimSha256": "c2b946551bd8f6b1e9e1141a6951862c736180d61a9daed2a97074e8414e39b7"
+      },
+      "build": {
+        "compiler": "frozen authorized build2 / no rebuild",
+        "framework": ".NET Framework 4.8",
+        "architecture": "x64",
+        "outputs": [
+          "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-stage9-m4-wire-takeover-20261211\\build-2\\WindowsWireShimV8.exe"
+        ]
+      },
+      "dependencies": [],
+      "protocol": {
+        "wire": 8,
+        "held": 6,
+        "frameSha256": "2987933aa6b6a6d5fa10bea4cc008ac6dc0c182081e1aa77f17f1783a0d8a882"
+      }
+    }
+  ],
+  "pins": [
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\native\\timing-r2-win32-power-status-v2.cs",
+      "sha256": "abb69c3207d23fbf020279722b44f921d4d630034bb7c6ea3f95efccf67c5cc5"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\native\\timing-r2-win32-power-status-v2.exe",
+      "sha256": "78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a91"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\analysis.mjs",
+      "sha256": "ac265d5b9fa3d10b70c4322cae74e3d2e04d2744a7f879507f868bd6e1dc290a"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\analysis.test.mjs",
+      "sha256": "b86841ed9926d0d64dc6e2d327a9fd44d79fd755c09c102ad3822cfd8b05eb57"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\async-driver-qualification.mjs",
+      "sha256": "a95fc5ca25bd89ebe5628b6be237b5a16f7be133e15b74f80b984e625eb66255"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\async-driver-qualification.test.mjs",
+      "sha256": "30e1a22be6bde013d23881c27b11a069133d63f4183a81ace229e61601e2d0cd"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\async-root-capture-v3.mjs",
+      "sha256": "b871cbec616c43faff5f45306439afa8142eae3f225b62bf4c40e708f5ad0e55"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\async-root-capture-v3.test.mjs",
+      "sha256": "68067a62086b9e4b823383c736e690f568b3f6a7f35eebea6275f8ecae6f8b97"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\async-root-capture.mjs",
+      "sha256": "cd263f9f9b4c710b891fe803ce1c7146120612cf3b9faceb0f53431cf3556881"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\async-root-capture.test.mjs",
+      "sha256": "0d2e95b293b05d449b452857dad398c44a4e2a6c567c0048d8d9b24dfa6b2229"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\bootstrap-cli-v10.mjs",
+      "sha256": "c7545d76445ab326e1636a09525c2ad372a28bbbe1b14da4ed83285f4b739b0b"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\bootstrap-cli-v9.mjs",
+      "sha256": "33a66897d9b6fabe9b96595688de45eeaf3c6768667e56f83f8571e5b95d1ace"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\bootstrap-corrections-v10-fixture.mjs",
+      "sha256": "39abf547f829ad50c9adf408f69c303f4c694072f9ce83a17240617083ce2574"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\bootstrap-corrections-v10.test.mjs",
+      "sha256": "20b1ff73f2d39cb89f6f08fadad3b0dd5beac45e6810f233c4a1675152952091"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\bootstrap-entry-v10.mjs",
+      "sha256": "4e367310c15949d8a08ffccd98c3df759d0dbb9256241ad9d2f5b9751aebd2a9"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\bootstrap-entry-v9.mjs",
+      "sha256": "4e367310c15949d8a08ffccd98c3df759d0dbb9256241ad9d2f5b9751aebd2a9"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\bootstrap-evidence-v10.mjs",
+      "sha256": "5f895d9f88704f6557bb87337c5b554229c0569caf2b5bccfff6c7199b2b1788"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\bootstrap-host-gate-v10.mjs",
+      "sha256": "d525a711e1c256473602248aaff06e3227e0a6770ccc5de40c383aa800839e87"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\bootstrap-permit-v10.mjs",
+      "sha256": "660ab81c83e287eb26041be0f974cab4fa3cc577d78cdeb8ed76f1a5a4b29fb9"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\bootstrap-permit-v9.mjs",
+      "sha256": "4bb0636d7d30b0c8683576aa67ccbef620f30f29172a3ab5a397f47c901ee507"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\bootstrap-qualification-v10.mjs",
+      "sha256": "c91d32c2686913ea3867d4ee500056aea32b0156eef9b7eff28716eef5fc6094"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\bootstrap-qualification-v9.mjs",
+      "sha256": "dbc6db07ead8c0a2ad72117eb92f46b805200fcb387dac0f8df768230f66f54a"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\bootstrap-runtime-v10.mjs",
+      "sha256": "40a39b722b39fd91b0f8b08ebd689c70a70476a7236256226758ea32a032ef9b"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\bootstrap-runtime-v9.mjs",
+      "sha256": "8f5d805935fc648e124b4dd4a63d2fd02e5f9ccd5d50aa184bcc8e1ccf8ccda2"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\campaign-supervisor.mjs",
+      "sha256": "31a9eaa365826f0a68f6cad208647a3a1d853e7457448cd9ffd28a5a9d78caaf"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\campaign-supervisor.test.mjs",
+      "sha256": "af269500d3bae15afd25f89ea229ffcb72f4f6d2b24ebeb459875482dfa2f0c2"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\check-bootstrap-corrections-v10.mjs",
+      "sha256": "eea068d797b1b87c5e3a8e8a5e2ed71b8d4551ca5f9988d652219b349c98d42c"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\check-private-bootstrap-v9.mjs",
+      "sha256": "fb78cb58ef28cd1a846996f75e4efe229de70b9da83873d75b7c247a2e57fea1"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\collector-core.mjs",
+      "sha256": "850864fa0bde429197438e6549ce9f3ec8f4e95fe5319bdc8572c2257a7fbebf"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\collector-core.test.mjs",
+      "sha256": "ced57912f40287004f199c0ac03fb96a83c400c0f2a09ec5e3a170fcafc49436"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\contained-watchdog-v5.mjs",
+      "sha256": "d2d2434bf05be7568a88fb32ef1bee1e29f2ac55a9236977cae83bd889bb107f"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\contained-watchdog-v5.test.mjs",
+      "sha256": "b5a986862f9f3676bc29897311f9da95d1adbf77ec03e8e54701675e9b300fd5"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\exact-family-mapping-v3.mjs",
+      "sha256": "24195fb0445fa88ab8620c101d64d4a90e87a6e87983eaf267516cda1b67e4ca"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\exact-family-mapping.mjs",
+      "sha256": "c5792322820475a4f9e41a028386eaf039a5ca631ae607f322776433e03d3377"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\exact-family-mapping.test.mjs",
+      "sha256": "f91ec995f680ff7796efc09e1663badc90bd91315959451e7cbcbc7356b8e97c"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\external-watchdog-fixture-v4.mjs",
+      "sha256": "c6d27ff206b7e9789d09e4f08f1742c112a29653d608d259bd2f085a6cf26fb3"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\external-watchdog-integration-v4.test.mjs",
+      "sha256": "e1aa0643af801d423c05946371b1c42a72438de5d9cc0faab2e847851b8db6d5"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\external-watchdog-v4.mjs",
+      "sha256": "21d0c320066b257e8c6e8e718db30a6d1e2212568d97375e1c90f9c51c72b900"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\external-watchdog-v4.test.mjs",
+      "sha256": "737557f67cdaac63432e6abbf70cd6853bf64547e75daca6c69022af45c19d16"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\held-job-fixture-v5.mjs",
+      "sha256": "fb506a7b7ffabe221f25a8e55991c58961b1c9112dd5df756802a3eb5e0cd460"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\held-job-port-v5.mjs",
+      "sha256": "208e82cd028ebad33291d6b9a8f7ed9a8312636ef8ef7ed29b975f0c6db7ef08"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\host-resource-monitor.mjs",
+      "sha256": "3aa860cc6ee48efa9064da0d897f10c42ec369c5a2558bcc16ffa54bbc15a5dd"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\host-resource-monitor.test.mjs",
+      "sha256": "afde7cb54741380375b0a5bf0003a5523095557628d70957025dc6ba18a38037"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\lifecycle-projection-v3.mjs",
+      "sha256": "4b3eec1130c8e23a71a292cbfb354b1fa2ceb8975ed5fff4fe0c07757019c11f"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\lifecycle-projection-v3.test.mjs",
+      "sha256": "44e6063e0190d5fc6567351725366758e09a715d84dc1fe0f3e24991d99d2307"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\lifecycle-projection.mjs",
+      "sha256": "6f1b464a31650c9b2ce82990bf907459aeed9ab9b1bd5d075de867df15cc2746"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\lifecycle-projection.test.mjs",
+      "sha256": "20d586ac7b2841df77799716cadcf5a74386d331d6fe256a86fefd064fc56233"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\live-loopback-provider-v3.mjs",
+      "sha256": "648b9741060e354168c7a22d7564951d6d36c2308aaef51a402e1c9bacd4c062"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\live-loopback-provider-v3.test.mjs",
+      "sha256": "29087cd37b9c0fa6457238af1f8c04c4b50620e21a7a7740d1e77d61e79a972b"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\live-loopback-provider.mjs",
+      "sha256": "cc6b7df5570e2369bee4261a3d66943aa9332491679ee208dbb9b66c3bd4f7ff"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\live-loopback-provider.test.mjs",
+      "sha256": "60a734f75ac546e8f7a2d39efa19f169a0ec88a7f14672e59cd6e7b57cc1ceab"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\live-permit.mjs",
+      "sha256": "cfa95996f6c25d0fdc5aea445e4c1a61561eee51e19be1850205e04e44b8fc69"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\live-permit.test.mjs",
+      "sha256": "febe9b3ea538a04ec558d9ba6f95dc2b2fb47f1d867209fb952b6329a38a5d8c"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\live-reference-semantics.test.mjs",
+      "sha256": "876fcffeaba0866a50e1f17ebaf43cb3091fa47313c04f1e386b5c91295d433e"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\live-timer-runtime.mjs",
+      "sha256": "ff28ed6a50de98468177756b237c4a0bdd3f0c7a68b6a310dbdbcc77ec18278f"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\managed-wire-frame-v8.mjs",
+      "sha256": "2987933aa6b6a6d5fa10bea4cc008ac6dc0c182081e1aa77f17f1783a0d8a882"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\managed-wire-session-v10.mjs",
+      "sha256": "fa396240970af91f206ef7c7e3baf18930a2dca8411ead71610cce4d8806898e"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\managed-wire-session-v8.mjs",
+      "sha256": "3bbdf682ab80c0afc26a6c99cd79aedc2cbb57e38dc471a9fc2ba1696d0bed53"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\managed-wire-session-v9.mjs",
+      "sha256": "da7dda0a476084bf34b4afee49a4e359995c3be3a9a70b97161ad4aa7d1e6505"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\manual-runtime.mjs",
+      "sha256": "ae2f9381b9f8fe2006136e33d436ea95ac6dc5bfe666347098bde78abdeda86e"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\native-job-wire-v6.mjs",
+      "sha256": "6333ebd59fa6644b263e9f20831aee58723245d627bf452b6e10c0c1ec81bbf9"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\native-job-wire-v6.test.mjs",
+      "sha256": "4e02032b515314c8753b3c2ce3ed4477c91e32e0c3fce5b15bfb9294efc64b6a"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\native\\WindowsJobKernelV7.cs",
+      "sha256": "b1cc0bca1385c24cc14a5e0de077e49ca9197d477951193a455cc1304e5ec438"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\native\\WindowsJobKernelV8.cs",
+      "sha256": "f3c6bc1f93d4347f8304ff5d8862906c940eb9795dec36f2d2ca46611c97acf6"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\native\\WindowsWireShimV8.cs",
+      "sha256": "ae477201e8ca80edeffe1d348ee2dc5173f00af447ee0559318c5fc85cf9b391"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\native\\WindowsWireShimV8Build2.cs",
+      "sha256": "c2b946551bd8f6b1e9e1141a6951862c736180d61a9daed2a97074e8414e39b7"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\prediction-adapter.mjs",
+      "sha256": "a86abe08afc3e743cfec14175459db58d6973fdf9a9e63cd5c421f11864a17b1"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\prediction-adapter.test.mjs",
+      "sha256": "50d968368d068fe7e21957b56ecfe55474ac0dcbbc0500a793f109972487c06d"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\private-bootstrap-v9.test.mjs",
+      "sha256": "acf6a28d2742ef87e7b81dec333b641bed33d835627238c8a71bbbb3ed15a3ea"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\private-spawner-v10.mjs",
+      "sha256": "259798bcfc8feed8f8cedda407f6b6177f807c926f8731d667197791b65123e0"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\private-spawner-v9.mjs",
+      "sha256": "5c9d39edf089e7bf4b1a8ae368da5385f541dc9e31dc5c9bdfdf40d13ba22780"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\qualification-preparation-v5.mjs",
+      "sha256": "ceaaf8401c5ba12f24038ffcc45c2659f4862ba9e01cd9d6881f9d7f4fa18ee0"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\qualification-preparation-v5.test.mjs",
+      "sha256": "a35dacc402fc7a35e76d94fbf235ea79bf946dff65086b4d86ce171882f927d5"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\reference-dns-live-v2.mjs",
+      "sha256": "7aae47aa1462a3d7ca7644afe62e02b2dfd6bb2828f2ec33b22273ae0f451cc6"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\reference-dns-v3.mjs",
+      "sha256": "b56b51ea41f3d327633bb36572d6f034b590ec9f1573252143c3ab8162b2acbf"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\reference-dns-v3.test.mjs",
+      "sha256": "30b4ade2bf5f26d3dfea229818a0e6a9e225772a5dd4d46779feb3e1f54af3d9"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\reference-dns.mjs",
+      "sha256": "58aa03c422b714e8027cd8d65f3b7331a8fb214f92eccd9a390e01f73fd65721"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\reference-io.mjs",
+      "sha256": "a14f6bd2c45f324330f5c595eaa05b3d797fec63a9b374c7934555f3723ffc41"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\reference-policies.mjs",
+      "sha256": "59a99241c353c4cbd15f86ab7a7a0bd3a8bd48841cdc44fc45dd3b9a122cdd53"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\reference-policies.test.mjs",
+      "sha256": "867c0a94285ff2bce8f413e260bf38f5d801ab9f19353d37a285505d9dbcc71b"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\reference-resources-live-v2.mjs",
+      "sha256": "4bd1da5f13452634bb467dacd680b74739d2147f2eabb43241ebdaf53ebd1af5"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\reference-resources.mjs",
+      "sha256": "02c1af839237f838c3a31993af0cc964231fa50bf36645012cd8c3ab818956a2"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\reference-resources.test.mjs",
+      "sha256": "dd6ed447d2239b322adaf00a91b3b3f923e65d4a75580699e13d6faecc24937d"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\reference-scaling-dns.test.mjs",
+      "sha256": "80a6ecaec7d888eed9a40caaed18652ca30edb540cdae23cfbfb8f8371651d15"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\reference-scaling.mjs",
+      "sha256": "f367509cd8e9040fa2782748403c8d315c9aa0f79b9d56a66b3d0b74a6667ba0"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\reference-wire-shim-v8.mjs",
+      "sha256": "ef86b90b4e3242af8e4c781262caa3a6fdda0d1cb8332c8a26f2887c6b946f81"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\reference-workload-live-v2.mjs",
+      "sha256": "bd621db36e6c688f0c993ce8ddc71b251d5dd4800e4472bcdb97e3bde89416db"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\reference-workload-live-v2.test.mjs",
+      "sha256": "a0e3a622d126f313c3cc5570ca4798158835ff07f1ea0da82f91cc855d982e83"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\reference-workload-v3.mjs",
+      "sha256": "be13ad4fc2b3e1096d1fc8600ebd4317307783df18a12133acd5892ec887aa14"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\reference-workload.mjs",
+      "sha256": "171e1ab8a3d8ac4c35b2ff17154a1148647ad84f080a3d343959a5dab3651b5c"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\reference-workload.test.mjs",
+      "sha256": "0ce6d35f822b3bac36a074ac6b7b1ca4705ed489106d26d088282d6c6bd0302e"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\runtime-qualification-cases-v4.mjs",
+      "sha256": "ac39aff7bb0c744dc7422c2e8cbef603d5a6aa38026e897ea71260ee6a419d48"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\runtime-qualification-child-v4.mjs",
+      "sha256": "b7d1bb72846ec35accda558b644ef3358fe009a20a477421d3e288e2620bc210"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\runtime-qualification-gate-v4.mjs",
+      "sha256": "c3b9c582496498d1faf686cbf39acddc9e6fa8990912977b2a6e7d9c4d449e75"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\runtime-qualification-main-v4.mjs",
+      "sha256": "97252d641342174971088c5f3c7a9346722da188cc552136d4ba1aa65504fdb2"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\runtime-qualification-v4.test.mjs",
+      "sha256": "512671eebcf40070d0d184d96744bfa2503414844d69a1b9caa1c2b76b42a2b6"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\runtime-qualification-workload-v4.mjs",
+      "sha256": "5a4c18a4df8fae64f4fc0f54e43cf70186f09fbc5e52023ab949da117099cb19"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\shared-arrival-binding.mjs",
+      "sha256": "47690565f85ec53cb9fa565cbab8fdb31c33af5e2e6331ebfaeab46f3ae6adee"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\supervised-integration.test.mjs",
+      "sha256": "2a0717cab4f8a79b54b77c95f2e567b2db53c3c3d7f28fd7393415d15ab8cec0"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\supervised-live-cell-v3.mjs",
+      "sha256": "642c7f37e2cbde503ff120a803d5a1fa92c4a43e1da9118a35946bf5efe0e015"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\supervised-live-cell-v3.test.mjs",
+      "sha256": "c4537ecef43c0e3fd35a16bc1076ab062337f08ebdf123c3835e3f62b523eea6"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\supervised-live-cell-v4.mjs",
+      "sha256": "5ee86b3520e341c711b95916b196182dafff3f9a3011d8118d72cbb40194c78b"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\supervised-live-cell.mjs",
+      "sha256": "7246ce26808ad4ecb4ee05a3a0376e6e7252e9696f5ab08e5387e4e248db9099"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\supervised-live-cell.test.mjs",
+      "sha256": "4951d125fbb046d597f9adea3ab6cef38337c2ac7add2a1050e7811016886a1f"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\system-host-probe.mjs",
+      "sha256": "7fa85e479125943d6b3925b39b9d1894bd55f441c09115ee0a51c7c2183c90e4"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\system-host-probe.test.mjs",
+      "sha256": "f465e4659d9b22960706f3a5da3ebeafa52302168a1872557e25f088d533cf84"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\v3-family-qualification.test.mjs",
+      "sha256": "10dc45cb97f67f60974dfb5aa2d53101f8ed60b5a55b4c20c1ae01347751b0cf"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\v3-semantics-regressions.test.mjs",
+      "sha256": "7a52e3936bb7d09c24b159853adffab73c7a6cf2fd24b31215fe2fe1838895f7"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\watchdog-system-ports-v4.mjs",
+      "sha256": "ae74756224084ae63e1dbf7b40a0004f00c1902888641b675d2d92bff781cc30"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\watchdog-workload-endpoint-v4.mjs",
+      "sha256": "53d6e8f198a1700cde0abacb4671737d71c855126fc8656699160bc353c406c1"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\watched-native-session-v6.mjs",
+      "sha256": "83dc9b0f29a9a664e8e9ed9cd8162eefd5d4fbfe5c5c2bb3bfd9e13ab8c168f4"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\windows-clock-binding-v8.mjs",
+      "sha256": "0dd2d79cc138fd4a15bda934e778c7b3613ab771a50bdf89cf2e717b5b3997a0"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\windows-control-host-v7.mjs",
+      "sha256": "941c4926d7648aefcf56a993b4dda55de4a9db35257bf81bec21964ef39df06a"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\windows-control-host-v7.test.mjs",
+      "sha256": "54ce7cb92a2d6d2f5027f9a9256032c4e5a659f255464fb9f9efcced4f8a5a68"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\windows-control-transport-v7.mjs",
+      "sha256": "cc8538c4405033673023ae085a157a201eeffdb1dc8a79f1b1811be56d02127a"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\windows-private-profile-v8.mjs",
+      "sha256": "f3f5278ea4238b4f393309bb2a997c62ddec808c254d6fadc626dadcd090862e"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\windows-wire-takeover-v8.test.mjs",
+      "sha256": "105476f7f2dd5312332a248fa11d2cadee82e581dcb09494bd62d5f6344ce2eb"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\windows-wire-v8.test.mjs",
+      "sha256": "2fe93bc34bb8b9bd53095ab9f93bfbbb88e8e4e5ca1118d488b872aadb8474ac"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\wire-fixture-v8.mjs",
+      "sha256": "0b63a73e8f32f1efeccf24f1af5094cbc4915cb66df217e664eb47a48f988af8"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\stage9-qualification\\workload-endpoint-v5.mjs",
+      "sha256": "30b6b00b7c0b96503457628c2724afbfca3c7b1b35bb2623c3fedfa4187abde8"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-stage9-m4-bootstrap-corrections-20261211\\prepare-package.cjs",
+      "sha256": "76c1a16d9c00e8f8721d3f66afd54b3c23ca5b1be0a0f51986cb10ec9fcb020c"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-stage9-m4-bootstrap-corrections-20261211\\Run-BootstrapQualification.ps1",
+      "sha256": "ec71de727a9ec38840abd37bcaf7f0168b5a7a64fa76fbf27831301492dd77b5"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-stage9-m4-private-bootstrap-20261211\\prepare-package.cjs",
+      "sha256": "40b14125aae4f48eb2aea79f5a89a555824bbcd409a4a7704ad8bec2f5e09802"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-stage9-m4-private-bootstrap-20261211\\Run-BootstrapQualification.ps1",
+      "sha256": "52490eb523737ffcf32b279c05f73afb5488f11faf4df1195518a882073dd91e"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-stage9-m4-private-bootstrap-20261211\\runtime-qualification.proposed.json",
+      "sha256": "25ea9ba73ac3e8855b5c95782a581c7d47e7dccb317406cbdba3e91787269891"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-stage9-m4-wire-takeover-20261211\\build-2\\binary-manifest.json",
+      "sha256": "3b1ab46a27f628062805141c9353dda251c46fcbb31b4ea4d0ca831ca6d488f9"
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-stage9-m4-wire-takeover-20261211\\build-2\\WindowsWireShimV8.exe",
+      "sha256": "e4eeed9716aaeecbbe8ec5f0e3ddc26d20d512a39095361fdd583feb6a62129f"
+    },
+    {
+      "path": "C:\\Program Files\\nodejs\\node.exe",
+      "sha256": "58e74bf02fc5bbacc41dcb8bef089961cd5bddd37830b87784e4fc624d145d1f"
+    },
+    {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\clr.dll",
+      "sha256": "29ba8eaa5b3d981b4d2016821744e77a7cd9943595644de5b84b8c1e063d4212"
+    },
+    {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe.config",
+      "sha256": "2d4610ade011e530d817dd3ba4fc787e5dc0c2297cc520c30a643b8fb13f9093"
+    },
+    {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\mscorlib.dll",
+      "sha256": "83462fc783328ba88eec03e45c9298f66d3eae419f6c6c520304af3f168351dd"
+    },
+    {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\System.Configuration.dll",
+      "sha256": "e346f5d994fecaf847d7e675a96f6de82288ce471b008f4c7b579935a39ccb7a"
+    },
+    {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\System.Core.dll",
+      "sha256": "d1bafee1a4dd7e7bd9adf6859e7b1b654d1b4e0d031a38795e33ba040508c09d"
+    },
+    {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\System.dll",
+      "sha256": "5e61f29bfbd4737eb43ad0c2d89b578b378aa8104a23dcd6698f2cb3ee8d7d7a"
+    },
+    {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\System.Runtime.Serialization.dll",
+      "sha256": "7f30c677ba8781ee42dd50f6f56ed787679ff48be91e66f5b8d186f9f4931782"
+    },
+    {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\System.Web.dll",
+      "sha256": "defd29806e323fc5176c4caa0c0e27256a97e019a9e615ee695d078dc387caf2"
+    },
+    {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\System.Web.Extensions.dll",
+      "sha256": "5f53b1dcb10dddf11d0b0ce826334bbdbab971f12b789ed4ab3947103aa648d2"
+    }
+  ],
+  "qualificationScope": "PRIVATE_ABI_BOOTSTRAP_EMPTY_JOB_ONLY_NOT_14_CELL_RUNTIME_LOAD_CAMPAIGN",
+  "gate": "ALL_FIVE_CASES_AND_HOST_SAMPLES_PASS_NO_RETRIES",
+  "powerObservation": "PRE_POST_AND_1000MS_SAMPLED_NOT_CONTINUOUS",
+  "limitations": [
+    "Shim identity is pinned self-attestation on its private pipe matched to the held ChildProcess PID; no independent parent GetProcessTimes proof.",
+    "Node/libuv process handle termination is used, never a numeric PID kill.",
+    "Parent timers are not OS realtime scheduling or survival proof under parent death/host stalls.",
+    "Empty Job policy and lifecycle only; no workload process, process-limit saturation, memory pressure or descendant emergency exercise.",
+    "Clock mapping uses proposed V8 diagnostic drift limits, not numerical accuracy acceptance.",
+    "Seven-byte parent writes may be coalesced by the OS; input framing semantics only.",
+    "The prior 14-cell runtime/load/HTTP/overhead qualification remains pending."
+  ],
+  "receiptActivated": false,
+  "nativeExecuted": false
+}

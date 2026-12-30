@@ -1,0 +1,29 @@
+✔ exact 2048 MiB and 500 ms boundary preserved (9.0935ms)
+✔ 2047 MiB records trigger and requests stop (1.6769ms)
+✔ NaN observation fails closed (2.2906ms)
+✔ timer observer I/O failure becomes unhealthy (0.6772ms)
+✔ partial writes fail closed (2.3823ms)
+✔ 1200 row ceiling is enforced (15.6051ms)
+✔ backward clock fails closed (1.1184ms)
+✔ owned output and reparse guards precede writes (1.045ms)
+✔ ownership failure refuses attribution (0.7217ms)
+✔ parent and helper identity are required (1.271ms)
+✔ missing snapshot and completion evidence rejects (3.544ms)
+✔ forged host balance and invalid usage reject (34.2575ms)
+✔ completion must be the final record (1.0227ms)
+✔ packet read parse checkpoints precede verification (3.2727ms)
+✔ malformed packet does not emit parse success (1.7982ms)
+✔ successful preparation has complete PID-bound evidence (2.1514ms)
+✔ authorization failure never verifies or copies (1.8728ms)
+✔ original expired deadline refuses preparation (0.7028ms)
+✔ slow verification cannot extend original deadline (1.5257ms)
+✔ asynchronous low-memory signal prevents snapshot (0.6074ms)
+✔ slow snapshot cannot report success after deadline (0.5541ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 288.1171

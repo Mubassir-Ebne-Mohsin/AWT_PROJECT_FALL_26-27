@@ -1,0 +1,243 @@
+{
+  "format": "RL_SV_CONFIRMATORY_VERIFICATION_R1",
+  "packetId": "rl-sv-confirmatory-r1-p9",
+  "packetSha256": "a24b8b8bea7b94f64a9b30be8004004f2629acb212031241ab12cf432abb8ac9",
+  "supersedesPacketId": "rl-sv-confirmatory-r1-p8",
+  "supersedesPacketSha256": "3924a4335b9c0bdd01da7e8518ac57625e8a88438f6ef2f569f255a7c31a3a65",
+  "packetStatus": "BLOCKED_PENDING_OPTION_C_STORAGE_POLICY_SIGNOFF_AND_LIVE_WIRING",
+  "authoritativeCommitPoint": "OBSERVER_ACK_ATOMIC_RENAME",
+  "collectionPinContractRequired": "RL_SV_CONFIRMATORY_COLLECTION_PIN_V1",
+  "verifiedAt": "2026-12-26T19:38:54.140Z",
+  "packetPins": {
+    "total": 32,
+    "distinct": 32,
+    "verified": 32,
+    "failures": []
+  },
+  "approvalReceipt": {
+    "sha256": "749d90fbef6be26a0a1d64b94c9881541f1a4a139080a97db34bfcca59a27aa3",
+    "inactiveVerified": true
+  },
+  "continuationTemplates": {
+    "count": 6,
+    "allInactiveVerified": true,
+    "templates": [
+      {
+        "filename": "continuation.fit-1-to-fit-2.json",
+        "sha256": "0f3c5d0e0e1f513f534aa5b92b65a8ea646d587b1aa85eb07304ba92eefc82be",
+        "ok": true
+      },
+      {
+        "filename": "continuation.fit-2-to-heldout-1.json",
+        "sha256": "d6366b2efe7e0fb9e7bddb3348b98bab2837448790e2963b412e42444c3671bf",
+        "ok": true
+      },
+      {
+        "filename": "continuation.heldout-1-to-heldout-2.json",
+        "sha256": "cd004c89895a2c2dadb96cdb36b5cdeac6fe0f818dd12ff2c9ad5e0e9b6bb2e7",
+        "ok": true
+      },
+      {
+        "filename": "continuation.heldout-2-to-heldout-3.json",
+        "sha256": "3ffa157c9902c2b8c44fc3b2d1f3a812ef9471b22374861ca17a39305cdd992d",
+        "ok": true
+      },
+      {
+        "filename": "continuation.heldout-3-to-offline.json",
+        "sha256": "9518f46e817fe84db9e80054c353ca7dcd9a679cd656caba835e7f23dbf9f627",
+        "ok": true
+      },
+      {
+        "filename": "continuation.offline-1-to-offline-2.json",
+        "sha256": "f4443271377dc4163045e493bb2c83b4fa78788b83cc8f9653f453a4e346117b",
+        "ok": true
+      }
+    ]
+  },
+  "runsDirExists": false,
+  "reviewTap": {
+    "sha256": "d2c61ba566a4c88b00a22ef3075d9e7ce32cee305530308ce7b7f032659f652c",
+    "encoding": "UTF-8 LF (BOM-free)",
+    "passed": 40,
+    "total": 40,
+    "failed": 0,
+    "skipped": 0
+  },
+  "mutations": {
+    "sha256": "19e523c673c83b57b803ba5e4447d66db5c0cc92a3b7c90dbe5a0ac67c99ad61",
+    "executionMode": "SEQUENTIAL_TARGETED_WITH_FULL_FALLBACK",
+    "concurrency": 1,
+    "total": 72,
+    "detectedBehavioral": 72,
+    "survivorsCount": 0,
+    "equivalentCount": 0,
+    "syntaxErrorCount": 0,
+    "timeoutCount": 0,
+    "infrastructureErrorCount": 0,
+    "minTestsExecuted": 1,
+    "maxTestsExecuted": 2,
+    "totalTestsExecuted": 73,
+    "multiTestMutants": [
+      {
+        "id": "RM_25_ADMIT_STORAGE_AFTER_ATTEMPT_CONSUMPTION",
+        "testsExecutedCount": 2
+      }
+    ],
+    "allDetectedBehavioral": true
+  },
+  "reproP8BlockersSha256": "2aa2f396207018498d49f071707fae20d041bb5dc358d6229f0838f3747eb62d",
+  "reproP6BlockersUntouchedSha256": "d2db6e08d04da185f245e09f7560e767eaeac2eb750eea505cfde637fefffd52",
+  "storageComparisonVsP8": {
+    "25/25": {
+      "peakBytes": 47983679,
+      "peakMiB": 45.76,
+      "headroomBytes": 19125185,
+      "shortfallBytes": 0,
+      "admitted": true,
+      "deltaBytesVsP8": 0
+    },
+    "22/22": {
+      "peakBytes": 52968419,
+      "peakMiB": 50.51,
+      "headroomBytes": 14140445,
+      "shortfallBytes": 0,
+      "admitted": true,
+      "deltaBytesVsP8": 0
+    },
+    "20/20": {
+      "peakBytes": 57139295,
+      "peakMiB": 54.49,
+      "headroomBytes": 9969569,
+      "shortfallBytes": 0,
+      "admitted": true,
+      "deltaBytesVsP8": 0
+    },
+    "20/25": {
+      "peakBytes": 52475424,
+      "peakMiB": 50.04,
+      "headroomBytes": 14633440,
+      "shortfallBytes": 0,
+      "admitted": true,
+      "deltaBytesVsP8": 0
+    },
+    "25/20": {
+      "peakBytes": 52647550,
+      "peakMiB": 50.21,
+      "headroomBytes": 14461314,
+      "shortfallBytes": 0,
+      "admitted": true,
+      "deltaBytesVsP8": 0
+    },
+    "15/15": {
+      "peakBytes": 72551561,
+      "peakMiB": 69.19,
+      "headroomBytes": 0,
+      "shortfallBytes": 5442697,
+      "admitted": false,
+      "deltaBytesVsP8": 0
+    }
+  },
+  "dualCopyAt22MsFeasible": false,
+  "designVerifier": {
+    "designSha256": "a242cc97077bb4840dc33ecf03dbab3df6cfa9e94d6d3b1eb6a2da915b573bac",
+    "checksPassed": 27,
+    "verifierSha256": "75a6d815d027f9abe1e443e7ed74d5597285f2b102e10797a63ec03ff3aeb566",
+    "designMutationsCount": 14,
+    "designMutationsSha256": "e8d2c3ce5260c0cf078aa22bccfdff3e2df37c7e5e26eee74e158d9d854274f4"
+  },
+  "preservation": {
+    "protectedFiles": {
+      "total": 599,
+      "verified": 599,
+      "failures": []
+    },
+    "externalV6Dll": {
+      "sha256": "dc936f9380819f0596fdeda6b623e98dce80e39054e4d141599f21b0a5e3a77a",
+      "verified": true
+    },
+    "v9Packet": {
+      "sha256": "353f304e07410e852582e25cc829b40572d976933c665efc6f0419f1ca1c13c2",
+      "totalPins": 21,
+      "verifiedPins": 21,
+      "failures": []
+    },
+    "pass3HelpersCount": 5,
+    "followupRecordsCount": 912,
+    "empiricalAnalysisPath": "docs/audit/region-lab-calibration-followup-analysis-r1/empirical-analysis.json",
+    "empiricalAnalysisSha256": "267a4f2749d024c2d34befaf07608c289e10577a0fb0fd2bc7c4a6bd0d09bf1d",
+    "empiricalAnalysisVerified": true,
+    "attemptSlot3Exists": false,
+    "archives": [
+      {
+        "name": "archive-r1-initial",
+        "manifestSha256": "7f1058087efef1b49324684ba5f18f9ed3e4982d1230f8d01733c96156904bb7",
+        "fileCount": 4,
+        "badCount": 0,
+        "ok": true
+      },
+      {
+        "name": "archive-r1-v2",
+        "manifestSha256": "7c1d9df629175ed7df3cf5185bf05fae2b78384059c785dee121f110cb9e0858",
+        "fileCount": 7,
+        "badCount": 0,
+        "ok": true
+      },
+      {
+        "name": "archive-p1",
+        "manifestSha256": "c3cd0e83da01c32e3f92713b30eba0a51f3d6ff7a3334fa513d35f0ca16974b3",
+        "fileCount": 6,
+        "badCount": 0,
+        "ok": true
+      },
+      {
+        "name": "archive-p2",
+        "manifestSha256": "2cd3744914e033bf86e8964cd90f20e6c819257c3105abc4800eae963cbc6321",
+        "fileCount": 23,
+        "badCount": 0,
+        "ok": true
+      },
+      {
+        "name": "archive-p3",
+        "manifestSha256": "e67f5680b9283cd7b481a421994ef113a783353bd6999f376da79560934a06b0",
+        "fileCount": 23,
+        "badCount": 0,
+        "ok": true
+      },
+      {
+        "name": "archive-p4",
+        "manifestSha256": "a7ae5544ce0c6d5c6c82d364ebbd266e7f1c0ef0cb8008650ccdcde6d721e2db",
+        "fileCount": 23,
+        "badCount": 0,
+        "ok": true
+      },
+      {
+        "name": "archive-p5",
+        "manifestSha256": "c888bbdd3195ed7e47397f9a1d0809cf04ee1604f661e58e47aa51f2977d8e16",
+        "fileCount": 23,
+        "badCount": 0,
+        "ok": true
+      },
+      {
+        "name": "archive-p6",
+        "manifestSha256": "ff8d9ee4b0193d98b8ea9b86f22830e924e8b3f4f762aea22746a81d0c3eca53",
+        "fileCount": 36,
+        "badCount": 0,
+        "ok": true
+      },
+      {
+        "name": "archive-p7",
+        "manifestSha256": "377114bd17023b643e3e38a9cb997e5df9136ebcf32ef1a8c37faaada7b3dbd7",
+        "fileCount": 39,
+        "badCount": 0,
+        "ok": true
+      },
+      {
+        "name": "archive-p8",
+        "manifestSha256": "61f6acf61fa958069cb24a426fd701b2d3cb7bf43de15b3ae0fd9ff193e73dc3",
+        "fileCount": 40,
+        "badCount": 0,
+        "ok": true
+      }
+    ]
+  }
+}

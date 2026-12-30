@@ -1,0 +1,59 @@
+{
+  "scope": "INV05_V14_RUN1_RESULT_VERIFICATION",
+  "auditedUtc": "2026-12-30T12:26:00.000Z",
+  "status": "FAILED_OR_INCOMPLETE_CLEANUP_VERIFIED",
+  "stage9Decision": "CHANGES_REQUIRED",
+  "reviewRoot": "C:\\Users\\mubas\\sf9-rc-b82381f-20261230",
+  "invocationId": "INV-05",
+  "runId": "s9-m7-rehearsal-20261230-b82381f-v14-run1",
+  "attemptConsumed": true,
+  "automaticRetry": false,
+  "checksPassedCount": 0,
+  "checksTotal": 19,
+  "failedPhase": "start-and-tls",
+  "workloadReason": "REHEARSAL_PHASE_FAILED:start-and-tls",
+  "probeLogFile": "docker-0007.log",
+  "probeCode": "ERR_ASSERTION",
+  "rootCause": {
+    "summary": "MIGRATION_BASELINE_CHANGED in deploy/stage9/rehearsal-probe.cjs",
+    "expectedLastMigration": "RegionLabStorage1795600000000",
+    "actualTrailingMigrationsInCandidate": [
+      "AiInvestigations1797500000000",
+      "InvestigationModelRequests1797500001000",
+      "InvestigationGlobalUsage1797500002000"
+    ],
+    "secondaryFinding": "rehearsal-probe.cjs migrate-prior, refuse-populated-rollback, and empty-rollback-reapply assume RegionLabStorage1795600000000 is the sole trailing migration; the 3 newer Investigation migrations also use unconditional DROP TABLE in down() without retained-data refusal checks.",
+    "inv04V7ImagesStillValidIfOnlyProbeUpdated": true
+  },
+  "hashes": {
+    "packetSha256": "c68e5338d17e2391d788f9e91fea401788463de51e6ba1d95fb1c3174e503fea",
+    "activeReceiptSha256": "396e1bd1b10321d6329aa34358dbd72cdd66dceb9b1c1aad4f5c17ca77b0bdce",
+    "consumedMarkerSha256": "3740f426b4e7db325dac36eb1032a97f9e750793498b7089b5d8b5bf3b5ace43",
+    "workloadResultSha256": "2a754e7c34a7d722f76efa4dee563c7216db243dd8a2ebe73ce1cb4cc4026d6e",
+    "externalCleanupSha256": "3b89261666ce1390f1a59b3bf695b04e0cc7022d9bc8560e8bb32311d8721f32",
+    "hostProofSha256": "b09894a81430f1119526474423c76334e265b740f9a99b103c3ece016e57a815"
+  },
+  "cleanup": {
+    "resourcesClean": true,
+    "ownedContainers": 0,
+    "ownedVolumes": 0,
+    "ownedNetworks": 0,
+    "portsFree": true,
+    "externalCleanupErrors": [],
+    "hostDescendantsVerifiedEmpty": true,
+    "hostCleanupErrors": [],
+    "parentExitCode": 2,
+    "cleanupExitCode": 0
+  },
+  "hostTelemetry": {
+    "resourceSampleCount": 6,
+    "preflightAvailableMiB": 2464,
+    "minObservedAvailableMiB": 2014,
+    "lastAvailableMiB": 2050,
+    "allAcOnline": true
+  },
+  "stage8Complete": true,
+  "stage9Complete": false,
+  "historicalStage9Preserved": true,
+  "productionCalibrated": false
+}

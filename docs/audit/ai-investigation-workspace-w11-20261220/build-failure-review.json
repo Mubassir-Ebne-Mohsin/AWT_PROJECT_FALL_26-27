@@ -1,0 +1,127 @@
+{
+  "status": "CONSUMED_WORKER_SIGINT_TEARDOWN_GUARD",
+  "packetSha256": "50affa0fd63117a52453a3bbcd80f6080bb8c4f0c06c94ab0eb3aad1371b074d",
+  "runId": "investigation-workspace-w11-20261220-screen1",
+  "compilerProfile": "WEBPACK_SERIAL_TAILWIND_V2_BUILD_FLOOR_1024",
+  "buildMinimumAvailableMiB": 1024,
+  "attemptConsumed": true,
+  "sealedHashesVerified": 29,
+  "r5SavedChecksVerified": 12,
+  "preparation": {
+    "pid": 6572,
+    "parentPid": 19312,
+    "samples": 46,
+    "bytes": 31440,
+    "failed": null,
+    "requiredAvailableMiB": 2048,
+    "intervalMs": 500,
+    "minimumAvailableMiB": 2711.12890625,
+    "sampledPeakRssMiB": 106.2890625,
+    "progress": {
+      "activeHashes": 0,
+      "pendingHashes": 0,
+      "peakActiveHashes": 8,
+      "readCalls": 144292,
+      "bytesRead": 1160849088,
+      "opened": 65352,
+      "closed": 65352,
+      "closeFailures": 0,
+      "filesBinding": 52,
+      "filesInventory": 1,
+      "filesTarget": 64545,
+      "filesSnapshot": 754,
+      "inventoryLines": 64545,
+      "allocatedBuffers": 8,
+      "scratchBytes": 524288,
+      "phase": "closed",
+      "lastKind": "snapshot",
+      "failed": false
+    }
+  },
+  "primaryError": "WORKER_ABNORMAL_OR_UNOBSERVED_EXIT",
+  "exactMechanism": {
+    "journalFile": "build-memory/workers-6824.jsonl",
+    "exitEvent": {
+      "sequence": 3,
+      "type": "exit",
+      "parentPid": 6824,
+      "observedParentMs": 1797765673217,
+      "pid": 17228,
+      "code": null,
+      "signal": "SIGINT"
+    },
+    "installedNextSources": [
+      "web/node_modules/next/dist/build/webpack-build/index.js:127 (await worker.end())",
+      "web/node_modules/next/dist/lib/worker.js:31 (curWorker._child.kill('SIGINT'))",
+      "web/node_modules/next/dist/lib/worker.js:126 (treats signal === 'SIGINT' as non-error shutdown)"
+    ],
+    "guardLine": "nest-boilerplate/nest-boilerplate/test/investigation-workspace-w11/workers-w11.cjs:6 (if(!c.hello||code!==0||signal!==null)return fail('WORKER_ABNORMAL_OR_UNOBSERVED_EXIT'))",
+    "secondaryThrowSite": "Next fork() after the first Webpack compiler pass called ledger.admit(), which re-threw the latched WORKER_ABNORMAL_OR_UNOBSERVED_EXIT."
+  },
+  "memory": [
+    {
+      "file": "memory-compiler-16228.jsonl",
+      "samples": 2,
+      "minimumAvailableMiB": 2722.890625,
+      "sampledPeakRssMiB": 67.515625,
+      "sampledPeakHeapUsedMiB": 16.33575439453125
+    },
+    {
+      "file": "memory-compiler-17228.jsonl",
+      "samples": 18,
+      "minimumAvailableMiB": 1927.5625,
+      "sampledPeakRssMiB": 970.53125,
+      "sampledPeakHeapUsedMiB": 451.9415283203125,
+      "sampledPeakHeapTotalMiB": 586.43359375
+    },
+    {
+      "file": "memory-compiler-6824.jsonl",
+      "samples": 24,
+      "minimumAvailableMiB": 1961.0390625,
+      "sampledPeakRssMiB": 116.734375,
+      "sampledPeakHeapUsedMiB": 39.025367736816406
+    },
+    {
+      "file": "memory-parent-19312.jsonl",
+      "samples": 50,
+      "minimumAvailableMiB": 1996.96484375,
+      "sampledPeakRssMiB": 37.93359375,
+      "sampledPeakHeapUsedMiB": 5.636466979980469
+    },
+    {
+      "file": "memory-prepare-6572.jsonl",
+      "samples": 46,
+      "minimumAvailableMiB": 2711.12890625,
+      "sampledPeakRssMiB": 106.2890625,
+      "sampledPeakHeapUsedMiB": 36.083534240722656
+    }
+  ],
+  "cleanup": {
+    "proof": {
+      "hostDescendantsVerifiedEmpty": true,
+      "records": [
+        {
+          "id": 19312,
+          "exitCode": 2,
+          "outcome": "completed",
+          "rootExited": true,
+          "activeProcesses": 0,
+          "verified": true,
+          "prefix": "build"
+        }
+      ]
+    },
+    "liveModelCalls": 0,
+    "failure": "PHASE_FAILED_NO_RETRY:build",
+    "featureComplete": false,
+    "phase": "build",
+    "temporaryDataRemoved": true
+  },
+  "limitations": [
+    "No completed production build, later compiler passes, TypeScript completion marker, or CSS output parity is established.",
+    "The first Webpack worker reached 970.53 MiB RSS (451.94 MiB heapUsed, 586.43 MiB heapTotal) and minimum system available RAM dropped only to 1927.56 MiB—nearly 900 MiB above the 1024 MiB Build floor.",
+    "Because workers-w11.cjs rejected Next.js's legitimate SIGINT teardown before writing worker-complete-17228.json, the full multi-pass build peak and tsc --noEmit completion remain unverified."
+  ],
+  "retryAuthorized": false,
+  "rehearsalActive": false
+}

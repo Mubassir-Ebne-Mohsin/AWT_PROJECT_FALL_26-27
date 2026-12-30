@@ -1,0 +1,155 @@
+{
+  "tests": [
+    "contained-watchdog-v5.test.mjs",
+    "qualification-preparation-v5.test.mjs",
+    "native-job-wire-v6.test.mjs",
+    "windows-control-host-v7.test.mjs",
+    "windows-wire-v8.test.mjs",
+    "windows-wire-takeover-v8.test.mjs",
+    "private-bootstrap-v9.test.mjs",
+    "bootstrap-corrections-v10.test.mjs",
+    "workload-v11.test.mjs",
+    "workload-package-v11.test.mjs",
+    "workload-v12.test.mjs",
+    "workload-package-v12.test.mjs",
+    "workload-bindings-v12.test.mjs",
+    "workload-v13.test.mjs",
+    "workload-package-v13.test.mjs",
+    "workload-bindings-v13.test.mjs",
+    "workload-orphan-v13.test.mjs",
+    "workload-v14.test.mjs",
+    "workload-package-v14.test.mjs",
+    "workload-bindings-v14.test.mjs",
+    "workload-orphan-v14.test.mjs",
+    "workload-cleanup-v14.test.mjs"
+  ],
+  "passed": 360,
+  "faults": {
+    "scope": "INJECTED_BINDING_BEHAVIOR_ONLY",
+    "baselinePassed": true,
+    "baselineChecks": 23,
+    "total": 14,
+    "detected": 14,
+    "results": [
+      {
+        "id": "R1-exchange-anchor",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R1-rpc-deadline",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R1-arm-cutoff",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R2-canonical-identity",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R1-send-boundary",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R1-receive-boundary",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R1-reply-boundary",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R3-snapshot-arrival",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R3-close-event",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R3-close-time",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R3-snapshot-order",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R4-soft-deadline-leak",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R4-skip-forced-transition",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R4-reset-hard-deadline",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      }
+    ],
+    "nativeExecuted": false
+  },
+  "syntaxFiles": [
+    "check-workload-v14.mjs",
+    "managed-wire-session-v14.mjs",
+    "prepare-workload-package-v14.mjs",
+    "private-spawner-v14.mjs",
+    "real-workload-collector-v14.mjs",
+    "real-workload-entry-v14.mjs",
+    "workload-authority-v14.mjs",
+    "workload-bindings-v14.test.mjs",
+    "workload-campaign-v14.mjs",
+    "workload-cleanup-v14.test.mjs",
+    "workload-cli-v14.mjs",
+    "workload-contract-v14.mjs",
+    "workload-evaluation-v14.mjs",
+    "workload-fixture-v14.mjs",
+    "workload-host-gate-v14.mjs",
+    "workload-host-power-v14.mjs",
+    "workload-orphan-v14.test.mjs",
+    "workload-package-v14.test.mjs",
+    "workload-session-v14.mjs",
+    "workload-v14.test.mjs"
+  ],
+  "packet": {
+    "packetSha256": "f628eeffb5f1e3ffc8a4a8aacfa9cbf37caf224a991a3e1040cf43b9372756b0",
+    "verified": true,
+    "pins": 225,
+    "runtimeClosure": 18,
+    "nativeExecuted": false,
+    "receiptActivated": false
+  },
+  "planSha256": "cbc84a0a5e3359f837674f293d4f9abf2c7a2a2a6c86d94c96dfa1fdb83fc5ce",
+  "preservedPins": 203,
+  "preservedArtifactHashes": 15,
+  "attemptsConsumed": 0
+}

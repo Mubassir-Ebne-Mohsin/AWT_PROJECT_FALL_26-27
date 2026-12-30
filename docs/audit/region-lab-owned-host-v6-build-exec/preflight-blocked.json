@@ -1,0 +1,37 @@
+{
+  "format": "RL_SV_V6_BUILD_PREFLIGHT_BLOCKED_1",
+  "status": "FAIL",
+  "phase": "prelaunch_host_eligibility",
+  "code": "PRELAUNCH_RAM_BELOW_2048:891.19",
+  "message": "PRELAUNCH_RAM_BELOW_2048:891.19",
+  "packetSha256": "c97a9f2ae9b9dca77e378d77ca9615f730a4796c82e9bb85dfe85f10ed5a0da5",
+  "approvalFile": "docs/audit/region-lab-owned-host-v6-build-exec/approval.v6-build.json",
+  "attemptConsumed": false,
+  "attemptFileAbsent": true,
+  "outputDirectory": "C:/Users/mubas/AppData/Local/Temp/stressforge-rl-v6-build-cf9023812dc34787a6d2a93ceee089ce",
+  "outputDirectoryAbsent": true,
+  "compilerInvocations": 0,
+  "nativeLoads": 0,
+  "physicalExecutions": 0,
+  "automaticRetry": false,
+  "limits": {
+    "minAvailableBeforeMiB": 2048,
+    "minAvailableDuringMiB": 1536,
+    "minCpus": 4,
+    "acRequired": true,
+    "compilerWallMs": 60000,
+    "cleanupMs": 30000,
+    "monitorIntervalMs": 500,
+    "monitorMaxGapMs": 1000,
+    "maxArtifactBytes": 67108864
+  },
+  "observedHost": {
+    "supervisorCheckAvailableMiB": 891.19,
+    "followUpCheckTotalMiB": 7916.1,
+    "followUpCheckFreeMiB": 957.5,
+    "logicalCpus": 12,
+    "acStatusChecked": false,
+    "note": "AC power probe was not reached because available RAM failed the 2048 MiB prelaunch floor first."
+  },
+  "recordedAt": "2026-12-25"
+}

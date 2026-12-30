@@ -1,0 +1,40 @@
+{
+  "nativeWorkloads": false,
+  "protocol": {
+    "nativeEvent": "job-exited",
+    "clientWaiterDelivered": false,
+    "unresolvedJobs": 1,
+    "nativeVerifyShapeRejected": {
+      "ok": false,
+      "exited": true,
+      "verified": false,
+      "rootExited": true,
+      "descendantsChecked": true,
+      "inBudget": false,
+      "remainingPids": [],
+      "containerId": "job-a",
+      "verifiedAt": 100,
+      "reason": null
+    }
+  },
+  "cadence": {
+    "sampleDurationMs": 1500,
+    "completedCount": 30,
+    "overlaps": 0,
+    "operationalFailures": 0,
+    "firstStart": 100,
+    "lastStart": 43600
+  },
+  "fixtureCounts": {
+    "expectedLaunchesEach": 1,
+    "reportedActualEach": 0,
+    "passedChecks": 10
+  },
+  "totalWatchdog": {
+    "elapsedMs": 180001,
+    "budgetMs": 180000,
+    "passed": true,
+    "classification": "STAGE_B_NATIVE_VALIDATION_PASSED_SUFFICIENT_MARGIN"
+  },
+  "notes": "Only pure JS, fake brokers/clocks/callbacks; no physical process, receipt activation, compiler or measurement."
+}

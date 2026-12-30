@@ -1,0 +1,25 @@
+{
+  "format": "pgcpu1-tdh-catalog-readiness-v4",
+  "requiredCatalogFormat": "pgcpu1-tdh-catalog-v2",
+  "requiredProvider": "22fb2cd6-0e7b-422b-a0c7-2fad1fd0e716",
+  "requiredProviderName": "Microsoft-Windows-Kernel-Process",
+  "requiredPointerBytes": 8,
+  "requiredClockType": "QPC",
+  "requiredEventKinds": [
+    "start",
+    "exit",
+    "module",
+    "unload"
+  ],
+  "qualifiedCatalogAvailable": false,
+  "pathAliasesQualified": false,
+  "syntheticMetadataSubstituted": false,
+  "windowsBuildSha256": null,
+  "deviceAliases": {
+    "status": "UNQUALIFIED_PENDING_LIVE_WINDOWS_CAPTURE",
+    "requiredMappings": [
+      "\\Device\\HarddiskVolume* <-> drive-letter canonical paths for Node, PostgreSQL 17, observer, acquisition host, and system DLLs"
+    ]
+  },
+  "note": "Only explicitly labelled synthetic test catalogs exist in this offline source lineage. Real Windows TDH event metadata bytes (TdhGetEventInformation) and live device-path aliases must be captured during separately authorized physical qualification; synthetic metadata is never substituted."
+}

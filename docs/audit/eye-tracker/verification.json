@@ -1,0 +1,78 @@
+{
+  "scope": "DESCRIBE_HEADER_CURSOR_COMPANION",
+  "component": "EyeTracker",
+  "source": "owner-supplied Bencho component; https://bencho.dev/licence",
+  "preservedSourceComments": 36,
+  "tests": {
+    "passed": 19,
+    "failed": 0
+  },
+  "typecheck": "PASS",
+  "faults": [
+    {
+      "fault": "motion",
+      "detected": true,
+      "exit": 1
+    },
+    {
+      "fault": "cleanup",
+      "detected": true,
+      "exit": 1
+    }
+  ],
+  "browser": {
+    "scope": "isolated actual React component with existing project CSS; authenticated page not exercised",
+    "desktop": {
+      "width": 1440,
+      "overflow": false,
+      "pointerMovementVerified": true
+    },
+    "mobile": {
+      "width": 390,
+      "overflow": false,
+      "trackerWidth": 80,
+      "keyboardFocusVerified": true
+    },
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "consoleErrors": 0
+  },
+  "changesUncommitted": true,
+  "cameraAccess": false,
+  "modelCalls": 0,
+  "initialIssues": [
+    "mixed-line-ending header anchor corrected",
+    "test-file path initially duplicated",
+    "jsdom hidden document initially prevented tracking test; made fixture visually active",
+    "installed webpack export inspection required for preview",
+    "new fault harness missing fs import corrected"
+  ],
+  "files": [
+    {
+      "path": "web/src/components/creation/eye-tracker.tsx",
+      "sha256": "590950a07017d50fa70886737c1543832fd20322df305b0cb5915272742098c9"
+    },
+    {
+      "path": "web/src/components/creation/describe.tsx",
+      "sha256": "db5eaf5974fd9b6f0c9a4411d47718add95243640fede2e8f9de8b95822c0a82"
+    },
+    {
+      "path": "web/src/components/creation/shared.tsx",
+      "sha256": "d86bd8f4676f49896a8d5b0ed6b5528efa9da93f0f70076f9334c4cc25d75502"
+    },
+    {
+      "path": "web/src/styles/eye-tracker.css",
+      "sha256": "bf7c54b5d48d5f316ab802ed6bca95710fad20d266a3e5c4e2f20d1c54c2b985"
+    },
+    {
+      "path": "web/src/app/globals.css",
+      "sha256": "4dac799ed275854e97939da921480106554792ee2e8062dbfa5f92165dbec2f4"
+    },
+    {
+      "path": "web/tests/eye-tracker.test.cjs",
+      "sha256": "45291f21fc464c03325196a320c4fcf9fdec8c75817f6b3c71de95476add1d27"
+    }
+  ]
+}

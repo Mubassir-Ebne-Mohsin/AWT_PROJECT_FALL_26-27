@@ -1,0 +1,335 @@
+{
+  "format": "S9_M4_BOOTSTRAP_V9_CASE",
+  "name": "fragmented-empty-job",
+  "profileSha256": "68ed90c43f31bd134024929548bb852c266184b667424b8122ce4d7f677efc2a",
+  "runId": "s9-m4-bootstrap-v9-20261211-screen1-1",
+  "startParentMs": 0,
+  "endParentMs": 28,
+  "passed": true,
+  "error": null,
+  "result": {
+    "kind": "EMPTY_JOB_LIFECYCLE",
+    "commands": [
+      {
+        "method": "createJob",
+        "reply": {
+          "v": 6,
+          "kind": "reply",
+          "runId": "s9-m4-bootstrap-v9-20261211-screen1-1",
+          "nonce": "ececf9e85eb96be56a7af911ec2f6f68",
+          "jobKey": "s9-m4-bootstrap-v9-20261211-screen1-1:ececf9e85eb96be56a7af911ec2f6f68",
+          "profileSha256": "68ed90c43f31bd134024929548bb852c266184b667424b8122ce4d7f677efc2a",
+          "requestId": 1,
+          "method": "createJob",
+          "observedMs": 17,
+          "clockDomain": "PARENT_MONOTONIC_MS_MAPPED",
+          "ok": true,
+          "body": {
+            "jobId": "a92fa83ae1e74dc39f6999b7ace4615688868db2d97192b07ed589c8e94322b6"
+          }
+        }
+      },
+      {
+        "method": "configure",
+        "reply": {
+          "v": 6,
+          "kind": "reply",
+          "runId": "s9-m4-bootstrap-v9-20261211-screen1-1",
+          "nonce": "ececf9e85eb96be56a7af911ec2f6f68",
+          "jobKey": "s9-m4-bootstrap-v9-20261211-screen1-1:ececf9e85eb96be56a7af911ec2f6f68",
+          "profileSha256": "68ed90c43f31bd134024929548bb852c266184b667424b8122ce4d7f677efc2a",
+          "requestId": 2,
+          "method": "configure",
+          "observedMs": 19,
+          "clockDomain": "PARENT_MONOTONIC_MS_MAPPED",
+          "ok": true,
+          "body": {
+            "policy": {
+              "memoryBytes": 268435456,
+              "activeProcessLimit": 32,
+              "killOnClose": true,
+              "breakawayAllowed": false,
+              "jobHandleInheritable": false
+            }
+          }
+        }
+      },
+      {
+        "method": "fence",
+        "reply": {
+          "v": 6,
+          "kind": "reply",
+          "runId": "s9-m4-bootstrap-v9-20261211-screen1-1",
+          "nonce": "ececf9e85eb96be56a7af911ec2f6f68",
+          "jobKey": "s9-m4-bootstrap-v9-20261211-screen1-1:ececf9e85eb96be56a7af911ec2f6f68",
+          "profileSha256": "68ed90c43f31bd134024929548bb852c266184b667424b8122ce4d7f677efc2a",
+          "requestId": 3,
+          "method": "fence",
+          "observedMs": 21,
+          "clockDomain": "PARENT_MONOTONIC_MS_MAPPED",
+          "ok": true,
+          "body": {
+            "launchSealed": true,
+            "pendingLaunches": 0
+          }
+        }
+      },
+      {
+        "method": "snapshot",
+        "reply": {
+          "v": 6,
+          "kind": "reply",
+          "runId": "s9-m4-bootstrap-v9-20261211-screen1-1",
+          "nonce": "ececf9e85eb96be56a7af911ec2f6f68",
+          "jobKey": "s9-m4-bootstrap-v9-20261211-screen1-1:ececf9e85eb96be56a7af911ec2f6f68",
+          "profileSha256": "68ed90c43f31bd134024929548bb852c266184b667424b8122ce4d7f677efc2a",
+          "requestId": 4,
+          "method": "snapshot",
+          "observedMs": 23,
+          "clockDomain": "PARENT_MONOTONIC_MS_MAPPED",
+          "ok": true,
+          "body": {
+            "verified": true,
+            "kernelMembership": true,
+            "activeProcesses": 0,
+            "rootExited": true,
+            "pendingLaunches": 0,
+            "pendingCommands": 0,
+            "root": null
+          }
+        }
+      },
+      {
+        "method": "closeChannels",
+        "reply": {
+          "v": 6,
+          "kind": "reply",
+          "runId": "s9-m4-bootstrap-v9-20261211-screen1-1",
+          "nonce": "ececf9e85eb96be56a7af911ec2f6f68",
+          "jobKey": "s9-m4-bootstrap-v9-20261211-screen1-1:ececf9e85eb96be56a7af911ec2f6f68",
+          "profileSha256": "68ed90c43f31bd134024929548bb852c266184b667424b8122ce4d7f677efc2a",
+          "requestId": 5,
+          "method": "closeChannels",
+          "observedMs": 25,
+          "clockDomain": "PARENT_MONOTONIC_MS_MAPPED",
+          "ok": true,
+          "body": {
+            "channelsClosed": true,
+            "pendingFrames": 0,
+            "readersJoined": true,
+            "pendingWrites": 0
+          }
+        }
+      },
+      {
+        "method": "release",
+        "reply": {
+          "v": 6,
+          "kind": "reply",
+          "runId": "s9-m4-bootstrap-v9-20261211-screen1-1",
+          "nonce": "ececf9e85eb96be56a7af911ec2f6f68",
+          "jobKey": "s9-m4-bootstrap-v9-20261211-screen1-1:ececf9e85eb96be56a7af911ec2f6f68",
+          "profileSha256": "68ed90c43f31bd134024929548bb852c266184b667424b8122ce4d7f677efc2a",
+          "requestId": 6,
+          "method": "release",
+          "observedMs": 27,
+          "clockDomain": "PARENT_MONOTONIC_MS_MAPPED",
+          "ok": true,
+          "body": {
+            "released": true,
+            "scopeClosed": true,
+            "brokerResourcesClosed": true
+          }
+        }
+      }
+    ],
+    "session": {
+      "scope": "INJECTED_TEST_NOT_PHYSICAL",
+      "state": "BOUND",
+      "faults": [],
+      "rawFailures": [],
+      "nativeFailures": [],
+      "replyIntervals": [
+        {
+          "requestId": 1,
+          "nativeMs": 1016.012,
+          "parentInterval": {
+            "lo": 15.001996998499235,
+            "hi": 17.006003001500574,
+            "estimate": 16.003999999999905
+          },
+          "receivedParentMs": 17
+        },
+        {
+          "requestId": 2,
+          "nativeMs": 1018.017,
+          "parentInterval": {
+            "lo": 17.005993996998594,
+            "hi": 19.012006003001435,
+            "estimate": 18.009000000000015
+          },
+          "receivedParentMs": 19
+        },
+        {
+          "requestId": 3,
+          "nativeMs": 1020.022,
+          "parentInterval": {
+            "lo": 19.00999099549784,
+            "hi": 21.01800900450218,
+            "estimate": 20.01400000000001
+          },
+          "receivedParentMs": 21
+        },
+        {
+          "requestId": 4,
+          "nativeMs": 1022.027,
+          "parentInterval": {
+            "lo": 21.013987993997084,
+            "hi": 23.024012006002927,
+            "estimate": 22.019000000000005
+          },
+          "receivedParentMs": 23
+        },
+        {
+          "requestId": 5,
+          "nativeMs": 1024.032,
+          "parentInterval": {
+            "lo": 23.017984992496217,
+            "hi": 25.030015007503557,
+            "estimate": 24.023999999999887
+          },
+          "receivedParentMs": 25
+        },
+        {
+          "requestId": 6,
+          "nativeMs": 1026.037,
+          "parentInterval": {
+            "lo": 25.021981990995574,
+            "hi": 27.03601800900442,
+            "estimate": 26.028999999999996
+          },
+          "receivedParentMs": 27
+        }
+      ],
+      "rawStderrBytes": 0,
+      "pending": 0,
+      "joined": {
+        "stdout": true,
+        "stderr": true,
+        "exit": {
+          "code": 0,
+          "signal": null
+        }
+      },
+      "subscriptions": 0,
+      "bye": true,
+      "releaseReplied": true,
+      "stalled": false,
+      "pendingWrites": 0,
+      "lateChild": false,
+      "abandoned": false,
+      "identity": {
+        "pid": 7001,
+        "creationFileTime": "134000000000000777"
+      },
+      "clockSamples": [
+        {
+          "probeId": 1,
+          "sendParentMs": 5,
+          "recvParentMs": 7,
+          "nativeMs": 1006.004
+        },
+        {
+          "probeId": 2,
+          "sendParentMs": 7,
+          "recvParentMs": 9,
+          "nativeMs": 1008.005
+        },
+        {
+          "probeId": 3,
+          "sendParentMs": 9,
+          "recvParentMs": 11,
+          "nativeMs": 1010.006
+        },
+        {
+          "probeId": 4,
+          "sendParentMs": 11,
+          "recvParentMs": 13,
+          "nativeMs": 1012.007
+        },
+        {
+          "probeId": 5,
+          "sendParentMs": 13,
+          "recvParentMs": 15,
+          "nativeMs": 1014.008
+        }
+      ],
+      "mapping": {
+        "offsetMs": 1000.008,
+        "baseUncertaintyMs": 1.0009999999999195,
+        "driftBoundPpm": 500,
+        "referenceParentMs": 15,
+        "validFromParentMs": 5,
+        "validUntilParentMs": 70015,
+        "probes": 5,
+        "source": "INJECTED_TEST",
+        "measuredProbeExchange": false,
+        "kind": "DIAGNOSTIC_CLOCK_MAPPING_NOT_NUMERICAL_ACCEPTANCE",
+        "numericalAcceptance": false,
+        "physicalQualified": false,
+        "acceptance": false
+      },
+      "digests": {
+        "event": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "offsets": {
+        "event": 0,
+        "stderr": 0
+      },
+      "decoder": {
+        "frames": 15,
+        "bytes": 4621,
+        "pendingBytes": 0,
+        "poisoned": null
+      },
+      "acceptance": false,
+      "physicalProvenanceVerified": false
+    }
+  },
+  "processJoin": {
+    "joined": true,
+    "exit": {
+      "code": 0,
+      "signal": null
+    },
+    "stdoutEnd": true,
+    "stderrEnd": true,
+    "closed": true,
+    "requestedKill": false,
+    "faults": []
+  },
+  "processEvidence": {
+    "mode": "PHYSICAL_CAPTURE_NOT_QUALIFIED",
+    "spawned": true,
+    "identity": {
+      "pid": 7001,
+      "creationFileTime": "134000000000000777"
+    },
+    "identityProvenance": "PINNED_SHIM_SELF_ATTESTATION_OVER_PRIVATE_STDOUT_MATCHED_TO_HELD_CHILD_PID",
+    "exit": {
+      "code": 0,
+      "signal": null
+    },
+    "stdoutEnd": true,
+    "stderrEnd": true,
+    "closed": true,
+    "requestedKill": false,
+    "faults": [],
+    "subscriptions": 0,
+    "rawBytes": 4621,
+    "physicalQualified": false
+  },
+  "physicalQualified": false,
+  "numericalAcceptance": false
+}

@@ -1,0 +1,114 @@
+{
+  "status": "CONSUMED_CSS_BRIDGE_COMPATIBILITY_FAILURE",
+  "packetSha256": "795e64614dd57b6d4d2d3111d58e83e978c80f3878c1028ac8b0ccbc2e82e33f",
+  "runId": "investigation-workspace-w8-20261218-screen1",
+  "attemptConsumed": true,
+  "sealedHashesVerified": 29,
+  "r5SavedChecksVerified": 12,
+  "preparation": {
+    "pid": 6032,
+    "parentPid": 15824,
+    "samples": 50,
+    "bytes": 34336,
+    "failed": null,
+    "requiredAvailableMiB": 2048,
+    "intervalMs": 500,
+    "progress": {
+      "activeHashes": 0,
+      "pendingHashes": 0,
+      "peakActiveHashes": 8,
+      "readCalls": 143269,
+      "bytesRead": 1118406598,
+      "opened": 65152,
+      "closed": 65152,
+      "closeFailures": 0,
+      "filesBinding": 53,
+      "filesInventory": 1,
+      "filesTarget": 64344,
+      "filesSnapshot": 754,
+      "inventoryLines": 64344,
+      "allocatedBuffers": 8,
+      "scratchBytes": 524288,
+      "phase": "closed",
+      "lastKind": "snapshot",
+      "failed": false
+    }
+  },
+  "compilerExit": {
+    "pid": 19536,
+    "code": 2,
+    "error": null,
+    "bytes": 1287
+  },
+  "primaryError": "DYNAMIC_CSS_CHAIN_UNSUPPORTED",
+  "observedResourceStop": {
+    "runId": "investigation-workspace-w8-20261218-screen1",
+    "pid": 19536,
+    "reason": "WORKER_ROOT_EXIT_FAILED"
+  },
+  "memory": [
+    {
+      "file": "memory-compiler-18308.jsonl",
+      "samples": 2,
+      "minimumAvailableMiB": 2277.61328125,
+      "sampledPeakRssMiB": 66.66015625
+    },
+    {
+      "file": "memory-compiler-19536.jsonl",
+      "samples": 6,
+      "minimumAvailableMiB": 2292.34375,
+      "sampledPeakRssMiB": 115.078125
+    },
+    {
+      "file": "memory-compiler-5872.jsonl",
+      "samples": 3,
+      "minimumAvailableMiB": 2292.37109375,
+      "sampledPeakRssMiB": 122.18359375
+    },
+    {
+      "file": "memory-parent-15824.jsonl",
+      "samples": 32,
+      "minimumAvailableMiB": 2252.29296875,
+      "sampledPeakRssMiB": 38.09765625
+    },
+    {
+      "file": "memory-prepare-6032.jsonl",
+      "samples": 50,
+      "minimumAvailableMiB": 2255.83984375,
+      "sampledPeakRssMiB": 106.44921875
+    }
+  ],
+  "sourceReproduction": {
+    "shape": "Nested CSS rule with object-shaped error-loader use",
+    "error": "DYNAMIC_CSS_CHAIN_UNSUPPORTED",
+    "actualCompilerExecution": false
+  },
+  "cleanup": {
+    "proof": {
+      "hostDescendantsVerifiedEmpty": true,
+      "records": [
+        {
+          "id": 15824,
+          "exitCode": 2,
+          "outcome": "completed",
+          "rootExited": true,
+          "activeProcesses": 0,
+          "verified": true,
+          "prefix": "build"
+        }
+      ]
+    },
+    "liveModelCalls": 0,
+    "failure": "PHASE_FAILED_NO_RETRY:build",
+    "featureComplete": false,
+    "phase": "build",
+    "temporaryDataRemoved": true
+  },
+  "limitations": [
+    "The saved error does not serialize the specific offending rule. Installed Next has several matching object/string use forms; an object-shaped error rule reproduces the exact guard failure offline.",
+    "No full-build success or CSS parity established; later compilation/typecheck paths may still have independent gaps.",
+    "Different headroom and uncontrolled host/cache conditions prevent attributing the prep RSS difference from W7 solely to the buffer pool."
+  ],
+  "retryAuthorized": false,
+  "newRun": false
+}

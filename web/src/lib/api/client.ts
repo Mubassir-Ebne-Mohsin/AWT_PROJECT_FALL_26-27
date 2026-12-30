@@ -6,8 +6,9 @@ import { clearSessionHint, setSessionHint } from "@/lib/session-hint";
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5001/v1").replace(/\/$/, "");
 const REQUEST_TIMEOUT_MS = 15_000;
 
-export type AuthSession = components["schemas"]["AuthSessionDto"];
-export type User = AuthSession["user"];
+type GeneratedSession = components["schemas"]["AuthSessionDto"];
+export type User = GeneratedSession["user"] & { username?: string; hasPassword?: boolean; socialAuthEnabled?: boolean };
+export type AuthSession = GeneratedSession & { user: User };
 
 // The access token lives in memory only: gone on reload, restored by the refresh cookie.
 let accessToken: string | null = null;
@@ -26,6 +27,11 @@ export function adoptSession(session: AuthSession) {
   accessToken = session.accessToken;
   setSessionHint();
   sessionListeners.forEach((fn) => fn(session.user));
+}
+
+/** The signed-in person's details changed (for example their display name) but the session did not. */
+export function updateSessionUser(user: User) {
+  sessionListeners.forEach((fn) => fn(user));
 }
 
 /** Explicit sign-out: forget everything and tell the UI. */
@@ -47,10 +53,22 @@ interface RequestOptions {
   auth?: boolean;
   /** Skip system-state screens for server errors: the caller shows them inline (forms). */
   silent?: boolean;
+  /**
+   * "local": failures of this request (network, 403, 404, 429, 5xx) stay with the caller and never open a
+   * system-state screen, so an optional feature such as AI cannot replace the workspace. Session expiry is
+   * still announced globally so the existing re-authentication flow keeps working. Default "global".
+   */
+  scope?: "global" | "local";
+  /** Return the whole `{ data, meta }` envelope instead of only `data` (paged lists). */
+  envelope?: boolean;
+  binary?: boolean;
   signal?: AbortSignal;
+  /** Bounded override for explicitly approved long-running operations. Default remains 15 seconds. */
+  timeoutMs?: number;
 }
 
 const FALLBACK_CODE: Record<number, ApiErrorCode> = {
+  409: "CONFLICT",
   401: "UNAUTHENTICATED",
   403: "FORBIDDEN",
   404: "NOT_FOUND",
@@ -67,7 +85,9 @@ async function send(path: string, opts: RequestOptions, token: string | null): P
   if (opts.body !== undefined) headers["Content-Type"] = "application/json";
   if (token && opts.auth !== false) headers.Authorization = `Bearer ${token}`;
 
-  const timeout = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
+  const timeoutMs = opts.timeoutMs ?? REQUEST_TIMEOUT_MS;
+  if (!Number.isInteger(timeoutMs) || timeoutMs < 1000 || timeoutMs > 45000) throw new RangeError("Invalid request timeout");
+  const timeout = AbortSignal.timeout(timeoutMs);
   const signal = opts.signal ? AbortSignal.any([opts.signal, timeout]) : timeout;
   try {
     return await fetch(`${API_URL}${path}`, {
@@ -79,7 +99,7 @@ async function send(path: string, opts: RequestOptions, token: string | null): P
     });
   } catch (e) {
     if (opts.signal?.aborted) throw e; // the caller cancelled: not an outage
-    apiEvents.emit("unreachable");
+    if (opts.scope !== "local") apiEvents.emit("unreachable");
     throw new ApiError("NETWORK", "Could not reach the server", 0);
   }
 }
@@ -100,8 +120,12 @@ async function toError(res: Response): Promise<ApiError> {
   );
 }
 
-function announce(err: ApiError, silent?: boolean) {
+function announce(err: ApiError, silent?: boolean, scope?: "global" | "local") {
   if (silent) return;
+  if (scope === "local") {
+    if (err.code === "SESSION_EXPIRED") apiEvents.emit("session-expired");
+    return;
+  }
   if (err.code === "INTERNAL") apiEvents.emit("server-error");
   else if (err.code === "SESSION_EXPIRED") apiEvents.emit("session-expired");
   else if (err.code === "RATE_LIMITED") apiEvents.emit("rate-limited");
@@ -192,9 +216,11 @@ export async function api<T>(path: string, opts: RequestOptions = {}): Promise<T
 
   if (res.ok) {
     if (res.status === 204) return undefined as T;
-    return ((await res.json()) as { data: T }).data;
+    if (opts.binary) return await res.blob() as T;
+    const body = (await res.json()) as { data: T };
+    return opts.envelope ? (body as T) : body.data;
   }
   const err = await toError(res);
-  announce(err, opts.silent);
+  announce(err, opts.silent, opts.scope);
   throw err;
 }

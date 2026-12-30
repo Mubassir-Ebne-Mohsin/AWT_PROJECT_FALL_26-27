@@ -1,0 +1,221 @@
+{
+  "status": "FAILED_OR_INCOMPLETE",
+  "runtimeQualified": false,
+  "attemptsConsumed": 1,
+  "packet": {
+    "verified": true,
+    "pins": 274,
+    "runtimeClosure": 19,
+    "nativeExecuted": false,
+    "receiptActivated": false
+  },
+  "artifactHashesVerified": 37,
+  "rows": [
+    {
+      "cellId": "control-healthy",
+      "evaluation": {
+        "cellId": "control-healthy",
+        "variant": null,
+        "sourceChecksPass": true,
+        "failures": [],
+        "metrics": {},
+        "acceptance": false,
+        "productionCalibrated": false
+      },
+      "rawReplay": {
+        "rawReplay": true,
+        "rootExitCodeKnown": false
+      },
+      "reason": "DONE",
+      "forceUsed": false,
+      "closureVerified": true,
+      "shimExit": {
+        "code": 0,
+        "signal": null
+      }
+    },
+    {
+      "cellId": "control-stall",
+      "evaluation": {
+        "cellId": "control-stall",
+        "variant": null,
+        "sourceChecksPass": true,
+        "failures": [],
+        "metrics": {},
+        "acceptance": false,
+        "productionCalibrated": false
+      },
+      "rawReplay": {
+        "rawReplay": true,
+        "rootExitCodeKnown": false
+      },
+      "reason": "WORKLOAD_LOOP_STALL",
+      "forceUsed": true,
+      "closureVerified": true,
+      "shimExit": {
+        "code": 0,
+        "signal": null
+      }
+    },
+    {
+      "cellId": "control-crash-descendant",
+      "evaluation": {
+        "cellId": "control-crash-descendant",
+        "variant": null,
+        "sourceChecksPass": true,
+        "failures": [],
+        "metrics": {},
+        "acceptance": false,
+        "productionCalibrated": false
+      },
+      "rawReplay": {
+        "rawReplay": true,
+        "rootExitCodeKnown": false
+      },
+      "reason": "CHILD_CRASH",
+      "forceUsed": true,
+      "closureVerified": true,
+      "shimExit": {
+        "code": 0,
+        "signal": null
+      }
+    },
+    {
+      "cellId": "control-no-hello",
+      "evaluation": {
+        "cellId": "control-no-hello",
+        "variant": null,
+        "sourceChecksPass": true,
+        "failures": [],
+        "metrics": {},
+        "acceptance": false,
+        "productionCalibrated": false
+      },
+      "rawReplay": {
+        "rawReplay": true,
+        "rootExitCodeKnown": false
+      },
+      "reason": "ACQUISITION_CUTOFF",
+      "forceUsed": true,
+      "closureVerified": true,
+      "shimExit": {
+        "code": 0,
+        "signal": null
+      }
+    },
+    {
+      "cellId": "control-leak-after-done",
+      "evaluation": {
+        "cellId": "control-leak-after-done",
+        "variant": null,
+        "sourceChecksPass": true,
+        "failures": [],
+        "metrics": {},
+        "acceptance": false,
+        "productionCalibrated": false
+      },
+      "rawReplay": {
+        "rawReplay": true,
+        "rootExitCodeKnown": false
+      },
+      "reason": "DONE",
+      "forceUsed": true,
+      "closureVerified": true,
+      "shimExit": {
+        "code": 0,
+        "signal": null
+      }
+    },
+    {
+      "cellId": "control-orphan-after-intermediate-exit",
+      "evaluation": {
+        "cellId": "control-orphan-after-intermediate-exit",
+        "variant": null,
+        "sourceChecksPass": true,
+        "failures": [],
+        "metrics": {},
+        "acceptance": false,
+        "productionCalibrated": false
+      },
+      "rawReplay": {
+        "rawReplay": true,
+        "rootExitCodeKnown": false
+      },
+      "reason": "DONE",
+      "forceUsed": true,
+      "closureVerified": true,
+      "shimExit": {
+        "code": 0,
+        "signal": null
+      }
+    },
+    {
+      "cellId": "power-30",
+      "evaluation": {
+        "cellId": "power-30",
+        "variant": null,
+        "sourceChecksPass": true,
+        "failures": [],
+        "metrics": {},
+        "acceptance": false,
+        "productionCalibrated": false
+      },
+      "rawReplay": {
+        "rawReplay": true,
+        "rootExitCodeKnown": false
+      },
+      "reason": "DONE",
+      "forceUsed": false,
+      "closureVerified": true,
+      "shimExit": {
+        "code": 0,
+        "signal": null
+      }
+    },
+    {
+      "cellId": "http-2000",
+      "evaluation": {
+        "cellId": "http-2000",
+        "variant": "B",
+        "sourceChecksPass": false,
+        "failures": [
+          "CONTROL_OUTCOME_OR_CLOSURE",
+          "HTTP_RESOURCE_OR_OBSERVER_PROOF",
+          "HTTP_ROOT_COUNT"
+        ],
+        "metrics": {},
+        "acceptance": false,
+        "productionCalibrated": false
+      },
+      "rawReplay": {
+        "rawReplay": true,
+        "rootExitCodeKnown": false
+      },
+      "reason": "HOST_INVALID",
+      "forceUsed": true,
+      "closureVerified": true,
+      "shimExit": {
+        "code": 0,
+        "signal": null
+      }
+    }
+  ],
+  "passed": 7,
+  "interrupted": 1,
+  "unexecuted": 6,
+  "minimumRamMiB": 2043.484375,
+  "requiredRamMiB": 2048,
+  "badResourceSamples": [
+    {
+      "availableMiB": 2043.484375,
+      "cpus": 12,
+      "observedParentMs": 22859.8045
+    }
+  ],
+  "httpPartialRequestRecords": 140,
+  "partialEarlySends": 0,
+  "partialUnsuccessfulResponses": 0,
+  "httpCleanupFaults": [],
+  "acceptance": false,
+  "productionCalibrated": false
+}

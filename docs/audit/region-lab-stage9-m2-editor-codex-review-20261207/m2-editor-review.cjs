@@ -1,0 +1,46 @@
+const fs=require('node:fs');
+const path=require('node:path');
+const Module=require('node:module');
+const crypto=require('node:crypto');
+const root=process.cwd();
+require(path.join(root,'web/tests/register.cjs'));
+const resolve=Module._resolveFilename;
+Module._resolveFilename=function(name,...args){return resolve.call(this,name.startsWith('@/modules/')?path.join(root,'nest-boilerplate/nest-boilerplate/src',name.slice(2)):name,...args);};
+const starter=require(path.join(root,'web/src/lib/region-lab-starter.json'));
+const model=require(path.join(root,'web/src/lib/region-lab/editor-model.ts'));
+const contract=require(path.join(root,'web/src/lib/region-lab/contract.ts'));
+const {adaptRegionalScenario}=require(path.join(root,'nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/regional-scenario.ts'));
+const serverCheck=doc=>{try{adaptRegionalScenario(structuredClone(doc));return {ok:true};}catch(e){return {ok:false,code:e.code,message:e.message};}};
+const evidence={scope:'Offline actual client reducer/validator and server input adapter only; no numerical simulation, Worker, SQL, network, browser or services.',baseline:{client:contract.validateRegionLabScenario(starter).ok,server:serverCheck(starter)},cases:[]};
+for(const type of ['cdn','lb','gateway','app','worker','cache','replica','queue','storage','external']){
+ const r=model.applyRegionLabCommand(model.createInitialEditorState(starter),{type:'ADD_NODE',nodeType:type,region:'us-east',x:500,y:100});
+ evidence.cases.push({name:'palette_add_'+type,outcome:r.outcome.code,client:contract.validateRegionLabScenario(r.state.document).ok,saveAllowed:model.canSaveOrRun(r.state),server:serverCheck(r.state.document)});
+}
+const invalidProps=model.applyRegionLabCommand(model.createInitialEditorState(starter),{type:'UPDATE_PROFILE_PROPERTIES',nodeId:'us_app',properties:{},forkPolicy:'this_node'});
+evidence.cases.push({name:'apply_empty_app_properties',outcome:invalidProps.outcome.code,client:contract.validateRegionLabScenario(invalidProps.state.document).ok,saveAllowed:model.canSaveOrRun(invalidProps.state),server:serverCheck(invalidProps.state.document)});
+let replica=model.applyRegionLabCommand(model.createInitialEditorState(starter),{type:'ADD_NODE',nodeType:'replica',region:'us-east',x:500,y:100}).state;
+const replicaId=replica.viewState.selection.id;
+replica=model.applyRegionLabCommand(replica,{type:'CONNECT_EDGE',from:'us_app',to:replicaId,operationIds:['browse']}).state;
+evidence.cases.push({name:'connected_replica_with_default_profile',client:contract.validateRegionLabScenario(replica.document).ok,saveAllowed:model.canSaveOrRun(replica),server:serverCheck(replica.document)});
+const noRoutes=structuredClone(starter);noRoutes.routing=noRoutes.routing.slice(0,1);
+evidence.cases.push({name:'missing_region_operation_routes',client:contract.validateRegionLabScenario(noRoutes).ok,saveAllowed:model.canSaveOrRun(model.createInitialEditorState(noRoutes)),server:serverCheck(noRoutes)});
+let s=model.applyRegionLabCommand(model.createInitialEditorState(starter),{type:'UPDATE_NODE_META',id:'us_app',patch:{label:'A changed label'}}).state;
+const pending=JSON.stringify({...structuredClone(s.document),targets:{...s.document.targets,p95Ms:123}},null,2);
+s=model.applyRegionLabCommand(s,{type:'SET_JSON_BUFFER_TEXT',text:pending}).state;
+const undone=model.applyRegionLabCommand(s,{type:'UNDO'}).state;
+evidence.cases.push({name:'undo_with_pending_json',beforeDirty:s.jsonBuffer.dirty,afterDirty:undone.jsonBuffer.dirty,pendingJsonPreserved:undone.jsonBuffer.text===pending,saveAllowedAfterUndo:model.canSaveOrRun(undone)});
+// Capture a real inspector render when two versions of one profile are present.
+const {createRequire}=require('node:module');const webRequire=createRequire(path.join(root,'web/package.json'));
+const React=webRequire('react');const {renderToStaticMarkup}=webRequire('react-dom/server');
+const {RegionPropertiesPanel}=require(path.join(root,'web/src/components/region-lab/properties-panel.tsx'));
+const versions=structuredClone(starter);const app=versions.profiles.find(p=>p.component==='app');
+const newer={...structuredClone(app),version:2,properties:{...app.properties,serviceTime:{kind:'constant',valueMs:99}}};
+versions.profiles.push(newer);versions.graph.nodes.find(n=>n.id==='us_app').profileVersion=2;
+let vs=model.createInitialEditorState(versions);vs.viewState.selection={kind:'node',id:'us_app'};
+const html=renderToStaticMarkup(React.createElement(RegionPropertiesPanel,{state:vs,dispatch:()=>{},pendingDeleteNodeId:null,onPendingDeleteNodeIdChange:()=>{}}));
+fs.writeFileSync(process.env.SF_M2_REVIEW_HTML,html);
+evidence.cases.push({name:'inspector_two_profile_versions',clientValid:contract.validateRegionLabScenario(versions).ok,server:serverCheck(versions),selectedProfileVersion:2,expectedServiceTimeMs:99,renderedHas99:html.includes('value="99"'),renderedHas10:html.includes('value="10"'),renderedHasVersion1:html.includes('@1')});
+const reviewed=['web/src/lib/region-lab/contract.ts','web/src/lib/region-lab/editor-model.ts','web/src/components/region-lab/regional-canvas.tsx','web/src/components/region-lab/properties-panel.tsx','web/src/components/region-lab/region-lab.tsx','web/src/styles/region-lab.css','web/tests/region-lab-m2-editor.test.cjs'];
+evidence.sourcePins=Object.fromEntries(reviewed.map(p=>[p,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex')]));
+fs.writeFileSync(process.env.SF_M2_REVIEW_OUTPUT,JSON.stringify(evidence,null,2)+'\n');
+console.log(JSON.stringify(evidence,null,2));

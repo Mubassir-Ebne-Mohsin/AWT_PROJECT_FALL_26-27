@@ -1,0 +1,84 @@
+{
+  "verdict": "ACCEPTED_FOR_SEPARATE_OWNER_AUTHORIZATION",
+  "reviewType": "SOLO_EXACT_PACKAGE_REVIEW_NOT_INDEPENDENT",
+  "packetSha256": "6a6c7066531dc647dda6453c804587b9437185a19ff5f3caef90c93981125637",
+  "activationPlanSha256": "38ae5d04ac1fdd7fbdf70f87c2178b2251f7dc1bd1462d6369092a727069c6f0",
+  "rulesSha256": "62f74fe282d6b135d5c004c6213149f058b51a83b0c4195ad2a627337b05659f",
+  "runId": "s9-m4-workload-v17-20261212-screen1",
+  "verified": true,
+  "pins": 304,
+  "runtimeClosure": 20,
+  "nativeExecuted": false,
+  "receiptActivated": false,
+  "priorPinsPreserved": 276,
+  "historicalEvidenceEntriesPreserved": 40,
+  "sourceInventoryCount": 26,
+  "normalizedVersionChanges": [
+    "prepare-workload-package-v17.mjs",
+    "real-workload-entry-v17.mjs"
+  ],
+  "driftChecks": [
+    {
+      "name": "p99",
+      "rejected": true,
+      "error": "WORKLOAD_PACKET_rules"
+    },
+    {
+      "name": "max timing",
+      "rejected": true,
+      "error": "WORKLOAD_PACKET_rules"
+    },
+    {
+      "name": "host RAM",
+      "rejected": true,
+      "error": "WORKLOAD_PACKET_limits"
+    },
+    {
+      "name": "request coverage",
+      "rejected": true,
+      "error": "WORKLOAD_PACKET_cells"
+    },
+    {
+      "name": "native binary",
+      "rejected": true,
+      "error": "WORKLOAD_PACKET_PINS"
+    },
+    {
+      "name": "child dependency",
+      "rejected": true,
+      "error": "WORKLOAD_CHILD_CLOSURE"
+    },
+    {
+      "name": "attempt count",
+      "rejected": true,
+      "error": "WORKLOAD_PACKET_SCOPE"
+    },
+    {
+      "name": "automatic retry",
+      "rejected": true,
+      "error": "WORKLOAD_PACKET_SCOPE"
+    }
+  ],
+  "inactiveState": {
+    "activeReceiptExists": false,
+    "runExists": false,
+    "attemptExists": false,
+    "manualMarkerExists": false
+  },
+  "reviewedDriverLimits": {
+    "lookaheadMs": 20,
+    "maxFutureMs": 30000,
+    "maxActive": 64,
+    "pollsPerWake": 25000,
+    "totalPolls": 10000000,
+    "callbacksPerWake": 50000,
+    "totalCallbacks": 20000000
+  },
+  "physicalPrecisionProven": false,
+  "cpuOverheadProven": false,
+  "measurementInvocations": 0,
+  "attemptsConsumed": 0,
+  "physicalExecutionPerformed": false,
+  "acceptance": false,
+  "productionCalibrated": false
+}

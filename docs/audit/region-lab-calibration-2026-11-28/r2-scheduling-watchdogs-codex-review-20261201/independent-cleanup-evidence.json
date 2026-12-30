@@ -1,0 +1,24 @@
+{
+  "finding": "Outer total watchdog returns and writes final summary before actual Phase3 bounded owned cleanup completes",
+  "snapshotAtReturn": {
+    "summaryReturned": true,
+    "summarySaved": true,
+    "cleanupStarted": true,
+    "cleanupFinished": false,
+    "activeTimerCount": 1
+  },
+  "summaryPhase3": null,
+  "decision": {
+    "classification": "FAILED_NO_GO",
+    "passed": false,
+    "reasons": [
+      "STAGE_B_TOTAL_WATCHDOG_EXCEEDED"
+    ],
+    "checks": {}
+  },
+  "afterReleasingCleanup": {
+    "cleanupFinished": true,
+    "activeTimerCount": 0
+  },
+  "nativeExecutions": 0
+}

@@ -1,0 +1,34 @@
+{
+  "scope": "W13R3_REHEARSAL_FAILURE_REVIEW",
+  "runId": "investigation-workspace-w13r3-20261220-screen1",
+  "packetSha256": "8c337b8212cbdc634f9005c36b7a50bc8265061c46b2eb64b604b4c58dad0483",
+  "attemptConsumed": true,
+  "sealedFilesVerified": 47,
+  "allSealedHashesMatch": true,
+  "memory": {
+    "samples": 30,
+    "minAvailableMiB": 1934.46484375,
+    "requiredAvailableMiB": 768,
+    "underFloor": false
+  },
+  "failure": {
+    "step": "pg-init",
+    "executable": "C:\\\\Program Files\\\\PostgreSQL\\\\17\\\\bin\\\\initdb.exe",
+    "pid": 9888,
+    "exitCode": 3221225477,
+    "exitCodeHex": "0xC0000005",
+    "meaning": "Windows STATUS_ACCESS_VIOLATION",
+    "outputBytes": 0
+  },
+  "rootCause": "Owner PowerShell session was run as Administrator (starting in C:\\\\WINDOWS\\\\system32). PostgreSQL 17 initdb.exe crashes with 0xC0000005 in CreateRestrictedProcess when executed elevated inside a Win32 Job with redirected handles; read-only initdb.exe --version (PostgreSQL 17.11) passes exit 0 under exact W13-R3 safeEnvironment() in a normal non-Admin shell.",
+  "cleanup": {
+    "redisStopped": true,
+    "redisAbsent": true,
+    "pgStopped": true,
+    "hostDescendantsVerifiedEmpty": true,
+    "temporaryDataRemoved": true
+  },
+  "reusedW13BuildIntact": true,
+  "liveModelCalls": 0,
+  "featureComplete": false
+}

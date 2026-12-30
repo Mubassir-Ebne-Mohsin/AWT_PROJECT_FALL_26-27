@@ -1,0 +1,36 @@
+{
+    "scope":  "INV04_V4_RUN1_RESULT_VERIFICATION",
+    "auditedUtc":  "2026-12-15T08:41:16.5240946Z",
+    "status":  "FAILED_NATIVE_900S_PER_LAUNCH_CAP",
+    "attemptConsumed":  true,
+    "buildsPassed":  false,
+    "imagesProduced":  false,
+    "inv05StillBlocked":  true,
+    "stage8Complete":  true,
+    "stage9Complete":  false,
+    "productionCalibrated":  false,
+    "rootCause":  "OwnedHostTree.cs:256 (frozen DLL 5c7402ea...) enforces per-process durationMs \u003c= 900000 (15 min), whereas Run-Release.ps1:41 launched a single INV-04 parent process with PhaseMs = 1080000 (18 min), throwing ArgumentException(\"Invalid owned launch\"). Secondary UX defect: Run-Release.ps1:5 resolved relative -Packet via [IO.Path]::GetFullPath against .NET CurrentDirectory instead of $repository.",
+    "verifyBuildExitCode":  1,
+    "verifyBuildFailedClosed":  true,
+    "verifyBuildMessage":  "FAIL_CLOSED:ENOENT: no such file or directory, open \u0027C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\s9-m7-inv04-v4-20261215\\s9-m7-build-20261215-run1\\build-result.json\u0027",
+    "hostResult":  {
+                       "failure":  "Exception calling \"CreateSuspended\" with \"6\" argument(s): \"Invalid owned launch\"",
+                       "resourceSamples":  [
+                                               {
+                                                   "ac":  "Online",
+                                                   "availableMiB":  2241,
+                                                   "observedAt":  "2026-12-15T08:39:25.9236385Z",
+                                                   "logicalCpus":  12
+                                               }
+                                           ],
+                       "cleanupErrors":  [
+
+                                         ],
+                       "stage9Complete":  false,
+                       "hostDescendantsVerifiedEmpty":  true,
+                       "records":  [
+
+                                   ]
+                   },
+    "inventorySha256":  "6375e9d6396890c918fa85d848dfb5fc60d696aa6d5b9d8c33ad80d5d496419a"
+}

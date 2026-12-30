@@ -1,0 +1,499 @@
+{
+  "format": "stressforge-stage9-m3d-verification-v1",
+  "date": "2026-12-08",
+  "status": "IMPLEMENTED_OFFLINE_VERIFIED_INDEPENDENT_REVIEW_PENDING",
+  "stage9": "INCOMPLETE",
+  "stage8": "COMPLETE_PRESERVED",
+  "productionCalibrated": false,
+  "solo": true,
+  "sourceOnly": true,
+  "authorization": "Owner takeover/proceed; narrow M3d obsolete test gates approved. No next milestone authorization inferred.",
+  "files": {
+    "created": [
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/autoscale-controller.ts",
+        "bytes": 10241,
+        "sha256": "563ade18995519bfa7b4ce120d04f7d25eae7ff0fdd1231030546a767a2949f2"
+      },
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/autoscale-controller.spec.ts",
+        "bytes": 13476,
+        "sha256": "9dd5b08020304dd50bed2faa96b2d971c5c8c7e3cc7de0c3c2b69ae49e996686"
+      },
+      {
+        "path": "web/src/components/region-lab/autoscaling-controls.tsx",
+        "bytes": 5169,
+        "sha256": "b6235dc80745e99bd82c01863a761c785fad2aeb927bf299fcada26d94f1205a"
+      },
+      {
+        "path": "web/tests/region-lab-m3d-autoscale.test.cjs",
+        "bytes": 3113,
+        "sha256": "5365f7539999c1517640cfecbea53c0d199c458f24415d1e05c9708dbdfc2120"
+      }
+    ],
+    "modified": [
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/scenario-v2.ts",
+        "bytes": 54023,
+        "sha256": "207c26677accc2ebaa644e84395d30c28a60f6a0e8a214873015e97684dc9504"
+      },
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/regional-engine-v2.ts",
+        "bytes": 57621,
+        "sha256": "cf191561735b2f24e4fcaa97d76e89cff311ec67f34bb7005e42c646b2893499"
+      },
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/region.dto.ts",
+        "bytes": 2053,
+        "sha256": "d12321501e4ec3d4bd60e6d97d21405198013baaa63905acbb605257f0f5b7f5"
+      },
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/region-policy.ts",
+        "bytes": 10135,
+        "sha256": "bd5ec0866d735b7474dfcd5301870c50bab8ad9b3bba9df154439982417a5810"
+      },
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-result.ts",
+        "bytes": 36259,
+        "sha256": "e75cd47320db75acc1a439d5674cc3bf41d129a849ac74494b90525970efce72"
+      },
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/results/region-result.dto.ts",
+        "bytes": 2988,
+        "sha256": "41996a47ae0e350014c9acc2183d2e64229f28102002468b592712176b03df67"
+      },
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/results/region-results.service.ts",
+        "bytes": 20613,
+        "sha256": "d68ad19bb265fa58fb6017485e89ac9f9895ec9c495388ed246e60027985b9a8"
+      },
+      {
+        "path": "web/src/lib/region-lab/contract.ts",
+        "bytes": 61187,
+        "sha256": "eb593a9fdd42ae149661835727225deb701121e5a37c93bff33e661e380a5dd5"
+      },
+      {
+        "path": "web/src/lib/region-lab/editor-model.ts",
+        "bytes": 80918,
+        "sha256": "862dee4c76eb8bf4bf7d77b1cb1953190d550b1f8fc59b69da03c1a70b3a1182"
+      },
+      {
+        "path": "web/src/components/region-lab/region-lab.tsx",
+        "bytes": 86446,
+        "sha256": "7c5dc6932b6171a15b88ce95677b68263d35c878f4ed4465022c0d66b07f3200"
+      },
+      {
+        "path": "web/src/styles/region-lab.css",
+        "bytes": 20809,
+        "sha256": "8000b104ec6ae6a31cfbf0244b574dfb247cbd414c340e6a2f3efe41c021f3a2"
+      }
+    ],
+    "ownerApprovedTestGateUpdates": [
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/connection-pool.spec.ts",
+        "bytes": 49601,
+        "sha256": "843def6f6468640885555bc74464e41f1b562117c69adca5581d52404cbe630e"
+      },
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/circuit-breaker.spec.ts",
+        "bytes": 70049,
+        "sha256": "fbe3b80977712a72b3c689a1e0dd322d65cf879e36ebbfc8afdd074a56678471"
+      },
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/retry-budget.spec.ts",
+        "bytes": 56255,
+        "sha256": "0a4d487beda6328f1a66ddea528752d0ab907bc34659601f5bef2756494d6251"
+      },
+      {
+        "path": "web/tests/region-lab-m2-editor.test.cjs",
+        "bytes": 56612,
+        "sha256": "5eedd5c67c0fa6bad496c23f87ab62ee7ad6d77ed6b6ecbf1a51b0b9538e0b51"
+      },
+      {
+        "path": "web/tests/browser/region-lab-m2-editor.spec.ts",
+        "bytes": 30465,
+        "sha256": "8a756dfd229fe5e6cc9b101f602f67e57645d7b54823202807039f8045aac30a"
+      },
+      {
+        "path": "web/tests/region-lab-m3a-pool.test.cjs",
+        "bytes": 20461,
+        "sha256": "024d1ac979d670c80219ee96aca4dfa4718092a5f27dfcbc48c866061b990f7f"
+      },
+      {
+        "path": "web/tests/region-lab-m3b-breaker.test.cjs",
+        "bytes": 14553,
+        "sha256": "2c08fd76a872ba63336f9d3577367960d82a1b9d99327ac6eff9b96da9511c91"
+      },
+      {
+        "path": "web/tests/region-lab-m3c-retry.test.cjs",
+        "bytes": 8456,
+        "sha256": "09fbdcc866592dc9d56c2d00a0e61a5295872a79b7bdd440f7b06c5ab1702620"
+      }
+    ],
+    "preserved": [
+      {
+        "path": "nest-boilerplate/nest-boilerplate/dist/modules/region-lab/engine/regional-engine.js",
+        "bytes": 11227,
+        "sha256": "ef637eddbef20e20cace9ff30a822f2e11cefc30dfe92b9c92cf9a138941e98e"
+      },
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/regional-engine.ts",
+        "bytes": 11403,
+        "sha256": "405f78f69c463b5c344aac0972e5b7c7e204a77ddbe6a48a3f2a9a9170d8590d"
+      },
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/connection-pool.ts",
+        "bytes": 18760,
+        "sha256": "2023fdf29a9e34d3d2066cddf9557ff3359e8192764cfab6a5bf20b7556e0b09"
+      },
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/circuit-breaker.ts",
+        "bytes": 11480,
+        "sha256": "b24aaf60cca0d00416e3c88d6119c2fd695bc2623a2a27e73583e0e3d07cc5a4"
+      },
+      {
+        "path": "docs/REGION-LAB-STAGE9-M2-CONTRACTS-V2-2026-12-07.md",
+        "bytes": 70950,
+        "sha256": "01863bd82a5d0d0e670b1d8343abbda896f1e2c08b03ca5a28936f9f5324eee9"
+      },
+      {
+        "path": "docs/REGION-LAB-STAGE9-M2-R4-CORRECTION-V3-2026-12-07.md",
+        "bytes": 6492,
+        "sha256": "ebbb50c5147cf8b3d5e3bb607fe2d0c39b685e26f1d19fe47f4d6c284b8c3192"
+      },
+      {
+        "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/retry-budget.ts",
+        "bytes": 11652,
+        "sha256": "7bd769ce81bfe79428cee87ea7c745f290cada14370037b62c31b48e3cccf381"
+      }
+    ]
+  },
+  "historicalAuditPins": [
+    {
+      "path": "docs/audit/region-lab-stage9-m3a-codex-review-20261208/m3a-backend-tests.log",
+      "bytes": 186,
+      "sha256": "67987238385b9295506c0feaa028e225e5cfdfd72de8a27ed817f7206ccfb4dd"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3a-codex-review-20261208/m3a-backend-typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3a-codex-review-20261208/m3a-extra.cjs",
+      "bytes": 3659,
+      "sha256": "b52dbfa7bb2a6f9164420f6d01c8ac0408bade67725da4f900795b374bc16237"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3a-codex-review-20261208/m3a-independent.json",
+      "bytes": 11679,
+      "sha256": "2ce580c5dc014bf65aa50538f8799c3fcc1250cd18a143e40da13621d006d56d"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3a-codex-review-20261208/m3a-independent.log",
+      "bytes": 5379,
+      "sha256": "100262a30faceb1613ce1e36ed7e2a69f37d146f6933db3985949c99cce23b76"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3a-codex-review-20261208/m3a-review.cjs",
+      "bytes": 4905,
+      "sha256": "4a4fd7d69c474f3f81fac5630951c9f51a79e41a24aacd2d6b3396dbd5411cae"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3a-codex-review-20261208/m3a-web-tests.log",
+      "bytes": 64263,
+      "sha256": "1a69903e37f680c3d26c67a026a0883ea53f361ffa95237f15ff192a9cd634fa"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3a-codex-review-20261208/m3a-web-typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3a-codex-review-20261208/summary.json",
+      "bytes": 1163,
+      "sha256": "56701f5a0b5cd06a27190e08ff8118243bc8d299a502f8121f16ec90b73a58a6"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3a-r1-r3-codex-rereview-20261208/m3a-rereview-backend.log",
+      "bytes": 186,
+      "sha256": "5973bcc00e40ecd887c3572ee92a7d5a388ba5e54483041d5bdc391af0ebb3fa"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3a-r1-r3-codex-rereview-20261208/m3a-rereview-faults.cjs",
+      "bytes": 1014,
+      "sha256": "63d31df3beeb249454400848904e7083361f9612aa3d74bdcd263b87e74bf4fb"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3a-r1-r3-codex-rereview-20261208/m3a-rereview-faults.json",
+      "bytes": 4730,
+      "sha256": "cb1722753a1b82f6bd27a8ead1e49cc54e6828d5538030415a26b848cc977982"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3a-r1-r3-codex-rereview-20261208/m3a-rereview-typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3a-r1-r3-codex-rereview-20261208/m3a-rereview.cjs",
+      "bytes": 8181,
+      "sha256": "e1a4b3cc5e1995fb8b5c56b927e05a6ac02010f3681bf685ea3688b44f3d461b"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3a-r1-r3-codex-rereview-20261208/m3a-rereview.json",
+      "bytes": 12824,
+      "sha256": "6cf00aa3839345bb4694fe0d89ae28ae973db199a3caf0495a8ccaf64cacfefa"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3a-r1-r3-codex-rereview-20261208/summary.json",
+      "bytes": 1038,
+      "sha256": "6b1a4ff5b115706c5d03036000204cbdcd836125d223eeeb315835eb5eb38fb0"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3b-codex-review-20261208/m3b-backend-tests.log",
+      "bytes": 186,
+      "sha256": "2e2cee8e6b753856f43c65284de81a0dce6a8a998ed2d95d8edc4d0dd333913c"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3b-codex-review-20261208/m3b-backend-typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3b-codex-review-20261208/m3b-review.cjs",
+      "bytes": 8762,
+      "sha256": "847e8e930b49f07b3334932bbeded4cb44b618fc7cb3e360d0564b1e3efc2d69"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3b-codex-review-20261208/m3b-review.json",
+      "bytes": 9063,
+      "sha256": "650c0d360b895583f2fc6b4088fbf6c434e5d47640c2bc2fa9ccd3e92dd8f411"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3b-codex-review-20261208/m3b-review.log",
+      "bytes": 2825,
+      "sha256": "f643bf84a68119643b112053dc832a4473a93d396c6913bf85ca25caf083adb5"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3b-codex-review-20261208/m3b-stage8-preservation.log",
+      "bytes": 535,
+      "sha256": "e5021249fa285e7dfd8398b476ffe780707793bc82f1f908c77ee30bf5d7e391"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3b-codex-review-20261208/m3b-web-tests.log",
+      "bytes": 64689,
+      "sha256": "9dc6ac406bb64beaa6319407b79b1a1a1df0ed593619b9dc99182f180198719d"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3b-codex-review-20261208/m3b-web-typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3b-codex-review-20261208/summary.json",
+      "bytes": 947,
+      "sha256": "f13ddf6fa855b61ec9993b0114028f51f35b4a4539202c396f6c309a538bac53"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3b-r1-r2-codex-rereview-20261208/author-m3b-verification.json",
+      "bytes": 12268,
+      "sha256": "94649c270496848a37936de14ca9d0c1b2d1eb85fde1a111ac9d8b627ac90e43"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3b-r1-r2-codex-rereview-20261208/m3b-rereview-backend.log",
+      "bytes": 170,
+      "sha256": "dcea8fa9c9b1880a56a1832e771e6e14814a13f87a6423f275c569a5cbfa4a73"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3b-r1-r2-codex-rereview-20261208/m3b-rereview-faults.cjs",
+      "bytes": 976,
+      "sha256": "d0d894948178e4f2b23b5bedc714362a26820dfaab5a2192444a9ad135530d3d"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3b-r1-r2-codex-rereview-20261208/m3b-rereview-faults.json",
+      "bytes": 4831,
+      "sha256": "23cdbd3c649b1668cbd2d2ff18fa136771c08ed276233b9b741a4110b05e3eea"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3b-r1-r2-codex-rereview-20261208/m3b-rereview-stage8.log",
+      "bytes": 535,
+      "sha256": "e5021249fa285e7dfd8398b476ffe780707793bc82f1f908c77ee30bf5d7e391"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3b-r1-r2-codex-rereview-20261208/m3b-rereview-typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3b-r1-r2-codex-rereview-20261208/m3b-rereview.cjs",
+      "bytes": 5897,
+      "sha256": "4845de5edcfcea901cd367b388211ed8a316bbb926ef70666ac31884ae96c736"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3b-r1-r2-codex-rereview-20261208/m3b-rereview.json",
+      "bytes": 17247,
+      "sha256": "277079e927f41474200db327d4302a5de44cc0670c798ffb0bdb4a7995cd1a25"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3b-r1-r2-codex-rereview-20261208/summary.json",
+      "bytes": 954,
+      "sha256": "0fee5e4bb0a6c40b6aa078a51bd7064c6db5cd9599ed01c4427a6c985bdad845"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3c-codex-review-20261208/author-m3c-verification.json",
+      "bytes": 13016,
+      "sha256": "78305a2229c2b3085862acdff69640e6abb9d57bc0a35ccefaf30098d5455cec"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3c-codex-review-20261208/m3c-backend-tests.log",
+      "bytes": 189,
+      "sha256": "71aa70e5d0486ce242aa7bda015068c1db48c8ffb6089d14b6bde54bde844f2e"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3c-codex-review-20261208/m3c-backend-typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3c-codex-review-20261208/m3c-review.cjs",
+      "bytes": 7033,
+      "sha256": "fa9210d60c7fd68862afac48ba67ec67d0a20a1ca321509f185985bf9d86f980"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3c-codex-review-20261208/m3c-review.json",
+      "bytes": 15459,
+      "sha256": "e4bdf084f2124fdb8fe96073619d21f9d0be687130bfb4f45e92bd29b04bfb7d"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3c-codex-review-20261208/m3c-review.log",
+      "bytes": 1356,
+      "sha256": "6f4500270586908b6b8aef8c9b8dabee97d9281a3c70af88a57a348869f3fc4a"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3c-codex-review-20261208/m3c-stage8.log",
+      "bytes": 535,
+      "sha256": "e5021249fa285e7dfd8398b476ffe780707793bc82f1f908c77ee30bf5d7e391"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3c-codex-review-20261208/m3c-web-tests.log",
+      "bytes": 65282,
+      "sha256": "b40172bad1a99fa4ad6be0fb5455ed4eab28cda0bcf2ca204190e642915bec90"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3c-codex-review-20261208/m3c-web-typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3c-codex-review-20261208/summary.json",
+      "bytes": 961,
+      "sha256": "ccb4c21a8e4d7436323480cd2e2c9103e39913b8c3c705754dcc03adf7f2715e"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3c-r1-codex-rereview-20261208/author-m3c-verification.json",
+      "bytes": 15751,
+      "sha256": "9931e9cafb21e9c9d339686fde1ab3651d7a54bcf497fff8ddda1ff3b5ae46dc"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3c-r1-codex-rereview-20261208/m3c-rereview-backend.log",
+      "bytes": 188,
+      "sha256": "bf7be8c2f8a35d6c13b7c845c9434e16d63219a9ed2bff521a85e4e9ac9573bd"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3c-r1-codex-rereview-20261208/m3c-rereview-faults.cjs",
+      "bytes": 935,
+      "sha256": "ae4184fcd61c43e64ea967999a4523ceb6c11358f56bf41908e0f7ee443ffbed"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3c-r1-codex-rereview-20261208/m3c-rereview-faults.json",
+      "bytes": 3477,
+      "sha256": "8ecce3f57a37e58c6d4396977ca24624867a7570348bcacd5d8ca9322379624a"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3c-r1-codex-rereview-20261208/m3c-rereview-stage8.log",
+      "bytes": 535,
+      "sha256": "e5021249fa285e7dfd8398b476ffe780707793bc82f1f908c77ee30bf5d7e391"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3c-r1-codex-rereview-20261208/m3c-rereview-typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3c-r1-codex-rereview-20261208/m3c-rereview.cjs",
+      "bytes": 6161,
+      "sha256": "5b5df71e815043a1ca72e673a309d4afccf4cc6eea6188109d7a40ded8e96b6a"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3c-r1-codex-rereview-20261208/m3c-rereview.json",
+      "bytes": 15060,
+      "sha256": "d490141350fa0c7fe04b4c77baa670fa40cd662dd12ec5eedfd3e7ddf13056f5"
+    },
+    {
+      "path": "docs/audit/region-lab-stage9-m3c-r1-codex-rereview-20261208/summary.json",
+      "bytes": 801,
+      "sha256": "81d63117848be78eaa22068f0776f8025150242a2ef6754a2bf2a8df6e6d14bf"
+    }
+  ],
+  "checks": {
+    "backend": {
+      "suites": 11,
+      "tests": 198,
+      "passed": 198,
+      "command": "pnpm exec jest --runInBand src/modules/region-lab/"
+    },
+    "web": {
+      "tests": 645,
+      "passed": 645,
+      "command": "pnpm test"
+    },
+    "finalNewBackendRegressions": {
+      "passed": 10,
+      "method": "Actual final test file through in-memory TypeScript harness and Jest expect"
+    },
+    "typechecks": {
+      "backend": 0,
+      "web": 0
+    },
+    "scopedLint": {
+      "backend": 0,
+      "web": 0
+    },
+    "faults": {
+      "baselinePassed": true,
+      "total": 6,
+      "detected": 6,
+      "method": "In-memory syntax-valid TS loader mutations; actual new M3d regression assertions; baseline first; no implementation/test file changes",
+      "sourceUnchanged": true
+    },
+    "stage8Protocol": {
+      "format": "stressforge-region-v6-protocol-verification",
+      "protocolId": "region-lab-controlled-fixtures-v6-m4-calibrated",
+      "protocolSha256": "1baef7141c80251dcfbb3cca6d9f6b4f877a0ccb99e4ec682d4fc5048fcfc0c0",
+      "sourceManifestSha256": "3cefca0d3a1ad49d20bb5c9260a6784105b60d2e9ffa30a959cffb119ee42183",
+      "sourceCount": 17,
+      "approvalPresent": true,
+      "approvalAuthorized": false,
+      "initialPilotCount": 8,
+      "initialFitCount": 8,
+      "derivedValidationCount": 150,
+      "maximumTotalCells": 166,
+      "verified": true
+    }
+  },
+  "initialFailuresAndCorrections": [
+    "Initial backend integration type errors (admission return type, autoscaling view enum, union narrowing) corrected without loosening validation.",
+    "New outage fixture initially left an unreachable graph node; corrected zero-share regional routing, preserving outage assertion.",
+    "First web full suite found an over-broad placeholder edit changed a pool-cap assertion; restored both unrelated pool-count expectations to 4. Final 645/645 pass.",
+    "Exact-end READY snapshot was stale; added pre/post same-timestamp refresh and boundary regression.",
+    "New test callbacks and unused lint suppression initially failed zero-warning lint; explicit no-op returns and suppression removal corrected.",
+    "Fault harness first lacked a direct expect module under pnpm; resolved installed expect package. A seventh exploratory forced-abort mutation triggered existing Invalid utilization runtime guard rather than an assertion; excluded from six assertion-based fault claims."
+  ],
+  "limitations": [
+    "Modeled READY busy-slot utilization; no CPU/Kubernetes HPA or real-world autoscaling accuracy claim.",
+    "Not browser-verified or production-built in this source-only task; controlled M4 qualification and later M5/M6/M7 remain.",
+    "M3e DNS remains rejected and unavailable.",
+    "No live services, SQL, native compilation, physical measurement, receipt activation, commit or push.",
+    "No independent reviewer used; mandatory narrow independent review pending."
+  ]
+}

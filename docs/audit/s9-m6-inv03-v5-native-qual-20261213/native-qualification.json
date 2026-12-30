@@ -1,0 +1,69 @@
+{
+    "scope":  "INV03_V5_BOUNDED_NATIVE_QUALIFICATION",
+    "qualifiedUtc":  "2026-12-13T15:00:38.6611593Z",
+    "binaryPath":  "calibration/region-lab/native/inv03-owned-host-tree-v5.dll",
+    "binarySha256":  "5c7402ea32472d310f7dc0f9f6448d397ecc40b35d139f1e2015f65d5c895e20",
+    "sourceSha256":  "29b08ff11192e8261e2943d29b202775a7b51e67d69be693e210faad97acea43",
+    "compilerSha256":  "eca02e6b15cde93009a59a3d129d5a77fb5008f2e1cf62cf573b6737c747ecc3",
+    "casesPassed":  8,
+    "casesTotal":  8,
+    "allPassed":  true,
+    "cases":  {
+                  "case1_x64_struct_abi":  {
+                                               "passed":  true,
+                                               "sizes":  {
+                                                             "JOBOBJECT_EXTENDED_LIMIT_INFORMATION":  144,
+                                                             "Accounting":  48,
+                                                             "STARTUPINFOEX":  112,
+                                                             "SECURITY_ATTRIBUTES":  24,
+                                                             "PROCESS_INFORMATION":  24,
+                                                             "intPtrSize":  8
+                                                         }
+                                           },
+                  "case2_atomic_suspended_assignment":  {
+                                                            "passed":  true,
+                                                            "preActive":  1,
+                                                            "exitCode":  0,
+                                                            "preBytes":  0,
+                                                            "pid":  5088,
+                                                            "stdout":  "HELLO_V5"
+                                                        },
+                  "case3_failed_resume_and_validation":  {
+                                                             "invalidArgRejections":  4,
+                                                             "resumeRefused":  true,
+                                                             "passed":  true
+                                                         },
+                  "case4_independent_watchdog_idle":  {
+                                                          "timedOut":  true,
+                                                          "exitCode":  124,
+                                                          "passed":  true
+                                                      },
+                  "case5_multilevel_descendants_early_root_exit":  {
+                                                                       "passed":  true,
+                                                                       "childPid":  23076,
+                                                                       "closeRefusedWhileLive":  true,
+                                                                       "grandchildPid":  10160,
+                                                                       "descendantsDeadAfterKill":  true,
+                                                                       "activeAfterRootExit":  2
+                                                                   },
+                  "case6_breakaway_refusal":  {
+                                                  "result":  "BREAKAWAY_OK=False;WIN32=5",
+                                                  "errorAccessDenied":  true,
+                                                  "passed":  true
+                                              },
+                  "case7_non_inherited_job_and_exclusive_stdio":  {
+                                                                      "childJobQuery":  "JOB_QUERY_EXC=SEHException",
+                                                                      "parentPositiveControlQuery":  true,
+                                                                      "createNewErrorCode":  80,
+                                                                      "stderrCaptured":  "STDERR_CAPTURED_V5",
+                                                                      "passed":  true
+                                                                  },
+                  "case8_unexpected_parent_death_kill_on_close":  {
+                                                                      "deadAfterParentKill":  true,
+                                                                      "childPid":  21820,
+                                                                      "aliveBeforeParentKill":  true,
+                                                                      "midParentPid":  9788,
+                                                                      "passed":  true
+                                                                  }
+              }
+}

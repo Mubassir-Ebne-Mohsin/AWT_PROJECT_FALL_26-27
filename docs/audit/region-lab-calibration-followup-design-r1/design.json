@@ -1,0 +1,7155 @@
+{
+  "format": "RL_SV_FOLLOWUP_DESIGN_R1",
+  "status": "PROPOSED_DESIGN_ONLY_NOT_EXECUTABLE_OR_REGISTERED",
+  "authorization": {
+    "implementation": false,
+    "newOfflinePredictions": false,
+    "nativeCompilation": false,
+    "nativeLoading": false,
+    "physicalExecution": false,
+    "attemptsAuthorized": 0,
+    "gateChanges": false,
+    "productionPromotion": false
+  },
+  "scope": {
+    "completedNow": "DOCUMENTATION_AND_NONEXECUTABLE_DESIGN_DATA_ONLY",
+    "futureOffline": "BOUNDED_SENSITIVITY_SCREEN_NOT_CONFIRMATORY_ACCEPTANCE",
+    "futurePhysical": "OPTIONAL_PAIRED_DRIFT_PROBES_ONLY",
+    "historicalNumericalAccepted": false,
+    "releaseAccepted": false,
+    "productionCalibrated": false
+  },
+  "evidence": {
+    "repositoryCheckpoint": "4892ec608d79f80f3f0fef5836905103616f0d34",
+    "campaignReportPath": "docs/audit/region-lab-service-variability-campaign-r2/runs/campaign-r2-20261225T094536Z/campaign-report.json",
+    "campaignReportSha256": "cb3395f6a390a07fdc184d826299659fb55e8062d8b5ad081095d6e9a34abbdc",
+    "diagnosticResultPath": "docs/audit/region-lab-service-variability-diagnostics-r1/run1/result.json",
+    "diagnosticResultSha256": "1167464d9772c808da9b70e165ddd1e5f77c64294ab63b0f9504ad5e009762ad",
+    "preservationSha256": "1707b0ecf2f6928404776e16f6c3f792318c8c5ce716cebb6afe36d9efeddb75"
+  },
+  "rules": {
+    "maxRoots": 20000,
+    "maxEvents": 160000,
+    "maxRowBytes": 2048,
+    "maxRawBytes": 33554432,
+    "maxMonitorSamples": 2000,
+    "monitorIntervalMs": 500,
+    "monitorMaxGapMs": 1000,
+    "minAvailableBeforeMiB": 2048,
+    "minAvailableDuringMiB": 1536,
+    "minCpus": 4,
+    "generatorP99Ms": 5,
+    "generatorMaxMs": 50,
+    "minSuccesses": 1000,
+    "maxInputBytes": 92160,
+    "maxEngineEvents": 2000000,
+    "maxEngineWallMs": 45000,
+    "maxEngineBytes": 268435456,
+    "maxResultBytes": 2097152,
+    "throughputRelative": 0.1,
+    "p50Relative": 0.15,
+    "p50AbsoluteMs": 1,
+    "p95Relative": 0.2,
+    "p95AbsoluteMs": 2,
+    "errorRelative": 0.2,
+    "errorAbsolute": 0.01,
+    "improvementRelative": 0.2,
+    "materialGapFloor": 0.05
+  },
+  "rulesSha256": "475226cd4881c90c97ff921abd71318a04dc5f9d9f173744768bd8418784e005",
+  "seeds": {
+    "derivation": "SHA256 UTF8(rl-sv-followup-design-r1|key), first uint32 little-endian; zero/collision fails design validation; no outcome-driven replacement",
+    "legacy": [
+      314159,
+      271828,
+      161803
+    ],
+    "freshNominal": [
+      1201613866,
+      138893651,
+      4082020412,
+      1851003110,
+      2142168945,
+      2590119878,
+      353045902,
+      1977935729,
+      1762966055
+    ],
+    "joint": [
+      2567038281,
+      1104184792,
+      1401891711,
+      2855757875
+    ]
+  },
+  "fixedExposures": {
+    "rateAnchor": "ORIGINAL_FROZEN_POINT_FIT_TOTAL_MEAN",
+    "ratesAndMeasurementWindows": "EXACT_R2_PLAN_VALUES_PER_FAMILY_LOAD",
+    "profilePerturbationsMustNotChangeOfferedRate": true,
+    "newBuilderRequired": true,
+    "oldAdapterAndSeedGuardsUnchanged": true,
+    "bootstrapProfiles": [
+      {
+        "id": "C-L32-B0",
+        "family": "C",
+        "blockRoots": 32,
+        "draw": 0,
+        "seed": 3636108219,
+        "trainingSource": "fit/C",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "C-L32-B1",
+        "family": "C",
+        "blockRoots": 32,
+        "draw": 1,
+        "seed": 888156800,
+        "trainingSource": "fit/C",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "C-L32-B2",
+        "family": "C",
+        "blockRoots": 32,
+        "draw": 2,
+        "seed": 1000949862,
+        "trainingSource": "fit/C",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "C-L32-B3",
+        "family": "C",
+        "blockRoots": 32,
+        "draw": 3,
+        "seed": 2658654718,
+        "trainingSource": "fit/C",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "C-L32-B4",
+        "family": "C",
+        "blockRoots": 32,
+        "draw": 4,
+        "seed": 1353079003,
+        "trainingSource": "fit/C",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "C-L32-B5",
+        "family": "C",
+        "blockRoots": 32,
+        "draw": 5,
+        "seed": 2942996742,
+        "trainingSource": "fit/C",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "C-L32-B6",
+        "family": "C",
+        "blockRoots": 32,
+        "draw": 6,
+        "seed": 1516131312,
+        "trainingSource": "fit/C",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "C-L32-B7",
+        "family": "C",
+        "blockRoots": 32,
+        "draw": 7,
+        "seed": 914537777,
+        "trainingSource": "fit/C",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "C-L128-B0",
+        "family": "C",
+        "blockRoots": 128,
+        "draw": 0,
+        "seed": 3194472535,
+        "trainingSource": "fit/C",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "C-L128-B1",
+        "family": "C",
+        "blockRoots": 128,
+        "draw": 1,
+        "seed": 517308676,
+        "trainingSource": "fit/C",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "C-L128-B2",
+        "family": "C",
+        "blockRoots": 128,
+        "draw": 2,
+        "seed": 471280243,
+        "trainingSource": "fit/C",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "C-L128-B3",
+        "family": "C",
+        "blockRoots": 128,
+        "draw": 3,
+        "seed": 656608128,
+        "trainingSource": "fit/C",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "C-L128-B4",
+        "family": "C",
+        "blockRoots": 128,
+        "draw": 4,
+        "seed": 3776727247,
+        "trainingSource": "fit/C",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "C-L128-B5",
+        "family": "C",
+        "blockRoots": 128,
+        "draw": 5,
+        "seed": 335804656,
+        "trainingSource": "fit/C",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "C-L128-B6",
+        "family": "C",
+        "blockRoots": 128,
+        "draw": 6,
+        "seed": 186535421,
+        "trainingSource": "fit/C",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "C-L128-B7",
+        "family": "C",
+        "blockRoots": 128,
+        "draw": 7,
+        "seed": 155558672,
+        "trainingSource": "fit/C",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "V-L32-B0",
+        "family": "V",
+        "blockRoots": 32,
+        "draw": 0,
+        "seed": 2887430462,
+        "trainingSource": "fit/V",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "V-L32-B1",
+        "family": "V",
+        "blockRoots": 32,
+        "draw": 1,
+        "seed": 2337561591,
+        "trainingSource": "fit/V",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "V-L32-B2",
+        "family": "V",
+        "blockRoots": 32,
+        "draw": 2,
+        "seed": 600438519,
+        "trainingSource": "fit/V",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "V-L32-B3",
+        "family": "V",
+        "blockRoots": 32,
+        "draw": 3,
+        "seed": 2280716868,
+        "trainingSource": "fit/V",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "V-L32-B4",
+        "family": "V",
+        "blockRoots": 32,
+        "draw": 4,
+        "seed": 1934050392,
+        "trainingSource": "fit/V",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "V-L32-B5",
+        "family": "V",
+        "blockRoots": 32,
+        "draw": 5,
+        "seed": 4147990486,
+        "trainingSource": "fit/V",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "V-L32-B6",
+        "family": "V",
+        "blockRoots": 32,
+        "draw": 6,
+        "seed": 3219918497,
+        "trainingSource": "fit/V",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "V-L32-B7",
+        "family": "V",
+        "blockRoots": 32,
+        "draw": 7,
+        "seed": 3719051019,
+        "trainingSource": "fit/V",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "V-L128-B0",
+        "family": "V",
+        "blockRoots": 128,
+        "draw": 0,
+        "seed": 337424894,
+        "trainingSource": "fit/V",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "V-L128-B1",
+        "family": "V",
+        "blockRoots": 128,
+        "draw": 1,
+        "seed": 2589727430,
+        "trainingSource": "fit/V",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "V-L128-B2",
+        "family": "V",
+        "blockRoots": 128,
+        "draw": 2,
+        "seed": 4117268855,
+        "trainingSource": "fit/V",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "V-L128-B3",
+        "family": "V",
+        "blockRoots": 128,
+        "draw": 3,
+        "seed": 4234049927,
+        "trainingSource": "fit/V",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "V-L128-B4",
+        "family": "V",
+        "blockRoots": 128,
+        "draw": 4,
+        "seed": 135614707,
+        "trainingSource": "fit/V",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "V-L128-B5",
+        "family": "V",
+        "blockRoots": 128,
+        "draw": 5,
+        "seed": 4017051144,
+        "trainingSource": "fit/V",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "V-L128-B6",
+        "family": "V",
+        "blockRoots": 128,
+        "draw": 6,
+        "seed": 3258621087,
+        "trainingSource": "fit/V",
+        "diagnosticOnly": true
+      },
+      {
+        "id": "V-L128-B7",
+        "family": "V",
+        "blockRoots": 128,
+        "draw": 7,
+        "seed": 3081885740,
+        "trainingSource": "fit/V",
+        "diagnosticOnly": true
+      }
+    ],
+    "pairedResampling": [
+      "app",
+      "stub",
+      "hold"
+    ],
+    "fitTrainingOnly": true,
+    "minimumNominalBlocks": 8,
+    "physicalRepeatComparisonCount": 3,
+    "familyLoadAnchors": [
+      {
+        "family": "C",
+        "rho": "0.20",
+        "rateRps": 7.938199679574496,
+        "warmupMs": 20000,
+        "measurementMs": 189000,
+        "drainMs": 5000,
+        "deadlineMs": 2000,
+        "waitingCapacity": 100,
+        "rateAnchorFitHash": "c04a6fe31c20231856a933483905f92fce4654bfb934653892b6a76fa1015ee1"
+      },
+      {
+        "family": "C",
+        "rho": "0.50",
+        "rateRps": 19.845499198936242,
+        "warmupMs": 20000,
+        "measurementMs": 189000,
+        "drainMs": 5000,
+        "deadlineMs": 2000,
+        "waitingCapacity": 100,
+        "rateAnchorFitHash": "c04a6fe31c20231856a933483905f92fce4654bfb934653892b6a76fa1015ee1"
+      },
+      {
+        "family": "C",
+        "rho": "0.80",
+        "rateRps": 31.752798718297985,
+        "warmupMs": 20000,
+        "measurementMs": 189000,
+        "drainMs": 5000,
+        "deadlineMs": 2000,
+        "waitingCapacity": 100,
+        "rateAnchorFitHash": "c04a6fe31c20231856a933483905f92fce4654bfb934653892b6a76fa1015ee1"
+      },
+      {
+        "family": "V",
+        "rho": "0.20",
+        "rateRps": 7.911681657125768,
+        "warmupMs": 20000,
+        "measurementMs": 190000,
+        "drainMs": 5000,
+        "deadlineMs": 2000,
+        "waitingCapacity": 100,
+        "rateAnchorFitHash": "0e546211b28a8ce545a39f0ad20f24cd182d9255e0a8556b8a1d95e4a91eec7f"
+      },
+      {
+        "family": "V",
+        "rho": "0.50",
+        "rateRps": 19.779204142814418,
+        "warmupMs": 20000,
+        "measurementMs": 190000,
+        "drainMs": 5000,
+        "deadlineMs": 2000,
+        "waitingCapacity": 100,
+        "rateAnchorFitHash": "0e546211b28a8ce545a39f0ad20f24cd182d9255e0a8556b8a1d95e4a91eec7f"
+      },
+      {
+        "family": "V",
+        "rho": "0.80",
+        "rateRps": 31.64672662850307,
+        "warmupMs": 20000,
+        "measurementMs": 190000,
+        "drainMs": 5000,
+        "deadlineMs": 2000,
+        "waitingCapacity": 100,
+        "rateAnchorFitHash": "0e546211b28a8ce545a39f0ad20f24cd182d9255e0a8556b8a1d95e4a91eec7f"
+      }
+    ]
+  },
+  "offline": {
+    "nominalRecords": 144,
+    "jointRecords": 768,
+    "totalRecords": 912,
+    "observedComparisonPairs": 2736,
+    "predictionsPerBatch": 48,
+    "logicalBatches": 19,
+    "batches": [
+      {
+        "id": "nominal-00",
+        "phase": "nominal",
+        "records": 48,
+        "workHash": "d3b0d9757a9a03f371d974b8bb48276e6daa9e7752480d509ec87ea333c45a38",
+        "entries": [
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 314159,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 271828,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 161803,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1201613866,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 138893651,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 4082020412,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1851003110,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2142168945,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2590119878,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 353045902,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1977935729,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1762966055,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 314159,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 271828,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 161803,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1201613866,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 138893651,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 4082020412,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1851003110,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2142168945,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2590119878,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 353045902,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1977935729,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1762966055,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 314159,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 271828,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 161803,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1201613866,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 138893651,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 4082020412,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1851003110,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2142168945,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2590119878,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 353045902,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1977935729,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1762966055,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 314159,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 271828,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 161803,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1201613866,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 138893651,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 4082020412,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1851003110,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2142168945,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2590119878,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 353045902,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1977935729,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1762966055,
+            "profile": "FROZEN_R2_POINT_FIT"
+          }
+        ]
+      },
+      {
+        "id": "nominal-01",
+        "phase": "nominal",
+        "records": 48,
+        "workHash": "7e9b1970842c5082000419cf7a0b848f83e3940cd2ea7f08a87960b758719ecf",
+        "entries": [
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 314159,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 271828,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 161803,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1201613866,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 138893651,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 4082020412,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1851003110,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2142168945,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2590119878,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 353045902,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1977935729,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1762966055,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 314159,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 271828,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 161803,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1201613866,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 138893651,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 4082020412,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1851003110,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2142168945,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2590119878,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 353045902,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1977935729,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1762966055,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 314159,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 271828,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 161803,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1201613866,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 138893651,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 4082020412,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1851003110,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2142168945,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2590119878,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 353045902,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1977935729,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1762966055,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 314159,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 271828,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 161803,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1201613866,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 138893651,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 4082020412,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1851003110,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2142168945,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2590119878,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 353045902,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1977935729,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1762966055,
+            "profile": "FROZEN_R2_POINT_FIT"
+          }
+        ]
+      },
+      {
+        "id": "nominal-02",
+        "phase": "nominal",
+        "records": 48,
+        "workHash": "03757fc6b34bffcae5f44edbd80a7b88ca3bbc4ed252581f975ef687673b897b",
+        "entries": [
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 314159,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 271828,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 161803,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1201613866,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 138893651,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 4082020412,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1851003110,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2142168945,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2590119878,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 353045902,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1977935729,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1762966055,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 314159,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 271828,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 161803,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1201613866,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 138893651,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 4082020412,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1851003110,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2142168945,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2590119878,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 353045902,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1977935729,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1762966055,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 314159,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 271828,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 161803,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1201613866,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 138893651,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 4082020412,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1851003110,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2142168945,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2590119878,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 353045902,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1977935729,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1762966055,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 314159,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 271828,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 161803,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1201613866,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 138893651,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 4082020412,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1851003110,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2142168945,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2590119878,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 353045902,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1977935729,
+            "profile": "FROZEN_R2_POINT_FIT"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1762966055,
+            "profile": "FROZEN_R2_POINT_FIT"
+          }
+        ]
+      },
+      {
+        "id": "joint-00",
+        "phase": "joint",
+        "records": 48,
+        "workHash": "12b91c0ca6f75d9cb4db88d839e35c696edbd2241771b9f5fe3dcca19bc898ab",
+        "entries": [
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L32-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L32-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L32-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L32-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L32-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L32-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L32-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L32-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L32-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L32-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L32-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L32-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L32-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L32-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L32-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L32-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L32-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L32-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L32-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L32-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L32-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L32-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L32-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L32-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L32-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L32-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L32-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L32-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L32-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L32-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L32-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L32-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L32-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L32-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L32-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L32-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L32-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L32-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L32-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L32-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L32-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L32-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L32-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L32-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L32-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L32-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L32-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L32-B1"
+          }
+        ]
+      },
+      {
+        "id": "joint-01",
+        "phase": "joint",
+        "records": 48,
+        "workHash": "1f0cc54e3681a90f8fcafdf188cf545fd49bf979c49570b19687a4d728f09d11",
+        "entries": [
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L32-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L32-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L32-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L32-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L32-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L32-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L32-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L32-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L32-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L32-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L32-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L32-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L32-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L32-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L32-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L32-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L32-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L32-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L32-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L32-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L32-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L32-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L32-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L32-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L32-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L32-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L32-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L32-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L32-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L32-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L32-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L32-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L32-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L32-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L32-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L32-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L32-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L32-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L32-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L32-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L32-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L32-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L32-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L32-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L32-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L32-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L32-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L32-B3"
+          }
+        ]
+      },
+      {
+        "id": "joint-02",
+        "phase": "joint",
+        "records": 48,
+        "workHash": "8d484eb9e304ae6cb4286a2388468e8757f8ccc9465819cc3cfe5216495d7714",
+        "entries": [
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L32-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L32-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L32-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L32-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L32-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L32-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L32-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L32-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L32-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L32-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L32-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L32-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L32-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L32-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L32-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L32-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L32-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L32-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L32-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L32-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L32-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L32-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L32-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L32-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L32-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L32-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L32-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L32-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L32-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L32-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L32-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L32-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L32-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L32-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L32-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L32-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L32-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L32-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L32-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L32-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L32-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L32-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L32-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L32-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L32-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L32-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L32-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L32-B5"
+          }
+        ]
+      },
+      {
+        "id": "joint-03",
+        "phase": "joint",
+        "records": 48,
+        "workHash": "8739eae7ceee87f8895647c4b952f184fe6e6ad2cceaf984bbde9fa77c5721bc",
+        "entries": [
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L32-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L32-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L32-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L32-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L32-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L32-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L32-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L32-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L32-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L32-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L32-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L32-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L32-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L32-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L32-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L32-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L32-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L32-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L32-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L32-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L32-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L32-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L32-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L32-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L32-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L32-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L32-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L32-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L32-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L32-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L32-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L32-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L32-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L32-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L32-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L32-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L32-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L32-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L32-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L32-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L32-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L32-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L32-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L32-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L32-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L32-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L32-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L32-B7"
+          }
+        ]
+      },
+      {
+        "id": "joint-04",
+        "phase": "joint",
+        "records": 48,
+        "workHash": "cd43eb05eff15efe829332dac701d2a1b9fab755ba18e2b17356f1f1436d2e14",
+        "entries": [
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L128-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L128-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L128-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L128-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L128-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L128-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L128-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L128-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L128-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L128-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L128-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L128-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L128-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L128-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L128-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L128-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L128-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L128-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L128-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L128-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L128-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L128-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L128-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L128-B0"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L128-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L128-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L128-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L128-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L128-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L128-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L128-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L128-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L128-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L128-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L128-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L128-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L128-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L128-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L128-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L128-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L128-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L128-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L128-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L128-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L128-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L128-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L128-B1"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L128-B1"
+          }
+        ]
+      },
+      {
+        "id": "joint-05",
+        "phase": "joint",
+        "records": 48,
+        "workHash": "b30638a87d1b5966ff84472a7e65cefb9f64d22b44776a7d63749b32a79b19d1",
+        "entries": [
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L128-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L128-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L128-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L128-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L128-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L128-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L128-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L128-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L128-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L128-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L128-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L128-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L128-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L128-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L128-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L128-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L128-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L128-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L128-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L128-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L128-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L128-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L128-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L128-B2"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L128-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L128-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L128-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L128-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L128-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L128-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L128-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L128-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L128-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L128-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L128-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L128-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L128-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L128-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L128-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L128-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L128-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L128-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L128-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L128-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L128-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L128-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L128-B3"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L128-B3"
+          }
+        ]
+      },
+      {
+        "id": "joint-06",
+        "phase": "joint",
+        "records": 48,
+        "workHash": "21eba516f3da586b21cf6320fb4e6c6313f6d9a39485682678b9e67c30fa5001",
+        "entries": [
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L128-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L128-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L128-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L128-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L128-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L128-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L128-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L128-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L128-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L128-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L128-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L128-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L128-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L128-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L128-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L128-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L128-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L128-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L128-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L128-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L128-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L128-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L128-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L128-B4"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L128-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L128-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L128-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L128-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L128-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L128-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L128-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L128-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L128-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L128-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L128-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L128-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L128-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L128-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L128-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L128-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L128-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L128-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L128-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L128-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L128-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L128-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L128-B5"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L128-B5"
+          }
+        ]
+      },
+      {
+        "id": "joint-07",
+        "phase": "joint",
+        "records": 48,
+        "workHash": "50fb37921a56d57e439a7698a0973cbccc42d61b48b2047f8c187f1d44660351",
+        "entries": [
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L128-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L128-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L128-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L128-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L128-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L128-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L128-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L128-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L128-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L128-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L128-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L128-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L128-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L128-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L128-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L128-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L128-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L128-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L128-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L128-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L128-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L128-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L128-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L128-B6"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L128-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L128-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L128-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L128-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L128-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L128-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L128-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L128-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L128-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L128-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L128-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L128-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L128-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L128-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L128-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L128-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "C-L128-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "C-L128-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "C-L128-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "C-L128-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "C-L128-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "C-L128-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "C-L128-B7"
+          },
+          {
+            "family": "C",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "C-L128-B7"
+          }
+        ]
+      },
+      {
+        "id": "joint-08",
+        "phase": "joint",
+        "records": 48,
+        "workHash": "5aaed4e7248f07056fac04c3c5f5a9e1bd8d7a9d5019d7ed98f0492bf4c62c67",
+        "entries": [
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L32-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L32-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L32-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L32-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L32-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L32-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L32-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L32-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L32-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L32-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L32-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L32-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L32-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L32-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L32-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L32-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L32-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L32-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L32-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L32-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L32-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L32-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L32-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L32-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L32-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L32-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L32-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L32-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L32-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L32-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L32-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L32-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L32-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L32-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L32-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L32-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L32-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L32-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L32-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L32-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L32-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L32-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L32-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L32-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L32-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L32-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L32-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L32-B1"
+          }
+        ]
+      },
+      {
+        "id": "joint-09",
+        "phase": "joint",
+        "records": 48,
+        "workHash": "66283e65d3db06ff0ea25db4ee7fb5f29a29ed59e2ead815d300184bf6cdf038",
+        "entries": [
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L32-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L32-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L32-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L32-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L32-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L32-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L32-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L32-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L32-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L32-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L32-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L32-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L32-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L32-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L32-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L32-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L32-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L32-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L32-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L32-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L32-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L32-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L32-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L32-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L32-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L32-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L32-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L32-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L32-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L32-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L32-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L32-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L32-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L32-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L32-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L32-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L32-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L32-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L32-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L32-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L32-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L32-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L32-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L32-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L32-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L32-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L32-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L32-B3"
+          }
+        ]
+      },
+      {
+        "id": "joint-10",
+        "phase": "joint",
+        "records": 48,
+        "workHash": "27352e58117e9528c550eb7ee545574e7648267a270da100ce88cd6a6f9ff9a3",
+        "entries": [
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L32-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L32-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L32-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L32-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L32-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L32-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L32-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L32-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L32-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L32-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L32-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L32-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L32-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L32-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L32-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L32-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L32-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L32-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L32-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L32-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L32-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L32-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L32-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L32-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L32-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L32-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L32-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L32-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L32-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L32-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L32-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L32-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L32-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L32-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L32-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L32-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L32-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L32-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L32-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L32-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L32-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L32-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L32-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L32-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L32-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L32-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L32-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L32-B5"
+          }
+        ]
+      },
+      {
+        "id": "joint-11",
+        "phase": "joint",
+        "records": 48,
+        "workHash": "a48707f1b8342664966aa4448592b4bc34660c404035fe966c3c282db0a9602b",
+        "entries": [
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L32-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L32-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L32-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L32-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L32-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L32-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L32-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L32-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L32-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L32-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L32-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L32-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L32-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L32-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L32-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L32-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L32-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L32-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L32-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L32-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L32-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L32-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L32-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L32-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L32-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L32-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L32-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L32-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L32-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L32-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L32-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L32-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L32-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L32-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L32-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L32-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L32-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L32-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L32-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L32-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L32-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L32-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L32-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L32-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L32-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L32-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L32-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L32-B7"
+          }
+        ]
+      },
+      {
+        "id": "joint-12",
+        "phase": "joint",
+        "records": 48,
+        "workHash": "58bfd14b12d1074acdf38dae2f6197ab949aeb45adbe5412f3deca0bcb8dd1d9",
+        "entries": [
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L128-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L128-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L128-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L128-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L128-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L128-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L128-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L128-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L128-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L128-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L128-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L128-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L128-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L128-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L128-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L128-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L128-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L128-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L128-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L128-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L128-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L128-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L128-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L128-B0"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L128-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L128-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L128-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L128-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L128-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L128-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L128-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L128-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L128-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L128-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L128-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L128-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L128-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L128-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L128-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L128-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L128-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L128-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L128-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L128-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L128-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L128-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L128-B1"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L128-B1"
+          }
+        ]
+      },
+      {
+        "id": "joint-13",
+        "phase": "joint",
+        "records": 48,
+        "workHash": "2cc7e5d1b8c9b56916ab8923f7e2d34608496e9d394ec40fa9777c081eda5dfe",
+        "entries": [
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L128-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L128-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L128-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L128-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L128-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L128-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L128-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L128-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L128-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L128-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L128-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L128-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L128-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L128-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L128-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L128-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L128-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L128-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L128-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L128-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L128-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L128-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L128-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L128-B2"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L128-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L128-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L128-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L128-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L128-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L128-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L128-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L128-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L128-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L128-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L128-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L128-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L128-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L128-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L128-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L128-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L128-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L128-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L128-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L128-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L128-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L128-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L128-B3"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L128-B3"
+          }
+        ]
+      },
+      {
+        "id": "joint-14",
+        "phase": "joint",
+        "records": 48,
+        "workHash": "f36b9677d502174cb9d09453a003c66c7c864b3c3934f5c1c533d4bad57cf426",
+        "entries": [
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L128-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L128-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L128-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L128-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L128-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L128-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L128-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L128-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L128-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L128-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L128-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L128-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L128-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L128-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L128-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L128-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L128-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L128-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L128-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L128-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L128-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L128-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L128-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L128-B4"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L128-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L128-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L128-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L128-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L128-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L128-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L128-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L128-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L128-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L128-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L128-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L128-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L128-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L128-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L128-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L128-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L128-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L128-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L128-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L128-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L128-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L128-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L128-B5"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L128-B5"
+          }
+        ]
+      },
+      {
+        "id": "joint-15",
+        "phase": "joint",
+        "records": 48,
+        "workHash": "6ee03d76dddcfefa989de063d3f9b58a072f023d1fcc718c3b199d2df5161918",
+        "entries": [
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L128-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L128-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L128-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L128-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L128-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L128-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L128-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L128-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L128-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L128-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L128-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L128-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L128-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L128-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L128-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L128-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L128-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L128-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L128-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L128-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L128-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L128-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L128-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L128-B6"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L128-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L128-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L128-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L128-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L128-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L128-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L128-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.20",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L128-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L128-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L128-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L128-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L128-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L128-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L128-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L128-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.50",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L128-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2567038281,
+            "profile": "V-L128-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1104184792,
+            "profile": "V-L128-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 1401891711,
+            "profile": "V-L128-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "M",
+            "seed": 2855757875,
+            "profile": "V-L128-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2567038281,
+            "profile": "V-L128-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1104184792,
+            "profile": "V-L128-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 1401891711,
+            "profile": "V-L128-B7"
+          },
+          {
+            "family": "V",
+            "rho": "0.80",
+            "candidate": "D",
+            "seed": 2855757875,
+            "profile": "V-L128-B7"
+          }
+        ]
+      }
+    ],
+    "concurrency": 1,
+    "nodeOldSpaceMiB": 256,
+    "maxBatchWallMs": 300000,
+    "maxPerPredictionWallMs": 45000,
+    "maxPerPredictionResultBytes": 2097152,
+    "maxFullRecordBytes": 3145728,
+    "artifactReserveBeforePredictionBytes": 3211264,
+    "failureManifestReserveBytes": 65536,
+    "automaticRetry": false,
+    "missingnessPolicy": "RETAIN_ALL; NO CLAMP, REDRAW, IMPUTATION OR PARTIAL-GRID VARIANCE DECOMPOSITION",
+    "outputRetention": "FULL_RAW_SCENARIO_ADAPTED_INPUT_HASH_FIT_DERIVATION_SEED_SOURCE_DEPENDENCY_HASHES_AND_ERRORS",
+    "maxOfflineInvocationWallMs": 300000,
+    "maxPlannedOfflineInvocations": 3,
+    "maxCumulativeOfflineWallMs": 900000,
+    "batchDoesNotResetInvocationDeadline": true,
+    "reserveWallMsBeforePrediction": 75000,
+    "continuationPolicy": "UNSTARTED_WORK_ONLY_IN_A_SEPARATELY_REGISTERED_SLOT; COMPLETED_OR_FAILED_RECORDS_NEVER_RETRIED"
+  },
+  "uncertainty": {
+    "classification": "FINITE_GRID_SENSITIVITY_NOT_JOINT_95_PERCENT_COVERAGE",
+    "fitDrawsPerFamilyPerBlock": 8,
+    "jointSeedsPerProfile": 4,
+    "allBlockPanelsReportedSeparately": true,
+    "seedOnlyScreenUsesAll12Seeds": true,
+    "balancedDecomposition": [
+      "between_fit_mean_square",
+      "between_seed_mean_square",
+      "interaction_mean_square"
+    ],
+    "originalThreeSeedGateUnchanged": true,
+    "noFavorableSeedSelection": true,
+    "noNewAcceptanceRule": true
+  },
+  "timingDrift": {
+    "offlineResiduals": "OBSERVED_APP_DURATION_MINUS_TARGET; OBSERVED_STUB_DURATION_MINUS_5MS; SERIAL_AND_QUARTER_ANALYSIS_NO_CAUSAL_CLOCK_CLAIM",
+    "prospectiveProtocol": "NEW_VERSIONED_PROBE_SCHEMA_AND_COLLECTOR_REQUIRED",
+    "workloadsPairedAcrossPositions": true,
+    "repeatedWorkloadsAreNotIndependentArrivals": true,
+    "probePlans": [
+      {
+        "id": "drift-01-C",
+        "family": "C",
+        "position": "early",
+        "sharedWorkloadKey": "prospective-drift-workload/C",
+        "streamSeed": 1618434440,
+        "rateRps": 5,
+        "warmupMs": 20000,
+        "measurementMs": 240000,
+        "drainMs": 5000,
+        "plannedWorkMs": 265000,
+        "role": "DIAGNOSTIC_ONLY_NOT_TRAINING_OR_ACCEPTANCE"
+      },
+      {
+        "id": "drift-02-V",
+        "family": "V",
+        "position": "early",
+        "sharedWorkloadKey": "prospective-drift-workload/V",
+        "streamSeed": 2381906823,
+        "rateRps": 5,
+        "warmupMs": 20000,
+        "measurementMs": 240000,
+        "drainMs": 5000,
+        "plannedWorkMs": 265000,
+        "role": "DIAGNOSTIC_ONLY_NOT_TRAINING_OR_ACCEPTANCE"
+      },
+      {
+        "id": "drift-03-V",
+        "family": "V",
+        "position": "middle",
+        "sharedWorkloadKey": "prospective-drift-workload/V",
+        "streamSeed": 2381906823,
+        "rateRps": 5,
+        "warmupMs": 20000,
+        "measurementMs": 240000,
+        "drainMs": 5000,
+        "plannedWorkMs": 265000,
+        "role": "DIAGNOSTIC_ONLY_NOT_TRAINING_OR_ACCEPTANCE"
+      },
+      {
+        "id": "drift-04-C",
+        "family": "C",
+        "position": "middle",
+        "sharedWorkloadKey": "prospective-drift-workload/C",
+        "streamSeed": 1618434440,
+        "rateRps": 5,
+        "warmupMs": 20000,
+        "measurementMs": 240000,
+        "drainMs": 5000,
+        "plannedWorkMs": 265000,
+        "role": "DIAGNOSTIC_ONLY_NOT_TRAINING_OR_ACCEPTANCE"
+      },
+      {
+        "id": "drift-05-C",
+        "family": "C",
+        "position": "late",
+        "sharedWorkloadKey": "prospective-drift-workload/C",
+        "streamSeed": 1618434440,
+        "rateRps": 5,
+        "warmupMs": 20000,
+        "measurementMs": 240000,
+        "drainMs": 5000,
+        "plannedWorkMs": 265000,
+        "role": "DIAGNOSTIC_ONLY_NOT_TRAINING_OR_ACCEPTANCE"
+      },
+      {
+        "id": "drift-06-V",
+        "family": "V",
+        "position": "late",
+        "sharedWorkloadKey": "prospective-drift-workload/V",
+        "streamSeed": 2381906823,
+        "rateRps": 5,
+        "warmupMs": 20000,
+        "measurementMs": 240000,
+        "drainMs": 5000,
+        "plannedWorkMs": 265000,
+        "role": "DIAGNOSTIC_ONLY_NOT_TRAINING_OR_ACCEPTANCE"
+      }
+    ],
+    "totalProposedProbes": 6,
+    "totalAuthorizedProbes": 0,
+    "totalPlannedWorkerMs": 1590000,
+    "jobWorkMaxMs": 300000,
+    "cleanupMaxMs": 30000,
+    "pairedCohort": "SCHEDULED_ROOTS_IN_MEASUREMENT; EXACT_ROOT_IDS_AND_TARGETS_MATCH; INCOMPLETE_PAIRS_INCONCLUSIVE",
+    "noRefitFromProbes": true,
+    "noArtificialMemoryOrCpuPressure": true,
+    "qualifiedJobLimits": {
+      "flags": 8968,
+      "jobCommitBytes": 268435456,
+      "processCommitBytes": 268435456,
+      "activeProcessLimit": 2
+    },
+    "acRequired": true,
+    "qualificationReferenceDllSha256": "dc936f9380819f0596fdeda6b623e98dce80e39054e4d141599f21b0a5e3a77a",
+    "r3EngineeringCaseWallMsRemains90000": true
+  },
+  "artifactPolicy": {
+    "maxNewStudyBytes": 67108864,
+    "cumulativeAcrossAllBatchesAndOptionalProbes": true,
+    "existingInputsReferencedByHashNotCopied": true,
+    "physicalAdmissionRequiresPrecomputedCardinalityAndByteBound": true,
+    "insufficientReserveStopsBeforeStartingUnit": true,
+    "noPerBatchCapReset": true
+  },
+  "qualificationBoundaries": [
+    "Current task implements no evaluator, launcher, receipt or new prediction/probe execution.",
+    "Future diagnostic builder uses ordinary public V2 schema/adapter; no private calibration hook or old-guard bypass.",
+    "Golden legacy scenarios and all 27 rules must match before any new offline matrix.",
+    "Future physical protocol requires compatible source/collector tests, fresh pinned packet, reviewed budget admission and separate explicit execution authorization.",
+    "The historical inactive-receipt test remains reported and unchanged; no green historical suite claimed.",
+    "Neither a passing sensitivity screen nor drift-probe completion grants numerical acceptance or production promotion."
+  ]
+}

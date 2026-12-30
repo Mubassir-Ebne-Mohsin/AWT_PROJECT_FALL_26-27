@@ -1,0 +1,72 @@
+{
+  "kind": "synthetic-only identity replacement adversarial probes",
+  "nativeWorkloads": false,
+  "results": [
+    {
+      "role": "parent",
+      "field": "containerId",
+      "calls": [
+        "launch",
+        "replace-containerId",
+        "terminate:job-original",
+        "verify:job-original"
+      ],
+      "passed": true
+    },
+    {
+      "role": "parent",
+      "field": "pid",
+      "calls": [
+        "launch",
+        "replace-pid",
+        "terminate:job-original",
+        "verify:job-original"
+      ],
+      "passed": true
+    },
+    {
+      "role": "parent",
+      "field": "identityToken",
+      "calls": [
+        "launch",
+        "replace-identityToken",
+        "terminate:job-original",
+        "verify:job-original"
+      ],
+      "passed": true
+    },
+    {
+      "role": "worker",
+      "field": "containerId",
+      "calls": [
+        "launch",
+        "replace-containerId",
+        "terminate:job-original",
+        "verify:job-original"
+      ],
+      "passed": true
+    },
+    {
+      "role": "worker",
+      "field": "pid",
+      "calls": [
+        "launch",
+        "replace-pid",
+        "terminate:job-original",
+        "verify:job-original"
+      ],
+      "passed": true
+    },
+    {
+      "role": "worker",
+      "field": "identityToken",
+      "calls": [
+        "launch",
+        "replace-identityToken",
+        "terminate:job-original",
+        "verify:job-original"
+      ],
+      "passed": true
+    }
+  ]
+}

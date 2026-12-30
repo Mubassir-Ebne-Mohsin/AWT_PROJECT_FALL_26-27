@@ -1,0 +1,40 @@
+{
+  "packageSha256": "d2593b14c725e3d8fc1cd803bcc056d27504728bfb72bb382a3d12024b388d29",
+  "finalSourceInventorySha256": "c857ca480852f9d2852d57e82792db9c163f9f17e6fcd707921dfd4743182c75",
+  "sourcePins": 44,
+  "plans": 9,
+  "refChecks": [
+    "calibration/region-lab/timing-feasibility-r1.proposed.json",
+    "calibration/region-lab/timing-feasibility-r1-win32-containment-v4.proposed.json",
+    "calibration/region-lab/approval.timing-feasibility-r1-win32-containment-v4.json",
+    "calibration/region-lab/native/timing-r1-win32-job-broker-v2.cs",
+    "calibration/region-lab/native/timing-r1-win32-job-broker-v2.exe",
+    "docs/audit/stage8-antigravity-takeover/timing-r1-win32-broker-v2/broker-v2-build-provenance.json",
+    "calibration/region-lab/lib/timing-r1-win32-broker-adapter-v2.mjs",
+    "docs/audit/stage8-antigravity-takeover/timing-r1-win32-broker-v2/win32-broker-v2-native-checks.json",
+    "docs/audit/region-lab-calibration-2026-11-28/positive-budget-native-20261130/verification.json",
+    "docs/audit/region-lab-calibration-2026-11-28/positive-budget-native-20261130/native-evidence.json",
+    "docs/audit/stage8-antigravity-takeover/v4-integration-r1-fix-20261201/verification-v2.json",
+    "docs/audit/region-lab-calibration-2026-11-28/checkpoint1-codex-review-20261201/review.json",
+    "docs/CODEX-STAGE8-CHECKPOINT1-REVIEW-2026-12-01.md",
+    "docs/audit/stage8-antigravity-takeover/timing-screen-package-20261201/timing-r1-v4-final-package-20261201.json",
+    "docs/REGION-LAB-TIMING-R1-FINAL-PACKAGE-2026-12-01.md",
+    "docs/audit/stage8-antigravity-takeover/timing-screen-package-20261201/package-verification.json",
+    "docs/CODEX-STAGE8-CHECKPOINT2-REVIEW-2026-12-01.md",
+    "docs/audit/region-lab-calibration-2026-11-28/checkpoint2-codex-review-20261201/review-evidence.json",
+    "docs/audit/region-lab-calibration-2026-11-28/timing-r1-v4-measurement-draft-20261201.json",
+    "docs/REGION-LAB-TIMING-R1-MEASUREMENT-DRAFT-2026-12-01.md"
+  ],
+  "checks": [
+    "exact in-memory activation binding accepted",
+    "isolated mismatch rejected:packageSha256",
+    "isolated mismatch rejected:finalSourceInventorySha256",
+    "isolated mismatch rejected:approvedRunId",
+    "isolated mismatch rejected:containmentProposalSha256",
+    "own consumed ledger rejects new campaign",
+    "active-run per-cell binding accepted",
+    "corrupt active-run ledger rejected"
+  ],
+  "nativeWorkloads": false,
+  "receiptUnchanged": true
+}

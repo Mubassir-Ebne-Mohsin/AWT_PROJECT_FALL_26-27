@@ -1,0 +1,159 @@
+{
+  "format": "pgcpu1-build-review-v4",
+  "executable": false,
+  "compilationAuthorized": false,
+  "nativeExecutionAuthorized": false,
+  "compiler": {
+    "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe",
+    "status": "PRESENT_HASH_ONLY_NOT_EXECUTED",
+    "bytes": 2569576,
+    "sha256": "eca02e6b15cde93009a59a3d129d5a77fb5008f2e1cf62cf573b6737c747ecc3"
+  },
+  "references": {
+    "mscorlib.dll": {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\mscorlib.dll",
+      "status": "PRESENT_HASH_ONLY_NOT_EXECUTED",
+      "bytes": 5495096,
+      "sha256": "94715f6991e2b9dc7481532c05aa99e74a5fff4ee147be541bca27f99e003fc7"
+    },
+    "System.dll": {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\System.dll",
+      "status": "PRESENT_HASH_ONLY_NOT_EXECUTED",
+      "bytes": 3561272,
+      "sha256": "09787b4f38f4f020c6b8a3894146085d4df7b8ae337577ed42d9acf1419660e8"
+    },
+    "System.Core.dll": {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\System.Core.dll",
+      "status": "PRESENT_HASH_ONLY_NOT_EXECUTED",
+      "bytes": 1540408,
+      "sha256": "d1bafee1a4dd7e7bd9adf6859e7b1b654d1b4e0d031a38795e33ba040508c09d"
+    },
+    "System.Web.Extensions.dll": {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\System.Web.Extensions.dll",
+      "status": "PRESENT_HASH_ONLY_NOT_EXECUTED",
+      "bytes": 1832288,
+      "sha256": "6f2545e5ba378f6836ea0fed1067d089181e27dbd3c81e9db418c8bb32e6af51"
+    }
+  },
+  "cppToolchain": {
+    "status": "MISSING_LOCAL_CPP_COMPILER",
+    "compilationAuthorized": false,
+    "checkedBinaries": [
+      "cl.exe",
+      "link.exe",
+      "clang++.exe",
+      "g++.exe",
+      "msbuild.exe",
+      "node-gyp"
+    ],
+    "nodeHeaders": {
+      "node_api.h": {
+        "path": "C:\\Users\\mubas\\AppData\\Local\\node-gyp\\Cache\\24.14.1\\include\\node\\node_api.h",
+        "status": "PRESENT_HASH_ONLY_NOT_EXECUTED",
+        "bytes": 10370,
+        "sha256": "2d4560831e525b47b060ec8a0864ab73993df9e20215ce9f0fe7b24cd31af32a"
+      },
+      "node.lib": {
+        "path": "C:\\Users\\mubas\\AppData\\Local\\node-gyp\\Cache\\24.14.1\\x64\\node.lib",
+        "status": "PRESENT_HASH_ONLY_NOT_EXECUTED",
+        "bytes": 2983368,
+        "sha256": "35fcdd35d3d22e283c0e2e095cc43ef676301bb85f950c344a73d59231bd7e61"
+      }
+    },
+    "note": "Node 24.14.1 N-API headers and x64 node.lib exist in local node-gyp cache, but no 64-bit Windows C++ compiler (MSVC cl.exe/link.exe + Windows SDK) is installed to compile pgcpu1-runtime-thread-v1.cc."
+  },
+  "hostTools": [
+    {
+      "role": "node",
+      "path": "C:\\Program Files\\nodejs\\node.exe",
+      "sha256": "58e74bf02fc5bbacc41dcb8bef089961cd5bddd37830b87784e4fc624d145d1f",
+      "bytes": 91426304,
+      "status": "PRESENT_HASH_ONLY_NOT_EXECUTED"
+    },
+    {
+      "role": "helper-binary",
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\native\\timing-r2-win32-power-status-v2.exe",
+      "repoPath": "calibration/region-lab/native/timing-r2-win32-power-status-v2.exe",
+      "sha256": "78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a91",
+      "bytes": 5120,
+      "status": "PRESENT_HASH_ONLY_NOT_EXECUTED"
+    },
+    {
+      "role": "pg-initdb",
+      "path": "C:\\Program Files\\PostgreSQL\\17\\bin\\initdb.exe",
+      "sha256": "d385519a50d2cd5e143e86c2c10acfe0d44d3039d714c8211b804011bca2409f",
+      "bytes": 245248,
+      "status": "PRESENT_HASH_ONLY_NOT_EXECUTED"
+    },
+    {
+      "role": "pg-postgres",
+      "path": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+      "sha256": "f5dbfd059f8088b9511a02fc014e659369996fc7d3e88e47658b1cfa2fbb02d2",
+      "bytes": 9939456,
+      "status": "PRESENT_HASH_ONLY_NOT_EXECUTED"
+    },
+    {
+      "role": "pg-pg_ctl",
+      "path": "C:\\Program Files\\PostgreSQL\\17\\bin\\pg_ctl.exe",
+      "sha256": "9885ac53af9d67c76c1ddde87c19e6b15539d7c482bca70cd5ead5dad0b7ce3c",
+      "bytes": 132096,
+      "status": "PRESENT_HASH_ONLY_NOT_EXECUTED"
+    },
+    {
+      "role": "pg-createdb",
+      "path": "C:\\Program Files\\PostgreSQL\\17\\bin\\createdb.exe",
+      "sha256": "b0fa5901c3e26e858c8d5882a78b71fa4afc4d38ced45781f13f610717cb03e2",
+      "bytes": 134656,
+      "status": "PRESENT_HASH_ONLY_NOT_EXECUTED"
+    }
+  ],
+  "assemblies": [
+    {
+      "id": "typed-observer-v3",
+      "main": "StressForge.PgCpu1.ObserverV3.PrivateEtwHostV3",
+      "target": "winexe",
+      "platform": "x64",
+      "compilationAuthorized": false,
+      "status": "NOT_BUILT_UNQUALIFIED",
+      "binarySha256": null,
+      "output": "calibration/region-lab/.runtime/pgcpu1-review4/typed-observer-v3.exe",
+      "sources": [
+        "calibration/region-lab/native/pgcpu1-private-etw-host-v3.cs",
+        "calibration/region-lab/native/pgcpu1-win32-etw-v5.cs",
+        "calibration/region-lab/native/pgcpu1-tdh-evidence-emitter-v4.cs",
+        "calibration/region-lab/native/pgcpu1-tdh-property-reader-v2.cs",
+        "calibration/region-lab/native/pgcpu1-runtime-snapshot-v1.cs"
+      ]
+    },
+    {
+      "id": "acquisition-v8",
+      "main": "StressForge.PgCpu1.AcquisitionV8.AcquisitionPrivateHostV8",
+      "target": "winexe",
+      "platform": "x64",
+      "compilationAuthorized": false,
+      "status": "NOT_BUILT_UNQUALIFIED",
+      "binarySha256": null,
+      "output": "calibration/region-lab/.runtime/pgcpu1-review4/acquisition-v8.exe",
+      "sources": [
+        "calibration/region-lab/native/pgcpu1-acquisition-private-host-v8.cs",
+        "calibration/region-lab/native/pgcpu1-acquisition-kernel-v8.cs",
+        "calibration/region-lab/native/pgcpu1-held-descendant-capture-v2.cs"
+      ]
+    },
+    {
+      "id": "runtime-thread-probe-v1",
+      "main": "pgcpu1_runtime_thread_v1",
+      "target": "napi-addon",
+      "platform": "x64",
+      "compilationAuthorized": false,
+      "status": "NOT_BUILT_UNQUALIFIED",
+      "binarySha256": null,
+      "output": "calibration/region-lab/.runtime/pgcpu1-review4/runtime-thread-probe-v1.node",
+      "sources": [
+        "calibration/region-lab/native/pgcpu1-runtime-thread-v1.cc"
+      ]
+    }
+  ],
+  "authorizationRequired": "Install x64 C++ build tools (for N-API probe), pass independent Review 4 package inspection, obtain explicit separate compilation authorization, freeze compiled outputs and runtime DLL/TDH closures, then obtain separate physical execution authorization.",
+  "loadedDllClosure": "UNQUALIFIED_NOT_INFERRED_FROM_STATIC_REFERENCES"
+}

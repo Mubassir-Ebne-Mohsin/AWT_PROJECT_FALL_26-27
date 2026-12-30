@@ -5,6 +5,7 @@ import {
 } from "typeorm";
 import { camelCase, snakeCase } from "typeorm/util/StringUtils";
 import { appConfig } from "@/config/app.config";
+import { databaseTls } from "@/config/database-tls";
 
 /**
  * Snake naming will be used in database operations
@@ -87,11 +88,20 @@ export const dataSourceOptions: DataSourceOptions = {
   password: env.DB_PASSWORD,
   database: env.DB_DATABASE,
   schema: "public",
+  ssl: databaseTls(env.DB_TLS, env.DB_TLS_CA_FILE),
   entities: [__dirname + `/../modules/**/entities/*.entity.${ext}`],
   namingStrategy: new SnakeNamingStrategy(),
   migrations: [__dirname + `/../database/migrations/*.${ext}`],
   logging: false,
   synchronize: false,
+  // Bound acquisition and server work, including lock waits. Server-side cancellation
+  // prevents a timed-out statement from silently committing after the client gives up.
+  extra: {
+    connectionTimeoutMillis: 1000,
+    statement_timeout: 2000,
+    query_timeout: 2200, // query + rollback remain below the five-second outage target
+    idle_in_transaction_session_timeout: 5000,
+  },
 };
 
 export default dataSourceOptions;

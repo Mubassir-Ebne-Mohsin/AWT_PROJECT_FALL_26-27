@@ -1,0 +1,130 @@
+Ran check git status and recent commits
+Analyzed PROJECT-STATE.md:L1-476
+Analyzed REGION-LAB-POSTGRES-FIRST-RUN-DIAGNOSIS.md:L1-23
+Analyzed REGION-LAB-POSTGRES-CORRECTION-ENGINEERING.md:L1-30
+Analyzed HANDOFF-LOG.md:L1-200
+Analyzed PROJECT-STATE.md:L350-476
+Analyzed pg-stability-correction-pool.mjs:L1-40
+Analyzed pg-stability-correction-collector.mjs:L1-55
+Analyzed pg-stability-correction.test.mjs:L1-38
+Analyzed pg-stability-first-run-diagnosis.json:L1-46
+Analyzed pg-stability-correction-checks.json:L1-70
+Analyzed pg-stability-core.mjs:L1-94
+Analyzed pg-stability.synthetic.mjs:L1-33
+Analyzed pg-stability-pool.mjs:L1-39
+Analyzed pg-stability-collector.mjs:L1-67
+Analyzed PROJECT-STATE.md:L113-349
+Ran inspect correction file hashes and audit list
+Analyzed postgres-stability-r1.proposed.json:L1-325
+Ran list pg-stability files and correction artifacts
+Analyzed pg-stability.test.mjs:L1-19
+Ran get correction audit script path
+Analyzed check-pg-correction.cjs:L1-14
+Ran search references to correction modules
+Ran verify correction file hashes unchanged
+
+### Version Inspected (Read-Only Review)
+
+No files changed during this review; all three correction candidate files matched the SHA-256 hashes recorded in [pg-stability-correction-checks.json](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-2026-11-28/pg-stability-correction-checks.json#L53-L57) at `HEAD` `f22701d` (uncommitted working tree, no active claims in [PROJECT-STATE.md](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/PROJECT-STATE.md#L245-L247)):
+
+- [pg-stability-correction-pool.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/pg-stability-correction-pool.mjs) — `f9ab762b3cf10177e69909265674cbf12f7de7108cebf68ff45d1d6b137a3a76`
+- [pg-stability-correction-collector.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/pg-stability-correction-collector.mjs) — `070bc17ce8f920ad022ee316944807923f0eff645a4d53d4504049047ba8db3d`
+- [pg-stability-correction.test.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pg-stability-correction.test.mjs) — `25965095173022437f0b4f6c27e6033b90ba575b960d61a057a7dee8073c2437`
+
+Quick status on the non-defect inspection items:
+- **Single-observation acquisition timestamp:** Verified clean in [pg-stability-correction-pool.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/pg-stability-correction-pool.mjs#L11-L16) and [lines 30–31](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/pg-stability-correction-pool.mjs#L30-L31). `info.acquiredAt = this.clock()` is sampled once in the `acquire` listener, passed directly as `atWorker` to `this.event('acquire', client, info.acquiredAt)`, and read into `record.poolAcquireEventWorker`, including across synchronous handoff during `release()`. No defects found in the pool module.
+- **Physical execution refusal:** Verified clean in [pg-stability-correction-collector.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/pg-stability-correction-collector.mjs#L6). `ensure(kind==='synthetic'&&endpoint?.synthetic===true,'CORRECTION_ENGINEERING_ONLY')` runs before `requirePlan`, timer registration, abort-listener attachment, `endpoint.onMessage` assignment, `sampleHost()`, or `endpoint.start()`. Neither correction module is imported anywhere outside [pg-stability-correction.test.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pg-stability-correction.test.mjs#L5-L6).
+- **Cleanup of tracked timers:** Every handle created via `later()` is stored in `timers` and cleared in `finally` ([lines 9, 49](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/pg-stability-correction-collector.mjs#L9)), and `monitor()` checks `if (!monitoring) return;` before rearming.
+
+---
+
+### A. Findings (Ordered by Severity)
+
+#### 1. [Medium] Uncancelled `expire` timers keep firing and rearming after clients have already completed (and lack an `aborted` guard)
+- **File & lines:** [pg-stability-correction-collector.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/pg-stability-correction-collector.mjs#L14) and [line 43](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/pg-stability-correction-collector.mjs#L43)
+- **Trigger:** Every dispatched root schedules `expire` for `c.scheduledParent + 1000 - now()`, and `terminal()` never cancels that timer when the request settles (`success`, `error`, or `queue_full`). Furthermore, `expire` does not check `c.status !== 'pending'` or `aborted` before checking `remaining > 0` and rearming:
+  ```js
+  const expire=()=>{const remaining=c.scheduledParent+1000-now();if(remaining>0){later(expire,Math.max(1,Math.ceil(remaining)));return;}terminal(c,'timeout');};
+  ```
+  Because the initial `later(expire, Math.max(0, c.scheduledParent + 1000 - now()))` passes a fractional delay, any early wakeup (including every completed root in `EarlyTime` and fractional delays truncated by Node `setTimeout`) causes `expire` to rearm itself for a request that already completed ~990 ms earlier.
+- **Consequence:** Generates 1–2 wasted timer callbacks per completed request throughout the measurement window (all ~605 already-succeeded roots in Test 2 silently wake and rearm `expire`; at 220 rps / ~3,300 roots, this sustains ~220–440 dead timeout callbacks/sec on the parent event loop concurrently with arrival dispatches that must stay under 5 ms p99). It also leaves an asymmetry with `dispatch` ([line 39](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/pg-stability-correction-collector.mjs#L39)), which guards rearming with `!aborted`.
+- **Suggested correction:** Track each client's active `expire` timer id in a `Map` (external to `raw.clients` so raw schema stays unchanged), clear and remove it from `timers` inside `terminal()`, and return immediately at the top of `expire` if `aborted || c.status !== 'pending'`.
+
+#### 2. [Medium] `query-terminal` samples `now()` three times across `doneParent`, the 1000 ms deadline check, and `clientTerminalParent`
+- **File & lines:** [pg-stability-correction-collector.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/pg-stability-correction-collector.mjs#L14) and [line 18](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/pg-stability-correction-collector.mjs#L18) (validated by [pg-stability-core.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/pg-stability-core.mjs#L50))
+- **Trigger:** On `query-terminal`, `now()` is invoked for `doneParent`, invoked a second time in `now() >= c.scheduledParent + 1000`, and invoked a third time inside `terminal()` for `c.clientTerminalParent`. If a successful completion arrives just before the 1000 ms boundary so the second `now()` is `< c.scheduledParent + 1000` (selecting `'success'`) while the third `now()` advances to `>= c.scheduledParent + 1000`, the recorded terminal timestamp crosses the deadline.
+- **Consequence:** Records `c.status === 'success'` with `c.clientTerminalParent >= c.scheduledParent + 1000`, which `validateCell()` ([pg-stability-core.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/pg-stability-core.mjs#L50)) rejects as `'late client success'`, invalidating a valid cell. Even away from the boundary, `q.doneParent` and `c.clientTerminalParent` record distinct clock readings for the same parent arrival event.
+- **Suggested correction:** Sample `const at = now()` once at the start of the `query-terminal` branch and pass `at` into `terminal(c, status, at = now())` so `doneParent`, the `>= c.scheduledParent + 1000` verdict, and `clientTerminalParent` share one observation. Doing the same single-sample capture in `dispatch` and `expire` keeps checked and recorded timestamps identical there as well.
+
+#### 3. [Medium] Collection-end `finish` timer (`18000 ms`) lacks a monotonic deadline recheck
+- **File & line:** [pg-stability-correction-collector.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/pg-stability-correction-collector.mjs#L45)
+- **Trigger:** `later(finish, 18000 - (now() - anchor))` schedules a raw (and in real runs, always fractional, since the `for (const c of raw.clients)` timer-registration loop consumes >0 ms after `anchor`) delay with no deadline recheck before resolving `waitCollection`. `EarlyTime` did not expose this because `VirtualTime` stays at `t = 0` across `start()`/`begin()`/loop setup, making `18000 - (0 - 0)` an exact integer.
+- **Consequence:** An early wakeup on the 18,000 ms timer exits collection before `anchor + 18000`, clears remaining timers in `finally`, and forces any still-pending sent client to `'error'` on [line 50](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/pg-stability-correction-collector.mjs#L50), truncating the declared `warmupMs + durationMs + drainMs` window.
+- **Suggested correction:** Wrap `finish` with the same deadline recheck against `anchor + 18000`, rearming with `Math.max(1, Math.ceil(remaining))` when `!aborted && anchor + 18000 - now() > 0`.
+
+#### 4. [Low] Un-ceiled initial fractional delays force avoidable rearms, and rearming has no defensive iteration bound
+- **File & lines:** [pg-stability-correction-collector.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/pg-stability-correction-collector.mjs#L38-L39) and [lines 43–44](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/pg-stability-correction-collector.mjs#L43-L44)
+- **Trigger:**
+  1. Initial `later(dispatch, c.scheduledParent - now())` and `later(expire, Math.max(0, c.scheduledParent + 1000 - now()))` pass raw fractional delays. Node's `setTimeout` truncates fractional delays downward to integers, guaranteeing early wakeups and forcing `setTimeout(..., 1)` rearms on fractional targets. On a coarse (~15.625 ms) Windows timer tick, a 1 ms rearm triggered by fractional truncation can slip an entire extra ~15.6 ms tick.
+  2. Neither `dispatch` nor `expire` caps rearm count per root; while real monotonic `performance.now()` + `setTimeout(..., >= 1)` cannot spin synchronously, a stalled or overly coarse injected clock where `now()` does not advance across callbacks loops until the 60 s `CELL_WATCHDOG` (or virtual scheduler step cap).
+- **Consequence:** Avoidable rearm timer load and potential lateness amplification on coarse-tick hosts; unbounded rearming under a non-advancing clock.
+- **Suggested correction:** Add a defensive per-root rearm cap (aborting cleanly if exceeded), and deliberately evaluate initial-delay rounding (`Math.ceil` vs raw) alongside [test line 28](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pg-stability-correction.test.mjs#L28) (`exact scheduling stays exact without extra delay`, which currently relies on `VirtualTime` honoring fractional `ms`).
+
+#### 5. [Low] Timeout immutability test does not assert that late completion leaves `clientTerminalParent` unchanged
+- **File & line:** [pg-stability-correction.test.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pg-stability-correction.test.mjs#L29) (with [pg-stability.synthetic.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pg-stability.synthetic.mjs#L29-L30))
+- **Trigger:** In Test 4, `FakeEndpoint` delivers the late `query-terminal` at `sentParent + 1100` (~100 ms after the timeout deadline). Line 18 of the collector also evaluates `now() >= c.scheduledParent + 1000` as `true` at that time and calls `terminal(c, 'timeout')`. The test only asserts `status === 'timeout'`, `raw.queries.some(...)`, and `clientTerminalParent >= scheduledParent + 1000`.
+- **Consequence:** If `terminal()` lost its `if (c.status !== 'pending') return;` guard and overwrote `clientTerminalParent` with `doneParent` (`+1100 ms`), all assertions in Test 4 would still pass. (The guard itself *is* present on [line 14](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/pg-stability-correction-collector.mjs#L14), so this is a test-assertion weakness, not a current runtime bug.)
+- **Suggested correction:** Assert `clientTerminalParent < lateQuery.doneParent` (and e.g. `< scheduledParent + 1002`), proving the original timeout timestamp was preserved when the late query arrived.
+
+*(Non-blocking cleanliness note: [pg-stability-correction-collector.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/pg-stability-correction-collector.mjs#L3) still imports `gate` and retains unreachable physical-mode branches on [lines 7–8, 10](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/pg-stability-correction-collector.mjs#L7-L10) after line 6 unconditionally refuses non-synthetic mode.)*
+
+---
+
+### B. Missing Tests and Evidence
+
+#### Missing synthetic boundary tests
+1. **Integrated pool + collector + `validateCell` synthetic check:** Currently [pg-stability-correction.test.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pg-stability-correction.test.mjs) tests `PgDiagnosticPool` alone (Test 1), `collectPgCell` against `FakeEndpoint` which never emits `acquire`/`release` events (Tests 2–5), and `validateCell` against static `rawFixture` (Tests 5 and 7). Wiring `PgDiagnosticPool` + `FakePool` inside a synthetic endpoint driven by `collectPgCell` under advancing clocks + `EarlyTime` and passing the resulting `raw` through unchanged `validateCell(raw, plan)` would prove all three layers compose validly.
+2. **Multi-step early wakeups (`> 1 ms` early, matching the observed `-1.5997 ms`) and sub-ms `setTimeout(fn, 1)` wakeups:** `EarlyTime` ([line 9](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pg-stability-correction.test.mjs#L9)) only truncates fractional ms (`Math.max(1, Math.floor(ms))`), so it never wakes `> 1 ms` early and always resolves in one rearm. Adding a fixture that wakes `1.6 ms` early and/or advances `< 1 ms` on a 1 ms timer exercises multi-rearm convergence.
+3. **Advancing clock across the `query-terminal` 1000 ms boundary:** Covers Finding 2 (`now()` advancing across `scheduledParent + 1000` during `query-terminal` handling).
+4. **Early `finish` timer (`18000 ms`) with fractional `anchor` / setup time:** Covers Finding 3.
+5. **No dead `expire` rearming after completion:** Count timer callbacks in `EarlyTime` to verify settled clients cancel their timeout timer and trigger zero post-completion `expire` callbacks/rearms (Finding 1).
+6. **Broader physical-refusal cases:** Default omitted `kind`, `kind: 'synthetic'` with `endpoint: { synthetic: false }`, `kind: 'physical'` with `endpoint: { synthetic: true }`, plus asserting `endpoint.onMessage` is untouched and zero timers/listeners are registered before rejection.
+7. **Fault checks for timeout-timestamp immutability and physical-mode refusal:** The three existing fault checks cover double-sampled pool, early dispatch, and early timeout, but not `terminal()` immutability or `CORRECTION_ENGINEERING_ONLY`.
+
+#### Additional evidence needed to investigate late dispatch (keeping unchanged 5 ms p99 / 50 ms max limits)
+1. **Zero-cost read-only analysis of the already-saved cell-1 raw trace (`pg-stability-20261129-ready`):** Before running anything physical, inspect the 605 saved records for:
+   - Full distribution of `sentParent - scheduledParent` (p50/p75/p90/p95/p99/max) and modulo-15.625 ms phase/spacing of `sentParent` (tests whether wakeups are quantized to the default 15.625 ms Windows system tick).
+   - Temporal correlation between lateness spikes and (a) the 1000 ms `raw.memory` polling instants (`sampleHost()` / `endpoint.memory()`), (b) initial root ordinals immediately after the synchronous timer-registration loop, and (c) `doneParent` / IPC message bursts.
+2. **Separately authorized, parent-only timing feasibility probe (no PostgreSQL, no SQL, no OS setting changes):**
+   - Explicitly declare non-mutating per-root timer diagnostics: `armedAtParent`, `requestedDelayMs`, `firstCallbackParent`, `rearmCount`, `finalCallbackParent`, and `callbackToSendMs` (`sentParent - finalCallbackParent`), while keeping `scheduledParent` and `sentParent` unmodified.
+   - Run an incremental isolation matrix on a quiet AC host:
+     1. Bare `setTimeout` against `performance.now()` on the 40 / 80 / 220 rps Poisson schedules (measures raw OS/libuv tick quantization and whether rearming after early wakeups amplifies lateness by a full ~15.6 ms tick).
+     2. Add `monitor()` (`sampleHost()` + `endpoint.memory()`) to isolate host-sampling stalls.
+     3. Add synthetic worker IPC (`postMessage` + `bounded()` `JSON.stringify`) plus `perf_hooks.monitorEventLoopDelay({ resolution: 1 })` and `eventLoopUtilization()` to isolate event-loop/GC/serialization lag and up-front 3,300-timer registration overhead.
+   - Record read-only host timer/power metadata alongside the probe. If bare `setTimeout` on this laptop quantizes to ~15.625 ms ticks, no pure `setTimeout` rearming loop can satisfy `p99 <= 5 ms`, and learning that from a short parent-only probe avoids consuming another full 18-cell PostgreSQL authorization.
+
+---
+
+### C. Disagreements with Diagnosis or Verification Claims
+
+1. **Fault checks verified as genuine:** All three recorded fault checks in [pg-stability-correction-checks.json](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-2026-11-28/pg-stability-correction-checks.json#L3-L22) and [check-pg-correction.cjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-2026-11-28/check-pg-correction.cjs#L4-L7) failed with `AssertionError` for the exact intended reasons (`0.12 !== 0.11` on original pool double-sampling, `early root 0` on original collector early dispatch, and `clientTerminalParent >= scheduledParent + 1000` on disabled timeout deadline recheck).
+2. **Reproducibility drift between `check-pg-correction.cjs` and `pg-stability-correction-checks.json`:** [PROJECT-STATE.md](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/PROJECT-STATE.md#L3) and [HANDOFF-LOG.md](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/HANDOFF-LOG.md#L3) cite `pg-stability-correction-checks.json` and the reproduction script, but [check-pg-correction.cjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-2026-11-28/check-pg-correction.cjs#L13-L14) does not run the 32-test suite or emit the `suite`, `initialLintFailure`, or `faultAssertionsConfirmed` fields present in [pg-stability-correction-checks.json](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-2026-11-28/pg-stability-correction-checks.json#L61-L69). Running the script as saved would overwrite the JSON without those fields.
+3. **Timeout immutability claim exceeds what Test 4 enforces:** [REGION-LAB-POSTGRES-CORRECTION-ENGINEERING.md](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/REGION-LAB-POSTGRES-CORRECTION-ENGINEERING.md#L9) states late query completions cannot overwrite an existing timeout (true in code via `c.status !== 'pending'`), but Test 4 ([line 29](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pg-stability-correction.test.mjs#L29)) only proves status did not revert to `'success'` and timeout was not early; it does not verify `clientTerminalParent` was not overwritten to `doneParent`.
+4. **Agreement on physical-feasibility limitation:** Agreed with the engineering checkpoint that synthetic tests do **not** establish physical timing feasibility, isolate the cause of the 14.7867 ms p99 lateness, or close Stage 8. In particular, under coarse ~15.6 ms OS timer ticks, rearming early wakeups with `setTimeout(..., 1)` can plausibly push previously-early sends into the +15 ms late tail rather than reducing lateness.
+
+---
+
+### D. Concise Handoff for Codex
+
+1. **Patch [pg-stability-correction-collector.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/pg-stability-correction-collector.mjs):**
+   - Cancel per-client `expire` timers inside `terminal()` and guard `expire` with `if (aborted || c.status !== 'pending') return;` before rearming.
+   - Sample `const at = now()` once on `query-terminal` (and in `dispatch`/`expire`) and pass `at` into `terminal(c, status, at)` so `doneParent`, deadline verdict, and `clientTerminalParent` cannot straddle the 1000 ms boundary.
+   - Add the same monotonic deadline recheck to the `18000 ms` `finish` timer (`anchor + 18000`).
+   - Add a defensive per-root rearm cap and remove dead unreachable physical-mode code/unused `gate` path if keeping this strictly synthetic-only.
+2. **Strengthen [pg-stability-correction.test.mjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pg-stability-correction.test.mjs) and [check-pg-correction.cjs](file:///c:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-2026-11-28/check-pg-correction.cjs):**
+   - Tighten Test 4 to assert `clientTerminalParent < lateQuery.doneParent` (and `< scheduledParent + 1002`).
+   - Add boundary tests for: zero post-completion `expire` callbacks/rearms, advancing clock straddling `query-terminal` at `+1000 ms`, early `finish` timer with fractional `anchor`, `> 1 ms` / multi-step early wakeups, and one integrated synthetic `PgDiagnosticPool` + `collectPgCell` -> `validateCell` pass.
+   - Align `check-pg-correction.cjs` so it reproduces the full JSON schema in `pg-stability-correction-checks.json` (including running the suite) without manual post-edits.
+3. **Investigate late dispatch before proposing any new 18-cell PostgreSQL run:**
+   - First do a read-only phase/spike analysis of the saved `pg-stability-20261129-ready` cell-1 raw trace (`sentParent` spacing, lateness percentiles, correlation with `memory` polls).
+   - Then propose a separately authorized, parent-only timer/event-loop feasibility probe (with declared per-root arm/callback/rearm timestamps and `monitorEventLoopDelay`) while keeping the 5 ms p99 and 50 ms max limits unchanged.

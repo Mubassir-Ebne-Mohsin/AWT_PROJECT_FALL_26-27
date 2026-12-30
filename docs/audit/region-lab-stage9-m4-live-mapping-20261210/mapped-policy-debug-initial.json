@@ -1,0 +1,1920 @@
+[
+  {
+    "family": "breaker-retry",
+    "modelFailures": {
+      "QUEUE_FULL": 0,
+      "RATE_LIMITED": 0,
+      "DEADLINE": 0,
+      "UNAVAILABLE": 0,
+      "POOL_QUEUE_FULL": 0,
+      "POOL_TIMEOUT": 10,
+      "CIRCUIT_OPEN": 729
+    },
+    "modelExtensions": {
+      "connectionPools": [
+        {
+          "poolId": "pool",
+          "targetDbNodeId": "database",
+          "calls": 272,
+          "acquiredImmediate": 181,
+          "acquiredAfterWait": 17,
+          "acquireTimeouts": 69,
+          "queueRejections": 5,
+          "cancelledWhileWaiting": 0,
+          "setupsStarted": 0,
+          "setupsCompleted": 0,
+          "evictions": 0,
+          "peakInUse": 1,
+          "peakConnecting": 0,
+          "peakWaiting": 16,
+          "occupancyRatio": 0.7919,
+          "acquireWaitMs": {
+            "meanMs": 6.202731759305365,
+            "p50Ms": 0,
+            "p95Ms": 73.33333333333326,
+            "p99Ms": 99.75693199965917,
+            "maxMs": 99.99999999999999
+          },
+          "leaseDurationMs": {
+            "meanMs": 40,
+            "p95Ms": 40
+          },
+          "endState": {
+            "ready": 0,
+            "inUse": 1,
+            "connecting": 0,
+            "waiting": 0
+          },
+          "postDrainState": {
+            "ready": 1,
+            "inUse": 0,
+            "connecting": 0,
+            "waiting": 0,
+            "unfinishedLeasesAtStop": 0,
+            "unfinishedSetupsAtStop": 0
+          }
+        }
+      ],
+      "circuitBreakers": [
+        {
+          "breakerId": "breaker",
+          "edgeId": "primary_pool",
+          "admittedCalls": 272,
+          "rejectedOpenCalls": 729,
+          "probesAdmitted": 5,
+          "probesSucceeded": 5,
+          "probesFailed": 0,
+          "staleEpochCompletions": 84,
+          "transitionsToOpen": 5,
+          "transitionsToHalfOpen": 5,
+          "transitionsToClosed": 5,
+          "timeOpenMs": 2500,
+          "timeHalfOpenMs": 249.480778505976,
+          "timelineTruncated": false,
+          "droppedTimelineEntries": 0,
+          "stateTimeline": [
+            [
+              62,
+              1
+            ],
+            [
+              562,
+              2
+            ],
+            [
+              602,
+              0
+            ],
+            [
+              666,
+              1
+            ],
+            [
+              1166,
+              2
+            ],
+            [
+              1209,
+              0
+            ],
+            [
+              1272,
+              1
+            ],
+            [
+              1772,
+              2
+            ],
+            [
+              1816,
+              0
+            ],
+            [
+              1879,
+              1
+            ],
+            [
+              2379,
+              2
+            ],
+            [
+              2422,
+              0
+            ],
+            [
+              2541,
+              1
+            ],
+            [
+              3041,
+              2
+            ],
+            [
+              3121,
+              0
+            ]
+          ]
+        }
+      ],
+      "retryBudgets": [
+        {
+          "budgetId": "retry_budget",
+          "scopeKind": "global",
+          "scopeTarget": "global",
+          "firstAttempts": 937,
+          "retriesRequested": 74,
+          "retriesGranted": 64,
+          "retriesSuppressedByBudget": 10,
+          "retriesSuppressedByDeadline": 0,
+          "retriesSuppressedByPolicy": 729,
+          "amplificationRatio": 1.0683030949839916,
+          "minTokensObserved": 0,
+          "endTokens": 10
+        }
+      ],
+      "autoscaleControllers": [],
+      "dnsFailover": null
+    },
+    "referenceSnapshot": {
+      "scope": "OFFLINE_REFERENCE_V2",
+      "physicalProvenanceVerified": false,
+      "config": {
+        "format": "s9-m4-offline-reference-families-v1",
+        "family": "breaker-retry",
+        "endMs": 10000,
+        "stopMs": 11000,
+        "appMs": 1,
+        "appQueue": 0,
+        "primary": {
+          "enabled": false,
+          "initialReplicas": 2,
+          "minReplicas": 1,
+          "maxReplicas": 2,
+          "slotsPerReplica": 16,
+          "targetUtilization": 0.5,
+          "toleranceBand": 0.05,
+          "evaluationIntervalMs": 1000,
+          "metricWindowMs": 1000,
+          "scaleUpStepMax": 1,
+          "scaleDownStepMax": 1,
+          "scaleUpStabilizationMs": 1000,
+          "scaleDownStabilizationMs": 2000,
+          "startupMs": 500,
+          "drainGraceMs": 100,
+          "endMs": 10000,
+          "stopMs": 11000
+        },
+        "secondary": {
+          "enabled": false,
+          "initialReplicas": 2,
+          "minReplicas": 1,
+          "maxReplicas": 2,
+          "slotsPerReplica": 16,
+          "targetUtilization": 0.5,
+          "toleranceBand": 0.05,
+          "evaluationIntervalMs": 1000,
+          "metricWindowMs": 1000,
+          "scaleUpStepMax": 1,
+          "scaleDownStepMax": 1,
+          "scaleUpStabilizationMs": 1000,
+          "scaleDownStabilizationMs": 2000,
+          "startupMs": 500,
+          "drainGraceMs": 100,
+          "endMs": 10000,
+          "stopMs": 11000
+        },
+        "pool": {
+          "maxConnections": 1,
+          "initialReadyConnections": 1,
+          "maxWaitingRequests": 16,
+          "acquireTimeoutMs": 100,
+          "connectionSetupMs": 1
+        },
+        "db": {
+          "slots": 8,
+          "maxWaiting": 32,
+          "serviceMs": 40
+        },
+        "breaker": {
+          "windowMs": 1000,
+          "minimumSamples": 2,
+          "failureRateThreshold": 0.5,
+          "countedFailures": [
+            "POOL_QUEUE_FULL",
+            "POOL_TIMEOUT",
+            "UNAVAILABLE",
+            "DEADLINE",
+            "QUEUE_FULL"
+          ],
+          "openDurationMs": 500,
+          "halfOpenMaxProbes": 1,
+          "halfOpenSuccessesToClose": 1,
+          "stopMs": 11000
+        },
+        "retry": {
+          "maxRetryRatio": 0.2,
+          "burstAllowance": 10,
+          "initialTokens": 10,
+          "minRetriesPerSecond": 0
+        },
+        "maxAttempts": 2,
+        "backoffMs": 10,
+        "outage": null,
+        "route": {
+          "detectionMs": 500,
+          "switchMs": 100,
+          "failbackMs": 200,
+          "returnOnRecovery": true
+        },
+        "dns": null
+      },
+      "totals": {
+        "roots": 937,
+        "attempts": 1001,
+        "terminal": 937,
+        "success": 200,
+        "failed": 737
+      },
+      "roots": 0,
+      "orphanProcessing": 0,
+      "pool": {
+        "ready": 0,
+        "inUse": 0,
+        "connecting": 0,
+        "waiting": 0,
+        "liveTimers": 0,
+        "closing": true,
+        "calls": 274,
+        "acquired": 200,
+        "rejected": 5,
+        "timedOut": 69,
+        "cancelled": 0,
+        "setupsStarted": 0,
+        "setupsCompleted": 0,
+        "released": 200,
+        "forcedLeases": 0,
+        "forcedSetups": 0,
+        "retired": 1
+      },
+      "db": {
+        "busy": 0,
+        "waiting": 0,
+        "liveTimers": 0,
+        "closing": true,
+        "submitted": 200,
+        "started": 200,
+        "completed": 200,
+        "rejected": 0,
+        "cancelled": 0,
+        "forced": 0
+      },
+      "breaker": {
+        "state": "CLOSED",
+        "epoch": 15,
+        "inFlight": 0,
+        "liveTimers": 0,
+        "issued": 0,
+        "successes": 0,
+        "stopped": true,
+        "admitted": 274,
+        "rejected": 727,
+        "probesAdmitted": 5,
+        "probesSucceeded": 5,
+        "probesFailed": 0,
+        "stale": 84,
+        "abandoned": 0,
+        "forced": 0
+      },
+      "retry": {
+        "tokens": 10,
+        "minTokensObserved": 0.19999999999999973,
+        "endTokens": 10,
+        "firstAttempts": 937,
+        "retriesRequested": 801,
+        "retriesGranted": 64,
+        "suppressedBudget": 10,
+        "suppressedDeadline": 0,
+        "suppressedPolicy": 727,
+        "liveTimers": 0,
+        "stopped": true
+      },
+      "fleets": {
+        "primary": {
+          "ready": 0,
+          "starting": 0,
+          "draining": 0,
+          "desired": 0,
+          "activeCalls": 0,
+          "liveTimers": 0,
+          "closing": true,
+          "evaluations": 0,
+          "up": 0,
+          "down": 0,
+          "started": 0,
+          "becameReady": 0,
+          "drainedClean": 2,
+          "forcedReplicas": 0,
+          "abortedCalls": 0
+        },
+        "secondary": {
+          "ready": 0,
+          "starting": 0,
+          "draining": 0,
+          "desired": 0,
+          "activeCalls": 0,
+          "liveTimers": 0,
+          "closing": true,
+          "evaluations": 0,
+          "up": 0,
+          "down": 0,
+          "started": 0,
+          "becameReady": 0,
+          "drainedClean": 2,
+          "forcedReplicas": 0,
+          "abortedCalls": 0
+        }
+      },
+      "driverTimers": 0,
+      "appWaiting": 0
+    },
+    "events": [
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "OPEN",
+          "epoch": 1,
+          "kind": "breaker-state",
+          "atMs": 62.66666666666666,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "HALF_OPEN",
+          "epoch": 2,
+          "kind": "breaker-state",
+          "atMs": 562.6666666666666,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "CLOSED",
+          "epoch": 3,
+          "kind": "breaker-state",
+          "atMs": 602.6666666666667,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "OPEN",
+          "epoch": 4,
+          "kind": "breaker-state",
+          "atMs": 662.6666666666667,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "HALF_OPEN",
+          "epoch": 5,
+          "kind": "breaker-state",
+          "atMs": 1162.6666666666667,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "CLOSED",
+          "epoch": 6,
+          "kind": "breaker-state",
+          "atMs": 1206,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "OPEN",
+          "epoch": 7,
+          "kind": "breaker-state",
+          "atMs": 1266,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "HALF_OPEN",
+          "epoch": 8,
+          "kind": "breaker-state",
+          "atMs": 1766,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "CLOSED",
+          "epoch": 9,
+          "kind": "breaker-state",
+          "atMs": 1809.333333333333,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "OPEN",
+          "epoch": 10,
+          "kind": "breaker-state",
+          "atMs": 1869.333333333333,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "HALF_OPEN",
+          "epoch": 11,
+          "kind": "breaker-state",
+          "atMs": 2369.333333333333,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "CLOSED",
+          "epoch": 12,
+          "kind": "breaker-state",
+          "atMs": 2412.634892914455,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "OPEN",
+          "epoch": 13,
+          "kind": "breaker-state",
+          "atMs": 2530.580600746429,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "HALF_OPEN",
+          "epoch": 14,
+          "kind": "breaker-state",
+          "atMs": 3030.580600746429,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "CLOSED",
+          "epoch": 15,
+          "kind": "breaker-state",
+          "atMs": 3081,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "replica-terminated",
+        "detail": {
+          "replica": 0,
+          "forced": false,
+          "population": {
+            "ready": 1,
+            "starting": 0,
+            "draining": 0
+          },
+          "evaluations": 0,
+          "up": 0,
+          "down": 0,
+          "started": 0,
+          "becameReady": 0,
+          "drainedClean": 1,
+          "forcedReplicas": 0,
+          "abortedCalls": 0,
+          "kind": "replica-terminated",
+          "atMs": 11000,
+          "entry": "primary"
+        }
+      },
+      {
+        "kind": "replica-terminated",
+        "detail": {
+          "replica": 1,
+          "forced": false,
+          "population": {
+            "ready": 0,
+            "starting": 0,
+            "draining": 0
+          },
+          "evaluations": 0,
+          "up": 0,
+          "down": 0,
+          "started": 0,
+          "becameReady": 0,
+          "drainedClean": 2,
+          "forcedReplicas": 0,
+          "abortedCalls": 0,
+          "kind": "replica-terminated",
+          "atMs": 11000,
+          "entry": "primary"
+        }
+      },
+      {
+        "kind": "replica-terminated",
+        "detail": {
+          "replica": 0,
+          "forced": false,
+          "population": {
+            "ready": 1,
+            "starting": 0,
+            "draining": 0
+          },
+          "evaluations": 0,
+          "up": 0,
+          "down": 0,
+          "started": 0,
+          "becameReady": 0,
+          "drainedClean": 1,
+          "forcedReplicas": 0,
+          "abortedCalls": 0,
+          "kind": "replica-terminated",
+          "atMs": 11000,
+          "entry": "secondary"
+        }
+      },
+      {
+        "kind": "replica-terminated",
+        "detail": {
+          "replica": 1,
+          "forced": false,
+          "population": {
+            "ready": 0,
+            "starting": 0,
+            "draining": 0
+          },
+          "evaluations": 0,
+          "up": 0,
+          "down": 0,
+          "started": 0,
+          "becameReady": 0,
+          "drainedClean": 2,
+          "forcedReplicas": 0,
+          "abortedCalls": 0,
+          "kind": "replica-terminated",
+          "atMs": 11000,
+          "entry": "secondary"
+        }
+      }
+    ]
+  },
+  {
+    "family": "all-five",
+    "modelFailures": {
+      "QUEUE_FULL": 297,
+      "RATE_LIMITED": 0,
+      "DEADLINE": 0,
+      "UNAVAILABLE": 64,
+      "POOL_QUEUE_FULL": 0,
+      "POOL_TIMEOUT": 139,
+      "CIRCUIT_OPEN": 324
+    },
+    "modelExtensions": {
+      "connectionPools": [
+        {
+          "poolId": "pool",
+          "targetDbNodeId": "database",
+          "calls": 370,
+          "acquiredImmediate": 12,
+          "acquiredAfterWait": 165,
+          "acquireTimeouts": 192,
+          "queueRejections": 0,
+          "cancelledWhileWaiting": 1,
+          "setupsStarted": 0,
+          "setupsCompleted": 0,
+          "evictions": 0,
+          "peakInUse": 1,
+          "peakConnecting": 0,
+          "peakWaiting": 15,
+          "occupancyRatio": 0.708,
+          "acquireWaitMs": {
+            "meanMs": 58.644067796610166,
+            "p50Ms": 60,
+            "p95Ms": 90,
+            "p99Ms": 90,
+            "maxMs": 90
+          },
+          "leaseDurationMs": {
+            "meanMs": 40,
+            "p95Ms": 40
+          },
+          "endState": {
+            "ready": 1,
+            "inUse": 0,
+            "connecting": 0,
+            "waiting": 0
+          },
+          "postDrainState": {
+            "ready": 1,
+            "inUse": 0,
+            "connecting": 0,
+            "waiting": 0,
+            "unfinishedLeasesAtStop": 0,
+            "unfinishedSetupsAtStop": 0
+          }
+        }
+      ],
+      "circuitBreakers": [
+        {
+          "breakerId": "breaker",
+          "edgeId": "primary_pool",
+          "admittedCalls": 202,
+          "rejectedOpenCalls": 324,
+          "probesAdmitted": 5,
+          "probesSucceeded": 5,
+          "probesFailed": 0,
+          "staleEpochCompletions": 32,
+          "transitionsToOpen": 6,
+          "transitionsToHalfOpen": 5,
+          "transitionsToClosed": 5,
+          "timeOpenMs": 2845,
+          "timeHalfOpenMs": 250,
+          "timelineTruncated": false,
+          "droppedTimelineEntries": 0,
+          "stateTimeline": [
+            [
+              4135,
+              1
+            ],
+            [
+              4635,
+              2
+            ],
+            [
+              4685,
+              0
+            ],
+            [
+              6775,
+              1
+            ],
+            [
+              7275,
+              2
+            ],
+            [
+              7325,
+              0
+            ],
+            [
+              7495,
+              1
+            ],
+            [
+              7995,
+              2
+            ],
+            [
+              8045,
+              0
+            ],
+            [
+              8215,
+              1
+            ],
+            [
+              8715,
+              2
+            ],
+            [
+              8765,
+              0
+            ],
+            [
+              8935,
+              1
+            ],
+            [
+              9435,
+              2
+            ],
+            [
+              9485,
+              0
+            ],
+            [
+              9655,
+              1
+            ]
+          ]
+        }
+      ],
+      "retryBudgets": [
+        {
+          "budgetId": "retry_budget",
+          "scopeKind": "global",
+          "scopeTarget": "global",
+          "firstAttempts": 1000,
+          "retriesRequested": 534,
+          "retriesGranted": 192,
+          "retriesSuppressedByBudget": 342,
+          "retriesSuppressedByDeadline": 0,
+          "retriesSuppressedByPolicy": 482,
+          "amplificationRatio": 1.192,
+          "minTokensObserved": 0,
+          "endTokens": 6.600000000000002
+        }
+      ],
+      "autoscaleControllers": [
+        {
+          "controllerId": "autoscaler",
+          "targetNodeId": "primary",
+          "evaluations": 9,
+          "scaleUpDecisions": 4,
+          "scaleDownDecisions": 1,
+          "replicasStarted": 4,
+          "replicasReady": 4,
+          "replicasDrainedClean": 1,
+          "replicasForceTerminated": 0,
+          "callsAbortedOnForceDrain": 0,
+          "minReadyReplicas": 1,
+          "maxReadyReplicas": 4,
+          "endReplicas": {
+            "desired": 4,
+            "ready": 4,
+            "starting": 0,
+            "draining": 0
+          },
+          "timelineTruncated": false,
+          "droppedTimelineEntries": 0,
+          "timeline": [
+            [
+              1000,
+              2,
+              1,
+              1,
+              0
+            ],
+            [
+              1500,
+              2,
+              2,
+              0,
+              0
+            ],
+            [
+              2000,
+              3,
+              2,
+              1,
+              0
+            ],
+            [
+              2500,
+              3,
+              3,
+              0,
+              0
+            ],
+            [
+              3000,
+              3,
+              3,
+              0,
+              0
+            ],
+            [
+              4000,
+              2,
+              2,
+              0,
+              0
+            ],
+            [
+              4000,
+              2,
+              2,
+              0,
+              0
+            ],
+            [
+              5000,
+              3,
+              2,
+              1,
+              0
+            ],
+            [
+              5500,
+              3,
+              3,
+              0,
+              0
+            ],
+            [
+              6000,
+              4,
+              3,
+              1,
+              0
+            ],
+            [
+              6500,
+              4,
+              4,
+              0,
+              0
+            ],
+            [
+              7000,
+              4,
+              4,
+              0,
+              0
+            ],
+            [
+              8000,
+              4,
+              4,
+              0,
+              0
+            ],
+            [
+              9000,
+              4,
+              4,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "dnsFailover": {
+        "totalResolutions": 1192,
+        "cacheHits": 1190,
+        "cacheMisses": 2,
+        "coalescedWaiters": 0,
+        "lookupDeadlineExpiries": 0,
+        "requestsSentToStaleAnswer": 240,
+        "authoritativeAnswerChanges": 4,
+        "perCohort": [
+          {
+            "cohortId": "cohort",
+            "region": "us-east",
+            "hits": 1190,
+            "misses": 2,
+            "staleRequests": 240,
+            "answerChanges": 0,
+            "avgLookupMs": 10
+          },
+          {
+            "cohortId": "unused_eu_cohort",
+            "region": "eu-west",
+            "hits": 0,
+            "misses": 0,
+            "staleRequests": 0,
+            "answerChanges": 0,
+            "avgLookupMs": 0
+          }
+        ],
+        "timelineTruncated": false,
+        "droppedTimelineEntries": 0,
+        "timeline": [
+          [
+            0,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            1,
+            4,
+            0
+          ],
+          [
+            2000,
+            -1,
+            5,
+            1
+          ],
+          [
+            2000,
+            -1,
+            5,
+            1
+          ],
+          [
+            4000,
+            -1,
+            4,
+            2
+          ],
+          [
+            4000,
+            -1,
+            4,
+            2
+          ],
+          [
+            4015,
+            0,
+            4,
+            3
+          ],
+          [
+            8025,
+            0,
+            4,
+            3
+          ]
+        ]
+      }
+    },
+    "referenceSnapshot": {
+      "scope": "OFFLINE_REFERENCE_V2",
+      "physicalProvenanceVerified": false,
+      "config": {
+        "format": "s9-m4-offline-reference-families-v1",
+        "family": "all-five",
+        "endMs": 10000,
+        "stopMs": 11000,
+        "appMs": 20,
+        "appQueue": 0,
+        "primary": {
+          "enabled": true,
+          "initialReplicas": 1,
+          "minReplicas": 1,
+          "maxReplicas": 4,
+          "slotsPerReplica": 2,
+          "targetUtilization": 0.5,
+          "toleranceBand": 0.05,
+          "evaluationIntervalMs": 1000,
+          "metricWindowMs": 1000,
+          "scaleUpStepMax": 1,
+          "scaleDownStepMax": 1,
+          "scaleUpStabilizationMs": 1000,
+          "scaleDownStabilizationMs": 2000,
+          "startupMs": 500,
+          "drainGraceMs": 100,
+          "endMs": 10000,
+          "stopMs": 11000
+        },
+        "secondary": {
+          "enabled": false,
+          "initialReplicas": 2,
+          "minReplicas": 1,
+          "maxReplicas": 2,
+          "slotsPerReplica": 16,
+          "targetUtilization": 0.5,
+          "toleranceBand": 0.05,
+          "evaluationIntervalMs": 1000,
+          "metricWindowMs": 1000,
+          "scaleUpStepMax": 1,
+          "scaleDownStepMax": 1,
+          "scaleUpStabilizationMs": 1000,
+          "scaleDownStabilizationMs": 2000,
+          "startupMs": 500,
+          "drainGraceMs": 100,
+          "endMs": 10000,
+          "stopMs": 11000
+        },
+        "pool": {
+          "maxConnections": 1,
+          "initialReadyConnections": 1,
+          "maxWaitingRequests": 16,
+          "acquireTimeoutMs": 100,
+          "connectionSetupMs": 1
+        },
+        "db": {
+          "slots": 8,
+          "maxWaiting": 32,
+          "serviceMs": 40
+        },
+        "breaker": {
+          "windowMs": 1000,
+          "minimumSamples": 2,
+          "failureRateThreshold": 0.5,
+          "countedFailures": [
+            "POOL_QUEUE_FULL",
+            "POOL_TIMEOUT",
+            "UNAVAILABLE",
+            "DEADLINE",
+            "QUEUE_FULL"
+          ],
+          "openDurationMs": 500,
+          "halfOpenMaxProbes": 1,
+          "halfOpenSuccessesToClose": 1,
+          "stopMs": 11000
+        },
+        "retry": {
+          "maxRetryRatio": 0.2,
+          "burstAllowance": 10,
+          "initialTokens": 10,
+          "minRetriesPerSecond": 0
+        },
+        "maxAttempts": 2,
+        "backoffMs": 10,
+        "outage": {
+          "startMs": 2000,
+          "endMs": 4000
+        },
+        "route": {
+          "detectionMs": 500,
+          "switchMs": 100,
+          "failbackMs": 200,
+          "returnOnRecovery": true
+        },
+        "dns": {
+          "healthCheckMs": 500,
+          "unhealthyThreshold": 1,
+          "healthyThreshold": 1,
+          "answerTtlMs": 4000,
+          "lookupMs": 10,
+          "endMs": 10000,
+          "stopMs": 11000,
+          "operations": [
+            "read"
+          ],
+          "candidates": [
+            "primary",
+            "secondary"
+          ],
+          "cohorts": [
+            {
+              "id": "cohort",
+              "initialState": "warm",
+              "remainingTtlMs": 4000,
+              "minTtlMs": 1000,
+              "maxTtlMs": 300000,
+              "respectsFallback": true
+            }
+          ]
+        }
+      },
+      "totals": {
+        "roots": 1000,
+        "attempts": 1192,
+        "terminal": 1000,
+        "success": 193,
+        "failed": 807
+      },
+      "roots": 0,
+      "orphanProcessing": 0,
+      "pool": {
+        "ready": 0,
+        "inUse": 0,
+        "connecting": 0,
+        "waiting": 0,
+        "liveTimers": 0,
+        "closing": true,
+        "calls": 449,
+        "acquired": 194,
+        "rejected": 0,
+        "timedOut": 253,
+        "cancelled": 2,
+        "setupsStarted": 0,
+        "setupsCompleted": 0,
+        "released": 194,
+        "forcedLeases": 0,
+        "forcedSetups": 0,
+        "retired": 1
+      },
+      "db": {
+        "busy": 0,
+        "waiting": 0,
+        "liveTimers": 0,
+        "closing": true,
+        "submitted": 194,
+        "started": 194,
+        "completed": 194,
+        "rejected": 0,
+        "cancelled": 0,
+        "forced": 0
+      },
+      "breaker": {
+        "state": "HALF_OPEN",
+        "epoch": 14,
+        "inFlight": 0,
+        "liveTimers": 0,
+        "issued": 0,
+        "successes": 0,
+        "stopped": true,
+        "admitted": 197,
+        "rejected": 228,
+        "probesAdmitted": 4,
+        "probesSucceeded": 4,
+        "probesFailed": 0,
+        "stale": 20,
+        "abandoned": 0,
+        "forced": 0
+      },
+      "retry": {
+        "tokens": 7,
+        "minTokensObserved": 0,
+        "endTokens": 10,
+        "firstAttempts": 1000,
+        "retriesRequested": 999,
+        "retriesGranted": 192,
+        "suppressedBudget": 405,
+        "suppressedDeadline": 0,
+        "suppressedPolicy": 402,
+        "liveTimers": 0,
+        "stopped": true
+      },
+      "dns": {
+        "published": "primary",
+        "pending": 0,
+        "inFlight": 0,
+        "liveTimers": 0,
+        "closing": true,
+        "resolutions": 1192,
+        "hits": 1190,
+        "misses": 2,
+        "coalesced": 0,
+        "lookupsStarted": 2,
+        "lookupsCompleted": 2,
+        "lookupDeadlineExpiries": 0,
+        "cancelled": 0,
+        "staleSent": 72,
+        "authoritativeChanges": 2
+      },
+      "fleets": {
+        "primary": {
+          "ready": 0,
+          "starting": 0,
+          "draining": 0,
+          "desired": 0,
+          "activeCalls": 0,
+          "liveTimers": 0,
+          "closing": true,
+          "evaluations": 9,
+          "up": 4,
+          "down": 1,
+          "started": 4,
+          "becameReady": 4,
+          "drainedClean": 5,
+          "forcedReplicas": 0,
+          "abortedCalls": 0
+        },
+        "secondary": {
+          "ready": 0,
+          "starting": 0,
+          "draining": 0,
+          "desired": 0,
+          "activeCalls": 0,
+          "liveTimers": 0,
+          "closing": true,
+          "evaluations": 0,
+          "up": 0,
+          "down": 0,
+          "started": 0,
+          "becameReady": 0,
+          "drainedClean": 2,
+          "forcedReplicas": 0,
+          "abortedCalls": 0
+        }
+      },
+      "driverTimers": 0,
+      "appWaiting": 0
+    },
+    "events": [
+      {
+        "kind": "replica-starting",
+        "detail": {
+          "replica": 1,
+          "population": {
+            "ready": 1,
+            "starting": 1,
+            "draining": 0
+          },
+          "evaluations": 1,
+          "up": 1,
+          "down": 0,
+          "started": 1,
+          "becameReady": 0,
+          "drainedClean": 0,
+          "forcedReplicas": 0,
+          "abortedCalls": 0,
+          "kind": "replica-starting",
+          "atMs": 1000,
+          "entry": "primary"
+        }
+      },
+      {
+        "kind": "scaling-evaluation",
+        "detail": {
+          "utilization": 0.9400000000000008,
+          "recommendation": 2,
+          "busyMs": 1880.0000000000016,
+          "slotMs": 2000,
+          "population": {
+            "ready": 1,
+            "starting": 1,
+            "draining": 0
+          },
+          "evaluations": 1,
+          "up": 1,
+          "down": 0,
+          "started": 1,
+          "becameReady": 0,
+          "drainedClean": 0,
+          "forcedReplicas": 0,
+          "abortedCalls": 0,
+          "kind": "scaling-evaluation",
+          "atMs": 1000,
+          "entry": "primary"
+        }
+      },
+      {
+        "kind": "replica-ready",
+        "detail": {
+          "replica": 1,
+          "population": {
+            "ready": 2,
+            "starting": 0,
+            "draining": 0
+          },
+          "evaluations": 1,
+          "up": 1,
+          "down": 0,
+          "started": 1,
+          "becameReady": 1,
+          "drainedClean": 0,
+          "forcedReplicas": 0,
+          "abortedCalls": 0,
+          "kind": "replica-ready",
+          "atMs": 1500,
+          "entry": "primary"
+        }
+      },
+      {
+        "kind": "replica-starting",
+        "detail": {
+          "replica": 2,
+          "population": {
+            "ready": 2,
+            "starting": 1,
+            "draining": 0
+          },
+          "evaluations": 2,
+          "up": 2,
+          "down": 0,
+          "started": 2,
+          "becameReady": 1,
+          "drainedClean": 0,
+          "forcedReplicas": 0,
+          "abortedCalls": 0,
+          "kind": "replica-starting",
+          "atMs": 2000,
+          "entry": "primary"
+        }
+      },
+      {
+        "kind": "scaling-evaluation",
+        "detail": {
+          "utilization": 0.9433333333333351,
+          "recommendation": 4,
+          "busyMs": 2830.0000000000055,
+          "slotMs": 3000,
+          "population": {
+            "ready": 2,
+            "starting": 1,
+            "draining": 0
+          },
+          "evaluations": 2,
+          "up": 2,
+          "down": 0,
+          "started": 2,
+          "becameReady": 1,
+          "drainedClean": 0,
+          "forcedReplicas": 0,
+          "abortedCalls": 0,
+          "kind": "scaling-evaluation",
+          "atMs": 2000,
+          "entry": "primary"
+        }
+      },
+      {
+        "kind": "replica-ready",
+        "detail": {
+          "replica": 2,
+          "population": {
+            "ready": 3,
+            "starting": 0,
+            "draining": 0
+          },
+          "evaluations": 2,
+          "up": 2,
+          "down": 0,
+          "started": 2,
+          "becameReady": 2,
+          "drainedClean": 0,
+          "forcedReplicas": 0,
+          "abortedCalls": 0,
+          "kind": "replica-ready",
+          "atMs": 2500,
+          "entry": "primary"
+        }
+      },
+      {
+        "kind": "scaling-evaluation",
+        "detail": {
+          "utilization": 0,
+          "recommendation": 1,
+          "busyMs": 0,
+          "slotMs": 5000,
+          "population": {
+            "ready": 3,
+            "starting": 0,
+            "draining": 0
+          },
+          "evaluations": 3,
+          "up": 2,
+          "down": 0,
+          "started": 2,
+          "becameReady": 2,
+          "drainedClean": 0,
+          "forcedReplicas": 0,
+          "abortedCalls": 0,
+          "kind": "scaling-evaluation",
+          "atMs": 3000,
+          "entry": "primary"
+        }
+      },
+      {
+        "kind": "replica-terminated",
+        "detail": {
+          "replica": 2,
+          "forced": false,
+          "population": {
+            "ready": 2,
+            "starting": 0,
+            "draining": 0
+          },
+          "evaluations": 4,
+          "up": 2,
+          "down": 1,
+          "started": 2,
+          "becameReady": 2,
+          "drainedClean": 1,
+          "forcedReplicas": 0,
+          "abortedCalls": 0,
+          "kind": "replica-terminated",
+          "atMs": 4000,
+          "entry": "primary"
+        }
+      },
+      {
+        "kind": "scaling-evaluation",
+        "detail": {
+          "utilization": 0,
+          "recommendation": 1,
+          "busyMs": 0,
+          "slotMs": 6000,
+          "population": {
+            "ready": 2,
+            "starting": 0,
+            "draining": 0
+          },
+          "evaluations": 4,
+          "up": 2,
+          "down": 1,
+          "started": 2,
+          "becameReady": 2,
+          "drainedClean": 1,
+          "forcedReplicas": 0,
+          "abortedCalls": 0,
+          "kind": "scaling-evaluation",
+          "atMs": 4000,
+          "entry": "primary"
+        }
+      },
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "OPEN",
+          "epoch": 1,
+          "kind": "breaker-state",
+          "atMs": 4845,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "scaling-evaluation",
+        "detail": {
+          "utilization": 0.2125,
+          "recommendation": 1,
+          "busyMs": 850,
+          "slotMs": 4000,
+          "population": {
+            "ready": 2,
+            "starting": 0,
+            "draining": 0
+          },
+          "evaluations": 5,
+          "up": 2,
+          "down": 1,
+          "started": 2,
+          "becameReady": 2,
+          "drainedClean": 1,
+          "forcedReplicas": 0,
+          "abortedCalls": 0,
+          "kind": "scaling-evaluation",
+          "atMs": 5000,
+          "entry": "primary"
+        }
+      },
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "HALF_OPEN",
+          "epoch": 2,
+          "kind": "breaker-state",
+          "atMs": 5345,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "CLOSED",
+          "epoch": 3,
+          "kind": "breaker-state",
+          "atMs": 5395,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "replica-starting",
+        "detail": {
+          "replica": 3,
+          "population": {
+            "ready": 2,
+            "starting": 1,
+            "draining": 0
+          },
+          "evaluations": 6,
+          "up": 3,
+          "down": 1,
+          "started": 3,
+          "becameReady": 2,
+          "drainedClean": 1,
+          "forcedReplicas": 0,
+          "abortedCalls": 0,
+          "kind": "replica-starting",
+          "atMs": 6000,
+          "entry": "primary"
+        }
+      },
+      {
+        "kind": "scaling-evaluation",
+        "detail": {
+          "utilization": 0.805,
+          "recommendation": 4,
+          "busyMs": 3220,
+          "slotMs": 4000,
+          "population": {
+            "ready": 2,
+            "starting": 1,
+            "draining": 0
+          },
+          "evaluations": 6,
+          "up": 3,
+          "down": 1,
+          "started": 3,
+          "becameReady": 2,
+          "drainedClean": 1,
+          "forcedReplicas": 0,
+          "abortedCalls": 0,
+          "kind": "scaling-evaluation",
+          "atMs": 6000,
+          "entry": "primary"
+        }
+      },
+      {
+        "kind": "replica-ready",
+        "detail": {
+          "replica": 3,
+          "population": {
+            "ready": 3,
+            "starting": 0,
+            "draining": 0
+          },
+          "evaluations": 6,
+          "up": 3,
+          "down": 1,
+          "started": 3,
+          "becameReady": 3,
+          "drainedClean": 1,
+          "forcedReplicas": 0,
+          "abortedCalls": 0,
+          "kind": "replica-ready",
+          "atMs": 6500,
+          "entry": "primary"
+        }
+      },
+      {
+        "kind": "replica-starting",
+        "detail": {
+          "replica": 4,
+          "population": {
+            "ready": 3,
+            "starting": 1,
+            "draining": 0
+          },
+          "evaluations": 7,
+          "up": 4,
+          "down": 1,
+          "started": 4,
+          "becameReady": 3,
+          "drainedClean": 1,
+          "forcedReplicas": 0,
+          "abortedCalls": 0,
+          "kind": "replica-starting",
+          "atMs": 7000,
+          "entry": "primary"
+        }
+      },
+      {
+        "kind": "scaling-evaluation",
+        "detail": {
+          "utilization": 0.9510000000000084,
+          "recommendation": 4,
+          "busyMs": 4755.000000000042,
+          "slotMs": 5000,
+          "population": {
+            "ready": 3,
+            "starting": 1,
+            "draining": 0
+          },
+          "evaluations": 7,
+          "up": 4,
+          "down": 1,
+          "started": 4,
+          "becameReady": 3,
+          "drainedClean": 1,
+          "forcedReplicas": 0,
+          "abortedCalls": 0,
+          "kind": "scaling-evaluation",
+          "atMs": 7000,
+          "entry": "primary"
+        }
+      },
+      {
+        "kind": "replica-ready",
+        "detail": {
+          "replica": 4,
+          "population": {
+            "ready": 4,
+            "starting": 0,
+            "draining": 0
+          },
+          "evaluations": 7,
+          "up": 4,
+          "down": 1,
+          "started": 4,
+          "becameReady": 4,
+          "drainedClean": 1,
+          "forcedReplicas": 0,
+          "abortedCalls": 0,
+          "kind": "replica-ready",
+          "atMs": 7500,
+          "entry": "primary"
+        }
+      },
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "OPEN",
+          "epoch": 4,
+          "kind": "breaker-state",
+          "atMs": 7984.999999999998,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "scaling-evaluation",
+        "detail": {
+          "utilization": 0.9614285714285784,
+          "recommendation": 4,
+          "busyMs": 6730.000000000049,
+          "slotMs": 7000,
+          "population": {
+            "ready": 4,
+            "starting": 0,
+            "draining": 0
+          },
+          "evaluations": 8,
+          "up": 4,
+          "down": 1,
+          "started": 4,
+          "becameReady": 4,
+          "drainedClean": 1,
+          "forcedReplicas": 0,
+          "abortedCalls": 0,
+          "kind": "scaling-evaluation",
+          "atMs": 8000,
+          "entry": "primary"
+        }
+      },
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "HALF_OPEN",
+          "epoch": 5,
+          "kind": "breaker-state",
+          "atMs": 8484.999999999998,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "CLOSED",
+          "epoch": 6,
+          "kind": "breaker-state",
+          "atMs": 8525,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "OPEN",
+          "epoch": 7,
+          "kind": "breaker-state",
+          "atMs": 8685,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "scaling-evaluation",
+        "detail": {
+          "utilization": 0.42312499999999886,
+          "recommendation": 4,
+          "busyMs": 3384.999999999991,
+          "slotMs": 8000,
+          "population": {
+            "ready": 4,
+            "starting": 0,
+            "draining": 0
+          },
+          "evaluations": 9,
+          "up": 4,
+          "down": 1,
+          "started": 4,
+          "becameReady": 4,
+          "drainedClean": 1,
+          "forcedReplicas": 0,
+          "abortedCalls": 0,
+          "kind": "scaling-evaluation",
+          "atMs": 9000,
+          "entry": "primary"
+        }
+      },
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "HALF_OPEN",
+          "epoch": 8,
+          "kind": "breaker-state",
+          "atMs": 9185,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "CLOSED",
+          "epoch": 9,
+          "kind": "breaker-state",
+          "atMs": 9235,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "OPEN",
+          "epoch": 10,
+          "kind": "breaker-state",
+          "atMs": 9395,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "HALF_OPEN",
+          "epoch": 11,
+          "kind": "breaker-state",
+          "atMs": 9895,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "CLOSED",
+          "epoch": 12,
+          "kind": "breaker-state",
+          "atMs": 9945,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "OPEN",
+          "epoch": 13,
+          "kind": "breaker-state",
+          "atMs": 10105,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "breaker-state",
+        "detail": {
+          "state": "HALF_OPEN",
+          "epoch": 14,
+          "kind": "breaker-state",
+          "atMs": 10605,
+          "entry": "breaker"
+        }
+      },
+      {
+        "kind": "replica-terminated",
+        "detail": {
+          "replica": 0,
+          "forced": false,
+          "population": {
+            "ready": 3,
+            "starting": 0,
+            "draining": 0
+          },
+          "evaluations": 9,
+          "up": 4,
+          "down": 1,
+          "started": 4,
+          "becameReady": 4,
+          "drainedClean": 2,
+          "forcedReplicas": 0,
+          "abortedCalls": 0,
+          "kind": "replica-terminated",
+          "atMs": 11000,
+          "entry": "primary"
+        }
+      },
+      {
+        "kind": "replica-terminated",
+        "detail": {
+          "replica": 1,
+          "forced": false,
+          "population": {
+            "ready": 2,
+            "starting": 0,
+            "draining": 0
+          },
+          "evaluations": 9,
+          "up": 4,
+          "down": 1,
+          "started": 4,
+          "becameReady": 4,
+          "drainedClean": 3,
+          "forcedReplicas": 0,
+          "abortedCalls": 0,
+          "kind": "replica-terminated",
+          "atMs": 11000,
+          "entry": "primary"
+        }
+      },
+      {
+        "kind": "replica-terminated",
+        "detail": {
+          "replica": 3,
+          "forced": false,
+          "population": {
+            "ready": 1,
+            "starting": 0,
+            "draining": 0
+          },
+          "evaluations": 9,
+          "up": 4,
+          "down": 1,
+          "started": 4,
+          "becameReady": 4,
+          "drainedClean": 4,
+          "forcedReplicas": 0,
+          "abortedCalls": 0,
+          "kind": "replica-terminated",
+          "atMs": 11000,
+          "entry": "primary"
+        }
+      },
+      {
+        "kind": "replica-terminated",
+        "detail": {
+          "replica": 4,
+          "forced": false,
+          "population": {
+            "ready": 0,
+            "starting": 0,
+            "draining": 0
+          },
+          "evaluations": 9,
+          "up": 4,
+          "down": 1,
+          "started": 4,
+          "becameReady": 4,
+          "drainedClean": 5,
+          "forcedReplicas": 0,
+          "abortedCalls": 0,
+          "kind": "replica-terminated",
+          "atMs": 11000,
+          "entry": "primary"
+        }
+      },
+      {
+        "kind": "replica-terminated",
+        "detail": {
+          "replica": 0,
+          "forced": false,
+          "population": {
+            "ready": 1,
+            "starting": 0,
+            "draining": 0
+          },
+          "evaluations": 0,
+          "up": 0,
+          "down": 0,
+          "started": 0,
+          "becameReady": 0,
+          "drainedClean": 1,
+          "forcedReplicas": 0,
+          "abortedCalls": 0,
+          "kind": "replica-terminated",
+          "atMs": 11000,
+          "entry": "secondary"
+        }
+      },
+      {
+        "kind": "replica-terminated",
+        "detail": {
+          "replica": 1,
+          "forced": false,
+          "population": {
+            "ready": 0,
+            "starting": 0,
+            "draining": 0
+          },
+          "evaluations": 0,
+          "up": 0,
+          "down": 0,
+          "started": 0,
+          "becameReady": 0,
+          "drainedClean": 2,
+          "forcedReplicas": 0,
+          "abortedCalls": 0,
+          "kind": "replica-terminated",
+          "atMs": 11000,
+          "entry": "secondary"
+        }
+      }
+    ]
+  }
+]

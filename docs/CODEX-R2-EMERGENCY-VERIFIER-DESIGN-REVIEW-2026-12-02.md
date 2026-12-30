@@ -1,0 +1,29 @@
+# Codex emergency owned-tree verifier design review
+
+2026-12-02. **Option B architecture ACCEPTED for source-only V5 implementation, with the binding implementation corrections below.** This accepts the versioned-broker approach, not the design's erroneous cutoff expression or a claim of exact unchanged shutdown behavior. No native build/execution, receipt activation or measurement is authorized. Antigravity remains sole implementation owner.
+
+Reviewed design SHA256 ad91354b05c18e0e1f4fc1077efd6e8c35eb2d30e91012289425f844c70b5d2a. Inspected V3 EmergencyCleanupAllJobs, HandleShutdown, cutoff mapping and job query/handle lifetime. Verified design hash, V4 packet/audit, deferred receipt, accepted V3 client and pinned C# source hashes. Evidence: docs/audit/region-lab-calibration-2026-11-28/r2-emergency-verifier-design-codex-review-20261202/design-review-evidence.json. Design-only review; no fresh test suite/native run and no implementation edits.
+
+## Why Option B is suitable
+
+Holding the job and root process handles while querying empty-tree/root-exit state addresses the specific controlled framing/EOF proof gap without adding a third native binary or raw-stdio proxy. Preserve V3 native/client and all historical artifacts; add versioned V4 native/client sources, exact capability/version negotiation, strict raw wire validation and the real non-null CLI verifier. Missing, malformed, stale or incomplete proof must retain ownership debt. An ungraceful broker kill before proof remains inconclusive/unresolved; this design is not a durable external observer and does not establish crash-survival verification.
+
+## Binding corrections and implementation acceptance criteria
+
+1. **Correct milliseconds-to-stopwatch-ticks arithmetic.** Section2 writes nowTicks+(long)(MaxCleanupMs*_freq), but MaxCleanupMs is5000 milliseconds and _freq is ticks/second. That expression grants5000 seconds, not5. Use checked, conservatively rounded conversion floor(MaxCleanupMs*frequency/1000.0), with existing finite/overflow guards. At10,000,000Hz,5000ms is50,000,000 ticks, not50,000,000,000. Add boundary/overflow/unit regressions and an assertion mutation omitting /1000.
+
+2. **Bind the native cutoff BEFORE destroying the control channel.** Parent-local locking alone does not synchronize the broker's cutoff. For controlled Check10a/b, lock the single parent cutoff, map it using existing conservative hello-clock binding, send set-cleanup-cutoff and require a matching affirmative acknowledgement before raw oversized input or stdin EOF. Reuse any earlier cutoff and never renew it. If acknowledgement fails, abort the exercise, clean only owned resources and retain negative/debt evidence. A broker-local5s fallback for unexpected emergencies is best-effort containment, not proof of the parent's original budget; it must not produce accepted evidence for an unbound requested trigger. Assert ordering and unchanged cutoff when cleanup starts late or a second lock is attempted.
+
+3. **Describe the polling loop as a versioned change.** Existing V3 HandleShutdown performs a bounded root wait and ONE job query; it does not contain the proposed10ms repeated query loop. Reuse reviewed primitives, but test the added polling as new behavior under one immutable deadline. Clamp every sleep/wait to remaining budget, reject query failure and any at/past-cutoff proof, and bound all jobs plus proof receipt/broker exit within the same parent cutoff. Do not carry the '~70 lines' estimate or 'zero impact' wording as verification evidence.
+
+4. **Validate complete wire/ownership proof.** Bound UTF-8 byte length before emitting; oversized/partial proof stays negative. Preserve exact per-session identities and account for all tracked/active jobs. Reject duplicate/conflicting entries, missing/extra identities, replayed or wrong-trigger/session proof, non-array remainingPids, negative/unsafe counts, unverified root/descendants and late proof. Accept the intentional proof-before-fatal sequence without losing prior evidence to protocolFault; reject proof arriving after fatal. Confirm exact broker exit code, no unseen jobs and immutable proof snapshot before removing ownership. Compact failure frames must never clear debt.
+
+5. **Use the real CLI verifier and preserve coverage.** Default CLI path must instantiate V4 client+real verifier, with no synthetic fallback or null default. Synthetic end-to-end integration may fake transport, not replace the verifier. Preserve accepted R1a, R2b, R4-3/R4-4 and V1-V4 artifacts. Add source-derived golden frames, controlled framing/EOF positives and negative/crash/clock/identity/schema/abort tests and meaningful runtime mutations. Follow AGENTS.md before correcting genuinely obsolete existing assertions.
+
+## Next Antigravity task
+
+Proceed source-only with versioned V4 native/client and Stage B V5 proposal, incorporating these corrections into the new V5 contract/guide and implementation. No separate repeat design checkpoint is needed unless the architecture or methodology changes materially. Keep this review as the binding design clarification; do not rewrite the reviewed design/hash. Return exact source hashes, full transitive closure, test/mutation evidence and exclusive V5 packet for Codex implementation review. Do not compile C#, execute native processes/preflight/measurements, activate receipts, consume/reset attempts, change approved gates or commit/push.
+
+Source-derived golden tests establish engineering consistency only; native compilation and actual Windows verification remain mandatory after source review and separate exact owner authorization. Stage C adoption is future work requiring its own integration/provenance review; Stage B V5 does not authorize or prove it.
+
+Review/shared notes uncommitted; claim released. Stage8 incomplete; historical29passed/9failed/4inconclusive of42 and consumed R1 attempt preserved.

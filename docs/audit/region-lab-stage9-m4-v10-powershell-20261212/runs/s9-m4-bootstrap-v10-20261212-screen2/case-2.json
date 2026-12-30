@@ -1,0 +1,150 @@
+{
+  "format": "S9_M4_BOOTSTRAP_V10_CASE",
+  "name": "duplicate-json",
+  "profileSha256": "68ed90c43f31bd134024929548bb852c266184b667424b8122ce4d7f677efc2a",
+  "runId": "s9-m4-bootstrap-v10-20261212-screen2-2",
+  "startParentMs": 2075.0146,
+  "endParentMs": 2142.1181,
+  "passed": true,
+  "error": null,
+  "result": {
+    "kind": "EXPECTED_NATIVE_REFUSAL_NOT_CLEAN_RELEASE",
+    "frames": [
+      {
+        "v": 8,
+        "ch": "shim",
+        "seq": 0,
+        "nativeMs": 19.5351,
+        "kind": "ready",
+        "pid": 10344,
+        "creationFileTime": "134415312699940023",
+        "protocolVersion": 8,
+        "imageSha256": "e4eeed9716aaeecbbe8ec5f0e3ddc26d20d512a39095361fdd583feb6a62129f",
+        "clockDomain": "NATIVE_STOPWATCH_ELAPSED_MS"
+      },
+      {
+        "v": 8,
+        "ch": "shim",
+        "seq": 1,
+        "nativeMs": 29.798000000000002,
+        "kind": "fault",
+        "code": "InvalidDataException:STRICT_JSON",
+        "raw": "InvalidDataException:STRICT_JSON"
+      }
+    ],
+    "join": {
+      "joined": true,
+      "exit": {
+        "code": 2,
+        "signal": null
+      },
+      "stdoutEnd": true,
+      "stderrEnd": true,
+      "closed": true,
+      "requestedKill": false,
+      "faults": []
+    }
+  },
+  "processJoin": {
+    "joined": true,
+    "exit": {
+      "code": 2,
+      "signal": null
+    },
+    "stdoutEnd": true,
+    "stderrEnd": true,
+    "closed": true,
+    "requestedKill": false,
+    "faults": []
+  },
+  "processEvidence": {
+    "mode": "PHYSICAL_CAPTURE_NOT_QUALIFIED",
+    "spawned": true,
+    "identity": {
+      "pid": 10344,
+      "creationFileTime": "134415312699940023"
+    },
+    "identityProvenance": "PINNED_SHIM_SELF_ATTESTATION_OVER_PRIVATE_STDOUT_MATCHED_TO_HELD_CHILD_PID",
+    "exit": {
+      "code": 2,
+      "signal": null
+    },
+    "stdoutEnd": true,
+    "stderrEnd": true,
+    "closed": true,
+    "requestedKill": false,
+    "faults": [],
+    "subscriptions": 0,
+    "raw": [
+      {
+        "channel": "stdout",
+        "receivedParentMs": 2133.1416,
+        "b64": "eyJ2Ijo4LCJjaCI6InNoaW0iLCJzZXEiOjAsIm5hdGl2ZU1zIjoxOS41MzUxLCJraW5kIjoicmVhZHkiLCJwaWQiOjEwMzQ0LCJjcmVhdGlvbkZpbGVUaW1lIjoiMTM0NDE1MzEyNjk5OTQwMDIzIiwicHJvdG9jb2xWZXJzaW9uIjo4LCJpbWFnZVNoYTI1NiI6ImU0ZWVlZDk3MTZhYWVlY2JiZThlYzVmMGUzZGRjMjZkMjBkNTEyYTM5MDk1MzYxZmRkNTgzZmViNmE2MjEyOWYiLCJjbG9ja0RvbWFpbiI6Ik5BVElWRV9TVE9QV0FUQ0hfRUxBUFNFRF9NUyJ9Cg=="
+      },
+      {
+        "channel": "stdout",
+        "receivedParentMs": 2137.5457,
+        "b64": "eyJ2Ijo4LCJjaCI6InNoaW0iLCJzZXEiOjEsIm5hdGl2ZU1zIjoyOS43OTgwMDAwMDAwMDAwMDIsImtpbmQiOiJmYXVsdCIsImNvZGUiOiJJbnZhbGlkRGF0YUV4Y2VwdGlvbjpTVFJJQ1RfSlNPTiIsInJhdyI6IkludmFsaWREYXRhRXhjZXB0aW9uOlNUUklDVF9KU09OIn0K"
+      }
+    ],
+    "rawBytes": 415,
+    "capture": {
+      "format": "S9_M4_BOOTSTRAP_V10_TRANSCRIPT",
+      "mode": "PHYSICAL_CAPTURE_NOT_QUALIFIED",
+      "overflow": false,
+      "events": [
+        {
+          "seq": 0,
+          "kind": "spawn",
+          "parentMs": 2078.0568,
+          "pid": 10344
+        },
+        {
+          "seq": 1,
+          "kind": "stdout",
+          "parentMs": 2133.1378,
+          "b64": "eyJ2Ijo4LCJjaCI6InNoaW0iLCJzZXEiOjAsIm5hdGl2ZU1zIjoxOS41MzUxLCJraW5kIjoicmVhZHkiLCJwaWQiOjEwMzQ0LCJjcmVhdGlvbkZpbGVUaW1lIjoiMTM0NDE1MzEyNjk5OTQwMDIzIiwicHJvdG9jb2xWZXJzaW9uIjo4LCJpbWFnZVNoYTI1NiI6ImU0ZWVlZDk3MTZhYWVlY2JiZThlYzVmMGUzZGRjMjZkMjBkNTEyYTM5MDk1MzYxZmRkNTgzZmViNmE2MjEyOWYiLCJjbG9ja0RvbWFpbiI6Ik5BVElWRV9TVE9QV0FUQ0hfRUxBUFNFRF9NUyJ9Cg=="
+        },
+        {
+          "seq": 2,
+          "kind": "stdin",
+          "parentMs": 2133.516,
+          "b64": "eyJ2Ijo4LCJ2Ijo4LCJjaCI6InNoaW0iLCJzZXEiOjAsImtpbmQiOiJoZWxsbyJ9Cg==",
+          "accepted": true
+        },
+        {
+          "seq": 3,
+          "kind": "stdout",
+          "parentMs": 2137.5424,
+          "b64": "eyJ2Ijo4LCJjaCI6InNoaW0iLCJzZXEiOjEsIm5hdGl2ZU1zIjoyOS43OTgwMDAwMDAwMDAwMDIsImtpbmQiOiJmYXVsdCIsImNvZGUiOiJJbnZhbGlkRGF0YUV4Y2VwdGlvbjpTVFJJQ1RfSlNPTiIsInJhdyI6IkludmFsaWREYXRhRXhjZXB0aW9uOlNUUklDVF9KU09OIn0K"
+        },
+        {
+          "seq": 4,
+          "kind": "stdoutEnd",
+          "parentMs": 2139.7999
+        },
+        {
+          "seq": 5,
+          "kind": "stderrEnd",
+          "parentMs": 2139.9658
+        },
+        {
+          "seq": 6,
+          "kind": "exit",
+          "parentMs": 2141.949,
+          "code": 2,
+          "signal": null
+        },
+        {
+          "seq": 7,
+          "kind": "close",
+          "parentMs": 2141.957
+        }
+      ],
+      "sha256": "3e16414e1e561c44146babc1e2c57597b7ce62c6c0e4a4188e7186bcbd3c0a55"
+    },
+    "physicalQualified": false
+  },
+  "physicalQualified": false,
+  "numericalAcceptance": false
+}

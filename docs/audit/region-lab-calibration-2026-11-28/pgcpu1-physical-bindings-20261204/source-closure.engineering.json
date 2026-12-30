@@ -1,0 +1,763 @@
+{
+  "format": "pgcpu1-source-closure-v1",
+  "status": "ENGINEERING_SNAPSHOT_NOT_APPROVED_FOR_EXECUTION",
+  "executable": false,
+  "attemptsAuthorized": 0,
+  "runtime": {
+    "nodeSha256": "58e74bf02fc5bbacc41dcb8bef089961cd5bddd37830b87784e4fc624d145d1f",
+    "helperSha256": "78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a91",
+    "version": "v24.14.1",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "roots": [
+    "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-launch-bindings-v1.mjs",
+    "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-typed-coordinator-v2.mjs",
+    "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-thread-entry-v1.mjs",
+    "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-managed-cluster-v1.mjs",
+    "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-typed-qualification-map-v1.mjs",
+    "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r2-win32-broker-client-v5.mjs",
+    "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\native\\timing-r2-win32-job-broker-v5.cs",
+    "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\native\\timing-r2-win32-job-broker-v5.exe",
+    "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\native\\timing-r2-win32-power-status-v2.cs",
+    "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\native\\timing-r2-win32-power-status-v2.exe",
+    "C:\\Program Files\\PostgreSQL\\17\\bin\\initdb.exe",
+    "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+    "C:\\Program Files\\PostgreSQL\\17\\bin\\pg_ctl.exe",
+    "C:\\Program Files\\PostgreSQL\\17\\bin\\createdb.exe",
+    "C:\\Program Files\\nodejs\\node.exe"
+  ],
+  "files": [
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r2-win32-broker-client-v5.mjs",
+      "sha256": "1022988a02a4504386e670120eaea658d1222391877c6981f118c8fe8725528d",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r2-core.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r1-native-v3.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r2-win32-broker-client-v3.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r2-win32-broker-client-v4.mjs"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r2-win32-broker-client-v4.mjs",
+      "sha256": "be0d8e857ecc40d4fc4289bae8fe826ffd56d65d1c2d0482daaac159e9bd05d4",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r2-core.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r1-native-v3.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r2-host-sampler.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r2-win32-broker-client-v3.mjs"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r2-win32-broker-client-v3.mjs",
+      "sha256": "1a6974e5b6cc189b79f35e003385f53c564c50de626bc94da8afe777fa83c8f0",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r2-core.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r1-native-v3.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r2-host-sampler.mjs"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r2-host-sampler.mjs",
+      "sha256": "53a084cd7266d33b8cd148a234b52572d01b025f39273ebcb68b96c9ff676691",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r2-core.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r1-timers.mjs"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r1-timers.mjs",
+      "sha256": "53ed824f06bf13e24db2bae3b8dcb785e8872ea15065204b5df20bf64b57094a",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r1-core.mjs"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r1-core.mjs",
+      "sha256": "bf8123265fed98badeda6ac627f76406f2dbba65688b63b5301ef48983614d0e",
+      "kind": "source",
+      "dependencies": []
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r2-core.mjs",
+      "sha256": "a64039db7879f7c468c9127b028fb0c054f053ba02bf13c2271e9ce61590d0fa",
+      "kind": "source",
+      "dependencies": []
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r1-native-v3.mjs",
+      "sha256": "3747023c659f5b2255afc434aee19fd6be93c156f34d9383ace79213cf1c6c1a",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\protocol.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r1-core.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r1-timers.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r1-host-sampler.mjs"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r1-host-sampler.mjs",
+      "sha256": "dda55aec4c32cdb83d66cfef4cf1dbc3ed36c2c9e6fd0f27ee2f4a39bd9a9a67",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r1-core.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\timing-r1-timers.mjs"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\protocol.mjs",
+      "sha256": "d452e2ad865b7146d396dd8471bfcf9bd103359efbec8ddf517e5d0bde8c24d9",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\collector.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\package.json",
+      "sha256": "b1e53333a3d0c2c47c49a5cb919d221135dc03145df740925b899bc2baacc435",
+      "kind": "binary",
+      "dependencies": []
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\collector.mjs",
+      "sha256": "b04b38ed9542daf4f3fff7e9e53dc3cfc937bc9a71002b7cdc67e627f6379d82",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\v3-method.mjs"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\v3-method.mjs",
+      "sha256": "496b7a11d0c13d5c6fed162ffd3fc2b121770d7718863cd524ac5e05bdaa4d42",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\collector.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\empirical-fit.mjs"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\empirical-fit.mjs",
+      "sha256": "dda86f56d4712ec1f870bd36f79099ef8523187abd0a743e5eed630241e56fb9",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\protocol.mjs"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-typed-qualification-map-v1.mjs",
+      "sha256": "f5b85d3595b35d27c7187f783adae625505b70810d0a32bbedbfdfe2a624e438",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-spec-v1.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-physical-clock-contract-v1.mjs"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-physical-clock-contract-v1.mjs",
+      "sha256": "4d2f01e1f4a116eac609327bba1ae8f7288e5c694bc9fb58a987d063d087db60",
+      "kind": "source",
+      "dependencies": []
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-spec-v1.mjs",
+      "sha256": "1a4c61c9bcdab883f75052af0473f3e572823753ddc7d73446b0016e18a1ee5a",
+      "kind": "source",
+      "dependencies": []
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-managed-cluster-v1.mjs",
+      "sha256": "74d24980ca98771172a4f699febf9ade2b64b8fe1229f8c0ea6fea4ad4fdeba7",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-spec-v1.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-provenance-v1.mjs"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-provenance-v1.mjs",
+      "sha256": "7d2afca88f48e80dd33ad37b6643d75aeafcc3d813166275c435dba292eafca8",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-spec-v1.mjs"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-thread-entry-v1.mjs",
+      "sha256": "a963d4c085f1898fc27dc797e8ca7d416b5e11120204144b7171bac6043532f6",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-thread-runtime-v1.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-provenance-v1.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\lib\\client.js"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\lib\\client.js",
+      "sha256": "ad6aa93c26b0bf26db1f2ebe74216212790a04c41af5585c63760f9fa8322a32",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\lib\\utils.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\lib\\crypto\\sasl.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\lib\\type-overrides.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\lib\\connection-parameters.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\lib\\query.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\lib\\defaults.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\lib\\connection.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\lib\\crypto\\utils.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pgpass@1.0.5\\node_modules\\pgpass\\lib\\index.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pgpass@1.0.5\\node_modules\\pgpass\\lib\\index.js",
+      "sha256": "cc95b8ef6c32a9afdc48b85a5e7128d5e29567f8ded02d9bf7acd27c3d870c39",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pgpass@1.0.5\\node_modules\\pgpass\\lib\\helper.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pgpass@1.0.5\\node_modules\\pgpass\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pgpass@1.0.5\\node_modules\\pgpass\\package.json",
+      "sha256": "d75240eb4fe759c10db9f903838275348676a8bdc1f329e20a833713cd7c99bd",
+      "kind": "binary",
+      "dependencies": []
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pgpass@1.0.5\\node_modules\\pgpass\\lib\\helper.js",
+      "sha256": "28d823dcde115f31848ba93d9cb55ba20089ac701b6a38b228d185d96df4f1b5",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\split2@4.2.0\\node_modules\\split2\\index.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pgpass@1.0.5\\node_modules\\pgpass\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\split2@4.2.0\\node_modules\\split2\\index.js",
+      "sha256": "842471719e0e901e01ae1a1d3a6a4d1ff3e36747a7f50d5644f09d1d595c1857",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\split2@4.2.0\\node_modules\\split2\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\split2@4.2.0\\node_modules\\split2\\package.json",
+      "sha256": "87b734c3087c8d9ed5d76d1bff00db30f960831ba8705dd18d73b180d08d2140",
+      "kind": "binary",
+      "dependencies": []
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\lib\\crypto\\utils.js",
+      "sha256": "a849cfe22d7590d79ddee76c8d7a058e2b67360a0d76683275d34133e5637117",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\lib\\connection.js",
+      "sha256": "f93e914bf408657f2301393489da561a5a464e9c30f4f51b681b18a21a5f1c84",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-protocol@1.16.1\\node_modules\\pg-protocol\\dist\\index.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\lib\\stream.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\lib\\stream.js",
+      "sha256": "0bd4001775301604ddf7c94152e05f6f30a9354876717bdae2ab636d00eb12ba",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-cloudflare@1.4.1\\node_modules\\pg-cloudflare\\dist\\empty.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-cloudflare@1.4.1\\node_modules\\pg-cloudflare\\dist\\empty.js",
+      "sha256": "3f83d105df21adbeeffb03450deb422644c30023ece93b2d6191fac3c620a316",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-cloudflare@1.4.1\\node_modules\\pg-cloudflare\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-cloudflare@1.4.1\\node_modules\\pg-cloudflare\\package.json",
+      "sha256": "93b30ce3bed1ce3b836aa344c8afdaab74a42c03720e8d5baa801b6ae84ca3e7",
+      "kind": "binary",
+      "dependencies": []
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-protocol@1.16.1\\node_modules\\pg-protocol\\dist\\index.js",
+      "sha256": "e7a99ac02633393d8c3ef16cd6385b8246100d28c838b02420844068429a46c9",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-protocol@1.16.1\\node_modules\\pg-protocol\\dist\\messages.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-protocol@1.16.1\\node_modules\\pg-protocol\\dist\\serializer.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-protocol@1.16.1\\node_modules\\pg-protocol\\dist\\parser.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-protocol@1.16.1\\node_modules\\pg-protocol\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-protocol@1.16.1\\node_modules\\pg-protocol\\package.json",
+      "sha256": "a4a4e23027b26c72be7729d045d0100ad9329959db0449c535fa7b2ba2e717c6",
+      "kind": "binary",
+      "dependencies": []
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-protocol@1.16.1\\node_modules\\pg-protocol\\dist\\parser.js",
+      "sha256": "6f841aabda7240df44e1b08bbe8e202502ead969576c1ecc17311af48f57f2ef",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-protocol@1.16.1\\node_modules\\pg-protocol\\dist\\messages.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-protocol@1.16.1\\node_modules\\pg-protocol\\dist\\buffer-reader.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-protocol@1.16.1\\node_modules\\pg-protocol\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-protocol@1.16.1\\node_modules\\pg-protocol\\dist\\buffer-reader.js",
+      "sha256": "fdae5fd80c1ad1015f91a92da667467752eabdf531f19558897e205559e6b714",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-protocol@1.16.1\\node_modules\\pg-protocol\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-protocol@1.16.1\\node_modules\\pg-protocol\\dist\\messages.js",
+      "sha256": "dfd22ad639f3030b41617ff0ee201ece7cdbce4adb7e1aae7978541b1384cd31",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-protocol@1.16.1\\node_modules\\pg-protocol\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-protocol@1.16.1\\node_modules\\pg-protocol\\dist\\serializer.js",
+      "sha256": "0c81a499cd210334e14bc65ee514b2ecf842588e27533f5e9a461f914d0b9623",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-protocol@1.16.1\\node_modules\\pg-protocol\\dist\\buffer-writer.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-protocol@1.16.1\\node_modules\\pg-protocol\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-protocol@1.16.1\\node_modules\\pg-protocol\\dist\\buffer-writer.js",
+      "sha256": "78428fc0607cd87c28009159e87ca3704faf7bda000ea44d2ec46a97805cec9d",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-protocol@1.16.1\\node_modules\\pg-protocol\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\lib\\defaults.js",
+      "sha256": "d91c22d082ec974f9f878a71e8d9d56a7e5fa9a711cc63f32522b43f5e9169d4",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-types@2.2.0\\node_modules\\pg-types\\index.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-types@2.2.0\\node_modules\\pg-types\\index.js",
+      "sha256": "ece6d549270ba55d08126b10c9997324d808ee828ef00dad236e84e54d9d556d",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-types@2.2.0\\node_modules\\pg-types\\lib\\textParsers.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-types@2.2.0\\node_modules\\pg-types\\lib\\binaryParsers.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-types@2.2.0\\node_modules\\pg-types\\lib\\arrayParser.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-types@2.2.0\\node_modules\\pg-types\\lib\\builtins.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-types@2.2.0\\node_modules\\pg-types\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-types@2.2.0\\node_modules\\pg-types\\package.json",
+      "sha256": "3ec0293cb38cc8d9475e3eb32ac5f19d195bf9fccc8b19a0714e6ecd6e7c2cf0",
+      "kind": "binary",
+      "dependencies": []
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-types@2.2.0\\node_modules\\pg-types\\lib\\builtins.js",
+      "sha256": "09213197e4b44012e4c83669aa80884a189e90c777ddfef1f44c90c412167354",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-types@2.2.0\\node_modules\\pg-types\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-types@2.2.0\\node_modules\\pg-types\\lib\\arrayParser.js",
+      "sha256": "cad20b20e6312125b45f74480eba3ef46b456997da4f53bbec56356d66edd730",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\postgres-array@2.0.0\\node_modules\\postgres-array\\index.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-types@2.2.0\\node_modules\\pg-types\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\postgres-array@2.0.0\\node_modules\\postgres-array\\index.js",
+      "sha256": "807ba580ed423e518672c27b4022a56acb693be04349733ffc1fe6f324fbcee2",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\postgres-array@2.0.0\\node_modules\\postgres-array\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\postgres-array@2.0.0\\node_modules\\postgres-array\\package.json",
+      "sha256": "dcd6a505fcbc032b409ee2838ab2c776dea3a9cfe02b736364b6cb82a946665f",
+      "kind": "binary",
+      "dependencies": []
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-types@2.2.0\\node_modules\\pg-types\\lib\\binaryParsers.js",
+      "sha256": "4b0105414068ea96450ef0d420db9449c00c565c5894683955af15bf94075fb9",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-int8@1.0.1\\node_modules\\pg-int8\\index.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-types@2.2.0\\node_modules\\pg-types\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-int8@1.0.1\\node_modules\\pg-int8\\index.js",
+      "sha256": "f991b0a41119bce0efbb471275dbd02de31a79fe6f87f8f5e5678e373a0f1627",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-int8@1.0.1\\node_modules\\pg-int8\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-int8@1.0.1\\node_modules\\pg-int8\\package.json",
+      "sha256": "147155887a41bb6f69ff98b3dde827b7e6a8214c3a71938da4babf8e12adff2e",
+      "kind": "binary",
+      "dependencies": []
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-types@2.2.0\\node_modules\\pg-types\\lib\\textParsers.js",
+      "sha256": "bd811a530000508b6b90c1db462078e122f0404769d73f57ad41fe90aca159bd",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\postgres-array@2.0.0\\node_modules\\postgres-array\\index.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-types@2.2.0\\node_modules\\pg-types\\lib\\arrayParser.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\postgres-date@1.0.7\\node_modules\\postgres-date\\index.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\postgres-interval@1.2.0\\node_modules\\postgres-interval\\index.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\postgres-bytea@1.0.1\\node_modules\\postgres-bytea\\index.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-types@2.2.0\\node_modules\\pg-types\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\postgres-bytea@1.0.1\\node_modules\\postgres-bytea\\index.js",
+      "sha256": "c078b99e1009c4bcf6e3ab59d9fe808b12caee3461204ae599cdd9cccd990801",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\postgres-bytea@1.0.1\\node_modules\\postgres-bytea\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\postgres-bytea@1.0.1\\node_modules\\postgres-bytea\\package.json",
+      "sha256": "9125568c5fb51a65b8f11adb0080c2775b99ee82822d73bff8b56b2a9d47d7aa",
+      "kind": "binary",
+      "dependencies": []
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\postgres-interval@1.2.0\\node_modules\\postgres-interval\\index.js",
+      "sha256": "836fe0a39e52f051d62583d8375d3b270b4cb93dd026b125438a89e5a0258c41",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\xtend@4.0.2\\node_modules\\xtend\\mutable.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\postgres-interval@1.2.0\\node_modules\\postgres-interval\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\postgres-interval@1.2.0\\node_modules\\postgres-interval\\package.json",
+      "sha256": "cc3056db105e66c9128cb8a387cda782d5f1ae9281be90de0b8d26a90af89c57",
+      "kind": "binary",
+      "dependencies": []
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\xtend@4.0.2\\node_modules\\xtend\\mutable.js",
+      "sha256": "71a38649c77408217483f81f55daee1d6646d6c670e3d034a4482cb3453886e9",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\xtend@4.0.2\\node_modules\\xtend\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\xtend@4.0.2\\node_modules\\xtend\\package.json",
+      "sha256": "b02ffef8cda96c5c3ee00a00390e63f608362c2ddfb3ed754e181d013a45d48a",
+      "kind": "binary",
+      "dependencies": []
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\postgres-date@1.0.7\\node_modules\\postgres-date\\index.js",
+      "sha256": "9a09e3ec0775237576b1f6ff0fba0ed6171235aeded635a42c174b517e34cb1a",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\postgres-date@1.0.7\\node_modules\\postgres-date\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\postgres-date@1.0.7\\node_modules\\postgres-date\\package.json",
+      "sha256": "03f9edefa96697072075e02df045cc61ed4ca2f8dfffb1ff87f4070bc3404151",
+      "kind": "binary",
+      "dependencies": []
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\lib\\query.js",
+      "sha256": "ecf885185f0ad8b82c680a184d65bc08462fd2adee047218268c35dade9f8913",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\lib\\result.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\lib\\utils.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\lib\\utils.js",
+      "sha256": "0348fa1818f4490823187cafc3d31738de7fe3bd30dd0cd12711c272367b2d80",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\lib\\defaults.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\lib\\result.js",
+      "sha256": "6d7193da53f8557600a065e4356626026e8c5baf12c477dc19e439d8f204225c",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-types@2.2.0\\node_modules\\pg-types\\index.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\lib\\connection-parameters.js",
+      "sha256": "6b6548f99acba3502663a17a180582ba8e1f1725aa9d94b5f47cac19dcb6211b",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\lib\\defaults.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-connection-string@2.14.1\\node_modules\\pg-connection-string\\index.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-connection-string@2.14.1\\node_modules\\pg-connection-string\\index.js",
+      "sha256": "d8c0ca43dc70daf05a9ff5469c92fd0a3cbcd11cacf68156ebb19ee32d127cfd",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-connection-string@2.14.1\\node_modules\\pg-connection-string\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-connection-string@2.14.1\\node_modules\\pg-connection-string\\package.json",
+      "sha256": "53d453c5a426e69a11ff479e0d8a293505faa1833e6eb3ff7ceefdaac569e3ea",
+      "kind": "binary",
+      "dependencies": []
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\lib\\type-overrides.js",
+      "sha256": "47cb7f7bc6a6e1b1d4dc7c92bacacb436f12e99242b77da8391fd5b71991d2a5",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg-types@2.2.0\\node_modules\\pg-types\\index.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\lib\\crypto\\sasl.js",
+      "sha256": "99f1a2607fe2a29f1c4dd1aaf43dec0fc2b5de8755de72b39d3aa8c575bd6a71",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\lib\\crypto\\utils.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\lib\\crypto\\cert-signatures.js",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\lib\\crypto\\cert-signatures.js",
+      "sha256": "c4b666a8d8b0dedc0724fbeeb55333d15ced942d1b10f9cd854d77d7861b3d08",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\node_modules\\.pnpm\\pg@8.23.1\\node_modules\\pg\\package.json"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-thread-runtime-v1.mjs",
+      "sha256": "ca6d7c52ac979beec6bb9288a93fc1a56f244e0951a021d0178901a92e8743f0",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-native-codec-v1.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-sql-emitter-v1.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-message-transport-v1.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-power-port-v1.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-physical-clock-contract-v1.mjs"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-power-port-v1.mjs",
+      "sha256": "36e7570c42a2073a3e17c6c15d274c49c0c2637e58c1d71b258d4aa1502351bd",
+      "kind": "source",
+      "dependencies": []
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-message-transport-v1.mjs",
+      "sha256": "2c2606709cc2c1a02c99433695d9d5a4a3c432578f3853020ebd62e6cdc3813d",
+      "kind": "source",
+      "dependencies": []
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-sql-emitter-v1.mjs",
+      "sha256": "571bc85140b2650abd5996c461fe204f3b9bfdd29965186dc204dfe9335aa04b",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-spec-v1.mjs"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-native-codec-v1.mjs",
+      "sha256": "7f2bf1753a1a2f0d2ca324af299120842388c6850766f45c0df5d8449d9b02a6",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-spec-v1.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-physical-clock-contract-v1.mjs"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-typed-coordinator-v2.mjs",
+      "sha256": "368406e9fab2b4d9ffeb4a3dacce2832dbcd1b36da88369f29528fb447b0de30",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-wire-bridge-v1.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-resource-bridges-v1.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-typed-ownership-v1.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-source-closure-v1.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-physical-clock-contract-v1.mjs"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-source-closure-v1.mjs",
+      "sha256": "2835b397f231d39172d8663472d9070862daf4568bd6e679d5a023fa2d7d04ef",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-spec-v1.mjs"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-typed-ownership-v1.mjs",
+      "sha256": "06cf62b4eac35fb90891547ea10d72dac18fd06117e8ad44f305a2a7de3369cc",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-parent-ledger-v1.mjs"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-parent-ledger-v1.mjs",
+      "sha256": "1d817f3af536a47f213a6546a8931ebfc46fd9334ea66d3dc95cbed2fccc03f4",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-spec-v1.mjs"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-resource-bridges-v1.mjs",
+      "sha256": "25229fbddc44791426b4baf94727228854cb424b5968e48712aa66cd1ebfbcb7",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-spec-v1.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-physical-clock-contract-v1.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-lifecycle-v1.mjs"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-lifecycle-v1.mjs",
+      "sha256": "91ea9109d63d6527ec2b7bd80380f43f5da08b874c0cddfd4bc53c74f401f4c2",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-spec-v1.mjs"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-wire-bridge-v1.mjs",
+      "sha256": "9df33831f27008fbbdda0d0e45c038e3e32b35603038d9ffe8fe2b640b601429",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-spec-v1.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-physical-clock-contract-v1.mjs"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-launch-bindings-v1.mjs",
+      "sha256": "32ffeaa09dd232f3767b33553158bc0b17232d1373cdf93151ec273071d95f8a",
+      "kind": "source",
+      "dependencies": [
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-message-transport-v1.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-power-port-v1.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-parent-broker-cutoff-v1.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-provenance-v1.mjs",
+        "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-spec-v1.mjs"
+      ]
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\lib\\pgcpu1-parent-broker-cutoff-v1.mjs",
+      "sha256": "63efbb39226dfee6be797382ba582136f7640e3616d1434b4c02a29ea6adfe89",
+      "kind": "source",
+      "dependencies": []
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\native\\timing-r2-win32-job-broker-v5.cs",
+      "sha256": "4dff4f556704288fa35c03b356efa6395592f5343d2d0dc918486fb1debaf43d",
+      "kind": "binary",
+      "dependencies": []
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\native\\timing-r2-win32-job-broker-v5.exe",
+      "sha256": "4f472660be7d958311c9505dba64322efe50c424c6a35c58813ab9ea1599bf83",
+      "kind": "binary",
+      "dependencies": []
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\native\\timing-r2-win32-power-status-v2.cs",
+      "sha256": "abb69c3207d23fbf020279722b44f921d4d630034bb7c6ea3f95efccf67c5cc5",
+      "kind": "binary",
+      "dependencies": []
+    },
+    {
+      "path": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\native\\timing-r2-win32-power-status-v2.exe",
+      "sha256": "78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a91",
+      "kind": "binary",
+      "dependencies": []
+    },
+    {
+      "path": "C:\\Program Files\\PostgreSQL\\17\\bin\\initdb.exe",
+      "sha256": "d385519a50d2cd5e143e86c2c10acfe0d44d3039d714c8211b804011bca2409f",
+      "kind": "binary",
+      "dependencies": []
+    },
+    {
+      "path": "C:\\Program Files\\PostgreSQL\\17\\bin\\postgres.exe",
+      "sha256": "f5dbfd059f8088b9511a02fc014e659369996fc7d3e88e47658b1cfa2fbb02d2",
+      "kind": "binary",
+      "dependencies": []
+    },
+    {
+      "path": "C:\\Program Files\\PostgreSQL\\17\\bin\\pg_ctl.exe",
+      "sha256": "9885ac53af9d67c76c1ddde87c19e6b15539d7c482bca70cd5ead5dad0b7ce3c",
+      "kind": "binary",
+      "dependencies": []
+    },
+    {
+      "path": "C:\\Program Files\\PostgreSQL\\17\\bin\\createdb.exe",
+      "sha256": "b0fa5901c3e26e858c8d5882a78b71fa4afc4d38ced45781f13f610717cb03e2",
+      "kind": "binary",
+      "dependencies": []
+    },
+    {
+      "path": "C:\\Program Files\\nodejs\\node.exe",
+      "sha256": "58e74bf02fc5bbacc41dcb8bef089961cd5bddd37830b87784e4fc624d145d1f",
+      "kind": "binary",
+      "dependencies": []
+    }
+  ]
+}

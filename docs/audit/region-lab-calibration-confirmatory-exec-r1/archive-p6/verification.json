@@ -1,0 +1,156 @@
+{
+  "format": "RL_SV_CONFIRMATORY_VERIFICATION_R1",
+  "packetId": "rl-sv-confirmatory-r1-p6",
+  "packetSha256": "33075a5b5de0c8db719fdf0f145119eaa6f3d33882e4bcdebaa087abef7ca8e0",
+  "packetStatus": "BLOCKED_PENDING_OPTION_C_STORAGE_POLICY_SIGNOFF_AND_LIVE_WIRING",
+  "verifiedAt": "2026-12-26T15:59:00.410Z",
+  "packetPins": {
+    "total": 28,
+    "distinct": 28,
+    "verified": 28,
+    "failures": []
+  },
+  "approvalReceipt": {
+    "sha256": "ddb205b856312d81cef54dec2100da64c6f00b21a964ade9b9ef74c49ead8a53",
+    "inactiveVerified": true
+  },
+  "continuationTemplates": {
+    "count": 6,
+    "allInactiveVerified": true,
+    "templates": [
+      {
+        "filename": "continuation.fit-1-to-fit-2.json",
+        "sha256": "b3c6c44b92d99eee8fd5a0a51c7cb783c887673d985aa8f031edb2317866b0a5",
+        "ok": true
+      },
+      {
+        "filename": "continuation.fit-2-to-heldout-1.json",
+        "sha256": "9d1f51468295a293289dc89f844949202031450a11b0293909b8946f73005cd1",
+        "ok": true
+      },
+      {
+        "filename": "continuation.heldout-1-to-heldout-2.json",
+        "sha256": "574feb8e2cd79da72526da56b41b49daa3a5102ea81b8429d296d79a1db968f0",
+        "ok": true
+      },
+      {
+        "filename": "continuation.heldout-2-to-heldout-3.json",
+        "sha256": "e3be381622ade93964534933f9075104e32e4e07d0f1ebdf839f4c3cecf5873f",
+        "ok": true
+      },
+      {
+        "filename": "continuation.heldout-3-to-offline.json",
+        "sha256": "4d1f78934a07ba159545e4d6476c4dd85f60c5f3492260811924af37166f73a8",
+        "ok": true
+      },
+      {
+        "filename": "continuation.offline-1-to-offline-2.json",
+        "sha256": "9f35c948c73d566d3651f8c1479e4db87b89e8ed33a6e899f982204a5656556b",
+        "ok": true
+      }
+    ]
+  },
+  "runsDirExists": false,
+  "reviewTap": {
+    "sha256": "f2b077a375c520232b6af28198b999b16e3e5ddcc0456fbef06c81db7f9b7dbe",
+    "initialRun1Sha256": "0033d282e8f68e1ef8d2764a6d89851bfddc95bf0fcfd3d6ced70f25b20e5bef",
+    "passed": 32,
+    "total": 32
+  },
+  "mutations": {
+    "sha256": "1611cbfcf422ff584a39fc9ee5de26f148b950dc17d7914d10b3c9d4445ebcbb",
+    "executionMode": "SEQUENTIAL_TARGETED_WITH_FULL_FALLBACK",
+    "concurrency": 1,
+    "total": 48,
+    "detectedBehavioral": 48,
+    "survivorsCount": 0,
+    "syntaxErrorCount": 0,
+    "timeoutCount": 0,
+    "infrastructureErrorCount": 0,
+    "allDetectedBehavioral": true,
+    "p5InitialRun1RetainedSha256": "006ea4d3f37596c2e80a4ca8e444459357c03d5f102acc389e2688ed88099211"
+  },
+  "reproP5BlockersSha256": "93ad3c83661f2134da4707b7b7e8bf9ed83bc2e6198a762dacca2ddfd39806bc",
+  "designVerifier": {
+    "designSha256": "a242cc97077bb4840dc33ecf03dbab3df6cfa9e94d6d3b1eb6a2da915b573bac",
+    "checksPassed": 27,
+    "verifierSha256": "75a6d815d027f9abe1e443e7ed74d5597285f2b102e10797a63ec03ff3aeb566",
+    "designMutationsCount": 14,
+    "designMutationsSha256": "e8d2c3ce5260c0cf078aa22bccfdff3e2df37c7e5e26eee74e158d9d854274f4"
+  },
+  "preservation": {
+    "protectedFiles": {
+      "total": 599,
+      "verified": 599,
+      "failures": []
+    },
+    "externalV6Dll": {
+      "path": "C:/Users/mubas/AppData/Local/Temp/stressforge-rl-v6-build-v2-b1ba893f9bd095d43b6228838d7f3e0f/stressforge-owned-host-v6.dll",
+      "sha256": "dc936f9380819f0596fdeda6b623e98dce80e39054e4d141599f21b0a5e3a77a",
+      "verified": true
+    },
+    "v9Packet": {
+      "sha256": "353f304e07410e852582e25cc829b40572d976933c665efc6f0419f1ca1c13c2",
+      "totalPins": 21,
+      "verifiedPins": 21,
+      "failures": []
+    },
+    "pass3HelpersCount": 6,
+    "followupRecordsCount": 912,
+    "empiricalAnalysisPath": "docs/audit/region-lab-calibration-followup-analysis-r1/empirical-analysis.json",
+    "empiricalAnalysisSha256": "267a4f2749d024c2d34befaf07608c289e10577a0fb0fd2bc7c4a6bd0d09bf1d",
+    "empiricalAnalysisVerified": true,
+    "attemptSlot3Exists": false,
+    "archives": [
+      {
+        "name": "archive-r1-initial",
+        "manifestSha256": "7f1058087efef1b49324684ba5f18f9ed3e4982d1230f8d01733c96156904bb7",
+        "fileCount": 4,
+        "badCount": 0,
+        "ok": true
+      },
+      {
+        "name": "archive-r1-v2",
+        "manifestSha256": "7c1d9df629175ed7df3cf5185bf05fae2b78384059c785dee121f110cb9e0858",
+        "fileCount": 7,
+        "badCount": 0,
+        "ok": true
+      },
+      {
+        "name": "archive-p1",
+        "manifestSha256": "c3cd0e83da01c32e3f92713b30eba0a51f3d6ff7a3334fa513d35f0ca16974b3",
+        "fileCount": 6,
+        "badCount": 0,
+        "ok": true
+      },
+      {
+        "name": "archive-p2",
+        "manifestSha256": "2cd3744914e033bf86e8964cd90f20e6c819257c3105abc4800eae963cbc6321",
+        "fileCount": 23,
+        "badCount": 0,
+        "ok": true
+      },
+      {
+        "name": "archive-p3",
+        "manifestSha256": "e67f5680b9283cd7b481a421994ef113a783353bd6999f376da79560934a06b0",
+        "fileCount": 23,
+        "badCount": 0,
+        "ok": true
+      },
+      {
+        "name": "archive-p4",
+        "manifestSha256": "a7ae5544ce0c6d5c6c82d364ebbd266e7f1c0ef0cb8008650ccdcde6d721e2db",
+        "fileCount": 23,
+        "badCount": 0,
+        "ok": true
+      },
+      {
+        "name": "archive-p5",
+        "manifestSha256": "c888bbdd3195ed7e47397f9a1d0809cf04ee1604f661e58e47aa51f2977d8e16",
+        "fileCount": 23,
+        "badCount": 0,
+        "ok": true
+      }
+    ]
+  }
+}

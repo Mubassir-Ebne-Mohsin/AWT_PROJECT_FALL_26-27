@@ -1,0 +1,114 @@
+/* M15 History. Reuses prototype tokens and classes; only the timeline layout lives here. */
+.m15-timeline { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.m15-version { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); padding: 12px; display: grid; gap: 6px; overflow-wrap: anywhere; }
+.m15-version.is-current { border-color: var(--accent-line); background: var(--accent-soft); }
+.m15-vh { align-items: center; flex-wrap: wrap; gap: 8px; }
+.m15-vh .h4 { margin: 0; }
+.m15-runs { margin: 0; padding-left: 18px; display: grid; gap: 2px; }
+.m15-confirm { margin-top: 4px; }
+.m15-confirm ul { margin: 6px 0; padding-left: 18px; }
+.m15-notes { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.m15-note { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); padding: 12px; display: grid; gap: 8px; overflow-wrap: anywhere; }
+.m15-note-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+.m15-field { display: grid; gap: 4px; }
+.m15-field textarea, .m15-field select { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); }
+.m15-field textarea:focus-visible, .m15-field select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.m15-pick { display: flex; gap: 6px; align-items: center; }
+.m15-pickers { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.m15-changes { margin: 4px 0 0; padding-left: 18px; }
+.m15-table { width: 100%; border-collapse: collapse; }
+.m15-table caption { text-align: left; font-weight: 650; padding-bottom: 6px; }
+.m15-table th, .m15-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+@media (max-width: 480px) {
+  .m15-table { display: block; overflow-x: auto; }
+  .m15-version, .m15-note { padding: 10px; }
+  .m15-confirm .row { flex-wrap: wrap; }
+}
+/* M15.5 Designs list */
+.m15-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; align-items: end; }
+.m15-grow { grid-column: span 2; }
+.m15-filters input, .m15-filters select { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); color: var(--ink); }
+.m15-filters input:focus-visible, .m15-filters select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.m15-library { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.m15-design { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; overflow-wrap: anywhere; transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+.m15-design:hover, .m15-design:focus-within { border-color: var(--accent-line); box-shadow: var(--shadow); transform: translateY(-2px); }
+.m15-design .h4 { margin: 0; }
+.m15-design .hint { margin: 0; }
+.m15-actions { flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+@media (prefers-reduced-motion: reduce) {
+  .m15-design { transition: border-color .01s, box-shadow .01s; }
+  .m15-design:hover, .m15-design:focus-within { transform: none; }
+}
+.m15-pager { justify-content: center; align-items: center; gap: 12px; }
+.m15-error { color: var(--fail, #b00020); }
+@media (max-width: 480px) {
+  .m15-grow { grid-column: auto; }
+  .m15-library { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Approved split History workspace. Scope all refinements away from report/Notes tables. */
+.m15-history { width: 100%; max-width: none; margin-inline: 0; min-width: 0; }
+.m15-history-layout { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.m15-revision-list, .m15-comparison-workspace, .m15-compare { min-width: 0; }
+.m15-revision-list { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); overflow: hidden; }
+.m15-list-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 14px; border-bottom: 1px solid var(--line); }
+.m15-list-heading .h4 { margin: 0; }
+.m15-history .m15-timeline { gap: 0; }
+.m15-history .m15-version { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 14px; gap: 9px; transition: background .16s ease; }
+.m15-history .m15-version:last-child { border-bottom: 0; }
+.m15-history .m15-version.is-current { background: var(--surface); }
+.m15-history .m15-version.is-selected { background: var(--accent-soft); }
+.m15-history .m15-vh { gap: 6px; }
+.m15-history .m15-vh time { flex-basis: 100%; }
+.m15-history .m15-runs { font-size: 12px; gap: 7px; }
+.m15-history .m15-runs time { display: block; }
+.m15-history .m15-pick { min-height: 32px; cursor: pointer; }
+.m15-history .m15-pick input { accent-color: var(--accent); flex-shrink: 0; }
+.m15-history .m15-pick:has(input:disabled) { cursor: default; color: var(--ink-3); }
+.m15-revision-list > .btn { margin: 12px; max-width: calc(100% - 24px); }
+.m15-history .m15-compare-empty { padding: 28px; display: grid; gap: 12px; background: linear-gradient(135deg, var(--accent-soft), var(--surface) 65%); }
+.m15-history .m15-compare-empty .h3 { margin: 0; }
+.m15-history .m15-compare .panel-h { gap: 12px; flex-wrap: wrap; }
+.m15-history .m15-compare .panel-h .h3 { font-size: 16px; }
+.m15-history .m15-pickers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.m15-history .m15-field { min-width: 0; font-size: 12px; }
+.m15-history .m15-field select { min-width: 0; text-overflow: ellipsis; background: var(--bg); }
+.m15-change-summary { padding: 12px 14px; border-radius: var(--r); background: var(--accent-soft); font-size: 13px; }
+.m15-change-summary .h4 { font-size: 13px; margin: 0; }
+.m15-history .m15-table { table-layout: fixed; font-variant-numeric: tabular-nums; }
+.m15-history .m15-table caption { font-weight: 400; font-size: 12px; color: var(--ink-2); padding-bottom: 12px; }
+.m15-history .m15-table th, .m15-history .m15-table td { padding: 11px 8px; text-align: right; overflow-wrap: anywhere; vertical-align: middle; }
+.m15-history .m15-table th:first-child { text-align: left; width: 24%; }
+.m15-history .m15-table thead th { font-size: 12px; font-weight: 500; color: var(--ink-2); }
+.m15-history .m15-table tbody th { font-size: 13px; font-weight: 600; }
+.m15-history .m15-table td { font-size: 13px; }
+.m15-delta { display: inline; margin-inline-end: 6px; font-size: 12px; color: var(--ink-2); }
+.m15-delta.ok { color: var(--ok-ink); }
+.m15-delta.fail { color: var(--fail-ink); }
+.m15-history .m15-confirm .btn { white-space: normal; }
+@media (max-width: 900px) {
+  .m15-history-layout { grid-template-columns: minmax(0, 1fr); }
+  .m15-history .m15-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .m15-history .m15-version { border-right: 1px solid var(--line); }
+  .m15-history .m15-version:last-child { border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 560px) {
+  .m15-history .m15-timeline, .m15-history .m15-pickers { grid-template-columns: minmax(0, 1fr); }
+  .m15-history .m15-table { display: table; overflow: visible; }
+  .m15-history .m15-table th, .m15-history .m15-table td { padding: 9px 4px; font-size: 12px; }
+  .m15-history .m15-compare-empty { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .m15-history .m15-version { transition: none; } }
+
+.m15-recorded-runs summary { cursor: pointer; color: var(--accent); font-size: 12px; min-height: 28px; }
+.m15-recorded-runs .m15-runs { margin-top: 4px; }
+
+.m15-table-scroll { min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; }
+.m15-table-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 560px) { .m15-history .m15-table-scroll .m15-table { min-width: 520px; } }
+
+/* Keep long revision histories within a bounded, independently scrollable rail. */
+.m15-revision-scroll { max-height: clamp(320px, 65dvh, 680px); overflow-y: auto; overflow-x: hidden; scrollbar-gutter: stable; scrollbar-color: var(--line-strong) var(--surface); overscroll-behavior-y: contain; }
+.m15-revision-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.m15-revision-scroll > .btn { margin: 12px; max-width: calc(100% - 24px); }
+@media (max-width: 900px) { .m15-revision-scroll { max-height: clamp(240px, 45dvh, 440px); } }

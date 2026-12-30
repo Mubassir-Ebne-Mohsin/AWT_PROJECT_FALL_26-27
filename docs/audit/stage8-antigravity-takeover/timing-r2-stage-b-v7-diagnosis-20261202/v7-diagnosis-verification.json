@@ -1,0 +1,1108 @@
+{
+  "kind": "timing-r2-stage-b-v7-failure-diagnosis-source-only-verification",
+  "generatedAt": "2026-12-02T15:29:12.015Z",
+  "scope": "Source-only forensic diagnosis of failed authorized Stage B V7 native run (Phase 1 sample 5/30 SAMPLE_INVALID:OWNED_QUERY_TERMINATED). Zero edits to pinned V7 sources/binaries/receipts/markers/evidence; zero native execution, rebuilds, retries, or gate weakening.",
+  "stageBCompilationExecuted": false,
+  "stageBNativeExecuted": false,
+  "stageCExecuted": false,
+  "stage8Complete": false,
+  "latestFullReportedSimulatorAccuracy": "29 passed, 9 failed, 4 inconclusive of 42",
+  "scriptFile": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-diagnosis-20261202/reproduce-v7-sample5-diagnosis.mjs",
+  "scriptSha256": "699207393334e5f1efa80687a5f08d34b8cf91bf99437aff8618ecb291cfe3f9",
+  "syntheticReproduction": {
+    "totalCases": 5,
+    "passedCases": 5,
+    "allPassed": true,
+    "cases": [
+      {
+        "id": "case1_H1_root_job_list_rundown_lag",
+        "passed": true,
+        "hypothesis": "H1 (Primary): Win32 Job Object process-list rundown lag after root WaitForSingleObject signaled",
+        "matchesRealV7Projection": true,
+        "completedCount": 5,
+        "validSamples": 4,
+        "abortedReason": "SAMPLE_INVALID:OWNED_QUERY_TERMINATED",
+        "sample4AcPower": true,
+        "sample4Reasons": [
+          "OWNED_QUERY_TERMINATED"
+        ],
+        "sample4CompleteToCleanupMs": 2.45,
+        "brokerShutdownReqId": 20,
+        "unresolvedContainers": 0,
+        "samplerCloseFaults": [],
+        "rawInitialVerifyPersistedInSampleRecord": false,
+        "sample4WireSequence": [
+          {
+            "dir": "client->broker",
+            "reqId": 14,
+            "type": "launch",
+            "jobId": null,
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 14,
+            "type": null,
+            "jobId": "job-5",
+            "ok": true,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 15,
+            "type": "resume",
+            "jobId": "job-5",
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 15,
+            "type": null,
+            "jobId": "job-5",
+            "ok": true,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 16,
+            "type": "verify",
+            "jobId": "job-5",
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 16,
+            "type": null,
+            "jobId": "job-5",
+            "ok": true,
+            "exited": false,
+            "rootExited": true,
+            "assignedCount": 1,
+            "remainingPids": [
+              9105
+            ],
+            "reason": "OWNED_TREE_REMAINS"
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 17,
+            "type": "terminate",
+            "jobId": "job-5",
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 17,
+            "type": null,
+            "jobId": "job-5",
+            "ok": true,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 18,
+            "type": "verify",
+            "jobId": "job-5",
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 18,
+            "type": null,
+            "jobId": "job-5",
+            "ok": true,
+            "exited": true,
+            "rootExited": true,
+            "assignedCount": 0,
+            "remainingPids": [],
+            "reason": null
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 19,
+            "type": "set-cleanup-cutoff",
+            "jobId": null,
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 19,
+            "type": null,
+            "jobId": null,
+            "ok": true,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 20,
+            "type": "shutdown",
+            "jobId": null,
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 20,
+            "type": null,
+            "jobId": null,
+            "ok": true,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "case2_H3_transient_job_query_failed",
+        "passed": true,
+        "hypothesis": "H3 (Tertiary / Unexcluded): Transient QueryInformationJobObject failure (JOB_QUERY_FAILED) on reqId=16",
+        "matchesRealV7Projection": true,
+        "provesObservabilityGap": "Projects identically to H1 on saved Phase 1 JSON (reqId=20, single OWNED_QUERY_TERMINATED reason, 0 faults)",
+        "completedCount": 5,
+        "validSamples": 4,
+        "abortedReason": "SAMPLE_INVALID:OWNED_QUERY_TERMINATED",
+        "sample4AcPower": true,
+        "sample4Reasons": [
+          "OWNED_QUERY_TERMINATED"
+        ],
+        "brokerShutdownReqId": 20,
+        "unresolvedContainers": 0,
+        "sample4WireSequence": [
+          {
+            "dir": "client->broker",
+            "reqId": 14,
+            "type": "launch",
+            "jobId": null,
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 14,
+            "type": null,
+            "jobId": "job-5",
+            "ok": true,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 15,
+            "type": "resume",
+            "jobId": "job-5",
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 15,
+            "type": null,
+            "jobId": "job-5",
+            "ok": true,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 16,
+            "type": "verify",
+            "jobId": "job-5",
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 16,
+            "type": null,
+            "jobId": "job-5",
+            "ok": true,
+            "exited": false,
+            "rootExited": false,
+            "assignedCount": null,
+            "remainingPids": [
+              9105
+            ],
+            "reason": "JOB_QUERY_FAILED"
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 17,
+            "type": "terminate",
+            "jobId": "job-5",
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 17,
+            "type": null,
+            "jobId": "job-5",
+            "ok": true,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 18,
+            "type": "verify",
+            "jobId": "job-5",
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 18,
+            "type": null,
+            "jobId": "job-5",
+            "ok": true,
+            "exited": true,
+            "rootExited": true,
+            "assignedCount": 0,
+            "remainingPids": [],
+            "reason": null
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 19,
+            "type": "set-cleanup-cutoff",
+            "jobId": null,
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 19,
+            "type": null,
+            "jobId": null,
+            "ok": true,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 20,
+            "type": "shutdown",
+            "jobId": null,
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 20,
+            "type": null,
+            "jobId": null,
+            "ok": true,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "case3_H2_non_root_descendant_negative_control",
+        "passed": true,
+        "hypothesis": "H2 (Secondary / Unexcluded) + Negative Control: Live non-root process assigned to Job Object",
+        "matchesRealV7Projection": true,
+        "gatePreservationProof": "Confirms OWNED_QUERY_TERMINATED MUST stay enforced for any non-root PID and why Broker V5 drain must be strictly root-only",
+        "completedCount": 5,
+        "validSamples": 4,
+        "abortedReason": "SAMPLE_INVALID:OWNED_QUERY_TERMINATED",
+        "sample4AcPower": true,
+        "sample4Reasons": [
+          "OWNED_QUERY_TERMINATED"
+        ],
+        "brokerShutdownReqId": 20,
+        "unresolvedContainers": 0,
+        "sample4WireSequence": [
+          {
+            "dir": "client->broker",
+            "reqId": 14,
+            "type": "launch",
+            "jobId": null,
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 14,
+            "type": null,
+            "jobId": "job-5",
+            "ok": true,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 15,
+            "type": "resume",
+            "jobId": "job-5",
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 15,
+            "type": null,
+            "jobId": "job-5",
+            "ok": true,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 16,
+            "type": "verify",
+            "jobId": "job-5",
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 16,
+            "type": null,
+            "jobId": "job-5",
+            "ok": true,
+            "exited": false,
+            "rootExited": true,
+            "assignedCount": 1,
+            "remainingPids": [
+              99999
+            ],
+            "reason": "OWNED_TREE_REMAINS"
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 17,
+            "type": "terminate",
+            "jobId": "job-5",
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 17,
+            "type": null,
+            "jobId": "job-5",
+            "ok": true,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 18,
+            "type": "verify",
+            "jobId": "job-5",
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 18,
+            "type": null,
+            "jobId": "job-5",
+            "ok": true,
+            "exited": true,
+            "rootExited": true,
+            "assignedCount": 0,
+            "remainingPids": [],
+            "reason": null
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 19,
+            "type": "set-cleanup-cutoff",
+            "jobId": null,
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 19,
+            "type": null,
+            "jobId": null,
+            "ok": true,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 20,
+            "type": "shutdown",
+            "jobId": null,
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 20,
+            "type": null,
+            "jobId": null,
+            "ok": true,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "case4_counterfactual_pre_cleanup_failure_ruled_out",
+        "passed": true,
+        "counterfactualFor": "Rules out any pre-cleanup failure setting force=true before cleanupScope",
+        "matchesRealV7Projection": false,
+        "observedDifferenceFromV7": {
+          "abortedReason": "HOST_OR_POWER_GATE_FAILED:HOST_QUERY_FAILED,OWNED_QUERY_TERMINATED,power",
+          "sample4AcPower": null,
+          "sample4Reasons": [
+            "HOST_QUERY_FAILED",
+            "OWNED_QUERY_TERMINATED",
+            "power"
+          ],
+          "brokerShutdownReqId": 19,
+          "realV7BrokerShutdownReqId": 20
+        },
+        "sample4WireSequence": [
+          {
+            "dir": "client->broker",
+            "reqId": 14,
+            "type": "launch",
+            "jobId": null,
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 14,
+            "type": null,
+            "jobId": "job-5",
+            "ok": true,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 15,
+            "type": "resume",
+            "jobId": "job-5",
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 15,
+            "type": null,
+            "jobId": "job-5",
+            "ok": true,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 16,
+            "type": "terminate",
+            "jobId": "job-5",
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 16,
+            "type": null,
+            "jobId": "job-5",
+            "ok": true,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 17,
+            "type": "verify",
+            "jobId": "job-5",
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 17,
+            "type": null,
+            "jobId": "job-5",
+            "ok": true,
+            "exited": true,
+            "rootExited": true,
+            "assignedCount": 0,
+            "remainingPids": [],
+            "reason": null
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 18,
+            "type": "set-cleanup-cutoff",
+            "jobId": null,
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 18,
+            "type": null,
+            "jobId": null,
+            "ok": true,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 19,
+            "type": "shutdown",
+            "jobId": null,
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 19,
+            "type": null,
+            "jobId": null,
+            "ok": true,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "case5_counterfactual_malformed_verify_schema_ruled_out",
+        "passed": true,
+        "counterfactualFor": "Rules out malformed initial verify schema (which fails ensureR2(proofShapeValid) before forced=true escalation)",
+        "matchesRealV7Projection": false,
+        "observedDifferenceFromV7": {
+          "abortedReason": "SAMPLE_INVALID:TIMING_R2_EXIT_PROOF,CLEANUP_INCOMPLETE",
+          "sample4Reasons": [
+            "TIMING_R2_EXIT_PROOF",
+            "CLEANUP_INCOMPLETE"
+          ],
+          "sample4CleanupComplete": false,
+          "brokerShutdownReqId": 20
+        },
+        "sample4WireSequence": [
+          {
+            "dir": "client->broker",
+            "reqId": 14,
+            "type": "launch",
+            "jobId": null,
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 14,
+            "type": null,
+            "jobId": "job-5",
+            "ok": true,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 15,
+            "type": "resume",
+            "jobId": "job-5",
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 15,
+            "type": null,
+            "jobId": "job-5",
+            "ok": true,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 16,
+            "type": "verify",
+            "jobId": "job-5",
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 16,
+            "type": null,
+            "jobId": "job-5",
+            "ok": true,
+            "exited": false,
+            "rootExited": false,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": "MALFORMED_TEST"
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 17,
+            "type": "terminate",
+            "jobId": "job-5",
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 17,
+            "type": null,
+            "jobId": "job-5",
+            "ok": true,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 18,
+            "type": "verify",
+            "jobId": "job-5",
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 18,
+            "type": null,
+            "jobId": "job-5",
+            "ok": true,
+            "exited": false,
+            "rootExited": false,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": "MALFORMED_TEST"
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 19,
+            "type": "set-cleanup-cutoff",
+            "jobId": null,
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 19,
+            "type": null,
+            "jobId": null,
+            "ok": true,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "client->broker",
+            "reqId": 20,
+            "type": "shutdown",
+            "jobId": null,
+            "ok": null,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          },
+          {
+            "dir": "broker->client",
+            "reqId": 20,
+            "type": null,
+            "jobId": null,
+            "ok": true,
+            "exited": null,
+            "rootExited": null,
+            "assignedCount": null,
+            "remainingPids": null,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  },
+  "preservationAndForensicAudit": {
+    "realPhase1ForensicCheck": {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-run-20261202/phase1-sequential-real-helper.json",
+      "sha256": "a4aac1787dc6f6a262ed96f8ba5e61933814719ddf27a7e018dd693bef46a517",
+      "completedCount": 5,
+      "validSamples": 4,
+      "abortedReason": "SAMPLE_INVALID:OWNED_QUERY_TERMINATED",
+      "sample4Metrics": {
+        "callStart": 4692.7672,
+        "brokerResumeAckAt": 4697.0594,
+        "queryCompletedAt": 4731.284,
+        "cleanupCompletedAt": 4733.7376,
+        "completeLifecycleMs": 41.01719999999932,
+        "launchToResumeAckMs": 3.9000999999998385,
+        "resumeAckToCompleteMs": 34.224599999999555,
+        "completeToCleanupMs": 2.4536000000007334,
+        "availableMiB": 2070.48046875,
+        "logicalCpus": 12,
+        "acPower": true,
+        "valid": false,
+        "cleanupComplete": true,
+        "reasons": [
+          "OWNED_QUERY_TERMINATED"
+        ]
+      },
+      "brokerShutdownReqId": 20,
+      "rpcAccountingProof": {
+        "hello": 1,
+        "validSamples0to3": 12,
+        "sample4LaunchResumeVerify1TerminateVerify2": 5,
+        "shutdownSetCutoffAndShutdown": 2,
+        "totalExactReqId": 20
+      },
+      "unresolvedContainers": 0,
+      "samplerCloseFaults": [],
+      "brokerProtocolFault": null
+    },
+    "v7SourcePins": {
+      "packetFile": "calibration/region-lab/timing-feasibility-r2-stage-b-v7.proposed.json",
+      "packetSha256": "e0818ca60e7b415c9e7b75f38178bb26c4280d7b5e0216fbed4136627ce2661b",
+      "pinnedCount": 33,
+      "matchedCount": 33,
+      "allMatched": true,
+      "localImportClosureCount": 28,
+      "missingLocalImports": [],
+      "inventorySha256InPacket": "65c1d1f32c837788f102d6c67513a11e2af61c18134cb1640a241e5fc4e47509",
+      "inventoryFileSha256": null,
+      "sortedPinDigestSha256": "50be7a5f12a0ef3a7a51cec25ee293af81bd0a2204b8add98f7d0271f680d6e5"
+    },
+    "frozenV7Binaries": [
+      {
+        "file": "calibration/region-lab/native/timing-r2-win32-power-status.exe",
+        "sha256": "f515a59e89febb1f1b77d66579a52bd26ce1be597cbee2331bed9d59606deb94",
+        "intact": true
+      },
+      {
+        "file": "calibration/region-lab/native/timing-r2-win32-job-broker-v4.exe",
+        "sha256": "2ccd7299a94bcba022c9eecbaeddb7ee2c22311cdaa8416195fea6e0339f0207",
+        "intact": true
+      }
+    ],
+    "savedV7RunAndLauncherEvidence": {
+      "codexVerifiedResultSha256": "f0c866fbf46402d6d1656a5e3467227d77684e3bef43e1264827bca5016e681d",
+      "totalChecked": 13,
+      "allIntact": true,
+      "files": [
+        {
+          "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-run-20261202/broker-v4-build-provenance.json",
+          "sha256": "aaf062b1f30b61efeb5c3d0f4ba6d1157bee09100da9c40cf40e185a43a2d461",
+          "intact": true
+        },
+        {
+          "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-run-20261202/helper-build-provenance.json",
+          "sha256": "62df029e1bf4155fb82ae45475292bdbe82a1c3bbb8bc2b69252ce5202f2ebfa",
+          "intact": true
+        },
+        {
+          "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-run-20261202/phase1-sequential-real-helper.json",
+          "sha256": "a4aac1787dc6f6a262ed96f8ba5e61933814719ddf27a7e018dd693bef46a517",
+          "intact": true
+        },
+        {
+          "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-run-20261202/stage-b-validation-summary.json",
+          "sha256": "1a91b623e1e6832b634e15cedeb7cfd2379de37ecf8afc3623478a1217a96f29",
+          "intact": true
+        },
+        {
+          "file": "docs/audit/stage8-antigravity-takeover/codex-stage-b-v7-standalone-20261202/activated-receipt-copy.json",
+          "sha256": "eecf342e3ed029306394613aba7c38395dc0752ec3a94410931e4de9f3821b15",
+          "intact": true
+        },
+        {
+          "file": "docs/audit/stage8-antigravity-takeover/codex-stage-b-v7-standalone-20261202/archived-deferred-receipt.json",
+          "sha256": "9debada6a56be5e2da523d8c4c5785a6efb5a0440426358344513d49c9a24a37",
+          "intact": true
+        },
+        {
+          "file": "docs/audit/stage8-antigravity-takeover/codex-stage-b-v7-standalone-20261202/authorized-execution-started.json",
+          "sha256": "2b17ff8a48646cab6c0c25a007b243c173db23e0ff89e7aef6ef66723c71b607",
+          "intact": true
+        },
+        {
+          "file": "docs/audit/stage8-antigravity-takeover/codex-stage-b-v7-standalone-20261202/cli-stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "intact": true
+        },
+        {
+          "file": "docs/audit/stage8-antigravity-takeover/codex-stage-b-v7-standalone-20261202/cli-stdout.txt",
+          "sha256": "4711df30ccc08eafbde44b278455123003ddeba7299e4827d8aa559bdaf630f0",
+          "intact": true
+        },
+        {
+          "file": "docs/audit/stage8-antigravity-takeover/codex-stage-b-v7-standalone-20261202/execution-result.json",
+          "sha256": "c4d6a4a7e897c265eb087ac624d9da1d1b06d73d766a7741df72ef8ec9507b8c",
+          "intact": true
+        },
+        {
+          "file": "docs/audit/stage8-antigravity-takeover/codex-stage-b-v7-standalone-20261202/launcher-preparation-verification.json",
+          "sha256": "40ad7d76f20610b922d2e601473ba5237e31286b4011e1d63bdfbd82b2391592",
+          "intact": true
+        },
+        {
+          "file": "docs/audit/stage8-antigravity-takeover/codex-stage-b-v7-standalone-20261202/preparation-host-observation.json",
+          "sha256": "d8a22c3a4c8d2e74b52e350847ed5b0ef5998d56875468d8f901b2a034bb8b4d",
+          "intact": true
+        },
+        {
+          "file": "docs/audit/stage8-antigravity-takeover/codex-stage-b-v7-standalone-20261202/prerequisite-1796224292312.json",
+          "sha256": "6a8a98b414cd9ec39a629d8284e61c29f44f202f61d2699dd0a966657189b39a",
+          "intact": true
+        }
+      ]
+    },
+    "fixedPreservedArtifacts": {
+      "activatedStageBReceipt": {
+        "file": "calibration/region-lab/approval.timing-feasibility-r2.json",
+        "sha256": "eecf342e3ed029306394613aba7c38395dc0752ec3a94410931e4de9f3821b15",
+        "intact": true
+      },
+      "codexV7NativeResultReview": {
+        "file": "docs/CODEX-R2-STAGE-B-V7-NATIVE-RESULT-REVIEW-2026-12-02.md",
+        "sha256": "137fed40a32bcc59067179713b5bd63499f5f4396ed7e8697f1c54eba278be2d",
+        "intact": true
+      },
+      "frozenBrokerV1Bin": {
+        "file": "calibration/region-lab/native/timing-r1-win32-job-broker.exe",
+        "sha256": "04bee4e0a56baeceb0769cc6f46795d227350fbcbd6d278b8dffae4da0524871",
+        "intact": true
+      },
+      "frozenBrokerV2Bin": {
+        "file": "calibration/region-lab/native/timing-r1-win32-job-broker-v2.exe",
+        "sha256": "3981d195e3ed88c73f900cfab19536951a8c390ea6a48b751d62d1e97b7e256f",
+        "intact": true
+      },
+      "consumedScreen1Report": {
+        "file": "calibration/region-lab/timing-feasibility-runs/timing-r1-20261201-screen1/report.json",
+        "sha256": "076ab7ea9deb1b8182b4b2217b5cb07328606b06a6a2d91fcaf832f847fcd483",
+        "intact": true
+      },
+      "r1ConsumedLedger": {
+        "file": "calibration/region-lab/timing-feasibility-runs/timing-feasibility-r1-attempt-consumed.json",
+        "sha256": "09f2c813a29aaf1f6bbc7146ad66877e55b65d729f96ade73665538782adfe13",
+        "intact": true
+      },
+      "v4FinalPackage": {
+        "file": "docs/audit/stage8-antigravity-takeover/timing-screen-package-20261201-v2/timing-r1-v4-final-package-20261201-v2.json",
+        "sha256": "d2593b14c725e3d8fc1cd803bcc056d27504728bfb72bb382a3d12024b388d29",
+        "intact": true
+      }
+    },
+    "r2ConsumptionLedgerAbsent": true,
+    "consumedScreen1ManifestFilesVerified": 13,
+    "frozenV4PinsVerified": 44
+  },
+  "overallVerificationPassed": true
+}

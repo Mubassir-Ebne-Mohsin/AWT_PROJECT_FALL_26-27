@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-29",
+  "decision": "transport-r1-not-proven-ready-for-another-full-campaign",
+  "registeredMeasurementExecuted": false,
+  "activeCollectorChanged": false,
+  "inactiveProposal": "calibration/region-lab/protocol.v4.proposed.json",
+  "proposalSha256": "7b2a97f7cac4e3ec62cd6eb24cee2a4037825e99d0b4218c7235d333659f3694",
+  "baseProtocolSha256": "a6faddb9cf4fce7962e6952b64d53091d5f26221b000ed3d7d54db8cc8902eb9",
+  "unchangedNumericAndWorkloadSections": [
+    "rules",
+    "validity",
+    "timing",
+    "familyCases",
+    "repetitions",
+    "fittingSeed",
+    "arrival",
+    "additionalFittingCases",
+    "saturation",
+    "outage",
+    "matrix",
+    "fitPolicy",
+    "clientLatencyBoundary",
+    "proxyTiming"
+  ],
+  "observedTimeoutClosuresAcrossTwoPilots": 10063,
+  "kernelPortOccupancyInferredFromThatCount": false,
+  "diagnostic": {
+    "acceptanceEvidence": false,
+    "sameOffsets": [
+      0,
+      40,
+      80,
+      120,
+      160
+    ],
+    "clientDeadlineMs": 10,
+    "serviceMs": 120,
+    "requestsPerVariant": 5,
+    "transportCap": 4,
+    "variants": [
+      {
+        "abortAtDeadline": true,
+        "connections": 5,
+        "reused": 0,
+        "clientTimeouts": 5,
+        "clientSuccesses": 0,
+        "peakTransport": 1,
+        "remainingTransport": 0
+      },
+      {
+        "abortAtDeadline": false,
+        "connections": 4,
+        "reused": 1,
+        "clientTimeouts": 5,
+        "clientSuccesses": 0,
+        "peakTransport": 4,
+        "remainingTransport": 0
+      }
+    ]
+  },
+  "diagnosticSha256": "8af7e67ee65a4e67ffeaa6d4c20956268a6ab2c893ecc67c7ded7b91da8b8328",
+  "implementationStatus": "Proposal and disposable diagnostic only; no v4 loader, receipt, integration or measurement activation",
+  "requiredNext": "Exact owner approval of v4 method for engineering, then isolated bounded-lifecycle regression/fault checks and separately authorized fresh measurements"
+}

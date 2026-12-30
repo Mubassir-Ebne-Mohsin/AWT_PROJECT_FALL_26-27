@@ -1,0 +1,1000 @@
+{
+  "format": "RL_SV_V6_BOUND_BUILD_ONLY_2",
+  "id": "rl-sv-owned-host-v6-build-only-2",
+  "supersedes": {
+    "packetPath": "docs/audit/region-lab-owned-host-v6-build-binding/bound-plan.json",
+    "packetSha256": "c97a9f2ae9b9dca77e378d77ca9615f730a4796c82e9bb85dfe85f10ed5a0da5",
+    "attemptPath": "docs/audit/region-lab-owned-host-v6-build-exec/attempt.v6-build.json",
+    "attemptSha256": "d8d2318de639f2744fb11e124b92c483a13ef28bb428ba8086f1870682ae5b18",
+    "buildResultPath": "docs/audit/region-lab-owned-host-v6-build-exec/build-result.json",
+    "buildResultSha256": "469b85f6f5a363dd83f27f64461433674e441349abff0a7838aa9641c86252df",
+    "stdoutPath": "docs/audit/region-lab-owned-host-v6-build-exec/stdout.log",
+    "stdoutSha256": "bb254581f30a8cb65da79df0230e0d74339fdd805ca3c9aa32c749d24629c070",
+    "reason": "CONSUMED_FAILED_CS1504_FORWARD_SLASH_SOURCE_PATH"
+  },
+  "originalPlan": {
+    "path": "calibration/region-lab/pilots/owned-host-v6-source/build-plan.json",
+    "sha256": "071361ccdd11a1db4c416911dc7e8f976fce65fe3665155376263c37179e7cb8"
+  },
+  "source": {
+    "path": "calibration/region-lab/pilots/owned-host-v6-source/OwnedHostTreeV6.cs",
+    "sha256": "18a5d4374f0e985149c532f774787b307c65792bd4cb849acda2236ebc3789db"
+  },
+  "compiler": {
+    "path": "C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe",
+    "sha256": "eca02e6b15cde93009a59a3d129d5a77fb5008f2e1cf62cf573b6737c747ecc3",
+    "architecture": "x64",
+    "versionInspectedFromMetadataOnly": "14.8.10001.0"
+  },
+  "references": [
+    {
+      "path": "C:/Windows/Microsoft.NET/Framework64/v4.0.30319/mscorlib.dll",
+      "sha256": "83462fc783328ba88eec03e45c9298f66d3eae419f6c6c520304af3f168351dd"
+    },
+    {
+      "path": "C:/Windows/Microsoft.NET/Framework64/v4.0.30319/System.dll",
+      "sha256": "5e61f29bfbd4737eb43ad0c2d89b578b378aa8104a23dcd6698f2cb3ee8d7d7a"
+    }
+  ],
+  "invocation": {
+    "executable": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe",
+    "arguments": [
+      "/nologo",
+      "/noconfig",
+      "/nostdlib+",
+      "/target:library",
+      "/platform:x64",
+      "/optimize+",
+      "/checked+",
+      "/warn:4",
+      "/warnaserror+",
+      "/reference:C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\mscorlib.dll",
+      "/reference:C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\System.dll",
+      "/out:C:\\Users\\mubas\\AppData\\Local\\Temp\\stressforge-rl-v6-build-v2-b1ba893f9bd095d43b6228838d7f3e0f\\stressforge-owned-host-v6.dll",
+      "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\pilots\\owned-host-v6-source\\OwnedHostTreeV6.cs"
+    ],
+    "workingDirectory": "C:\\Users\\mubas\\AppData\\Local\\Temp\\stressforge-rl-v6-build-v2-b1ba893f9bd095d43b6228838d7f3e0f",
+    "useShellExecute": false,
+    "loadCandidateAfterBuild": false,
+    "pathStyle": "windows-backslash-only"
+  },
+  "output": {
+    "parent": "C:\\Users\\mubas\\AppData\\Local\\Temp",
+    "directory": "C:\\Users\\mubas\\AppData\\Local\\Temp\\stressforge-rl-v6-build-v2-b1ba893f9bd095d43b6228838d7f3e0f",
+    "file": "C:\\Users\\mubas\\AppData\\Local\\Temp\\stressforge-rl-v6-build-v2-b1ba893f9bd095d43b6228838d7f3e0f\\stressforge-owned-host-v6.dll",
+    "directoryExistsAtReview": false,
+    "overwriteExisting": false,
+    "createOnlyAfterSeparateAuthorization": true
+  },
+  "authorization": {
+    "build": false,
+    "nativeLoading": false,
+    "physicalExecution": false,
+    "attemptsAuthorized": 0
+  },
+  "buildAttemptConsumed": false,
+  "nativeCompiled": false,
+  "nativeLoaded": false,
+  "physicalExecuted": false,
+  "limits": {
+    "compilerWallMs": 60000,
+    "cleanupMs": 30000,
+    "automaticRetry": false,
+    "minAvailableBeforeMiB": 2048,
+    "minAvailableDuringMiB": 1536,
+    "minCpus": 4,
+    "acRequired": true,
+    "monitorIntervalMs": 500,
+    "monitorMaxGapMs": 1000,
+    "maxArtifactBytes": 67108864
+  },
+  "executorRequirements": [
+    "Reverify frozen packet/source/compiler/reference hashes and all protected inputs immediately before an authorized invocation.",
+    "Exclusively create the bound output directory; existing path or reparse ancestor fails closed.",
+    "Use the exact executable and argument vector, no shell, response files, compiler fallback or additional inputs.",
+    "Start at most one compiler attempt; preserve nonzero exit, warnings-as-errors, timeout, observer and cleanup failures; never retry automatically.",
+    "Enforce the wall/cleanup budgets and unchanged host-resource/AC/monitor/artifact gates in the executor. This review does not claim an executor was run or native containment was qualified.",
+    "Record compiler stdout/stderr, exit code, actual argv, timing, resource samples, output hash/PE metadata and cleanup status without loading the candidate DLL.",
+    "No deployment or copy to calibration/region-lab/native; no V5 overwrite; no workload or native qualification.",
+    "Require Windows backslash absolute paths (^[A-Za-z]:\\\\, zero forward slashes) for executable, workingDirectory, output.*, /reference:*, /out:*, and bare source path arguments."
+  ],
+  "protectedInventorySha256": "b16a18017f82ce3d29f203dcadc18d254e29cc54c15f21b00d567800682a794c",
+  "protectedFiles": [
+    {
+      "path": "calibration/region-lab/approval.v6.json",
+      "sha256": "e791fce8ba25bc28aa1fe2a365b7682c2461784920ba80a4e9e118f022c500ce"
+    },
+    {
+      "path": "calibration/region-lab/native/inv03-owned-host-tree-v5.dll",
+      "sha256": "5c7402ea32472d310f7dc0f9f6448d397ecc40b35d139f1e2015f65d5c895e20"
+    },
+    {
+      "path": "calibration/region-lab/native/timing-r2-win32-job-broker-v5.cs",
+      "sha256": "4dff4f556704288fa35c03b356efa6395592f5343d2d0dc918486fb1debaf43d"
+    },
+    {
+      "path": "calibration/region-lab/native/timing-r2-win32-job-broker-v5.exe",
+      "sha256": "4f472660be7d958311c9505dba64322efe50c424c6a35c58813ab9ea1599bf83"
+    },
+    {
+      "path": "calibration/region-lab/native/timing-r2-win32-power-status-v2.cs",
+      "sha256": "abb69c3207d23fbf020279722b44f921d4d630034bb7c6ea3f95efccf67c5cc5"
+    },
+    {
+      "path": "calibration/region-lab/native/timing-r2-win32-power-status-v2.exe",
+      "sha256": "78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a91"
+    },
+    {
+      "path": "calibration/region-lab/pilots/owned-host-v6-source/baseline.json",
+      "sha256": "25e4589ece2d6020d846671d0791b4d3d842704bdc75e4750298810ca7f05741"
+    },
+    {
+      "path": "calibration/region-lab/pilots/owned-host-v6-source/build-plan.json",
+      "sha256": "071361ccdd11a1db4c416911dc7e8f976fce65fe3665155376263c37179e7cb8"
+    },
+    {
+      "path": "calibration/region-lab/pilots/owned-host-v6-source/contract.mjs",
+      "sha256": "747b7225c6b76b4ef653e5ea2910453c75e74633441bbedc4323a30dcf29f71a"
+    },
+    {
+      "path": "calibration/region-lab/pilots/owned-host-v6-source/host-model.mjs",
+      "sha256": "c7792a646c41809881c3cbce3c6388a997bf5ba8b8046aa20eb89dc1447b8225"
+    },
+    {
+      "path": "calibration/region-lab/pilots/owned-host-v6-source/host.test.mjs",
+      "sha256": "9166b398ac5c08f1601c7dff033aef0fb09b28edef2fcea4c600cc230d75078e"
+    },
+    {
+      "path": "calibration/region-lab/pilots/owned-host-v6-source/OwnedHostTreeV6.cs",
+      "sha256": "18a5d4374f0e985149c532f774787b307c65792bd4cb849acda2236ebc3789db"
+    },
+    {
+      "path": "calibration/region-lab/pilots/owned-host-v6-source/README.md",
+      "sha256": "8cdd701d586f0e1ec1d7615310c88d47f53e5184245499c60dc18dad87daee50"
+    },
+    {
+      "path": "calibration/region-lab/pilots/owned-host-v6-source/source-check.mjs",
+      "sha256": "be40ca312d639959978c91e1981e8964025ec39fd49217fc3fd7b3e02a1437ac"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r1/adapter.mjs",
+      "sha256": "eed397166caf0541f1dd8859e76bd24548a27027fd1be31c02a83802c642d600"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r1/analysis.mjs",
+      "sha256": "85bc9f400f8d2b4870ff88db054e454a5916c6e3457ab5298a705244c7666a37"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r1/baseline.json",
+      "sha256": "0ec23db182c6401098f918e6d1feb6aa91995e1f623c2646eb3c167090dc430e"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r1/binding.mjs",
+      "sha256": "99937af080cd890466231e3552231dfb78bab4573116d279528f316b143a9513"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r1/collector.mjs",
+      "sha256": "470a165a70ba3624a029f6b2c378ac1e57e7a4d076b97ca4da7644e952af07ac"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r1/contract.mjs",
+      "sha256": "c60d0a2cd046d2716a0165fb24c5312c69b19e186676176dff8e4eb3c472f21a"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r1/pilot.test.mjs",
+      "sha256": "1a00c0318f0465f33def3845b83c8c572e046d53c5fdd2c9cfeac36c88d756b7"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r1/plan.mjs",
+      "sha256": "c2375faa961da41d41f29a9a96c3eedbeda6398ea0cfbdf0b5057a5b3528d5a1"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r1/README.md",
+      "sha256": "ff4bb88230186cee2e045071249796f0953d16236e98f426da40b4009eebfa5d"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r1/reference.mjs",
+      "sha256": "9f954ea42a031687e959a164c091a30eec02bb0ebbdaac847a2631ae7484da55"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r2/adapter.mjs",
+      "sha256": "3c56ae9ed158dfb20ca02354754e8bfb790693ae30539f61de2692381533f2fb"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r2/analysis.mjs",
+      "sha256": "6ab592cd22bb449a829c485bb9fec6ebb45c899dd36032bfe209fabb8ef0e48f"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r2/baseline.json",
+      "sha256": "4f5d46a9f03a7ff36b56e7eb33cf55203a625985b737c9c41865cf2546baabc5"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r2/binding.mjs",
+      "sha256": "99937af080cd890466231e3552231dfb78bab4573116d279528f316b143a9513"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r2/collector.mjs",
+      "sha256": "7425d3a855cb3f3cae80d9d2d5086cea3533f6dec526e71ad0deb2a5194debdc"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r2/contract.mjs",
+      "sha256": "9e97cf38471bd2086dcd467beea31aacad7cb0711500c04c174e57505523f583"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r2/pilot.test.mjs",
+      "sha256": "dd6ad1323b15756a37a2c9f623c7e8e724579b165af616f45c9616d0863e7146"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r2/plan.mjs",
+      "sha256": "e2d4724e0c55811846cfae4d2b69f59a972223f4f45ac2c676beacbd1151b49d"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r2/README.md",
+      "sha256": "f7a108ac628826ad36552a1760e221ea1780069b8304a241b417756b4af49246"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r2/reference.mjs",
+      "sha256": "fbd6ced3b93ee135a2b6d4b8889dccbf185600227e003a8eed8dae675dde6fff"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng-v2/baseline.json",
+      "sha256": "ccf0661947eedbedc0d0f113fff0197ab87f09f710aa8444c9c1040490ef0815"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng-v2/broker-v5-adapter.mjs",
+      "sha256": "1a8383c60c5b9be2f0b8adfd81bf690f933ae5150488e6d072e3f41840a18633"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng-v2/monitor-sampler.mjs",
+      "sha256": "3fbaebedace7944dc744d8fc18ccb75eadea826b2c9cedf9a7a58d8eba87c43f"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng-v2/README.md",
+      "sha256": "f8448b80bf370b115b1cb2b84992a0fca33e6bbe3b921ddb45afe39f4cce517c"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng-v2/runtime-adapter.mjs",
+      "sha256": "70096a224ae00da3f2f49b144793032a9339d92c00855cbf50f8005be160fdb1"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng-v2/v2.test.mjs",
+      "sha256": "e416d7bc0c892c71b8c74b77dfd12ecc05f098bfed15610c0ebf8971005a930f"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng-v2/worker-protocol.mjs",
+      "sha256": "dc8f0d444ab06a1bb1257b682e0606164507f10d4f66ed960f7d735f784f5722"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng/baseline.json",
+      "sha256": "a7f54e1c94ba2e46a98590bf0754300f7840e4748ff9a3a672554b44f750477b"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng/collector.mjs",
+      "sha256": "385b8beba572a9cbc8752d3ca985965c8f3e509ad3bfb658a18ea39f5154996e"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng/driver.mjs",
+      "sha256": "a2dd5b65f92d73fe142e14992ae65e5cfab7f6bce550df8017daab01f976e5ad"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng/eng-contract.mjs",
+      "sha256": "3600091bad7cd5d1ca7eab2f83e1fe414741bce2a24d2e7fe3f9c0457d0923f4"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng/eng-plan.mjs",
+      "sha256": "e0ec62bf29224d4ed28c7f5c5546a5c813883bd2c15aab0b8aef51aa582ad64c"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng/eng.test.mjs",
+      "sha256": "20b2193df6afeb273879f664b652b2761d370b7a86b92c9eec19af9949000e6b"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng/fixture-worker.mjs",
+      "sha256": "316f5579a613368f2aef3ee531a012de11667ab1055676608abdf54d02c65edc"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng/README.md",
+      "sha256": "c08d3f6f21fa95f92d83bbb0911225b8304bd24f46fbcad116748a4a3fc31158"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng/verifier.mjs",
+      "sha256": "1e00f23d4cde18c6457db26998c7f93749a952b12b40f08f52be90fd460e0b92"
+    },
+    {
+      "path": "calibration/region-lab/protocol.v6.proposed.json",
+      "sha256": "1baef7141c80251dcfbb3cca6d9f6b4f877a0ccb99e4ec682d4fc5048fcfc0c0"
+    },
+    {
+      "path": "docs/audit/region-lab-owned-host-v6-source/offline-verification.json",
+      "sha256": "306a40a2c17d2f189e432ac5058fcc66075d10b2632273a1dbb6423ba133b543"
+    },
+    {
+      "path": "docs/audit/region-lab-owned-host-v6-source/run-published.tap",
+      "sha256": "58a784ee92f95d6860aac150c33d202ab621a33dbe181a161d3e05a3d2c79830"
+    },
+    {
+      "path": "docs/audit/region-lab-owned-host-v6-source/run-source-final.tap",
+      "sha256": "c90c39e11aa926033fcecba7446523d4383b8701894365715e9d8d4f5e301fc8"
+    },
+    {
+      "path": "docs/audit/region-lab-service-variability-r1/offline-verification.json",
+      "sha256": "f099a5ac28b722095653ebfc7c03843787d0c78b0dbc20e76f0924e13cd4f554"
+    },
+    {
+      "path": "docs/audit/region-lab-service-variability-r1/pilot-run2.tap",
+      "sha256": "40e60b06353e7772de03876d62b7d3d7572f88f33a6cd12f15c22710541bb395"
+    },
+    {
+      "path": "docs/audit/region-lab-service-variability-r2/legacy-engine-regressions.log",
+      "sha256": "14c4001ea14b1bd528b3c6693522619cd2ddeb3a121b9b0db8f6c9162f57d39b"
+    },
+    {
+      "path": "docs/audit/region-lab-service-variability-r2/offline-verification.json",
+      "sha256": "e290aa8ded272ec42c203a0fad57f53f91cee278cd20749773554fdafd3585aa"
+    },
+    {
+      "path": "docs/audit/region-lab-service-variability-r2/run1.tap",
+      "sha256": "68fbe057bce61919522be57492a8a437930792815cbbae054b103c3309beb07f"
+    },
+    {
+      "path": "docs/audit/region-lab-service-variability-r2/run2.tap",
+      "sha256": "2d850a4a61cfa5bbdf8a0c8c6047a55ea61473a12978fd88141bd0b216a5f591"
+    },
+    {
+      "path": "docs/audit/region-lab-service-variability-r2/run3.tap",
+      "sha256": "0982725a86b157199d0df1a28c0084db6ef147818e5f38dcb7cb99b832bf43ae"
+    },
+    {
+      "path": "docs/audit/region-lab-service-variability-r3-eng-v2/approval.engineering.json",
+      "sha256": "d9961c4db6678b540db88c3e9b780da453d69083b18a873d3e65a67e8f69b1e7"
+    },
+    {
+      "path": "docs/audit/region-lab-service-variability-r3-eng-v2/offline-verification.json",
+      "sha256": "dd1ca6447a9e8a8ceaeecb31171b9b817ddea9776a213ceacf33aad37cb854ab"
+    },
+    {
+      "path": "docs/audit/region-lab-service-variability-r3-eng-v2/packet-builder.mjs",
+      "sha256": "8cc5ecf01ad8df509ea7c348b25eade579ee458f0b7e02649c1e2fdd9852faaa"
+    },
+    {
+      "path": "docs/audit/region-lab-service-variability-r3-eng-v2/packet.json",
+      "sha256": "35aa5f3f20d97e4ed0b424396df0dacaceef831eb717089d6d4955d2d4708102"
+    },
+    {
+      "path": "docs/audit/region-lab-service-variability-r3-eng-v2/Run-EngineeringQualification-v2.ps1",
+      "sha256": "4b6c25e5bc1766404b7b344acf3a3851acaef47d566f82a68b37da61c5c839dd"
+    },
+    {
+      "path": "docs/audit/region-lab-service-variability-r3-eng-v2/run1.tap",
+      "sha256": "b804a543fe30101fa9dc11136f71eecb8eea161aee9bb6d0472f556cf8041c56"
+    },
+    {
+      "path": "docs/audit/region-lab-service-variability-r3-eng-v2/run2.tap",
+      "sha256": "17070645f256cdbd14b722a249c541a4c28f3710436d2fbb55935eabd99a8073"
+    },
+    {
+      "path": "docs/audit/region-lab-service-variability-r3-eng/approval.engineering.json",
+      "sha256": "5209a8b11f9b85eed53708c9d0801381d42bfe23a1acbbbe2b8906b6eaac4035"
+    },
+    {
+      "path": "docs/audit/region-lab-service-variability-r3-eng/offline-verification.json",
+      "sha256": "fa21be156081ccab9d3ca52defc266eecdac736f639f849c203f8cd09ec22632"
+    },
+    {
+      "path": "docs/audit/region-lab-service-variability-r3-eng/packet-builder.mjs",
+      "sha256": "1a79ebbfd825247904d0e275f29643f5daf388deb2298c82a6ec14cc04acb3b1"
+    },
+    {
+      "path": "docs/audit/region-lab-service-variability-r3-eng/packet.json",
+      "sha256": "7485da1ea82eeda7325f7bd254b7f2d32450340ae28c2e2877265283f6367e66"
+    },
+    {
+      "path": "docs/audit/region-lab-service-variability-r3-eng/Run-EngineeringQualification.ps1",
+      "sha256": "dbd1b32af4b4df8ce3ffafe18e7d049293a8e33b949f2f5ef137867120d1c516"
+    },
+    {
+      "path": "docs/audit/region-lab-service-variability-r3-eng/run1.tap",
+      "sha256": "7debcc12801a2c2e9b04f93e3fcb758f62a108d2bc46f491aaee1d2dca66c425"
+    },
+    {
+      "path": "docs/audit/region-lab-service-variability-r3-eng/run2.tap",
+      "sha256": "200c165aee9dd36ea4dcd0c554c6dffc5c01ff7f253415741df392b7c5b9e1a9"
+    },
+    {
+      "path": "docs/audit/s9-m6-inv03-v5-20261213/HostTrees.ps1",
+      "sha256": "f0c04ac648b8d2062990f0f4b440081978ade6f4a070d4b93947f5e0a2964171"
+    },
+    {
+      "path": "docs/audit/s9-m6-inv03-v5-20261213/OwnedHostTree.cs",
+      "sha256": "29b08ff11192e8261e2943d29b202775a7b51e67d69be693e210faad97acea43"
+    },
+    {
+      "path": "docs/audit/s9-m7-closure-20261215/stage9-closure-verification.json",
+      "sha256": "191d3e9959ac0786a70ae042c994c1b0368bfcf3b059bbd1984b02ec624c090f"
+    },
+    {
+      "path": "docs/REGION-LAB-CALIBRATION-PILOT-AMENDMENT-R2.md",
+      "sha256": "b6cd7750f5a44ebe9732c03ff9876a1d1353bb9b04eb0a43884c3ccde3108831"
+    },
+    {
+      "path": "docs/REGION-LAB-CALIBRATION-PILOT-COMPATIBILITY-R1.md",
+      "sha256": "b96b88fcdf3be46641bfc124cd679023b23903e569139dbef8302025e08ac32a"
+    },
+    {
+      "path": "docs/REGION-LAB-CALIBRATION-PILOT-ENGINEERING-DESIGN-R3.md",
+      "sha256": "b7aac35bcfe6e9efec97111d0e10bb75c27f1862ae17bdf8d6e364499fff81c6"
+    },
+    {
+      "path": "docs/REGION-LAB-CALIBRATION-PILOT-ENGINEERING-PACKET-REVIEW-R3-V2.md",
+      "sha256": "b5fc2511943b1f95c4f7b095a8676784d35e6ed51a6c4b701fb997aa5c4af27f"
+    },
+    {
+      "path": "docs/REGION-LAB-CALIBRATION-PILOT-ENGINEERING-PACKET-REVIEW-R3.md",
+      "sha256": "a3b0baf87550ac5e0dcd8e1634a9c4e2fde6d8c7f35933d80d7ccbb92f70cdae"
+    },
+    {
+      "path": "docs/REGION-LAB-CALIBRATION-PILOT-OFFLINE-R1.md",
+      "sha256": "c4d82559b18d32c77ea03ab5fb4f633ef9b6a3ca399f9794be1f5da31765d6e6"
+    },
+    {
+      "path": "docs/REGION-LAB-CALIBRATION-PILOT-OFFLINE-R2.md",
+      "sha256": "adaca8a8f37ce56e78dcbc340458c8293271395ca30d2af653ddc7d2a62e0cf0"
+    },
+    {
+      "path": "docs/REGION-LAB-CALIBRATION-PILOT-SPEC-R1.md",
+      "sha256": "1b7b608b45bd98fa681c3c9854cd5cec5e780090496c033956ce29af71cf9417"
+    },
+    {
+      "path": "docs/REGION-LAB-OWNED-HOST-V6-SOURCE-REVIEW.md",
+      "sha256": "0a7e311c1bdcf1aed9ba939356c0c8c6377d4981e63eefbdd30800bfbdcfaa60"
+    },
+    {
+      "path": "docs/REGION-LAB-STAGE8-CLOSURE-2026-12-07.md",
+      "sha256": "dcf7a2252627abd1f093096612b79115a1744389a7a1827fd25cecf3b266a035"
+    },
+    {
+      "path": "docs/REGION-LAB-STAGE9-CLOSURE-2026-12-15.md",
+      "sha256": "417f8fed2843e46c7deae9f94caef7e96de9dc68c02c7023ea7f02a0a34b3c8b"
+    },
+    {
+      "path": "docs/STRESSFORGE-REALISM-UPGRADE-PLAN-R1-2026-12-16.md",
+      "sha256": "d47d5b9c220c78392e43a33b30ca54a6f51f30f6518a63471fe32c74aa98117b"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase2/api.schema.ts",
+      "sha256": "cc842a4f7dcc8369570d287058d542ea967c555c3ef3fe1e38c5f6578de78e52"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase2/contracts.spec.ts",
+      "sha256": "a834e3f8d4da34330f90e4cf5e3dca74c21ffaf611e06d25432cc2a6d4b32404"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase2/fingerprint.ts",
+      "sha256": "cb8c0c3c0874ec17d7d51fad8192b5ede180cca122ced348dda4977c53de945f"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase2/graph.schema.ts",
+      "sha256": "1d3769cab22375e82cc36c716e87ccb39e31599868b0aa7cae23dc2f0ee9b2b3"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase2/import-text.ts",
+      "sha256": "4d83946f290d3b68f1fb35bce0122a3ca8b530c524a0052058b3d01ad8adcc66"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase2/openapi.ts",
+      "sha256": "263f522bfaebf61dff61401ea072ceb2054ed3e889ea859882c6f0f00d823fa2"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase2/result.schema.ts",
+      "sha256": "4deb06534ef6eebaa58013a5f7756d9d8dfb2a8a302a9e3d106d17ff951df25b"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/account.schema.ts",
+      "sha256": "c9dc0e2e78e0dce02e170283ff1812a51febe976e590e589916093e14b9399fb"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/admin-metrics.schema.ts",
+      "sha256": "cb6143a55959c3599d876ca84e4bddbe518c26b0274e34370b5dc1915713349f"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/ai-investigation.schema.ts",
+      "sha256": "3ef6fd7c80a7cc4a9dc10c5c9e16c4da90b448fe87e819b9cb0a181514665686"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/ai-tasks.schema.ts",
+      "sha256": "662e793b960fae84ce9544b8c424f2377d44d128cecd63984e5efece33ad82f8"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/ai.schema.ts",
+      "sha256": "58dec704ffc1b66db3f39db3f58944257da1ac5d5b5e1030293d7b4b401a19aa"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/attempts.schema.ts",
+      "sha256": "ee6b2aa20cdbe42d9ff37f36fd0d67a0ceded19761ee35b0a93757898d6f7767"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/challenge-learning.schema.ts",
+      "sha256": "228ed13d80ae3aab1e9c1f5f5835cd122060ed2e0b33635697af216e4c14f2db"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/challenges.schema.ts",
+      "sha256": "a81b89a056195eb7d6fbba12414dff163e9ef70c8b13c3c69c03de1ffceb5a4b"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/compare.schema.ts",
+      "sha256": "2b907884dcb15b79de4f7b328450c35a7295ee791bd15085fc6401d231e1637e"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/fixes.schema.ts",
+      "sha256": "2f4d27945ca2f836cc6c4de34ff60e3da248481be1b291717e79c71216a6b5c2"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/gallery.schema.ts",
+      "sha256": "f7ada8191037609c900806e47d15392693563bd9b9d3efe78ac828571de4119b"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/history.schema.ts",
+      "sha256": "a0337cfe32c5dee7e18d31374273889fa792df68be4986b027c366e4f0f21601"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/instructor-submissions.schema.ts",
+      "sha256": "0e99bd60c8fae9f5e50800ec99fad8013632b50837c5e26aafd4424f253f4e48"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/investigation-lifecycle.schema.ts",
+      "sha256": "3217997133eeffc14f6b17288df16c777ddc6b46f3ad8ba77bc1e381552b6d17"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/investigation-model-request.schema.ts",
+      "sha256": "492d5025bd21f9dc5ed27209380fe72d7cb593ddb2b4c05fe6a985edac745812"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/ladder.schema.ts",
+      "sha256": "263fbb9ee5a9ed4a96ea23bcbc739bce21bf329aaf516e675da8364104cfd83d"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/library.schema.ts",
+      "sha256": "9ba7c2a242f83fef7a6a316e0d6841b02433cdbebfd3c5b1288edb7184e71f78"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/notes.schema.ts",
+      "sha256": "54c28fba4d7b9435a0761bdccf27840ca6599e2478911d63672c2dfb50e29d36"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/notifications.schema.ts",
+      "sha256": "d51b29601bddfc6764bc80c30167cf6ca6733be9b47515c101d65b4bb09a7c7c"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/openapi.ts",
+      "sha256": "bb60b3322c184e04db2ae3b4d8d350fb0e2f802dda29096bcb8cc1b58a2ac4a4"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/progress.schema.ts",
+      "sha256": "c53d7e941ed032c22ef7bbc5dd6062bf48e02a6a8caf10f750c8f8476ea311b0"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/report.schema.ts",
+      "sha256": "49a543b2402207da6949cd410b5b383454b444225ab927d1642eb867d66d3252"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/reviews.schema.ts",
+      "sha256": "6e18937efc2739465a4fc68c1ad1fc0e992d793590fa024a70b9c822d2915c83"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/roles.schema.ts",
+      "sha256": "94895ff0f136a6c452f9529b64119e2be690a5e782fe7f2811c5db40b29c3dfd"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/share.schema.ts",
+      "sha256": "20cef7fbd0f2bb5edfbc7e62c67c156479d834d661a37bd9d6862d0fd04f5c4c"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/social.schema.ts",
+      "sha256": "a7b853743ca46d80e9ef08d151435ccfe765d4d9779ef36c7d2381e1159a4260"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/support-extras.schema.ts",
+      "sha256": "d31b6a244548418975a8af8e4de9a13afe8d9e8257e4406c74986bd3c3babba2"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/support.schema.ts",
+      "sha256": "d95f50be022d06c66f1864b4f5c7fa0c8160707a5da272012e29ecc7bc4818aa"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/version.schema.ts",
+      "sha256": "1f3713f23b006587b6f6e1f7a645a5b14c0eff9e75d28cb56b2bf9309a72f445"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/phase3/what-if.schema.ts",
+      "sha256": "621c3993a3769e9d5a89cc593f4edbe485f01928bc4d6f6b2a6601a6e09a8faf"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/common/contracts/username.schema.ts",
+      "sha256": "11b45eaf88caf2f49f8d6622d6a510c15e69cc037a69f3a1d9ae8a60572b8ee1"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/arrivals.ts",
+      "sha256": "10cb54a5c98725065424dc8dd9c99dfc91265b23e526a9c54303e691c4264ae8"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/component-engine.ts",
+      "sha256": "772f38b06c9a30f5ae04c0ed52868bcffe7cf3f71c3e0125eae62f0304877083"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/component-input.ts",
+      "sha256": "8dbb4a6ea2f796dd50ed8fdc568442e49e428b06bd0b71f16e98a3e309f4a0c9"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/component-resources.ts",
+      "sha256": "b1af61c930f230c60534915f828478515409f09750ad3bdbc40ef5964c7501c1"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/component.fixture.ts",
+      "sha256": "28a5009ac00cf07a9c815c35cf549486be6344c17eeb8783aa12b247b9b7c340"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/component.spec.ts",
+      "sha256": "ea916415d6af5a21572982f6906e94f4374aa25f9e5ea987a05c3d41bcbe04ed"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/empirical-calibration.ts",
+      "sha256": "d48ecf85a467dd8c22eae8059513b493616a722e13e255cc7e490685f068a22b"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/engine.ts",
+      "sha256": "fa61214aac9e6c4f26bc14da1409ffc8f957b45b05d5491c63ae3ec698714d1c"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/foundation.fixture.ts",
+      "sha256": "a22dbb92c7023bbcd3e9e9eee9d6afa9cfaa0093cd81707bd891de3b9d0e1886"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/foundation.spec.ts",
+      "sha256": "a6808857284a0a2acce61e4895c11dfcbcfb9cb658200b7623532f3502ac55a4"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/heap.ts",
+      "sha256": "478d573401ccc21a7f17fe062d4b55a548ef109632b721e720f9ff9357bd5ef6"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/input.ts",
+      "sha256": "b7923b57bed8bf97b70c1b2d19a74c7449288dc1e42cbff760cda787eae2e500"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/measured-calibration.ts",
+      "sha256": "b72c725aa6cc94aae3e2db6950bb89cf27e2e83b8666073ac26de99c10d8886d"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-component-engine.ts",
+      "sha256": "1a2fd1afb414ca5ea065160916d7d7b4a1a7766f6041ff65164213f0677db9c3"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-engine.ts",
+      "sha256": "3277932458a184772e14a50fe37b6bac9813ca72df32922a0edec2ea829fb74d"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-input.ts",
+      "sha256": "fe586af1da44be6c496ce04cf57ab3de23dc54d029d71ed47c4e3f32edc86b92"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-review-v2/occupied-cpu-review-v2-component-engine.ts",
+      "sha256": "017891d5078901cd95bed589c0db7bce260002b01fe60681e15bd9823b417131"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu-review-v2/occupied-cpu-review-v2-engine.ts",
+      "sha256": "d4d278fb23ffe7be92933c92de2c2603f59cca148743193b224d1bdd5f135cf2"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/occupied-cpu.spec.ts",
+      "sha256": "0bb41fb7daa01da8b592681b9ad53c183cadddd75aa441852c7610d87b034d56"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/queueing.spec.ts",
+      "sha256": "a939f3d6082595ea728fa083762bf6356de9039866a806752b7eb09dffefbda9"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/random.ts",
+      "sha256": "6d21f747d9daa2d7978125f8dcae81d029274d943349be67a136576be1d2587c"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/regional-engine.ts",
+      "sha256": "405f78f69c463b5c344aac0972e5b7c7e204a77ddbe6a48a3f2a9a9170d8590d"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/regional-input.ts",
+      "sha256": "a11caa1d0cd142f8ea09bac7ab5956cb8b53eb9dd0b80b8a16e3e67edf40ab21"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/regional-runtime.ts",
+      "sha256": "6fc12e851a0870a89252b9e36726c9212ec0ab7d49c10d28c9705a0b4c97c808"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/regional-scenario.ts",
+      "sha256": "1d2db49441b4e87f95b1f2885b5f6c3e0f0e1a5ad1d571370054f7882a2df6a3"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/regional.fixture.ts",
+      "sha256": "822186fbe41b81065304b02eb4b10da5b88f801c06792328045d79ed76c5198a"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/regional.spec.ts",
+      "sha256": "385315895b15a5a640d286b5d80ed94c2b49906359aa32d6986b9070c45c2d43"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/autoscale-controller.spec.ts",
+      "sha256": "58e75257ad34967f829a0252d95e7884a5f485012f56bb6c4b6d05306f70f5d6"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/autoscale-controller.ts",
+      "sha256": "563ade18995519bfa7b4ce120d04f7d25eae7ff0fdd1231030546a767a2949f2"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/circuit-breaker.spec.ts",
+      "sha256": "9f6a426bdf82c1263e9a34015da37ad0742800187483a716df721c33318c4bbe"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/circuit-breaker.ts",
+      "sha256": "b24aaf60cca0d00416e3c88d6119c2fd695bc2623a2a27e73583e0e3d07cc5a4"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/connection-pool.spec.ts",
+      "sha256": "8890c3e267229bde7cec9da6a68f9a4111aae798c1816ac6ba149309a41284fa"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/connection-pool.ts",
+      "sha256": "2023fdf29a9e34d3d2066cddf9557ff3359e8192764cfab6a5bf20b7556e0b09"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/dns-contract.ts",
+      "sha256": "c613e662b55c06e7da0e843883b377b08679b07742387f557ff37163f4093d0c"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/dns-failover.spec.ts",
+      "sha256": "60ae8eeba280930aa7c29b3fe3df0a3f7c8e516577f9ed3ac87e9895b4854dca"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/dns-failover.ts",
+      "sha256": "ac14fe00e651e9dc16222b8ed07f362916f218a546ac30acc1fe532dcb02d7a5"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/regional-engine-v2.ts",
+      "sha256": "935ae8a8f94cb65c8fab6a9f8924fde5448b73c20b8bb036b515341e89e239f0"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/retry-budget.spec.ts",
+      "sha256": "ea461e562a7a65a4b0139ce589ef9d1cfb69018bba4358a30fdf627233069595"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/retry-budget.ts",
+      "sha256": "7bd769ce81bfe79428cee87ea7c745f290cada14370037b62c31b48e3cccf381"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/v2/scenario-v2.ts",
+      "sha256": "1e34b978c4bcfe7b3f45d3e9ddb3c715ad8daa8cfeaa67f2d2062bd2c718f251"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/entities/region-lab.entity.ts",
+      "sha256": "9b3295aa73e82c4632c98cc00f9b6d3ab3a8563f9f6fe92206e2f11b85c7b66e"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/off03-comparison.spec.ts",
+      "sha256": "eb05c352fe64ca44b85c926f8a713a4d125c56ec6184c01089ba55d17bf7db75"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/off03-lease-fixture.spec.ts",
+      "sha256": "e9b625d1bed615362165d4d5395cc71a008e92af8c3616f4b4e0edbb270694da"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/off03-preparation.spec.ts",
+      "sha256": "af7fc25912d7f592b39428302efff68914cc3d7e36505b932f59bc97ca6cf333"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/region-jobs.service.ts",
+      "sha256": "02273f53bc45fbfe0f6ad27ed23cced9780d47f7962087436e3f98d59a7a37dc"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/region-lab.module.ts",
+      "sha256": "f2695b7d31ac0ee28579122e2bd40664ab3fbf3da239f7d371fabfeaa1299894"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/region-policy.ts",
+      "sha256": "5f899623e3a45f43e435de67d8bffbac588a970c1f887b55eaed694f1ed7c623"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/region-store.service.ts",
+      "sha256": "682e7915770ce1985668e40cce46fb9821c838087e42781966b9d28b52509a6c"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/region.controller.ts",
+      "sha256": "de8b7160d623cb97b717415b0d7b41a024b05b6301e532b0aeef2c8229dc3027"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/region.dto.ts",
+      "sha256": "57953e751cedf49b6bb09501472b51404e0e4abef879eef47c47a533e74b8877"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/results/region-account-export.ts",
+      "sha256": "d60ba4574046af5ea7452b2375ba108b3d2e7c9f4560ae55d6af2bb2b5afd56e"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/results/region-result.dto.ts",
+      "sha256": "48c9318644c95d30334ad8b62c6562231318741f21a9c207adb710550c1ce9b8"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/results/region-results.service.ts",
+      "sha256": "22a3dcfb2a267cc6392c9f5f3d822c0f56ec0525d0c5e854b1a4b28b1a26ef25"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/results/report-text.spec.ts",
+      "sha256": "a1da2fbe500bb06dde676ad66e7b5a63f9196e4a43bb4a6f0cd7fa848acc5b95"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/results/report-text.ts",
+      "sha256": "190a00f5b8680c52f53e76662ee5b850370717975cb56630b7aad8e08eb980a7"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/results/result-codec.spec.ts",
+      "sha256": "92b72221d024e3620654b580559e569e9cb064289fd2c943a2d580289ad1ca39"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/results/result-codec.ts",
+      "sha256": "bc6082839af06615578801ab01eca7340d5bd766e65f6e1ff9883e1dcf7be5f9"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-compute.worker.ts",
+      "sha256": "92008b7ee06f9f1acf94ee2e96e9e3b664e06a2f1cfb82ee81bb4c5d20ae0e47"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-containment.spec.ts",
+      "sha256": "317c03a86da8915e42930993a83ab3c426bc54396bb040d0fc921f5a43f9e01f"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-containment.ts",
+      "sha256": "e3b1fc2a1752d8b6742012dcb478aacfcc8c003474b43f5ccd088b613179b74e"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-executor.ts",
+      "sha256": "137d94cab072b8367394f31fc23d8b445f21ad75d685ce9f5d477218a186762b"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-release-containment.spec.ts",
+      "sha256": "ff67276eb4211efeb071477cd22f9aa568bf3fc3a239dc6f39a2bef37687c3e6"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-release-containment.ts",
+      "sha256": "e0e97a1e459f8545c12e0d395412f2304b59ce9bef658df0e4158e63d1aa1a65"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-result.ts",
+      "sha256": "ad39b45b9155cba4de5040443112f2eeacd14d9bc78521526e7997871e8e33ad"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/calibration-data.spec.ts",
+      "sha256": "ef3efa8a772cc8b2d465736f9a273cb573c4ddc9be48584c488f288891f6649a"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/engine/budget.ts",
+      "sha256": "3512beec3a0be9bbfac775809e6fe6f4b62aa918ff0e1b770bbb537560149dd8"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/engine/builders.ts",
+      "sha256": "20ca1b1a831a97dacd59eb93a59e03bacccd3bf5e364d49d2830ec39108ba2af"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/engine/canvas-contract.spec.ts",
+      "sha256": "5bf7e219e82e6e6e98d8714eb6db8b79336fce1e275a7807ce9cfeeab1c09b03"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/engine/catalog.ts",
+      "sha256": "bef43d2f592d7a9aa63004dfacb6f805e089585ebbae5acd881a0419fb9ddc2c"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/engine/compute.ts",
+      "sha256": "00d06bab1235fc647b4c9214105d60967c9ba481c6d343fed8eef11564ce3345"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/engine/distributions.ts",
+      "sha256": "be97a578fe63188f730c88e864f3696c37732c849583d0d40c3769570aa0f7c4"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/engine/engine.spec.ts",
+      "sha256": "09bc7b8d9ae55bb60e3c8bdf9f394a9686b33386093b8e4d062fa29fb855ae09"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/engine/fix-filter.spec.ts",
+      "sha256": "259d7e822c6b7890957e98a9b3d90191eec4bfa41055154508984326e9c24f71"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/engine/fixes.spec.ts",
+      "sha256": "26600b53ed68c5ef098318f424a377e74353f831c6d0e8c12f0cb0d13ee837e8"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/engine/fixes.ts",
+      "sha256": "39fe68e8f0f5c0b9fdec3b50c52b40d49253cc88b92e42bd86970e9d78798a26"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/engine/graph.ts",
+      "sha256": "86dd037b976c1e5953f21f3fc49d00d253150663940aed835da9206300cfab01"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/engine/import-design.ts",
+      "sha256": "a01b3de043b0e3fe68b705f9c5740a9a5f31c77826ab5ae8c4a0ba55f56db77e"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/engine/limits.ts",
+      "sha256": "3a17670960b8f0dbf7bfaadaf1d9553582527a0b2351814b1717ae3c3696ba8a"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/engine/routing.ts",
+      "sha256": "54912c16d419a66355e8b54fc7b6bacb9ed76ec0f15f3e82fb855f80c59e1cc2"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/engine/simulate.ts",
+      "sha256": "acaf3f214d0054da84c79ffeb6e46f7ba3d920c25e32ef24213c15515f78919d"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/engine/templates.ts",
+      "sha256": "99dcd5c775fed3fa0c9745acea0ae1258b340dbf637fe62c9f68d75bfa12cd05"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/engine/timeline.ts",
+      "sha256": "9ae70bc980d37d0bb4833cad567cbcc5dc1eb17e23a26f615d2cb75de137a48b"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/engine/types.ts",
+      "sha256": "4a372cebcd568c975013dbfdedca4e0e71d36ac003e71994bf1b8028e78d5760"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/engine/wire.ts",
+      "sha256": "c41ec99656de166d03858b55c47e8ca35d55a7b7c339727bec5c4d34c375f9f6"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/evaluation-data.spec.ts",
+      "sha256": "3a6f79e31c294887ffe94580d5a5ab0c452454bbf3bb9d0199502b62bae3876f"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/examples-data.spec.ts",
+      "sha256": "4e5b5dd6075a5aed18b3324d496169970fc4381647aca48ceed2eccdd435bcff"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/learn-fixtures.spec.ts",
+      "sha256": "6b9a1a046242e9712a943add70fdf38fd5ed990d68e7a114a06892a2233f036d"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/preview.controller.ts",
+      "sha256": "57b48f7e4508c0cf82067c5c209d4d3cafe1e5af0912e163c71ae2335b4f5d33"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/preview.service.ts",
+      "sha256": "4f5ef7b5671f15e035a289d0fcf4a8131be51fb9641c1a8cb4df743560294e38"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/simulation.module.ts",
+      "sha256": "02595e6ed210e97a5671805be9586d1e2b83c1e09941285a49a1a0f7ef3589c4"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/simulation.service.ts",
+      "sha256": "6f42be9be5d90fbd768635ba4ce461748ef45de13dd3593d199ce10b0486b1fe"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/worker/compute.worker.ts",
+      "sha256": "73f7cb7119771b137aa41df1e29eabd609513d8716181e2661165eb789378671"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/worker/executor-error.ts",
+      "sha256": "ab4622612728ce6568e50b06935f1b4be17dca9300b29474099ab395ade712bb"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/worker/simulation-executor.ts",
+      "sha256": "1690209eb4e100a38da97edbffbf739985be52ba22070d93ef2b78766bc71495"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/worker/worker-factory.ts",
+      "sha256": "3b9a8912e6f46913940402021edf104772f90e9fb6d078a0b159b8cf4607762c"
+    },
+    {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/simulation/worker/worker.spec.ts",
+      "sha256": "fa584c50a248d1179e09b9f3f26b9e98475d3187dd2e1d346420e15f3d2ff8a9"
+    }
+  ]
+}

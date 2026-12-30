@@ -1,0 +1,5 @@
+{
+  "test": "an immediate stop fences launch before the asynchronous source check completes",
+  "beforeFix": "FAILED: dependency launch invoked after stop while source binding promise was finishing; pre-resume ledger rejected handles but launch call itself was not fenced.",
+  "correction": "Check STARTING after source validation and again inside asynchronous launch source invocation. No launch default or physical execution used."
+}

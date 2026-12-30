@@ -1,0 +1,63 @@
+{
+  "fullIntegrationRerun": false,
+  "passed": 14,
+  "tests": [
+    {
+      "name": "already-exited validated receipt needs no stop",
+      "passed": true
+    },
+    {
+      "name": "live host uses runner ID and joins exit",
+      "passed": true
+    },
+    {
+      "name": "wrong receipt script rejected before process lookup",
+      "passed": true
+    },
+    {
+      "name": "wrong receipt parent rejected",
+      "passed": true
+    },
+    {
+      "name": "wrong receipt config rejected",
+      "passed": true
+    },
+    {
+      "name": "live identity mismatch ProcessId is never stopped",
+      "passed": true
+    },
+    {
+      "name": "live identity mismatch ParentProcessId is never stopped",
+      "passed": true
+    },
+    {
+      "name": "live identity mismatch ExecutablePath is never stopped",
+      "passed": true
+    },
+    {
+      "name": "live identity mismatch CommandLine is never stopped",
+      "passed": true
+    },
+    {
+      "name": "lookup failure remains unverified",
+      "passed": true
+    },
+    {
+      "name": "wait timeout fails explicitly",
+      "passed": true
+    },
+    {
+      "name": "surviving owned process fails verification",
+      "passed": true
+    },
+    {
+      "name": "invalid runner rejected",
+      "passed": true
+    },
+    {
+      "name": "stale parent-reference mutation is caught by live regression",
+      "passed": true
+    }
+  ],
+  "scope": "CLEANUP_ONLY_INJECTED_PROCESSES"
+}

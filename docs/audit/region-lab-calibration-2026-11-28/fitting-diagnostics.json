@@ -1,0 +1,414 @@
+{
+  "runId": "stage8-20261128-232919",
+  "kind": "post-run descriptive diagnostics; no refit or acceptance",
+  "cells": [
+    {
+      "cellId": "single-fit",
+      "rawHashVerified": true,
+      "recordedFitError": "UNSUPPORTED_PROCESSING_VARIABILITY",
+      "stages": [
+        {
+          "nodeId": "controller",
+          "n": 611,
+          "meanMs": 0.0005166939443313647,
+          "cv": 5.758206554175917,
+          "minMs": 0.00009999999747378752,
+          "p50Ms": 0.0003000000069732778,
+          "p99Ms": 0.0011999999987892807,
+          "maxMs": 0.07339999999749125,
+          "reject": "UNSUPPORTED_PROCESSING_VARIABILITY"
+        },
+        {
+          "nodeId": "app",
+          "n": 611,
+          "meanMs": 10.00230883797047,
+          "cv": 0.0024865696342789606,
+          "minMs": 10,
+          "p50Ms": 10.000299999999697,
+          "p99Ms": 10.009900000000926,
+          "maxMs": 10.434699999997974,
+          "reject": null
+        },
+        {
+          "nodeId": "db",
+          "n": 611,
+          "meanMs": 0.000612602291333798,
+          "cv": 2.2383368344443664,
+          "minMs": 0.00020000000222353265,
+          "p50Ms": 0.0005000000001018634,
+          "p99Ms": 0.0011000000013154931,
+          "maxMs": 0.025499999999738066,
+          "reject": "PROCESSING_DISTRIBUTION_OUTSIDE_ENGINE_DOMAIN"
+        }
+      ]
+    },
+    {
+      "cellId": "replicas-fit",
+      "rawHashVerified": true,
+      "recordedFitError": "UNSUPPORTED_PROCESSING_VARIABILITY",
+      "stages": [
+        {
+          "nodeId": "controller",
+          "n": 1230,
+          "meanMs": 0.025654227642262117,
+          "cv": 0.33806780041408024,
+          "minMs": 0.005899999996472616,
+          "p50Ms": 0.02599999999802094,
+          "p99Ms": 0.05099999999947613,
+          "maxMs": 0.11670000000231084,
+          "reject": null
+        },
+        {
+          "nodeId": "app-2",
+          "n": 591,
+          "meanMs": 10.001477495769786,
+          "cv": 0.002052985358259206,
+          "minMs": 10,
+          "p50Ms": 10.000299999999697,
+          "p99Ms": 10.007499999999709,
+          "maxMs": 10.484199999998964,
+          "reject": null
+        },
+        {
+          "nodeId": "db",
+          "n": 1230,
+          "meanMs": 0.0005774796748800867,
+          "cv": 3.6104557212585258,
+          "minMs": 0.00010000000111176632,
+          "p50Ms": 0.0005000000001018634,
+          "p99Ms": 0.0011000000013154931,
+          "maxMs": 0.07320000000072469,
+          "reject": "UNSUPPORTED_PROCESSING_VARIABILITY"
+        },
+        {
+          "nodeId": "app-1",
+          "n": 639,
+          "meanMs": 10.00431611893588,
+          "cv": 0.00628591705406285,
+          "minMs": 10,
+          "p50Ms": 10.000299999999697,
+          "p99Ms": 10.002799999998388,
+          "maxMs": 11.333399999999529,
+          "reject": null
+        }
+      ]
+    },
+    {
+      "cellId": "pool-fit",
+      "rawHashVerified": true,
+      "recordedFitError": "PROCESSING_DISTRIBUTION_OUTSIDE_ENGINE_DOMAIN",
+      "stages": [
+        {
+          "nodeId": "controller",
+          "n": 1230,
+          "meanMs": 0.00032081300808541285,
+          "cv": 1.3273161485901521,
+          "minMs": 0.00009999999747378752,
+          "p50Ms": 0.00029999999969732016,
+          "p99Ms": 0.0006000000030326191,
+          "maxMs": 0.014599999998608837,
+          "reject": "PROCESSING_DISTRIBUTION_OUTSIDE_ENGINE_DOMAIN"
+        },
+        {
+          "nodeId": "app",
+          "n": 1230,
+          "meanMs": 0.0005733333333705744,
+          "cv": 0.9829251664131348,
+          "minMs": 0.00019999999494757503,
+          "p50Ms": 0.0005000000019208528,
+          "p99Ms": 0.0011000000013154931,
+          "maxMs": 0.013800000000628643,
+          "reject": "PROCESSING_DISTRIBUTION_OUTSIDE_ENGINE_DOMAIN"
+        },
+        {
+          "nodeId": "db",
+          "n": 1230,
+          "meanMs": 17.859735121951246,
+          "cv": 0.24742215154180844,
+          "minMs": 10.28979999999865,
+          "p50Ms": 16.242000000002008,
+          "p99Ms": 26.015199999999822,
+          "maxMs": 26.50630000000092,
+          "reject": null
+        }
+      ]
+    },
+    {
+      "cellId": "cache-fit",
+      "rawHashVerified": true,
+      "recordedFitError": "PROCESSING_DISTRIBUTION_OUTSIDE_ENGINE_DOMAIN",
+      "stages": [
+        {
+          "nodeId": "controller",
+          "n": 2442,
+          "meanMs": 0.01963931203926856,
+          "cv": 0.9667673062090535,
+          "minMs": 0.0072999999993044185,
+          "p50Ms": 0.017199999994772952,
+          "p99Ms": 0.039700000001175795,
+          "maxMs": 0.8801000000021304,
+          "reject": null
+        },
+        {
+          "nodeId": "app",
+          "n": 2442,
+          "meanMs": 0.0004835380835507834,
+          "cv": 0.45560561269752525,
+          "minMs": 0.00019999999494757503,
+          "p50Ms": 0.0004000000008090865,
+          "p99Ms": 0.0011000000013154931,
+          "maxMs": 0.006800000002840534,
+          "reject": "PROCESSING_DISTRIBUTION_OUTSIDE_ENGINE_DOMAIN"
+        },
+        {
+          "nodeId": "cache",
+          "n": 2442,
+          "meanMs": 0.000915356265372767,
+          "cv": 0.5221243954258947,
+          "minMs": 0.0003999999971711077,
+          "p50Ms": 0.0008999999990919605,
+          "p99Ms": 0.001799999998183921,
+          "maxMs": 0.014599999998608837,
+          "reject": "PROCESSING_DISTRIBUTION_OUTSIDE_ENGINE_DOMAIN"
+        },
+        {
+          "nodeId": "backend",
+          "n": 480,
+          "meanMs": 10.002266875000105,
+          "cv": 0.0033237190793703074,
+          "minMs": 10,
+          "p50Ms": 10.000200000002224,
+          "p99Ms": 10.001299999999901,
+          "maxMs": 10.70180000000255,
+          "reject": null
+        },
+        {
+          "nodeId": "db",
+          "n": 480,
+          "meanMs": 0.0003743749999330248,
+          "cv": 1.8750811832811953,
+          "minMs": 0.00009999999747378752,
+          "p50Ms": 0.00029999999969732016,
+          "p99Ms": 0.0007000000005064066,
+          "maxMs": 0.015299999999115244,
+          "reject": "PROCESSING_DISTRIBUTION_OUTSIDE_ENGINE_DOMAIN"
+        }
+      ]
+    },
+    {
+      "cellId": "queue-fit",
+      "rawHashVerified": true,
+      "recordedFitError": "PROCESSING_DISTRIBUTION_OUTSIDE_ENGINE_DOMAIN",
+      "stages": [
+        {
+          "nodeId": "controller",
+          "n": 611,
+          "meanMs": 0.0005263502454653002,
+          "cv": 1.278584279425052,
+          "minMs": 0.00009999999747378752,
+          "p50Ms": 0.000499999998282874,
+          "p99Ms": 0.001299999999901047,
+          "maxMs": 0.015500000001338776,
+          "reject": "PROCESSING_DISTRIBUTION_OUTSIDE_ENGINE_DOMAIN"
+        },
+        {
+          "nodeId": "app",
+          "n": 611,
+          "meanMs": 0.0005819967266252623,
+          "cv": 1.211785094621304,
+          "minMs": 0.00019999999494757503,
+          "p50Ms": 0.0005000000019208528,
+          "p99Ms": 0.001299999999901047,
+          "maxMs": 0.01480000000083237,
+          "reject": "PROCESSING_DISTRIBUTION_OUTSIDE_ENGINE_DOMAIN"
+        },
+        {
+          "nodeId": "db",
+          "n": 611,
+          "meanMs": 0.0003199672667665366,
+          "cv": 1.3638574494414715,
+          "minMs": 0.00009999999747378752,
+          "p50Ms": 0.00020000000222353265,
+          "p99Ms": 0.0008999999990919605,
+          "maxMs": 0.010099999999511056,
+          "reject": "PROCESSING_DISTRIBUTION_OUTSIDE_ENGINE_DOMAIN"
+        },
+        {
+          "nodeId": "queue",
+          "n": 611,
+          "meanMs": 0.017098036006506313,
+          "cv": 0.5554141224447213,
+          "minMs": 0.0020000000004074536,
+          "p50Ms": 0.01780000000144355,
+          "p99Ms": 0.040899999999965075,
+          "maxMs": 0.08269999999902211,
+          "reject": null
+        },
+        {
+          "nodeId": "worker",
+          "n": 611,
+          "meanMs": 10.001850736497559,
+          "cv": 0.002753325868183473,
+          "minMs": 10,
+          "p50Ms": 10.000200000002224,
+          "p99Ms": 10.000700000004144,
+          "maxMs": 10.646899999999732,
+          "reject": null
+        },
+        {
+          "nodeId": "queue-ack",
+          "n": 611,
+          "meanMs": 0.00046759410798152866,
+          "cv": 1.5772977022844799,
+          "minMs": 0.00009999999747378752,
+          "p50Ms": 0.0004000000008090865,
+          "p99Ms": 0.00120000000060827,
+          "maxMs": 0.014300000002549496,
+          "reject": "PROCESSING_DISTRIBUTION_OUTSIDE_ENGINE_DOMAIN"
+        }
+      ]
+    },
+    {
+      "cellId": "external-fit",
+      "rawHashVerified": true,
+      "recordedFitError": "UNSUPPORTED_PROCESSING_VARIABILITY",
+      "stages": [
+        {
+          "nodeId": "controller",
+          "n": 611,
+          "meanMs": 0.0004973813420873101,
+          "cv": 5.668655030013663,
+          "minMs": 0.00009999999747378752,
+          "p50Ms": 0.0003999999971711077,
+          "p99Ms": 0.0010000000002037268,
+          "maxMs": 0.06990000000223517,
+          "reject": "UNSUPPORTED_PROCESSING_VARIABILITY"
+        },
+        {
+          "nodeId": "app",
+          "n": 611,
+          "meanMs": 0.0005945990178231297,
+          "cv": 1.033855437837139,
+          "minMs": 0.00010000000111176632,
+          "p50Ms": 0.0005000000019208528,
+          "p99Ms": 0.0012999999962630682,
+          "maxMs": 0.01449999999749707,
+          "reject": "PROCESSING_DISTRIBUTION_OUTSIDE_ENGINE_DOMAIN"
+        },
+        {
+          "nodeId": "db",
+          "n": 611,
+          "meanMs": 0.00035351882156282064,
+          "cv": 1.3526830270627814,
+          "minMs": 0.00009999999747378752,
+          "p50Ms": 0.00029999999969732016,
+          "p99Ms": 0.0008999999990919605,
+          "maxMs": 0.009499999998297426,
+          "reject": "PROCESSING_DISTRIBUTION_OUTSIDE_ENGINE_DOMAIN"
+        },
+        {
+          "nodeId": "quota",
+          "n": 611,
+          "meanMs": 0.0010412438625426504,
+          "cv": 0.5904929873311076,
+          "minMs": 0.0003999999971711077,
+          "p50Ms": 0.0010000000002037268,
+          "p99Ms": 0.0024999999986903276,
+          "maxMs": 0.011099999999714782,
+          "reject": null
+        },
+        {
+          "nodeId": "external",
+          "n": 611,
+          "meanMs": 10.004430278232467,
+          "cv": 0.007217334245251081,
+          "minMs": 10,
+          "p50Ms": 10.000200000002224,
+          "p99Ms": 10.032800000000861,
+          "maxMs": 11.677999999999884,
+          "reject": null
+        }
+      ]
+    },
+    {
+      "cellId": "failover-fit",
+      "rawHashVerified": true,
+      "recordedFitError": "PROCESSING_DISTRIBUTION_OUTSIDE_ENGINE_DOMAIN",
+      "stages": [
+        {
+          "nodeId": "controller",
+          "n": 611,
+          "meanMs": 0.00046873977083610217,
+          "cv": 1.7712416519861363,
+          "minMs": 0.00009999999747378752,
+          "p50Ms": 0.0004000000008090865,
+          "p99Ms": 0.0008999999990919605,
+          "maxMs": 0.015000000003055902,
+          "reject": "PROCESSING_DISTRIBUTION_OUTSIDE_ENGINE_DOMAIN"
+        },
+        {
+          "nodeId": "primary",
+          "n": 611,
+          "meanMs": 10.000292962356875,
+          "cv": 0.00019642557128714242,
+          "minMs": 10,
+          "p50Ms": 10.000200000002224,
+          "p99Ms": 10.000400000004447,
+          "maxMs": 10.048699999999371,
+          "reject": null
+        },
+        {
+          "nodeId": "db",
+          "n": 611,
+          "meanMs": 0.0004098199673246643,
+          "cv": 1.548550571191471,
+          "minMs": 0.00009999999747378752,
+          "p50Ms": 0.0003999999971711077,
+          "p99Ms": 0.0010000000002037268,
+          "maxMs": 0.015199999998003477,
+          "reject": "PROCESSING_DISTRIBUTION_OUTSIDE_ENGINE_DOMAIN"
+        }
+      ]
+    },
+    {
+      "cellId": "failover-fallback-fit",
+      "rawHashVerified": true,
+      "recordedFitError": "PROCESSING_DISTRIBUTION_OUTSIDE_ENGINE_DOMAIN",
+      "stages": [
+        {
+          "nodeId": "controller",
+          "n": 580,
+          "meanMs": 0.00044775862069682573,
+          "cv": 1.6469399725687257,
+          "minMs": 0.00009999999747378752,
+          "p50Ms": 0.0004000000008090865,
+          "p99Ms": 0.00120000000060827,
+          "maxMs": 0.017400000000634464,
+          "reject": "PROCESSING_DISTRIBUTION_OUTSIDE_ENGINE_DOMAIN"
+        },
+        {
+          "nodeId": "fallback",
+          "n": 580,
+          "meanMs": 10.003697758620754,
+          "cv": 0.005621554769433291,
+          "minMs": 10,
+          "p50Ms": 10.000200000002224,
+          "p99Ms": 10.0512000000017,
+          "maxMs": 11.289099999994505,
+          "reject": null
+        },
+        {
+          "nodeId": "db",
+          "n": 580,
+          "meanMs": 0.0004848275861432144,
+          "cv": 1.0061168540572054,
+          "minMs": 0.00019999999494757503,
+          "p50Ms": 0.0004000000008090865,
+          "p99Ms": 0.0010999999994965037,
+          "maxMs": 0.011299999998300336,
+          "reject": "PROCESSING_DISTRIBUTION_OUTSIDE_ENGINE_DOMAIN"
+        }
+      ]
+    }
+  ]
+}

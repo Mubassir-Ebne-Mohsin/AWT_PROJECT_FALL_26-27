@@ -1,0 +1,29 @@
+{
+  "sourceOnly": true,
+  "physicalExecuted": false,
+  "findings": [
+    {
+      "id": "CAPTURE_EXHAUSTS_TEARDOWN",
+      "fix": "Reserve4900ms of original5000ms cutoff; after-drain capture maximum100ms"
+    },
+    {
+      "id": "NATIVE_EXIT_BEFORE_BIRTH",
+      "fix": "Enforce valid birth/module/exit order and sticky fault state"
+    },
+    {
+      "id": "OBSERVER_CLOSURE_UNJOINED",
+      "fix": "Join observer session closure after every owned teardown tier including preparation failures"
+    },
+    {
+      "id": "EMERGENCY_LATE_ARM",
+      "fix": "Explicit emergency prearm outside stop-critical path; missingarm invalidates capture without blocking stop"
+    },
+    {
+      "id": "CONTROL_PID_REPLAY",
+      "fix": "Require started, exited and verified proof PID consistency"
+    }
+  ],
+  "newFixtureCorrections": [
+    "Extracted close-marker regression needed its observed fixture, virtual clock and authority fields; assertions retained"
+  ]
+}

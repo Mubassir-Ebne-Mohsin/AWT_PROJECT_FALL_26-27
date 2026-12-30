@@ -1,0 +1,520 @@
+{
+  "format": "stressforge-stage9-m2-contract-examples-v1",
+  "note": "Isolated non-production valid and invalid contract examples for S9-M2 contract/design verification. Not active in application runtime.",
+  "valid": [
+    {
+      "id": "V1_legacy_starter_minimal",
+      "description": "Existing V1 scenario remains strictly valid on V1 contract",
+      "scenario": {
+        "schemaVersion": 1,
+        "engineContract": "region-lab-event-v1-draft",
+        "regions": ["us-east"],
+        "graph": {
+          "nodes": [
+            { "id": "us_clients", "type": "client", "label": "US clients", "region": "us-east", "x": 0, "y": 0 },
+            { "id": "us_app", "type": "app", "label": "US app", "region": "us-east", "x": 200, "y": 0, "profileId": "sf_region_app", "profileVersion": 1, "replicas": 2 },
+            { "id": "primary", "type": "db", "label": "Primary DB", "region": "us-east", "x": 400, "y": 0, "profileId": "sf_region_db", "profileVersion": 1, "replicas": 1 }
+          ],
+          "edges": [
+            { "id": "app_db", "from": "us_app", "to": "primary", "operationIds": ["read_op"], "mode": "sync", "dispatch": "all", "weight": 1 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "V2_default_disabled_parity",
+      "description": "V2 scenario with all five extensions absent/disabled preserves V1 semantics",
+      "scenario": {
+        "schemaVersion": 2,
+        "engineContract": "region-lab-event-v2-draft",
+        "regions": ["us-east"],
+        "editorLayout": { "version": 1, "regionFrames": { "us-east": { "x": -40, "y": -40, "width": 640, "height": 320 } } },
+        "graph": {
+          "nodes": [
+            { "id": "us_clients", "type": "client", "label": "US clients", "region": "us-east", "x": 0, "y": 0 },
+            { "id": "us_app", "type": "app", "label": "US app", "region": "us-east", "x": 200, "y": 0, "profileId": "sf_region_app", "profileVersion": 1, "replicas": 2 },
+            { "id": "primary", "type": "db", "label": "Primary DB", "region": "us-east", "x": 400, "y": 0, "profileId": "sf_region_db", "profileVersion": 1, "replicas": 1 }
+          ],
+          "edges": [
+            { "id": "app_db", "from": "us_app", "to": "primary", "operationIds": ["read_op"], "mode": "sync", "dispatch": "all", "weight": 1 }
+          ]
+        },
+        "extensions": {
+          "circuitBreakers": [],
+          "retryBudgets": [],
+          "autoscaleControllers": [],
+          "dnsFailover": null
+        }
+      }
+    },
+    {
+      "id": "V2_M3a_connection_pool_valid",
+      "description": "Explicit connection_pool resource guarding primary DB calls",
+      "scenario": {
+        "schemaVersion": 2,
+        "engineContract": "region-lab-event-v2-draft",
+        "regions": ["us-east"],
+        "graph": {
+          "nodes": [
+            { "id": "us_clients", "type": "client", "label": "US clients", "region": "us-east", "x": 0, "y": 0 },
+            { "id": "us_app", "type": "app", "label": "US app", "region": "us-east", "x": 200, "y": 0, "profileId": "sf_region_app", "profileVersion": 1, "replicas": 2 },
+            {
+              "id": "us_pg_pool",
+              "type": "connection_pool",
+              "label": "US PG Pool",
+              "region": "us-east",
+              "x": 350,
+              "y": 0,
+              "targetDbNodeId": "primary",
+              "profileId": "sf_region_connection_pool",
+              "profileVersion": 1,
+              "replicas": 1,
+              "poolProperties": {
+                "maxConnections": 8,
+                "initialReadyConnections": 2,
+                "maxWaitingRequests": 100,
+                "acquireTimeoutMs": 500,
+                "connectionSetupTime": { "kind": "constant", "valueMs": 5 },
+                "idleEvictionMs": null
+              }
+            },
+            { "id": "primary", "type": "db", "label": "Primary DB", "region": "us-east", "x": 500, "y": 0, "profileId": "sf_region_db", "profileVersion": 1, "replicas": 1 }
+          ],
+          "edges": [
+            { "id": "app_pool", "from": "us_app", "to": "us_pg_pool", "operationIds": ["read_op"], "mode": "sync", "dispatch": "all", "weight": 1 },
+            { "id": "pool_db", "from": "us_pg_pool", "to": "primary", "operationIds": ["read_op"], "mode": "sync", "dispatch": "all", "weight": 1 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "V2_M3b_circuit_breaker_valid",
+      "description": "Circuit breaker attached to a sync request edge without self-counting CIRCUIT_OPEN",
+      "scenario": {
+        "schemaVersion": 2,
+        "engineContract": "region-lab-event-v2-draft",
+        "regions": ["us-east"],
+        "graph": {
+          "nodes": [
+            { "id": "us_clients", "type": "client", "label": "US clients", "region": "us-east", "x": 0, "y": 0 },
+            { "id": "us_app", "type": "app", "label": "US app", "region": "us-east", "x": 200, "y": 0, "profileId": "sf_region_app", "profileVersion": 1, "replicas": 2 },
+            { "id": "primary", "type": "db", "label": "Primary DB", "region": "us-east", "x": 400, "y": 0, "profileId": "sf_region_db", "profileVersion": 1, "replicas": 1 }
+          ],
+          "edges": [
+            { "id": "app_db", "from": "us_app", "to": "primary", "operationIds": ["read_op"], "mode": "sync", "dispatch": "all", "weight": 1 }
+          ]
+        },
+        "extensions": {
+          "circuitBreakers": [
+            {
+              "id": "cb_db",
+              "label": "DB Breaker",
+              "enabled": true,
+              "scope": { "kind": "edge", "edgeId": "app_db", "operationIds": ["read_op"] },
+              "windowMs": 10000,
+              "minimumSamples": 20,
+              "failureRateThreshold": 0.5,
+              "countedFailures": ["QUEUE_FULL", "DEADLINE", "UNAVAILABLE"],
+              "openDurationMs": 10000,
+              "halfOpenMaxProbes": 3,
+              "halfOpenSuccessesToClose": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "V2_M3c_retry_budget_valid",
+      "description": "Shared global retry budget with valid initialTokens <= burstAllowance",
+      "scenario": {
+        "schemaVersion": 2,
+        "engineContract": "region-lab-event-v2-draft",
+        "regions": ["us-east"],
+        "graph": {
+          "nodes": [
+            { "id": "us_clients", "type": "client", "label": "US clients", "region": "us-east", "x": 0, "y": 0 },
+            { "id": "us_app", "type": "app", "label": "US app", "region": "us-east", "x": 200, "y": 0, "profileId": "sf_region_app", "profileVersion": 1, "replicas": 2 },
+            { "id": "primary", "type": "db", "label": "Primary DB", "region": "us-east", "x": 400, "y": 0, "profileId": "sf_region_db", "profileVersion": 1, "replicas": 1 }
+          ],
+          "edges": [
+            { "id": "app_db", "from": "us_app", "to": "primary", "operationIds": ["read_op"], "mode": "sync", "dispatch": "all", "weight": 1 }
+          ]
+        },
+        "extensions": {
+          "retryBudgets": [
+            {
+              "id": "rb_global",
+              "label": "Global Retry Budget",
+              "enabled": true,
+              "scope": { "kind": "global" },
+              "maxRetryRatio": 0.2,
+              "burstAllowance": 10,
+              "initialTokens": 10,
+              "minRetriesPerSecond": 0,
+              "jitterStrategy": "full"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "V2_M3d_autoscale_valid",
+      "description": "Autoscaling controller attached to scalable app deployment with valid replica bounds",
+      "scenario": {
+        "schemaVersion": 2,
+        "engineContract": "region-lab-event-v2-draft",
+        "regions": ["us-east"],
+        "graph": {
+          "nodes": [
+            { "id": "us_clients", "type": "client", "label": "US clients", "region": "us-east", "x": 0, "y": 0 },
+            { "id": "us_app", "type": "app", "label": "US app", "region": "us-east", "x": 200, "y": 0, "profileId": "sf_region_app", "profileVersion": 1, "replicas": 2 },
+            { "id": "primary", "type": "db", "label": "Primary DB", "region": "us-east", "x": 400, "y": 0, "profileId": "sf_region_db", "profileVersion": 1, "replicas": 1 }
+          ],
+          "edges": [
+            { "id": "app_db", "from": "us_app", "to": "primary", "operationIds": ["read_op"], "mode": "sync", "dispatch": "all", "weight": 1 }
+          ]
+        },
+        "extensions": {
+          "autoscaleControllers": [
+            {
+              "id": "as_app",
+              "label": "US App Autoscaler",
+              "enabled": true,
+              "targetNodeId": "us_app",
+              "minReplicas": 1,
+              "maxReplicas": 8,
+              "targetUtilization": 0.7,
+              "toleranceBand": 0.05,
+              "evaluationIntervalMs": 5000,
+              "metricWindowMs": 10000,
+              "scaleUpStepMax": 2,
+              "scaleDownStepMax": 1,
+              "scaleUpStabilizationMs": 15000,
+              "scaleDownStabilizationMs": 60000,
+              "startupReadinessMs": { "kind": "constant", "valueMs": 10000 },
+              "drainGraceMs": 15000
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "V2_M3e_dns_failover_valid",
+      "description": "Staggered DNS resolver cohorts summing to 10000 bps per active region",
+      "scenario": {
+        "schemaVersion": 2,
+        "engineContract": "region-lab-event-v2-draft",
+        "regions": ["us-east"],
+        "graph": {
+          "nodes": [
+            { "id": "us_clients", "type": "client", "label": "US clients", "region": "us-east", "x": 0, "y": 0 },
+            { "id": "us_app", "type": "app", "label": "US app", "region": "us-east", "x": 200, "y": 0, "profileId": "sf_region_app", "profileVersion": 1, "replicas": 2 },
+            { "id": "primary", "type": "db", "label": "Primary DB", "region": "us-east", "x": 400, "y": 0, "profileId": "sf_region_db", "profileVersion": 1, "replicas": 1 }
+          ],
+          "edges": [
+            { "id": "app_db", "from": "us_app", "to": "primary", "operationIds": ["read_op"], "mode": "sync", "dispatch": "all", "weight": 1 }
+          ]
+        },
+        "extensions": {
+          "dnsFailover": {
+            "enabled": true,
+            "dnsAvailable": true,
+            "authoritativeHealthCheckMs": 5000,
+            "unhealthyThreshold": 2,
+            "healthyThreshold": 2,
+            "answerTtlMs": 30000,
+            "lookupDelay": { "kind": "constant", "valueMs": 15 },
+            "cohorts": [
+              {
+                "id": "us_isp_a",
+                "region": "us-east",
+                "shareBps": 6000,
+                "initialCacheState": "warm",
+                "initialRemainingTtlMs": 10000,
+                "ttlClampMinMs": 30000,
+                "ttlClampMaxMs": 30000,
+                "respectsApplicationFallback": false
+              },
+              {
+                "id": "us_isp_b",
+                "region": "us-east",
+                "shareBps": 4000,
+                "initialCacheState": "cold",
+                "initialRemainingTtlMs": 0,
+                "ttlClampMinMs": 30000,
+                "ttlClampMaxMs": 30000,
+                "respectsApplicationFallback": false
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "id": "INV_01_unknown_property_strict",
+      "expectedReason": "UNKNOWN_PROPERTY_REJECTED",
+      "scenario": {
+        "schemaVersion": 2,
+        "engineContract": "region-lab-event-v2-draft",
+        "regions": ["us-east"],
+        "graph": {
+          "nodes": [
+            { "id": "us_clients", "type": "client", "label": "US clients", "region": "us-east", "x": 0, "y": 0 },
+            { "id": "us_app", "type": "app", "label": "US app", "region": "us-east", "x": 200, "y": 0, "profileId": "sf_region_app", "profileVersion": 1, "replicas": 2 },
+            { "id": "primary", "type": "db", "label": "Primary DB", "region": "us-east", "x": 400, "y": 0, "profileId": "sf_region_db", "profileVersion": 1, "replicas": 1 }
+          ],
+          "edges": [
+            { "id": "app_db", "from": "us_app", "to": "primary", "operationIds": ["read_op"], "mode": "sync", "dispatch": "all", "weight": 1 }
+          ]
+        },
+        "extensions": {
+          "autoscaleControllers": [
+            {
+              "id": "as_bad",
+              "label": "Bad CPU HPA",
+              "enabled": true,
+              "targetNodeId": "us_app",
+              "minReplicas": 1,
+              "maxReplicas": 8,
+              "targetUtilization": 0.7,
+              "toleranceBand": 0.05,
+              "evaluationIntervalMs": 5000,
+              "metricWindowMs": 10000,
+              "scaleUpStepMax": 2,
+              "scaleDownStepMax": 1,
+              "scaleUpStabilizationMs": 15000,
+              "scaleDownStabilizationMs": 60000,
+              "startupReadinessMs": { "kind": "constant", "valueMs": 10000 },
+              "drainGraceMs": 15000,
+              "cpuPercentTarget": 80
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "INV_02_client_edge_forbidden",
+      "expectedReason": "CLIENT_EDGE_FORBIDDEN",
+      "scenario": {
+        "schemaVersion": 2,
+        "engineContract": "region-lab-event-v2-draft",
+        "regions": ["us-east"],
+        "graph": {
+          "nodes": [
+            { "id": "us_clients", "type": "client", "label": "US clients", "region": "us-east", "x": 0, "y": 0 },
+            { "id": "us_app", "type": "app", "label": "US app", "region": "us-east", "x": 200, "y": 0, "profileId": "sf_region_app", "profileVersion": 1, "replicas": 2 },
+            { "id": "primary", "type": "db", "label": "Primary DB", "region": "us-east", "x": 400, "y": 0, "profileId": "sf_region_db", "profileVersion": 1, "replicas": 1 }
+          ],
+          "edges": [
+            { "id": "bad_client_edge", "from": "us_clients", "to": "us_app", "operationIds": ["read_op"], "mode": "sync", "dispatch": "all", "weight": 1 },
+            { "id": "app_db", "from": "us_app", "to": "primary", "operationIds": ["read_op"], "mode": "sync", "dispatch": "all", "weight": 1 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "INV_03_pool_target_not_db",
+      "expectedReason": "POOL_TARGET_MUST_BE_DB",
+      "scenario": {
+        "schemaVersion": 2,
+        "engineContract": "region-lab-event-v2-draft",
+        "regions": ["us-east"],
+        "graph": {
+          "nodes": [
+            { "id": "us_clients", "type": "client", "label": "US clients", "region": "us-east", "x": 0, "y": 0 },
+            { "id": "us_app", "type": "app", "label": "US app", "region": "us-east", "x": 200, "y": 0, "profileId": "sf_region_app", "profileVersion": 1, "replicas": 2 },
+            {
+              "id": "bad_pool",
+              "type": "connection_pool",
+              "label": "Bad Pool",
+              "region": "us-east",
+              "x": 350,
+              "y": 0,
+              "targetDbNodeId": "us_app",
+              "profileId": "sf_region_connection_pool",
+              "profileVersion": 1,
+              "replicas": 1,
+              "poolProperties": {
+                "maxConnections": 8,
+                "initialReadyConnections": 2,
+                "maxWaitingRequests": 100,
+                "acquireTimeoutMs": 500,
+                "connectionSetupTime": { "kind": "constant", "valueMs": 5 },
+                "idleEvictionMs": null
+              }
+            },
+            { "id": "primary", "type": "db", "label": "Primary DB", "region": "us-east", "x": 500, "y": 0, "profileId": "sf_region_db", "profileVersion": 1, "replicas": 1 }
+          ],
+          "edges": [
+            { "id": "app_db", "from": "us_app", "to": "primary", "operationIds": ["read_op"], "mode": "sync", "dispatch": "all", "weight": 1 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "INV_04_breaker_self_count_circuit_open",
+      "expectedReason": "BREAKER_SELF_COUNT_FORBIDDEN",
+      "scenario": {
+        "schemaVersion": 2,
+        "engineContract": "region-lab-event-v2-draft",
+        "regions": ["us-east"],
+        "graph": {
+          "nodes": [
+            { "id": "us_clients", "type": "client", "label": "US clients", "region": "us-east", "x": 0, "y": 0 },
+            { "id": "us_app", "type": "app", "label": "US app", "region": "us-east", "x": 200, "y": 0, "profileId": "sf_region_app", "profileVersion": 1, "replicas": 2 },
+            { "id": "primary", "type": "db", "label": "Primary DB", "region": "us-east", "x": 400, "y": 0, "profileId": "sf_region_db", "profileVersion": 1, "replicas": 1 }
+          ],
+          "edges": [
+            { "id": "app_db", "from": "us_app", "to": "primary", "operationIds": ["read_op"], "mode": "sync", "dispatch": "all", "weight": 1 }
+          ]
+        },
+        "extensions": {
+          "circuitBreakers": [
+            {
+              "id": "cb_bad",
+              "label": "Self-Loop Breaker",
+              "enabled": true,
+              "scope": { "kind": "edge", "edgeId": "app_db", "operationIds": ["read_op"] },
+              "windowMs": 10000,
+              "minimumSamples": 20,
+              "failureRateThreshold": 0.5,
+              "countedFailures": ["DEADLINE", "CIRCUIT_OPEN"],
+              "openDurationMs": 10000,
+              "halfOpenMaxProbes": 3,
+              "halfOpenSuccessesToClose": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "INV_05_retry_initial_exceeds_burst",
+      "expectedReason": "RETRY_INITIAL_EXCEEDS_BURST",
+      "scenario": {
+        "schemaVersion": 2,
+        "engineContract": "region-lab-event-v2-draft",
+        "regions": ["us-east"],
+        "graph": {
+          "nodes": [
+            { "id": "us_clients", "type": "client", "label": "US clients", "region": "us-east", "x": 0, "y": 0 },
+            { "id": "us_app", "type": "app", "label": "US app", "region": "us-east", "x": 200, "y": 0, "profileId": "sf_region_app", "profileVersion": 1, "replicas": 2 },
+            { "id": "primary", "type": "db", "label": "Primary DB", "region": "us-east", "x": 400, "y": 0, "profileId": "sf_region_db", "profileVersion": 1, "replicas": 1 }
+          ],
+          "edges": [
+            { "id": "app_db", "from": "us_app", "to": "primary", "operationIds": ["read_op"], "mode": "sync", "dispatch": "all", "weight": 1 }
+          ]
+        },
+        "extensions": {
+          "retryBudgets": [
+            {
+              "id": "rb_bad",
+              "label": "Overflow Budget",
+              "enabled": true,
+              "scope": { "kind": "global" },
+              "maxRetryRatio": 0.2,
+              "burstAllowance": 10,
+              "initialTokens": 25,
+              "minRetriesPerSecond": 0,
+              "jitterStrategy": "full"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "INV_06_autoscale_non_scalable_db",
+      "expectedReason": "AUTOSCALE_TARGET_NOT_SCALABLE",
+      "scenario": {
+        "schemaVersion": 2,
+        "engineContract": "region-lab-event-v2-draft",
+        "regions": ["us-east"],
+        "graph": {
+          "nodes": [
+            { "id": "us_clients", "type": "client", "label": "US clients", "region": "us-east", "x": 0, "y": 0 },
+            { "id": "us_app", "type": "app", "label": "US app", "region": "us-east", "x": 200, "y": 0, "profileId": "sf_region_app", "profileVersion": 1, "replicas": 2 },
+            { "id": "primary", "type": "db", "label": "Primary DB", "region": "us-east", "x": 400, "y": 0, "profileId": "sf_region_db", "profileVersion": 1, "replicas": 1 }
+          ],
+          "edges": [
+            { "id": "app_db", "from": "us_app", "to": "primary", "operationIds": ["read_op"], "mode": "sync", "dispatch": "all", "weight": 1 }
+          ]
+        },
+        "extensions": {
+          "autoscaleControllers": [
+            {
+              "id": "as_db_bad",
+              "label": "Illegal DB Scaler",
+              "enabled": true,
+              "targetNodeId": "primary",
+              "minReplicas": 1,
+              "maxReplicas": 4,
+              "targetUtilization": 0.7,
+              "toleranceBand": 0.05,
+              "evaluationIntervalMs": 5000,
+              "metricWindowMs": 10000,
+              "scaleUpStepMax": 1,
+              "scaleDownStepMax": 1,
+              "scaleUpStabilizationMs": 15000,
+              "scaleDownStabilizationMs": 60000,
+              "startupReadinessMs": { "kind": "constant", "valueMs": 10000 },
+              "drainGraceMs": 15000
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "INV_07_dns_cohort_shares_not_10000",
+      "expectedReason": "DNS_COHORT_SHARES_INVALID",
+      "scenario": {
+        "schemaVersion": 2,
+        "engineContract": "region-lab-event-v2-draft",
+        "regions": ["us-east"],
+        "graph": {
+          "nodes": [
+            { "id": "us_clients", "type": "client", "label": "US clients", "region": "us-east", "x": 0, "y": 0 },
+            { "id": "us_app", "type": "app", "label": "US app", "region": "us-east", "x": 200, "y": 0, "profileId": "sf_region_app", "profileVersion": 1, "replicas": 2 },
+            { "id": "primary", "type": "db", "label": "Primary DB", "region": "us-east", "x": 400, "y": 0, "profileId": "sf_region_db", "profileVersion": 1, "replicas": 1 }
+          ],
+          "edges": [
+            { "id": "app_db", "from": "us_app", "to": "primary", "operationIds": ["read_op"], "mode": "sync", "dispatch": "all", "weight": 1 }
+          ]
+        },
+        "extensions": {
+          "dnsFailover": {
+            "enabled": true,
+            "dnsAvailable": true,
+            "authoritativeHealthCheckMs": 5000,
+            "unhealthyThreshold": 2,
+            "healthyThreshold": 2,
+            "answerTtlMs": 30000,
+            "lookupDelay": { "kind": "constant", "valueMs": 15 },
+            "cohorts": [
+              {
+                "id": "us_isp_a",
+                "region": "us-east",
+                "shareBps": 6000,
+                "initialCacheState": "warm",
+                "initialRemainingTtlMs": 10000,
+                "ttlClampMinMs": 30000,
+                "ttlClampMaxMs": 30000,
+                "respectsApplicationFallback": false
+              },
+              {
+                "id": "us_isp_b",
+                "region": "us-east",
+                "shareBps": 3000,
+                "initialCacheState": "warm",
+                "initialRemainingTtlMs": 20000,
+                "ttlClampMinMs": 30000,
+                "ttlClampMaxMs": 30000,
+                "respectsApplicationFallback": false
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "overallPass": true,
+  "r2Tests": {
+    "tests": 45,
+    "pass": 45,
+    "fail": 0,
+    "skipped": 0
+  },
+  "frozenR1Tests": {
+    "tests": 53,
+    "pass": 53,
+    "fail": 0,
+    "skipped": 0
+  },
+  "totalTests": {
+    "tests": 98,
+    "pass": 98,
+    "fail": 0
+  },
+  "mutationsCaught": "9/9",
+  "mutationsDetail": [
+    {
+      "id": "R2M1_SKIP_NEXT_TICK_PRE_ARM",
+      "caught": true,
+      "exitStatus": 1,
+      "timedOut": false,
+      "fail": 3,
+      "hasAssertionError": true
+    },
+    {
+      "id": "R2M2_DISABLE_LIVE_INFLIGHT_OVERLAP_CHECK",
+      "caught": true,
+      "exitStatus": 1,
+      "timedOut": false,
+      "fail": 2,
+      "hasAssertionError": true
+    },
+    {
+      "id": "R2M3_DISABLE_BOUNDARY_OVERRUN_CHECK",
+      "caught": true,
+      "exitStatus": 1,
+      "timedOut": false,
+      "fail": 1,
+      "hasAssertionError": true
+    },
+    {
+      "id": "R2M4_DISABLE_WATCHDOG_TIMER_ARM",
+      "caught": true,
+      "exitStatus": 1,
+      "timedOut": false,
+      "fail": 5,
+      "hasAssertionError": true
+    },
+    {
+      "id": "R2M5_DISABLE_WATCHDOG_POST_RECEIPT_CHECK",
+      "caught": true,
+      "exitStatus": 1,
+      "timedOut": false,
+      "fail": 1,
+      "hasAssertionError": true
+    },
+    {
+      "id": "R2M6_DISABLE_POST_FINAL_PHASE_TOTAL_CHECK",
+      "caught": true,
+      "exitStatus": 1,
+      "timedOut": false,
+      "fail": 1,
+      "hasAssertionError": true
+    },
+    {
+      "id": "R2M7_DISABLE_BOUNDED_CLEANUP_WATCHDOG",
+      "caught": true,
+      "exitStatus": 1,
+      "timedOut": false,
+      "fail": 1,
+      "hasAssertionError": true
+    },
+    {
+      "id": "R2AM8_PREMATURE_FINALIZATION_WITHOUT_CLEANUP_JOIN",
+      "caught": true,
+      "exitStatus": 1,
+      "timedOut": false,
+      "fail": 3,
+      "hasAssertionError": true
+    },
+    {
+      "id": "R2BM9_DISCARD_NEGATIVE_CLEANUP_HOOK_OUTCOME",
+      "caught": true,
+      "exitStatus": 1,
+      "timedOut": false,
+      "fail": 1,
+      "hasAssertionError": true
+    }
+  ],
+  "preservedMatched": "23/23",
+  "frozenV4Pins": "44/44 (true)",
+  "screen1Files": "13 (verified=true)",
+  "allForbiddenAbsent": true,
+  "syntaxFileHashes": {
+    "calibration/region-lab/lib/timing-r2-stage-b-runner.mjs": "2c5f4adfa5bb9b29a72738300509276e5a957839b0cffb096159a0d94faf4929",
+    "calibration/region-lab/test/timing-r2-stage-b-runner.test.mjs": "da0d7d1ecf21fdec0e3126689bdba08fadf5975241631985a3fc140af6f5e713",
+    "calibration/region-lab/test/timing-r2-stage-b-scheduling-watchdogs.test.mjs": "cf4ea61d97d6092bef5ca9e6e2d0187e283f2c37df303175a0ac75a421b6681e"
+  },
+  "reportPath": "../../../Users/mubas/.codex/visualizations/2026/10/22/01a16359-aa40-7850-81b4-7b0b3f49cda9/codex-r2b-cleanup-replay.json",
+  "reportSha256": "77e899869b5e3a522274cce932195080e2a6db67db8e5129843ccc0481940901"
+}

@@ -1,0 +1,117 @@
+{
+  "kind": "physical-timing-feasibility-report-v3",
+  "proposalSha256": "d8f0cd263d6790a2b78642bd617dabaa3f752fefb2510a8427cf175a40088d0a",
+  "registrationSha256": "0e6a129a3e878f17fb3940e1edcf691653e76c8c26e8273db088b7878fc968cb",
+  "runId": "timing-r1-20261201-screen1",
+  "classification": "inconclusive",
+  "reasons": [
+    "invalid/missing cell",
+    "INVALID_CELL"
+  ],
+  "sourceStable": true,
+  "abortReason": "INVALID_CELL",
+  "started": true,
+  "attemptConsumed": true,
+  "powerUnverified": false,
+  "artifacts": [
+    {
+      "cellId": "timer-r1-baseline-40-seed9103",
+      "file": "raw/timer-r1-baseline-40-seed9103.json",
+      "sha256": "85787d9e557f409c95a3ccdd282e449ff0b4e33a1b07cbe69aaf69d284294147",
+      "operationalValid": false,
+      "timingPass": false,
+      "reasons": [
+        "send chronology",
+        "missing sends",
+        "insufficient observation roots",
+        "collector failure: COMMON_MONITOR_OVERLAP",
+        "end deadline",
+        "cell-end trace: missing due callback",
+        "cell-end trace: unexpected cancel on due timer",
+        "skipped monitoring tick",
+        "common: missing planned tick",
+        "common: final capture freshness gap"
+      ]
+    },
+    {
+      "cellId": "timer-r1-monitoring-80-seed9103",
+      "notExecuted": true,
+      "operationalValid": false,
+      "timingPass": false,
+      "reasons": [
+        "INVALID_CELL"
+      ]
+    },
+    {
+      "cellId": "timer-r1-messaging-220-seed9103",
+      "notExecuted": true,
+      "operationalValid": false,
+      "timingPass": false,
+      "reasons": [
+        "INVALID_CELL"
+      ]
+    },
+    {
+      "cellId": "timer-r1-baseline-80-seed9103",
+      "notExecuted": true,
+      "operationalValid": false,
+      "timingPass": false,
+      "reasons": [
+        "INVALID_CELL"
+      ]
+    },
+    {
+      "cellId": "timer-r1-monitoring-220-seed9103",
+      "notExecuted": true,
+      "operationalValid": false,
+      "timingPass": false,
+      "reasons": [
+        "INVALID_CELL"
+      ]
+    },
+    {
+      "cellId": "timer-r1-messaging-40-seed9103",
+      "notExecuted": true,
+      "operationalValid": false,
+      "timingPass": false,
+      "reasons": [
+        "INVALID_CELL"
+      ]
+    },
+    {
+      "cellId": "timer-r1-baseline-220-seed9103",
+      "notExecuted": true,
+      "operationalValid": false,
+      "timingPass": false,
+      "reasons": [
+        "INVALID_CELL"
+      ]
+    },
+    {
+      "cellId": "timer-r1-monitoring-40-seed9103",
+      "notExecuted": true,
+      "operationalValid": false,
+      "timingPass": false,
+      "reasons": [
+        "INVALID_CELL"
+      ]
+    },
+    {
+      "cellId": "timer-r1-messaging-80-seed9103",
+      "notExecuted": true,
+      "operationalValid": false,
+      "timingPass": false,
+      "reasons": [
+        "INVALID_CELL"
+      ]
+    }
+  ],
+  "acceptance": false,
+  "productionCalibrated": false,
+  "stage8Complete": false,
+  "integrationVersion": 4,
+  "containmentProposalSha256": "4f616fd84766adb18c6b7aae824532f2430fe5c84d1249e279b082641a011bf3",
+  "approvedPackageSha256": "d2593b14c725e3d8fc1cd803bcc056d27504728bfb72bb382a3d12024b388d29",
+  "approvedSourceInventorySha256": "c857ca480852f9d2852d57e82792db9c163f9f17e6fcd707921dfd4743182c75",
+  "approvedRunId": "timing-r1-20261201-screen1"
+}

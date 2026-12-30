@@ -1,0 +1,18 @@
+{
+  "status": "test-fixture-timeout",
+  "nativeExecuted": false,
+  "originalUnboundedRunnerStopped": {
+    "parentPid": 3136,
+    "childPid": 16760,
+    "identityVerified": true
+  },
+  "boundedReproduction": {
+    "pattern": "two-phase",
+    "timeoutMs": 3000,
+    "exitCode": 1,
+    "error": "test timed out after 3000ms",
+    "code": "ERR_TEST_FAILURE"
+  },
+  "cause": "Offline fixture compared absent drop option with bootstrap absent op and dropped bootstrap by default",
+  "correction": "Only apply the drop option when it is explicitly set"
+}

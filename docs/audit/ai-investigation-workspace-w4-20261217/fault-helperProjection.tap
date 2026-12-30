@@ -1,0 +1,82 @@
+FAULT_APPLIED:helperProjection
+✔ streamed inventory checks all targets with no more than eight active hashes (19.0203ms)
+✔ wrong inventory digest rejects before reading target files (4.495ms)
+✔ changed pinned target is rejected (7.7592ms)
+✔ count mismatches and truncated final records reject (18.0087ms)
+✔ duplicate and unsorted inventory records reject (9.2218ms)
+✔ malformed records, secret paths, long lines and oversized counts reject (144.6536ms)
+✔ mid-verification observer failure aborts remaining work (5.6118ms)
+✖ actual helper projects only snapshot inputs after full verification (4.4605ms)
+✔ saved acceptance requires actual helper/start/parent PID linkage and complete parse stages (4.0971ms)
+✔ helper command deadline is passed prospectively without extending compiler or phase limits (1.3775ms)
+✔ snapshot allowlist excludes secrets, owner caches, traversal and arbitrary files (3.0742ms)
+✔ sanitized environment has no credential or inherited Node preload passthrough (0.4258ms)
+✔ real backend uses only isolated database/cache and disables all model-facing features (0.4522ms)
+✔ receipt must authorize exact packet, run, one attempt and no live calls (2.8828ms)
+✔ Redis removal identity rejects wrong owner, image, name and malformed IDs (1.6089ms)
+✔ Redis plan is bounded, digest pinned, loopback-only and never pulls (0.4407ms)
+✔ snapshot config preserves original settings and adds only explicit bundler root (276.68ms)
+✔ streaming hash detects changed files and walk rejects undeclared links (27.0928ms)
+✔ command success waits for actual exit with direct file handles and closes evidence (7.9582ms)
+✔ command deadline fails even when kill races a zero exit (106.1039ms)
+✔ nonzero and failed spawn cannot become command success (8.8901ms)
+✔ resource observer preserves 2048MiB boundary and reports a low sample (6.2052ms)
+✔ browser rehearsal uses actual routes/auth and forbids inference rather than fake replies (1.2644ms)
+✔ PowerShell review mode returns before native, Docker, preflight or consumption (0.5127ms)
+✔ browser policy permits reads/manual review but refuses model dispatch and external services (0.445ms)
+FAULT_APPLIED:helperProjection
+✔ integrity verification checks every file with at most eight in-flight hashes (30.1758ms)
+✔ build preflight never invokes Docker even when Docker is unavailable (0.3526ms)
+✔ rehearsal alone checks the exact Redis image and absence (0.2573ms)
+✔ low memory and CPU errors report the actual observation before any Docker query (0.2286ms)
+✔ Docker and image failures are explicit and never trigger a pull (0.1302ms)
+✔ phase receipts cannot cross-authorize and rehearsal requires the exact sealed build (0.668ms)
+✔ cleanup authority retains receipt/consumed-ledger checks without depending on intact build output (0.4446ms)
+✔ phase memory validation rejects low/mislabelled or discontinuous observations (0.397ms)
+✔ one-attempt ledger writes never overwrite prior evidence (2.778ms)
+✔ each phase verifies its own native process proof and failed builds cannot qualify (4.4671ms)
+✔ failed, resource-invalid or incomplete build results cannot qualify the rehearsal (0.5104ms)
+✔ PowerShell uses only the verified lean control file, never ConvertFrom-Json on the pin manifest (1.2514ms)
+✔ lean control projection contains no pin or source arrays and stays small (0.7319ms)
+✔ short-lived preparation ends before compilation and final verification follows compiler exit (1.3809ms)
+✔ preserved W2 implementation reproduces large manifest retention under the same guard (1.4518ms)
+✔ compiler sampler writes bounded process memory and closes on normal exit without a service (0.984ms)
+✔ compiler sampler preserves the exact memory floor and reports low memory (0.567ms)
+✔ compiler rows reject wrong PID, broken sequence and invalid allocation evidence (1.0289ms)
+✔ long-lived build controller has no pin-array parsing and retains original compiler/typecheck flags (1.5271ms)
+✔ installed Node accepts reviewed preload paths containing Windows spaces (99.249ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 44
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 731.5135
+
+✖ failing tests:
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-workspace-w4\inventory.test.cjs:14:1
+✖ actual helper projects only snapshot inputs after full verification (4.4605ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'pins',
+      'webSources'
+    ]
+  
+      at verifyPacket (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w4\inventory.test.cjs:14:1038)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Object.prepareWithAttribution (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-preparation-memory-w4\prepare.cjs:7:142)
+      at async prepare (eval at <anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w4\inventory.test.cjs:14:567), <anonymous>:3:230)
+      at async TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w4\inventory.test.cjs:14:1161)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'pins', 'webSources' ],
+    expected: [ 'webSources' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

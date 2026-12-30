@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { SocialButtons } from "@/components/auth/social-buttons";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, useState } from "react";
-import { AuthSide } from "@/components/auth/auth-side";
+import { LoginArt } from "@/components/auth/login-art";
 import { useAuth } from "@/components/auth/auth-provider";
 import { Icon, cx } from "@/components/ui/icon";
 import { login } from "@/lib/api/auth";
@@ -78,6 +79,7 @@ export function LoginForm() {
               <div>{formError}</div>
             </div>
           )}
+          <SocialButtons />
           <form className="stack" onSubmit={submit} noValidate>
             <div className="field">
               <label className="label" htmlFor="login-email">
@@ -149,7 +151,7 @@ export function LoginForm() {
           </div>
         </div>
       </div>
-      <AuthSide />
+      <LoginArt />
     </div>
   );
 }

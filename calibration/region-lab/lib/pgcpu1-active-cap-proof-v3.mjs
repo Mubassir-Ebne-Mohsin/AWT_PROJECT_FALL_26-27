@@ -1,0 +1,26 @@
+import {verifyBootstrapAdmissionV3} from './pgcpu1-bootstrap-admission-v3.mjs';
+/** Metadata proof only; final lifetime births bound active occupancy. Notification silence is never a proof. */
+import {decodeAcquisitionDto as dec,acquisitionHash as sha,fields,demand,isHash,qpc,validateIdentity,encodeAcquisitionDto as enc} from './pgcpu1-acquisition-plan-v1.mjs';
+import {inspectCoveragePolicyV2} from './pgcpu1-coverage-policy-v2.mjs';
+import {inspectCoverageGraphV2} from './pgcpu1-descendants-v2.mjs';
+const proofs=new WeakMap();
+export const activeCapStrictlyUnreachedV3=(total,cap)=>Number.isSafeInteger(total)&&total>=0&&Number.isSafeInteger(cap)&&cap>0&&cap<=1025&&total<cap;
+export function validateActiveCapProofV3({policy,graph,evidenceBytes,evidenceSha256,chronologyBytes,admissionBytes,admissionTraceBytes}){
+ const p=inspectCoveragePolicyV2(policy),g=inspectCoverageGraphV2(graph,policy);demand(isHash(evidenceSha256)&&sha(evidenceBytes)===evidenceSha256,'V3_LIMIT_BYTES');const e=dec(evidenceBytes,262144);
+ fields(e,['format','policySha256','traceSha256','outerInspectionComplete','unknownOuterJobs','source','bootstrap','jobs','chronologySha256','admissionSha256','admissionTraceSha256']);
+ demand(e.format==='pgcpu1-active-cap-evidence-v3'&&e.policySha256===p.policySha256&&e.traceSha256===g.traceSha256&&e.outerInspectionComplete===true&&e.unknownOuterJobs===0,'V3_LIMIT_SCOPE');
+ fields(e.source,['allLifetimesJoined','eventsLost','unknownEvents','limitAuditComplete','limitsChanged']);demand(e.source.allLifetimesJoined===true&&e.source.limitAuditComplete===true&&e.source.eventsLost===0&&e.source.unknownEvents===0&&e.source.limitsChanged===0,'V3_LIMIT_SOURCE');
+ fields(e.bootstrap,['identity','birthQpc','exitQpc','exitUncertaintyQpc','commandsFencedQpc','exitCode','heldHandleSignaled','streamsClosed']);validateIdentity(e.bootstrap.identity);demand(enc(e.bootstrap.identity).equals(enc(p.base.broker))&&e.bootstrap.exitCode===0&&e.bootstrap.heldHandleSignaled===true&&e.bootstrap.streamsClosed===true&&qpc(e.bootstrap.birthQpc)<=qpc(e.bootstrap.commandsFencedQpc)&&qpc(e.bootstrap.commandsFencedQpc)<qpc(e.bootstrap.exitQpc)-qpc(e.bootstrap.exitUncertaintyQpc)&&qpc(e.bootstrap.exitQpc)+qpc(e.bootstrap.exitUncertaintyQpc)<=qpc(g.sealQpc),'V3_LIMIT_HOST_EXIT');
+ const admission=verifyBootstrapAdmissionV3({policy,graph,limits:e,chronologyBytes,admissionBytes,admissionTraceBytes});
+ const counts=new Map();for(const n of g.lifetimes)counts.set(n.identity.containerId,(counts.get(n.identity.containerId)??0)+1);
+ demand(Array.isArray(e.jobs)&&e.jobs.length===counts.size+1,'V3_LIMIT_JOBS');const seen=new Set();let bootstrapSeen=false;
+ for(const j of e.jobs){fields(j,['containerId','kind','activeProcessLimit','flagsBefore','flagsAfter','limitSetCount','observedViolations','totalProcesses','activeProcesses','totalTerminatedProcesses','beforeCreationQpc','accountingQpc','limitHistorySha256','soleHandleOwnerVerified']);demand(typeof j.containerId==='string'&&!seen.has(j.containerId)&&isHash(j.limitHistorySha256)&&j.soleHandleOwnerVerified===true&&j.flagsBefore===8200&&j.flagsAfter===8200&&j.limitSetCount===1&&j.observedViolations===0,'V3_LIMIT_IMMUTABLE');seen.add(j.containerId);
+  const bootstrap=j.kind==='bootstrap';demand(bootstrap||j.kind==='child','V3_LIMIT_KIND');const cap=bootstrap?1025:1024,expected=bootstrap?g.lifetimes.length+1:counts.get(j.containerId);demand(j.activeProcessLimit===cap&&Number.isSafeInteger(j.totalProcesses)&&j.totalProcesses===expected&&activeCapStrictlyUnreachedV3(j.totalProcesses,cap),'V3_LIMIT_UNREACHED');
+  demand(Number.isSafeInteger(j.totalTerminatedProcesses)&&j.totalTerminatedProcesses>=0&&j.totalTerminatedProcesses<=j.totalProcesses&&j.activeProcesses===(bootstrap?1:0),'V3_LIMIT_ACCOUNTING');
+  if(bootstrap){demand(qpc(j.beforeCreationQpc)<=qpc(admission.assignmentStartQpc)&&qpc(j.accountingQpc)>=qpc(e.bootstrap.commandsFencedQpc)&&qpc(j.accountingQpc)<qpc(e.bootstrap.exitQpc)-qpc(e.bootstrap.exitUncertaintyQpc),'V3_LIMIT_HOST_WINDOW');demand(!bootstrapSeen&&j.containerId===p.base.broker.containerId,'V3_LIMIT_BOOTSTRAP');bootstrapSeen=true;}else{demand(counts.has(j.containerId),'V3_LIMIT_FOREIGN');const raw=g.accounting.find(x=>x.containerId===j.containerId);demand(raw&&raw.totalTerminatedProcesses===j.totalTerminatedProcesses,'V3_LIMIT_RAW_ACCOUNTING');}
+  const births=g.lifetimes.filter(n=>bootstrap||n.identity.containerId===j.containerId).map(n=>qpc(n.birthQpc)-qpc(n.birthUncertaintyQpc??'0')),deaths=g.lifetimes.filter(n=>bootstrap||n.identity.containerId===j.containerId).map(n=>qpc(n.exitQpc)+qpc(n.exitUncertaintyQpc??'0'));
+  demand(births.every(t=>qpc(j.beforeCreationQpc)<=t)&&deaths.every(t=>qpc(j.accountingQpc)>=t)&&qpc(j.accountingQpc)<=qpc(g.sealQpc),'V3_LIMIT_WINDOW');
+ }
+ demand(bootstrapSeen,'V3_LIMIT_BOOTSTRAP');const token=Object.freeze({format:'pgcpu1-private-active-cap-proof-v3',metadataConsistent:true,complete:false,nativePending:true,physicalQualified:false});proofs.set(token,{policy,graph,evidenceSha256});return token;
+}
+export function assertActiveCapProofV3(token,policy,graph){const s=proofs.get(token);demand(s&&s.policy===policy&&s.graph===graph,'PRIVATE_ACTIVE_CAP_V3');return s.evidenceSha256;}

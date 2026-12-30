@@ -1,0 +1,51 @@
+{
+  "defaultCase": {
+    "widen": false,
+    "lockedDeadlineAt": 6000,
+    "proofReceivedAt": 7000,
+    "verificationAt": 7000,
+    "result": {
+      "ok": false,
+      "exited": false,
+      "verified": false,
+      "rootExited": false,
+      "descendantsChecked": false,
+      "assignedCount": null,
+      "inBudget": false,
+      "remainingPids": null,
+      "containerId": "job-1",
+      "pid": 123,
+      "identityToken": "s:job-1:123",
+      "verifiedAt": 7000,
+      "trigger": "STDIN_EOF",
+      "reason": "STALE_EMERGENCY_EXIT_PROOF"
+    },
+    "ownershipRetained": true
+  },
+  "widened": {
+    "widen": true,
+    "lockedDeadlineAt": 6000,
+    "proofReceivedAt": 7000,
+    "verificationAt": 7000,
+    "result": {
+      "ok": true,
+      "exited": true,
+      "verified": true,
+      "rootExited": true,
+      "descendantsChecked": true,
+      "assignedCount": 0,
+      "inBudget": true,
+      "remainingPids": [],
+      "containerId": "job-1",
+      "pid": 123,
+      "identityToken": "s:job-1:123",
+      "verifiedAt": 7000,
+      "trigger": "STDIN_EOF",
+      "cutoffBoundByParent": true,
+      "brokerCutoffTicks": 50000000,
+      "reason": null
+    },
+    "ownershipRetained": false
+  },
+  "nativeExecutions": 0
+}

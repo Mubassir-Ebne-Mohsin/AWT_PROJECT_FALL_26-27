@@ -1,0 +1,45 @@
+{
+  "checkpoint": "v2 integration verified; measured acceptance pending",
+  "approvedProtocolSha256": "9167c08da87b48d4d87a223476c579de7ddafaaafa233fe632ca6117124db221",
+  "originalProtocolSha256": "26cd4e9bc306e2450415ff4c83670c7c040a9219f55d2d806795946c3e96dbb2",
+  "methodApproved": true,
+  "freshCampaignAuthorized": false,
+  "campaignRetried": false,
+  "oldRawArtifactHashesVerified": 8,
+  "verification": {
+    "harnessPassed": 119,
+    "numericalRegressionPassed": 135,
+    "total": 254,
+    "targetedTypes": "480 files;0 errors",
+    "backendBuild": "normal Nest production build passed with1024MiB heap;512MiB cap failed",
+    "scopedTypedLint": "passed with zero warnings using1024MiB heap;320MiB cap failed",
+    "deliberateEngineFloorFaultExit": 1,
+    "restoredHarnessExit": 0
+  },
+  "boundaries": {
+    "publicFoundationAndRegionalSchemas": "unchanged; reject empirical",
+    "hostedWorkerAndAccountAndExports": "unchanged v1-only; no empirical persistence or DTO expansion",
+    "privateEngineVersion": "region-lab-calibration-empirical-v2",
+    "expandedInputSamples": 250000,
+    "privateInputBytes": 6291456,
+    "resultByteLimit": "existing2MiB guard retained",
+    "perProfileSamples": 50000,
+    "stagesPerProfile": 32
+  },
+  "limitations": [
+    "empirical resampling preserves marginals, not temporal/cross-stage correlations",
+    "timer/scheduler/JIT/GC contributions remain unresolved",
+    "no heldout accuracy established; no production profile promotion",
+    "memory preconditions remain2048MiB before each cell and1536MiB during"
+  ],
+  "localUncommitted": true,
+  "freshCampaignScope": "one authorized attempt consumed by stage8-v2-20261129-001847; new attempt needs explicit authorization",
+  "latestPreflight": "v2-authorized-preflight.json",
+  "latestToolingTests": "v2-authorized-harness.log:119 pass",
+  "latestMeasuredCampaign": {
+    "runId": "stage8-v2-20261129-001847",
+    "status": "fail",
+    "acceptance": false,
+    "review": "stage8-v2-20261129-001847-review.json"
+  }
+}

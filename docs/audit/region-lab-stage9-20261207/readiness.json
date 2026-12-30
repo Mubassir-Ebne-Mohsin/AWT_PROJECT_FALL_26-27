@@ -1,0 +1,169 @@
+{
+  "format": "stressforge-stage9-readiness-source-audit-v1",
+  "date": "2026-12-07",
+  "timezone": "Asia/Dhaka",
+  "head": "c82ce35fef6153cf2d3cdaf29ca5652362541718",
+  "branch": "codex/phase2-contracts",
+  "method": "Source inspection and read-only structural checks; no runtime/browser/build/test/campaign execution in this audit.",
+  "signals": {
+    "static_region_diagram": {
+      "path": "web/src/components/region-lab/region-lab.tsx",
+      "line": 27,
+      "text": "function Diagram({ scenario }: { scenario: any }) {"
+    },
+    "diagram_maps_nodes_without_coordinates": {
+      "path": "web/src/components/region-lab/region-lab.tsx",
+      "line": 37,
+      "text": ".filter((n: any) => n.region === region)"
+    },
+    "structured_workload_controls": {
+      "path": "web/src/components/region-lab/region-lab.tsx",
+      "line": 649,
+      "text": "<h2>Workload & targets</h2>"
+    },
+    "properties_json_blur": {
+      "path": "web/src/components/region-lab/region-lab.tsx",
+      "line": 797,
+      "text": "onBlur={(e) => {"
+    },
+    "raw_draft_separate_state": {
+      "path": "web/src/components/region-lab/region-lab.tsx",
+      "line": 298,
+      "text": "const current = () => (json ? JSON.parse(json) : draft);"
+    },
+    "raw_import_allowance": {
+      "path": "web/src/components/region-lab/region-lab.tsx",
+      "line": 1022,
+      "text": "if (file.size > 4 * 1024 * 1024)"
+    },
+    "warmup_ui_control": {
+      "path": "web/src/components/region-lab/region-lab.tsx",
+      "line": 678,
+      "text": "\"Warmup seconds\","
+    },
+    "scenario_warmup_contract": {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/regional-scenario.ts",
+      "line": 111,
+      "text": "warmupSeconds: int(0, 120),"
+    },
+    "server_input_allowance": {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/region-policy.ts",
+      "line": 17,
+      "text": "maxInputBytes: 90 * 1024,"
+    },
+    "profile_trust_check": {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/region-policy.ts",
+      "line": 141,
+      "text": "if (p.origin !== \"custom\") {"
+    },
+    "legacy_canvas_catalog": {
+      "path": "web/src/components/canvas/canvas-editor.tsx",
+      "line": 46,
+      "text": "queryFn: () => api<Catalog>(\"/simulation/catalog\"),"
+    },
+    "legacy_canvas_node_limit": {
+      "path": "web/src/lib/canvas/model.ts",
+      "line": 15,
+      "text": "if (graph.nodes.length >= 50)"
+    },
+    "regional_node_limit": {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/engine/regional-scenario.ts",
+      "line": 90,
+      "text": "nodes: z.array(graphNode).min(2).max(36),"
+    },
+    "api_global_auth": {
+      "path": "nest-boilerplate/nest-boilerplate/src/app.module.ts",
+      "line": 93,
+      "text": "{ provide: APP_GUARD, useClass: AuthGuard },"
+    },
+    "owner_sql": {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/region-store.service.ts",
+      "line": 91,
+      "text": "\"SELECT * FROM region_lab_experiments WHERE id=$1 AND owner_id=$2\","
+    },
+    "durable_slot": {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/region-store.service.ts",
+      "line": 537,
+      "text": "\"SELECT *,lease_expires_at>clock_timestamp() AS live FROM region_lab_execution_slot WHERE id=1 FOR UPDATE\","
+    },
+    "polling_dispatch": {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/region-jobs.service.ts",
+      "line": 33,
+      "text": "this.timer = setInterval(() => {"
+    },
+    "rss_cooperative_guard": {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-compute.worker.ts",
+      "line": 46,
+      "text": "if (memory.rss > REGION_POLICY.rssBytes)"
+    },
+    "parent_watchdog": {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-executor.ts",
+      "line": 95,
+      "text": "const timer = setTimeout("
+    },
+    "api_container_limit": {
+      "path": "deploy/compose.yml",
+      "line": 56,
+      "text": "mem_limit: 768m"
+    },
+    "operational_health_dependencies": {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/health/health.controller.ts",
+      "line": 53,
+      "text": "probe(() => this.db.query(\"SELECT 1\")),"
+    },
+    "browser_controlled_session": {
+      "path": "web/tests/browser/region-lab.spec.ts",
+      "line": 19,
+      "text": "if(url.pathname===\"/v1/auth/refresh\"||url.pathname===\"/v1/auth/me\"){const response=await request.get(\"http://127.0.0.1:5057/__stage7/session\");const session=await response.json();await route.fulfill({json:url.pathname.endsWith(\"/me\")?{data:"
+    },
+    "hosting_rehearsal_ram_block": {
+      "path": "docs/audit/h2-2026-11-27/integration.json",
+      "line": 4,
+      "text": "\"status\": \"failed\","
+    },
+    "production_scenario_entry": {
+      "path": "nest-boilerplate/nest-boilerplate/src/modules/region-lab/worker/region-compute.worker.ts",
+      "line": 63,
+      "text": "const native = simulateRegionLabScenario(snapshot.scenario, {"
+    },
+    "calibration_separate_entry": {
+      "path": "calibration/region-lab/lib/model-adapter-v5.mjs",
+      "line": 215,
+      "text": "const { simulateRegionalMeasured } = require(path.join(backend, \"dist/modules/region-lab/engine/regional-engine.js\"));"
+    }
+  },
+  "structuralChecks": {
+    "region_route_does_not_import_legacy_canvas": true,
+    "region_route_has_no_drag_or_pointer_handler": true,
+    "region_route_has_no_undo_or_redo_handler": true,
+    "region_route_has_no_navigation_loss_guard": true,
+    "regions_fixed_to_three_ids": true,
+    "api_operations_declared": true,
+    "root_ci_workflows_absent": true,
+    "reference_profiles_stay_uncalibrated": true,
+    "hosting_rehearsal_stopped_before_resources": true
+  },
+  "structuralCheckCount": 9,
+  "sourceInventoryFile": "source-inventory.json",
+  "sourceInventoryCount": 59,
+  "sourceInventoryCanonicalSha256": "bcc6444ab422083d088b6fbca1691f8e95653edb3c2c954786b4abd1e2909a22",
+  "readiness": "BLOCKED_FOR_STAGE9_RELEASE",
+  "stage9M1": "COMPLETE_SOURCE_AUDIT_ONLY",
+  "stage8": "COMPLETE_CONTROLLED_FIXTURES_ONLY",
+  "productionCalibrated": false,
+  "runtimeTestsRun": 0,
+  "browsersLaunched": 0,
+  "measurementsRun": 0,
+  "servicesStarted": 0,
+  "findings": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "A09"
+  ]
+}

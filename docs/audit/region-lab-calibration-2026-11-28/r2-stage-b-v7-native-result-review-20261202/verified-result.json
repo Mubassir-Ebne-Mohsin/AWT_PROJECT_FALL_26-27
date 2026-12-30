@@ -1,0 +1,105 @@
+{
+  "builds": [
+    {
+      "file": "calibration/region-lab/native/timing-r2-win32-power-status.exe",
+      "sha256": "f515a59e89febb1f1b77d66579a52bd26ce1be597cbee2331bed9d59606deb94",
+      "buildPassed": true,
+      "exitCode": 0,
+      "stdoutEmpty": true,
+      "stderrEmpty": true
+    },
+    {
+      "file": "calibration/region-lab/native/timing-r2-win32-job-broker-v4.exe",
+      "sha256": "2ccd7299a94bcba022c9eecbaeddb7ee2c22311cdaa8416195fea6e0339f0207",
+      "buildPassed": true,
+      "exitCode": 0,
+      "stdoutEmpty": true,
+      "stderrEmpty": true
+    }
+  ],
+  "sourcePinsMatch": 33,
+  "files": [
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-run-20261202/broker-v4-build-provenance.json",
+      "sha256": "aaf062b1f30b61efeb5c3d0f4ba6d1157bee09100da9c40cf40e185a43a2d461"
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-run-20261202/helper-build-provenance.json",
+      "sha256": "62df029e1bf4155fb82ae45475292bdbe82a1c3bbb8bc2b69252ce5202f2ebfa"
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-run-20261202/phase1-sequential-real-helper.json",
+      "sha256": "a4aac1787dc6f6a262ed96f8ba5e61933814719ddf27a7e018dd693bef46a517"
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-run-20261202/stage-b-validation-summary.json",
+      "sha256": "1a91b623e1e6832b634e15cedeb7cfd2379de37ecf8afc3623478a1217a96f29"
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/codex-stage-b-v7-standalone-20261202/activated-receipt-copy.json",
+      "sha256": "eecf342e3ed029306394613aba7c38395dc0752ec3a94410931e4de9f3821b15"
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/codex-stage-b-v7-standalone-20261202/archived-deferred-receipt.json",
+      "sha256": "9debada6a56be5e2da523d8c4c5785a6efb5a0440426358344513d49c9a24a37"
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/codex-stage-b-v7-standalone-20261202/authorized-execution-started.json",
+      "sha256": "2b17ff8a48646cab6c0c25a007b243c173db23e0ff89e7aef6ef66723c71b607"
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/codex-stage-b-v7-standalone-20261202/cli-stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/codex-stage-b-v7-standalone-20261202/cli-stdout.txt",
+      "sha256": "4711df30ccc08eafbde44b278455123003ddeba7299e4827d8aa559bdaf630f0"
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/codex-stage-b-v7-standalone-20261202/execution-result.json",
+      "sha256": "c4d6a4a7e897c265eb087ac624d9da1d1b06d73d766a7741df72ef8ec9507b8c"
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/codex-stage-b-v7-standalone-20261202/launcher-preparation-verification.json",
+      "sha256": "40ad7d76f20610b922d2e601473ba5237e31286b4011e1d63bdfbd82b2391592"
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/codex-stage-b-v7-standalone-20261202/preparation-host-observation.json",
+      "sha256": "d8a22c3a4c8d2e74b52e350847ed5b0ef5998d56875468d8f901b2a034bb8b4d"
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/codex-stage-b-v7-standalone-20261202/prerequisite-1796224292312.json",
+      "sha256": "6a8a98b414cd9ec39a629d8284e61c29f44f202f61d2699dd0a966657189b39a"
+    }
+  ],
+  "decision": {
+    "classification": "FAILED_NO_GO",
+    "passed": false,
+    "reasons": [
+      "operationalFailures=1",
+      "phase3=0/0",
+      "phase1Completed=5/30",
+      "phase2Completed=0/30"
+    ],
+    "checks": {}
+  },
+  "phase1": {
+    "completed": 5,
+    "validSamples": 4,
+    "abortedReason": "SAMPLE_INVALID:OWNED_QUERY_TERMINATED",
+    "overlaps": 0,
+    "cleanupProof": {
+      "cleanupComplete": true,
+      "timedOut": false,
+      "cleanupDeadlineAt": 9734.5604,
+      "cleanupCompletedAt": 4746.3589,
+      "unresolvedContainers": 0,
+      "reason": null
+    }
+  },
+  "phase2Executed": false,
+  "phase3Executed": false,
+  "r2LedgerAbsent": true,
+  "nativeAttemptAlreadyExecuted": true,
+  "rerunsByReviewer": 0
+}

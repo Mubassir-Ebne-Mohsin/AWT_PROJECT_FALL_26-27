@@ -1,0 +1,264 @@
+{
+  "format": "stressforge-m4-postgres-method-proposal-v1",
+  "id": "pgcpu1-two-client-controlled-sql",
+  "date": "2026-12-04",
+  "status": "PROPOSED_NOT_APPROVED_NOT_EXECUTABLE",
+  "executable": false,
+  "implementationAuthorized": false,
+  "nativeExecutionAuthorized": false,
+  "fittingAuthorized": false,
+  "attemptsAuthorized": 0,
+  "automaticRetry": false,
+  "decision": "Recommend changed controlled SQL fixture as a candidate; do not activate or claim it is supported without owner approval, qualification and fresh accuracy acceptance",
+  "historicalDecision": {
+    "path": "docs/audit/region-lab-calibration-2026-11-28/m3-evidence-review-20261204/representation-decision.json",
+    "sha256": "b5f9576cfdfc269ddfbf856084147f303179a2f790b6b238539ff9954f6d1eb4",
+    "status": "UNSUPPORTED_STATIONARY_MAPPING_REFUSE_FITTING"
+  },
+  "unchangedAcceptance": {
+    "path": "calibration/region-lab/protocol.v4.proposed.json",
+    "sha256": "7b2a97f7cac4e3ec62cd6eb24cee2a4037825e99d0b4218c7235d333659f3694",
+    "rules": {
+      "throughputRelative": 0.1,
+      "p50Relative": 0.15,
+      "p50AbsoluteMs": 1,
+      "p95Relative": 0.2,
+      "p95AbsoluteMs": 2,
+      "errorAbsoluteRatio": 0.01,
+      "errorRelative": 0.2,
+      "saturationRelative": 0.15,
+      "phaseAbsoluteMs": 50,
+      "phaseRelative": 0.05,
+      "p50Samples": 1,
+      "p95Samples": 1000,
+      "p99Samples": 10000
+    },
+    "validity": {
+      "minFreeMemoryMiB": 2048,
+      "minAvailableDuringRunMiB": 1536,
+      "minLogicalCpus": 4,
+      "maxSendLatenessP99Ms": 5,
+      "maxSendLatenessMs": 50,
+      "maxFixtureBeginRoundTripMs": 10,
+      "maxOutstandingRequests": 1000,
+      "intervalMemorySampleMs": 1000,
+      "unresolvedAllowed": 0,
+      "requireACPowerIfReadable": true,
+      "paging": "record as diagnostic, never exclude by page counter alone",
+      "retry": "retain every invalid attempt; no best-of retries and no automatic acceptance rerun. Failed start/resource invalidation yields inconclusive, not a model pass.",
+      "monitoring": "Missing/nonfinite memory samples, sample gaps>2000ms, non-AC readable battery, generator outstanding cap or response byte cap exhaustion invalidate the attempt. Retain all scheduled roots and raw errors. Missing disposable PostgreSQL blocks required pool family, never substitutes a sleep."
+    }
+  },
+  "workload": {
+    "sql": "SELECT sum((g * 48271::bigint) % 2147483647::bigint)::text AS checksum FROM pg_catalog.generate_series(1::bigint, $1::bigint) AS series(g)",
+    "parameters": [
+      "200000"
+    ],
+    "expectedRows": 1,
+    "expectedField": "checksum",
+    "expectedChecksum": "202810434377360",
+    "nodePgQueryMode": "unnamed parameterized extended query; no named prepared-statement cache",
+    "scope": "PostgreSQL executor/SQL protocol and controlled reusable-client lease queue; not table I/O, transaction contention, production throughput or pure server CPU",
+    "noQueryTuning": "Fixed cardinality/expression/settings; no selecting N, another query or per-load demands from qualification results",
+    "settings": {
+      "jit": "off",
+      "max_parallel_workers_per_gather": "0",
+      "work_mem": "16MB",
+      "statement_timeout": "2000ms"
+    },
+    "settingsScope": "session-local on exactly two dedicated clients of a disposable cluster; verify SHOW results before collection; never ALTER SYSTEM or modify user services",
+    "checksumOracle": "BigInt direct sum and independent quotient-block closed form agree; live SQL result still unverified"
+  },
+  "allocator": {
+    "clients": 2,
+    "connections": "two persistent genuine PostgreSQL Client connections; application-owned reusable SQL client pool, not node-pg Pool internal acquire/release semantics",
+    "waitingCapacity": 128,
+    "discipline": "FIFO; first assignment client0; round-robin among ready clients, preserve waiting order; ties use allocator event order",
+    "transport": "fixed task-owned loopback only; no user data, tables, arbitrary SQL or network targets",
+    "setup": "new client pair per cell; open/configure both before traffic; run one identical checksum query per client, then fixed warmup; no re-connect/retry on errors",
+    "deadline": "client1000ms terminal is immutable; admitted jobs retain leases and execute to actual SQL completion/error; 2000ms server statement timeout is a separate safety error, not a successful response",
+    "ownership": "reserveBegin/reserveEnd bracket allocator ownership acquisition; releaseBegin/releaseEnd bracket final completion bookkeeping and ready publication in the same monotonic worker clock",
+    "demand": "upper=releaseEnd-reserveBegin is conservative controller lease demand, not exact PostgreSQL CPU/service; lower=max(0,releaseBegin-reserveEnd) is diagnostic; do not add either to query elapsed as extra demand",
+    "bracketGate": "each reservation and release bracket finite/ordered and width<=0.25ms; actual sampler/source must establish these transition boundaries before a physical packet can be reviewed",
+    "subsequentDispatch": "all mandatory completion/control work precedes releaseBegin; releaseEnd precedes the next reservation on that client; no unaccounted occupied work after ready publication",
+    "record": "authoritative offered/client/admission/query/checksum/lease/transition/connection-sequence logs with hashed complete manifests; full admitted work including client timeouts; same-client upper spans cannot overlap",
+    "clock": "local duration arithmetic only until separately reviewed parent/worker monotonic clock mapping has finite uncertainty and containment proofs; a clock label alone is insufficient"
+  },
+  "qualification": {
+    "phase": "new diagnostic only, not fitting or acceptance",
+    "cells": [
+      {
+        "cellId": "pgcpu1-qual-8-seed82009",
+        "seed": 82009,
+        "rps": 8,
+        "repetition": 1
+      },
+      {
+        "cellId": "pgcpu1-qual-64-seed82009",
+        "seed": 82009,
+        "rps": 64,
+        "repetition": 1
+      },
+      {
+        "cellId": "pgcpu1-qual-256-seed82009",
+        "seed": 82009,
+        "rps": 256,
+        "repetition": 1
+      },
+      {
+        "cellId": "pgcpu1-qual-256-seed82037",
+        "seed": 82037,
+        "rps": 256,
+        "repetition": 2
+      },
+      {
+        "cellId": "pgcpu1-qual-8-seed82037",
+        "seed": 82037,
+        "rps": 8,
+        "repetition": 2
+      },
+      {
+        "cellId": "pgcpu1-qual-64-seed82037",
+        "seed": 82037,
+        "rps": 64,
+        "repetition": 2
+      },
+      {
+        "cellId": "pgcpu1-qual-64-seed82073",
+        "seed": 82073,
+        "rps": 64,
+        "repetition": 3
+      },
+      {
+        "cellId": "pgcpu1-qual-256-seed82073",
+        "seed": 82073,
+        "rps": 256,
+        "repetition": 3
+      },
+      {
+        "cellId": "pgcpu1-qual-8-seed82073",
+        "seed": 82073,
+        "rps": 8,
+        "repetition": 3
+      }
+    ],
+    "arrival": "independent seeded Poisson open loop; freeze exact root plans and generator source before execution",
+    "warmupMs": 10000,
+    "durationMs": 60000,
+    "deadlineMs": 1000,
+    "drainMs": 3000,
+    "cooldownMs": 5000,
+    "maximumPlannedRootsPerCell": 50000,
+    "minimumCompleteGlobalSpans": 400,
+    "minimumCompletePerConnectionSpans": 200,
+    "scheduledWorkMs": 702000,
+    "contrasts": "For the one CPU query, each repetition compares64 and256RPS against8RPS, pooled and separately by client, for EACH required metric queryElapsed/leaseLower/leaseUpper mean and nearest-rank p95. No averaging away failures.",
+    "stabilityRules": {
+      "meanRelative": 0.05,
+      "meanAbsoluteFloorMs": 0.5,
+      "p95Relative": 0.1,
+      "p95AbsoluteFloorMs": 1,
+      "arithmetic": "abs(high-low)<=max(absoluteFloor,relative*abs(low)); inclusive boundary. Apply independently to queryElapsed, leaseLower and leaseUpper for the one CPU query, pooled and per-client in every repetition. leaseLower is a mandatory diagnostic stability gate, not fitted service demand.",
+      "nature": "Prospective descriptive screening criteria for the newly proposed single-query fixture, not substituted accuracy targets, statistical confidence bounds or proof of enterprise realism. Numerical thresholds inherited unchanged; metric/fixture scope explicitly versioned."
+    },
+    "dependence": "lag1 Pearson on chronological pooled sequence and each client sequence; plus per-acquisition-index client0/client1 cross-correlations at lags -1,0,+1 with at least200 paired samples each. Zero variance explicitly constant; any missing required sequence inconclusive; abs(r)>0.2 unsupported",
+    "nonacceptance": "Screens are prospective descriptive refusal rules, not confidence intervals or proof of independence. Qualification at8/64/256 does not establish all intermediate loads; fresh held-out accuracy remains mandatory.",
+    "invalid": "missing/invalid/insufficient required evidence, SQL/checksum/connection error, transition bracket failure, incomplete drain, resource/clock/lateness gate or byte/record cap failure => inconclusive; stop remaining cells, retain every failure",
+    "decisionOrder": [
+      "any invalid/missing required evidence -> inconclusive; preserve other numerical/dependence failures",
+      "all cells operationally valid and any failed screen/flag -> candidate_unsupported",
+      "all cells operationally valid and every screen passed -> candidate_for_fresh_fitting_only"
+    ],
+    "stopAfter": "no automatic fitting, refit, source/fixture change, retry or next phase, even when all screens pass",
+    "requiredStabilityMetrics": [
+      "queryElapsed",
+      "leaseLower",
+      "leaseUpper"
+    ]
+  },
+  "candidateFitting": {
+    "requires": "separate exact later packet, qualification candidate status and owner authorization",
+    "runId": "pgcpu1-fit-future-1",
+    "rps": 16,
+    "seed": 83003,
+    "warmupMs": 10000,
+    "durationMs": 60000,
+    "deadlineMs": 1000,
+    "drainMs": 3000,
+    "channel": "per-client chronological complete leaseUpper rows; min200 and max10000 complete samples on EACH client; preserve full order and paired transition/query identities; no average-selected row or residual from qualification",
+    "independentCandidate": "equal-weight empirical draws within each client, independent service streams only after qualification; no pooling away client heterogeneity; no nominal constant, interpolation or extrapolation",
+    "exposure": "all measured-cohort sent roots must have complete uniquely matched successful client/handler/lease evidence for observation channel; any error/omission prevents channel activation, no survivor selection",
+    "residual": "fresh complete nested handler complement only; lease occupies its resource once, observation channel occupies none; no IPC/check-out/query/lease double counting",
+    "representability": "any new fit drift/required support violation refuses fitting. Frozen profiles and mapping must precede validation exposure"
+  },
+  "candidateAcceptance": {
+    "notACampaignPacket": true,
+    "repetitions": [
+      84011,
+      84047,
+      84061
+    ],
+    "timing": {
+      "warmupMs": 10000,
+      "durationMs": 120000,
+      "deadlineMs": 1000,
+      "drainMs": 3000
+    },
+    "loadDomainRps": {
+      "min": 8,
+      "max": 256,
+      "meaning": "prospectively hypothesized domain on this host/query/2client fixture; not established coverage"
+    },
+    "saturation": "retain original all-rung monotonic bracket rules and15% conservative comparison; exact finer-grid rule unresolved globally, so no acceptance packet exists yet",
+    "reference": "2*1000 / max(mean fresh per-client leaseUpper); a conservative fitting-only grid scale, not a capacity proof",
+    "outOfDomain": "derive/verify every proposed pool rung before any validation prediction/measurement; any rung outside[8,256] blocks the packet with no clipping or opportunistic domain extension",
+    "partition": "qualification, fitting, primary held-out and saturation identities/source versions disjoint; actual PRNG plan hashes, source manifests and complete historical exposure registry must be frozen before execution",
+    "primaryLoadMultipliers": [
+      0.4,
+      0.75
+    ],
+    "primaryLoadRule": "C=2*1000/max(fresh per-client mean leaseUpper); primary rps=0.4*C and0.75*C, unrounded, identical physical/model; derive once from fresh fitting only and freeze all plan hashes before any held-out prediction/measurement. Reject if a derived primary rate equals16 or qualification8/64/256; no substitute rate.",
+    "coveragePrecondition": "For EACH proposed primary load, floor(0.99*rps*120)>=1250 is a necessary planning screen only, not proof of successful counts; if false stop before held-out plans, no extra time/load adjustment. Actual>=1000 successful-client p95 gate remains mandatory; actual shortage inconclusive.",
+    "timingChange": "Prospective primary observation duration120s instead of v4 30s, before any new observations; client deadline1000ms/warmup10000ms/drain3000ms and accuracy/sample thresholds unchanged. This is a material protocol change requiring exact owner approval."
+  },
+  "refusal": [
+    "old sleep/control evidence stays rejected and unchanged",
+    "new candidate failure or inconclusive does not trigger a different query/model automatically",
+    "pool remains mandatory; no timer substitution or family removal",
+    "no query/service/runtime/capacity constant is calibrated until fresh all-case evidence passes"
+  ],
+  "unresolvedBeforePhysicalPacket": [
+    "owner exact material-method decision",
+    "additive allocator/collector/numerical mapping and clock/manifest guards with source-only fault tests",
+    "independent source/SQL/ownership review and hash freeze",
+    "final whole-campaign stochastic, sample-coverage and saturation-grid specification",
+    "full historical exposure-registry collision check, frozen exact root plans, source/binary pins and bounded byte/drain budgets",
+    "separate explicit physical qualification authorization; later fitting/acceptance authorization"
+  ],
+  "sources": [
+    {
+      "url": "https://www.postgresql.org/docs/17/functions-srf.html",
+      "supports": "bigint generate_series arguments and inclusive series semantics"
+    },
+    {
+      "url": "https://www.postgresql.org/docs/17/functions-aggregate.html",
+      "supports": "sum and aggregate return types"
+    },
+    {
+      "url": "https://www.postgresql.org/docs/17/functions-math.html",
+      "supports": "integer multiplication and remainder"
+    },
+    {
+      "url": "https://www.postgresql.org/docs/17/runtime-config-client.html",
+      "supports": "statement_timeout is server-command bounded and session-configurable"
+    },
+    {
+      "url": "https://www.postgresql.org/docs/17/runtime-config-resource.html",
+      "supports": "work_mem and disabling parallel query"
+    },
+    {
+      "url": "https://www.postgresql.org/docs/17/jit-configuration.html",
+      "supports": "jit configuration"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "dateLocal": "2026-12-05",
+  "decision": "NOT_READY_FOR_QUALIFICATION_PACKAGE",
+  "findings": [
+    {
+      "id": "R1",
+      "status": "BLOCKING",
+      "title": "Real provider and factory wiring is absent in the reviewed calibration source",
+      "evidence": [
+        "calibration/region-lab/lib/pgcpu1-live-cell-binding-v2.mjs:15",
+        "calibration/region-lab/lib/pgcpu1-deferred-lifecycle-v2.mjs:24"
+      ],
+      "scope": "231 root/lib MJS source files scanned; zero named implementations of identifyImage/resolveNativeIntent/verifyControlExit and zero non-test direct calls of the deferred live-cell factory. The integration fixture supplies artificial providers.",
+      "required": "Implement reviewed native-backed identity/intent/exit providers and wire a real private factory. Preserve birth/scope joins and refusal of unknown identities."
+    },
+    {
+      "id": "R2",
+      "status": "BLOCKING",
+      "title": "PostgreSQL descendant intent cannot currently be registered with its actual future parent",
+      "evidence": [
+        "calibration/region-lab/native/pgcpu1-win32-etw-v2.cs:42",
+        "calibration/region-lab/lib/pgcpu1-live-cell-binding-v2.mjs:15",
+        "calibration/region-lab/lib/pgcpu1-observed-cluster-v2.mjs:46"
+      ],
+      "scope": "The PostgreSQL intent is awaited before cluster preparation. Native registration requires an already-active parent PID and process-start matching requires that exact parent. For the pg_ctl-to-postgres topology, the future pg_ctl PID is not available at that point. An owner-PID intent does not match that child.",
+      "required": "Design a bounded owned-process creation/readiness handshake for exact parent/birth/path binding. Do not assume descendants match an owner intent or add unreviewed path/PID wildcards."
+    },
+    {
+      "id": "R3",
+      "status": "BLOCKING",
+      "title": "Live baselines for short-lived and pre-resume processes are unqualified",
+      "evidence": [
+        "calibration/region-lab/native/pgcpu1-win32-etw-v2.cs:67",
+        "calibration/region-lab/lib/pgcpu1-observed-cluster-v2.mjs:27",
+        "calibration/region-lab/lib/pgcpu1-live-collector-v3.mjs:60"
+      ],
+      "scope": "CaptureBaseline requires the process to be in the active event map and still alive for module enumeration. Command-start callbacks occur after execute has begun. A process may exit before its asynchronous baseline, or its start event may not yet be consumed. Pre-resume module availability is not established by fake events.",
+      "required": "Prove or revise the acquisition/launch ordering under a reviewed method. Preserve pending/refusal states; do not invent baselines after exit, assume ETW delivery is immediate, or reset deadlines."
+    },
+    {
+      "id": "R4",
+      "status": "BLOCKING",
+      "title": "Default pinned cleanup produces no mandatory emergency-control evidence",
+      "evidence": [
+        "calibration/region-lab/lib/pgcpu1-observed-cluster-v2.mjs:24",
+        "calibration/region-lab/lib/pgcpu1-runtime-closure-v1.mjs:8",
+        "calibration/region-lab/lib/pgcpu1-deferred-command-capture-v2.mjs:18",
+        "calibration/region-lab/test/pgcpu1-deferred-cell-integration-fixture-v2.mjs:17"
+      ],
+      "scope": "The actual versioned JS controller, using only injected filesystem/execute/clock, prepared and stopped successfully with four commands and zero emergency events. The verifier still requires exactly one emergency-control role/proof. The passing component fixture marks every cleanup command emergency, so its success does not demonstrate this default real-controller path.",
+      "required": "Specify a legitimate bounded owned emergency-control exercise and its exact proof path, or obtain approval for a materially different role/evidence contract. Do not mutate frozen pg_ctl binaries to force fallback or silently remove the mandatory check."
+    },
+    {
+      "id": "R5",
+      "status": "BLOCKING_CONFIGURATION",
+      "title": "No current complete real observation configuration/native bundle is ready",
+      "evidence": [
+        "calibration/region-lab/pgcpu1-qualification-review2.proposed.json",
+        "calibration/region-lab/lib/pgcpu1-observation-authority-v1.mjs:16",
+        "calibration/region-lab/lib/pgcpu1-owned-parent-bootstrap-v2.mjs:9"
+      ],
+      "scope": "The historical 113-input review packet is explicitly BLOCKED_REVIEW_ONLY/non-executable and lacks all four new observation-config/host-binary/host-source/library-source roles. No standalone matching observation-format JSON was found in the scoped calibration configuration search. Real bootstrap/eager graph, JS/package resolution tables, reviewed device aliases, runtime/native DLL pins, native-host binary and scope authorization remain to be frozen.",
+      "required": "After source/provider readiness is resolved, assemble and review the exact inactive configuration and full inventory/exposure closure. The current 59-file eager-prefix report alone is insufficient. Any host build policy and physical run need their applicable separate authorization."
+    }
+  ],
+  "implementationChanged": false,
+  "independentReview": false,
+  "physicalAttempts": 0
+}

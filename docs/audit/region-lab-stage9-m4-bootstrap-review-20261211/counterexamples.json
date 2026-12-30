@@ -1,0 +1,36 @@
+{
+  "verdict": "CHANGES_REQUIRED",
+  "packetSha256": "25ea9ba73ac3e8855b5c95782a581c7d47e7dccb317406cbdba3e91787269891",
+  "findings": [
+    {
+      "id": "R1",
+      "classification": "INJECTED_ORIGINAL_RUNNER_BODY_NO_NATIVE_EXECUTION",
+      "sourceSha256": "8f5d805935fc648e124b4dd4a63d2fd02e5f9ccd5d50aa184bcc8e1ccf8ccda2",
+      "resourceFailureObservedBeforeCase": true,
+      "expectedNewCaseEntries": 0,
+      "actualNewCaseEntries": 1,
+      "reproduced": true
+    },
+    {
+      "id": "R2",
+      "classification": "SYNTHETIC_REVIEW_FIXTURE_NOT_PHYSICAL",
+      "sourceSha256": "8f5d805935fc648e124b4dd4a63d2fd02e5f9ccd5d50aa184bcc8e1ccf8ccda2",
+      "rawChunksPresent": false,
+      "sessionScope": "INJECTED_TEST_NOT_PHYSICAL",
+      "attemptFormat": "SYNTHETIC_REVIEW_FIXTURE_NOT_AN_ACTUAL_ATTEMPT",
+      "expectedVerificationRefusal": true,
+      "actualVerification": {
+        "verified": true,
+        "status": "BOOTSTRAP_PREREQUISITE_PASSED",
+        "bootstrapScreenPassed": true,
+        "acceptance": false,
+        "productionCalibrated": false,
+        "reasons": []
+      },
+      "reproduced": true
+    }
+  ],
+  "nativeExecuted": false,
+  "actualReceiptActivated": false,
+  "actualAttemptsConsumed": 0
+}

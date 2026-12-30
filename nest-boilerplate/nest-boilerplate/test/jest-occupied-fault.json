@@ -1,0 +1,13 @@
+{
+  "rootDir": "../",
+  "testEnvironment": "node",
+  "testMatch": [
+    "<rootDir>/src/modules/region-lab/engine/occupied-cpu.spec.ts"
+  ],
+  "moduleNameMapper": {
+    "^@/(.*)$": "<rootDir>/src/$1"
+  },
+  "transform": {
+    "^.+\\.tsx?$": "<rootDir>/test/occupied-transform.cjs"
+  }
+}

@@ -1,0 +1,31 @@
+✖ LP04 cumulative byte/metadata caps fence launches but preserve cleanup and shutdown traffic (181.3533ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 309.6976
+
+✖ failing tests:
+
+test at calibration\region-lab\test\timing-r2-low-perturbation-diag.test.mjs:358:1
+✖ LP04 cumulative byte/metadata caps fence launches but preserve cleanup and shutdown traffic (181.3533ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'INCONCLUSIVE_NO_RECURRENCE_IN_30_SAMPLES'
+  - 'INVALID_OR_INCOMPLETE_DIAGNOSTIC'
+       ^
+  
+      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r2-low-perturbation-diag.test.mjs:359:95)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'INCONCLUSIVE_NO_RECURRENCE_IN_30_SAMPLES',
+    expected: 'INVALID_OR_INCOMPLETE_DIAGNOSTIC',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

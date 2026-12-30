@@ -1,0 +1,76 @@
+{
+  "kind": "timing-r1-core-engineering-slice",
+  "scope": "deterministic core and injected traced timers only",
+  "suite": {
+    "tests": 16,
+    "passed": 16,
+    "output": "✔ frozen nine paired plans match approved preview counts and remain independently owned (24.0743ms)\n✔ engineering receipt authorizes no physical attempt and never consumes itself (0.505ms)\n✔ memory CPU and readable AC gates preserve exact limits and unknown status (1.849ms)\n✔ nearest rank retains signed early values, exact boundaries and nonfinite refusal (0.3225ms)\n✔ dispatch timing uses both full and observation cohorts and inclusive five ms boundary (50.6795ms)\n✔ maximum over fifty, missing/early sends and lineage errors cannot pass (130.4744ms)\n✔ late success, timeout, missing echo and changed local completion are invalid (132.9912ms)\n✔ dispatch-only pass cannot become full-cell screen without explicit lifecycle/resource/source evidence (253.6858ms)\n✔ trace ledger snapshots observations, accounts exact serialized bytes and refuses larger limits (4.5566ms)\n✔ fractional exact deadline records actual arms and callback entry without extra delay (1.1199ms)\n✔ multi-early callbacks never dispatch before fixed deadline and preserve every rearm (4.519ms)\n✔ rearm cap stops nonadvancing injected clock at128 rearms without spinning (16.828ms)\n✔ settled client cancellation clears even a zero-valued timer handle (2.2799ms)\n✔ early end and expiry callbacks recheck their exact monotonic deadline (4.5513ms)\n✔ backwards and nonfinite clocks fail closed; duplicate chains and closed timers refused (1.1931ms)\n✔ trace overflow and late cancelled callbacks invalidate rather than silently disappear (1.133ms)\nℹ tests 16\nℹ suites 0\nℹ pass 16\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 750.1389\n"
+  },
+  "faults": [
+    {
+      "name": "allow early callback",
+      "status": 1,
+      "caught": true,
+      "output": "✖ multi-early callbacks never dispatch before fixed deadline and preserve every rearm (5.5265ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 106.0812\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-core.test.mjs:20:1\n✖ multi-early callbacks never dispatch before fixed deadline and preserve every rearm (5.5265ms)\n  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n  \n    assert.ok(due.entryParent>=10.6)\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-core.test.mjs:20:408)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: '==',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "remove rearm bound",
+      "status": 1,
+      "caught": true,
+      "output": "✖ rearm cap stops nonadvancing injected clock at128 rearms without spinning (2.9669ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 108.6391\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-core.test.mjs:21:1\n✖ rearm cap stops nonadvancing injected clock at128 rearms without spinning (2.9669ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  0 !== 1\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-core.test.mjs:21:412)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.start (node:internal/test_runner/test:1015:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 0,\n    expected: 1,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "fail to clear zero handle",
+      "status": 1,
+      "caught": true,
+      "output": "✖ settled client cancellation clears even a zero-valued timer handle (3.3365ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 108.9945\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-core.test.mjs:22:1\n✖ settled client cancellation clears even a zero-valued timer handle (3.3365ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n  + actual - expected\n  \n  + []\n  - [\n  -   0\n  - ]\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-core.test.mjs:22:310)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.start (node:internal/test_runner/test:1015:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: [],\n    expected: [ 0 ],\n    operator: 'deepStrictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "allow backward clock",
+      "status": 1,
+      "caught": true,
+      "output": "✖ backwards and nonfinite clocks fail closed; duplicate chains and closed timers refused (2.6809ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 116.167\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-core.test.mjs:24:1\n✖ backwards and nonfinite clocks fail closed; duplicate chains and closed timers refused (2.6809ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  0 !== 1\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-core.test.mjs:24:399)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.start (node:internal/test_runner/test:1015:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 0,\n    expected: 1,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "remove trace budget",
+      "status": 1,
+      "caught": true,
+      "output": "✖ trace ledger snapshots observations, accounts exact serialized bytes and refuses larger limits (1.5909ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 100.4993\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\timing-r1-core.test.mjs:18:1\n✖ trace ledger snapshots observations, accounts exact serialized bytes and refuses larger limits (1.5909ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception.\n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r1-core.test.mjs:18:348)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.start (node:internal/test_runner/test:1015:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: /TRACE_BUDGET/,\n    operator: 'throws',\n    diff: 'simple'\n  }\n"
+    }
+  ],
+  "checks": [
+    {
+      "file": "calibration/region-lab/lib/timing-r1-core.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    },
+    {
+      "file": "calibration/region-lab/lib/timing-r1-timers.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    },
+    {
+      "file": "calibration/region-lab/test/timing-r1-core.test.mjs",
+      "syntaxStatus": 0,
+      "lint": []
+    }
+  ],
+  "proposalSha256": "d8f0cd263d6790a2b78642bd617dabaa3f752fefb2510a8427cf175a40088d0a",
+  "candidateHashes": {
+    "calibration/region-lab/lib/timing-r1-core.mjs": "bf8123265fed98badeda6ac627f76406f2dbba65688b63b5301ef48983614d0e",
+    "calibration/region-lab/lib/timing-r1-timers.mjs": "53ed824f06bf13e24db2bae3b8dcb785e8872ea15065204b5df20bf64b57094a",
+    "calibration/region-lab/test/timing-r1-core.test.mjs": "709b23e428d52de8b5c1fab0c27586dd3d671e8063a7c0f9b5cd684cb8e5cdbc",
+    "calibration/region-lab/approval.timing-feasibility-r1.json": "c43189f532c8d8d50891c1f12052f392989befbf7faca1800985f5f80e64d635"
+  },
+  "registeredSourcesVerified": 10,
+  "measuredArtifactsVerified": 22,
+  "reviewedCandidatesUnchanged": true,
+  "physicalExecution": false,
+  "fullHarnessComplete": false,
+  "remaining": [
+    "host sampler and owned child cleanup",
+    "resource/echo workers and control RPC",
+    "whole-cell collector/lifecycle/resource validator",
+    "exclusive guarded campaign/registration/CLI and final integration verification"
+  ]
+}

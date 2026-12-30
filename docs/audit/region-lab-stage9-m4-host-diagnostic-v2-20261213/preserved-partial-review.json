@@ -1,0 +1,35 @@
+{
+  "scope": "PRESERVED_PARTIAL_HOST_BASELINE_ONLY",
+  "files": [
+    {
+      "path": "docs/audit/region-lab-stage9-m4-host-diagnostic-20261213/observations/host-20261212T182510Z-bcd8cbdda53547cd92244edbbe0e618b/samples.ndjson",
+      "sha256": "928008ed24320108de2426e325f9075f1388c8558680131d5d89ada7ff82e669",
+      "sampleCount": 17,
+      "validMemorySamples": 16,
+      "firstMemoryMissing": true,
+      "firstErrors": [
+        "MEMORY_QUERY_FAILED"
+      ],
+      "minimumAvailableMiB": 2246.98046875,
+      "maximumAvailableMiB": 2882.41015625,
+      "maximumPagesOutputPerSecond": 0,
+      "minimumObserverWorkingSetMiB": 98.296875,
+      "maximumObserverWorkingSetMiB": 104.21875,
+      "lastElapsedMs": 32579.817000000003,
+      "completeBaseline": false,
+      "firstProcessSnapshotIncludesWsl": {
+        "name": "vmmemWSL",
+        "pid": 20776,
+        "workingSetMiB": 331.273,
+        "privateMiB": 429.273
+      }
+    }
+  ],
+  "oldSourceAuditHashesPreserved": 20,
+  "qualificationPinsPreserved": 336,
+  "eligibilityGateUnchanged": true,
+  "diagnosticFailure": "DIAGNOSTIC_EARLY_OR_INVALID_CLOCK (offending instant was not saved)",
+  "interpretation": "Guard rejected one sample start after a single wait. Real Stopwatch reads and exact rejected instant were not logged, so early wake-up is consistent with the trace but not uniquely proven. First memory query failed; missing data remain null.",
+  "newLiveCollectionPerformed": false,
+  "qualificationAttemptsConsumed": 0
+}

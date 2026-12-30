@@ -1,0 +1,47 @@
+/** Lifecycle routing for deferred native completion; construction has no effects. */
+import {assertPgCpu1CellPermit} from './pgcpu1-execution-authority-v1.mjs';
+import {assertPgCpu1ParentClock} from './pgcpu1-parent-clock-v1.mjs';
+import {verifyPgCpu1ObservationGrant} from './pgcpu1-observation-authority-v1.mjs';
+import {assertPgCpu1PrivateNativeTransport} from './pgcpu1-private-native-transport-v1.mjs';
+import {PgCpu1LiveCollectorV3} from './pgcpu1-live-collector-v3.mjs';
+const check=(v,c)=>{if(!v)throw Error('PGCPU1_LIFECYCLE_V2_'+c);};
+const nodeRoles=['parent','sql-worker','resource-worker'];
+const roles=[...nodeRoles,'postgres','broker','power-helper','emergency-control','native-control'];
+export class PgCpu1DeferredLifecycleV2 {
+ #permit;#grant;#clock;#collector;#transport;#identify;#resolve;#intents=new Map();#images=new Map();#events=[];#issues=[];#sources=[];#cleanup=null;#closed=false;#before=false;#after=false;#parentOptions;
+ constructor({executionPermit,observationGrant,clock,collector,nativeTransport,identifyImage,resolveNativeIntent,parentBootOptions={}}){
+  assertPgCpu1CellPermit(executionPermit,{action:'verify'});const state=verifyPgCpu1ObservationGrant(observationGrant,{parentOnly:true});assertPgCpu1PrivateNativeTransport(nativeTransport,observationGrant);assertPgCpu1ParentClock(clock,{...clock,native:!executionPermit.testOnly});check(state.context.scopeToken===executionPermit.context.scopeToken&&state.context.cellId===executionPermit.cellId&&collector instanceof PgCpu1LiveCollectorV3&&typeof identifyImage==='function'&&typeof resolveNativeIntent==='function','CONFIG');check(state.testOnly||Object.keys(parentBootOptions).length===0,'BOOT_OVERRIDE');
+  this.#permit=executionPermit;this.#grant=observationGrant;this.#clock=clock;this.#collector=collector;this.#transport=nativeTransport;this.#identify=identifyImage;this.#resolve=resolveNativeIntent;this.#parentOptions=parentBootOptions;
+ }
+ #record(kind,data){check(this.#events.length<8192,'EVENT_CAP');this.#events.push({kind,parentMs:this.#clock.now(),...structuredClone(data)});}
+ #error(e){if(this.#issues.length<1024)this.#issues.push(String(e?.message??e));}
+ #deadline(deadline){check(Number.isFinite(deadline)&&this.#clock.now()<deadline&&deadline-this.#clock.now()<=5000&&(!this.#cleanup||deadline<=this.#cleanup),'DEADLINE');}
+ #timed(label,fn,deadline){this.#deadline(deadline);const state={label,state:'pending',late:false};this.#sources.push(state);let timer,done=false,rearms=0;return new Promise((resolve,reject)=>{const finish=(error,value)=>{if(done)return;done=true;try{this.#clock.clearTimer(timer);}catch(e){error=e;}error?reject(error):resolve(value);};const expire=()=>{const left=deadline-this.#clock.now();if(left>0&&++rearms<=32){timer=this.#clock.setTimer(expire,left);return;}finish(Error('PGCPU1_LIFECYCLE_V2_TIMEOUT:'+label));};try{timer=this.#clock.setTimer(expire,deadline-this.#clock.now());Promise.resolve().then(()=>{check(!this.#closed&&this.#clock.now()<deadline,'CLOSED_OR_LATE');return fn();}).then(v=>{state.state='fulfilled';state.late=done;if(this.#closed||this.#clock.now()>=deadline)finish(Error('PGCPU1_LIFECYCLE_V2_LATE:'+label));else finish(null,v);},e=>{state.state='rejected';state.late=done;finish(e);});}catch(e){state.state='not-started';finish(e);}});}
+ async intent(role,metadata,{deadlineParentMs}) {
+  assertPgCpu1CellPermit(this.#permit,{action:this.#cleanup?'verify':'sample'});
+  check(!this.#closed&&roles.includes(role)&&metadata?.scopeToken!==null&&typeof metadata?.key==='string'&&/^[a-z0-9-]{1,100}$/.test(metadata.key)&&!this.#intents.has(metadata.key)&&this.#intents.size<1024,'INTENT');check(!metadata.scopeToken||metadata.scopeToken===this.#permit.context.scopeToken,'SCOPE');check(!this.#cleanup||['native-control','emergency-control'].includes(role),'CLEANUP_ROLE');
+  const key=metadata.key,entry={role,key,metadata:structuredClone(metadata),state:'arming',binding:null,image:null};this.#intents.set(key,entry);this.#record('intent',{key,role});
+  try{if(!nodeRoles.includes(role)){const intent=await this.#timed('resolve:'+key,()=>this.#resolve({role,key,metadata:structuredClone(metadata),context:this.#permit.context,ownerPid:this.#permit.ownerPid}),deadlineParentMs);check(!this.#closed,'CLOSED');check(intent?.key===key&&Number.isSafeInteger(intent.parentPid)&&intent.parentPid>0&&typeof intent.nativeImagePath==='string','NATIVE_INTENT');const result=await this.#timed('arm:'+key,()=>this.#collector.intent(intent,{deadlineParentMs,cleanup:this.#cleanup!==null}),deadlineParentMs);check(result.registered===true&&result.nativePending===true&&result.complete===false,'ARM_PENDING');}
+   check(!this.#closed,'CLOSED');entry.state='armed';return key;
+  }catch(e){entry.state='failed';this.#error(e);throw e;}
+ }
+ async bind(key,binding,{deadlineParentMs}) {
+  const entry=this.#intents.get(key);check(!this.#closed&&entry?.state==='armed','ARM_BEFORE_BIND');check(!this.#cleanup||['native-control','emergency-control'].includes(entry.role),'CLEANUP_BIND');entry.binding=structuredClone(binding);entry.state='binding';
+  try{let image;
+   if(entry.role==='parent'){const parent=await this.#timed('parent-bootstrap',()=>this.#collector.bootParent({deadlineParentMs,bootOptions:this.#parentOptions}),deadlineParentMs);image=parent.identity;}
+   else if(nodeRoles.includes(entry.role)){check(binding?.kind==='node-thread'&&binding.ownerPid===this.#permit.ownerPid&&binding.scopeToken===this.#permit.context.scopeToken&&binding.generation===this.#permit.context.generation&&Number.isSafeInteger(binding.threadId)&&binding.threadId>0,'THREAD_BINDING');image=this.#transport.nodeIdentity({role:entry.role,threadId:binding.threadId,nonce:binding.launchToken});}
+   else{image=await this.#timed('identify:'+key,()=>this.#identify({role:entry.role,key,binding:structuredClone(binding),metadata:entry.metadata,context:this.#permit.context,ownerPid:this.#permit.ownerPid}),deadlineParentMs);check(!this.#closed,'CLOSED');const pid=binding?.pid??binding?.postmasterPid;check(Number.isSafeInteger(pid)&&pid>0&&image?.pid===pid,'PROCESS_PID');}
+   check(image?.role===entry.role&&image.scopeToken===this.#permit.context.scopeToken&&!this.#images.has(image.imageId),'IDENTITY');
+   if(entry.role!=='parent')await this.#timed('baseline:'+key,()=>this.#collector.registerImage(image,{deadlineParentMs,cleanup:this.#cleanup!==null}),deadlineParentMs);
+   check(!this.#closed,'CLOSED');entry.image=structuredClone(image);entry.state='bound';this.#images.set(image.imageId,entry);this.#record('bound',{key,image:entry.image});return image.imageId;
+  }catch(e){entry.state='failed';this.#error(e);throw e;}
+ }
+ async #checkpoint(imageId,stage,deadlineParentMs){try{const row=await this.#collector.capture(imageId,stage,{deadlineParentMs});check(row.complete===true,'CHECKPOINT_PENDING');this.#record('checkpoint',{imageId,stage,requestParentMs:row.requestParentMs});return row;}catch(e){this.#error(e);throw e;}}
+ async helperStart(key,binding,{deadlineParentMs}){const entry=this.#intents.get(key);check(entry&&['power-helper','emergency-control','native-control'].includes(entry.role),'HELPER_ROLE');const imageId=await this.bind(key,binding,{deadlineParentMs});await this.#checkpoint(imageId,'image-start',deadlineParentMs);return imageId;}
+ async helperEnd(imageId,proof,{deadlineParentMs}){const entry=this.#images.get(imageId);check(!this.#closed&&entry&&['power-helper','emergency-control','native-control'].includes(entry.role)&&entry.state==='bound','END_ONCE');check(proof?.pid===entry.image.pid&&proof.rootExited===true&&proof.verified===true&&proof.remainingPids?.length===0&&(entry.binding.identityToken?proof.identityToken===entry.binding.identityToken:proof.creationToken===entry.image.creationToken)&&(!proof.scopeToken||proof.scopeToken===this.#permit.context.scopeToken),'EXIT_PROOF');entry.state='ending';try{const row=await this.#checkpoint(imageId,'image-end',deadlineParentMs);entry.state='ended';entry.exitProof=structuredClone(proof);return row;}catch(e){entry.state='failed';throw e;}}
+ async beforeExposure(options){check(!this.#closed&&!this.#before&&!this.#after&&!this.#cleanup,'BEFORE_ONCE');this.#before=true;try{return await this.#collector.beforeExposure(options);}catch(e){this.#error(e);throw e;}}
+ async afterDrain(options){check(!this.#closed&&this.#before&&!this.#after,'AFTER_ONCE');this.#after=true;try{return await this.#collector.afterDrain(options);}catch(e){this.#error(e);throw e;}}
+ beginCleanup({deadlineParentMs}){check(!this.#closed&&(this.#cleanup===null||this.#cleanup===deadlineParentMs),'CUTOFF_RESET');this.#cleanup=deadlineParentMs;return this.#collector.beginCleanup({deadlineParentMs});}
+ seal(){this.#closed=true;const outstanding=[...this.#intents.values()].filter(i=>!['bound','ended'].includes(i.state)||['power-helper','native-control','emergency-control'].includes(i.role)&&i.state!=='ended');return {complete:this.#issues.length===0&&outstanding.length===0&&this.#sources.every(s=>s.state==='fulfilled'&&!s.late),outstanding:outstanding.map(i=>i.key),sources:structuredClone(this.#sources),issues:[...this.#issues]};}
+ snapshot(){return {format:'pgcpu1-deferred-lifecycle-v2',intents:structuredClone([...this.#intents.values()]),events:structuredClone(this.#events),issues:[...this.#issues],sources:structuredClone(this.#sources),cleanupCutoffParentMs:this.#cleanup,closed:this.#closed,physicalCoverageQualified:false};}
+}

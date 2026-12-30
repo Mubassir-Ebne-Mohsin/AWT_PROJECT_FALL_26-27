@@ -1,0 +1,465 @@
+TAP version 13
+# Subtest: restores exact present parent temp state after awaited launch
+ok 1 - restores exact present parent temp state after awaited launch
+  ---
+  duration_ms: 8.9243
+  type: 'test'
+  ...
+# Subtest: restores exact absent parent temp state after awaited launch
+ok 2 - restores exact absent parent temp state after awaited launch
+  ---
+  duration_ms: 1.5286
+  type: 'test'
+  ...
+# Subtest: restores exact empty parent temp state after awaited launch
+ok 3 - restores exact empty parent temp state after awaited launch
+  ---
+  duration_ms: 0.3248
+  type: 'test'
+  ...
+# Subtest: restores exact mixed parent temp state after awaited launch
+ok 4 - restores exact mixed parent temp state after awaited launch
+  ---
+  duration_ms: 0.3337
+  type: 'test'
+  ...
+# Subtest: restores exact literal undefined parent temp state after awaited launch
+ok 5 - restores exact literal undefined parent temp state after awaited launch
+  ---
+  duration_ms: 0.3091
+  type: 'test'
+  ...
+# Subtest: launch rejection restores both parent variables
+ok 6 - launch rejection restores both parent variables
+  ---
+  duration_ms: 1.0103
+  type: 'test'
+  ...
+# Subtest: concurrent scope on same parent environment rejects without corrupting the owner
+ok 7 - concurrent scope on same parent environment rejects without corrupting the owner
+  ---
+  duration_ms: 0.7967
+  type: 'test'
+  ...
+# Subtest: wrong directory, reparse path or missing ownership fails before launch
+ok 8 - wrong directory, reparse path or missing ownership fails before launch
+  ---
+  duration_ms: 1.0881
+  type: 'test'
+  ...
+# Subtest: partial environment setter failure restores the variable already changed
+ok 9 - partial environment setter failure restores the variable already changed
+  ---
+  duration_ms: 0.3107
+  type: 'test'
+  ...
+# Subtest: original browser reproduces profile escape using actual installed Playwright expression and Node tmpdir source
+ok 10 - original browser reproduces profile escape using actual installed Playwright expression and Node tmpdir source
+  ---
+  duration_ms: 44.2912
+  type: 'test'
+  ...
+# Subtest: versioned browser scopes parent temp through actual installed expression and keeps original profile guard
+ok 11 - versioned browser scopes parent temp through actual installed expression and keeps original profile guard
+  ---
+  duration_ms: 27.6916
+  type: 'test'
+  ...
+# Subtest: escaped real profile still rejects and closes browser without connecting
+ok 12 - escaped real profile still rejects and closes browser without connecting
+  ---
+  duration_ms: 20.336
+  type: 'test'
+  ...
+# Subtest: restoration failure after server starts still reaches existing browser cleanup
+ok 13 - restoration failure after server starts still reaches existing browser cleanup
+  ---
+  duration_ms: 18.7941
+  type: 'test'
+  ...
+# Subtest: original ordering reproduces real parseEnv failure after actual lazy W13 common sanitizer
+ok 14 - original ordering reproduces real parseEnv failure after actual lazy W13 common sanitizer
+  ---
+  duration_ms: 262.0595
+  type: 'test'
+  ...
+# Subtest: corrected real backend authorizes consumed phase before setting fixture env and parses actual app config
+ok 15 - corrected real backend authorizes consumed phase before setting fixture env and parses actual app config
+  ---
+  duration_ms: 12.8962
+  type: 'test'
+  ...
+# Subtest: corrected startup retains actual enforceOfflineBackend dotenv and outbound guards
+ok 16 - corrected startup retains actual enforceOfflineBackend dotenv and outbound guards
+  ---
+  duration_ms: 9.9646
+  type: 'test'
+  ...
+# Subtest: reject inactive receipt before setting runtime env or loading database config
+ok 17 - reject inactive receipt before setting runtime env or loading database config
+  ---
+  duration_ms: 4.9885
+  type: 'test'
+  ...
+# Subtest: reject unused attempt before setting runtime env or loading database config
+ok 18 - reject unused attempt before setting runtime env or loading database config
+  ---
+  duration_ms: 4.2281
+  type: 'test'
+  ...
+# Subtest: reject wrong reused build before setting runtime env or loading database config
+ok 19 - reject wrong reused build before setting runtime env or loading database config
+  ---
+  duration_ms: 8.6587
+  type: 'test'
+  ...
+# Subtest: exact freeze produces only inactive rehearsal receipt and binds unchanged W13 build
+ok 20 - exact freeze produces only inactive rehearsal receipt and binds unchanged W13 build
+  ---
+  duration_ms: 6.638
+  type: 'test'
+  ...
+# Subtest: exact freeze retains all safety budgets, image/native/runtime identity and consumed lineage
+not ok 21 - exact freeze retains all safety budgets, image/native/runtime identity and consumed lineage
+  ---
+  duration_ms: 4.3705
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\test\\investigation-workspace-w13r8\\packet.test.cjs:6:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    512 !== 768
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 768
+  actual: 512
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w13r8\packet.test.cjs:6:208)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: freeze rejects invalid prior inventory without creating approval
+ok 22 - freeze rejects invalid prior inventory without creating approval
+  ---
+  duration_ms: 1.0436
+  type: 'test'
+  ...
+# Subtest: freeze rejects invalid reused build without creating approval
+ok 23 - freeze rejects invalid reused build without creating approval
+  ---
+  duration_ms: 0.3684
+  type: 'test'
+  ...
+# Subtest: freeze rejects existing packet without creating approval
+ok 24 - freeze rejects existing packet without creating approval
+  ---
+  duration_ms: 0.4124
+  type: 'test'
+  ...
+# Subtest: case-insensitive Windows env sanitizer keeps ComSpec, windir, Path, SystemRoot and strips secrets
+ok 25 - case-insensitive Windows env sanitizer keeps ComSpec, windir, Path, SystemRoot and strips secrets
+  ---
+  duration_ms: 1.9425
+  type: 'test'
+  ...
+# Subtest: sanitized environment retains required Windows keys and drops credentials/preloads
+ok 26 - sanitized environment retains required Windows keys and drops credentials/preloads
+  ---
+  duration_ms: 2.1986
+  type: 'test'
+  ...
+# Subtest: PostgreSQL cluster directory is under short space-free TEMP path
+ok 27 - PostgreSQL cluster directory is under short space-free TEMP path
+  ---
+  duration_ms: 1.2383
+  type: 'test'
+  ...
+# Subtest: real backend uses only isolated W13-R8 database/cache and disables all model-facing features
+ok 28 - real backend uses only isolated W13-R8 database/cache and disables all model-facing features
+  ---
+  duration_ms: 0.4705
+  type: 'test'
+  ...
+# Subtest: receipt must authorize exact packet, run, one attempt and no live calls
+ok 29 - receipt must authorize exact packet, run, one attempt and no live calls
+  ---
+  duration_ms: 2.0176
+  type: 'test'
+  ...
+# Subtest: Redis removal identity rejects wrong owner, image, name and malformed IDs
+ok 30 - Redis removal identity rejects wrong owner, image, name and malformed IDs
+  ---
+  duration_ms: 1.0839
+  type: 'test'
+  ...
+# Subtest: Redis plan is bounded, digest pinned, loopback-only and never pulls
+ok 31 - Redis plan is bounded, digest pinned, loopback-only and never pulls
+  ---
+  duration_ms: 0.1779
+  type: 'test'
+  ...
+# Subtest: streaming hash detects changed files
+ok 32 - streaming hash detects changed files
+  ---
+  duration_ms: 20.1046
+  type: 'test'
+  ...
+# Subtest: command success waits for actual exit with direct file handles and closes evidence
+ok 33 - command success waits for actual exit with direct file handles and closes evidence
+  ---
+  duration_ms: 9.056
+  type: 'test'
+  ...
+# Subtest: command deadline fails even when kill races a zero exit
+ok 34 - command deadline fails even when kill races a zero exit
+  ---
+  duration_ms: 114.2754
+  type: 'test'
+  ...
+# Subtest: nonzero and failed spawn cannot become command success
+ok 35 - nonzero and failed spawn cannot become command success
+  ---
+  duration_ms: 8.5875
+  type: 'test'
+  ...
+# Subtest: resource observer enforces 768MiB Rehearsal floor and rejects unreviewed floors
+ok 36 - resource observer enforces 768MiB Rehearsal floor and rejects unreviewed floors
+  ---
+  duration_ms: 7.1289
+  type: 'test'
+  ...
+# Subtest: browser rehearsal uses actual routes/auth and forbids inference rather than fake replies
+ok 37 - browser rehearsal uses actual routes/auth and forbids inference rather than fake replies
+  ---
+  duration_ms: 1.6452
+  type: 'test'
+  ...
+# Subtest: PowerShell launcher is Rehearsal-only with 768MiB floor, temp cluster cleanup and review-only guard
+ok 38 - PowerShell launcher is Rehearsal-only with 768MiB floor, temp cluster cleanup and review-only guard
+  ---
+  duration_ms: 1.4076
+  type: 'test'
+  ...
+# Subtest: browser policy permits reads/manual review but refuses model dispatch and external services
+ok 39 - browser policy permits reads/manual review but refuses model dispatch and external services
+  ---
+  duration_ms: 0.4771
+  type: 'test'
+  ...
+# Subtest: integrity verification checks every file with at most eight in-flight hashes
+ok 40 - integrity verification checks every file with at most eight in-flight hashes
+  ---
+  duration_ms: 14.8382
+  type: 'test'
+  ...
+# Subtest: rehearsal preflight checks 768MiB RAM before Docker and verifies exact Redis image and absence
+not ok 41 - rehearsal preflight checks 768MiB RAM before Docker and verifies exact Redis image and absence
+  ---
+  duration_ms: 1.3117
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\test\\investigation-workspace-w13r8\\policy.test.cjs:43:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /LOW_AVAILABLE_RAM: 767 MiB available; required 768 MiB/. Input:
+    
+    "TypeError: Cannot read properties of undefined (reading 'path')"
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: "Cannot read properties of undefined (reading 'path')"
+  name: 'TypeError'
+  stack: |-
+    call (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w13r8\check.cjs:113:302)
+    Object.preflight (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w13r8\check.cjs:113:574)
+    C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w13r8\policy.test.cjs:43:146
+    getActual (node:assert:611:5)
+    strict.throws (node:assert:759:24)
+    TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w13r8\policy.test.cjs:43:133)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w13r8\policy.test.cjs:43:133)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: rehearsal phase rejects build and requires exact sealed W13 build bindings
+ok 42 - rehearsal phase rejects build and requires exact sealed W13 build bindings
+  ---
+  duration_ms: 0.6705
+  type: 'test'
+  ...
+# Subtest: cleanup authority retains receipt and consumed-ledger checks
+ok 43 - cleanup authority retains receipt and consumed-ledger checks
+  ---
+  duration_ms: 0.3331
+  type: 'test'
+  ...
+# Subtest: phase memory validation enforces 768MiB default and rejects low/mislabelled/discontinuous observations
+not ok 44 - phase memory validation enforces 768MiB default and rejects low/mislabelled/discontinuous observations
+  ---
+  duration_ms: 0.2765
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\test\\investigation-workspace-w13r8\\policy.test.cjs:46:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    768 !== 512
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 512
+  actual: 768
+  operator: 'strictEqual'
+  stack: |-
+    C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w13r8\check.cjs:107:203
+    Array.forEach (<anonymous>)
+    Object.validateMemory (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w13r8\check.cjs:107:102)
+    TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w13r8\policy.test.cjs:46:222)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: one-attempt ledger writes never overwrite prior evidence
+ok 45 - one-attempt ledger writes never overwrite prior evidence
+  ---
+  duration_ms: 3.1546
+  type: 'test'
+  ...
+# Subtest: rehearsal host validation requires clean exit, >=2 records, empty Job and temp cleanup
+ok 46 - rehearsal host validation requires clean exit, >=2 records, empty Job and temp cleanup
+  ---
+  duration_ms: 5.7092
+  type: 'test'
+  ...
+# Subtest: lean control projection contains no pin or source arrays and stays small with 768MiB floor
+ok 47 - lean control projection contains no pin or source arrays and stays small with 768MiB floor
+  ---
+  duration_ms: 0.7864
+  type: 'test'
+  ...
+# Subtest: PowerShell launcher rejects elevated Administrator shells before consumption
+ok 48 - PowerShell launcher rejects elevated Administrator shells before consumption
+  ---
+  duration_ms: 1.79
+  type: 'test'
+  ...
+# Subtest: REHEARSAL_MINIMUM_MIB is exactly 768
+not ok 49 - REHEARSAL_MINIMUM_MIB is exactly 768
+  ---
+  duration_ms: 3.522
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\test\\investigation-workspace-w13r8\\rehearsal-integration.test.cjs:5:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    512 !== 768
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 768
+  actual: 512
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w13r8\rehearsal-integration.test.cjs:5:57)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.start (node:internal/test_runner/test:1015:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+# Subtest: backend.cjs uses local memory-parent.cjs with 768MiB floor, checks S.pgDataDir(), and never loads memory-r3.cjs
+ok 50 - backend.cjs uses local memory-parent.cjs with 768MiB floor, checks S.pgDataDir(), and never loads memory-r3.cjs
+  ---
+  duration_ms: 1.5704
+  type: 'test'
+  ...
+# Subtest: driver.cjs delegates PostgreSQL lifecycle to host PowerShell, verifies postmaster.pid, uses 768MiB parent recorder, and points next start read-only to W13 build with SF_W13_PHASE=build
+ok 51 - driver.cjs delegates PostgreSQL lifecycle to host PowerShell, verifies postmaster.pid, uses 768MiB parent recorder, and points next start read-only to W13 build with SF_W13_PHASE=build
+  ---
+  duration_ms: 10.3957
+  type: 'test'
+  ...
+# Subtest: W13 binding assertSnapshot passes read-only for SF_W13_PHASE=build and fails closed for rehearsal
+ok 52 - W13 binding assertSnapshot passes read-only for SF_W13_PHASE=build and fails closed for rehearsal
+  ---
+  duration_ms: 29.3576
+  type: 'test'
+  ...
+# Subtest: verifyBuild passes read-only against the sealed W13 build and matches pinned hashes
+ok 53 - verifyBuild passes read-only against the sealed W13 build and matches pinned hashes
+  ---
+  duration_ms: 979.7851
+  type: 'test'
+  ...
+# Subtest: memory() validates both parent and host logs at 768MiB and rejects 767.99MiB in either role
+not ok 54 - memory() validates both parent and host logs at 768MiB and rejects 767.99MiB in either role
+  ---
+  duration_ms: 4.0291
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\nest-boilerplate\\nest-boilerplate\\test\\investigation-workspace-w13r8\\rehearsal-integration.test.cjs:60:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    768 !== 512
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 512
+  actual: 768
+  operator: 'strictEqual'
+  stack: |-
+    C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w13r8\check.cjs:107:203
+    Array.forEach (<anonymous>)
+    validateMemory (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w13r8\check.cjs:107:102)
+    Object.memory (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w13r8\check.cjs:108:427)
+    TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-workspace-w13r8\rehearsal-integration.test.cjs:68:7)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+  ...
+# Subtest: cleanup.cjs requires cleanup authority and verifies Redis identity before removal
+ok 55 - cleanup.cjs requires cleanup authority and verifies Redis identity before removal
+  ---
+  duration_ms: 1.2464
+  type: 'test'
+  ...
+# Subtest: driver.cjs runtime() verifies derived W13 build before and after and checks empty model ledger
+ok 56 - driver.cjs runtime() verifies derived W13 build before and after and checks empty model ledger
+  ---
+  duration_ms: 0.1444
+  type: 'test'
+  ...
+# Subtest: check.cjs verifyRehearsal() enforces pg-stop-host.json pgStopped and postmasterPidAbsent
+ok 57 - check.cjs verifyRehearsal() enforces pg-stop-host.json pgStopped and postmasterPidAbsent
+  ---
+  duration_ms: 0.0917
+  type: 'test'
+  ...
+1..57
+# tests 57
+# suites 0
+# pass 52
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1202.7581

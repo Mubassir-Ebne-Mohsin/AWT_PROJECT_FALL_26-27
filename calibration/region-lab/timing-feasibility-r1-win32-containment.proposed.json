@@ -1,0 +1,65 @@
+{
+  "format": "stressforge-timing-feasibility-containment-addendum-v1",
+  "id": "timing-feasibility-r1-win32-containment",
+  "date": "2026-11-30",
+  "status": "proposed-not-approved-not-executable",
+  "parent": {
+    "file": "calibration/region-lab/timing-feasibility-r1.proposed.json",
+    "sha256": "d8f0cd263d6790a2b78642bd617dabaa3f752fefb2510a8427cf175a40088d0a"
+  },
+  "authorization": {
+    "exactOwnerApprovalBeforeImplementationOrCompilation": true,
+    "engineeringApprovalRequested": true,
+    "physicalExecution": false,
+    "requiresSeparateMeasurementAuthorizationAfterContainmentVerification": true,
+    "attemptsAuthorized": 0,
+    "automaticRetry": false,
+    "dependencyInstall": false,
+    "modelOrThresholdChange": false,
+    "commitPushDeploy": false
+  },
+  "reasonForAddendum": {
+    "hostFindings": "Stock Node.js v24 on Windows does not expose Win32 Job Objects (CreateJobObjectW, AssignProcessToJobObject, QueryInformationJobObject, TerminateJobObject) or CreateProcessW(CREATE_SUSPENDED). Read-only host check confirmed no C/C++ compiler (cl.exe, gcc.exe, clang.exe) is installed on this machine, while Windows built-in 64-bit .NET Framework csc.exe (C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe) and dotnet.exe are present with zero package installation.",
+    "whyApprovedPacketNeedsAmendment": "timing-feasibility-r1.proposed.json commonMonitoring.workers restricts process inventory to 'No other process except bounded power queries spawned by existing readHost helper'. Establishing kernel Job-Object containment before child execution resumes (CREATE_SUSPENDED + AssignProcessToJobObject + ResumeThread) with handle-bound exit proof that survives worker.terminate() on this Windows host without a C++ N-API toolchain requires one bounded, parent-owned Win32 Job-Object broker helper process."
+  },
+  "proposedContainmentDesign": {
+    "artifact": {
+      "sourceFile": "calibration/region-lab/native/timing-r1-win32-job-broker.cs",
+      "compiledBinary": "calibration/region-lab/native/timing-r1-win32-job-broker.exe",
+      "compiler": "C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe",
+      "compilerFlags": ["/nologo", "/target:exe", "/platform:x64", "/optimize+", "/deterministic"],
+      "dependencies": "Windows OS built-in kernel32.dll P/Invoke and .NET Framework BCL only; zero third-party packages or npm installs.",
+      "provenancePinning": "Both .cs source and compiled .exe binary SHA-256 hashes must be pinned in TIMING_SOURCE_ALLOWLIST_V3 and registration.json before any execution."
+    },
+    "processInventoryDelta": {
+      "addedProcessCount": 1,
+      "scope": "One persistent, hidden, parent-owned Win32 Job-Object broker process per cell (or preflight), started before anchor and terminated inside the shared 5000ms cleanup phase; bound to parent stdin/pipe EOF self-exit + JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE on every child job.",
+      "unchangedWorkload": "Every power query still executes the exact approved hidden PowerShell command (POWER_COMMAND) with 1024-byte output cap, 5000ms host call deadline, and scrubbed TEMP/TMP/SystemRoot env. All broker and PowerShell overhead is included in measured timing, never subtracted."
+    },
+    "kernelGuarantees": [
+      "CreateJobObjectW with JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE before process creation.",
+      "CreateProcessW with CREATE_SUSPENDED | CREATE_NO_WINDOW and strict allowlist check inside the broker verifying executable === <SystemRoot>\\System32\\WindowsPowerShell\\v1.0\\powershell.exe and exact approved args.",
+      "AssignProcessToJobObject while main thread is still suspended; on any bind failure, immediately TerminateProcess + CloseHandle (atomic rollback, zero leaked process) before returning error.",
+      "ResumeThread only after Job assignment AND parent coordinator registration succeed.",
+      "TerminateJobObject atomically kills root and all descendants regardless of root exit order.",
+      "QueryInformationJobObject(JobObjectBasicProcessIdList) plus WaitForSingleObject(processHandle, 0) provides handle-bound root and descendant exit proof without PID-only inference or global process-name kills.",
+      "Because the parent owns the broker handle and Job Objects live in the broker/kernel (not inside the disposable Node resource worker thread), forced worker.terminate() cannot orphan any PowerShell child or descendant."
+    ],
+    "immutableCleanupDeadline": "Broker enforces the exact shared cleanupDeadlineEpochMs cutoff; refuses launch/kill/verify operations after cutoff and closes all Job handles on stdin EOF (triggering kernel KILL_ON_JOB_CLOSE)."
+  },
+  "unchangedGates": {
+    "maxSendLatenessP99Ms": 5,
+    "maxSendLatenessMs": 50,
+    "minFreeMemoryMiB": 2048,
+    "minAvailableDuringRunMiB": 1536,
+    "minLogicalCpus": 4,
+    "rearmLimit": 128,
+    "ownedCleanupMs": 5000,
+    "maxRawBytesPerCell": 67108864,
+    "maxRecordsPerCell": 400000
+  },
+  "verificationRequiredAfterApproval": [
+    "Controlled native containment integration tests (separate from synthetic suite and explicitly authorized): verify CREATE_SUSPENDED rollback leaves 0 live processes, real descendant spawning inside Job Object is killed atomically by TerminateJobObject and proved empty by QueryInformationJobObject, forced Node worker.terminate() still cleans up child+descendant within 5000ms, and parent broker EOF triggers KILL_ON_JOB_CLOSE.",
+    "No physical 9-cell timing screen is authorized by approving this containment engineering addendum; separate physical measurement authorization remains mandatory after reviewed native containment verification."
+  ]
+}

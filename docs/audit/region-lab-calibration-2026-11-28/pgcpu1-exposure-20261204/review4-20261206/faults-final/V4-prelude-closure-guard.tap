@@ -1,0 +1,184 @@
+TAP version 13
+# Subtest: exact V4 inactive package verifies only as blocked and inactive
+ok 1 - exact V4 inactive package verifies only as blocked and inactive
+  ---
+  duration_ms: 200.4531
+  type: 'test'
+  ...
+# Subtest: rejects authority escalation executable
+ok 2 - rejects authority escalation executable
+  ---
+  duration_ms: 1.2176
+  type: 'test'
+  ...
+# Subtest: rejects authority escalation activationAllowed
+ok 3 - rejects authority escalation activationAllowed
+  ---
+  duration_ms: 0.4702
+  type: 'test'
+  ...
+# Subtest: rejects authority escalation compilationAuthorized
+ok 4 - rejects authority escalation compilationAuthorized
+  ---
+  duration_ms: 0.3713
+  type: 'test'
+  ...
+# Subtest: rejects authority escalation nativeExecutionAuthorized
+ok 5 - rejects authority escalation nativeExecutionAuthorized
+  ---
+  duration_ms: 0.3993
+  type: 'test'
+  ...
+# Subtest: rejects authority escalation fittingAuthorized
+ok 6 - rejects authority escalation fittingAuthorized
+  ---
+  duration_ms: 0.3524
+  type: 'test'
+  ...
+# Subtest: rejects authority escalation attemptsAuthorized
+ok 7 - rejects authority escalation attemptsAuthorized
+  ---
+  duration_ms: 0.3506
+  type: 'test'
+  ...
+# Subtest: rejects authority escalation automaticRetry
+ok 8 - rejects authority escalation automaticRetry
+  ---
+  duration_ms: 0.3744
+  type: 'test'
+  ...
+# Subtest: rejects authority escalation physicalQualificationAccepted
+ok 9 - rejects authority escalation physicalQualificationAccepted
+  ---
+  duration_ms: 0.376
+  type: 'test'
+  ...
+# Subtest: rejects authority escalation stage8Complete
+ok 10 - rejects authority escalation stage8Complete
+  ---
+  duration_ms: 0.5067
+  type: 'test'
+  ...
+# Subtest: rejects relaxed resource gates
+ok 11 - rejects relaxed resource gates
+  ---
+  duration_ms: 78.6722
+  type: 'test'
+  ...
+# Subtest: rejects altered source bytes
+ok 12 - rejects altered source bytes
+  ---
+  duration_ms: 50.8493
+  type: 'test'
+  ...
+# Subtest: rejects tampered method/protocol pin methodSha256
+ok 13 - rejects tampered method/protocol pin methodSha256
+  ---
+  duration_ms: 0.7712
+  type: 'test'
+  ...
+# Subtest: rejects tampered method/protocol pin protocolSha256
+ok 14 - rejects tampered method/protocol pin protocolSha256
+  ---
+  duration_ms: 0.6016
+  type: 'test'
+  ...
+# Subtest: rejects tampered method/protocol pin acquisitionMethodSha256
+ok 15 - rejects tampered method/protocol pin acquisitionMethodSha256
+  ---
+  duration_ms: 0.6038
+  type: 'test'
+  ...
+# Subtest: rejects tampered method/protocol pin coverageRevisionSha256
+ok 16 - rejects tampered method/protocol pin coverageRevisionSha256
+  ---
+  duration_ms: 0.4667
+  type: 'test'
+  ...
+# Subtest: rejects tampered method/protocol pin chronologySha256
+ok 17 - rejects tampered method/protocol pin chronologySha256
+  ---
+  duration_ms: 0.434
+  type: 'test'
+  ...
+# Subtest: rejects missing blocker or missing resolvedSinceReview3 entry
+ok 18 - rejects missing blocker or missing resolvedSinceReview3 entry
+  ---
+  duration_ms: 0.7911
+  type: 'test'
+  ...
+# Subtest: rejects unexpected unresolved discovery import or unreachable discovery node
+ok 19 - rejects unexpected unresolved discovery import or unreachable discovery node
+  ---
+  duration_ms: 169.8188
+  type: 'test'
+  ...
+# Subtest: rejects executable build target or fabricated binary hash
+ok 20 - rejects executable build target or fabricated binary hash
+  ---
+  duration_ms: 168.2357
+  type: 'test'
+  ...
+# Subtest: rejects stale or mismatched acquisition-v8 3-source closure and RPC budget
+ok 21 - rejects stale or mismatched acquisition-v8 3-source closure and RPC budget
+  ---
+  duration_ms: 256.4813
+  type: 'test'
+  ...
+# Subtest: rejects incomplete observation prelude closure
+ok 22 - rejects incomplete observation prelude closure
+  ---
+  duration_ms: 86.2397
+  type: 'test'
+  ...
+# Subtest: rejects optimistic TDH catalog or synthetic metadata substitution
+ok 23 - rejects optimistic TDH catalog or synthetic metadata substitution
+  ---
+  duration_ms: 259.1058
+  type: 'test'
+  ...
+# Subtest: rejects stale exposure stability
+ok 24 - rejects stale exposure stability
+  ---
+  duration_ms: 82.2518
+  type: 'test'
+  ...
+# Subtest: rejects optimistic readiness claim
+ok 25 - rejects optimistic readiness claim
+  ---
+  duration_ms: 383.9005
+  type: 'test'
+  ...
+# Subtest: rejects active binding namespace
+ok 26 - rejects active binding namespace
+  ---
+  duration_ms: 158.787
+  type: 'test'
+  ...
+# Subtest: rejects protected .env path before any file read
+ok 27 - rejects protected .env path before any file read
+  ---
+  duration_ms: 0.6282
+  type: 'test'
+  ...
+# Subtest: rejects tampered packet bytes
+ok 28 - rejects tampered packet bytes
+  ---
+  duration_ms: 0.1548
+  type: 'test'
+  ...
+# Subtest: read-only CLI verifies exact packet and rejects --build mode
+ok 29 - read-only CLI verifies exact packet and rejects --build mode
+  ---
+  duration_ms: 517.2409
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2525.8615

@@ -1,0 +1,43 @@
+{
+  "nativeWorkloads": false,
+  "falseExitProof": {
+    "input": {
+      "ok": false,
+      "verified": false,
+      "exited": true,
+      "rootExited": false,
+      "descendantsChecked": false,
+      "remainingPids": [],
+      "inBudget": true
+    },
+    "acceptedByPredicate": true,
+    "sampleValid": true,
+    "sampleCleanupComplete": true,
+    "closeCleanupComplete": true
+  },
+  "postSpawnOnlyHandle": {
+    "preExecutionBound": false,
+    "survivesWorkerTermination": false,
+    "sampleValid": true
+  },
+  "neverResolvingLaunch": {
+    "pending": true,
+    "hostDeadlineTimerCount": 0,
+    "unverifiedQueries": 1
+  },
+  "cleanupCallsWithoutSharedDeadline": [
+    {
+      "method": "verify",
+      "opts": null
+    },
+    {
+      "method": "terminate",
+      "opts": null
+    },
+    {
+      "method": "verify",
+      "opts": null
+    }
+  ],
+  "notes": "Synthetic counterexamples only; no physical child, receipt activation, compilation or measurement."
+}

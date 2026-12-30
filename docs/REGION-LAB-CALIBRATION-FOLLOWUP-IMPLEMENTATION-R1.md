@@ -1,0 +1,48 @@
+# Region Lab Calibration Follow-Up Implementation R1 (Source-Only)
+
+**Date:** 2026-12-25  
+**Status:** `SOURCE_ONLY_OFFLINE_VERIFIED_R3` (all **5 Pass 2 + 3 Pass 3 Codex review contract gaps remediated**; **NOT authorized** for the 912-prediction screen, new empirical analyses, physical probes, native compilation/loading, receipt activation, commit, or push)  
+**Pinned Design:** `docs/audit/region-lab-calibration-followup-design-r1/design.json` (`d6b1da79d4701c5bd333c842901c051d162605f1ed728b429783bee716e8a1c8`)  
+**Rules Hash:** `475226cd4881c90c97ff921abd71318a04dc5f9d9f173744768bd8418784e005` (all 27 R1/R2 rules unchanged)
+
+## 1. Implemented Namespace (`calibration/region-lab/pilots/service-variability-followup-r1/`)
+
+| Module | SHA-256 | Responsibility |
+| --- | --- | --- |
+| `contract.mjs` | `7c1d17710bba914f02071837123ba72be50bb6df592e88838cde926fc8fa863f` | Design/report/preservation/27-rule pin verification, `deriveSeed`, `validateAuthorizationInactive`, streaming 599+1 hash verification |
+| `builder.mjs` | `9769abda0c148aa933f8e3999050a7cd7ff3e09383835d81bf527abddff531d7` | Separate diagnostic scenario builder using unchanged public `v2/scenario-v2.ts` (`adaptRegionalScenarioV2`, `estimateRegionalEventsV2`); holds rate/window anchors fixed, preserves M/D & paired stub parity (incl. CV `0.01` switch), exposes `effectiveUtilization` as diagnostic only, rejects `SYNTHETIC_TEST_FIXTURE_ONLY` profiles unless `allowSyntheticProfileForTestOnly: true`, verifies 36-combination legacy 3-seed parity |
+| `planner.mjs` | `de3ac00e5c60fd6d96aa6ed5ec15823b5569ae17d83d01c05cbeaab8486a328c` | Fitting-only paired circular block resampler pinned to `FROZEN_FIT_PINS` (`C`/`V` exact plan/capture/sample/stub-sample/count/fit hashes + physical provenance flags; synthetic fixtures require explicit `allowSyntheticFixtureForTestOnly: true` and are tagged `SYNTHETIC_TEST_FIXTURE_ONLY` / `verifiedFrozenPhysicalInput: false`), 912-record / 19-batch plan validator, duplicate-scenario grouping, full error-retaining record schema enforcing independent adapted-input verification (`verifyAdaptedInputProvenance` via pinned `binding` or explicit test-only adapter), raw-metric parity, and scenario-seed parity |
+| `analysis.mjs` | `a559fae1a1b0da594364d50b7d05016352116b711ffa8456d1fe0a1bbfd800c7` | Balanced 2-way algebraic finite-grid decomposition (refuses incomplete/null/NaN/ragged grids), non-double-counted timing-residual accounting (Q1–Q4, lag-1 autocorr, block eligibility), 6-probe CVVCCV plan validator (`<= 300000 ms`, `0` authorized), paired-cohort validator (verifies all 7 finite, monotonic timestamps; `INCONCLUSIVE` on missing pairs/timestamps) |
+| `budget.mjs` | `84fde14cd6218db1cd3f9b26c3837efd6bbb6df84a0627ea21d62497a9f053a1` | Refuses non-dry-run execution; enforces sequential `concurrency === 1`, strict monotonic clock (`CLOCK_REGRESSION`), `300000 ms` invocation deadline, `75000 ms` reserve, `3` slots / `900000 ms` cumulative cap, monotonic cumulative `64 MiB` byte accounting with `3 MiB + 64 KiB` reserve, admission-to-persistence reconciliation (`store.getPersistedArtifact` matching `recordId`, `recordHash`, `byteLength`, `metadataBytes` plus `totalBytes - bytesAtAdmission >= bytesWritten + metadataBytesWritten`), failure ordering (`abortedIds` prevents completion & retry on persistence/budget failure), continuation artifact verification, immutable checkpoints |
+| `followup.test.mjs` | `49bbc109fcbcd1983d1f9a88142108aa0d5bf3bac9d8d222a5452c4adcad0235` | Offline contract/parity/fault test suite using real V2 schema parity + real frozen `fit-C.json`/`fit_C/collection.json` pinned derivation (zero simulation calls), fake clocks/stores/synthetic vectors, 7 Pass 2 regressions (`CR_01`–`CR_07`), and 8 Pass 3 regressions (`CR3_01`–`CR3_08`) |
+
+## 2. Offline Verification Results
+
+- **JS syntax checks (`node --check`):** **7/7 PASS** (6 modules + `mutation-check.mjs`).
+- **Initial run (`run1.tap`, preserved):** **5/8 PASS, 3 FAIL** — fixed exact `nominal/*` / `joint-prediction/*` keys and 3rd decomposition matrix `[[1, 2, 5], [3, 7, 9]]` (`review-r1.tap` 8/8, `mutations-r1.json` 8/8 archived).
+- **Pass 2 Codex review remediation (5/5 contract gaps closed; `review-r2.tap` 9/9, `mutations-r2.json` 16/16, `verification-r2.json` archived):** concurrency=1, monotonic clock, 300s/900s caps on `recordOutcome` & `finalizeCheckpoint`, monotonic `highWaterBytes`, `metricsFromRaw` + seed parity, capture hash / 1,000-sample fit floor, and paired-probe 7-timestamp completeness.
+- **Pass 3 Codex review remediation (3/3 remaining contract gaps reproduced first & closed):**
+  - Pre-fix reproduction saved to `docs/audit/region-lab-calibration-followup-r1/repro-r3-before.json` (`gap1`, `gap2`, `gap3` all `reproduced: true`).
+  1. `budget.mjs` — binds admission (`bytesAtAdmission`), persistence confirmation (`store.getPersistedArtifact` matching `recordId`, `recordHash`, `byteLength`, `metadataBytes`), storage growth (`totalBytes - bytesAtAdmission >= bytesWritten + metadataBytesWritten`), and completion accounting; on any persistence/budget/wall failure, moves `recordId` to `abortedIds` (never marks completed/failed, never allows retry); re-verifies all completed/failed artifacts at `finalizeCheckpoint()` and continuation.
+  2. `planner.mjs` — `makeFollowupRecord` / `validateFollowupRecord` require `verifyAdaptedInputProvenance(context, verifier)`: primary real path uses pinned `{ binding }` to verify `binding.identity`, re-run unchanged public `v2/scenario-v2.ts` `adaptRegionalScenarioV2` + `estimateRegionalEventsV2`, check `estimatedEvents <= RULES.maxEngineEvents`, and verify `hash(adapted.input) === context.inputHash` (`inputVerificationMode: 'PUBLIC_V2_PINNED_BINDING'`); synthetic adapters require explicit `allowSyntheticAdapterForTestOnly: true` and are tagged `'SYNTHETIC_TEST_ADAPTER_ONLY'` (forbidden for `DIRECT_PHYSICAL_CAPTURE`).
+  3. `planner.mjs` + `builder.mjs` — `deriveBootstrapProfiles` binds default real-data path to `FROZEN_FIT_PINS` (`C`: `fitHash c04a6fe3...`, `sourcePlanHash f05ff833...`, `sourceCaptureHash 193301f7...`, `samplesHash 01dce527...`, `stubSamplesHash a5da04e2...`, `sampleCount 1172`; `V`: `fitHash 0e546211...`, `sourcePlanHash 12b40cb4...`, `sourceCaptureHash c3a8aec5...`, `samplesHash 602443c9...`, `stubSamplesHash afcef586...`, `sampleCount 1217`) plus `captureMode === 'PHYSICAL' && physicalExecuted === true && physicalProvenanceVerified === true && provenance === 'PHYSICAL_V6_CAMPAIGN'`; synthetic fixtures require explicit `allowSyntheticFixtureForTestOnly: true` and are tagged `'SYNTHETIC_TEST_FIXTURE_ONLY'` / `verifiedFrozenPhysicalInput: false` / `frozenFitHash: null`; `builder.mjs` rejects those unless `allowSyntheticProfileForTestOnly: true` (`SYNTHETIC_PROFILE_FORBIDDEN`).
+- **Initial Pass 3 test run (`review-r3-run1.tap`, preserved):** **9/10 PASS, 1 FAIL** — caught assertion array order expectation (`['r-partial', 'r-badhash', 'r-badbytes']` vs canonical sorted `['r-badbytes', 'r-badhash', 'r-partial']`). Fixed expectation and re-ran.
+- **Final suite (`review.tap`):** **10/10 PASS** (`5.37 s`), including `CR_01`–`CR_07`, `FM_01`–`FM_10`, and `CR3_01`–`CR3_08` (including real frozen `fit-C.json` + `fit_C/collection.json` + `fit_C/plan.json` read-only derivation producing 16 `FROZEN_PHYSICAL_FIT_PINNED` profiles with zero simulations).
+- **Disposable-copy deliberate code mutations (`mutations.json`):** `baselinePassed: true`, **22/22 detected** (`CM_01`–`CM_22`, adding `CM_17_PERSISTED_ARTIFACT_GUARD`, `CM_18_STORAGE_GROWTH_DELTA_GUARD`, `CM_19_FAILURE_ABORT_NO_RETRY_GUARD`, `CM_20_INDEPENDENT_INPUT_HASH_GUARD`, `CM_21_FROZEN_PHYSICAL_FIT_GUARD`, `CM_22_SYNTHETIC_PROFILE_BUILDER_GUARD`).
+
+## 3. Preservation & Audit Artifacts
+
+Saved under `docs/audit/region-lab-calibration-followup-r1/`:
+- `run1.tap`, `review-r1.tap`, `mutations-r1.json`, `review-r2.tap`, `mutations-r2.json`, `verification-r2.json`, `repro-r3-before.json`, `review-r3-run1.tap`, `review.tap`, `mutations.json`, `mutation-check.mjs`, `verification.json`.
+- **Preservation (`verification.json`):** `599/599` protected files + `1/1` external V6 binary (`dc936f93...`) verified; `newPredictionsExecuted: 0`, `empiricalAnalysesExecuted: 0`, `physicalExecuted: false`, `nativeCompiled: false`, `nativeLoaded: false`, `receiptCreated: false`, `authorized: false`, `numericalAccepted: false`, `releaseAccepted: false`, `productionCalibrated: false`.
+
+## 4. Explicit Limitations & Remaining Blockers
+
+- **Fake-interface scope:** Tests covering `budget.mjs`, `computeTimingResiduals`, paired probes, and error retention use injected fake clocks/stores and synthetic fixtures — **not** empirical execution, real host RSS certification, or a qualified physical probe launcher.
+- **No active executor/receipt:** `budget.mjs` explicitly refuses `dryRunSynthetic !== true`. Running the 912-prediction offline screen or any of the 6 optional paired drift probes requires separate review, registration, and explicit owner authorization.
+- **Historical test limitation (untouched):** `calibration/region-lab/pilots/service-variability-campaign-r2/campaign.test.mjs:366` inactive-receipt assertion remains unmodified and expected to fail after the completed authorized campaign. No fully green historical suite is claimed.
+- **No commit/push:** All new files and shared doc updates are left uncommitted.
+
+## 5. Stop Boundary
+
+Source-only implementation and offline contract/fault verification are **complete**. Stop here for Codex re-review before authorizing any 912-prediction offline screen, empirical analysis, or physical probe.

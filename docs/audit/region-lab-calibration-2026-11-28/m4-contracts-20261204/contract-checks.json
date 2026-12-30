@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "scope": "Offline contract arithmetic and negative controls only; not implementation, simulation or calibration evidence",
+  "checksPassed": 12,
+  "checks": [
+    "baseline protocol and representation exact hash anchors",
+    "all inherited numerical rules and validity rules unchanged",
+    "all execution activations false; no statistical PG fallback",
+    "single resource partition reconciles once",
+    "one-slot backlog includes occupied messaging",
+    "two slots allow independent reservation",
+    "return-only envelope does not extend worker occupancy",
+    "nested observation residual sums to client total once",
+    "invalid or nonfinite clocks refused",
+    "narrow identical saturation brackets pass; broad identical ones inconclusive",
+    "all baseline rungs and successful-client sample gates preserved",
+    "worked nearest-rank illustration retains mixture boundary"
+  ],
+  "negativeControlsCaught": 5,
+  "negatives": [
+    "omitted overhead detected by analytical occupancy",
+    "double-counted overhead detected",
+    "early slot release detected by expected queue wait",
+    "cross-slot serialization detected",
+    "false saturation-overlap pass detected"
+  ],
+  "nativeExecuted": false,
+  "modelChanged": false,
+  "stage8Complete": false,
+  "contractSha256": "df21f434c2f178c9bd842f044502c49430985e8ab49483d5367df070b563c476",
+  "guideSha256": "9dee57464677b4482b1de42608ea1d649ed0c0143dd3d867a01cc5e0a021f29c"
+}

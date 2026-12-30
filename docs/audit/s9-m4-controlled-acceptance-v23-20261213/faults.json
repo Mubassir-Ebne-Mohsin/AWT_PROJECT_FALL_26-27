@@ -1,0 +1,129 @@
+{
+  "scope": "OFFLINE_SOURCE_FAULT_DETECTION_V23",
+  "baselinePassed": true,
+  "repoBytesUnchanged": true,
+  "totalFaults": 17,
+  "detectedFaults": 17,
+  "allDetected": true,
+  "results": [
+    {
+      "id": "FAULT-01_RELAX_RAM_LIMIT",
+      "file": "contract.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-02_ENABLE_AUTO_RETRY",
+      "file": "contract.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-03_CLAIM_PRODUCTION_CALIBRATED",
+      "file": "evaluation.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-04_SKIP_FULL_TIER_SAMPLE_FLOOR",
+      "file": "evaluation.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-05_SKIP_DNS_FALLBACK_DOMINANCE",
+      "file": "evaluation.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-06_SKIP_BREAKER_OPEN_CHECK",
+      "file": "evaluation.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-07_SKIP_RAW_SHA_CHECK",
+      "file": "evaluation.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-08_SKIP_LOW_SUCCESS_FLOOR",
+      "file": "evaluation.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-09_SKIP_CLOCK_REVERSAL_CHECK",
+      "file": "loopback-driver.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-10_SKIP_RAM_GATE_LATCH",
+      "file": "host-gate.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-11_REGRESS_WAKEUP_CAP_TO_4096",
+      "file": "precision-wakeup.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-12_SKIP_WAKEUP_CAP_CHECK",
+      "file": "precision-wakeup.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-13_SKIP_BOUNDARY_LATE_CHECK",
+      "file": "lifecycle-projection.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-14_SKIP_SOCKET_DRAIN_WAIT",
+      "file": "loopback-driver.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-15_SKIP_DNS_UPSTREAM_LOOKUPS_CHECK",
+      "file": "evaluation.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-16_SKIP_DNS_COALESCED_CONSERVATION",
+      "file": "evaluation.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-17_SKIP_RETRY_TOKEN_BOUNDS_CHECK",
+      "file": "evaluation.mjs",
+      "syntaxValid": true,
+      "exitCode": 1,
+      "detected": true
+    }
+  ]
+}

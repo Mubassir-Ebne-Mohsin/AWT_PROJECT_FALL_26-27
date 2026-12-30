@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-08",
+  "verdict": "CHANGES_REQUIRED",
+  "findings": [
+    {
+      "id": "R1",
+      "priority": "P2",
+      "title": "Worker accepts impossible retry request and suppression counters"
+    }
+  ],
+  "checks": {
+    "pins": 27,
+    "preservedPriorAuditFiles": 34,
+    "backendSuites": 10,
+    "backendTestsPassed": 187,
+    "webTestsPassed": 642,
+    "backendTypecheckExit": 0,
+    "webTypecheckExit": 0,
+    "independentControls": [
+      "atomic-veto",
+      "jitter-precedence",
+      "epsilon",
+      "warmup-end-drain"
+    ],
+    "validOutputMatrix": 24,
+    "invalidCounterCasesAccepted": 2,
+    "stage8ProtocolVerified": true
+  },
+  "status": {
+    "stage8": "COMPLETE (frozen controlled scope)",
+    "productionCalibrated": false,
+    "stage9M3c": "IN_PROGRESS_CHANGES_REQUIRED",
+    "stage9M3dToM3e": "NOT_STARTED",
+    "stage9": "INCOMPLETE"
+  },
+  "implementationAndTestEdits": 0,
+  "physicalExperiments": 0,
+  "committed": false
+}

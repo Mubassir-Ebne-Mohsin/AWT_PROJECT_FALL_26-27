@@ -1,0 +1,25 @@
+{
+  "format": "INV03_OWNED_HOST_TREE_BUILD_PLAN_V1",
+  "status": "INACTIVE_SOURCE_REVIEW_ONLY",
+  "nativeBuildAuthorized": false,
+  "nativeLoadAuthorized": false,
+  "physicalExecutionAuthorized": false,
+  "source": "OwnedHostTree.cs",
+  "target": "C#5 .NET Framework 4.8 x64 library on Windows 10+",
+  "outputProposed": "OwnedHostTree.dll",
+  "compilerCommandProposed": [
+    "csc.exe",
+    "/nologo",
+    "/target:library",
+    "/platform:x64",
+    "/out:OwnedHostTree.dll",
+    "OwnedHostTree.cs"
+  ],
+  "mustFreezeBeforeQualification": [
+    "exact source and compiler identity",
+    "build transcript and binary SHA256",
+    "load/ABI and Job List qualification",
+    "suspended assignment, failed resume, unexpected parent exit, zero-descendant proof"
+  ],
+  "thresholdsUnchanged": true
+}

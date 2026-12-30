@@ -1,0 +1,187 @@
+{
+  "tests": [
+    "contained-watchdog-v5.test.mjs",
+    "qualification-preparation-v5.test.mjs",
+    "native-job-wire-v6.test.mjs",
+    "windows-control-host-v7.test.mjs",
+    "windows-wire-v8.test.mjs",
+    "windows-wire-takeover-v8.test.mjs",
+    "private-bootstrap-v9.test.mjs",
+    "bootstrap-corrections-v10.test.mjs",
+    "workload-v16.test.mjs",
+    "workload-package-v16.test.mjs",
+    "workload-bindings-v16.test.mjs",
+    "workload-orphan-v16.test.mjs",
+    "workload-cleanup-v16.test.mjs",
+    "workload-lifecycle-v16.test.mjs",
+    "workload-scheduling-v16.test.mjs"
+  ],
+  "passed": 240,
+  "faults": {
+    "scope": "INJECTED_BINDING_BEHAVIOR_ONLY",
+    "baselinePassed": true,
+    "baselineChecks": 34,
+    "total": 20,
+    "detected": 20,
+    "results": [
+      {
+        "id": "R1-exchange-anchor",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R1-rpc-deadline",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R1-arm-cutoff",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R2-canonical-identity",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R1-send-boundary",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R1-receive-boundary",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R1-reply-boundary",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R3-snapshot-arrival",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R3-close-event",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R3-close-time",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R3-snapshot-order",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R4-soft-deadline-leak",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R4-skip-forced-transition",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "R4-reset-hard-deadline",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "lifecycle-retain",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "lifecycle-fatal-exit",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "lifecycle-clean-model",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "scheduler-early-guard",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "scheduler-single-dispatch",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      },
+      {
+        "id": "scheduler-clamped-send",
+        "syntaxValid": true,
+        "exitCode": 1,
+        "assertionDetected": true
+      }
+    ],
+    "nativeExecuted": false
+  },
+  "syntaxFiles": [
+    "check-workload-v16.mjs",
+    "managed-wire-session-v16.mjs",
+    "prepare-workload-package-v16.mjs",
+    "private-spawner-v16.mjs",
+    "real-workload-collector-v16.mjs",
+    "real-workload-entry-v16.mjs",
+    "workload-authority-v16.mjs",
+    "workload-bindings-v16.test.mjs",
+    "workload-campaign-v16.mjs",
+    "workload-cleanup-v16.test.mjs",
+    "workload-cli-v16.mjs",
+    "workload-contract-v16.mjs",
+    "workload-evaluation-v16.mjs",
+    "workload-fixture-v16.mjs",
+    "workload-host-gate-v16.mjs",
+    "workload-host-power-v16.mjs",
+    "workload-lifecycle-v16.mjs",
+    "workload-lifecycle-v16.test.mjs",
+    "workload-orphan-v16.test.mjs",
+    "workload-package-v16.test.mjs",
+    "workload-scheduling-v16.test.mjs",
+    "workload-session-v16.mjs",
+    "workload-v16.test.mjs"
+  ],
+  "preservedV15Pins": 249,
+  "preservedV15ResultHashes": 40,
+  "packet": {
+    "packetSha256": "3ea04c33a6a7ac4f3fafd1cbcc8e16cf0881642c1a46b51f7889546454a68f86",
+    "verified": true,
+    "pins": 274,
+    "runtimeClosure": 19,
+    "nativeExecuted": false,
+    "receiptActivated": false
+  },
+  "planSha256": "233c5e907087f25f753385453ad8f4b1f07fa880212191c37221a386a911baa9",
+  "attemptsConsumed": 0
+}

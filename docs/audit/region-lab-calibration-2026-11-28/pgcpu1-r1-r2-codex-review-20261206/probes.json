@@ -1,0 +1,179 @@
+{
+  "kind": "independent-r1-r2-offline-probes",
+  "results": [
+    {
+      "check": "R1 declared retained stop lifecycle",
+      "passed": true,
+      "normalStopProfile": "pgctl-stop",
+      "frameStates": [
+        "PLAN_ARMED",
+        "CREATED_SUSPENDED_CONTAINED",
+        "IDENTITY_BOUND",
+        "OWNERSHIP_READY",
+        "RESUME_COMMITTED",
+        "EXIT_OBSERVED"
+      ],
+      "jobIndex": 33,
+      "bootstrapIndex": 34,
+      "releaseIndex": 38,
+      "closed": true,
+      "runtimeConsistent": true
+    },
+    {
+      "check": "R2 clean sync",
+      "passed": true,
+      "snapshot": {
+        "format": "pgcpu1-observed-transport-snapshot-v2",
+        "pendingIds": [],
+        "records": [],
+        "closed": true,
+        "portClosed": true,
+        "rawTransportFailed": true,
+        "failed": false,
+        "genuineFailure": false,
+        "unexpectedClose": false,
+        "protocolFailure": false,
+        "preCloseFailure": false,
+        "portCloseJoinTimedOut": false,
+        "expectedCloseArmed": true,
+        "closeClassification": "expected-close",
+        "failureReason": null,
+        "exitObserved": true,
+        "exitIdentityMatched": true,
+        "unresolvedCount": 0,
+        "physicalExecutionAuthorized": false
+      }
+    },
+    {
+      "check": "R2 clean async",
+      "passed": true,
+      "snapshot": {
+        "format": "pgcpu1-observed-transport-snapshot-v2",
+        "pendingIds": [],
+        "records": [],
+        "closed": true,
+        "portClosed": true,
+        "rawTransportFailed": true,
+        "failed": false,
+        "genuineFailure": false,
+        "unexpectedClose": false,
+        "protocolFailure": false,
+        "preCloseFailure": false,
+        "portCloseJoinTimedOut": false,
+        "expectedCloseArmed": true,
+        "closeClassification": "expected-close",
+        "failureReason": null,
+        "exitObserved": true,
+        "exitIdentityMatched": true,
+        "unresolvedCount": 0,
+        "physicalExecutionAuthorized": false
+      }
+    },
+    {
+      "check": "R2 clean during-terminate",
+      "passed": true,
+      "snapshot": {
+        "format": "pgcpu1-observed-transport-snapshot-v2",
+        "pendingIds": [],
+        "records": [],
+        "closed": true,
+        "portClosed": true,
+        "rawTransportFailed": true,
+        "failed": false,
+        "genuineFailure": false,
+        "unexpectedClose": false,
+        "protocolFailure": false,
+        "preCloseFailure": false,
+        "portCloseJoinTimedOut": false,
+        "expectedCloseArmed": true,
+        "closeClassification": "expected-close",
+        "failureReason": null,
+        "exitObserved": true,
+        "exitIdentityMatched": true,
+        "unresolvedCount": 0,
+        "physicalExecutionAuthorized": false
+      }
+    },
+    {
+      "check": "R2 rejects early-close",
+      "passed": true,
+      "failed": true,
+      "unresolvedCount": 0,
+      "timeout": false
+    },
+    {
+      "check": "R2 rejects messageerror",
+      "passed": true,
+      "failed": true,
+      "unresolvedCount": 0,
+      "timeout": false
+    },
+    {
+      "check": "R2 rejects invalid-reply",
+      "passed": true,
+      "failed": true,
+      "unresolvedCount": 0,
+      "timeout": false
+    },
+    {
+      "check": "R2 rejects pending-rpc",
+      "passed": true,
+      "failed": false,
+      "unresolvedCount": 1,
+      "timeout": false
+    },
+    {
+      "check": "R2 rejects timeout",
+      "passed": true,
+      "failed": true,
+      "unresolvedCount": 0,
+      "timeout": true
+    },
+    {
+      "check": "F4 rejects {\"workerExitCode\":7,\"samplerExitCode\":7}",
+      "passed": true,
+      "cleanupComplete": false
+    },
+    {
+      "check": "F4 rejects {\"missingWorkerExitRecord\":true}",
+      "passed": true,
+      "cleanupComplete": false
+    },
+    {
+      "check": "F5 missing emergency evidence",
+      "passed": true,
+      "cleanupComplete": false,
+      "verified": false
+    },
+    {
+      "check": "R1 required-seal counterexample: extra-normal-stop-process",
+      "remainingBlocker": true,
+      "acquisitionSealed": false,
+      "cleanupComplete": true,
+      "metadataConsistent": true,
+      "normalStopTotalProcesses": 2,
+      "normalStopActiveLimit": 1024,
+      "verification": {
+        "savedEvidenceConsistent": true,
+        "physicalQualificationAccepted": false,
+        "stage8Complete": false
+      }
+    },
+    {
+      "check": "R1 required-seal counterexample: changed-job-limit",
+      "remainingBlocker": true,
+      "acquisitionSealed": false,
+      "cleanupComplete": true,
+      "metadataConsistent": true,
+      "normalStopTotalProcesses": 1,
+      "normalStopActiveLimit": 2048,
+      "verification": {
+        "savedEvidenceConsistent": true,
+        "physicalQualificationAccepted": false,
+        "stage8Complete": false
+      }
+    }
+  ],
+  "nativeExecuted": false,
+  "physicalAttempts": 0
+}

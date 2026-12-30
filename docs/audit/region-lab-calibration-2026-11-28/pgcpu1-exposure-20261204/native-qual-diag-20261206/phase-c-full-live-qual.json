@@ -1,0 +1,357 @@
+{
+  "format": "pgcpu1-phase-c-full-live-qual-v1",
+  "passed": true,
+  "acqClose": {
+    "transportClosed": true,
+    "complete": false,
+    "nativePending": true,
+    "physicalQualified": false
+  },
+  "obsClose": {
+    "evidenceConsistent": true,
+    "complete": false,
+    "nativePending": true,
+    "physicalQualified": false
+  },
+  "allDescPagesValid": true,
+  "descendantPageFormats": {
+    "initdb-1": {
+      "format": "pgcpu1-held-descendant-page-v1",
+      "totalProcesses": 13,
+      "capturedDescendants": 12,
+      "reason": null
+    },
+    "pgctl-start-1": {
+      "format": "pgcpu1-held-descendant-page-v1",
+      "totalProcesses": 16,
+      "capturedDescendants": 15,
+      "reason": null
+    },
+    "createdb-1": {
+      "format": "pgcpu1-held-descendant-page-v1",
+      "totalProcesses": 2,
+      "capturedDescendants": 1,
+      "reason": null
+    },
+    "power-helper-1": {
+      "format": "pgcpu1-held-descendant-page-v1",
+      "totalProcesses": 1,
+      "capturedDescendants": 0,
+      "reason": null
+    },
+    "pgctl-stop-1": {
+      "format": "pgcpu1-held-descendant-page-v1",
+      "totalProcesses": 2,
+      "capturedDescendants": 1,
+      "reason": null
+    }
+  },
+  "heldProcessCount": 35,
+  "missingStartInEtw": [],
+  "missingExitInEtw": [],
+  "etw": {
+    "frames": 2232,
+    "decoded": 2232,
+    "byKind": {
+      "start": 35,
+      "exit": 35,
+      "module": 1086,
+      "unload": 1076
+    },
+    "uniqueDllCount": 89,
+    "ignoredEvents": 0,
+    "eventsLost": 0,
+    "realtimeBuffersLost": 0,
+    "cachedSchemas": [
+      "22fb2cd6-0e7b-422b-a0c7-2fad1fd0e716:1:4:1",
+      "22fb2cd6-0e7b-422b-a0c7-2fad1fd0e716:5:0:0",
+      "22fb2cd6-0e7b-422b-a0c7-2fad1fd0e716:6:0:0",
+      "22fb2cd6-0e7b-422b-a0c7-2fad1fd0e716:2:2:2"
+    ],
+    "wireBytes": 3366819,
+    "faults": [],
+    "sourceFaults": []
+  },
+  "baselines": {
+    "parentModuleCount": 39,
+    "brokerModuleCount": 46
+  },
+  "sidecarSizing": {
+    "plainJsonBytes": 1834174,
+    "plainJsonMiB": 1.749,
+    "dagGzipBytes": 926144,
+    "dagGzipKiB": 904.44,
+    "dagGzipMiB": 0.8832,
+    "under16MiBBudget": true,
+    "compressionRatio": 1.98,
+    "dagRoundtripOk": true
+  },
+  "sqlOracle": {
+    "backendPid": 22460,
+    "checksum": "202810434377360",
+    "matchesExpected": true,
+    "elapsedMs": 27.35
+  },
+  "powerHelper": {
+    "stdout": "Online",
+    "verified": true,
+    "totalProcesses": 1
+  },
+  "stopPostgres": {
+    "stopped": true,
+    "fallbackJobTerminated": false,
+    "pidFileAbsent": true,
+    "listenerAbsent": true,
+    "postmasterExited": true
+  },
+  "acqPipeBytes": 260402,
+  "obsStderr": "",
+  "acqStderr": "",
+  "steps": [
+    {
+      "step": "obs-open",
+      "atMs": 522,
+      "data": {
+        "armed": true,
+        "armedQpc": "419930482189",
+        "pid": 132,
+        "uncertaintyMs": 0.1395
+      }
+    },
+    {
+      "step": "obs-arm-broker",
+      "atMs": 523,
+      "data": {
+        "registered": true
+      }
+    },
+    {
+      "step": "obs-parent-baseline",
+      "atMs": 528,
+      "data": {
+        "pathCount": 39,
+        "pathsSha256": "78846aa2851234fe410c4bb37cc50b7b39c8ceb0c24036ae037fedac77a96e7f"
+      }
+    },
+    {
+      "step": "obs-main-thread-check",
+      "atMs": 530,
+      "data": {
+        "beforeQpc": "419930561908",
+        "challenge": "cfc67b9629d3f886af42e8433a1a8479fb30e528a2244a16a3cd2e31f36d1ffb",
+        "creationToken": "134410428409181428",
+        "heldAlive": true,
+        "osThreadId": 15432,
+        "pid": 10352,
+        "threadCreationToken": "134410428409181446",
+        "throughQpc": "419930564847"
+      }
+    },
+    {
+      "step": "obs-worker-thread-check",
+      "atMs": 552,
+      "data": {
+        "osThreadId": 4508,
+        "verified": {
+          "beforeQpc": "419930783473",
+          "challenge": "e1730bac29e3c5715e36fd0245ea0126ce1b75984f7391d82c1a5ff3089c3a2e",
+          "creationToken": "134410428409181428",
+          "heldAlive": true,
+          "osThreadId": 4508,
+          "pid": 10352,
+          "threadCreationToken": "134410428414666949",
+          "throughQpc": "419930783696"
+        }
+      }
+    },
+    {
+      "step": "acq-startup",
+      "atMs": 618,
+      "data": {
+        "pid": 24960,
+        "birth": "134410428414890807",
+        "uncertaintyMs": 0.1084
+      }
+    },
+    {
+      "step": "obs-bind",
+      "atMs": 630,
+      "data": {
+        "bound": true,
+        "policySha256": "7f6dd30b53b4a49b197638081efd41540f5449e21f2820b30af360746695b0eb"
+      }
+    },
+    {
+      "step": "acq-bind",
+      "atMs": 637,
+      "data": {
+        "complete": false,
+        "nativePending": true,
+        "normalStopSha256": "0818f64bc8a72c39f5114b22f1b474bc7acd9ba46dc76b39ab861c964e99ac24",
+        "planSha256": "659f3840862f13cee4e3ff0342de5f7e4d9e963f1200f18502ed69a2582bbed8"
+      }
+    },
+    {
+      "step": "obs-drain-0",
+      "atMs": 2665,
+      "data": {
+        "delivered": 52,
+        "ignoredEvents": 0,
+        "latestSequence": 52,
+        "sourceFault": null,
+        "sourceInvalid": false
+      }
+    },
+    {
+      "step": "obs-broker-baseline",
+      "atMs": 2668,
+      "data": {
+        "pathCount": 46,
+        "pathsSha256": "d0698b1ab2c2b286fdf70f5d9cb3ca3f6a857f8616f72849ddedc10c435412a8"
+      }
+    },
+    {
+      "step": "launch:initdb-1",
+      "atMs": 9143,
+      "data": {
+        "profile": "initdb",
+        "pid": 1968,
+        "exited": true,
+        "exitCode": 0
+      }
+    },
+    {
+      "step": "drain:after-initdb",
+      "atMs": 9186,
+      "data": {
+        "delivered": 652,
+        "latestSequence": 704,
+        "ignoredEvents": 0,
+        "sourceInvalid": false,
+        "sourceFault": null
+      }
+    },
+    {
+      "step": "launch:pgctl-start-1",
+      "atMs": 9508,
+      "data": {
+        "profile": "pgctl-start",
+        "pid": 16196,
+        "exited": true,
+        "exitCode": 0
+      }
+    },
+    {
+      "step": "adopt-postgres",
+      "atMs": 9523,
+      "data": {
+        "pid": 15476,
+        "birth": "134410428502098226"
+      }
+    },
+    {
+      "step": "drain:after-pgctl-start",
+      "atMs": 9523,
+      "data": {
+        "delivered": 0,
+        "latestSequence": 704,
+        "ignoredEvents": 0,
+        "sourceInvalid": false,
+        "sourceFault": null
+      }
+    },
+    {
+      "step": "launch:createdb-1",
+      "atMs": 9779,
+      "data": {
+        "profile": "createdb",
+        "pid": 4488,
+        "exited": true,
+        "exitCode": 0
+      }
+    },
+    {
+      "step": "drain:after-createdb",
+      "atMs": 9834,
+      "data": {
+        "delivered": 680,
+        "latestSequence": 1384,
+        "ignoredEvents": 0,
+        "sourceInvalid": false,
+        "sourceFault": null
+      }
+    },
+    {
+      "step": "sql-oracle",
+      "atMs": 9999,
+      "data": {
+        "backendPid": 22460,
+        "checksum": "202810434377360",
+        "matchesExpected": true,
+        "elapsedMs": 27.35
+      }
+    },
+    {
+      "step": "launch:power-helper-1",
+      "atMs": 10063,
+      "data": {
+        "profile": "power-helper",
+        "pid": 4592,
+        "exited": true,
+        "exitCode": 0
+      }
+    },
+    {
+      "step": "power-helper",
+      "atMs": 10069,
+      "data": {
+        "stdout": "Online",
+        "verified": true,
+        "totalProcesses": 1
+      }
+    },
+    {
+      "step": "drain:after-power",
+      "atMs": 10070,
+      "data": {
+        "delivered": 0,
+        "latestSequence": 1384,
+        "ignoredEvents": 0,
+        "sourceInvalid": false,
+        "sourceFault": null
+      }
+    },
+    {
+      "step": "launch:pgctl-stop-1",
+      "atMs": 11268,
+      "data": {
+        "profile": "pgctl-stop",
+        "pid": 19144,
+        "exited": true,
+        "exitCode": 0
+      }
+    },
+    {
+      "step": "stop-postgres",
+      "atMs": 11270,
+      "data": {
+        "stopped": true,
+        "fallbackJobTerminated": false,
+        "pidFileAbsent": true,
+        "listenerAbsent": true,
+        "postmasterExited": true
+      }
+    },
+    {
+      "step": "drain:pre-seal",
+      "atMs": 11489,
+      "data": {
+        "delivered": 141,
+        "latestSequence": 1525,
+        "ignoredEvents": 0,
+        "sourceInvalid": false,
+        "sourceFault": null
+      }
+    }
+  ]
+}

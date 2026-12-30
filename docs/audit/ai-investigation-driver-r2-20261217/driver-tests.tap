@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: direct client gets user while TypeORM retains username
+ok 1 - direct client gets user while TypeORM retains username
+  ---
+  duration_ms: 0.6883
+  type: 'test'
+  ...
+# Subtest: actual pg configuration parser receives all original timeout values
+ok 2 - actual pg configuration parser receives all original timeout values
+  ---
+  duration_ms: 56.3899
+  type: 'test'
+  ...
+# Subtest: direct helper rejects owner databases, ports, hosts and usernames
+ok 3 - direct helper rejects owner databases, ports, hosts and usernames
+  ---
+  duration_ms: 1.2397
+  type: 'test'
+  ...
+# Subtest: preserved old mapping reproduces missing user under the original sanitized environment
+ok 4 - preserved old mapping reproduces missing user under the original sanitized environment
+  ---
+  duration_ms: 115.1926
+  type: 'test'
+  ...
+# Subtest: connection is verified before create and closed after success
+ok 5 - connection is verified before create and closed after success
+  ---
+  duration_ms: 2.0003
+  type: 'test'
+  ...
+# Subtest: failed connect now closes the client; preserved old block fails this regression
+ok 6 - failed connect now closes the client; preserved old block fails this regression
+  ---
+  duration_ms: 1.3712
+  type: 'test'
+  ...
+# Subtest: fresh packet approval stays inactive until explicitly authorized
+ok 7 - fresh packet approval stays inactive until explicitly authorized
+  ---
+  duration_ms: 1.6175
+  type: 'test'
+  ...
+# Subtest: active approval must bind this exact packet, run and single attempt
+ok 8 - active approval must bind this exact packet, run and single attempt
+  ---
+  duration_ms: 0.3146
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 251.9189

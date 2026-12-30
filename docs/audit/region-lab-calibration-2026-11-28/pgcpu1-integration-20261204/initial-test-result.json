@@ -1,0 +1,7 @@
+{
+  "tests": 14,
+  "passed": 13,
+  "failed": 1,
+  "issue": "New changed-plan fixture also changed registration digest; manifest binding rejected before intended CELL_PLAN guard.",
+  "correction": "Keep the independently pinned original registration and bind the modified artifact manifest to it, preserving strict CELL_PLAN failure assertion."
+}

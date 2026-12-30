@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.isPreviewRoute = exports.PreviewThrottle = exports.PREVIEW_THROTTLE_LIMIT = void 0;
+const common_1 = require("@nestjs/common");
+const PREVIEW_THROTTLE_KEY = "throttle:previewBucket";
+exports.PREVIEW_THROTTLE_LIMIT = 90;
+const PreviewThrottle = () => (0, common_1.SetMetadata)(PREVIEW_THROTTLE_KEY, true);
+exports.PreviewThrottle = PreviewThrottle;
+const isPreviewRoute = (context) => Reflect.getMetadata(PREVIEW_THROTTLE_KEY, context.getHandler()) === true;
+exports.isPreviewRoute = isPreviewRoute;

@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: network allowlist excludes owner services and all remote providers
+ok 1 - network allowlist excludes owner services and all remote providers
+  ---
+  duration_ms: 1.1701
+  type: 'test'
+  ...
+# Subtest: compiler-free guard refuses a loaded compiler without actually loading it
+ok 2 - compiler-free guard refuses a loaded compiler without actually loading it
+  ---
+  duration_ms: 1.3132
+  type: 'test'
+  ...
+# Subtest: phase verifier accepts only complete registered results
+ok 3 - phase verifier accepts only complete registered results
+  ---
+  duration_ms: 10.7643
+  type: 'test'
+  ...
+# Subtest: raw memory evidence enforces exact floor and ordered samples
+ok 4 - raw memory evidence enforces exact floor and ordered samples
+  ---
+  duration_ms: 1.5423
+  type: 'test'
+  ...
+# Subtest: streaming hash detects changed bytes
+ok 5 - streaming hash detects changed bytes
+  ---
+  duration_ms: 15.0017
+  type: 'test'
+  ...
+# Subtest: actual browser bundle mounts and reveals disabled inference without a POST
+ok 6 - actual browser bundle mounts and reveals disabled inference without a POST
+  ---
+  duration_ms: 3317.986
+  type: 'test'
+  ...
+# Subtest: registration preserves exactly one 8+4 check attempt, unchanged safety gates, no live authorization
+ok 7 - registration preserves exactly one 8+4 check attempt, unchanged safety gates, no live authorization
+  ---
+  duration_ms: 1.3623
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3588.0787

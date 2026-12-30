@@ -1,0 +1,10 @@
+import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';import{registerHooks}from'node:module';import{pathToFileURL}from'node:url';
+const file='C:/ADVANCED WEB TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/timing-r2-diag-part-a.test.mjs',url=pathToFileURL(file).href;
+registerHooks({load(u,c,next){if(u===url){const orig=fs.readFileSync(file,'utf8');const source=orig.replace("import test from 'node:test';","const test = () => {}; ")+ '\nexport {runSyntheticPhase1};\n';return{format:'module',source,shortCircuit:true}}return next(u,c)}});
+const{runSyntheticPhase1}=await import(url);
+const budget=await runSyntheticPhase1({captureOn:true,maxDiagnosticWireLogBytes:900,sampleBehavior:()=>({})});
+assert.equal(budget.diag.sessionTelemetry.diagnosticBudgetExceeded,true);assert.equal(budget.phase1Result.completedCount,30);assert.equal(budget.phase1Result.samples.every(s=>s.valid),true);
+const unknown=await runSyntheticPhase1({captureOn:true,sampleBehavior:()=>({stdout:'Unknown\n'})});
+assert.equal(unknown.phase1Result.completedCount,30);assert.equal(unknown.phase1Result.samples.every(s=>s.acPower===null),true);assert.equal(unknown.diag.classification.classification,'INCONCLUSIVE_NO_RECURRENCE_IN_30_SAMPLES');
+const result={budget:{limit:900,completedSamples:budget.phase1Result.completedCount,budgetFault:budget.diag.sessionTelemetry.diagnosticBudgetFault,classification:budget.diag.classification},unknownPower:{completedSamples:unknown.phase1Result.completedCount,powerValues:unknown.phase1Result.samples.map(s=>s.acPower),classification:unknown.diag.classification,cleanupProof:unknown.phase1Result.cleanupProof},nativeExecutions:0};
+fs.writeFileSync(new URL('./codex-diag-part-a-v2-independent-evidence.json',import.meta.url),JSON.stringify(result,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify(result,null,2));

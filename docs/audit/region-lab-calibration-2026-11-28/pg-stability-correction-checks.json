@@ -1,0 +1,70 @@
+{
+  "kind": "synthetic-correction-engineering-only",
+  "faults": [
+    {
+      "name": "original double sampled pool",
+      "caught": true,
+      "status": 1,
+      "output": "✖ advancing pool clock uses exactly one acquisition observation across record/event (11.1307ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 326.5155\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\pg-stability-correction.test.mjs:15:1\n✖ advancing pool clock uses exactly one acquisition observation across record/event (11.1307ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  0.12 !== 0.11\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pg-stability-correction.test.mjs:20:113)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 0.12,\n    expected: 0.11,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "original early dispatch",
+      "caught": true,
+      "status": 1,
+      "output": "✖ fractional deadlines with early timer callbacks never send before schedule (184.4254ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 388.1679\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\pg-stability-correction.test.mjs:24:1\n✖ fractional deadlines with early timer callbacks never send before schedule (184.4254ms)\n  AssertionError [ERR_ASSERTION]: early root 0\n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pg-stability-correction.test.mjs:26:70)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: '==',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "name": "disabled timeout deadline recheck",
+      "caught": true,
+      "status": 1,
+      "output": "✖ early callback correction preserves timeout even after late query finishes (249.3654ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 522.769\n\n✖ failing tests:\n\ntest at calibration\\region-lab\\test\\pg-stability-correction.test.mjs:29:1\n✖ early callback correction preserves timeout even after late query finishes (249.3654ms)\n  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n  \n    assert.ok(raw.clients[id].clientTerminalParent>=raw.clients[id].scheduledParent+1000)\n  \n      at TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/test/pg-stability-correction.test.mjs:29:291)\n      at async Test.run (node:internal/test_runner/test:1125:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: '==',\n    diff: 'simple'\n  }\n"
+    }
+  ],
+  "syntax": [
+    {
+      "file": "calibration/region-lab/lib/pg-stability-correction-pool.mjs",
+      "status": 0
+    },
+    {
+      "file": "calibration/region-lab/lib/pg-stability-correction-collector.mjs",
+      "status": 0
+    },
+    {
+      "file": "calibration/region-lab/test/pg-stability-correction.test.mjs",
+      "status": 0
+    }
+  ],
+  "lint": [
+    {
+      "file": "calibration/region-lab/lib/pg-stability-correction-pool.mjs",
+      "messages": []
+    },
+    {
+      "file": "calibration/region-lab/lib/pg-stability-correction-collector.mjs",
+      "messages": []
+    },
+    {
+      "file": "calibration/region-lab/test/pg-stability-correction.test.mjs",
+      "messages": []
+    }
+  ],
+  "frozenSourceHashesVerified": 10,
+  "savedArtifactHashesVerified": 22,
+  "candidateHashes": {
+    "calibration/region-lab/lib/pg-stability-correction-pool.mjs": "f9ab762b3cf10177e69909265674cbf12f7de7108cebf68ff45d1d6b137a3a76",
+    "calibration/region-lab/lib/pg-stability-correction-collector.mjs": "070bc17ce8f920ad022ee316944807923f0eff645a4d53d4504049047ba8db3d",
+    "calibration/region-lab/test/pg-stability-correction.test.mjs": "25965095173022437f0b4f6c27e6033b90ba575b960d61a057a7dee8073c2437"
+  },
+  "initialFailure": "New early-callback timeout regression initially failed (6/7 pass); candidate timeout deadline recheck added without changing assertion.",
+  "measurementExecuted": false,
+  "physicalTimingReadiness": false,
+  "suite": {
+    "tests": 32,
+    "passed": 32,
+    "failed": 0,
+    "originalTestsPreserved": 25,
+    "newBoundaryTests": 7
+  },
+  "initialLintFailure": "Unused Worker import in new synthetic collector removed; final syntax/lint clean.",
+  "faultAssertionsConfirmed": true
+}

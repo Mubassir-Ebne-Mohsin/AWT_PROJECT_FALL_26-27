@@ -1,0 +1,665 @@
+{
+  "status": "VERIFIED_VALID_DIAGNOSTIC_STATIONARY_DISTRIBUTION_NOT_SUPPORTED",
+  "verification": {
+    "verified": true,
+    "classification": "stationary_distribution_not_supported",
+    "testOnly": false,
+    "files": 41,
+    "cellsVerified": 18,
+    "nativeExecuted": false,
+    "stage8Complete": false
+  },
+  "runId": "pg-stability-r3-20261204-timestamp1",
+  "packageSha256": "58dbc4cad5a9373a7c9c2e26ba914e3981b26a361ba1319b98d95978e4af57cb",
+  "attemptConsumed": true,
+  "cellsExecuted": 18,
+  "cellsValid": 18,
+  "notExecuted": 0,
+  "sourceStable": true,
+  "sourcePinsVerified": 64,
+  "issues": [],
+  "dependenceFlags": 24,
+  "dependenceFlaggedCells": 10,
+  "failedContrasts": 26,
+  "totalContrasts": 72,
+  "grouped": [
+    {
+      "query": "sleep",
+      "rps": 40,
+      "seeds": [
+        6011,
+        6029,
+        6047
+      ],
+      "queryMeanRangeMs": [
+        17.973895620437844,
+        18.25307840617014
+      ],
+      "queryP95RangeMs": [
+        25.618000000016764,
+        25.95490000001155
+      ],
+      "checkoutMeanRangeMs": [
+        1.6118970802920551,
+        2.1739329081633794
+      ]
+    },
+    {
+      "query": "sleep",
+      "rps": 80,
+      "seeds": [
+        6011,
+        6029,
+        6047
+      ],
+      "queryMeanRangeMs": [
+        16.963382471627117,
+        17.127789093298233
+      ],
+      "queryP95RangeMs": [
+        25.12249999999767,
+        25.670899999997346
+      ],
+      "checkoutMeanRangeMs": [
+        6.873829172142048,
+        8.505913663844993
+      ]
+    },
+    {
+      "query": "sleep",
+      "rps": 220,
+      "seeds": [
+        6011,
+        6029,
+        6047
+      ],
+      "queryMeanRangeMs": [
+        15.85755509554109,
+        15.865029014307662
+      ],
+      "queryP95RangeMs": [
+        16.614800000039395,
+        16.666599999996834
+      ],
+      "checkoutMeanRangeMs": [
+        1012.7037633545323,
+        1013.8331792828684
+      ]
+    },
+    {
+      "query": "control",
+      "rps": 40,
+      "seeds": [
+        6011,
+        6029,
+        6047
+      ],
+      "queryMeanRangeMs": [
+        0.6685336734695664,
+        0.7109778920308403
+      ],
+      "queryP95RangeMs": [
+        1.0622999999905005,
+        1.121499999979278
+      ],
+      "checkoutMeanRangeMs": [
+        0.23172185090035297,
+        0.5875581508519926
+      ]
+    },
+    {
+      "query": "control",
+      "rps": 80,
+      "seeds": [
+        6011,
+        6029,
+        6047
+      ],
+      "queryMeanRangeMs": [
+        0.5460862547296016,
+        0.5524752116080079
+      ],
+      "queryP95RangeMs": [
+        0.8641000000061467,
+        0.9283000000286847
+      ],
+      "checkoutMeanRangeMs": [
+        0.07066784363238829,
+        0.07196412614976427
+      ]
+    },
+    {
+      "query": "control",
+      "rps": 220,
+      "seeds": [
+        6011,
+        6029,
+        6047
+      ],
+      "queryMeanRangeMs": [
+        0.34720004428670387,
+        0.38555100233093803
+      ],
+      "queryP95RangeMs": [
+        0.5887999999977183,
+        0.6548000000184402
+      ],
+      "checkoutMeanRangeMs": [
+        0.04579884853863693,
+        0.04933319347392277
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "cell": {
+        "cellId": "pg-stability-r1-sleep-40-seed6011",
+        "query": "sleep",
+        "rps": 40,
+        "seed": 6011,
+        "repetition": 1,
+        "position": 1
+      },
+      "valid": true,
+      "queryMeanMs": 18.180996173469396,
+      "queryP95Ms": 25.90230000000156,
+      "checkoutWaitMeanMs": 2.1739329081633794,
+      "sampleCount": 392,
+      "runtimeProofValid": true,
+      "clientOutcomes": {
+        "success": 605,
+        "timeout": 0,
+        "queue_full": 0,
+        "error": 0,
+        "not_sent": 0
+      }
+    },
+    {
+      "cell": {
+        "cellId": "pg-stability-r1-control-80-seed6011",
+        "query": "control",
+        "rps": 80,
+        "seed": 6011,
+        "repetition": 1,
+        "position": 2
+      },
+      "valid": true,
+      "queryMeanMs": 0.5515542706964494,
+      "queryP95Ms": 0.8715999999985797,
+      "checkoutWaitMeanMs": 0.07196412614976427,
+      "sampleCount": 761,
+      "runtimeProofValid": true,
+      "clientOutcomes": {
+        "success": 1188,
+        "timeout": 0,
+        "queue_full": 0,
+        "error": 0,
+        "not_sent": 0
+      }
+    },
+    {
+      "cell": {
+        "cellId": "pg-stability-r1-sleep-220-seed6011",
+        "query": "sleep",
+        "rps": 220,
+        "seed": 6011,
+        "repetition": 1,
+        "position": 3
+      },
+      "valid": true,
+      "queryMeanMs": 15.85755509554109,
+      "queryP95Ms": 16.656299999987823,
+      "checkoutWaitMeanMs": 1013.0281256369432,
+      "sampleCount": 1256,
+      "runtimeProofValid": true,
+      "clientOutcomes": {
+        "success": 352,
+        "timeout": 1656,
+        "queue_full": 1267,
+        "error": 0,
+        "not_sent": 0
+      }
+    },
+    {
+      "cell": {
+        "cellId": "pg-stability-r1-control-40-seed6011",
+        "query": "control",
+        "rps": 40,
+        "seed": 6011,
+        "repetition": 1,
+        "position": 4
+      },
+      "valid": true,
+      "queryMeanMs": 0.6685336734695664,
+      "queryP95Ms": 1.0622999999905005,
+      "checkoutWaitMeanMs": 0.38537678571458167,
+      "sampleCount": 392,
+      "runtimeProofValid": true,
+      "clientOutcomes": {
+        "success": 605,
+        "timeout": 0,
+        "queue_full": 0,
+        "error": 0,
+        "not_sent": 0
+      }
+    },
+    {
+      "cell": {
+        "cellId": "pg-stability-r1-sleep-80-seed6011",
+        "query": "sleep",
+        "rps": 80,
+        "seed": 6011,
+        "repetition": 1,
+        "position": 5
+      },
+      "valid": true,
+      "queryMeanMs": 17.127789093298233,
+      "queryP95Ms": 25.670899999997346,
+      "checkoutWaitMeanMs": 6.873829172142048,
+      "sampleCount": 761,
+      "runtimeProofValid": true,
+      "clientOutcomes": {
+        "success": 1188,
+        "timeout": 0,
+        "queue_full": 0,
+        "error": 0,
+        "not_sent": 0
+      }
+    },
+    {
+      "cell": {
+        "cellId": "pg-stability-r1-control-220-seed6011",
+        "query": "control",
+        "rps": 220,
+        "seed": 6011,
+        "repetition": 1,
+        "position": 6
+      },
+      "valid": true,
+      "queryMeanMs": 0.3738759819413593,
+      "queryP95Ms": 0.6371999999973923,
+      "checkoutWaitMeanMs": 0.0487744469523433,
+      "sampleCount": 2215,
+      "runtimeProofValid": true,
+      "clientOutcomes": {
+        "success": 3275,
+        "timeout": 0,
+        "queue_full": 0,
+        "error": 0,
+        "not_sent": 0
+      }
+    },
+    {
+      "cell": {
+        "cellId": "pg-stability-r1-control-220-seed6029",
+        "query": "control",
+        "rps": 220,
+        "seed": 6029,
+        "repetition": 2,
+        "position": 1
+      },
+      "valid": true,
+      "queryMeanMs": 0.34720004428670387,
+      "queryP95Ms": 0.5887999999977183,
+      "checkoutWaitMeanMs": 0.04579884853863693,
+      "sampleCount": 2258,
+      "runtimeProofValid": true,
+      "clientOutcomes": {
+        "success": 3319,
+        "timeout": 0,
+        "queue_full": 0,
+        "error": 0,
+        "not_sent": 0
+      }
+    },
+    {
+      "cell": {
+        "cellId": "pg-stability-r1-sleep-80-seed6029",
+        "query": "sleep",
+        "rps": 80,
+        "seed": 6029,
+        "repetition": 2,
+        "position": 2
+      },
+      "valid": true,
+      "queryMeanMs": 16.963382471627117,
+      "queryP95Ms": 25.12249999999767,
+      "checkoutWaitMeanMs": 8.007714627994261,
+      "sampleCount": 793,
+      "runtimeProofValid": true,
+      "clientOutcomes": {
+        "success": 1211,
+        "timeout": 0,
+        "queue_full": 0,
+        "error": 0,
+        "not_sent": 0
+      }
+    },
+    {
+      "cell": {
+        "cellId": "pg-stability-r1-control-40-seed6029",
+        "query": "control",
+        "rps": 40,
+        "seed": 6029,
+        "repetition": 2,
+        "position": 3
+      },
+      "valid": true,
+      "queryMeanMs": 0.7109778920308403,
+      "queryP95Ms": 1.121499999979278,
+      "checkoutWaitMeanMs": 0.23172185090035297,
+      "sampleCount": 389,
+      "runtimeProofValid": true,
+      "clientOutcomes": {
+        "success": 604,
+        "timeout": 0,
+        "queue_full": 0,
+        "error": 0,
+        "not_sent": 0
+      }
+    },
+    {
+      "cell": {
+        "cellId": "pg-stability-r1-sleep-220-seed6029",
+        "query": "sleep",
+        "rps": 220,
+        "seed": 6029,
+        "repetition": 2,
+        "position": 4
+      },
+      "valid": true,
+      "queryMeanMs": 15.859702788844665,
+      "queryP95Ms": 16.666599999996834,
+      "checkoutWaitMeanMs": 1013.8331792828684,
+      "sampleCount": 1255,
+      "runtimeProofValid": true,
+      "clientOutcomes": {
+        "success": 284,
+        "timeout": 1724,
+        "queue_full": 1311,
+        "error": 0,
+        "not_sent": 0
+      }
+    },
+    {
+      "cell": {
+        "cellId": "pg-stability-r1-control-80-seed6029",
+        "query": "control",
+        "rps": 80,
+        "seed": 6029,
+        "repetition": 2,
+        "position": 5
+      },
+      "valid": true,
+      "queryMeanMs": 0.5460862547296016,
+      "queryP95Ms": 0.8641000000061467,
+      "checkoutWaitMeanMs": 0.07066784363238829,
+      "sampleCount": 793,
+      "runtimeProofValid": true,
+      "clientOutcomes": {
+        "success": 1211,
+        "timeout": 0,
+        "queue_full": 0,
+        "error": 0,
+        "not_sent": 0
+      }
+    },
+    {
+      "cell": {
+        "cellId": "pg-stability-r1-sleep-40-seed6029",
+        "query": "sleep",
+        "rps": 40,
+        "seed": 6029,
+        "repetition": 2,
+        "position": 6
+      },
+      "valid": true,
+      "queryMeanMs": 18.25307840617014,
+      "queryP95Ms": 25.95490000001155,
+      "checkoutWaitMeanMs": 1.682100771208399,
+      "sampleCount": 389,
+      "runtimeProofValid": true,
+      "clientOutcomes": {
+        "success": 604,
+        "timeout": 0,
+        "queue_full": 0,
+        "error": 0,
+        "not_sent": 0
+      }
+    },
+    {
+      "cell": {
+        "cellId": "pg-stability-r1-control-40-seed6047",
+        "query": "control",
+        "rps": 40,
+        "seed": 6047,
+        "repetition": 3,
+        "position": 1
+      },
+      "valid": true,
+      "queryMeanMs": 0.6860484184915089,
+      "queryP95Ms": 1.079700000002049,
+      "checkoutWaitMeanMs": 0.5875581508519926,
+      "sampleCount": 411,
+      "runtimeProofValid": true,
+      "clientOutcomes": {
+        "success": 624,
+        "timeout": 0,
+        "queue_full": 0,
+        "error": 0,
+        "not_sent": 0
+      }
+    },
+    {
+      "cell": {
+        "cellId": "pg-stability-r1-sleep-80-seed6047",
+        "query": "sleep",
+        "rps": 80,
+        "seed": 6047,
+        "repetition": 3,
+        "position": 2
+      },
+      "valid": true,
+      "queryMeanMs": 17.074284280529962,
+      "queryP95Ms": 25.376800000027288,
+      "checkoutWaitMeanMs": 8.505913663844993,
+      "sampleCount": 827,
+      "runtimeProofValid": true,
+      "clientOutcomes": {
+        "success": 1200,
+        "timeout": 0,
+        "queue_full": 0,
+        "error": 0,
+        "not_sent": 0
+      }
+    },
+    {
+      "cell": {
+        "cellId": "pg-stability-r1-control-220-seed6047",
+        "query": "control",
+        "rps": 220,
+        "seed": 6047,
+        "repetition": 3,
+        "position": 3
+      },
+      "valid": true,
+      "queryMeanMs": 0.38555100233093803,
+      "queryP95Ms": 0.6548000000184402,
+      "checkoutWaitMeanMs": 0.04933319347392277,
+      "sampleCount": 2145,
+      "runtimeProofValid": true,
+      "clientOutcomes": {
+        "success": 3232,
+        "timeout": 0,
+        "queue_full": 0,
+        "error": 0,
+        "not_sent": 0
+      }
+    },
+    {
+      "cell": {
+        "cellId": "pg-stability-r1-sleep-40-seed6047",
+        "query": "sleep",
+        "rps": 40,
+        "seed": 6047,
+        "repetition": 3,
+        "position": 4
+      },
+      "valid": true,
+      "queryMeanMs": 17.973895620437844,
+      "queryP95Ms": 25.618000000016764,
+      "checkoutWaitMeanMs": 1.6118970802920551,
+      "sampleCount": 411,
+      "runtimeProofValid": true,
+      "clientOutcomes": {
+        "success": 624,
+        "timeout": 0,
+        "queue_full": 0,
+        "error": 0,
+        "not_sent": 0
+      }
+    },
+    {
+      "cell": {
+        "cellId": "pg-stability-r1-control-80-seed6047",
+        "query": "control",
+        "rps": 80,
+        "seed": 6047,
+        "repetition": 3,
+        "position": 5
+      },
+      "valid": true,
+      "queryMeanMs": 0.5524752116080079,
+      "queryP95Ms": 0.9283000000286847,
+      "checkoutWaitMeanMs": 0.07171571946789047,
+      "sampleCount": 827,
+      "runtimeProofValid": true,
+      "clientOutcomes": {
+        "success": 1200,
+        "timeout": 0,
+        "queue_full": 0,
+        "error": 0,
+        "not_sent": 0
+      }
+    },
+    {
+      "cell": {
+        "cellId": "pg-stability-r1-sleep-220-seed6047",
+        "query": "sleep",
+        "rps": 220,
+        "seed": 6047,
+        "repetition": 3,
+        "position": 6
+      },
+      "valid": true,
+      "queryMeanMs": 15.865029014307662,
+      "queryP95Ms": 16.614800000039395,
+      "checkoutWaitMeanMs": 1012.7037633545323,
+      "sampleCount": 1258,
+      "runtimeProofValid": true,
+      "clientOutcomes": {
+        "success": 292,
+        "timeout": 1715,
+        "queue_full": 1225,
+        "error": 0,
+        "not_sent": 0
+      }
+    }
+  ],
+  "preflight": {
+    "preflight": true,
+    "availableMiB": 3570.8984375,
+    "logicalCpus": 12,
+    "acPower": true,
+    "valid": true,
+    "cleanupComplete": true,
+    "scopeId": "pg-r2-preflight-q1",
+    "pid": 17792,
+    "reasons": [],
+    "platform": "win32",
+    "node": "v24.14.1",
+    "osRelease": "10.0.26300",
+    "hostBroker": {
+      "cleanupComplete": true,
+      "cutoffEpoch": 1796323167647.7537,
+      "sampleCount": 1,
+      "unverifiedQueries": 0,
+      "shutdown": {
+        "exited": true,
+        "exitCode": 0,
+        "inBudgetVerified": true,
+        "cleanupComplete": true,
+        "unresolvedJobIds": [],
+        "protocolFault": null,
+        "reply": {
+          "reqId": 6,
+          "ok": true,
+          "shutdown": true,
+          "expiredBeforeOrDuringShutdown": false,
+          "inBudgetVerified": true,
+          "allVerifiedEmpty": true,
+          "unresolvedCount": 0
+        }
+      },
+      "unresolvedContainers": 0,
+      "faults": [],
+      "brokerPid": 11452
+    }
+  },
+  "clusterCleanup": {
+    "stopped": true,
+    "listenerAbsent": true,
+    "cleanupDeadlineEpochMs": 1796323611833.3464
+  },
+  "abortProof": null,
+  "manifestSha256": "02e0b1acf6e962f26144c4c2b89ce9ba1df02ff6542a90717656055b79fb65e1",
+  "artifactHashes": {
+    "registration.json": "7d9d916850d192c8e6dd34d2b427858e8088ce4646d066fcccad331b4e50eda3",
+    "summaries.json": "763acbaf4a1c17ab716e7b6d39055e63b2271dc6bd8cfcde324301ebf4df7867",
+    "report.json": "f7c0a516bd5d2f1122ff1a26fe61716812992ebb694d181bafa557dc2d33b1ec",
+    "native-runtime.json": "a210fc0adc6a93e4587663804649c9d76276e4ca91dbdb015c6d5ca9719ed591",
+    "preflight.json": "131281c4b5e72c1e9c15d266a5242e452cb273098411da3e421de636f315d0f4",
+    "plans/pg-stability-r1-sleep-40-seed6011.json": "9a7a17582afd53a2941808237b63b42717a0f0bfd320f0e1b95ac9d177c3e372",
+    "plans/pg-stability-r1-control-80-seed6011.json": "748d0d97298e6cc7be1d5d0eedb4bed375342f09d5d9741fc817613e83ddf159",
+    "plans/pg-stability-r1-sleep-220-seed6011.json": "9cd0820807e94c73d09ce07fae72b9260afd48244ed1ee881b10eb54899534e5",
+    "plans/pg-stability-r1-control-40-seed6011.json": "b87973ca73dcfbd2038c513b37e5e496889d7e463ab7884984b3c1ff8fe0fdfb",
+    "plans/pg-stability-r1-sleep-80-seed6011.json": "81b6ff24bee75ffdd55f009fd7927c340f13dd9771acb81757e5576d54dd007e",
+    "plans/pg-stability-r1-control-220-seed6011.json": "bccde8a7c4c841d7fa3804196e7d2c57e8a9104c90bcce8a5592c8d0bcbe4520",
+    "plans/pg-stability-r1-control-220-seed6029.json": "4001261e7799126978d7fa48c08789933bf2d12cecafe94829dd00701c1af151",
+    "plans/pg-stability-r1-sleep-80-seed6029.json": "6d5b3e39bfd2cc0dd77aecbed554d0efee49499a7bc6427fddb75c879f00dcd8",
+    "plans/pg-stability-r1-control-40-seed6029.json": "4d831d7214b70b52265f0d1228744545fe518b757e08ec0b60e6291453a5c8af",
+    "plans/pg-stability-r1-sleep-220-seed6029.json": "9ed440952935cc740e51f8c8d66db90617d17b983b604250717a0eb6785db23d",
+    "plans/pg-stability-r1-control-80-seed6029.json": "6d6cb95a5cbda55fbcefbcd5b458f956a6f6a48262bf869085c0321c287b4afc",
+    "plans/pg-stability-r1-sleep-40-seed6029.json": "fb1a36ad656f635d52751e781fc52cb67ba1263ed3bc3957f1ff88fe896b67d9",
+    "plans/pg-stability-r1-control-40-seed6047.json": "288ca1f7390989215f4561eb91f36e790e3a861046bc2d25b3085cac5d393fb4",
+    "plans/pg-stability-r1-sleep-80-seed6047.json": "b6e67d6e5633d946d67f813b0d6b97648b2a0e507507b8edb0859b7637077934",
+    "plans/pg-stability-r1-control-220-seed6047.json": "6c3040da55856dc7311fb3360e9173004a7b5df4cb613ea7c42d3a7f57eb0aa4",
+    "plans/pg-stability-r1-sleep-40-seed6047.json": "e00a7ff8708bab0e46fc8c4145fd1a878a46c04ebcec70cd46a05d578c4847ac",
+    "plans/pg-stability-r1-control-80-seed6047.json": "999d4641cceddb2266efd482313878251f5415a75ef9ba99b9bce6498df15738",
+    "plans/pg-stability-r1-sleep-220-seed6047.json": "4fb3eda5f4aa7f64ed0706d213c50cf8cf32f5c6f230ae35a9faa7ffe1c550a7",
+    "raw/pg-stability-r1-control-220-seed6011.json": "7ff4d6066ad6d0be02555ba7da8658dfd885060e110e3b56b2499c3b4d7ecaf7",
+    "raw/pg-stability-r1-control-220-seed6029.json": "0dafa8e92878b9f9a301b29acd1c4d3f0c9c7579f2d802c96236605e0a0d3602",
+    "raw/pg-stability-r1-control-220-seed6047.json": "69572467b0ac9fc55b58264a0a50d0bd926709d242ddb20d8941de7544915e54",
+    "raw/pg-stability-r1-control-40-seed6011.json": "3cddfa9a2620639dbab94004f8d0ed74826d3c62935fcfd85143e994a07201e5",
+    "raw/pg-stability-r1-control-40-seed6029.json": "b710420064cbe9a246f61e6d71c01b84df1d8246d9f2606ff1a682b2599b15ae",
+    "raw/pg-stability-r1-control-40-seed6047.json": "780ecf68bfa9d89a392489fa237d1cb2228dd91d5979397925b37052ed930653",
+    "raw/pg-stability-r1-control-80-seed6011.json": "a3e474f03e647a5754e92f3da28aa2969fbbbd87f276f8e30a58c7e4156b923c",
+    "raw/pg-stability-r1-control-80-seed6029.json": "501875d270d9a6aa93360deaa6dd0475e34171b3bb15045e4e76338468c87915",
+    "raw/pg-stability-r1-control-80-seed6047.json": "bafc5e507449670326e7d798cd262e9b192bdb1ac7e1323a2107b710bff6a824",
+    "raw/pg-stability-r1-sleep-220-seed6011.json": "50c32feeb8bf9de26fcc678a7715680668565360042a302df45faf43fb181dcf",
+    "raw/pg-stability-r1-sleep-220-seed6029.json": "d3547db1871f56329e86e86ad744bbff02d52eda729002b9a82ecaeaf7dba082",
+    "raw/pg-stability-r1-sleep-220-seed6047.json": "06870325a1d7f37830fe3f06fa30835aff9be7167150f4f7d6546d7aecfafcb4",
+    "raw/pg-stability-r1-sleep-40-seed6011.json": "31060fc296d02dd6fbe473cd58bb6bde8034e22736ec9f72304b4833742d03be",
+    "raw/pg-stability-r1-sleep-40-seed6029.json": "31f9dc250f650e81914d63703d215255c753cd21047fd20e64443674c3b2c2b3",
+    "raw/pg-stability-r1-sleep-40-seed6047.json": "d3d1d2129ffc49ac9473f45468c48ce1c5895fe15652023b726c47320d9afe5d",
+    "raw/pg-stability-r1-sleep-80-seed6011.json": "a95a40c76c0e5fcd300340c91637efa53852b9ce67b202f14fe8e325d6bdf907",
+    "raw/pg-stability-r1-sleep-80-seed6029.json": "2e18543ea06e1b88c322695816596ca0080efa052ef737f00c87a309d4e210e5",
+    "raw/pg-stability-r1-sleep-80-seed6047.json": "3f74eb4e5056dba85224b6959b9bdf2350e16483e29082f63c6050fe910118cf"
+  },
+  "cleanupProcessInspection": "Read-only elevated CIM found no matching diagnostic runner/helper/broker/pacer or owned R3 PostgreSQL processes; no listener at55470.",
+  "rerun": false,
+  "sourceChanged": false,
+  "modelChanged": false,
+  "independentResultReviewPending": true,
+  "stage8Complete": false
+}

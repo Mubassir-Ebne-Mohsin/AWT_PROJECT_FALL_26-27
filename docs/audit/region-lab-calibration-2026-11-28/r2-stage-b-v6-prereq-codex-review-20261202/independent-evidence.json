@@ -1,0 +1,102 @@
+{
+  "hashes": [
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v6-prereq-block-20261202/prerequisite-gate-blocked.json",
+      "sha256": "723a60a458a5b1b84bf1c5cb043801ae2301327f73a8fb5c777a8ecf7024cc3f",
+      "matched": true
+    },
+    {
+      "file": "calibration/region-lab/timing-feasibility-r2-stage-b-v6.proposed.json",
+      "sha256": "b2873bfe9c860e17e498f67bf3e9a8ab2b774cb0dcba5dcde3205f34ddeda15f",
+      "matched": true
+    },
+    {
+      "file": "calibration/region-lab/approval.timing-feasibility-r2.json",
+      "sha256": "9debada6a56be5e2da523d8c4c5785a6efb5a0440426358344513d49c9a24a37",
+      "matched": true
+    },
+    {
+      "file": "calibration/region-lab/native/timing-r1-win32-job-broker.exe",
+      "sha256": "04bee4e0a56baeceb0769cc6f46795d227350fbcbd6d278b8dffae4da0524871",
+      "matched": true
+    },
+    {
+      "file": "calibration/region-lab/native/timing-r1-win32-job-broker-v2.exe",
+      "sha256": "3981d195e3ed88c73f900cfab19536951a8c390ea6a48b751d62d1e97b7e256f",
+      "matched": true
+    }
+  ],
+  "pinCount": 33,
+  "inventory": "a61e20e3206c5e24122fa6c17f17d297299a0d3ad72b406164e0ed31d5d13a73",
+  "closure": {
+    "verified": true,
+    "closureCount": 28,
+    "closure": [
+      "calibration/region-lab/lib/collector.mjs",
+      "calibration/region-lab/lib/empirical-fit.mjs",
+      "calibration/region-lab/lib/protocol.mjs",
+      "calibration/region-lab/lib/timing-r1-core.mjs",
+      "calibration/region-lab/lib/timing-r1-host-sampler.mjs",
+      "calibration/region-lab/lib/timing-r1-native-v3.mjs",
+      "calibration/region-lab/lib/timing-r1-timers.mjs",
+      "calibration/region-lab/lib/timing-r2-core.mjs",
+      "calibration/region-lab/lib/timing-r2-harness.mjs",
+      "calibration/region-lab/lib/timing-r2-host-sampler.mjs",
+      "calibration/region-lab/lib/timing-r2-package-binding.mjs",
+      "calibration/region-lab/lib/timing-r2-stage-b-fixtures.mjs",
+      "calibration/region-lab/lib/timing-r2-stage-b-runner.mjs",
+      "calibration/region-lab/lib/timing-r2-win32-broker-client-v3.mjs",
+      "calibration/region-lab/lib/timing-r2-win32-broker-client-v4.mjs",
+      "calibration/region-lab/lib/v3-method.mjs",
+      "calibration/region-lab/test/timing-r2-broker-v3-wire-protocol.test.mjs",
+      "calibration/region-lab/test/timing-r2-broker-v4-emergency-proof.test.mjs",
+      "calibration/region-lab/test/timing-r2-core-and-parser.test.mjs",
+      "calibration/region-lab/test/timing-r2-csharp-contract.test.mjs",
+      "calibration/region-lab/test/timing-r2-host-sampler.test.mjs",
+      "calibration/region-lab/test/timing-r2-ownership-deadlines.test.mjs",
+      "calibration/region-lab/test/timing-r2-package-binding.test.mjs",
+      "calibration/region-lab/test/timing-r2-stage-b-integration.test.mjs",
+      "calibration/region-lab/test/timing-r2-stage-b-runner.test.mjs",
+      "calibration/region-lab/test/timing-r2-stage-b-scheduling-watchdogs.test.mjs",
+      "calibration/region-lab/timing-feasibility-r2-stage-b.mjs",
+      "calibration/region-lab/timing-feasibility-r2.mjs"
+    ],
+    "missing": []
+  },
+  "absent": [
+    {
+      "file": "calibration/region-lab/native/timing-r2-win32-power-status.exe",
+      "absent": true
+    },
+    {
+      "file": "calibration/region-lab/native/timing-r2-win32-job-broker-v3.exe",
+      "absent": true
+    },
+    {
+      "file": "calibration/region-lab/native/timing-r2-win32-job-broker-v4.exe",
+      "absent": true
+    },
+    {
+      "file": "calibration/region-lab/timing-feasibility-runs/timing-feasibility-r2-attempt-consumed.json",
+      "absent": true
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v6-run-20261202/",
+      "absent": true
+    }
+  ],
+  "compiler": {
+    "path": "C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe",
+    "actualSha256": "eca02e6b15cde93009a59a3d129d5a77fb5008f2e1cf62cf573b6737c747ecc3",
+    "expectedSha256": "46809206887326d2d24db1eff1f3064de972c3451abe766b49111450a5e08e00",
+    "matchesApprovedPin": false,
+    "fileVersionObserved": "14.8.10001.0 built by: bd501acdc000004",
+    "authenticodeStatusObserved": "Valid",
+    "signerObserved": "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+    "signatureObservationMethod": "Separate Get-AuthenticodeSignature read-only command in this review"
+  },
+  "savedMemoryObservationMiB": 2041,
+  "requiredMiB": 2048,
+  "stageBWorkloadsRunByReviewer": 0,
+  "testSuitesRun": 0
+}

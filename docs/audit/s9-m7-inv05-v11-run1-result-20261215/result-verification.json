@@ -1,0 +1,147 @@
+{
+  "format": "SF_STAGE9_INV05_V11_RUN1_RESULT_VERIFICATION_V1",
+  "auditedAt": "2026-12-15",
+  "packetPath": "docs/audit/s9-m7-inv05-v11-20261215/release-packet.proposed.json",
+  "packetSha256": "083eeeef86602da4c30adde3a2061e9a0fca53dd21d3b94f3bd1cf076dc05c84",
+  "activeReceiptSha256": "eab4a324d86800c1c8e8461140b83bf0005d5f8dbe4725e079a3ddd76fb95ba1",
+  "attemptConsumed": true,
+  "verdict": "FAILED_RESTART_REPLAY_HTTP_200_VS_202_ASSERTION",
+  "verifySavedExitCode": 2,
+  "verifySavedStderr": "INV05_SAVED_VERIFICATION_FAILED",
+  "verifySavedFailedClosed": true,
+  "checksPassedCount": 12,
+  "checksPassed": [
+    "https-trusted-ca",
+    "https-untrusted-ca-rejected",
+    "pg-tls-trusted",
+    "pg-tls-untrusted-rejected",
+    "pg-tls-hostname-rejected",
+    "proxy-csrf-and-forwarding",
+    "least-privilege",
+    "populated-prior-schema-migration",
+    "populated-rollback-refused",
+    "real-auth-region-v2-browser",
+    "designs-browser-smoke",
+    "zero-page-errors"
+  ],
+  "workloadStatus": "FAILED_OR_INCOMPLETE",
+  "workloadReason": "REHEARSAL_PHASE_FAILED:restart",
+  "workloadFailureCode": "ERR_ASSERTION",
+  "resourcesClean": true,
+  "host": {
+    "sampleCount": 18,
+    "startAvailableMiB": 2224,
+    "minAvailableMiB": 759,
+    "endAvailableMiB": 1092,
+    "logicalCpus": 12,
+    "acAlwaysOnline": true,
+    "elapsedSec": 84.8,
+    "treesVerified": 2,
+    "treeRecords": [
+      {
+        "id": 26200,
+        "exitCode": 2,
+        "outcome": "completed",
+        "rootExited": true,
+        "activeProcesses": 0,
+        "verified": true,
+        "prefix": "inv05-parent"
+      },
+      {
+        "id": 16660,
+        "exitCode": 0,
+        "outcome": "completed",
+        "rootExited": true,
+        "activeProcesses": 0,
+        "verified": true,
+        "prefix": "inv05-cleanup"
+      }
+    ],
+    "hostDescendantsVerifiedEmpty": true,
+    "cleanupErrors": []
+  },
+  "externalCleanup": {
+    "ownedContainers": 0,
+    "ownedVolumes": 0,
+    "ownedNetworks": 0,
+    "portsFree": true,
+    "errors": [],
+    "hostCleanupPending": true
+  },
+  "ownedCleanup": {
+    "ownedContainers": 0,
+    "ownedVolumes": 0,
+    "ownedNetworks": 0,
+    "portsFree": true,
+    "errors": [],
+    "hostCleanupPending": true
+  },
+  "savedPhaseArtifacts": {
+    "tlsAndProxy": {
+      "trustedHttps": true,
+      "untrustedHttpsRejected": true,
+      "postgresTls": {
+        "trusted": true,
+        "wrongCaRejected": true,
+        "wrongHostnameRejected": true
+      },
+      "hostileOriginRejected": true,
+      "secureCookies": true,
+      "forwardedHeaderThrottle": true
+    },
+    "migrationAndRoles": {
+      "populatedPriorSchemaSurvived": true,
+      "priorUserId": "f8656426-954b-4743-bf5c-5ef0af31627d",
+      "priorDesignId": "4b964ea7-501a-41b0-aee2-080cd9158aea",
+      "leastPrivilege": true,
+      "retainedRollbackRefused": true,
+      "sourceDesignId": "8a840e61-9e51-4b88-9c60-41ee2e603852"
+    },
+    "realAuthBrowser": {
+      "experimentId": "5b94447e-f8aa-4aa2-8076-cdb2b8a43371",
+      "runId": "e042d85d-92c8-4295-b29f-05bea9977dd7",
+      "firstRunId": "e6829ad8-7ed2-40d8-b424-3661e843f028",
+      "cancelledRunId": "11b6148b-7571-49f1-bfb4-28583691cc5e",
+      "cancelled": true,
+      "completedRuns": 2,
+      "schemaVersion": 2,
+      "savedRevision": 2,
+      "realLogin": true,
+      "canvasVisible": true,
+      "reopened": true,
+      "exports": [
+        "JSON",
+        "PDF"
+      ],
+      "comparison": true,
+      "pageErrors": [],
+      "designsSmoke": true,
+      "localCaBrowserException": true,
+      "strictTlsSeparatelyVerified": true
+    },
+    "regionRunJsonBytes": 44385,
+    "regionRunPdfBytes": 7608,
+    "regionV2PngBytes": 78915,
+    "designsPngBytes": 169532
+  },
+  "rootCause": {
+    "primary": "deploy/stage9/live-adapters.cjs:50 asserted HTTP 202 on idempotent requestId replay, whereas nest-boilerplate/nest-boilerplate/src/modules/region-lab/region.controller.ts:219 intentionally returns HTTP 200 when accepted.replayed===true (202 only on initial enqueue). Masked offline by deploy/stage9/adapter-fixture.cjs:14 returning 202 on replay.",
+    "proactiveLatentPhases5And6": [
+      "deploy/stage9/live-adapters.cjs:53 and :59 use docker cp (ctx.copy) against /tmp inside postgres and region-worker, both of which mount /tmp as tmpfs (deploy/compose.yml:150, :80); docker cp cannot read from tmpfs mounts and would fail in Phases 5 and 6. Fix via docker exec inside the owned container mount namespace (base64 /tmp/s9-m7.dump with PGDMP header check; cat /tmp/region-lab-worker-health.json).",
+      "deploy/stage9/live-adapters.cjs:55 stamps verifiedAt: Date.now() on the Windows host while readiness.ts:17 checks at <= now inside the WSL2 Linux operations container; WSL2 clock skew behind Windows would reject a fresh backup receipt. Fix via container clock query SELECT floor(extract(epoch FROM clock_timestamp())*1000)::bigint."
+    ],
+    "zeroImageRebuildRequired": true
+  },
+  "preservation": {
+    "inv05V11InventoryPath": "docs/audit/s9-m7-inv05-v11-run1-result-20261215/artifact-inventory.json",
+    "inv05V11InventorySha256": "bdc8c855f132beef9d1094894780d7a2e3392f328279b6c7e9bc973dd9b6fa67",
+    "inv05V11FileCount": 122,
+    "inv04V6PacketSha256": "f82010c97261e6e11c2c4388ab3859ace5cf3e31631f8e45141fd1812cb56037",
+    "inv04V6ManifestSha256": "592b5db9134ff9dad3dc9b906af1555b6a685d8f951ddf16312066a22d170d30",
+    "inv05V4ActiveReceiptPresent": false,
+    "inv03SavedHashesVerified": 495,
+    "inv03SavedHashesTotal": 495
+  },
+  "productionCalibrated": false,
+  "stage9Complete": false
+}

@@ -1,0 +1,40 @@
+{
+  "scope": "I2_ISOLATED_BROWSER",
+  "status": "FAILED",
+  "tests": [
+    {
+      "name": "desktop actual component: disabled model; manual review then separate approval; real worker failure retained",
+      "status": "PASS"
+    },
+    {
+      "name": "restart: reopen exact saved model receipt with inference disabled and explicitly review it without extra model dispatch",
+      "status": "FAIL",
+      "code": "TimeoutError",
+      "message": "locator.selectOption: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Reopen an investigation', { exact: true })\u001b[22m\n"
+    }
+  ],
+  "resourceFailure": false,
+  "liveModelRequests": 0,
+  "productionCalibrated": false,
+  "featureComplete": false,
+  "runtime": {
+    "compilerFree": true
+  },
+  "memory": {
+    "file": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\ai-investigation-browser-r4-20261217\\runs\\investigation-i2-c2873afe62256af57a5c768107463a08\\memory-parent-5240.jsonl",
+    "samples": 38,
+    "bytes": 15095,
+    "triggered": false,
+    "failed": false,
+    "requiredAvailableMiB": 2048,
+    "intervalMs": 500
+  },
+  "browserCleanupVerified": true,
+  "hostCleanupVerified": true,
+  "componentHarness": true,
+  "nextWorkspaceRehearsal": false,
+  "blockedPageRequests": 0,
+  "pageErrors": [],
+  "consoleErrors": [],
+  "failedRequests": []
+}

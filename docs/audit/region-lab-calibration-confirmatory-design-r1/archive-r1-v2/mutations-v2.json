@@ -1,0 +1,51 @@
+{
+  "format": "RL_SV_CONFIRMATORY_DESIGN_MUTATIONS_R1",
+  "runAt": "2026-12-26T13:07:32.904Z",
+  "baselinePassed": true,
+  "baselineInvalidDesignCases": 27,
+  "mutationsTotal": 8,
+  "mutationsDetected": 8,
+  "allDetected": true,
+  "results": [
+    {
+      "id": "CM_01_RELAX_AGGREGATE_FAMILY_TO_GE2",
+      "detected": true,
+      "detectedBy": "INVALID_DESIGN_WRONG_OR_MISSING_REJECTION:sched_01_v1_pos0_pos5_swap_2C4V:expected=HELDOUT_AGGREGATE_WINDOW_FAMILY_IMBALANCE:actual=HELDOUT_WITHIN_BATCH_WINDOW_"
+    },
+    {
+      "id": "CM_02_BYPASS_WITHIN_BATCH_WINDOW_FAMILY",
+      "detected": true,
+      "detectedBy": "INVALID_DESIGN_WRONG_OR_MISSING_REJECTION:sched_06_within_batch_imbalance_with_valid_aggregates:expected=HELDOUT_WITHIN_BATCH_WINDOW_FAMILY_IMBALANCE:actual=nul"
+    },
+    {
+      "id": "CM_03_BYPASS_AGGREGATE_LOAD_BALANCE",
+      "detected": true,
+      "detectedBy": "INVALID_DESIGN_WRONG_OR_MISSING_REJECTION:sched_02_original_v1_zero_middle_080:expected=HELDOUT_AGGREGATE_WINDOW_LOAD_IMBALANCE:actual=HELDOUT_WINDOW_FAMILY_LOA"
+    },
+    {
+      "id": "CM_04_BYPASS_FAMILY_LOAD_PAIR_COVERAGE",
+      "detected": true,
+      "detectedBy": "INVALID_DESIGN_WRONG_OR_MISSING_REJECTION:sched_05_duplicate_pair_with_valid_family_and_load:expected=HELDOUT_WINDOW_FAMILY_LOAD_PAIR_COVERAGE:actual=null"
+    },
+    {
+      "id": "CM_05_BYPASS_REPLICATE_MATCH",
+      "detected": true,
+      "detectedBy": "INVALID_DESIGN_WRONG_OR_MISSING_REJECTION:sched_07f_cross_batch_replicate_swap:expected=HELDOUT_BATCH_REPLICATE_MISMATCH:actual=null"
+    },
+    {
+      "id": "CM_06_BYPASS_RECOMPUTED_WORK_TOTALS",
+      "detected": true,
+      "detectedBy": "INVALID_DESIGN_WRONG_OR_MISSING_REJECTION:sched_08c_stale_declared_total_work:expected=RECOMPUTED_WORK_TOTALS:actual=null"
+    },
+    {
+      "id": "CM_07_ALLOW_AUTHORIZATION_ACTIVE",
+      "detected": true,
+      "detectedBy": "INVALID_DESIGN_WRONG_OR_MISSING_REJECTION:authorization_active:expected=ALL_AUTHORIZATIONS_FALSE_OR_ZERO:actual=null"
+    },
+    {
+      "id": "CM_08_ALLOW_PRIOR_SEED_REUSE",
+      "detected": true,
+      "detectedBy": "Expected prior seed error, got null"
+    }
+  ]
+}

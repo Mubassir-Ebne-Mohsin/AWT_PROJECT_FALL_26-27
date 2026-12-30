@@ -1,0 +1,220 @@
+TAP version 13
+# Subtest: retains complete raw result, failed outcomes, inputs and reconstruction provenance
+ok 1 - retains complete raw result, failed outcomes, inputs and reconstruction provenance
+  ---
+  duration_ms: 5.1948
+  type: 'test'
+  ...
+# Subtest: baseline-gated retention rejection: seed
+ok 2 - baseline-gated retention rejection: seed
+  ---
+  duration_ms: 2.4591
+  type: 'test'
+  ...
+# Subtest: baseline-gated retention rejection: candidate
+ok 3 - baseline-gated retention rejection: candidate
+  ---
+  duration_ms: 0.507
+  type: 'test'
+  ...
+# Subtest: baseline-gated retention rejection: fit
+ok 4 - baseline-gated retention rejection: fit
+  ---
+  duration_ms: 0.4573
+  type: 'test'
+  ...
+# Subtest: baseline-gated retention rejection: plan
+ok 5 - baseline-gated retention rejection: plan
+  ---
+  duration_ms: 0.8592
+  type: 'test'
+  ...
+# Subtest: baseline-gated retention rejection: scenario
+ok 6 - baseline-gated retention rejection: scenario
+  ---
+  duration_ms: 0.492
+  type: 'test'
+  ...
+# Subtest: baseline-gated retention rejection: input
+ok 7 - baseline-gated retention rejection: input
+  ---
+  duration_ms: 0.4675
+  type: 'test'
+  ...
+# Subtest: baseline-gated retention rejection: binding
+ok 8 - baseline-gated retention rejection: binding
+  ---
+  duration_ms: 0.6256
+  type: 'test'
+  ...
+# Subtest: baseline-gated retention rejection: source verification
+ok 9 - baseline-gated retention rejection: source verification
+  ---
+  duration_ms: 0.6154
+  type: 'test'
+  ...
+# Subtest: baseline-gated retention rejection: scope
+ok 10 - baseline-gated retention rejection: scope
+  ---
+  duration_ms: 0.7325
+  type: 'test'
+  ...
+# Subtest: baseline-gated retention rejection: raw/metric mismatch
+ok 11 - baseline-gated retention rejection: raw/metric mismatch
+  ---
+  duration_ms: 0.665
+  type: 'test'
+  ...
+# Subtest: baseline-gated retention rejection: drop failed outcome metric
+ok 12 - baseline-gated retention rejection: drop failed outcome metric
+  ---
+  duration_ms: 1.3084
+  type: 'test'
+  ...
+# Subtest: rehashing a record does not permit swapping measured capture provenance
+ok 13 - rehashing a record does not permit swapping measured capture provenance
+  ---
+  duration_ms: 0.7819
+  type: 'test'
+  ...
+# Subtest: one failed predictor outcome is retained without retry or error-message disclosure
+ok 14 - one failed predictor outcome is retained without retry or error-message disclosure
+  ---
+  duration_ms: 0.4523
+  type: 'test'
+  ...
+# Subtest: comparison failure retains the available raw prediction as unverified
+ok 15 - comparison failure retains the available raw prediction as unverified
+  ---
+  duration_ms: 0.5731
+  type: 'test'
+  ...
+# Subtest: historical mismatch is exposed rather than promoted to a pass
+ok 16 - historical mismatch is exposed rather than promoted to a pass
+  ---
+  duration_ms: 0.5455
+  type: 'test'
+  ...
+# Subtest: circular sampling retains contiguous blocks and explicit wrapping
+ok 17 - circular sampling retains contiguous blocks and explicit wrapping
+  ---
+  duration_ms: 0.6958
+  type: 'test'
+  ...
+# Subtest: constant trace has exact quantile ranges without injected jitter
+ok 18 - constant trace has exact quantile ranges without injected jitter
+  ---
+  duration_ms: 1.7597
+  type: 'test'
+  ...
+# Subtest: insufficient nominal blocks cannot manufacture an interval
+ok 19 - insufficient nominal blocks cannot manufacture an interval
+  ---
+  duration_ms: 0.2984
+  type: 'test'
+  ...
+# Subtest: block bootstrap is deterministic and retains paired service observations
+ok 20 - block bootstrap is deterministic and retains paired service observations
+  ---
+  duration_ms: 2.6683
+  type: 'test'
+  ...
+# Subtest: correlated synthetic blocks widen mean ranges relative to root-IID sampling
+ok 21 - correlated synthetic blocks widen mean ranges relative to root-IID sampling
+  ---
+  duration_ms: 6.5562
+  type: 'test'
+  ...
+# Subtest: invalid bootstrap parameters and malformed samples are rejected
+ok 22 - invalid bootstrap parameters and malformed samples are rejected
+  ---
+  duration_ms: 0.2918
+  type: 'test'
+  ...
+# Subtest: lag statistics handle constant samples and strong serial dependence
+ok 23 - lag statistics handle constant samples and strong serial dependence
+  ---
+  duration_ms: 0.2847
+  type: 'test'
+  ...
+# Subtest: saved FIFO replay uses warmup state and refuses dropped-root simplification
+ok 24 - saved FIFO replay uses warmup state and refuses dropped-root simplification
+  ---
+  duration_ms: 0.1678
+  type: 'test'
+  ...
+# Subtest: repeated scenario records are grouped, not counted as independent runs
+ok 25 - repeated scenario records are grouped, not counted as independent runs
+  ---
+  duration_ms: 0.406
+  type: 'test'
+  ...
+# Subtest: artifact writer refuses overwrite, traversal and budget growth
+ok 26 - artifact writer refuses overwrite, traversal and budget growth
+  ---
+  duration_ms: 10.0264
+  type: 'test'
+  ...
+# Subtest: historical acceptance cannot be rewritten by a diagnostic
+ok 27 - historical acceptance cannot be rewritten by a diagnostic
+  ---
+  duration_ms: 0.1742
+  type: 'test'
+  ...
+# Subtest: baseline-gated code mutation F01 raw result dropped
+ok 28 - baseline-gated code mutation F01 raw result dropped
+  ---
+  duration_ms: 3.7733
+  type: 'test'
+  ...
+# Subtest: baseline-gated code mutation F02 input binding ignored
+ok 29 - baseline-gated code mutation F02 input binding ignored
+  ---
+  duration_ms: 1.9506
+  type: 'test'
+  ...
+# Subtest: baseline-gated code mutation F03 error promoted
+ok 30 - baseline-gated code mutation F03 error promoted
+  ---
+  duration_ms: 1.5969
+  type: 'test'
+  ...
+# Subtest: baseline-gated code mutation F04 historical mismatch hidden
+ok 31 - baseline-gated code mutation F04 historical mismatch hidden
+  ---
+  duration_ms: 1.673
+  type: 'test'
+  ...
+# Subtest: baseline-gated code mutation F05 blocks replaced by IID
+ok 32 - baseline-gated code mutation F05 blocks replaced by IID
+  ---
+  duration_ms: 1.2575
+  type: 'test'
+  ...
+# Subtest: baseline-gated code mutation F06 insufficient block guard removed
+ok 33 - baseline-gated code mutation F06 insufficient block guard removed
+  ---
+  duration_ms: 2.8031
+  type: 'test'
+  ...
+# Subtest: baseline-gated code mutation F07 percentile rounded down
+ok 34 - baseline-gated code mutation F07 percentile rounded down
+  ---
+  duration_ms: 1.2624
+  type: 'test'
+  ...
+# Subtest: baseline-gated code mutation F08 repeated scenario drift ignored
+ok 35 - baseline-gated code mutation F08 repeated scenario drift ignored
+  ---
+  duration_ms: 1.6961
+  type: 'test'
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 215.2063

@@ -1,0 +1,76 @@
+{
+  "format": "pgcpu1-nine-cell-analysis-contract-proposal-v1",
+  "dateLocal": "2026-12-04",
+  "status": "SOURCE_IMPLEMENTED_NOT_EXECUTABLE",
+  "executable": false,
+  "nativeExecutionAuthorized": false,
+  "fittingAuthorized": false,
+  "attemptsAuthorized": 0,
+  "automaticRetry": false,
+  "methodSha256": "7b78939a3880986d4b13809f0fc1e7f9001ef22044e75ec5b2e15fa87c04032b",
+  "matrix": {
+    "cells": 9,
+    "repetitions": 3,
+    "higherRates": [
+      64,
+      256
+    ],
+    "baselineRps": 8,
+    "groups": [
+      "pooled",
+      "c0",
+      "c1"
+    ],
+    "metrics": [
+      "queryElapsed",
+      "leaseLower",
+      "leaseUpper"
+    ],
+    "statistics": [
+      "mean",
+      "p95"
+    ],
+    "positions": 108,
+    "inclusiveTolerance": "mean max(0.5ms,5%*abs(low));p95 max(1ms,10%*abs(low))",
+    "missing": "explicit unavailable row;neveromit"
+  },
+  "dependence": {
+    "metric": "queryElapsed",
+    "checks": 54,
+    "pooled": "chronological shared-worker reserveBeginMs/requestId tie",
+    "perClient": "acquisition sequence",
+    "serialLag": 1,
+    "minimumSerialPairs": {
+      "pooled": 399,
+      "perClient": 199
+    },
+    "crossLags": [
+      -1,
+      0,
+      1
+    ],
+    "minimumCrossPairs": 200,
+    "absoluteThreshold": 0.2,
+    "constant": "explicit constant status;not a proof of independence"
+  },
+  "precedence": [
+    "invalid/missing required evidence => inconclusive;keep computable failures marked diagnostic-only",
+    "all operationally valid and any failed screen => candidate_unsupported",
+    "all valid and screens pass => candidate_for_fresh_fitting_only;canFit=false"
+  ],
+  "physicalEvidenceAccepted": false,
+  "stage8Complete": false,
+  "cli": "read-only --analyze-saved with external manifest hash; no measurement/activation/fitting",
+  "limits": {
+    "manifestBytes": 1048576,
+    "artifactBytes": 134217728,
+    "registrationBytes": 8388608,
+    "aggregateBytes": 1073741824
+  },
+  "remaining": [
+    "complete historical exposure audit",
+    "scheduler/runtime closure qualification",
+    "fresh exact package/review/separate owner execution authorization",
+    "actual qualification evidence and separately authorized fitting/heldout accuracy acceptance"
+  ]
+}

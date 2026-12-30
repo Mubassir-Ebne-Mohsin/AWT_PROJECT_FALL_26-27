@@ -1,0 +1,321 @@
+{
+  "format": "stressforge-stage9-m2-contract-consistency-review-v2",
+  "date": "2026-12-07",
+  "baselineHead": "c82ce35fef6153cf2d3cdaf29ca5652362541718",
+  "checkScope": "Solo source-only V2 contract consistency, strict version-discriminated draft validation, Codex C01-C09 counterexample replay, and isolated reference-model checks for R2-R5 ONLY. Zero application runtime, Jest, Playwright, native, SQL, or physical tests executed.",
+  "applicationRuntimeTestsRun": 0,
+  "originalAuditPinsChecked": 59,
+  "originalAuditPinMismatches": [],
+  "codexStage9V2PlanningFilesExact": {
+    "previousScope": true,
+    "currentScope": true,
+    "extensionPlan": true
+  },
+  "reviewedV1ArtifactsExact": {
+    "docs/REGION-LAB-STAGE9-M2-CONTRACTS-2026-12-07.md": true,
+    "docs/audit/region-lab-stage9-m2-contracts-20261207/verify-m2-contracts.mjs": true,
+    "docs/audit/region-lab-stage9-m2-contracts-20261207/draft-v2-examples.json": true,
+    "docs/audit/region-lab-stage9-m2-contracts-20261207/consistency-review.json": true
+  },
+  "nonDocTrackedModifications": [],
+  "contractV2DocSha256": "01863bd82a5d0d0e670b1d8343abbda896f1e2c08b03ca5a28936f9f5324eee9",
+  "examplesV2FixtureSha256": "8a7f84bfe78aecc72f66e4142ab684a40f53849432337dc34d9edf233f4fd1ab",
+  "checkerV2Sha256": "0d5f0d6f4a51e7e00483c26a0e487da5b31c13af05ddd36a264be5a9148774e3",
+  "structuralChecks": {
+    "node_ceiling_36_aligned": true,
+    "edge_ceiling_120_aligned": true,
+    "warmup_server_120_aligned": true,
+    "horizon_3780s_aligned": true,
+    "input_bytes_90kib_aligned": true,
+    "max_events_2m_aligned": true,
+    "max_result_2mib_aligned": true,
+    "stateless_sha256_rng_aligned": true,
+    "v1_wire_versions_anchored": true,
+    "r1_version_discrimination_documented": true,
+    "r2_unified_pool_state_machine_documented": true,
+    "r3_aggregate_384kib_and_2mib_gate_documented": true,
+    "r4_transition_derived_admission_documented": true,
+    "r5_precedence_and_eps_documented": true,
+    "all_ud_01_to_07_resolved": true,
+    "stage8_complete_stage9_incomplete_m2_partial": true
+  },
+  "r1DraftSchemaAndSemanticChecks": {
+    "validPassed": 8,
+    "validTotal": 8,
+    "invalidRejectedExactly": 22,
+    "invalidTotal": 22,
+    "codexProbesC01ToC08Rejected": 8,
+    "codexProbesTotal": 8,
+    "validResults": [
+      {
+        "id": "V1_legacy_starter_minimal",
+        "ok": true,
+        "code": "OK"
+      },
+      {
+        "id": "V2_default_disabled_parity",
+        "ok": true,
+        "code": "OK"
+      },
+      {
+        "id": "V2_M3a_connection_pool_canonical_C09",
+        "ok": true,
+        "code": "OK"
+      },
+      {
+        "id": "V2_M3b_circuit_breaker_valid",
+        "ok": true,
+        "code": "OK"
+      },
+      {
+        "id": "V2_M3c_retry_budget_overlap_valid",
+        "ok": true,
+        "code": "OK"
+      },
+      {
+        "id": "V2_M3d_autoscale_valid",
+        "ok": true,
+        "code": "OK"
+      },
+      {
+        "id": "V2_M3e_dns_failover_valid",
+        "ok": true,
+        "code": "OK"
+      },
+      {
+        "id": "V2_all_five_bounded_valid",
+        "ok": true,
+        "code": "OK"
+      }
+    ],
+    "invalidResults": [
+      {
+        "id": "INV_01_unknown_property_strict",
+        "expected": "UNKNOWN_PROPERTY_REJECTED",
+        "actual": "UNKNOWN_PROPERTY_REJECTED",
+        "rejectedAsExpected": true
+      },
+      {
+        "id": "INV_02_client_edge_forbidden",
+        "expected": "CLIENT_EDGE_FORBIDDEN",
+        "actual": "CLIENT_EDGE_FORBIDDEN",
+        "rejectedAsExpected": true
+      },
+      {
+        "id": "INV_03_pool_target_not_db",
+        "expected": "POOL_TARGET_MUST_BE_DB",
+        "actual": "POOL_TARGET_MUST_BE_DB",
+        "rejectedAsExpected": true
+      },
+      {
+        "id": "INV_04_breaker_self_count_circuit_open",
+        "expected": "BREAKER_SELF_COUNT_FORBIDDEN",
+        "actual": "BREAKER_SELF_COUNT_FORBIDDEN",
+        "rejectedAsExpected": true
+      },
+      {
+        "id": "INV_05_retry_initial_exceeds_burst",
+        "expected": "RETRY_INITIAL_EXCEEDS_BURST",
+        "actual": "RETRY_INITIAL_EXCEEDS_BURST",
+        "rejectedAsExpected": true
+      },
+      {
+        "id": "INV_06_autoscale_non_scalable_db",
+        "expected": "AUTOSCALE_TARGET_NOT_SCALABLE",
+        "actual": "AUTOSCALE_TARGET_NOT_SCALABLE",
+        "rejectedAsExpected": true
+      },
+      {
+        "id": "INV_07_dns_cohort_shares_not_10000",
+        "expected": "DNS_COHORT_SHARES_INVALID",
+        "actual": "DNS_COHORT_SHARES_INVALID",
+        "rejectedAsExpected": true
+      },
+      {
+        "id": "REG_C01_version_tag_mismatch",
+        "expected": "VERSION_CONTRACT_MISMATCH",
+        "actual": "VERSION_CONTRACT_MISMATCH",
+        "rejectedAsExpected": true
+      },
+      {
+        "id": "REG_C02_extension_on_v1",
+        "expected": "V1_EXTENSIONS_FORBIDDEN",
+        "actual": "V1_EXTENSIONS_FORBIDDEN",
+        "rejectedAsExpected": true
+      },
+      {
+        "id": "REG_C03_pool_node_on_v1",
+        "expected": "V1_POOL_NODE_FORBIDDEN",
+        "actual": "V1_POOL_NODE_FORBIDDEN",
+        "rejectedAsExpected": true
+      },
+      {
+        "id": "REG_C04_async_breaker_scope",
+        "expected": "BREAKER_ASYNC_EDGE_FORBIDDEN",
+        "actual": "BREAKER_ASYNC_EDGE_FORBIDDEN",
+        "rejectedAsExpected": true
+      },
+      {
+        "id": "REG_C05_overlapping_breakers",
+        "expected": "BREAKER_OVERLAPPING_SCOPE",
+        "actual": "BREAKER_OVERLAPPING_SCOPE",
+        "rejectedAsExpected": true
+      },
+      {
+        "id": "REG_C06_seven_dns_cohorts_per_region",
+        "expected": "DNS_COHORT_PER_REGION_LIMIT",
+        "actual": "DNS_COHORT_PER_REGION_LIMIT",
+        "rejectedAsExpected": true
+      },
+      {
+        "id": "REG_C07_dns_cohort_inactive_region",
+        "expected": "DNS_COHORT_INACTIVE_REGION",
+        "actual": "DNS_COHORT_INACTIVE_REGION",
+        "rejectedAsExpected": true
+      },
+      {
+        "id": "REG_C08_five_pools",
+        "expected": "POOL_MAX_COUNT_EXCEEDED",
+        "actual": "POOL_MAX_COUNT_EXCEEDED",
+        "rejectedAsExpected": true
+      },
+      {
+        "id": "REG_C09b_inline_pool_properties_rejected",
+        "expected": "UNKNOWN_PROPERTY_REJECTED",
+        "actual": "UNKNOWN_PROPERTY_REJECTED",
+        "rejectedAsExpected": true
+      },
+      {
+        "id": "REG_C10_pool_outage_target_forbidden",
+        "expected": "POOL_OUTAGE_TARGET_FORBIDDEN",
+        "actual": "POOL_OUTAGE_TARGET_FORBIDDEN",
+        "rejectedAsExpected": true
+      },
+      {
+        "id": "REG_C11_breaker_queue_worker_forbidden",
+        "expected": "BREAKER_QUEUE_WORKER_FORBIDDEN",
+        "actual": "BREAKER_QUEUE_WORKER_FORBIDDEN",
+        "rejectedAsExpected": true
+      },
+      {
+        "id": "REG_C12_duplicate_retry_scope",
+        "expected": "RETRY_DUPLICATE_SCOPE",
+        "actual": "RETRY_DUPLICATE_SCOPE",
+        "rejectedAsExpected": true
+      },
+      {
+        "id": "REG_C13_autoscale_duplicate_target",
+        "expected": "AUTOSCALE_DUPLICATE_TARGET",
+        "actual": "AUTOSCALE_DUPLICATE_TARGET",
+        "rejectedAsExpected": true
+      },
+      {
+        "id": "REG_C14_pool_profile_missing",
+        "expected": "POOL_PROFILE_MISSING",
+        "actual": "POOL_PROFILE_MISSING",
+        "rejectedAsExpected": true
+      },
+      {
+        "id": "REG_C15_v1_editor_layout_forbidden",
+        "expected": "V1_EDITOR_LAYOUT_FORBIDDEN",
+        "actual": "V1_EDITOR_LAYOUT_FORBIDDEN",
+        "rejectedAsExpected": true
+      }
+    ],
+    "codexProbeReplay": [
+      {
+        "id": "C01_VERSION_TAG_MISMATCH",
+        "rawRejected": true,
+        "rawCode": "VERSION_CONTRACT_MISMATCH",
+        "adaptedRejected": true,
+        "adaptedCode": "VERSION_CONTRACT_MISMATCH"
+      },
+      {
+        "id": "C02_ENABLED_EXTENSION_ON_V1",
+        "rawRejected": true,
+        "rawCode": "V1_EXTENSIONS_FORBIDDEN",
+        "adaptedRejected": true,
+        "adaptedCode": "V1_EXTENSIONS_FORBIDDEN"
+      },
+      {
+        "id": "C03_POOL_ON_V1",
+        "rawRejected": true,
+        "rawCode": "V1_POOL_NODE_FORBIDDEN",
+        "adaptedRejected": true,
+        "adaptedCode": "V1_POOL_NODE_FORBIDDEN"
+      },
+      {
+        "id": "C04_ASYNC_BREAKER_SCOPE",
+        "rawRejected": true,
+        "rawCode": "SCHEMA_ERROR",
+        "adaptedRejected": true,
+        "adaptedCode": "BREAKER_ASYNC_EDGE_FORBIDDEN"
+      },
+      {
+        "id": "C05_OVERLAPPING_BREAKERS",
+        "rawRejected": true,
+        "rawCode": "SCHEMA_ERROR",
+        "adaptedRejected": true,
+        "adaptedCode": "BREAKER_OVERLAPPING_SCOPE"
+      },
+      {
+        "id": "C06_SEVEN_DNS_COHORTS_PER_REGION",
+        "rawRejected": true,
+        "rawCode": "SCHEMA_ERROR",
+        "adaptedRejected": true,
+        "adaptedCode": "DNS_COHORT_PER_REGION_LIMIT"
+      },
+      {
+        "id": "C07_DNS_COHORT_INACTIVE_REGION",
+        "rawRejected": true,
+        "rawCode": "SCHEMA_ERROR",
+        "adaptedRejected": true,
+        "adaptedCode": "DNS_COHORT_INACTIVE_REGION"
+      },
+      {
+        "id": "C08_FIVE_POOLS",
+        "rawRejected": true,
+        "rawCode": "UNKNOWN_PROPERTY_REJECTED",
+        "adaptedRejected": true,
+        "adaptedCode": "POOL_MAX_COUNT_EXCEEDED"
+      }
+    ]
+  },
+  "r2PoolReferenceModelChecks": {
+    "R2_A_setup_timeout_10ms_before_100ms": true,
+    "R2_B_zero_wait_queue_rejects_fast_no_setup": true,
+    "R2_C_zero_wait_queue_grants_when_ready": true,
+    "R2_D_tie_at_10ms_priority0_beats_priority1": true,
+    "R2_E_root_deadline_cancels_waiter_no_double_fire": true,
+    "R2_F_drain_stop_honest_unfinished_setup": true,
+    "R2_G_root_deadline_during_active_lease_holds_until_db_done": true
+  },
+  "r3AggregateResultByteChecks": {
+    "worstCaseExtBytes": 365151,
+    "worstCaseCountersOnlyBytes": 239401,
+    "extAllowanceBytes": 393216,
+    "hardAggregateBytes": 2097152,
+    "R3_A_worst_case_10_sides_under_384kib": true,
+    "R3_B_base_1500kib_plus_max_ext_ok": true,
+    "R3_C_two_pass_drops_only_timelines_and_passes": true,
+    "R3_D_fail_closed_budget_exceeded": true
+  },
+  "r4AdmissionFormulaChecks": {
+    "R4_A_v2_disabled_exact_v1_parity": true,
+    "R4_B_exact_3780s_horizon_and_breaker_stop": true,
+    "R4_C_multi_pool_and_eviction_reconnect_counted": true,
+    "R4_D_realistic_all_five_admitted": true,
+    "R4_E_adversarial_max_expansion_rejected_fail_closed": true
+  },
+  "r5RetryPrecedenceAndEpsChecks": {
+    "R5_A_codex_overlap_op_full_wins_50ms": true,
+    "R5_B_region_equal_beats_global_none_75ms": true,
+    "R5_C_atomic_all_or_nothing_zero_partial_deduction": true,
+    "R5_D_consistent_epsilon_10x01_grants_9x01_denies": true,
+    "R5_E_deadline_checked_before_token_spend": true
+  },
+  "stage8Status": "COMPLETE_CONTROLLED_FIXTURES_ONLY",
+  "stage9Status": "INCOMPLETE",
+  "stage9M2Status": "PARTIAL_CONTRACTS_V2_PENDING_NARROW_REREVIEW",
+  "overallConsistent": true
+}

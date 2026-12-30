@@ -1,0 +1,26 @@
+{
+  "status": "SOURCE_FIX_AND_OFFLINE_REGRESSIONS_COMPLETE",
+  "fix": "Assign the fixture runtime environment after assertConsumedPhase(rehearsal), preserving the offline guard before it.",
+  "offlineTests": 39,
+  "newRegressionTests": 6,
+  "syntaxValidFaults": 22,
+  "syntaxChecks": 13,
+  "r6SealedFilesVerified": 60,
+  "w13SealedFilesVerified": 63,
+  "w13BuildArtifactsVerified": 638,
+  "r5SavedChecksVerified": 12,
+  "reusedBuildManifestSha256": "2e1e74b3684c8a80b0663734551ae855fa67221cc81a6dec444e8ceb34324c06",
+  "reusedBuildEvidenceSha256": "54d79ab32e3eb2a0f9c1fd4a47eef83460f66dd1e8b9073ab6bf32a446bd1462",
+  "rehearsalMinimumAvailableMiB": 768,
+  "thresholdChanges": false,
+  "packetPrepared": false,
+  "receiptCreated": false,
+  "attemptConsumed": false,
+  "physicalExecuted": false,
+  "rebuild": false,
+  "liveModelCalls": 0,
+  "limitations": [
+    "Proof/evidence IO and all database/socket/worker boundaries were faked in new regressions. Actual authorization function bodies, late W13 check/common import and compiled Zod parser were exercised in isolated VM environments.",
+    "Passing source tests do not establish a completed full-stack rehearsal. R6 remains consumed; a fresh inactive R7 packet requires preparation and review before separate execution authorization."
+  ]
+}

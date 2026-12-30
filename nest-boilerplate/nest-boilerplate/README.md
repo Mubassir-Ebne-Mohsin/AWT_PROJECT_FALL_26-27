@@ -73,3 +73,33 @@ Compatible updates and removal of unused event-emitter/Socket.IO dependencies re
 | bull -> uuid 8.3.2 (moderate) | Advisory affects buffer handling in v3/v5/v6; the installed Bull sources call v4. Patch requires >=11.1.1, a major change. Retain until a compatible Bull update or a separately tested queue migration. |
 
 The all-dependency audit also reports two moderate file-type advisories through @swc/cli's downloader. They are development-tool dependencies, and no application input path to that downloader was found. Do not treat the reduced production count as a clean security audit. No forced cross-major Faker/uuid override was applied.
+
+## M2 simulation core
+
+Historical M2: SimulationModule was registered without calculation controllers. M3 now adds Designs tables/owned CRUD and asynchronous simulation; preview/Limits routes remain planned. See [M3 run guide](../../docs/M3-SAVED-DESIGNS.md). Apply pnpm migration:run before starting the updated API. The pure engine and bounded worker run free locally. See [model/worker documentation](../../docs/SIMULATION-MODEL.md) and the living report for evidence and limits.
+
+```powershell
+pnpm test:simulation
+# Pick new evidence filenames; do not overwrite an earlier milestone's measurements.
+$env:SF_PROFILE_OUTPUT='local-profile-source.json'
+pnpm simulation:profile
+pnpm build
+$env:SF_PROFILE_OUTPUT='local-profile-compiled.json'
+pnpm simulation:profile:compiled
+Remove-Item Env:SF_PROFILE_OUTPUT
+# Real Postgres/Redis must be configured first; prefer isolated audit services.
+pnpm simulation:health:verify
+```
+
+The profiler requires no database and writes local aggregate evidence only. The health verifier creates no users or schema; its crash/CPU-loop fixture is a development test, never an API feature.
+
+
+## Phase 2 core loop and M9 acceptance
+
+DesignsModule owns user-scoped designs, revisions, prepare/validation, durable simulation/limits records and dashboard summaries. SimulationModule owns the pure model and bounded worker; live previews are transient and never add history rows. Real AI remains later scope. [M9 acceptance guide](../../docs/M9-ACCEPTANCE.md) documents isolated service failures, lock cancellation, auth recovery, bounded soak and retention. Do not run interruption tests against normal services/data or overlap them with integration/browser suites.
+
+M9 uses narrow production transitive overrides for multer2.5.0, Bull's uuid11.1.1 and the seeder's faker10.5.0; Node22 and the committed pnpm lockfile are required. Database and Redis deadlines are documented in the architecture/acceptance guide. These are local defaults, not production latency guarantees.
+
+## M11 optional AI/version backend
+
+The backend now provides experimental local AI job/readiness contracts and immutable version baselines. `AI_ENABLED` defaultsfalse; no real-AI UI is added and M10's quality/memory gate remains open. Run `pnpm migration:run` before using the updated backend. Existing design data is preserved; the additive migration records each current revision only. See [M11 setup, limits and evidence](../../docs/M11-AI-FOUNDATION.md). No new runtime dependencies.

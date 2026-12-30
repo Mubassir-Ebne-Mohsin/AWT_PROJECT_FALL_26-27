@@ -1,0 +1,57 @@
+{
+  "kind": "v2-review-checkpoint-not-physical-readiness",
+  "date": "2026-11-30",
+  "candidateAuditSha256": "bffb545e063d6c1ef48272bc4241e2e744ba468ab293de8d2960f7f86ecaff19",
+  "candidateFileHashesVerified": 9,
+  "reportedSuite": {
+    "files": [
+      "calibration/region-lab/test/timing-r1-core.test.mjs",
+      "calibration/region-lab/test/timing-r1-host-sampler.test.mjs",
+      "calibration/region-lab/test/timing-r1-harness.test.mjs",
+      "calibration/region-lab/test/timing-r1-harness-v2.test.mjs"
+    ],
+    "exitCode": 0,
+    "expectedTotal": 72,
+    "tests": 72,
+    "pass": 72,
+    "fail": 0,
+    "breakdown": {
+      "core": 16,
+      "sampler": 18,
+      "v1Preserved": 18,
+      "v2New": 20
+    }
+  },
+  "independentReplay": {
+    "newTests": 20,
+    "passed": 20,
+    "failed": 0,
+    "exitCode": 0,
+    "evidence": "Reviewer observed terminal TAP final summary; full72/fault/type/lint evidence remains submitted audit, not replayed here."
+  },
+  "remaining": [
+    {
+      "id": "native-containment-implementation",
+      "proof": "resource worker hard-codes containment:null; no concrete OS provider is supplied by CLI/default campaign. Refusal is safe but backend incomplete."
+    },
+    {
+      "id": "cleanup-deadline-RPC-translation",
+      "counterexample": {
+        "parentCleanupStart": 0,
+        "parentCleanupDeadline": 5000,
+        "remainingAtSend": 3000,
+        "deliveryAt": 2500,
+        "actualWorkerDeadline": 5500,
+        "overrunMs": 500
+      },
+      "proof": "Worker resets deadline to receipt clock+remainingMs, so a delayed message can grant a deadline later than parent fixed cutoff. Parent-side timeout does not make that worker deadline immutable."
+    }
+  ],
+  "frozenSourcesVerified": 10,
+  "measuredArtifactsVerified": 22,
+  "v1Preserved": true,
+  "implementationEdited": false,
+  "liveWorkerOrPowerProcessStarted": false,
+  "physicalMeasurementAuthorized": false,
+  "decision": "Corrections are useful synthetic progress; do not mark native engineering complete or authorize physical screen. Antigravity next implements verified provider/wiring and immutable cross-worker cleanup deadline."
+}

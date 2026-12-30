@@ -1,0 +1,20 @@
+{
+  "attemptsAuthorized": 0,
+  "authorized": false,
+  "authorizedAt": null,
+  "authorizedBatches": [],
+  "authorizedBy": null,
+  "authorizedOfflinePredictions": 0,
+  "authorizedPhysicalCaptures": 0,
+  "authorizedProbes": 0,
+  "automaticRetry": false,
+  "format": "RL_SV_CONFIRMATORY_APPROVAL_R1",
+  "gateChangesAuthorized": false,
+  "optionCStoragePolicyApproved": false,
+  "packetId": "rl-sv-confirmatory-r1-p7",
+  "packetSha256": "f9c9eea12cf5ee3759eb1693a4ac616f0d7f5a59df852fcc9d44bd5110aa0b32",
+  "packetStatus": "BLOCKED_PENDING_OPTION_C_STORAGE_POLICY_SIGNOFF_AND_LIVE_WIRING",
+  "productionPromotionAuthorized": false,
+  "releasePromotionAuthorized": false,
+  "statement": "INACTIVE & BLOCKED — P7 fixes Blocker A (single authoritative completion decision at OBSERVER_ACK_ATOMIC_RENAME: writeObserverAck proves every precondition on disk before atomic rename, preCommitDeadlineCheck guards observer deadline, reconcileObserverCompletion under exclusive studyLock reconciles post-publish I/O/callback errors to exact verified completion preserving postPublishDiagnostic and never returns FAILED alongside an accepted durable ack, removing/conflicting ambiguous read-back failures) and Blocker B (disposal defaults to mandatory store-owned trusted non-deletable/non-writable collection pin under RL_SV_CONFIRMATORY_COLLECTION_PIN_V1, rejects omitted/false opt-out and untrusted providers, checks exact positive PIN_INTACT_CONFIRMED token across AFTER_OPEN/BEFORE_UNLINK/AFTER_UNLINK, and verifies collection unchanged through unlink before releasing pin) under unchanged 64 MiB cap (45.76 MiB peak at 25/25 ms, 50.51 MiB at 22/22 ms, 54.49 MiB at 20/20 ms, 69.19 MiB infeasible at 15/15 ms; 0 B delta vs P6), pending Option C owner sign-off, offline-record size qualification, live V6 launcher + qualified native Win32 FILE_SHARE_READ pin + live parent observer wiring, independent review, and separate execution authorization."
+}

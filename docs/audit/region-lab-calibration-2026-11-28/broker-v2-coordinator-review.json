@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-30",
+  "kind": "codex-broker-v2-corrective-review",
+  "submittedAuditSha256": "987f947d96e725b04c2e47e2cfbbd640862fe40781b336a103c78f8b6794a0ed",
+  "submittedFileHashesVerified": 6,
+  "preservation": {
+    "priorBrokerSubmittedHashes": 8,
+    "frozenDiagnosticSources": 10,
+    "pgArtifacts": 22
+  },
+  "independentSyntheticSuite": {
+    "tests": 16,
+    "pass": 16,
+    "fail": 0,
+    "method": "Direct node --test --test-reporter=tap; native source check is static, not compilation"
+  },
+  "independentShutdownCounterexample": {
+    "state": {
+      "brokerExited": true,
+      "exitCode": 1,
+      "currentMs": 6000,
+      "deadlineMs": 5000,
+      "protocolFault": null
+    },
+    "verify": {
+      "ok": false,
+      "exited": false,
+      "verified": false,
+      "descendantsChecked": false,
+      "rootExited": false,
+      "remainingPids": [],
+      "reason": "BROKER_EXITED_PROOF_UNAVAILABLE"
+    },
+    "shutdown": {
+      "ok": true,
+      "alreadyExited": true,
+      "exited": true,
+      "exitCode": 1,
+      "inBudgetVerified": true
+    }
+  },
+  "decision": "narrow_shutdown_proof_correction_before_native_freeze",
+  "v4ProtocolDirectionAccepted": true,
+  "approvalGranted": false,
+  "brokerCompiled": false,
+  "brokerExecuted": false,
+  "physicalCampaignExecuted": false,
+  "stage8Complete": false
+}

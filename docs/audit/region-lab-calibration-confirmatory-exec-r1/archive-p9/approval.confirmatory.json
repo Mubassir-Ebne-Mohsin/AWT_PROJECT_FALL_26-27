@@ -1,0 +1,20 @@
+{
+  "attemptsAuthorized": 0,
+  "authorized": false,
+  "authorizedAt": null,
+  "authorizedBatches": [],
+  "authorizedBy": null,
+  "authorizedOfflinePredictions": 0,
+  "authorizedPhysicalCaptures": 0,
+  "authorizedProbes": 0,
+  "automaticRetry": false,
+  "format": "RL_SV_CONFIRMATORY_APPROVAL_R1",
+  "gateChangesAuthorized": false,
+  "optionCStoragePolicyApproved": false,
+  "packetId": "rl-sv-confirmatory-r1-p9",
+  "packetSha256": "a24b8b8bea7b94f64a9b30be8004004f2629acb212031241ab12cf432abb8ac9",
+  "packetStatus": "BLOCKED_PENDING_OPTION_C_STORAGE_POLICY_SIGNOFF_AND_LIVE_WIRING",
+  "productionPromotionAuthorized": false,
+  "releasePromotionAuthorized": false,
+  "statement": "INACTIVE & BLOCKED — P9 fixes both P8 independent-review blockers: (1) unconditional observer-ack revocation invariant in reconcileObserverCompletion at OBSERVER_ACK_ATOMIC_RENAME (excludes *_MISSING_ON_DISK and *_INCOMPLETE_ON_DISK from isDeterministicValidationError; NEVER returns FAILED without removing observer-ack.json or recording finalization-conflict.json across transient missing transcript, finalization, attempt, or ack lookups, ambiguous I/O errors, and validation failures — preserving clean PUBLICATION_FAILED_NO_ACK only when observer threw and ack is confirmed absent) and (2) post-unlink-error disk reconciliation while the collection pin is still held under RL_SV_CONFIRMATORY_COLLECTION_PIN_V1 (probes raw file on unlinkSync throw: RAW_STILL_PRESENT re-throws leaving rawDeleted=false; RAW_DELETED_DESPITE_UNLINK_ERROR sets rawDeleted=true and runs full post-unlink pin and collection verification preserving postUnlinkDiagnostic; RAW_DELETION_UNCERTAIN sets rawDeleted=null/rawDeletionUncertain=true and throws STDOUT_UNLINK_UNCERTAIN while verifying pin integrity; raw-bypass tampering still fails closed with disposed=false) under unchanged 64 MiB cap (45.76 MiB peak at 25/25 ms, 50.51 MiB at 22/22 ms, 54.49 MiB at 20/20 ms, 69.19 MiB infeasible at 15/15 ms; 0 B delta vs P8), pending Option C owner sign-off, offline-record size qualification, live V6 launcher + qualified native Win32 FILE_SHARE_READ pin + live parent observer wiring, independent review, and separate execution authorization."
+}

@@ -1,0 +1,7 @@
+{
+  "tests": 13,
+  "passed": 12,
+  "failed": 1,
+  "issue": "Composition fixture supplied two independent fake clocks while declaring one parent domain; shared cleanup cutoff correctly failed containment5000ms bound.",
+  "correction": "Use one shared parent fake clock across worker and containment endpoints; retain the exact cutoff guard."
+}

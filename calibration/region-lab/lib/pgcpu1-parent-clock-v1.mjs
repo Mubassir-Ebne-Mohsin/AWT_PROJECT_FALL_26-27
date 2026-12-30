@@ -1,0 +1,7 @@
+/** One parent-origin clock/timer tuple. No timer-resolution API is invoked. */
+import {assertPgCpu1CellPermit,verifyPgCpu1CellSource} from './pgcpu1-execution-authority-v1.mjs';
+const bindings=new WeakSet();
+function bind({nowNs,setTimer,clearTimer,testOnly}){const origin=nowNs();let previous=0;const now=()=>{const n=nowNs();if(typeof n!=='bigint'||n<origin)throw Error('PGCPU1_PARENT_CLOCK_COUNTER');const t=Number(n-origin)/1e6;if(t<previous||t>1e9)throw Error('PGCPU1_PARENT_CLOCK_ORDER');previous=t;return t;};const value=Object.freeze({format:'pgcpu1-parent-clock-v1',now,setTimer,clearTimer,testOnly,timerResolutionChanged:false});bindings.add(value);return value;}
+export function createPgCpu1ParentClock({executionPermit}){verifyPgCpu1CellSource(executionPermit);assertPgCpu1CellPermit(executionPermit,{action:'verify',native:true});return bind({nowNs:()=>process.hrtime.bigint(),setTimer:setTimeout,clearTimer:clearTimeout,testOnly:false});}
+export function createPgCpu1InjectedParentClock({nowNs,setTimer,clearTimer}){if(![nowNs,setTimer,clearTimer].every(x=>typeof x==='function'))throw Error('PGCPU1_PARENT_CLOCK_CONFIG');return bind({nowNs,setTimer,clearTimer,testOnly:true});}
+export function assertPgCpu1ParentClock(binding,{now,setTimer,clearTimer,native=false}){if(!bindings.has(binding)||binding.now!==now||binding.setTimer!==setTimer||binding.clearTimer!==clearTimer||native&&binding.testOnly)throw Error('PGCPU1_PARENT_CLOCK_BINDING');return binding;}

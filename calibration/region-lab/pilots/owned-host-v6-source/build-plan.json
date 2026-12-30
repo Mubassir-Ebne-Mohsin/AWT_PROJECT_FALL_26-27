@@ -1,0 +1,57 @@
+{
+  "format": "RL_SV_V6_SOURCE_BUILD_PLAN_1",
+  "contractVersion": "RL-SV-OWNED-HOST-V6-SOURCE-1",
+  "buildAuthorized": false,
+  "nativeLoadingAuthorized": false,
+  "physicalExecutionAuthorized": false,
+  "nativeCompiled": false,
+  "policyHash": "a7ee335adc602f172fe7957b555a667304958674bf33436a0192af9512b5d25a",
+  "sourceSha256": "18a5d4374f0e985149c532f774787b307c65792bd4cb849acda2236ebc3789db",
+  "baselineSha256": "25e4589ece2d6020d846671d0791b4d3d842704bdc75e4750298810ca7f05741",
+  "sourcePath": "calibration/region-lab/pilots/owned-host-v6-source/OwnedHostTreeV6.cs",
+  "compiler": {
+    "path": "C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe",
+    "sha256": "eca02e6b15cde93009a59a3d129d5a77fb5008f2e1cf62cf573b6737c747ecc3",
+    "architecture": "x64",
+    "versionInspectedFromMetadataOnly": "14.8.10001.0"
+  },
+  "references": [
+    {
+      "path": "C:/Windows/Microsoft.NET/Framework64/v4.0.30319/mscorlib.dll",
+      "sha256": "83462fc783328ba88eec03e45c9298f66d3eae419f6c6c520304af3f168351dd"
+    },
+    {
+      "path": "C:/Windows/Microsoft.NET/Framework64/v4.0.30319/System.dll",
+      "sha256": "5e61f29bfbd4737eb43ad0c2d89b578b378aa8104a23dcd6698f2cb3ee8d7d7a"
+    }
+  ],
+  "output": {
+    "location": "FRESH_OWNER_APPROVED_TEMP_DIRECTORY",
+    "filename": "stressforge-owned-host-v6.dll",
+    "overwriteExisting": false
+  },
+  "arguments": [
+    "/nologo",
+    "/noconfig",
+    "/nostdlib+",
+    "/target:library",
+    "/platform:x64",
+    "/optimize+",
+    "/checked+",
+    "/warn:4",
+    "/warnaserror+",
+    "/reference:C:/Windows/Microsoft.NET/Framework64/v4.0.30319/mscorlib.dll",
+    "/reference:C:/Windows/Microsoft.NET/Framework64/v4.0.30319/System.dll",
+    "/out:<FRESH_OWNER_APPROVED_TEMP_DIRECTORY>/stressforge-owned-host-v6.dll",
+    "C:/ADVANCED WEB TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/owned-host-v6-source/OwnedHostTreeV6.cs"
+  ],
+  "maximumCompilerWallMs": 60000,
+  "automaticRetry": false,
+  "authorizationStatement": "I authorize exactly one build-only invocation of the reviewed V6 source with the pinned compiler, references and arguments into a fresh owner-approved temporary directory. No native loading, qualification, physical workload execution, V5 overwrite, retry or safety-gate changes.",
+  "limitations": [
+    "Inactive review plan only; no executable launcher or receipt.",
+    "Output directory must be bound and exact plan reviewed before build authorization.",
+    "Compilation success, architecture and resulting binary hash remain unverified.",
+    "No deterministic-byte-output claim for this legacy compiler."
+  ]
+}

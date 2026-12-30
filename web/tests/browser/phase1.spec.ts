@@ -5,10 +5,10 @@ import { SYSTEM_STATES } from "../../src/lib/system-states";
 const apiBase = process.env.SF_API_URL ?? "http://localhost:5001/v1";
 const password = "Frontend-Audit-123!";
 const devStates = process.env.SF_DEV_STATES === "1";
-const samplePath = (path: string) => path
+const samplePath = (path: string, designId = "frontend-audit", reportId = "frontend-audit-report") => path
   .replace(":topic", "p95").replace(":section", "profile")
   .replace(":token", "frontend-audit-share")
-  .replace(":id", path.startsWith("/challenges") ? "flash-sale" : "frontend-audit")
+  .replace(":id", path.startsWith("/challenges") ? "flash-sale" : /^(\/reports\/|\/support\/)/.test(path) ? reportId : designId)
   .replace(":tab", path.startsWith("/evaluation") ? "simulator" : "results");
 
 async function noOverflow(page: Page) {
@@ -29,13 +29,14 @@ async function register(page: Page, email: string) {
   await expect(page.getByRole("button", { name: "Account menu", exact: true })).toBeVisible();
 }
 
-test("35 registry routes, auth forms, palette, drawers, themes, tab restores and logout", async ({ page, context }, testInfo) => {
+test("53 registry routes, auth forms, palette, drawers, themes, tab restores and logout", async ({ page, context }, testInfo) => {
   const email = `web-${Date.now()}-${testInfo.project.name}@example.test`;
   const unexpected: string[] = [];
   page.on("pageerror", error => unexpected.push(error.message));
   const consoleErrors: string[] = [];
   page.on("console", message => { if (message.type() === "error") consoleErrors.push(message.text()); });
   const scheme = testInfo.project.use.colorScheme as "light" | "dark";
+  let accessToken = "";
 
   await test.step("protected return-to, empty forms, signup and login/register links", async () => {
     await page.goto("/new/template?audit=1");
@@ -50,15 +51,29 @@ test("35 registry routes, auth forms, palette, drawers, themes, tab restores and
     await page.locator(".auth-form").getByRole("link", { name: "Log in", exact: true }).click();
     await expect(page).toHaveURL(/\/login\?next=/);
     await page.locator(".auth-form").getByRole("link", { name: "Sign up", exact: true }).click();
+    const registration = page.waitForResponse(response => response.url() === apiBase + "/auth/register" && response.request().method() === "POST");
     await register(page, email);
+    accessToken = (await (await registration).json()).data.accessToken;
     await expect(page).toHaveURL(/\/new\/template\?audit=1$/);
   });
 
-  await test.step("all 35 registered patterns resolve with correct document titles and no overflow", async () => {
-    expect(ROUTES).toHaveLength(35);
-    for (const route of ROUTES) {
+  await test.step("the 49 shared-shell patterns resolve with correct document titles and no overflow", async () => {
+    await page.goto("/new/template");
+    await page.getByRole("button", { name: "Use Single-server MVP", exact: true }).click();
+    await expect(page.getByLabel("Replicas (1–200)")).toBeVisible();
+    const ownedDesignId = new URL(page.url()).pathname.split("/")[2];
+    // A real owned report lets the detail route be checked without inventing an id or accepting a 404.
+    const seed = await page.request.post(apiBase + "/support/reports", { headers: { Authorization: "Bearer " + accessToken }, data: { category: "bug", title: "Shell route fixture", body: "Disposable report for the registry route journey." } });
+    expect(seed.status()).toBe(201);
+    const ownedReportId = (await seed.json()).data.id as string;
+    expect(ROUTES).toHaveLength(53);
+    expect(ROUTES.filter(route => route.id.startsWith("region-" )).map(route => route.id).sort()).toEqual(["region-experiment", "region-experiments", "region-lab", "region-run"]);
+    expect(ROUTES.map(route => route.id)).toEqual(expect.arrayContaining(["auth-complete", "admin-dashboard", "admin-wall", "my-reports", "my-report", "support-inbox", "support-ticket"]));
+    // The four dedicated Lab routes use their own navbar and real owned fixtures in region-lab.spec.ts.
+    // Preserve every shared-shell route and assertion from this original journey.
+    for (const route of ROUTES.filter(route => !route.id.startsWith("region-"))) {
       await test.step(route.path, async () => {
-        const path = samplePath(route.path);
+        const path = samplePath(route.path, ownedDesignId, ownedReportId);
         const navigable = ["learn-topic", "challenge", "evaluation", "settings"].includes(route.id) || (!route.path.includes(":") && !route.redirectTo);
         if (navigable) {
           await page.keyboard.press("Control+k");
@@ -75,7 +90,9 @@ test("35 registry routes, auth forms, palette, drawers, themes, tab restores and
         if (!["login", "register"].includes(expected.route.id)) {
           const crumbs = page.getByRole("navigation", { name: "Breadcrumb" });
           await expect(crumbs).toBeVisible();
-          expect((await crumbs.locator(":scope > span").allTextContents()).map(text => text.trim())).toEqual(crumbsFor(expected).map(crumb => crumb.label));
+          // Signed in, a public page starts at the person's Dashboard instead of the landing page's "Home".
+          const labels = crumbsFor(expected).map((crumb, i) => (i === 0 && crumb.label === "Home" && crumb.to === "/" ? "Dashboard" : crumb.label));
+          expect((await crumbs.locator(":scope > span").allTextContents()).map(text => text.trim())).toEqual(labels);
           await expect(crumbs.locator('[aria-current="page"]')).toHaveText(crumbsFor(expected).at(-1)!.label);
         }
         await expect(page.getByRole("heading", { name: /checking your session/i })).toHaveCount(0);
@@ -97,14 +114,14 @@ test("35 registry routes, auth forms, palette, drawers, themes, tab restores and
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/new$/);
     await page.goto("/dashboard");
-    for (const [opener, closer, initial] of [["Help for this screen", "Close help", "Close help"], ["AI assistant", "Close assistant", "Message the assistant"]]) {
+    for (const [opener, closer, initial] of [["Help for this screen", "Close help", "Close help"], ["AI assistant", "Close concept help", "Ask a concept question"]]) {
       for (const closeWith of ["Escape", "button"]) {
         const trigger = page.getByRole("button", { name: opener, exact: true });
         await trigger.click();
         await expect(page.getByLabel(initial, { exact: true })).toBeFocused();
         if (opener === "AI assistant") {
-          await expect(page.getByText("Scripted mock", { exact: true })).toBeVisible();
-          await page.getByLabel("Message the assistant", { exact: true }).fill("Explain p95");
+          await expect(page.getByRole("complementary", { name: "Concept help" }).getByText("Scripted mock", { exact: true })).toBeVisible();
+          await page.getByLabel("Ask a concept question", { exact: true }).fill("Explain p95");
           await page.getByRole("button", { name: "Send", exact: true }).click();
           await expect(page.locator(".ai-msg.assistant")).toBeVisible();
         }
@@ -114,27 +131,51 @@ test("35 registry routes, auth forms, palette, drawers, themes, tab restores and
       }
     }
   });
-  await test.step("shortcuts and local feedback normal controls", async () => {
+  await test.step("shortcuts and persisted Support report controls", async () => {
     await page.locator("#main").focus();
     await page.keyboard.press("?");
     await expect(page.getByRole("dialog", { name: "Keyboard shortcuts" })).toBeVisible();
     await page.keyboard.press("Escape");
-    const feedbackTrigger = page.getByRole("button", { name: "Send feedback", exact: true });
+    const feedbackTrigger = page.getByRole("button", { name: "Report a problem", exact: true });
     await feedbackTrigger.click();
-    const feedback = page.getByRole("dialog", { name: "Send feedback" });
-    await feedback.getByRole("button", { name: "Something broke", exact: true }).click();
-    await expect(feedback.getByRole("button", { name: "Something broke", exact: true })).toHaveAttribute("aria-pressed", "true");
-    await feedback.getByLabel("What happened, or what would help?", { exact: true }).fill("Disposable browser audit feedback. Nothing should be sent.");
-    await feedback.getByRole("button", { name: "Send feedback", exact: true }).click();
-    await expect(feedback).toHaveCount(0);
-    await expect(page.getByText("Thanks. Feedback is not stored yet, so nothing was sent.", { exact: true })).toBeVisible();
+    const feedback = page.getByRole("dialog", { name: "Report a problem", exact: true });
+    await feedback.getByTestId("report-send").click();
+    await expect(feedback.getByTestId("report-title")).toHaveAttribute("aria-invalid", "true");
+    await expect(feedback.getByTestId("report-body")).toHaveAttribute("aria-invalid", "true");
+    await feedback.getByRole("button", { name: "Bug or error", exact: true }).click();
+    await expect(feedback.getByRole("button", { name: "Bug or error", exact: true })).toHaveAttribute("aria-pressed", "true");
+    const title = "Shell report " + testInfo.project.name;
+    const body = "Disposable shell audit report. This should be stored and readable by its author.";
+    await feedback.getByTestId("report-title").fill(title);
+    await feedback.getByTestId("report-body").fill(body);
+    const submission = page.waitForResponse(response => response.url() === apiBase + "/support/reports" && response.request().method() === "POST");
+    await feedback.getByTestId("report-send").click();
+    const submitted = await submission;
+    expect(submitted.status()).toBe(201);
+    const saved = (await submitted.json()).data;
+    const receipt = page.getByRole("dialog", { name: "Report received", exact: true });
+    await expect(receipt.getByTestId("report-code")).toHaveText(saved.code);
+    expect(saved.code).toMatch(/^SF-\d+$/);
+    await receipt.getByRole("button", { name: "Done", exact: true }).click();
+    await expect(receipt).toHaveCount(0);
     await expect(feedbackTrigger).toBeFocused();
+    const readBack = await page.request.get(apiBase + "/support/reports/" + saved.id, { headers: { Authorization: "Bearer " + accessToken } });
+    expect(readBack.status()).toBe(200);
+    expect((await readBack.json()).data).toMatchObject({ id: saved.id, title, body, category: "bug" });
+    await page.goto("/reports/" + saved.id);
+    await expect(page.locator("main")).toContainText(body);
+    await page.reload();
+    await expect(page.locator("main")).toContainText(body);
+    await page.goto("/dashboard");
+    await expect(page.getByTestId("me-card")).toContainText(email);
   });
   await test.step("Light/Dark/System persistence, OS changes, and palette System action", async () => {
     const selector = page.getByRole("combobox", { name: "Color theme" });
     for (const theme of ["light", "dark", "system"]) {
       await selector.selectOption(theme);
-      await page.reload();
+      await page.reload({waitUntil:"domcontentloaded"});
+      // Settle rotating-cookie restoration before the next reload can abort it.
+      await expect(page.getByTestId("me-card")).toContainText(email);
       await expect(selector).toHaveValue(theme);
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme === "system" ? scheme : theme);
       expect(await page.evaluate(() => localStorage.getItem("sf-theme"))).toBe(theme);
@@ -177,7 +218,7 @@ test("35 registry routes, auth forms, palette, drawers, themes, tab restores and
 
 test("API error screens focus headings, refresh 429 preserves session and Try again recovers", async ({ page }, testInfo) => {
   const email = `errors-${Date.now()}-${testInfo.project.name}@example.test`;
-  await page.goto("/register"); await register(page, email);
+  await page.goto("/register?next=%2Fdashboard"); await register(page, email);
   await expect(page.getByTestId("me-card")).toBeVisible();
   for (const [status, code] of [[404, "NOT_FOUND"], [403, "FORBIDDEN"], [500, "INTERNAL"]] as const) {
     await page.route(`${apiBase}/auth/me`, route => route.fulfill({ status, json: { error: { code, message: "Audit injected failure" } } }));
@@ -223,6 +264,9 @@ test("all ten developer demo states render and recover @dev", async ({ page }) =
   // Demo controls are UI-only: leaving the anonymous session demo must not depend on API uptime.
   await page.route(`${apiBase}/auth/logout`, route => route.fulfill({ status: 204 }));
   await page.goto("/login");
+  // Prove a client handler is active before sending a window shortcut on a cold dev load.
+  await page.locator("form").getByRole("button", {name:"Log in",exact:true}).click();
+  await expect(page.locator("#login-email")).toHaveAttribute("aria-invalid","true");
   for (const state of SYSTEM_STATES) {
     await test.step(state.id, async () => {
       await page.keyboard.press("Control+Shift+d");

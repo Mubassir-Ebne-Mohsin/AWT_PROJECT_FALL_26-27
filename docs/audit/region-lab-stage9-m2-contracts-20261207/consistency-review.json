@@ -1,0 +1,122 @@
+{
+  "format": "stressforge-stage9-m2-contract-consistency-review-v1",
+  "date": "2026-12-07",
+  "baselineHead": "c82ce35fef6153cf2d3cdaf29ca5652362541718",
+  "checkScope": "Solo structural source-to-contract review and isolated non-production draft-schema fixture checks ONLY. Not application runtime, backend unit/E2E, or browser tests.",
+  "applicationRuntimeTestsRun": 0,
+  "originalAuditPinsChecked": 59,
+  "originalAuditPinMismatches": [],
+  "codexStage9V2PlanningFilesExact": {
+    "previousScope": true,
+    "currentScope": true,
+    "extensionPlan": true
+  },
+  "nonDocTrackedModifications": [],
+  "contractDocSha256": "bd54f4393824232844307e81d42355aa1ada79ce286b7c180d5c01431085650e",
+  "examplesFixtureSha256": "fe23b640d5ac1b25f4877387c8ff0bcf23647e327115517e6c3d24844b2e9ac8",
+  "structuralChecks": {
+    "node_ceiling_36_aligned": true,
+    "edge_ceiling_120_aligned": true,
+    "warmup_server_120_aligned": true,
+    "input_bytes_90kib_aligned": true,
+    "max_events_2m_aligned": true,
+    "max_result_2mib_aligned": true,
+    "stateless_sha256_rng_aligned": true,
+    "v1_wire_versions_anchored": true,
+    "all_five_extensions_specified": true,
+    "unresolved_decisions_explicit": true,
+    "acceptance_matrix_present": true,
+    "stage8_complete_stage9_incomplete": true
+  },
+  "isolatedDraftFixtureChecks": {
+    "validPassed": 7,
+    "validTotal": 7,
+    "invalidRejectedExactly": 7,
+    "invalidTotal": 7,
+    "validResults": [
+      {
+        "id": "V1_legacy_starter_minimal",
+        "ok": true,
+        "code": "OK"
+      },
+      {
+        "id": "V2_default_disabled_parity",
+        "ok": true,
+        "code": "OK"
+      },
+      {
+        "id": "V2_M3a_connection_pool_valid",
+        "ok": true,
+        "code": "OK"
+      },
+      {
+        "id": "V2_M3b_circuit_breaker_valid",
+        "ok": true,
+        "code": "OK"
+      },
+      {
+        "id": "V2_M3c_retry_budget_valid",
+        "ok": true,
+        "code": "OK"
+      },
+      {
+        "id": "V2_M3d_autoscale_valid",
+        "ok": true,
+        "code": "OK"
+      },
+      {
+        "id": "V2_M3e_dns_failover_valid",
+        "ok": true,
+        "code": "OK"
+      }
+    ],
+    "invalidResults": [
+      {
+        "id": "INV_01_unknown_property_strict",
+        "expected": "UNKNOWN_PROPERTY_REJECTED",
+        "actual": "UNKNOWN_PROPERTY_REJECTED",
+        "rejectedAsExpected": true
+      },
+      {
+        "id": "INV_02_client_edge_forbidden",
+        "expected": "CLIENT_EDGE_FORBIDDEN",
+        "actual": "CLIENT_EDGE_FORBIDDEN",
+        "rejectedAsExpected": true
+      },
+      {
+        "id": "INV_03_pool_target_not_db",
+        "expected": "POOL_TARGET_MUST_BE_DB",
+        "actual": "POOL_TARGET_MUST_BE_DB",
+        "rejectedAsExpected": true
+      },
+      {
+        "id": "INV_04_breaker_self_count_circuit_open",
+        "expected": "BREAKER_SELF_COUNT_FORBIDDEN",
+        "actual": "BREAKER_SELF_COUNT_FORBIDDEN",
+        "rejectedAsExpected": true
+      },
+      {
+        "id": "INV_05_retry_initial_exceeds_burst",
+        "expected": "RETRY_INITIAL_EXCEEDS_BURST",
+        "actual": "RETRY_INITIAL_EXCEEDS_BURST",
+        "rejectedAsExpected": true
+      },
+      {
+        "id": "INV_06_autoscale_non_scalable_db",
+        "expected": "AUTOSCALE_TARGET_NOT_SCALABLE",
+        "actual": "AUTOSCALE_TARGET_NOT_SCALABLE",
+        "rejectedAsExpected": true
+      },
+      {
+        "id": "INV_07_dns_cohort_shares_not_10000",
+        "expected": "DNS_COHORT_SHARES_INVALID",
+        "actual": "DNS_COHORT_SHARES_INVALID",
+        "rejectedAsExpected": true
+      }
+    ]
+  },
+  "stage8Status": "COMPLETE_CONTROLLED_FIXTURES_ONLY",
+  "stage9Status": "INCOMPLETE",
+  "stage9M2Status": "PARTIAL_CONTRACTS_DEFINED_CANVAS_NOT_STARTED",
+  "overallConsistent": true
+}

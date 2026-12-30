@@ -1,0 +1,73 @@
+{
+  "format": "pgcpu1-build-review-v3",
+  "executable": false,
+  "compilationAuthorized": false,
+  "nativeExecutionAuthorized": false,
+  "compiler": {
+    "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe",
+    "status": "PRESENT_HASH_ONLY_NOT_EXECUTED",
+    "bytes": 2569576,
+    "sha256": "eca02e6b15cde93009a59a3d129d5a77fb5008f2e1cf62cf573b6737c747ecc3"
+  },
+  "references": {
+    "mscorlib.dll": {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\mscorlib.dll",
+      "status": "PRESENT_HASH_ONLY_NOT_EXECUTED",
+      "bytes": 5495096,
+      "sha256": "94715f6991e2b9dc7481532c05aa99e74a5fff4ee147be541bca27f99e003fc7"
+    },
+    "System.dll": {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\System.dll",
+      "status": "PRESENT_HASH_ONLY_NOT_EXECUTED",
+      "bytes": 3561272,
+      "sha256": "09787b4f38f4f020c6b8a3894146085d4df7b8ae337577ed42d9acf1419660e8"
+    },
+    "System.Core.dll": {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\System.Core.dll",
+      "status": "PRESENT_HASH_ONLY_NOT_EXECUTED",
+      "bytes": 1540408,
+      "sha256": "d1bafee1a4dd7e7bd9adf6859e7b1b654d1b4e0d031a38795e33ba040508c09d"
+    },
+    "System.Web.Extensions.dll": {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\System.Web.Extensions.dll",
+      "status": "PRESENT_HASH_ONLY_NOT_EXECUTED",
+      "bytes": 1832288,
+      "sha256": "6f2545e5ba378f6836ea0fed1067d089181e27dbd3c81e9db418c8bb32e6af51"
+    }
+  },
+  "assemblies": [
+    {
+      "id": "typed-observer-v2",
+      "main": "StressForge.PgCpu1.ObserverV2.PrivateEtwHostV2",
+      "target": "winexe",
+      "platform": "x64",
+      "compilationAuthorized": false,
+      "status": "NOT_BUILT_UNQUALIFIED",
+      "binarySha256": null,
+      "output": "calibration/region-lab/.runtime/pgcpu1-review3/typed-observer-v2.exe",
+      "sources": [
+        "calibration/region-lab/native/pgcpu1-private-etw-host-v2.cs",
+        "calibration/region-lab/native/pgcpu1-win32-etw-v4.cs",
+        "calibration/region-lab/native/pgcpu1-tdh-evidence-emitter-v3.cs",
+        "calibration/region-lab/native/pgcpu1-tdh-property-reader-v2.cs"
+      ]
+    },
+    {
+      "id": "acquisition-v4",
+      "main": "StressForge.PgCpu1.AcquisitionV4.AcquisitionPrivateHostV4",
+      "target": "winexe",
+      "platform": "x64",
+      "compilationAuthorized": false,
+      "status": "NOT_BUILT_UNQUALIFIED",
+      "binarySha256": null,
+      "output": "calibration/region-lab/.runtime/pgcpu1-review3/acquisition-v4.exe",
+      "sources": [
+        "calibration/region-lab/native/pgcpu1-acquisition-private-host-v4.cs",
+        "calibration/region-lab/native/pgcpu1-acquisition-kernel-v4.cs",
+        "calibration/region-lab/native/pgcpu1-job-evidence-emitter-v3.cs"
+      ]
+    }
+  ],
+  "authorizationRequired": "Exact source/compiler/reference/build-containment review and owner authorization before compilation; output bytes and runtime closure must then be frozen before separate physical authorization",
+  "loadedDllClosure": "UNQUALIFIED_NOT_INFERRED_FROM_STATIC_REFERENCES"
+}

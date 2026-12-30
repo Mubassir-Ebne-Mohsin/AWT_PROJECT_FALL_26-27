@@ -1,0 +1,138 @@
+{
+  "classification": "PHYSICAL_BOOTSTRAP_PREREQUISITE_VERIFIED",
+  "packetSha256": "da2c73801216915c40f6530033d610533ac8cca47b7303ac182c8917424a2a33",
+  "activationPlanSha256": "ba37ee065aa127333b4f1060aedc1ccc41af9fc313d27b6c7ba99fe3c71972b8",
+  "runId": "s9-m4-bootstrap-v10-20261212-screen2",
+  "receiptSha256": "dfdd2fc0a80cf2c59c3b787f5978c47b36c7b4415d6b309cebf971b8d3ee4c22",
+  "executionMode": "OWNER_MANUAL_POWERSHELL",
+  "attemptsConsumed": 1,
+  "recordedMeasureInvocations": 1,
+  "retried": false,
+  "reviewStartedNoNewRun": true,
+  "bootstrapScreenPassed": true,
+  "casesPassed": 5,
+  "cases": [
+    {
+      "name": "empty-job",
+      "passed": true,
+      "durationMs": 418.0683999999999,
+      "pid": 14920,
+      "creationFileTime": "134415312691143635",
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "joined": true,
+      "forcedTermination": false,
+      "remainingSubscriptions": 0,
+      "transcriptEvents": 32,
+      "clockMapping": {
+        "offsetMs": -1236.083539225,
+        "baseUncertaintyMs": 0.1505477250001377,
+        "driftBoundPpm": 500,
+        "referenceParentMs": 1288.3497,
+        "validFromParentMs": 1286.4388,
+        "validUntilParentMs": 71288.3497,
+        "probes": 5,
+        "source": "MEASURED_PROBES",
+        "measuredProbeExchange": true,
+        "kind": "DIAGNOSTIC_CLOCK_MAPPING_NOT_NUMERICAL_ACCEPTANCE",
+        "numericalAcceptance": false,
+        "physicalQualified": false,
+        "acceptance": false
+      }
+    },
+    {
+      "name": "fragmented-empty-job",
+      "passed": true,
+      "durationMs": 103.94649999999979,
+      "pid": 25528,
+      "creationFileTime": "134415312695616209",
+      "exit": {
+        "code": 0,
+        "signal": null
+      },
+      "joined": true,
+      "forcedTermination": false,
+      "remainingSubscriptions": 0,
+      "transcriptEvents": 673,
+      "clockMapping": {
+        "offsetMs": -1678.45215,
+        "baseUncertaintyMs": 0.11746734999996988,
+        "driftBoundPpm": 500,
+        "referenceParentMs": 1718.1342,
+        "validFromParentMs": 1716.5557,
+        "validUntilParentMs": 71718.1342,
+        "probes": 5,
+        "source": "MEASURED_PROBES",
+        "measuredProbeExchange": true,
+        "kind": "DIAGNOSTIC_CLOCK_MAPPING_NOT_NUMERICAL_ACCEPTANCE",
+        "numericalAcceptance": false,
+        "physicalQualified": false,
+        "acceptance": false
+      }
+    },
+    {
+      "name": "duplicate-json",
+      "passed": true,
+      "durationMs": 67.10350000000017,
+      "pid": 10344,
+      "creationFileTime": "134415312699940023",
+      "exit": {
+        "code": 2,
+        "signal": null
+      },
+      "joined": true,
+      "forcedTermination": false,
+      "remainingSubscriptions": 0,
+      "transcriptEvents": 8
+    },
+    {
+      "name": "parent-eof",
+      "passed": true,
+      "durationMs": 62.21630000000005,
+      "pid": 21324,
+      "creationFileTime": "134415312703872842",
+      "exit": {
+        "code": 3,
+        "signal": null
+      },
+      "joined": true,
+      "forcedTermination": false,
+      "remainingSubscriptions": 0,
+      "transcriptEvents": 8
+    },
+    {
+      "name": "emergency",
+      "passed": true,
+      "durationMs": 72.76890000000003,
+      "pid": 8564,
+      "creationFileTime": "134415312707771834",
+      "exit": {
+        "code": 4,
+        "signal": null
+      },
+      "joined": true,
+      "forcedTermination": false,
+      "remainingSubscriptions": 0,
+      "transcriptEvents": 8
+    }
+  ],
+  "host": {
+    "durationMs": 2411.4853000000003,
+    "minAvailableMiB": 2447.5859375,
+    "logicalCpus": 12,
+    "resourceObservations": 93,
+    "powerObservations": 12,
+    "allSampledPowerOnline": true,
+    "sampledNotContinuous": true
+  },
+  "runArtifactHashesVerified": 10,
+  "sourcePinsVerified": 142,
+  "runtimeClosure": 11,
+  "rawReplayVerifierPassed": true,
+  "acceptance": false,
+  "productionCalibrated": false,
+  "fullRuntimeLoadQualified": false,
+  "stage9Complete": false
+}

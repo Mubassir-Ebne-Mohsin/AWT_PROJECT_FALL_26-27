@@ -1,0 +1,107 @@
+{
+  "format": "stressforge-stage-b-v8-source-only-verification-v1",
+  "dateLocal": "2026-12-03",
+  "startedAtUtc": "2026-12-03T10:38:57.950Z",
+  "completedAtUtc": "2026-12-03T10:39:01.656Z",
+  "compiledBinaries": false,
+  "nativeExecuted": false,
+  "physicalExecutionAuthorized": false,
+  "stage8Complete": false,
+  "latestFullSimulatorAccuracy": "29 passed, 9 failed, 4 inconclusive of 42",
+  "packet": {
+    "file": "calibration/region-lab/timing-feasibility-r2-stage-b-v8.proposed.json",
+    "sha256": "d83cdc6e427692c98874edcfe9c612cb4b199d9932c27245e310223800b94390",
+    "sourcePinCount": 40,
+    "localImportClosureCount": 32,
+    "sourceInventorySha256": "c970e46a94f2d59e18f2ccd65a904178e24a3f01a78a03952b35ee38747198ab"
+  },
+  "syntaxChecks": {
+    "mjsCount": 4,
+    "mjsPassed": 4,
+    "powershellParse": "PS_PARSE_OK"
+  },
+  "v8SyntheticTests": {
+    "passed": 7,
+    "failed": 0
+  },
+  "powershellVerifyPacket": {
+    "exitCode": 0,
+    "verified": true,
+    "nativeExecuted": false,
+    "stageBPacketSha256": "d83cdc6e427692c98874edcfe9c612cb4b199d9932c27245e310223800b94390",
+    "sourcePinCount": 40,
+    "sourceClosureInventorySha256": "c970e46a94f2d59e18f2ccd65a904178e24a3f01a78a03952b35ee38747198ab",
+    "closureCount": 32
+  },
+  "mutations": {
+    "total": 10,
+    "caught": 10,
+    "results": [
+      {
+        "id": "V8M1_REVERT_WINEXE_TO_EXE",
+        "caught": true,
+        "error": "TIMING_R2_STAGE_B_V8_TARGET_SPEC_INVALID"
+      },
+      {
+        "id": "V8M2_ALLOW_DETERMINISTIC_FLAG",
+        "caught": true,
+        "error": "TIMING_R2_STAGE_B_V8_COMPILER_CONTRACT_INVALID"
+      },
+      {
+        "id": "V8M3_UNPIN_V7_FROZEN_BINARY",
+        "caught": true,
+        "error": "TIMING_R2_STAGE_B_V8_PRIOR_BINARIES_UNPINNED"
+      },
+      {
+        "id": "V8M4_DROP_ADDITIVE_SOURCE_PIN",
+        "caught": true,
+        "error": "TIMING_R2_STAGE_B_V8_REQUIRED_SOURCE_UNPINNED_calibration/region-lab/native/timing-r2-win32-power-status-v2.cs"
+      },
+      {
+        "id": "V8M5_PACKET_MARKED_AUTHORIZED",
+        "caught": true,
+        "error": "TIMING_R2_STAGE_B_V8_PACKET_SCOPE_VIOLATION"
+      },
+      {
+        "id": "V8M6_STALE_COMPILER_PIN",
+        "caught": true,
+        "error": "TIMING_R2_STAGE_B_V8_COMPILER_CONTRACT_INVALID"
+      },
+      {
+        "id": "V8M7_TAMPER_SOURCE_INVENTORY_HASH",
+        "caught": true,
+        "error": "TIMING_R2_STAGE_B_V8_SOURCE_CLOSURE_INVENTORY_HASH_MISMATCH"
+      },
+      {
+        "id": "V8M8_REVERT_DETACHED_TO_CREATE_NO_WINDOW",
+        "caught": true,
+        "exitCode": 1,
+        "timedOut": false
+      },
+      {
+        "id": "V8M9_CONSOLE_CALL_IN_HELPER_V2",
+        "caught": true,
+        "exitCode": 1,
+        "timedOut": false
+      },
+      {
+        "id": "V8M10_COERCE_NULL_WIN32ERROR_TO_ZERO",
+        "caught": true,
+        "exitCode": 1,
+        "timedOut": false
+      }
+    ]
+  },
+  "preservedPins": {
+    "frozen49SourcesIntact": true,
+    "prior4FrozenBinariesIntact": true,
+    "lp1Observation1EvidenceIntact": true
+  },
+  "absentChecks": {
+    "v8ReceiptAbsent": true,
+    "v8HelperExeAbsent": true,
+    "v8BrokerExeAbsent": true,
+    "v8RunDirAbsent": true,
+    "r2LedgerAbsent": true
+  }
+}

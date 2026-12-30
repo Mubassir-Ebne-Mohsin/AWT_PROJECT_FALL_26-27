@@ -44,3 +44,11 @@ next-env.d.ts
 # Browser regression output (never persist auth storage state or traces)
 /test-results/
 /playwright-report/
+
+/.next-audit/
+
+# Separate output directories for concurrent isolated browser checks
+/test-results-*/
+
+# Isolated M9 developer-state checks never share a normal dev build folder.
+/.next-audit-dev/

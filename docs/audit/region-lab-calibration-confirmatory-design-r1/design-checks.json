@@ -1,0 +1,483 @@
+{
+  "attemptSlot3Exists": false,
+  "authorizedOfflinePredictions": 0,
+  "authorizedPhysicalCaptures": 0,
+  "authorizedProbes": 0,
+  "checks": [
+    "DESIGN_ONLY_FORMAT",
+    "ALL_AUTHORIZATIONS_FALSE_OR_ZERO",
+    "ALL_27_RULES_EXACT",
+    "PRIMARY_GATE_STRICT_AND_SEPARATE",
+    "SEED_COUNTS",
+    "SEED_DERIVATION_AND_UINT32",
+    "SEED_MAPPINGS_EXACT_BY_IDENTITY",
+    "SEED_UNIQUE_AND_DISJOINT_FROM_PRIOR",
+    "PHYSICAL_V6_CEILINGS",
+    "HELDOUT_BATCH_COUNT_AND_SIZE",
+    "HELDOUT_CELL_IDS_AND_REPLICATES",
+    "HELDOUT_BATCH_EXACT_SET",
+    "HELDOUT_AGGREGATE_WINDOW_FAMILY_3C_3V",
+    "HELDOUT_WITHIN_BATCH_WINDOW_FAMILY_1C_1V",
+    "HELDOUT_AGGREGATE_WINDOW_LOAD_2_EACH",
+    "HELDOUT_WINDOW_FAMILY_LOAD_PAIR_COVERAGE_1_EACH",
+    "PHASE_DURATIONS_EXACT_REGISTERED",
+    "FIT_BATCH_EXACT_SET",
+    "FIT_BATCH_INTERLEAVED",
+    "RECOMPUTED_WORK_TOTALS",
+    "DECLARED_MAX_EQUALS_RECOMPUTED_MAX",
+    "HELDOUT_NEVER_ENTERS_FIT",
+    "FIT_ABLATION_NON_OVERRIDING",
+    "SEED_PANEL_NON_OVERRIDING",
+    "DRIFT_PROBES_DEFERRED_NOT_RULED_OUT",
+    "RESOURCE_AND_64MIB_BOUNDS_UNCHANGED",
+    "EVIDENCE_BASIS_HASHES_MATCH"
+  ],
+  "checksPassed": 27,
+  "designSha256": "a242cc97077bb4840dc33ecf03dbab3df6cfa9e94d6d3b1eb6a2da915b573bac",
+  "empiricalAnalysisIntact": true,
+  "externalV6Verified": 1,
+  "format": "RL_SV_CONFIRMATORY_DESIGN_CHECKS_R1",
+  "guardPrecedenceNotes": [
+    "Guard order in validateHeldoutSchedule(): (1) batch count/size -> (2) strict cell ID syntax -> (3) batch replicate assignment -> (4) global uniqueness + per-batch 6-pair bijection -> (5) aggregate window family 3C/3V -> (6) within-batch window family 1C/1V -> (7) aggregate window load 2/2/2 -> (8) aggregate window family-by-load pair coverage 1 each.",
+    "sched_01 (v1 pos0<->pos5 swap) and sched_04 (same-load family swap) violate both aggregate and within-batch family balance; Guard 5 fires first. sched_06 isolates Guard 6 with valid aggregate 3C/3V, 2/2/2 loads, and 1-each pair coverage.",
+    "Redundancy note: Guard 8 (every family/load pair === 1 per window) mathematically implies Guard 5 (3C/3V) and Guard 7 (2/2/2 loads). Guards 5 and 7 are retained for explicit diagnostic clarity and defense in depth, and mutation-check.mjs tests checkAggregateWindowCounts() directly to prove weakening any guard is caught.",
+    "validateHeldoutSchedule() runs before recomputePhysicalWorkTotals() so malformed, omitted, duplicated, cross-batch, or imbalanced held-out IDs always report their exact schedule guard before work totals are recomputed.",
+    "For prior_seed_reused, SEED_DERIVATION_MISMATCH fires before checkSeedsUniqueAndDisjoint(); mutation-check.mjs tests checkSeedsUniqueAndDisjoint() directly to ensure CM_08_ALLOW_PRIOR_SEED_REUSE is detected."
+  ],
+  "invalidDesignsRejected": 45,
+  "numericalAccepted": false,
+  "plannedOfflineRecords": 252,
+  "plannedPhysicalCaptures": 26,
+  "plannedWorkMsTotal": 5981000,
+  "productionCalibrated": false,
+  "protectedFilesVerified": 599,
+  "recomputedWorkTotals": {
+    "actualMaxCaptureWorkMs": 265000,
+    "fitCaptures": 8,
+    "heldoutCaptures": 18,
+    "totalFreshCaptures": 26,
+    "totalPlannedFitWorkMs": 2120000,
+    "totalPlannedHeldoutWorkMs": 3861000,
+    "totalPlannedWorkMs": 5981000
+  },
+  "rejections": [
+    {
+      "actualCode": "ALL_AUTHORIZATIONS_FALSE_OR_ZERO:FAILED",
+      "caseName": "authorization_active",
+      "expectedCode": "ALL_AUTHORIZATIONS_FALSE_OR_ZERO"
+    },
+    {
+      "actualCode": "ALL_AUTHORIZATIONS_FALSE_OR_ZERO:FAILED",
+      "caseName": "probe_authorized_nonzero",
+      "expectedCode": "ALL_AUTHORIZATIONS_FALSE_OR_ZERO"
+    },
+    {
+      "actualCode": "RESOURCE_AND_64MIB_BOUNDS_UNCHANGED:FAILED",
+      "caseName": "weakened_ram_floor",
+      "expectedCode": "RESOURCE_AND_64MIB_BOUNDS_UNCHANGED"
+    },
+    {
+      "actualCode": "RESOURCE_AND_64MIB_BOUNDS_UNCHANGED:FAILED",
+      "caseName": "raised_byte_cap",
+      "expectedCode": "RESOURCE_AND_64MIB_BOUNDS_UNCHANGED"
+    },
+    {
+      "actualCode": "ALL_27_RULES_EXACT:FAILED",
+      "caseName": "weakened_p95_rule",
+      "expectedCode": "ALL_27_RULES_EXACT"
+    },
+    {
+      "actualCode": "PRIMARY_GATE_STRICT_AND_SEPARATE:FAILED",
+      "caseName": "relaxed_primary_gate_53_of_54",
+      "expectedCode": "PRIMARY_GATE_STRICT_AND_SEPARATE"
+    },
+    {
+      "actualCode": "SEED_PANEL_NON_OVERRIDING:FAILED",
+      "caseName": "majority_seed_override_allowed",
+      "expectedCode": "SEED_PANEL_NON_OVERRIDING"
+    },
+    {
+      "actualCode": "FIT_ABLATION_NON_OVERRIDING:FAILED",
+      "caseName": "best_fit_selection_allowed",
+      "expectedCode": "FIT_ABLATION_NON_OVERRIDING"
+    },
+    {
+      "actualCode": "SEED_DERIVATION_MISMATCH:confirm-seed/0",
+      "caseName": "prior_seed_reused",
+      "expectedCode": "SEED_DERIVATION_MISMATCH"
+    },
+    {
+      "actualCode": "PHYSICAL_V6_CEILINGS:FAILED",
+      "caseName": "v6_work_ceiling_exceeded",
+      "expectedCode": "PHYSICAL_V6_CEILINGS"
+    },
+    {
+      "actualCode": "HELDOUT_NEVER_ENTERS_FIT:FAILED",
+      "caseName": "heldout_enters_fit",
+      "expectedCode": "HELDOUT_NEVER_ENTERS_FIT"
+    },
+    {
+      "actualCode": "DRIFT_PROBES_DEFERRED_NOT_RULED_OUT:FAILED",
+      "caseName": "probes_marked_ruled_out",
+      "expectedCode": "DRIFT_PROBES_DEFERRED_NOT_RULED_OUT"
+    },
+    {
+      "actualCode": "HELDOUT_AGGREGATE_WINDOW_FAMILY_IMBALANCE:early:C=2:V=4",
+      "caseName": "sched_01_v1_pos0_pos5_swap_2C4V",
+      "expectedCode": "HELDOUT_AGGREGATE_WINDOW_FAMILY_IMBALANCE"
+    },
+    {
+      "actualCode": "HELDOUT_AGGREGATE_WINDOW_LOAD_IMBALANCE:early:0.50=1",
+      "caseName": "sched_02_original_v1_zero_middle_080",
+      "expectedCode": "HELDOUT_AGGREGATE_WINDOW_LOAD_IMBALANCE"
+    },
+    {
+      "actualCode": "HELDOUT_AGGREGATE_WINDOW_LOAD_IMBALANCE:early:0.20=1",
+      "caseName": "sched_03_same_family_swap_breaks_load",
+      "expectedCode": "HELDOUT_AGGREGATE_WINDOW_LOAD_IMBALANCE"
+    },
+    {
+      "actualCode": "HELDOUT_AGGREGATE_WINDOW_FAMILY_IMBALANCE:early:C=2:V=4",
+      "caseName": "sched_04_same_load_swap_breaks_family",
+      "expectedCode": "HELDOUT_AGGREGATE_WINDOW_FAMILY_IMBALANCE"
+    },
+    {
+      "actualCode": "HELDOUT_WINDOW_FAMILY_LOAD_PAIR_COVERAGE:early:C/0.20=2",
+      "caseName": "sched_05_duplicate_pair_with_valid_family_and_load",
+      "expectedCode": "HELDOUT_WINDOW_FAMILY_LOAD_PAIR_COVERAGE"
+    },
+    {
+      "actualCode": "HELDOUT_WITHIN_BATCH_WINDOW_FAMILY_IMBALANCE:heldout-1:early:C=2:V=0",
+      "caseName": "sched_06_within_batch_imbalance_with_valid_aggregates",
+      "expectedCode": "HELDOUT_WITHIN_BATCH_WINDOW_FAMILY_IMBALANCE"
+    },
+    {
+      "actualCode": "HELDOUT_CELL_ID_MALFORMED:C/0.20/1",
+      "caseName": "sched_07a_malformed_id",
+      "expectedCode": "HELDOUT_CELL_ID_MALFORMED"
+    },
+    {
+      "actualCode": "HELDOUT_CELL_ID_MALFORMED:heldout/X/0.20/1",
+      "caseName": "sched_07b_unexpected_family",
+      "expectedCode": "HELDOUT_CELL_ID_MALFORMED"
+    },
+    {
+      "actualCode": "HELDOUT_CELL_ID_MALFORMED:heldout/C/0.90/1",
+      "caseName": "sched_07c_unexpected_load",
+      "expectedCode": "HELDOUT_CELL_ID_MALFORMED"
+    },
+    {
+      "actualCode": "HELDOUT_DUPLICATE_OR_MISSING_ID:DUPLICATE:heldout/C/0.20/1",
+      "caseName": "sched_07d_duplicate_id_in_batch",
+      "expectedCode": "HELDOUT_DUPLICATE_OR_MISSING_ID"
+    },
+    {
+      "actualCode": "HELDOUT_BATCH_COUNT_AND_SIZE:heldout-1",
+      "caseName": "sched_07e_omitted_id_short_batch",
+      "expectedCode": "HELDOUT_BATCH_COUNT_AND_SIZE"
+    },
+    {
+      "actualCode": "HELDOUT_BATCH_REPLICATE_MISMATCH:heldout-1:heldout/C/0.20/2:expectedRep=1",
+      "caseName": "sched_07f_cross_batch_replicate_swap",
+      "expectedCode": "HELDOUT_BATCH_REPLICATE_MISMATCH"
+    },
+    {
+      "actualCode": "RECOMPUTED_WORK_TOTALS:HELDOUT_CELL_MS:heldout-1:C:computed=214000:declared=220000",
+      "caseName": "sched_08a_altered_heldout_work_stale_total",
+      "expectedCode": "RECOMPUTED_WORK_TOTALS"
+    },
+    {
+      "actualCode": "RECOMPUTED_WORK_TOTALS:FIT_CELL_MS:fit-1:computed=265000:declared=260000",
+      "caseName": "sched_08b_altered_fit_work_stale_total",
+      "expectedCode": "RECOMPUTED_WORK_TOTALS"
+    },
+    {
+      "actualCode": "RECOMPUTED_WORK_TOTALS:fit=2120000/2120000:heldout=3861000/3861000:total=5981000/5980000",
+      "caseName": "sched_08c_stale_declared_total_work",
+      "expectedCode": "RECOMPUTED_WORK_TOTALS"
+    },
+    {
+      "actualCode": "SEED_MAPPING_DUPLICATE_ID:heldout:heldout/C/0.20/2",
+      "caseName": "gap1_01_duplicate_heldout_seed_cell_id",
+      "expectedCode": "SEED_MAPPING_DUPLICATE_ID"
+    },
+    {
+      "actualCode": "SEED_MAPPING_DUPLICATE_ID:fit:fit/C/2",
+      "caseName": "gap1_02_duplicate_fit_seed_cell_id",
+      "expectedCode": "SEED_MAPPING_DUPLICATE_ID"
+    },
+    {
+      "actualCode": "SEED_COUNTS:FAILED",
+      "caseName": "gap1_03_missing_heldout_seed_entry",
+      "expectedCode": "SEED_COUNTS"
+    },
+    {
+      "actualCode": "SEED_MAPPING_UNEXPECTED_ID:heldout:heldout/C/0.90/1",
+      "caseName": "gap1_04_unexpected_heldout_seed_id",
+      "expectedCode": "SEED_MAPPING_UNEXPECTED_ID"
+    },
+    {
+      "actualCode": "SEED_MAPPING_UNEXPECTED_ID:fit:fit/C/9",
+      "caseName": "gap1_05_unexpected_fit_seed_id",
+      "expectedCode": "SEED_MAPPING_UNEXPECTED_ID"
+    },
+    {
+      "actualCode": "SEED_MAPPING_METADATA_MISMATCH:heldout:heldout/C/0.20/2:rep:expected=2:actual=1",
+      "caseName": "gap1_06_swapped_heldout_seed_ids_keep_keys_and_seeds",
+      "expectedCode": "SEED_MAPPING_METADATA_MISMATCH"
+    },
+    {
+      "actualCode": "SEED_MAPPING_METADATA_MISMATCH:fit:fit/C/2:segment:expected=2:actual=1",
+      "caseName": "gap1_07_swapped_fit_seed_ids_keep_keys_and_seeds",
+      "expectedCode": "SEED_MAPPING_METADATA_MISMATCH"
+    },
+    {
+      "actualCode": "SEED_MAPPING_KEY_MISMATCH:heldout:heldout/C/0.20/1:expected=heldout-stream/C/0.20/1:actual=heldout-stream/C/0.20/2",
+      "caseName": "gap1_08_heldout_seed_wrong_key_for_id",
+      "expectedCode": "SEED_MAPPING_KEY_MISMATCH"
+    },
+    {
+      "actualCode": "SEED_MAPPING_METADATA_MISMATCH:fit:fit/C/1:segment:expected=1:actual=2",
+      "caseName": "gap1_09_fit_seed_wrong_segment_metadata",
+      "expectedCode": "SEED_MAPPING_METADATA_MISMATCH"
+    },
+    {
+      "actualCode": "SEED_MAPPING_METADATA_MISMATCH:heldout:heldout/C/0.20/1:family:expected=C:actual=V",
+      "caseName": "gap1_10_heldout_seed_wrong_family_metadata",
+      "expectedCode": "SEED_MAPPING_METADATA_MISMATCH"
+    },
+    {
+      "actualCode": "SEED_MAPPING_METADATA_MISMATCH:heldout:heldout/C/0.20/1:rho:expected=0.20:actual=0.50",
+      "caseName": "gap1_11_heldout_seed_wrong_rho_metadata",
+      "expectedCode": "SEED_MAPPING_METADATA_MISMATCH"
+    },
+    {
+      "actualCode": "SEED_MAPPING_METADATA_MISMATCH:heldout:heldout/C/0.20/1:rep:expected=1:actual=3",
+      "caseName": "gap1_12_heldout_seed_wrong_rep_metadata",
+      "expectedCode": "SEED_MAPPING_METADATA_MISMATCH"
+    },
+    {
+      "actualCode": "DECLARED_MAX_CAPTURE_WORK_MISMATCH:declared=1:actual=265000",
+      "caseName": "gap2_01_declared_max_understated_1ms",
+      "expectedCode": "DECLARED_MAX_CAPTURE_WORK_MISMATCH"
+    },
+    {
+      "actualCode": "DECLARED_MAX_CAPTURE_WORK_MISMATCH:declared=280000:actual=265000",
+      "caseName": "gap2_02_declared_max_overstated_within_v6_ceiling",
+      "expectedCode": "DECLARED_MAX_CAPTURE_WORK_MISMATCH"
+    },
+    {
+      "actualCode": "PHASE_DURATION_INVALID:FIT_VALUE:fit-1:w=21000:m=239000:d=5000:r=5",
+      "caseName": "gap3_01_fit_compensating_warmup_measurement_shift",
+      "expectedCode": "PHASE_DURATION_INVALID"
+    },
+    {
+      "actualCode": "PHASE_DURATION_INVALID:HELDOUT_COMMON:heldout-1:w=21000:d=5000",
+      "caseName": "gap3_02_heldout_C_compensating_shift",
+      "expectedCode": "PHASE_DURATION_INVALID"
+    },
+    {
+      "actualCode": "PHASE_DURATION_INVALID:HELDOUT_MEAS_TYPE:heldout-1:V",
+      "caseName": "gap3_03_heldout_V_fractional_or_negative_phase",
+      "expectedCode": "PHASE_DURATION_INVALID"
+    },
+    {
+      "actualCode": "PHASE_DURATION_INVALID:FIT_VALUE:fit-1:w=20000:m=230000:d=5000:r=5",
+      "caseName": "gap3_04_altered_fit_duration_with_all_totals_recomputed",
+      "expectedCode": "PHASE_DURATION_INVALID"
+    }
+  ],
+  "releaseAccepted": false,
+  "revision": "R1-VERIFIER-HARDENING-V3",
+  "rulesSha256": "475226cd4881c90c97ff921abd71318a04dc5f9d9f173744768bd8418784e005",
+  "scheduleWindowCounts": {
+    "aggregateFamilyByWindow": {
+      "early": {
+        "C": 3,
+        "V": 3
+      },
+      "late": {
+        "C": 3,
+        "V": 3
+      },
+      "middle": {
+        "C": 3,
+        "V": 3
+      }
+    },
+    "aggregateFamilyLoadByWindow": {
+      "early": {
+        "C/0.20": 1,
+        "C/0.50": 1,
+        "C/0.80": 1,
+        "V/0.20": 1,
+        "V/0.50": 1,
+        "V/0.80": 1
+      },
+      "late": {
+        "C/0.20": 1,
+        "C/0.50": 1,
+        "C/0.80": 1,
+        "V/0.20": 1,
+        "V/0.50": 1,
+        "V/0.80": 1
+      },
+      "middle": {
+        "C/0.20": 1,
+        "C/0.50": 1,
+        "C/0.80": 1,
+        "V/0.20": 1,
+        "V/0.50": 1,
+        "V/0.80": 1
+      }
+    },
+    "aggregateLoadByWindow": {
+      "early": {
+        "0.20": 2,
+        "0.50": 2,
+        "0.80": 2
+      },
+      "late": {
+        "0.20": 2,
+        "0.50": 2,
+        "0.80": 2
+      },
+      "middle": {
+        "0.20": 2,
+        "0.50": 2,
+        "0.80": 2
+      }
+    },
+    "perBatchWindows": [
+      {
+        "batchId": "heldout-1",
+        "early": {
+          "C": 1,
+          "V": 1,
+          "cells": [
+            "heldout/C/0.20/1",
+            "heldout/V/0.80/1"
+          ],
+          "loads": {
+            "0.20": 1,
+            "0.50": 0,
+            "0.80": 1
+          }
+        },
+        "late": {
+          "C": 1,
+          "V": 1,
+          "cells": [
+            "heldout/C/0.80/1",
+            "heldout/V/0.50/1"
+          ],
+          "loads": {
+            "0.20": 0,
+            "0.50": 1,
+            "0.80": 1
+          }
+        },
+        "middle": {
+          "C": 1,
+          "V": 1,
+          "cells": [
+            "heldout/C/0.50/1",
+            "heldout/V/0.20/1"
+          ],
+          "loads": {
+            "0.20": 1,
+            "0.50": 1,
+            "0.80": 0
+          }
+        }
+      },
+      {
+        "batchId": "heldout-2",
+        "early": {
+          "C": 1,
+          "V": 1,
+          "cells": [
+            "heldout/V/0.50/2",
+            "heldout/C/0.80/2"
+          ],
+          "loads": {
+            "0.20": 0,
+            "0.50": 1,
+            "0.80": 1
+          }
+        },
+        "late": {
+          "C": 1,
+          "V": 1,
+          "cells": [
+            "heldout/V/0.20/2",
+            "heldout/C/0.50/2"
+          ],
+          "loads": {
+            "0.20": 1,
+            "0.50": 1,
+            "0.80": 0
+          }
+        },
+        "middle": {
+          "C": 1,
+          "V": 1,
+          "cells": [
+            "heldout/V/0.80/2",
+            "heldout/C/0.20/2"
+          ],
+          "loads": {
+            "0.20": 1,
+            "0.50": 0,
+            "0.80": 1
+          }
+        }
+      },
+      {
+        "batchId": "heldout-3",
+        "early": {
+          "C": 1,
+          "V": 1,
+          "cells": [
+            "heldout/C/0.50/3",
+            "heldout/V/0.20/3"
+          ],
+          "loads": {
+            "0.20": 1,
+            "0.50": 1,
+            "0.80": 0
+          }
+        },
+        "late": {
+          "C": 1,
+          "V": 1,
+          "cells": [
+            "heldout/C/0.20/3",
+            "heldout/V/0.80/3"
+          ],
+          "loads": {
+            "0.20": 1,
+            "0.50": 0,
+            "0.80": 1
+          }
+        },
+        "middle": {
+          "C": 1,
+          "V": 1,
+          "cells": [
+            "heldout/C/0.80/3",
+            "heldout/V/0.50/3"
+          ],
+          "loads": {
+            "0.20": 0,
+            "0.50": 1,
+            "0.80": 1
+          }
+        }
+      }
+    ]
+  },
+  "status": "DESIGN_CONSISTENT_NOT_IMPLEMENTED_OR_REGISTERED",
+  "v9PacketPinsVerified": 21,
+  "verifierSha256": "75a6d815d027f9abe1e443e7ed74d5597285f2b102e10797a63ec03ff3aeb566"
+}

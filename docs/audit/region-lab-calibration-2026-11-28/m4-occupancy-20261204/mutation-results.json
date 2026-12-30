@@ -1,0 +1,123 @@
+{
+  "scope": "Actual-source mutation checks of synthetic reference only; isolated temporary data-URL imports, original files untouched",
+  "sourceSha256": "bb447ad5a2cd08dd2098ea8c1edda8a6caaa146fd5e5d6e05b4a69dd0707fa2a",
+  "testSha256": "fdb6305692eff0b3a56ec632049e0dd25983e1a66eacd93404136fe00bc4f520",
+  "testsPassed": 17,
+  "mutationsCaught": 12,
+  "results": [
+    {
+      "name": "baseline",
+      "sourceSha256": "bb447ad5a2cd08dd2098ea8c1edda8a6caaa146fd5e5d6e05b4a69dd0707fa2a",
+      "exitCode": 0,
+      "tests": 17,
+      "failedAssertions": 0,
+      "expected": "all pass"
+    },
+    {
+      "name": "omit-completion-occupancy",
+      "sourceSha256": "7ffd5cd1fc4bb4a3604d2362a8bdd134ad2b0bdde6cf2324e4b9c9a24ece76fc",
+      "exitCode": 1,
+      "tests": 17,
+      "failedAssertions": 16,
+      "expected": "deliberate source fault detected"
+    },
+    {
+      "name": "double-occupied-overhead",
+      "sourceSha256": "708def206f7766ae4028c2d8f0297b63e926e7aa037b710a3529eb51b53e6184",
+      "exitCode": 1,
+      "tests": 17,
+      "failedAssertions": 16,
+      "expected": "deliberate source fault detected"
+    },
+    {
+      "name": "release-at-client-timeout",
+      "sourceSha256": "a24db666e92768fa25d93152416f3ce6ddb8c7374b42f5b53f802fe0bebcbeeb",
+      "exitCode": 1,
+      "tests": 17,
+      "failedAssertions": 2,
+      "expected": "deliberate source fault detected"
+    },
+    {
+      "name": "serialize-independent-slots",
+      "sourceSha256": "6e524d4d886d113d5c7b8ca2bdcf30cf10d0241aaeadf3f719605e601e18bca7",
+      "exitCode": 1,
+      "tests": 17,
+      "failedAssertions": 2,
+      "expected": "deliberate source fault detected"
+    },
+    {
+      "name": "late-success-relabel",
+      "sourceSha256": "492a6862c7bed84912bbd0572af6f8e139c6cad3be4c87efbba90e65fd5e8a70",
+      "exitCode": 1,
+      "tests": 17,
+      "failedAssertions": 5,
+      "expected": "deliberate source fault detected"
+    },
+    {
+      "name": "incorrect-deadline-equality",
+      "sourceSha256": "070a6bfc85f03fcea75c569ff181e5723bdf3469f50daff5ed33243d6b76cd00",
+      "exitCode": 1,
+      "tests": 17,
+      "failedAssertions": 1,
+      "expected": "deliberate source fault detected"
+    },
+    {
+      "name": "hold-return-delay-in-slot",
+      "sourceSha256": "ba99a2eb25218f81e53c83974a482c5756d6a5892fbc2449ffc9e7781e9cd767",
+      "exitCode": 1,
+      "tests": 17,
+      "failedAssertions": 2,
+      "expected": "deliberate source fault detected"
+    },
+    {
+      "name": "drop-held-downstream",
+      "sourceSha256": "aa905d05c77bbddc63a811a53c9866bc38c088fd6eb57647649f6325b4503550",
+      "exitCode": 1,
+      "tests": 17,
+      "failedAssertions": 1,
+      "expected": "deliberate source fault detected"
+    },
+    {
+      "name": "hold-released-downstream",
+      "sourceSha256": "fb8adcb2ae9214ec40ad47b62b2ee7887fa0db112ee36e19bfe09e819f62cf51",
+      "exitCode": 1,
+      "tests": 17,
+      "failedAssertions": 1,
+      "expected": "deliberate source fault detected"
+    },
+    {
+      "name": "allow-same-slot-overlap",
+      "sourceSha256": "0444a1b0a906dfc36159ce58b27f552bbb8fcf71e0b5a93ac0c715f77e8e3578",
+      "exitCode": 1,
+      "tests": 17,
+      "failedAssertions": 1,
+      "expected": "deliberate source fault detected"
+    },
+    {
+      "name": "silently-accept-foreign-clock",
+      "sourceSha256": "349a8ac4770063ccb17ded8fd77270e77074b67c21af6fa4e987c7b0df8cdf36",
+      "exitCode": 1,
+      "tests": 17,
+      "failedAssertions": 1,
+      "expected": "deliberate source fault detected"
+    },
+    {
+      "name": "run-downstream-after-error",
+      "sourceSha256": "98e823761be1c109d3aa2b54d0d1bdfd85105d882d520ca43fbc5753e0a8dae6",
+      "exitCode": 1,
+      "tests": 17,
+      "failedAssertions": 1,
+      "expected": "deliberate source fault detected"
+    },
+    {
+      "name": "restored",
+      "sourceSha256": "bb447ad5a2cd08dd2098ea8c1edda8a6caaa146fd5e5d6e05b4a69dd0707fa2a",
+      "exitCode": 0,
+      "tests": 17,
+      "failedAssertions": 0,
+      "expected": "all pass"
+    }
+  ],
+  "nativeExecuted": false,
+  "stage8Complete": false
+}

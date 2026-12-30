@@ -1,0 +1,133 @@
+{
+  "kind": "win32-broker-v2-positive-budget-native-regression",
+  "date": "2026-11-30",
+  "workload": "two existing test_slow_exit_for_cutoff jobs",
+  "cleanupWindowMs": 250,
+  "sourceSha256": "145b476fb0c23937d1e40a15ccd79b8eff34e4276781bdfb5c327f6b4b30e7e8",
+  "binarySha256": "3981d195e3ed88c73f900cfab19536951a8c390ea6a48b751d62d1e97b7e256f",
+  "priorAuditSha256": "f650c91951fc9f3e927fc7da1babeb2488d06004618d153a34d2a789f111cc97",
+  "native": {
+    "status": "passed",
+    "shutdownWrites": [
+      {
+        "reqId": 7,
+        "atMs": 1606.9507,
+        "remainingMs": 245.4239
+      }
+    ],
+    "shutdownReply": {
+      "reqId": 7,
+      "ok": true,
+      "shutdown": true,
+      "expiredBeforeOrDuringShutdown": false,
+      "inBudgetVerified": true,
+      "allVerifiedEmpty": true,
+      "unresolvedCount": 0
+    },
+    "ownedPids": [
+      25040,
+      17784
+    ],
+    "cleanup": [
+      {
+        "pid": 25040,
+        "dead": true
+      },
+      {
+        "pid": 17784,
+        "dead": true
+      },
+      {
+        "pid": 22392,
+        "dead": true
+      }
+    ],
+    "brokerPid": 22392,
+    "twoJobsAliveBeforeShutdown": true,
+    "parentDeadlineMs": 1852.3746,
+    "lockReply": {
+      "reqId": 6,
+      "ok": true,
+      "expiredBeforeReceipt": false,
+      "brokerCutoffTicks": 139842324111,
+      "brokerNowTicks": 139839873471
+    },
+    "lockReceivedAtMs": 1606.27,
+    "replyAtMs": 1670.7207,
+    "result": {
+      "ok": true,
+      "reply": {
+        "reqId": 7,
+        "ok": true,
+        "shutdown": true,
+        "expiredBeforeOrDuringShutdown": false,
+        "inBudgetVerified": true,
+        "allVerifiedEmpty": true,
+        "unresolvedCount": 0
+      },
+      "exited": true,
+      "exitCode": 0,
+      "signal": null,
+      "inBudgetVerified": true,
+      "freshVerification": true,
+      "historicalInBudgetVerified": false,
+      "historicalShutdownProof": {
+        "verifiedWithinOriginalDeadline": true,
+        "completedAtMs": 1679.4757,
+        "sharedDeadlineAtMs": 1852.3746,
+        "exitCode": 0,
+        "reply": {
+          "reqId": 7,
+          "ok": true,
+          "shutdown": true,
+          "expiredBeforeOrDuringShutdown": false,
+          "inBudgetVerified": true,
+          "allVerifiedEmpty": true,
+          "unresolvedCount": 0
+        }
+      },
+      "expiredBeforeShutdown": false,
+      "expiredDuringShutdown": false
+    },
+    "completedAtMs": 1679.5383
+  },
+  "validatorFaults": [
+    {
+      "name": "adapter-only EOF without native dispatch",
+      "caught": true
+    },
+    {
+      "name": "dispatch after cutoff",
+      "caught": true
+    },
+    {
+      "name": "late proof receipt",
+      "caught": true
+    },
+    {
+      "name": "native proof expired",
+      "caught": true
+    },
+    {
+      "name": "unresolved job",
+      "caught": true
+    }
+  ],
+  "nativeSourceClampingFault": {
+    "name": "fixed fresh2000ms per-job wait",
+    "caught": true,
+    "method": "static contract guard; not a modified executable or forced kernel wait"
+  },
+  "physicalTimingCampaignExecuted": false,
+  "stage8Complete": false,
+  "postHashes": {
+    "source": "145b476fb0c23937d1e40a15ccd79b8eff34e4276781bdfb5c327f6b4b30e7e8",
+    "binary": "3981d195e3ed88c73f900cfab19536951a8c390ea6a48b751d62d1e97b7e256f",
+    "priorAudit": "f650c91951fc9f3e927fc7da1babeb2488d06004618d153a34d2a789f111cc97"
+  },
+  "timingReceipt": {
+    "attemptsAuthorized": 0,
+    "attemptConsumed": false,
+    "measurementExecution": "deferred_pending_separate_authorization"
+  }
+}

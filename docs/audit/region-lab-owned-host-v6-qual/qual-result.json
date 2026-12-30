@@ -1,0 +1,83 @@
+﻿{
+    "format":  "RL_SV_V6_NATIVE_QUAL_RESULT_1",
+    "status":  "PASS",
+    "failureReason":  null,
+    "packetSha256":  "78821455f3786ed9d38cfc70d68173c8de692de4aa9172dbcae198b0a5e17886",
+    "candidateDllSha256":  "dc936f9380819f0596fdeda6b623e98dce80e39054e4d141599f21b0a5e3a77a",
+    "nodeSha256":  "58e74bf02fc5bbacc41dcb8bef089961cd5bddd37830b87784e4fc624d145d1f",
+    "attemptConsumed":  true,
+    "automaticRetry":  false,
+    "nativeLoaded":  true,
+    "nativeQualified":  true,
+    "v5Overwritten":  false,
+    "copiedToNativeDir":  false,
+    "startedAt":  "2026-12-25T08:07:47.1157916Z",
+    "finishedAt":  "2026-12-25T08:07:49.2280015Z",
+    "host":  {
+                 "prelaunchAvailableMiB":  2721.887,
+                 "minDuringAvailableMiB":  2637.828,
+                 "logicalCpus":  12,
+                 "acStatus":  "Online",
+                 "maxArtifactBytes":  32,
+                 "monitorSampleCount":  6
+             },
+    "timing":  {
+                   "totalDurationMs":  2069.689,
+                   "totalWallBudgetMs":  60000,
+                   "cleanupBudgetMs":  30000
+               },
+    "cleanup":  {
+                    "tempDirectoryRemoved":  true
+                },
+    "cases":  [
+                  {
+                      "case":  "Q1",
+                      "pass":  true,
+                      "rootId":  3988,
+                      "flags":  "0x2308",
+                      "jobCommitBytes":  268435456,
+                      "processCommitBytes":  268435456,
+                      "activeProcessLimit":  2,
+                      "peakJobCommitBytes":  3698688,
+                      "peakProcessCommitBytes":  3698688,
+                      "exitCode":  0,
+                      "timedOut":  false,
+                      "activeAfter":  0,
+                      "pidsAfter":  0,
+                      "stdout":  "V6_Q1_OK\n",
+                      "stderrBytes":  0
+                  },
+                  {
+                      "case":  "Q2",
+                      "pass":  true,
+                      "exitCode":  124,
+                      "timedOut":  true,
+                      "terminationError":  0,
+                      "activeAfter":  0,
+                      "pidsAfter":  0
+                  },
+                  {
+                      "case":  "Q3",
+                      "pass":  true,
+                      "timedOut":  false,
+                      "terminationError":  0
+                  },
+                  {
+                      "case":  "Q4",
+                      "pass":  true,
+                      "activePeak":  2,
+                      "stdout":  "SPAWN3_BLOCKED:UNKNOWN",
+                      "terminationError":  0
+                  },
+                  {
+                      "case":  "Q5",
+                      "pass":  true,
+                      "checks":  {
+                                     "badImageHashRejected":  true,
+                                     "nonNodeImageRejected":  true,
+                                     "forbiddenEnvRejected":  true,
+                                     "outsideTempRejected":  true
+                                 }
+                  }
+              ]
+}

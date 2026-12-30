@@ -1,0 +1,114 @@
+{
+  "scope": "CONSUMED_V19_SCREEN1_RESULT_REVIEW",
+  "verified": true,
+  "pins": 370,
+  "runtimeClosure": 20,
+  "nativeExecuted": false,
+  "receiptActivated": false,
+  "monitoringRevision": "S9_M4_MONITORING_V19",
+  "parentRuntimeClosure": 20,
+  "packetSha256": "3c8aa81c2470ea80c8dcb7edda927cf4d6b5175e787fc8d02fdb059af4a69296",
+  "status": "FAILED_OR_INCOMPLETE",
+  "runtimeQualified": false,
+  "acceptance": false,
+  "productionCalibrated": false,
+  "attemptConsumed": true,
+  "attempts": 1,
+  "casesExecuted": 2,
+  "missingCells": 12,
+  "manifestHashesVerified": 14,
+  "journalWritesVerified": 10,
+  "minimumAvailableMiB": 2042.74609375,
+  "belowGateMiB": 5.25390625,
+  "firstInvalid": {
+    "availableMiB": 2042.74609375,
+    "cpus": 12,
+    "observedParentMs": 4173.089
+  },
+  "startingAvailableMiB": 2366.6875,
+  "endingAvailableMiB": 2172.2109375,
+  "hostFailure": "RESOURCE_GATE",
+  "resourceSamples": 54,
+  "maximumObservedResourceGapMs": 460.9477999999999,
+  "powerSamples": 5,
+  "powerAllOnline": true,
+  "cells": [
+    {
+      "cellId": "control-healthy",
+      "reason": "DONE",
+      "forceUsed": false,
+      "sourceChecksPass": true,
+      "failures": [],
+      "cleanupProof": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true
+      },
+      "processJoin": {
+        "joined": true,
+        "exit": {
+          "code": 0,
+          "signal": null
+        },
+        "stdoutEnd": true,
+        "stderrEnd": true,
+        "closed": true,
+        "requestedKill": false,
+        "faults": []
+      },
+      "terminalPersisted": true,
+      "faults": [],
+      "replay": {
+        "rawReplay": true,
+        "rootExitCodeKnown": false,
+        "steps": 237,
+        "yields": 29
+      }
+    },
+    {
+      "cellId": "control-stall",
+      "reason": "HOST_INVALID",
+      "forceUsed": true,
+      "sourceChecksPass": false,
+      "failures": [
+        "CONTROL_OUTCOME_OR_CLOSURE"
+      ],
+      "cleanupProof": {
+        "verified": true,
+        "activeProcesses": 0,
+        "rootExited": true,
+        "readersJoined": true,
+        "scopeClosed": true
+      },
+      "processJoin": {
+        "joined": true,
+        "exit": {
+          "code": 0,
+          "signal": null
+        },
+        "stdoutEnd": true,
+        "stderrEnd": true,
+        "closed": true,
+        "requestedKill": false,
+        "faults": []
+      },
+      "terminalPersisted": true,
+      "faults": [],
+      "replay": {
+        "rawReplay": true,
+        "rootExitCodeKnown": false,
+        "steps": 216,
+        "yields": 27
+      }
+    }
+  ],
+  "fullVerifierRejection": "WORKLOAD_MANIFEST_MISSING",
+  "monitoringFixPhysicallyQualified": false,
+  "memoryConsumerAttributionKnown": false,
+  "newPhysicalRun": false,
+  "retry": false,
+  "sourceChanged": false,
+  "stage9Complete": false
+}

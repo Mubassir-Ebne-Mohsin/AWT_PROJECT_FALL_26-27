@@ -68,6 +68,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/auth/password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["changeMyPassword"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/auth/me": {
         parameters: {
             query?: never;
@@ -100,6 +116,1457 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/simulation/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["previewSimulation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/designs/prepare": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["prepareDesign"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/designs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listDesigns"];
+        put?: never;
+        post: operations["createDesign"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/designs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        get: operations["getDesign"];
+        put?: never;
+        post?: never;
+        delete: operations["deleteDesign"];
+        options?: never;
+        head?: never;
+        patch: operations["patchDesign"];
+        trace?: never;
+    };
+    "/v1/designs/{id}/versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listDesignVersions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/designs/{id}/shares": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listDesignShares"];
+        put?: never;
+        post: operations["createDesignShare"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/designs/{id}/shares/{shareId}/revoke": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["revokeDesignShare"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/designs/{id}/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getDesignReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/designs/{id}/compare": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["compareDesignVersions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/designs/{id}/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listDesignRuns"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/designs/{id}/versions/{revision}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["restoreDesignVersion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/designs/{id}/duplicate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["duplicateDesign"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/designs/{id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["archiveDesign"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/designs/{id}/unarchive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["unarchiveDesign"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/designs/{id}/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listDesignNotes"];
+        put?: never;
+        post: operations["createDesignNote"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/designs/{id}/notes/{noteId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteDesignNote"];
+        options?: never;
+        head?: never;
+        patch: operations["patchDesignNote"];
+        trace?: never;
+    };
+    "/v1/designs/{id}/validate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["validateDesign"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/designs/{id}/simulate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["simulateDesign"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/designs/{id}/fixes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["suggestDesignFixes"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/designs/{id}/ladder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["climbDesignLadder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/designs/{id}/what-if": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["askDesignWhatIf"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/designs/{id}/limits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["findDesignLimits"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/designs/{id}/runs/{runId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                runId: string;
+            };
+            cookie?: never;
+        };
+        get: operations["getDesignRun"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/templates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getTemplates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/simulation/catalog": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getSimulationCatalog"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getDashboard"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/library/designs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listDesignLibrary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/shares/open": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["openSharedView"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ai/readiness": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["aiReadiness"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ai/jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["submitAiJob"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ai/jobs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getAiJob"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ai/jobs/{id}/evidence": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getAiJobEvidence"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ai/jobs/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["cancelAiJob"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ai/tasks/readiness": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getAiTasksReadiness"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ai/tasks/describe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["describeDesignWithAi"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ai/tasks/fix-intent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["interpretFixGoalWithAi"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ai/tasks/what-if": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["interpretWhatIfWithAi"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/account/roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getAccountRoles"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/metrics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getAdminMetrics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/metrics/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["exportAdminMetrics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["searchAdminUsers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/users/{id}/suspend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["suspendUser"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/users/{id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["restoreUser"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/users/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["lookupAdminUser"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/users/{id}/roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listUserRoles"];
+        put?: never;
+        post: operations["grantUserRole"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/users/{id}/roles/{role}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["revokeUserRole"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/audit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listRoleAudit"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/designs/{id}/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listDesignReviews"];
+        put?: never;
+        post: operations["createDesignReview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/designs/{id}/reviews/{grantId}/revoke": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["revokeDesignReview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/designs/{id}/reviews/{grantId}/comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listOwnerReviewComments"];
+        put?: never;
+        post: operations["replyToReviewComment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/reviews/shared-with-me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listSharedWithMe"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/reviews/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getSharedReview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/reviews/{id}/comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listReviewComments"];
+        put?: never;
+        post: operations["addReviewComment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/reviews/{id}/comments/{commentId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["removeReviewComment"];
+        options?: never;
+        head?: never;
+        patch: operations["editReviewComment"];
+        trace?: never;
+    };
+    "/v1/instructor/challenges": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listMyChallenges"];
+        put?: never;
+        post: operations["createChallenge"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/instructor/challenges/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getMyChallenge"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["updateMyChallenge"];
+        trace?: never;
+    };
+    "/v1/instructor/challenges/{id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["publishChallenge"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/instructor/challenges/{id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["archiveChallenge"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/instructor/challenges/{id}/duplicate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["duplicateChallenge"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/instructor/challenges/{id}/submissions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listChallengeSubmissions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/instructor/submissions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getChallengeSubmission"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/instructor/submissions/{id}/feedback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["addSubmissionFeedback"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/challenges": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listPublishedChallenges"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/challenges/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getPublishedChallenge"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/challenges/{id}/attempt": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["startChallengeAttempt"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/attempts/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getChallengeAttempt"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/attempts/{id}/submissions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["submitChallengeAttempt"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/progress/challenges": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getChallengeProgress"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/account/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["updateMyProfile"];
+        trace?: never;
+    };
+    "/v1/account/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["exportMyAccount"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/account/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["deleteMyAccount"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/support/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listMyReports"];
+        put?: never;
+        post: operations["createReport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/support/reports/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getMyReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/support/reports/{id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["addReportMessage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/support/inbox/{id}/merge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["mergeSupportReport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/support/inbox/{id}/unmerge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["unmergeSupportReport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/support/agents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listSupportAgents"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/support/inbox": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listInbox"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/support/inbox/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getInboxReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["updateInboxReport"];
+        trace?: never;
+    };
+    "/v1/support/inbox/{id}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["markInboxReportRead"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/support/inbox/{id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["replyInboxReport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/support/saved-replies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listSavedReplies"];
+        put?: never;
+        post: operations["createSavedReply"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/support/saved-replies/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteSavedReply"];
+        options?: never;
+        head?: never;
+        patch: operations["editSavedReply"];
+        trace?: never;
+    };
+    "/v1/support/saved-replies/{id}/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["previewSavedReply"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/notifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listNotifications"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/notifications/unread-count": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["notificationCount"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/notifications/preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getNotificationPreferences"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["setNotificationPreference"];
+        trace?: never;
+    };
+    "/v1/notifications/read-all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["readAllNotifications"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/notifications/{id}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["readNotification"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/notifications/{id}/open": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["openNotification"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -107,7 +1574,7 @@ export interface components {
         ErrorResponseDto: {
             error: {
                 /** @enum {string} */
-                code: "VALIDATION_FAILED" | "UNAUTHENTICATED" | "SESSION_EXPIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "INTERNAL" | "UNAVAILABLE";
+                code: "CONFLICT" | "VALIDATION_FAILED" | "UNAUTHENTICATED" | "SESSION_EXPIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "INTERNAL" | "UNAVAILABLE";
                 message: string;
                 details?: unknown;
             };
@@ -153,6 +1620,6184 @@ export interface components {
             /** @enum {string} */
             redis: "up" | "down";
             timestamp: string;
+        };
+        PreviewRequestDto: {
+            /** Format: uuid */
+            editorSessionId: string;
+            sequence: number;
+            /** @enum {number} */
+            schemaVersion: 1;
+            graph: {
+                nodes: ({
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "client";
+                    props: {
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        share?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "cdn";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        hitRatio?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "lb";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "gateway";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "app";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "worker";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "cache";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        hitRatio?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "db";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "replica";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "queue";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        maxDepth?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "storage";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        share?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "external";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        share?: number;
+                    };
+                })[];
+                edges: {
+                    id: string;
+                    from: string;
+                    to: string;
+                }[];
+            };
+            traffic: {
+                /** @enum {string} */
+                preset: "custom" | "steady" | "evening" | "flash" | "launch" | "ingest";
+                rps: number;
+                burst: number;
+                readRatio: number;
+                sloP95: number;
+                errorBudget: number;
+                durationMin: number;
+                /** @enum {string} */
+                shape: "steady" | "ramp" | "spike";
+            };
+        };
+        PrepareDesignDto: {
+            input: {
+                /** @enum {string} */
+                source: "blank";
+                name: string;
+                /** @enum {string} */
+                region: "us-east" | "eu-west" | "ap-south";
+                /** @enum {string} */
+                start: "clients" | "empty";
+                /** @enum {string} */
+                preset: "steady" | "evening" | "flash" | "launch" | "ingest";
+            } | {
+                /** @enum {string} */
+                source: "import";
+                text: string;
+            } | {
+                /** @enum {string} */
+                source: "scripted";
+                text: string;
+            };
+        };
+        CreateDesignDto: {
+            name: string;
+            description: string;
+            /** @enum {string} */
+            source: "blank" | "template" | "import" | "scripted" | "ai";
+            /** @enum {string|null} */
+            templateId: "three-tier" | "content" | "ingest" | "checkout" | "mvp" | "media" | null;
+            /** @enum {number} */
+            schemaVersion: 1;
+            graph: {
+                nodes: ({
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "client";
+                    props: {
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        share?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "cdn";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        hitRatio?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "lb";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "gateway";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "app";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "worker";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "cache";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        hitRatio?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "db";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "replica";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "queue";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        maxDepth?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "storage";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        share?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "external";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        share?: number;
+                    };
+                })[];
+                edges: {
+                    id: string;
+                    from: string;
+                    to: string;
+                }[];
+            };
+            traffic: {
+                /** @enum {string} */
+                preset: "custom" | "steady" | "evening" | "flash" | "launch" | "ingest";
+                rps: number;
+                burst: number;
+                readRatio: number;
+                sloP95: number;
+                errorBudget: number;
+                durationMin: number;
+                /** @enum {string} */
+                shape: "steady" | "ramp" | "spike";
+            };
+        };
+        RestoreVersionDto: {
+            expectedRevision: number;
+        };
+        CreateNoteDto: {
+            /** @enum {string} */
+            kind: "decision" | "assumption";
+            text: string;
+            revision?: number;
+            componentId?: string;
+        };
+        PatchNoteDto: {
+            /** Format: date-time */
+            expectedUpdatedAt: string;
+            /** @enum {string} */
+            kind?: "decision" | "assumption";
+            text?: string;
+        };
+        PatchDesignDto: {
+            expectedRevision: number;
+            name?: string;
+            description?: string;
+            graph?: {
+                nodes: ({
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "client";
+                    props: {
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        share?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "cdn";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        hitRatio?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "lb";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "gateway";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "app";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "worker";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "cache";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        hitRatio?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "db";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "replica";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "queue";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        maxDepth?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "storage";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        share?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @enum {string} */
+                    type: "external";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        share?: number;
+                    };
+                })[];
+                edges: {
+                    id: string;
+                    from: string;
+                    to: string;
+                }[];
+            };
+            traffic?: {
+                /** @enum {string} */
+                preset: "custom" | "steady" | "evening" | "flash" | "launch" | "ingest";
+                rps: number;
+                burst: number;
+                readRatio: number;
+                sloP95: number;
+                errorBudget: number;
+                durationMin: number;
+                /** @enum {string} */
+                shape: "steady" | "ramp" | "spike";
+            };
+        };
+        ValidateDesignDto: {
+            expectedRevision: number;
+        };
+        RunRequestDto: {
+            expectedRevision: number;
+            /** Format: uuid */
+            requestId: string;
+        };
+        FixesRequestDto: {
+            expectedRevision: number;
+            /** Format: uuid */
+            runId: string;
+            filter?: {
+                exclude: ("replicas" | "capacity" | "cache" | "readReplica")[];
+                /** @enum {string} */
+                preference: "default" | "simplest" | "lowest_latency" | "fewest_errors";
+            };
+        };
+        LadderRequestDto: {
+            expectedRevision: number;
+            /** Format: uuid */
+            runId: string;
+        };
+        WhatIfRequestDto: {
+            expectedRevision: number;
+            /** Format: uuid */
+            runId: string;
+            change: {
+                /** @enum {string} */
+                trafficMode: "keep" | "multiply" | "set";
+                value: number;
+                /** @enum {string} */
+                shape: "keep" | "steady" | "ramp" | "spike";
+                /** @enum {string} */
+                readShare: "keep" | "mostly_reads" | "balanced" | "mostly_writes";
+            };
+        };
+        AiRequestDto: {
+            /** Format: uuid */
+            requestId: string;
+            /** Format: uuid */
+            designId: string;
+            expectedRevision: number;
+            /** Format: uuid */
+            runId: string;
+        };
+        AiDescribeRequestDto: {
+            text: string;
+        };
+        AiFixIntentRequestDto: {
+            goal: string;
+        };
+        AiWhatIfRequestDto: {
+            text: string;
+        };
+        Graph: {
+            nodes: ({
+                id: string;
+                label: string;
+                x: number;
+                y: number;
+                /** @constant */
+                type: "client";
+                props: {
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                    share?: number;
+                };
+            } | {
+                id: string;
+                label: string;
+                x: number;
+                y: number;
+                /** @constant */
+                type: "cdn";
+                props: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    hitRatio?: number;
+                };
+            } | {
+                id: string;
+                label: string;
+                x: number;
+                y: number;
+                /** @constant */
+                type: "lb";
+                props: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                };
+            } | {
+                id: string;
+                label: string;
+                x: number;
+                y: number;
+                /** @constant */
+                type: "gateway";
+                props: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                };
+            } | {
+                id: string;
+                label: string;
+                x: number;
+                y: number;
+                /** @constant */
+                type: "app";
+                props: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                };
+            } | {
+                id: string;
+                label: string;
+                x: number;
+                y: number;
+                /** @constant */
+                type: "worker";
+                props: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                };
+            } | {
+                id: string;
+                label: string;
+                x: number;
+                y: number;
+                /** @constant */
+                type: "cache";
+                props: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                    hitRatio?: number;
+                };
+            } | {
+                id: string;
+                label: string;
+                x: number;
+                y: number;
+                /** @constant */
+                type: "db";
+                props: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                };
+            } | {
+                id: string;
+                label: string;
+                x: number;
+                y: number;
+                /** @constant */
+                type: "replica";
+                props: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                };
+            } | {
+                id: string;
+                label: string;
+                x: number;
+                y: number;
+                /** @constant */
+                type: "queue";
+                props: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                    maxDepth?: number;
+                };
+            } | {
+                id: string;
+                label: string;
+                x: number;
+                y: number;
+                /** @constant */
+                type: "storage";
+                props: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                    share?: number;
+                };
+            } | {
+                id: string;
+                label: string;
+                x: number;
+                y: number;
+                /** @constant */
+                type: "external";
+                props: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                    share?: number;
+                };
+            })[];
+            edges: {
+                id: string;
+                from: string;
+                to: string;
+            }[];
+        };
+        Traffic: {
+            /** @enum {string} */
+            preset: "custom" | "steady" | "evening" | "flash" | "launch" | "ingest";
+            rps: number;
+            burst: number;
+            readRatio: number;
+            sloP95: number;
+            errorBudget: number;
+            durationMin: number;
+            /** @enum {string} */
+            shape: "steady" | "ramp" | "spike";
+        };
+        Snapshot: {
+            /** @constant */
+            schemaVersion: 1;
+            graph: components["schemas"]["Graph"];
+            traffic: components["schemas"]["Traffic"];
+        };
+        Import: {
+            name?: string;
+            description?: string;
+            nodes: ({
+                id: string;
+                label?: string;
+                x?: number;
+                y?: number;
+                /** @constant */
+                type: "client";
+                props?: {
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                    share?: number;
+                };
+            } | {
+                id: string;
+                label?: string;
+                x?: number;
+                y?: number;
+                /** @constant */
+                type: "cdn";
+                props?: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    hitRatio?: number;
+                };
+            } | {
+                id: string;
+                label?: string;
+                x?: number;
+                y?: number;
+                /** @constant */
+                type: "lb";
+                props?: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                };
+            } | {
+                id: string;
+                label?: string;
+                x?: number;
+                y?: number;
+                /** @constant */
+                type: "gateway";
+                props?: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                };
+            } | {
+                id: string;
+                label?: string;
+                x?: number;
+                y?: number;
+                /** @constant */
+                type: "app";
+                props?: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                };
+            } | {
+                id: string;
+                label?: string;
+                x?: number;
+                y?: number;
+                /** @constant */
+                type: "worker";
+                props?: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                };
+            } | {
+                id: string;
+                label?: string;
+                x?: number;
+                y?: number;
+                /** @constant */
+                type: "cache";
+                props?: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                    hitRatio?: number;
+                };
+            } | {
+                id: string;
+                label?: string;
+                x?: number;
+                y?: number;
+                /** @constant */
+                type: "db";
+                props?: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                };
+            } | {
+                id: string;
+                label?: string;
+                x?: number;
+                y?: number;
+                /** @constant */
+                type: "replica";
+                props?: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                };
+            } | {
+                id: string;
+                label?: string;
+                x?: number;
+                y?: number;
+                /** @constant */
+                type: "queue";
+                props?: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                    maxDepth?: number;
+                };
+            } | {
+                id: string;
+                label?: string;
+                x?: number;
+                y?: number;
+                /** @constant */
+                type: "storage";
+                props?: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                    share?: number;
+                };
+            } | {
+                id: string;
+                label?: string;
+                x?: number;
+                y?: number;
+                /** @constant */
+                type: "external";
+                props?: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                    share?: number;
+                };
+            })[];
+            edges?: {
+                id?: string;
+                from: string;
+                to: string;
+            }[];
+            traffic?: {
+                /** @enum {string} */
+                preset?: "custom" | "steady" | "evening" | "flash" | "launch" | "ingest";
+                rps?: number;
+                burst?: number;
+                readRatio?: number;
+                sloP95?: number;
+                errorBudget?: number;
+                durationMin?: number;
+                /** @enum {string} */
+                shape?: "steady" | "ramp" | "spike";
+            };
+            /** @constant */
+            schemaVersion: 1;
+        } | {
+            name?: string;
+            description?: string;
+            nodes: ({
+                id: string;
+                label?: string;
+                x?: number;
+                y?: number;
+                /** @constant */
+                type: "client";
+                props?: {
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                    share?: number;
+                };
+            } | {
+                id: string;
+                label?: string;
+                x?: number;
+                y?: number;
+                /** @constant */
+                type: "cdn";
+                props?: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    hitRatio?: number;
+                };
+            } | {
+                id: string;
+                label?: string;
+                x?: number;
+                y?: number;
+                /** @constant */
+                type: "lb";
+                props?: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                };
+            } | {
+                id: string;
+                label?: string;
+                x?: number;
+                y?: number;
+                /** @constant */
+                type: "gateway";
+                props?: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                };
+            } | {
+                id: string;
+                label?: string;
+                x?: number;
+                y?: number;
+                /** @constant */
+                type: "app";
+                props?: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                };
+            } | {
+                id: string;
+                label?: string;
+                x?: number;
+                y?: number;
+                /** @constant */
+                type: "worker";
+                props?: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                };
+            } | {
+                id: string;
+                label?: string;
+                x?: number;
+                y?: number;
+                /** @constant */
+                type: "cache";
+                props?: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                    hitRatio?: number;
+                };
+            } | {
+                id: string;
+                label?: string;
+                x?: number;
+                y?: number;
+                /** @constant */
+                type: "db";
+                props?: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                };
+            } | {
+                id: string;
+                label?: string;
+                x?: number;
+                y?: number;
+                /** @constant */
+                type: "replica";
+                props?: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                };
+            } | {
+                id: string;
+                label?: string;
+                x?: number;
+                y?: number;
+                /** @constant */
+                type: "queue";
+                props?: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                    maxDepth?: number;
+                };
+            } | {
+                id: string;
+                label?: string;
+                x?: number;
+                y?: number;
+                /** @constant */
+                type: "storage";
+                props?: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                    share?: number;
+                };
+            } | {
+                id: string;
+                label?: string;
+                x?: number;
+                y?: number;
+                /** @constant */
+                type: "external";
+                props?: {
+                    replicas?: number;
+                    capacity?: number;
+                    latency?: number;
+                    /** @enum {string} */
+                    region?: "us-east" | "eu-west" | "ap-south";
+                    share?: number;
+                };
+            })[];
+            edges?: {
+                id?: string;
+                from: string;
+                to: string;
+            }[];
+            traffic?: {
+                /** @enum {string} */
+                preset?: "custom" | "steady" | "evening" | "flash" | "launch" | "ingest";
+                rps?: number;
+                burst?: number;
+                readRatio?: number;
+                sloP95?: number;
+                errorBudget?: number;
+                durationMin?: number;
+                /** @enum {string} */
+                shape?: "steady" | "ramp" | "spike";
+            };
+        };
+        Design: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            description: string;
+            /** @enum {string} */
+            source: "blank" | "template" | "import" | "scripted" | "ai";
+            templateId: ("three-tier" | "content" | "ingest" | "checkout" | "mvp" | "media") | null;
+            revision: number;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            /** @constant */
+            schemaVersion: 1;
+            graph: components["schemas"]["Graph"];
+            traffic: components["schemas"]["Traffic"];
+        };
+        CreateDesign: {
+            name: string;
+            description: string;
+            /** @enum {string} */
+            source: "blank" | "template" | "import" | "scripted" | "ai";
+            templateId: ("three-tier" | "content" | "ingest" | "checkout" | "mvp" | "media") | null;
+            /** @constant */
+            schemaVersion: 1;
+            graph: components["schemas"]["Graph"];
+            traffic: components["schemas"]["Traffic"];
+        };
+        PatchDesign: {
+            expectedRevision: number;
+            name?: string;
+            description?: string;
+            graph?: components["schemas"]["Graph"];
+            traffic?: components["schemas"]["Traffic"];
+        };
+        ValidateRequest: {
+            expectedRevision: number;
+        };
+        Validation: {
+            ok: boolean;
+            errors: {
+                /** @enum {string} */
+                code: "EMPTY" | "NO_ENTRY" | "ENTRY_UNCONNECTED" | "EDGE_INTO_ENTRY" | "CYCLE" | "UNREACHABLE" | "QUEUE_NO_CONSUMER" | "WRITES_TO_REPLICA" | "NO_WRITE_TARGET" | "COMPLEXITY_LIMIT";
+                message: string;
+                repair: string;
+                nodeIds: string[];
+                /** @enum {string} */
+                severity: "error" | "warning" | "info";
+            }[];
+            warnings: {
+                /** @enum {string} */
+                code: "EMPTY" | "NO_ENTRY" | "ENTRY_UNCONNECTED" | "EDGE_INTO_ENTRY" | "CYCLE" | "UNREACHABLE" | "QUEUE_NO_CONSUMER" | "WRITES_TO_REPLICA" | "NO_WRITE_TARGET" | "COMPLEXITY_LIMIT";
+                message: string;
+                repair: string;
+                nodeIds: string[];
+                /** @enum {string} */
+                severity: "error" | "warning" | "info";
+            }[];
+        };
+        RunRequest: {
+            expectedRevision: number;
+            /** Format: uuid */
+            requestId: string;
+        };
+        Run: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            designId: string;
+            /** Format: uuid */
+            requestId: string;
+            designRevision: number;
+            fingerprint: string;
+            engineVersion: string;
+            /** @enum {string} */
+            kind: "simulation" | "limits";
+            snapshot: components["schemas"]["Snapshot"];
+            /** Format: date-time */
+            createdAt: string;
+            /** @constant */
+            status: "pending";
+            completedAt: null;
+            result: null;
+            failure: null;
+        } | {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            designId: string;
+            /** Format: uuid */
+            requestId: string;
+            designRevision: number;
+            fingerprint: string;
+            engineVersion: string;
+            /** @enum {string} */
+            kind: "simulation" | "limits";
+            snapshot: components["schemas"]["Snapshot"];
+            /** Format: date-time */
+            createdAt: string;
+            /** @constant */
+            status: "completed";
+            /** Format: date-time */
+            completedAt: string;
+            result: components["schemas"]["SimulationOutput"] | components["schemas"]["LimitsOutput"];
+            failure: null;
+        } | {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            designId: string;
+            /** Format: uuid */
+            requestId: string;
+            designRevision: number;
+            fingerprint: string;
+            engineVersion: string;
+            /** @enum {string} */
+            kind: "simulation" | "limits";
+            snapshot: components["schemas"]["Snapshot"];
+            /** Format: date-time */
+            createdAt: string;
+            /** @constant */
+            status: "failed";
+            /** Format: date-time */
+            completedAt: string;
+            result: null;
+            failure: {
+                /** @enum {string} */
+                code: "TIMEOUT" | "WORKER_CRASH" | "INTERRUPTED" | "COMPUTE_FAILED" | "COMPLEXITY_LIMIT";
+                message: string;
+            };
+        };
+        AcceptedRun: {
+            run: components["schemas"]["Run"];
+            statusUrl: string;
+        };
+        DesignSummary: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            description: string;
+            /** @enum {string} */
+            source: "blank" | "template" | "import" | "scripted" | "ai";
+            templateId: ("three-tier" | "content" | "ingest" | "checkout" | "mvp" | "media") | null;
+            revision: number;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            nodeCount: number;
+            edgeCount: number;
+            latestRun: {
+                /** Format: uuid */
+                id: string;
+                /** @enum {string} */
+                kind: "simulation" | "limits";
+                /** @enum {string} */
+                status: "pending" | "completed" | "failed";
+                designRevision: number;
+                /** Format: date-time */
+                createdAt: string;
+                verdict: ("pass" | "strained" | "fail") | null;
+                p95: number | null;
+            } | null;
+        };
+        DesignList: {
+            data: components["schemas"]["DesignSummary"][];
+            meta: {
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+        };
+        Dashboard: {
+            designs: components["schemas"]["DesignSummary"][];
+            recentRuns: {
+                /** Format: uuid */
+                id: string;
+                /** @enum {string} */
+                kind: "simulation" | "limits";
+                /** @enum {string} */
+                status: "pending" | "completed" | "failed";
+                designRevision: number;
+                /** Format: date-time */
+                createdAt: string;
+                verdict: ("pass" | "strained" | "fail") | null;
+                p95: number | null;
+                /** Format: uuid */
+                designId: string;
+                designName: string;
+            }[];
+            counts: {
+                designs: number;
+                retainedRuns: number;
+            };
+            /** @constant */
+            countsLabel: "Runs in the retained window";
+        };
+        PreviewRequest: {
+            /** Format: uuid */
+            editorSessionId: string;
+            sequence: number;
+            /** @constant */
+            schemaVersion: 1;
+            graph: components["schemas"]["Graph"];
+            traffic: components["schemas"]["Traffic"];
+        };
+        PreviewResponse: {
+            /** Format: uuid */
+            editorSessionId: string;
+            sequence: number;
+            fingerprint: string;
+            engineVersion: string;
+            validation: components["schemas"]["Validation"];
+            summary: {
+                traffic: components["schemas"]["Traffic"];
+                rps: number;
+                peakRps: number;
+                p50: number;
+                p95: number;
+                p99: number;
+                mean: number;
+                errorRate: number;
+                throughput: number;
+                sloMet: boolean;
+                /** @enum {string} */
+                verdict: "pass" | "strained" | "fail";
+                validation: components["schemas"]["Validation"];
+                nodes: {
+                    id: string;
+                    /** @enum {string} */
+                    type: "client" | "cdn" | "lb" | "gateway" | "app" | "worker" | "cache" | "db" | "replica" | "queue" | "storage" | "external";
+                    label: string;
+                    /** @enum {string} */
+                    region: "us-east" | "eu-west" | "ap-south";
+                    reads: number;
+                    writes: number;
+                    async: number;
+                    peak: number;
+                    cap: {
+                        /** @constant */
+                        kind: "finite";
+                        value: number;
+                    } | {
+                        /** @constant */
+                        kind: "unbounded";
+                    };
+                    rho: number;
+                    /** @enum {string} */
+                    status: "idle" | "ok" | "warn" | "fail";
+                    background: boolean;
+                    T: number;
+                    S: number;
+                    Wq: number;
+                    servers: number | null;
+                    errors: number;
+                    visit: number;
+                    contribution: number;
+                    satRps: {
+                        /** @constant */
+                        kind: "finite";
+                        value: number;
+                    } | {
+                        /** @constant */
+                        kind: "unbounded";
+                    };
+                }[];
+                bottleneckId: string | null;
+                maxRho: number;
+                queues: {
+                    id: string;
+                    label: string;
+                    arrival: number;
+                    peakArrival: number;
+                    drain: number;
+                    backlog: number;
+                    lag: {
+                        /** @constant */
+                        kind: "finite";
+                        value: number;
+                    } | {
+                        /** @constant */
+                        kind: "unbounded";
+                    };
+                    overflow: number;
+                    maxDepth: number;
+                    /** @enum {string} */
+                    state: "idle" | "clear" | "growing" | "absorbing";
+                    syncShare: number;
+                }[];
+                backgroundIssues: {
+                    id: string;
+                    label: string;
+                    rho: number;
+                    dropped: number;
+                }[];
+                flows: {
+                    from: string;
+                    to: string;
+                    rps: number;
+                }[];
+                crossRegion: {
+                    from: string;
+                    to: string;
+                    /** @enum {string} */
+                    fromRegion: "us-east" | "eu-west" | "ap-south";
+                    /** @enum {string} */
+                    toRegion: "us-east" | "eu-west" | "ap-south";
+                    rtt: number;
+                    flow: number;
+                }[];
+            } | null;
+        };
+        ConflictDetails: {
+            /** @constant */
+            reason: "REVISION_MISMATCH";
+            currentRevision: number;
+        } | {
+            /** @constant */
+            reason: "REQUEST_ID_REUSED";
+        } | {
+            /** @constant */
+            reason: "PREVIEW_SUPERSEDED";
+        };
+        PreviewErrorDetails: {
+            /** @constant */
+            reason: "PREVIEW_SUPERSEDED";
+        } | {
+            /** @constant */
+            reason: "DURABLE_PENDING";
+        } | {
+            /** @constant */
+            reason: "COMPLEXITY_LIMIT";
+        } | {
+            /** @constant */
+            reason: "PREVIEW_TIMEOUT";
+        } | {
+            /** @constant */
+            reason: "PREVIEW_FAILED";
+        };
+        Template: {
+            /** @enum {string} */
+            id: "three-tier" | "content" | "ingest" | "checkout" | "mvp" | "media";
+            name: string;
+            blurb: string;
+            /** @constant */
+            schemaVersion: 1;
+            graph: components["schemas"]["Graph"];
+            traffic: components["schemas"]["Traffic"];
+        };
+        Catalog: {
+            engineVersion: string;
+            components: {
+                /** @enum {string} */
+                type: "client" | "cdn" | "lb" | "gateway" | "app" | "worker" | "cache" | "db" | "replica" | "queue" | "storage" | "external";
+                label: string;
+                short: string;
+                category: string;
+                capacity: {
+                    /** @constant */
+                    kind: "finite";
+                    value: number;
+                } | {
+                    /** @constant */
+                    kind: "unbounded";
+                };
+                latency: number;
+                /** @enum {string} */
+                behavior: "none" | "shed" | "backlog" | "timeout" | "reject";
+                blurb: string;
+                defaults: {
+                    /** @constant */
+                    replicas: 1;
+                    hitRatio?: number;
+                    share?: number;
+                    maxDepth?: number;
+                };
+                editableProperties: ("capacity" | "replicas" | "latency" | "region" | "hitRatio" | "share" | "maxDepth")[];
+            }[];
+            regions: {
+                /** @enum {string} */
+                id: "us-east" | "eu-west" | "ap-south";
+                label: string;
+            }[];
+            trafficDefaults: components["schemas"]["Traffic"];
+            presets: {
+                /** @enum {string} */
+                id: "steady" | "evening" | "flash" | "launch" | "ingest";
+                name: string;
+                note: string;
+                traffic: components["schemas"]["Traffic"];
+            }[];
+        };
+        SimulationOutput: {
+            /** @constant */
+            kind: "simulation";
+            summary: {
+                traffic: components["schemas"]["Traffic"];
+                rps: number;
+                peakRps: number;
+                p50: number;
+                p95: number;
+                p99: number;
+                mean: number;
+                errorRate: number;
+                throughput: number;
+                sloMet: boolean;
+                /** @enum {string} */
+                verdict: "pass" | "strained" | "fail";
+                validation: components["schemas"]["Validation"];
+                nodes: {
+                    id: string;
+                    /** @enum {string} */
+                    type: "client" | "cdn" | "lb" | "gateway" | "app" | "worker" | "cache" | "db" | "replica" | "queue" | "storage" | "external";
+                    label: string;
+                    /** @enum {string} */
+                    region: "us-east" | "eu-west" | "ap-south";
+                    reads: number;
+                    writes: number;
+                    async: number;
+                    peak: number;
+                    cap: {
+                        /** @constant */
+                        kind: "finite";
+                        value: number;
+                    } | {
+                        /** @constant */
+                        kind: "unbounded";
+                    };
+                    rho: number;
+                    /** @enum {string} */
+                    status: "idle" | "ok" | "warn" | "fail";
+                    background: boolean;
+                    T: number;
+                    S: number;
+                    Wq: number;
+                    servers: number | null;
+                    errors: number;
+                    visit: number;
+                    contribution: number;
+                    satRps: {
+                        /** @constant */
+                        kind: "finite";
+                        value: number;
+                    } | {
+                        /** @constant */
+                        kind: "unbounded";
+                    };
+                }[];
+                bottleneckId: string | null;
+                maxRho: number;
+                queues: {
+                    id: string;
+                    label: string;
+                    arrival: number;
+                    peakArrival: number;
+                    drain: number;
+                    backlog: number;
+                    lag: {
+                        /** @constant */
+                        kind: "finite";
+                        value: number;
+                    } | {
+                        /** @constant */
+                        kind: "unbounded";
+                    };
+                    overflow: number;
+                    maxDepth: number;
+                    /** @enum {string} */
+                    state: "idle" | "clear" | "growing" | "absorbing";
+                    syncShare: number;
+                }[];
+                backgroundIssues: {
+                    id: string;
+                    label: string;
+                    rho: number;
+                    dropped: number;
+                }[];
+                flows: {
+                    from: string;
+                    to: string;
+                    rps: number;
+                }[];
+                crossRegion: {
+                    from: string;
+                    to: string;
+                    /** @enum {string} */
+                    fromRegion: "us-east" | "eu-west" | "ap-south";
+                    /** @enum {string} */
+                    toRegion: "us-east" | "eu-west" | "ap-south";
+                    rtt: number;
+                    flow: number;
+                }[];
+            };
+            paths: {
+                /** @enum {string} */
+                kind: "Read" | "Write";
+                p: number;
+                mean: number;
+                p95: number;
+                ok: number;
+                steps: {
+                    id: string;
+                    label: string;
+                    /** @enum {string} */
+                    type: "client" | "cdn" | "lb" | "gateway" | "app" | "worker" | "cache" | "db" | "replica" | "queue" | "storage" | "external";
+                    hop: number;
+                    T: number;
+                }[];
+            }[];
+            timeline: {
+                t: number;
+                rps: number;
+                p95: number;
+                err: number;
+            }[];
+            /** @constant */
+            timelineLabel: "illustrative sampled timeline";
+        };
+        LimitsOutput: {
+            /** @constant */
+            kind: "limits";
+            /** @constant */
+            minimumTestedRps: 1;
+            maximumTestedRps: number;
+            searchIterations: number;
+            current: {
+                traffic: components["schemas"]["Traffic"];
+                rps: number;
+                peakRps: number;
+                p50: number;
+                p95: number;
+                p99: number;
+                mean: number;
+                errorRate: number;
+                throughput: number;
+                sloMet: boolean;
+                /** @enum {string} */
+                verdict: "pass" | "strained" | "fail";
+                validation: components["schemas"]["Validation"];
+                nodes: {
+                    id: string;
+                    /** @enum {string} */
+                    type: "client" | "cdn" | "lb" | "gateway" | "app" | "worker" | "cache" | "db" | "replica" | "queue" | "storage" | "external";
+                    label: string;
+                    /** @enum {string} */
+                    region: "us-east" | "eu-west" | "ap-south";
+                    reads: number;
+                    writes: number;
+                    async: number;
+                    peak: number;
+                    cap: {
+                        /** @constant */
+                        kind: "finite";
+                        value: number;
+                    } | {
+                        /** @constant */
+                        kind: "unbounded";
+                    };
+                    rho: number;
+                    /** @enum {string} */
+                    status: "idle" | "ok" | "warn" | "fail";
+                    background: boolean;
+                    T: number;
+                    S: number;
+                    Wq: number;
+                    servers: number | null;
+                    errors: number;
+                    visit: number;
+                    contribution: number;
+                    satRps: {
+                        /** @constant */
+                        kind: "finite";
+                        value: number;
+                    } | {
+                        /** @constant */
+                        kind: "unbounded";
+                    };
+                }[];
+                bottleneckId: string | null;
+                maxRho: number;
+                queues: {
+                    id: string;
+                    label: string;
+                    arrival: number;
+                    peakArrival: number;
+                    drain: number;
+                    backlog: number;
+                    lag: {
+                        /** @constant */
+                        kind: "finite";
+                        value: number;
+                    } | {
+                        /** @constant */
+                        kind: "unbounded";
+                    };
+                    overflow: number;
+                    maxDepth: number;
+                    /** @enum {string} */
+                    state: "idle" | "clear" | "growing" | "absorbing";
+                    syncShare: number;
+                }[];
+                backgroundIssues: {
+                    id: string;
+                    label: string;
+                    rho: number;
+                    dropped: number;
+                }[];
+                flows: {
+                    from: string;
+                    to: string;
+                    rps: number;
+                }[];
+                crossRegion: {
+                    from: string;
+                    to: string;
+                    /** @enum {string} */
+                    fromRegion: "us-east" | "eu-west" | "ap-south";
+                    /** @enum {string} */
+                    toRegion: "us-east" | "eu-west" | "ap-south";
+                    rtt: number;
+                    flow: number;
+                }[];
+            };
+            headroom: {
+                /** @constant */
+                kind: "finite";
+                value: number;
+            } | {
+                /** @constant */
+                kind: "unbounded";
+            };
+            firstId: string | null;
+            cause: ("latency" | "errors" | "both") | null;
+            /** @constant */
+            orderLabel: "predicted saturation under unshed demand";
+            order: {
+                id: string;
+                label: string;
+                /** @enum {string} */
+                type: "client" | "cdn" | "lb" | "gateway" | "app" | "worker" | "cache" | "db" | "replica" | "queue" | "storage" | "external";
+                satRps: {
+                    /** @constant */
+                    kind: "finite";
+                    value: number;
+                } | {
+                    /** @constant */
+                    kind: "unbounded";
+                };
+            }[];
+            curve: {
+                rps: number;
+                p50: number;
+                p95: number;
+                p99: number;
+                err: number;
+                maxRho: number;
+            }[];
+            /** @constant */
+            state: "found";
+            passingRps: number;
+            failingRps: number;
+            at: {
+                traffic: components["schemas"]["Traffic"];
+                rps: number;
+                peakRps: number;
+                p50: number;
+                p95: number;
+                p99: number;
+                mean: number;
+                errorRate: number;
+                throughput: number;
+                sloMet: boolean;
+                /** @enum {string} */
+                verdict: "pass" | "strained" | "fail";
+                validation: components["schemas"]["Validation"];
+                nodes: {
+                    id: string;
+                    /** @enum {string} */
+                    type: "client" | "cdn" | "lb" | "gateway" | "app" | "worker" | "cache" | "db" | "replica" | "queue" | "storage" | "external";
+                    label: string;
+                    /** @enum {string} */
+                    region: "us-east" | "eu-west" | "ap-south";
+                    reads: number;
+                    writes: number;
+                    async: number;
+                    peak: number;
+                    cap: {
+                        /** @constant */
+                        kind: "finite";
+                        value: number;
+                    } | {
+                        /** @constant */
+                        kind: "unbounded";
+                    };
+                    rho: number;
+                    /** @enum {string} */
+                    status: "idle" | "ok" | "warn" | "fail";
+                    background: boolean;
+                    T: number;
+                    S: number;
+                    Wq: number;
+                    servers: number | null;
+                    errors: number;
+                    visit: number;
+                    contribution: number;
+                    satRps: {
+                        /** @constant */
+                        kind: "finite";
+                        value: number;
+                    } | {
+                        /** @constant */
+                        kind: "unbounded";
+                    };
+                }[];
+                bottleneckId: string | null;
+                maxRho: number;
+                queues: {
+                    id: string;
+                    label: string;
+                    arrival: number;
+                    peakArrival: number;
+                    drain: number;
+                    backlog: number;
+                    lag: {
+                        /** @constant */
+                        kind: "finite";
+                        value: number;
+                    } | {
+                        /** @constant */
+                        kind: "unbounded";
+                    };
+                    overflow: number;
+                    maxDepth: number;
+                    /** @enum {string} */
+                    state: "idle" | "clear" | "growing" | "absorbing";
+                    syncShare: number;
+                }[];
+                backgroundIssues: {
+                    id: string;
+                    label: string;
+                    rho: number;
+                    dropped: number;
+                }[];
+                flows: {
+                    from: string;
+                    to: string;
+                    rps: number;
+                }[];
+                crossRegion: {
+                    from: string;
+                    to: string;
+                    /** @enum {string} */
+                    fromRegion: "us-east" | "eu-west" | "ap-south";
+                    /** @enum {string} */
+                    toRegion: "us-east" | "eu-west" | "ap-south";
+                    rtt: number;
+                    flow: number;
+                }[];
+            };
+        } | {
+            /** @constant */
+            kind: "limits";
+            /** @constant */
+            minimumTestedRps: 1;
+            maximumTestedRps: number;
+            searchIterations: number;
+            current: {
+                traffic: components["schemas"]["Traffic"];
+                rps: number;
+                peakRps: number;
+                p50: number;
+                p95: number;
+                p99: number;
+                mean: number;
+                errorRate: number;
+                throughput: number;
+                sloMet: boolean;
+                /** @enum {string} */
+                verdict: "pass" | "strained" | "fail";
+                validation: components["schemas"]["Validation"];
+                nodes: {
+                    id: string;
+                    /** @enum {string} */
+                    type: "client" | "cdn" | "lb" | "gateway" | "app" | "worker" | "cache" | "db" | "replica" | "queue" | "storage" | "external";
+                    label: string;
+                    /** @enum {string} */
+                    region: "us-east" | "eu-west" | "ap-south";
+                    reads: number;
+                    writes: number;
+                    async: number;
+                    peak: number;
+                    cap: {
+                        /** @constant */
+                        kind: "finite";
+                        value: number;
+                    } | {
+                        /** @constant */
+                        kind: "unbounded";
+                    };
+                    rho: number;
+                    /** @enum {string} */
+                    status: "idle" | "ok" | "warn" | "fail";
+                    background: boolean;
+                    T: number;
+                    S: number;
+                    Wq: number;
+                    servers: number | null;
+                    errors: number;
+                    visit: number;
+                    contribution: number;
+                    satRps: {
+                        /** @constant */
+                        kind: "finite";
+                        value: number;
+                    } | {
+                        /** @constant */
+                        kind: "unbounded";
+                    };
+                }[];
+                bottleneckId: string | null;
+                maxRho: number;
+                queues: {
+                    id: string;
+                    label: string;
+                    arrival: number;
+                    peakArrival: number;
+                    drain: number;
+                    backlog: number;
+                    lag: {
+                        /** @constant */
+                        kind: "finite";
+                        value: number;
+                    } | {
+                        /** @constant */
+                        kind: "unbounded";
+                    };
+                    overflow: number;
+                    maxDepth: number;
+                    /** @enum {string} */
+                    state: "idle" | "clear" | "growing" | "absorbing";
+                    syncShare: number;
+                }[];
+                backgroundIssues: {
+                    id: string;
+                    label: string;
+                    rho: number;
+                    dropped: number;
+                }[];
+                flows: {
+                    from: string;
+                    to: string;
+                    rps: number;
+                }[];
+                crossRegion: {
+                    from: string;
+                    to: string;
+                    /** @enum {string} */
+                    fromRegion: "us-east" | "eu-west" | "ap-south";
+                    /** @enum {string} */
+                    toRegion: "us-east" | "eu-west" | "ap-south";
+                    rtt: number;
+                    flow: number;
+                }[];
+            };
+            headroom: null;
+            firstId: string | null;
+            cause: ("latency" | "errors" | "both") | null;
+            /** @constant */
+            orderLabel: "predicted saturation under unshed demand";
+            order: {
+                id: string;
+                label: string;
+                /** @enum {string} */
+                type: "client" | "cdn" | "lb" | "gateway" | "app" | "worker" | "cache" | "db" | "replica" | "queue" | "storage" | "external";
+                satRps: {
+                    /** @constant */
+                    kind: "finite";
+                    value: number;
+                } | {
+                    /** @constant */
+                    kind: "unbounded";
+                };
+            }[];
+            curve: {
+                rps: number;
+                p50: number;
+                p95: number;
+                p99: number;
+                err: number;
+                maxRho: number;
+            }[];
+            /** @constant */
+            state: "failsAtMinimumLoad";
+            /** @constant */
+            lowerThreshold: "unknown";
+            at: {
+                traffic: components["schemas"]["Traffic"];
+                rps: number;
+                peakRps: number;
+                p50: number;
+                p95: number;
+                p99: number;
+                mean: number;
+                errorRate: number;
+                throughput: number;
+                sloMet: boolean;
+                /** @enum {string} */
+                verdict: "pass" | "strained" | "fail";
+                validation: components["schemas"]["Validation"];
+                nodes: {
+                    id: string;
+                    /** @enum {string} */
+                    type: "client" | "cdn" | "lb" | "gateway" | "app" | "worker" | "cache" | "db" | "replica" | "queue" | "storage" | "external";
+                    label: string;
+                    /** @enum {string} */
+                    region: "us-east" | "eu-west" | "ap-south";
+                    reads: number;
+                    writes: number;
+                    async: number;
+                    peak: number;
+                    cap: {
+                        /** @constant */
+                        kind: "finite";
+                        value: number;
+                    } | {
+                        /** @constant */
+                        kind: "unbounded";
+                    };
+                    rho: number;
+                    /** @enum {string} */
+                    status: "idle" | "ok" | "warn" | "fail";
+                    background: boolean;
+                    T: number;
+                    S: number;
+                    Wq: number;
+                    servers: number | null;
+                    errors: number;
+                    visit: number;
+                    contribution: number;
+                    satRps: {
+                        /** @constant */
+                        kind: "finite";
+                        value: number;
+                    } | {
+                        /** @constant */
+                        kind: "unbounded";
+                    };
+                }[];
+                bottleneckId: string | null;
+                maxRho: number;
+                queues: {
+                    id: string;
+                    label: string;
+                    arrival: number;
+                    peakArrival: number;
+                    drain: number;
+                    backlog: number;
+                    lag: {
+                        /** @constant */
+                        kind: "finite";
+                        value: number;
+                    } | {
+                        /** @constant */
+                        kind: "unbounded";
+                    };
+                    overflow: number;
+                    maxDepth: number;
+                    /** @enum {string} */
+                    state: "idle" | "clear" | "growing" | "absorbing";
+                    syncShare: number;
+                }[];
+                backgroundIssues: {
+                    id: string;
+                    label: string;
+                    rho: number;
+                    dropped: number;
+                }[];
+                flows: {
+                    from: string;
+                    to: string;
+                    rps: number;
+                }[];
+                crossRegion: {
+                    from: string;
+                    to: string;
+                    /** @enum {string} */
+                    fromRegion: "us-east" | "eu-west" | "ap-south";
+                    /** @enum {string} */
+                    toRegion: "us-east" | "eu-west" | "ap-south";
+                    rtt: number;
+                    flow: number;
+                }[];
+            };
+        } | {
+            /** @constant */
+            kind: "limits";
+            /** @constant */
+            minimumTestedRps: 1;
+            maximumTestedRps: number;
+            searchIterations: number;
+            current: {
+                traffic: components["schemas"]["Traffic"];
+                rps: number;
+                peakRps: number;
+                p50: number;
+                p95: number;
+                p99: number;
+                mean: number;
+                errorRate: number;
+                throughput: number;
+                sloMet: boolean;
+                /** @enum {string} */
+                verdict: "pass" | "strained" | "fail";
+                validation: components["schemas"]["Validation"];
+                nodes: {
+                    id: string;
+                    /** @enum {string} */
+                    type: "client" | "cdn" | "lb" | "gateway" | "app" | "worker" | "cache" | "db" | "replica" | "queue" | "storage" | "external";
+                    label: string;
+                    /** @enum {string} */
+                    region: "us-east" | "eu-west" | "ap-south";
+                    reads: number;
+                    writes: number;
+                    async: number;
+                    peak: number;
+                    cap: {
+                        /** @constant */
+                        kind: "finite";
+                        value: number;
+                    } | {
+                        /** @constant */
+                        kind: "unbounded";
+                    };
+                    rho: number;
+                    /** @enum {string} */
+                    status: "idle" | "ok" | "warn" | "fail";
+                    background: boolean;
+                    T: number;
+                    S: number;
+                    Wq: number;
+                    servers: number | null;
+                    errors: number;
+                    visit: number;
+                    contribution: number;
+                    satRps: {
+                        /** @constant */
+                        kind: "finite";
+                        value: number;
+                    } | {
+                        /** @constant */
+                        kind: "unbounded";
+                    };
+                }[];
+                bottleneckId: string | null;
+                maxRho: number;
+                queues: {
+                    id: string;
+                    label: string;
+                    arrival: number;
+                    peakArrival: number;
+                    drain: number;
+                    backlog: number;
+                    lag: {
+                        /** @constant */
+                        kind: "finite";
+                        value: number;
+                    } | {
+                        /** @constant */
+                        kind: "unbounded";
+                    };
+                    overflow: number;
+                    maxDepth: number;
+                    /** @enum {string} */
+                    state: "idle" | "clear" | "growing" | "absorbing";
+                    syncShare: number;
+                }[];
+                backgroundIssues: {
+                    id: string;
+                    label: string;
+                    rho: number;
+                    dropped: number;
+                }[];
+                flows: {
+                    from: string;
+                    to: string;
+                    rps: number;
+                }[];
+                crossRegion: {
+                    from: string;
+                    to: string;
+                    /** @enum {string} */
+                    fromRegion: "us-east" | "eu-west" | "ap-south";
+                    /** @enum {string} */
+                    toRegion: "us-east" | "eu-west" | "ap-south";
+                    rtt: number;
+                    flow: number;
+                }[];
+            };
+            headroom: number | null;
+            firstId: string | null;
+            cause: ("latency" | "errors" | "both") | null;
+            /** @constant */
+            orderLabel: "predicted saturation under unshed demand";
+            order: {
+                id: string;
+                label: string;
+                /** @enum {string} */
+                type: "client" | "cdn" | "lb" | "gateway" | "app" | "worker" | "cache" | "db" | "replica" | "queue" | "storage" | "external";
+                satRps: {
+                    /** @constant */
+                    kind: "finite";
+                    value: number;
+                } | {
+                    /** @constant */
+                    kind: "unbounded";
+                };
+            }[];
+            curve: {
+                rps: number;
+                p50: number;
+                p95: number;
+                p99: number;
+                err: number;
+                maxRho: number;
+            }[];
+            /** @constant */
+            state: "notReachedWithinRange";
+            /** @constant */
+            headroomIsLowerBound: true;
+            at: null;
+        };
+        Error: {
+            error: {
+                /** @enum {string} */
+                code: "CONFLICT" | "VALIDATION_FAILED" | "UNAUTHENTICATED" | "SESSION_EXPIRED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "INTERNAL" | "UNAVAILABLE";
+                message: string;
+                details?: unknown;
+            };
+        };
+        ListQuery: {
+            /** @default 1 */
+            page: number;
+            /** @default 20 */
+            pageSize: number;
+        };
+        SavedReplyInput: {
+            title: string;
+            body: string;
+            /** @enum {string} */
+            scope: "personal" | "team";
+        };
+        SavedReplyEdit: {
+            title: string;
+            body: string;
+            /** Format: date-time */
+            expectedUpdatedAt: string;
+        };
+        SavedReplyDelete: {
+            /** Format: date-time */
+            expectedUpdatedAt: string;
+        };
+        SavedReplyPreviewRequest: {
+            /** Format: uuid */
+            ticketId: string;
+            /** Format: date-time */
+            expectedUpdatedAt: string;
+        };
+        SavedReply: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            body: string;
+            /** @enum {string} */
+            scope: "personal" | "team";
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        SavedReplies: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            body: string;
+            /** @enum {string} */
+            scope: "personal" | "team";
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        }[];
+        SavedReplyPreview: {
+            body: string;
+        };
+        SavedReplyDeleted: {
+            /** @constant */
+            deleted: true;
+        };
+        SupportMergeRequest: {
+            /** Format: uuid */
+            targetId: string;
+            /** Format: date-time */
+            expectedUpdatedAt: string;
+            /** Format: date-time */
+            targetUpdatedAt: string;
+        };
+        SupportUnmergeRequest: {
+            /** Format: date-time */
+            expectedUpdatedAt: string;
+        };
+        NotificationsPage: {
+            /** Format: date-time */
+            generatedAt: string;
+            items: {
+                /** Format: uuid */
+                id: string;
+                /** @enum {string} */
+                kind: "support_reply" | "report_status" | "support_new_report" | "support_assigned" | "reporter_reply";
+                /** Format: uuid */
+                refId: string;
+                /** Format: date-time */
+                createdAt: string;
+                readAt: string | null;
+            }[];
+            next: {
+                /** Format: date-time */
+                at: string;
+                /** Format: uuid */
+                id: string;
+            } | null;
+            unreadCount: number;
+        };
+        NotificationPreferences: {
+            /** @enum {string} */
+            kind: "support_reply" | "report_status" | "support_new_report" | "support_assigned" | "reporter_reply";
+            muted: boolean;
+        }[];
+        NotificationPreference: {
+            /** @enum {string} */
+            kind: "support_reply" | "report_status" | "support_new_report" | "support_assigned" | "reporter_reply";
+            muted: boolean;
+        };
+        NotificationRead: {
+            updated: number;
+        };
+        NotificationTarget: {
+            href: string | null;
+        };
+        NotificationCount: {
+            unreadCount: number;
+        };
+        PublicChallengeList: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            summary: string;
+            goal: {
+                p95Ms: number;
+                errorRate: number;
+            };
+        }[];
+        PublicChallenge: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            summary: string;
+            goal: {
+                p95Ms: number;
+                errorRate: number;
+            };
+        };
+        ChallengeAttempt: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            challengeId: string;
+            /** Format: uuid */
+            designId: string;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        ChallengeAttemptView: {
+            attempt: {
+                /** Format: uuid */
+                id: string;
+                /** Format: uuid */
+                challengeId: string;
+                /** Format: uuid */
+                designId: string;
+                /** Format: date-time */
+                createdAt: string;
+            };
+            challenge: {
+                title: string;
+                archived: boolean;
+                goal: {
+                    p95Ms: number;
+                    errorRate: number;
+                };
+            };
+            submissions: {
+                /** Format: uuid */
+                id: string;
+                /** Format: uuid */
+                attemptId: string;
+                /** Format: uuid */
+                requestId: string;
+                designRevision: number;
+                /** @enum {string} */
+                status: "pending" | "completed" | "failed" | "interrupted";
+                passes: boolean | null;
+                p95: number | null;
+                errorRate: number | null;
+                engineVersion: string | null;
+                /** Format: date-time */
+                createdAt: string;
+                completedAt: string | null;
+            }[];
+            feedback: {
+                /** Format: uuid */
+                id: string;
+                /** Format: uuid */
+                submissionId: string;
+                author: {
+                    displayName: string;
+                };
+                text: string;
+                /** Format: date-time */
+                createdAt: string;
+            }[];
+        };
+        SubmitAttempt: {
+            /** Format: uuid */
+            requestId: string;
+            expectedRevision: number;
+        };
+        ChallengeSubmission: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            attemptId: string;
+            /** Format: uuid */
+            requestId: string;
+            designRevision: number;
+            /** @enum {string} */
+            status: "pending" | "completed" | "failed" | "interrupted";
+            passes: boolean | null;
+            p95: number | null;
+            errorRate: number | null;
+            engineVersion: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            completedAt: string | null;
+        };
+        ChallengeProgress: {
+            attempted: number;
+            passed: number;
+            items: {
+                /** Format: uuid */
+                attemptId: string;
+                /** Format: uuid */
+                challengeId: string;
+                designId: string | null;
+                title: string;
+                archived: boolean;
+                goal: {
+                    p95Ms: number;
+                    errorRate: number;
+                };
+                passed: boolean;
+                best: {
+                    /** Format: uuid */
+                    id: string;
+                    /** Format: uuid */
+                    attemptId: string;
+                    /** Format: uuid */
+                    requestId: string;
+                    designRevision: number;
+                    /** @enum {string} */
+                    status: "pending" | "completed" | "failed" | "interrupted";
+                    passes: boolean | null;
+                    p95: number | null;
+                    errorRate: number | null;
+                    engineVersion: string | null;
+                    /** Format: date-time */
+                    createdAt: string;
+                    completedAt: string | null;
+                } | null;
+                submissions: {
+                    /** Format: uuid */
+                    id: string;
+                    /** Format: uuid */
+                    attemptId: string;
+                    /** Format: uuid */
+                    requestId: string;
+                    designRevision: number;
+                    /** @enum {string} */
+                    status: "pending" | "completed" | "failed" | "interrupted";
+                    passes: boolean | null;
+                    p95: number | null;
+                    errorRate: number | null;
+                    engineVersion: string | null;
+                    /** Format: date-time */
+                    createdAt: string;
+                    completedAt: string | null;
+                }[];
+            }[];
+        };
+        ChallengeFeedback: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            submissionId: string;
+            author: {
+                displayName: string;
+            };
+            text: string;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        ProfileUpdate: {
+            displayName: string;
+        };
+        PasswordChange: {
+            currentPassword: string;
+            newPassword: string;
+        };
+        DeleteAccount: {
+            password: string;
+            confirmation: string;
+        };
+        AccountExport: {
+            personalSavedReplies?: {
+                /** Format: uuid */
+                id: string;
+                title: string;
+                body: string;
+                /** @enum {string} */
+                scope: "personal" | "team";
+                /** Format: date-time */
+                createdAt: string;
+                /** Format: date-time */
+                updatedAt: string;
+            }[];
+            notifications: {
+                /** Format: uuid */
+                id: string;
+                /** @enum {string} */
+                kind: "support_reply" | "report_status" | "support_new_report" | "support_assigned" | "reporter_reply";
+                /** Format: uuid */
+                refId: string;
+                /** Format: date-time */
+                createdAt: string;
+                readAt: string | null;
+            }[];
+            notificationPreferences: {
+                /** @enum {string} */
+                kind: "support_reply" | "report_status" | "support_new_report" | "support_assigned" | "reporter_reply";
+                muted: boolean;
+            }[];
+            /** @constant */
+            format: "stressforge-export-v1";
+            /** Format: date-time */
+            exportedAt: string;
+            note: string;
+            account: {
+                /** Format: uuid */
+                id: string;
+                email: string;
+                displayName: string;
+                /** Format: date-time */
+                createdAt: string;
+                roles: string[];
+            };
+            designs: {
+                /** Format: uuid */
+                id: string;
+                name: string;
+                description: string;
+                source: string;
+                templateId: string | null;
+                revision: number;
+                archivedAt: string | null;
+                /** Format: date-time */
+                createdAt: string;
+                /** Format: date-time */
+                updatedAt: string;
+                graph: unknown;
+                traffic: unknown;
+                versions: {
+                    revision: number;
+                    origin: string;
+                    /** Format: date-time */
+                    createdAt: string;
+                    snapshot: unknown;
+                }[];
+                notes: {
+                    revision: number;
+                    kind: string;
+                    text: string;
+                    /** Format: date-time */
+                    createdAt: string;
+                }[];
+                runs: {
+                    /** Format: uuid */
+                    id: string;
+                    status: string;
+                    /** Format: date-time */
+                    createdAt: string;
+                    completedAt: string | null;
+                    result?: unknown;
+                }[];
+                shareLinks: {
+                    scope: string;
+                    revision: number;
+                    /** Format: date-time */
+                    createdAt: string;
+                    expiresAt: string | null;
+                    revokedAt: string | null;
+                    openCount: number;
+                }[];
+            }[];
+            reviewsOfMyDesigns: {
+                /** Format: uuid */
+                designId: string;
+                revision: number;
+                reviewer: string;
+                /** Format: date-time */
+                createdAt: string;
+                revokedAt: string | null;
+                comments: {
+                    author: string;
+                    text: string | null;
+                    /** Format: date-time */
+                    createdAt: string;
+                }[];
+            }[];
+            commentsIWrote: {
+                text: string | null;
+                /** Format: date-time */
+                createdAt: string;
+            }[];
+            challengesIManage: {
+                /** Format: uuid */
+                id: string;
+                title: string;
+                summary: string;
+                status: string;
+                goal: unknown;
+                traffic: unknown;
+                /** Format: date-time */
+                createdAt: string;
+                publishedAt: string | null;
+                archivedAt: string | null;
+            }[];
+            challengeAttempts: {
+                challengeTitle: string;
+                /** Format: date-time */
+                startedAt: string;
+                submissions: {
+                    designRevision: number;
+                    status: string;
+                    result: unknown;
+                    /** Format: date-time */
+                    createdAt: string;
+                }[];
+                feedbackReceived: {
+                    from: string;
+                    text: string;
+                    /** Format: date-time */
+                    createdAt: string;
+                }[];
+            }[];
+            roleHistory: {
+                /** Format: date-time */
+                at: string;
+                action: string;
+                role: string | null;
+            }[];
+            problemReports: {
+                mergedInto?: {
+                    /** Format: uuid */
+                    id: string;
+                    code: string;
+                } | null;
+                code: string;
+                category: string;
+                title: string;
+                status: string;
+                /** Format: date-time */
+                createdAt: string;
+                body: string;
+                expected: string | null;
+                messages: {
+                    /** @enum {string} */
+                    from: "you" | "support";
+                    text: string;
+                    /** Format: date-time */
+                    createdAt: string;
+                }[];
+            }[];
+        };
+        AccountUser: {
+            /** Format: uuid */
+            id: string;
+            email: string;
+            displayName: string;
+            /** @enum {string} */
+            role: "user" | "admin";
+            createdAt: string;
+        };
+        AccountSession: {
+            accessToken: string;
+            expiresIn: number;
+            user: {
+                /** Format: uuid */
+                id: string;
+                email: string;
+                displayName: string;
+                /** @enum {string} */
+                role: "user" | "admin";
+                createdAt: string;
+            };
+        };
+        CreateChallengeFeedbackRequest: {
+            text: string;
+        };
+        InstructorSubmissionList: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            attemptId: string;
+            learner: {
+                displayName: string;
+            };
+            designRevision: number;
+            passes: boolean;
+            p95: number;
+            errorRate: number;
+            engineVersion: string;
+            /** Format: date-time */
+            createdAt: string;
+            completedAt: string | null;
+            feedbackCount: number;
+        }[];
+        InstructorSubmissionDetail: {
+            submission: {
+                /** Format: uuid */
+                id: string;
+                /** Format: uuid */
+                attemptId: string;
+                learner: {
+                    displayName: string;
+                };
+                designRevision: number;
+                passes: boolean;
+                p95: number;
+                errorRate: number;
+                engineVersion: string;
+                /** Format: date-time */
+                createdAt: string;
+                completedAt: string | null;
+                feedbackCount: number;
+            };
+            challenge: {
+                /** Format: uuid */
+                id: string;
+                title: string;
+                goal: {
+                    p95Ms: number;
+                    errorRate: number;
+                };
+            };
+            snapshot: {
+                /** @constant */
+                schemaVersion: 1;
+                graph: {
+                    nodes: ({
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "client";
+                        props: {
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            share?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "cdn";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            hitRatio?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "lb";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "gateway";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "app";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "worker";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "cache";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            hitRatio?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "db";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "replica";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "queue";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            maxDepth?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "storage";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            share?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "external";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            share?: number;
+                        };
+                    })[];
+                    edges: {
+                        id: string;
+                        from: string;
+                        to: string;
+                    }[];
+                };
+                traffic: {
+                    /** @enum {string} */
+                    preset: "custom" | "steady" | "evening" | "flash" | "launch" | "ingest";
+                    rps: number;
+                    burst: number;
+                    readRatio: number;
+                    sloP95: number;
+                    errorBudget: number;
+                    durationMin: number;
+                    /** @enum {string} */
+                    shape: "steady" | "ramp" | "spike";
+                };
+            };
+            feedback: {
+                /** Format: uuid */
+                id: string;
+                /** Format: uuid */
+                submissionId: string;
+                author: {
+                    displayName: string;
+                };
+                text: string;
+                /** Format: date-time */
+                createdAt: string;
+            }[];
+        };
+        AiRequest: {
+            /** Format: uuid */
+            requestId: string;
+            /** Format: uuid */
+            designId: string;
+            expectedRevision: number;
+            /** Format: uuid */
+            runId: string;
+        };
+        AiResult: {
+            summary: string;
+            evidenceIds: string[];
+            claims?: ("latency_within_target" | "latency_above_target" | "errors_within_budget" | "errors_above_budget" | "bottleneck_identified" | "no_bottleneck_identified")[];
+        };
+        AiJob: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            designId: string;
+            /** Format: uuid */
+            requestId: string;
+            designRevision: number;
+            /** Format: uuid */
+            versionId: string;
+            /** Format: uuid */
+            runId: string;
+            fingerprint: string;
+            model: string;
+            modelDigest: string;
+            promptVersion: string;
+            schemaVersion: string;
+            /** @enum {string} */
+            status: "pending" | "completed" | "failed" | "cancelled" | "interrupted";
+            /** Format: date-time */
+            createdAt: string;
+            completedAt: string | null;
+            /** Format: date-time */
+            expiresAt: string;
+            result: {
+                summary: string;
+                evidenceIds: string[];
+                claims?: ("latency_within_target" | "latency_above_target" | "errors_within_budget" | "errors_above_budget" | "bottleneck_identified" | "no_bottleneck_identified")[];
+            } | null;
+            failure: {
+                /** @enum {string} */
+                reason: "INTERRUPTED" | "CANCELLED" | "DEADLINE" | "MEMORY_PRESSURE" | "PROVIDER_UNAVAILABLE" | "INVALID_OUTPUT" | "MODEL_CHANGED" | "PROVIDER_RATE_LIMITED";
+                message: string;
+            } | null;
+            /** @constant */
+            experimental: true;
+            /** @enum {string} */
+            provider?: "ollama" | "groq";
+            returnedModel?: string | null;
+            usage?: {
+                promptTokens: number;
+                completionTokens: number;
+                totalTokens: number;
+            } | null;
+            latencyMs?: number | null;
+        };
+        AiEvidence: {
+            /** Format: uuid */
+            jobId: string;
+            /** Format: uuid */
+            designId: string;
+            /** Format: uuid */
+            runId: string;
+            designRevision: number;
+            fingerprint: string;
+            engineVersion: string;
+            structured: boolean;
+            facts: {
+                /** @enum {string} */
+                verdict: "pass" | "strained" | "fail";
+                p95Ms: number;
+                p95TargetMs: number;
+                errorRateFraction: number;
+                errorBudgetFraction: number;
+                bottleneck: {
+                    id: string;
+                    label: string;
+                    utilizationFraction: number;
+                } | null;
+            } | null;
+            evidenceIds: string[];
+            statements: string[];
+            limitations: string[];
+        };
+        AcceptedAiJob: {
+            job: {
+                /** Format: uuid */
+                id: string;
+                /** Format: uuid */
+                designId: string;
+                /** Format: uuid */
+                requestId: string;
+                designRevision: number;
+                /** Format: uuid */
+                versionId: string;
+                /** Format: uuid */
+                runId: string;
+                fingerprint: string;
+                model: string;
+                modelDigest: string;
+                promptVersion: string;
+                schemaVersion: string;
+                /** @enum {string} */
+                status: "pending" | "completed" | "failed" | "cancelled" | "interrupted";
+                /** Format: date-time */
+                createdAt: string;
+                completedAt: string | null;
+                /** Format: date-time */
+                expiresAt: string;
+                result: {
+                    summary: string;
+                    evidenceIds: string[];
+                    claims?: ("latency_within_target" | "latency_above_target" | "errors_within_budget" | "errors_above_budget" | "bottleneck_identified" | "no_bottleneck_identified")[];
+                } | null;
+                failure: {
+                    /** @enum {string} */
+                    reason: "INTERRUPTED" | "CANCELLED" | "DEADLINE" | "MEMORY_PRESSURE" | "PROVIDER_UNAVAILABLE" | "INVALID_OUTPUT" | "MODEL_CHANGED" | "PROVIDER_RATE_LIMITED";
+                    message: string;
+                } | null;
+                /** @constant */
+                experimental: true;
+                /** @enum {string} */
+                provider?: "ollama" | "groq";
+                returnedModel?: string | null;
+                usage?: {
+                    promptTokens: number;
+                    completionTokens: number;
+                    totalTokens: number;
+                } | null;
+                latencyMs?: number | null;
+            };
+            statusUrl: string;
+        };
+        AiReadiness: {
+            enabled: boolean;
+            ready: boolean;
+            model: string;
+            /** @enum {string} */
+            provider: "ollama" | "groq";
+            retryAfterSeconds?: number;
+            /** @enum {string} */
+            reason: "DISABLED" | "AVAILABLE" | "BUSY" | "MODEL_MISSING" | "PROVIDER_UNAVAILABLE" | "MEMORY_PRESSURE" | "INSTANCE_BUSY" | "QUOTA_EXHAUSTED";
+        };
+        FixesRequest: {
+            expectedRevision: number;
+            /** Format: uuid */
+            runId: string;
+            filter?: {
+                exclude: ("replicas" | "capacity" | "cache" | "readReplica")[];
+                /** @enum {string} */
+                preference: "default" | "simplest" | "lowest_latency" | "fewest_errors";
+            };
+        };
+        DesignFixes: {
+            /** Format: uuid */
+            designId: string;
+            /** Format: uuid */
+            runId: string;
+            revision: number;
+            /** @enum {string} */
+            status: "SUGGESTIONS" | "NOTHING_TO_FIX" | "NO_IMPROVEMENT_FOUND" | "INCOMPLETE" | "ALL_EXCLUDED";
+            filter: {
+                exclude: ("replicas" | "capacity" | "cache" | "readReplica")[];
+                /** @enum {string} */
+                preference: "default" | "simplest" | "lowest_latency" | "fewest_errors";
+            };
+            baseline: {
+                /** @enum {string} */
+                verdict: "pass" | "strained" | "fail";
+                p95: number;
+                errorRate: number;
+                maxRho: number;
+            };
+            limiter: {
+                id: string;
+                label: string;
+                type: string;
+            } | null;
+            suggestions: {
+                id: string;
+                /** @enum {string} */
+                kind: "replicas" | "capacity" | "cache" | "readReplica";
+                title: string;
+                detail: string;
+                assumption: string | null;
+                after: {
+                    /** @enum {string} */
+                    verdict: "pass" | "strained" | "fail";
+                    p95: number;
+                    errorRate: number;
+                    maxRho: number;
+                };
+                graph: {
+                    nodes: ({
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "client";
+                        props: {
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            share?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "cdn";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            hitRatio?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "lb";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "gateway";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "app";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "worker";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "cache";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            hitRatio?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "db";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "replica";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "queue";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            maxDepth?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "storage";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            share?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "external";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            share?: number;
+                        };
+                    })[];
+                    edges: {
+                        id: string;
+                        from: string;
+                        to: string;
+                    }[];
+                };
+            }[];
+            tried: number;
+            skipped: number;
+        };
+        LadderRequest: {
+            expectedRevision: number;
+            /** Format: uuid */
+            runId: string;
+        };
+        DesignLadder: {
+            /** Format: uuid */
+            designId: string;
+            /** Format: uuid */
+            runId: string;
+            revision: number;
+            rungs: {
+                multiplier: number;
+                rps: number;
+                /** @enum {string} */
+                status: "OK" | "TOO_LARGE" | "UNAVAILABLE";
+                measure: {
+                    /** @enum {string} */
+                    verdict: "pass" | "strained" | "fail";
+                    p95: number;
+                    errorRate: number;
+                    maxRho: number;
+                } | null;
+                limiter: {
+                    id: string;
+                    label: string;
+                    type: string;
+                } | null;
+            }[];
+        };
+        WhatIfRequest: {
+            expectedRevision: number;
+            /** Format: uuid */
+            runId: string;
+            change: {
+                /** @enum {string} */
+                trafficMode: "keep" | "multiply" | "set";
+                value: number;
+                /** @enum {string} */
+                shape: "keep" | "steady" | "ramp" | "spike";
+                /** @enum {string} */
+                readShare: "keep" | "mostly_reads" | "balanced" | "mostly_writes";
+            };
+        };
+        DesignWhatIf: {
+            /** Format: uuid */
+            designId: string;
+            /** Format: uuid */
+            runId: string;
+            revision: number;
+            change: {
+                /** @enum {string} */
+                trafficMode: "keep" | "multiply" | "set";
+                value: number;
+                /** @enum {string} */
+                shape: "keep" | "steady" | "ramp" | "spike";
+                /** @enum {string} */
+                readShare: "keep" | "mostly_reads" | "balanced" | "mostly_writes";
+            };
+            before: {
+                rps: number;
+                /** @enum {string} */
+                shape: "steady" | "ramp" | "spike";
+                readRatio: number;
+                /** @enum {string} */
+                status: "OK" | "TOO_LARGE" | "UNAVAILABLE";
+                measure: {
+                    /** @enum {string} */
+                    verdict: "pass" | "strained" | "fail";
+                    p95: number;
+                    errorRate: number;
+                    maxRho: number;
+                } | null;
+                limiter: {
+                    id: string;
+                    label: string;
+                    type: string;
+                } | null;
+            };
+            after: {
+                rps: number;
+                /** @enum {string} */
+                shape: "steady" | "ramp" | "spike";
+                readRatio: number;
+                /** @enum {string} */
+                status: "OK" | "TOO_LARGE" | "UNAVAILABLE";
+                measure: {
+                    /** @enum {string} */
+                    verdict: "pass" | "strained" | "fail";
+                    p95: number;
+                    errorRate: number;
+                    maxRho: number;
+                } | null;
+                limiter: {
+                    id: string;
+                    label: string;
+                    type: string;
+                } | null;
+            };
+        };
+        AiTasksReadiness: {
+            tasks: {
+                /** @enum {string} */
+                task: "describe" | "whatif" | "fixes";
+                enabled: boolean;
+                available: boolean;
+                /** @enum {string} */
+                provider: "ollama" | "groq";
+                model: string;
+                /** @enum {string} */
+                reason: "AVAILABLE" | "DISABLED" | "PROVIDER_NOT_CONFIGURED" | "QUOTA_EXHAUSTED";
+                retryAfterSeconds?: number;
+            }[];
+        };
+        AiDescribeRequest: {
+            text: string;
+        };
+        AiDescribePrepared: {
+            design: {
+                name: string;
+                description: string;
+                /** @enum {string} */
+                source: "blank" | "template" | "import" | "scripted" | "ai";
+                templateId: ("three-tier" | "content" | "ingest" | "checkout" | "mvp" | "media") | null;
+                /** @constant */
+                schemaVersion: 1;
+                graph: {
+                    nodes: ({
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "client";
+                        props: {
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            share?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "cdn";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            hitRatio?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "lb";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "gateway";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "app";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "worker";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "cache";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            hitRatio?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "db";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "replica";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "queue";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            maxDepth?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "storage";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            share?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "external";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            share?: number;
+                        };
+                    })[];
+                    edges: {
+                        id: string;
+                        from: string;
+                        to: string;
+                    }[];
+                };
+                traffic: {
+                    /** @enum {string} */
+                    preset: "custom" | "steady" | "evening" | "flash" | "launch" | "ingest";
+                    rps: number;
+                    burst: number;
+                    readRatio: number;
+                    sloP95: number;
+                    errorBudget: number;
+                    durationMin: number;
+                    /** @enum {string} */
+                    shape: "steady" | "ramp" | "spike";
+                };
+            };
+            assumptions: string[];
+            /** @enum {string} */
+            provider: "ollama" | "groq";
+            model: string;
+        };
+        AiFixIntentRequest: {
+            goal: string;
+        };
+        AiFixIntent: {
+            understood: boolean;
+            /** @enum {string} */
+            status: "SUPPORTED" | "CLARIFY" | "UNSUPPORTED";
+            clarification: {
+                /** @enum {string} */
+                reason: "copies_or_replica" | "conflicting_preferences";
+                question: string;
+                choices: {
+                    id: string;
+                    label: string;
+                    filter: {
+                        exclude: ("replicas" | "capacity" | "cache" | "readReplica")[];
+                        /** @enum {string} */
+                        preference: "default" | "simplest" | "lowest_latency" | "fewest_errors";
+                    };
+                }[];
+            } | null;
+            filter: {
+                exclude: ("replicas" | "capacity" | "cache" | "readReplica")[];
+                /** @enum {string} */
+                preference: "default" | "simplest" | "lowest_latency" | "fewest_errors";
+            };
+            interpretation: string[];
+            /** @enum {string} */
+            provider: "ollama" | "groq";
+            model: string;
+        };
+        AiWhatIfRequest: {
+            text: string;
+        };
+        AiWhatIf: {
+            /** @enum {string} */
+            status: "SUPPORTED" | "UNSUPPORTED" | "OUT_OF_RANGE";
+            change: {
+                /** @enum {string} */
+                trafficMode: "keep" | "multiply" | "set";
+                value: number;
+                /** @enum {string} */
+                shape: "keep" | "steady" | "ramp" | "spike";
+                /** @enum {string} */
+                readShare: "keep" | "mostly_reads" | "balanced" | "mostly_writes";
+            };
+            interpretation: string[];
+            /** @enum {string} */
+            provider: "ollama" | "groq";
+            model: string;
+        };
+        DesignVersion: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            designId: string;
+            revision: number;
+            /** @enum {string} */
+            origin: "baseline" | "create" | "edit" | "restore";
+            /** @default null */
+            restoredFromRevision: number | null;
+            /** Format: date-time */
+            createdAt: string;
+            snapshot: {
+                /** Format: uuid */
+                id: string;
+                name: string;
+                description: string;
+                /** @enum {string} */
+                source: "blank" | "template" | "import" | "scripted" | "ai";
+                templateId: ("three-tier" | "content" | "ingest" | "checkout" | "mvp" | "media") | null;
+                revision: number;
+                /** Format: date-time */
+                createdAt: string;
+                /** Format: date-time */
+                updatedAt: string;
+                /** @constant */
+                schemaVersion: 1;
+                graph: {
+                    nodes: ({
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "client";
+                        props: {
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            share?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "cdn";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            hitRatio?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "lb";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "gateway";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "app";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "worker";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "cache";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            hitRatio?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "db";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "replica";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "queue";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            maxDepth?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "storage";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            share?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "external";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            share?: number;
+                        };
+                    })[];
+                    edges: {
+                        id: string;
+                        from: string;
+                        to: string;
+                    }[];
+                };
+                traffic: {
+                    /** @enum {string} */
+                    preset: "custom" | "steady" | "evening" | "flash" | "launch" | "ingest";
+                    rps: number;
+                    burst: number;
+                    readRatio: number;
+                    sloP95: number;
+                    errorBudget: number;
+                    durationMin: number;
+                    /** @enum {string} */
+                    shape: "steady" | "ramp" | "spike";
+                };
+            };
+        };
+        RestoreVersionRequest: {
+            expectedRevision: number;
+        };
+        RunSummary: {
+            /** Format: uuid */
+            id: string;
+            /** @enum {string} */
+            kind: "simulation" | "limits";
+            /** @enum {string} */
+            status: "pending" | "completed" | "failed";
+            designRevision: number;
+            /** Format: date-time */
+            createdAt: string;
+            verdict: ("pass" | "strained" | "fail") | null;
+            p95: number | null;
+        };
+        DesignNote: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            designId: string;
+            revision: number;
+            /** @enum {string} */
+            kind: "decision" | "assumption";
+            componentId: string | null;
+            component: {
+                id: string;
+                label: string;
+            } | null;
+            componentRemoved: boolean;
+            text: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        Comparison: {
+            /** Format: uuid */
+            designId: string;
+            a: {
+                revision: number;
+                run: {
+                    /** Format: uuid */
+                    id: string;
+                    /** @enum {string} */
+                    kind: "simulation" | "limits";
+                    /** @enum {string} */
+                    status: "pending" | "completed" | "failed";
+                    designRevision: number;
+                    engineVersion: string;
+                    /** Format: date-time */
+                    createdAt: string;
+                    metrics: {
+                        /** @enum {string} */
+                        verdict: "pass" | "strained" | "fail";
+                        p50: number;
+                        p95: number;
+                        p99: number;
+                        errorRate: number;
+                        throughput: number;
+                        p95Target: number;
+                        errorBudget: number;
+                        bottleneckLabel: string | null;
+                    } | null;
+                } | null;
+            };
+            b: {
+                revision: number;
+                run: {
+                    /** Format: uuid */
+                    id: string;
+                    /** @enum {string} */
+                    kind: "simulation" | "limits";
+                    /** @enum {string} */
+                    status: "pending" | "completed" | "failed";
+                    designRevision: number;
+                    engineVersion: string;
+                    /** Format: date-time */
+                    createdAt: string;
+                    metrics: {
+                        /** @enum {string} */
+                        verdict: "pass" | "strained" | "fail";
+                        p50: number;
+                        p95: number;
+                        p99: number;
+                        errorRate: number;
+                        throughput: number;
+                        p95Target: number;
+                        errorBudget: number;
+                        bottleneckLabel: string | null;
+                    } | null;
+                } | null;
+            };
+            comparable: boolean;
+            reasons: ("RUN_MISSING_A" | "RUN_MISSING_B" | "RUN_NOT_FOR_VERSION_A" | "RUN_NOT_FOR_VERSION_B" | "RUN_NOT_COMPLETED_A" | "RUN_NOT_COMPLETED_B" | "RUN_NOT_SIMULATION_A" | "RUN_NOT_SIMULATION_B" | "TRAFFIC_DIFFERS" | "ENGINE_DIFFERS")[];
+            deltas: {
+                p50: number;
+                p95: number;
+                p99: number;
+                errorRate: number;
+                throughput: number;
+            } | null;
+        };
+        DesignReport: {
+            /** Format: uuid */
+            designId: string;
+            name: string;
+            description: string;
+            /** @enum {string} */
+            source: "blank" | "template" | "import" | "scripted" | "ai";
+            revision: number;
+            isCurrentRevision: boolean;
+            /** Format: date-time */
+            versionCreatedAt: string;
+            /** Format: date-time */
+            generatedAt: string;
+            graph: {
+                nodes: ({
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "client";
+                    props: {
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        share?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "cdn";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        hitRatio?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "lb";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "gateway";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "app";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "worker";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "cache";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        hitRatio?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "db";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "replica";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "queue";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        maxDepth?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "storage";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        share?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "external";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        share?: number;
+                    };
+                })[];
+                edges: {
+                    id: string;
+                    from: string;
+                    to: string;
+                }[];
+            };
+            traffic: {
+                /** @enum {string} */
+                preset: "custom" | "steady" | "evening" | "flash" | "launch" | "ingest";
+                rps: number;
+                burst: number;
+                readRatio: number;
+                sloP95: number;
+                errorBudget: number;
+                durationMin: number;
+                /** @enum {string} */
+                shape: "steady" | "ramp" | "spike";
+            };
+            run: {
+                /** Format: uuid */
+                id: string;
+                /** @enum {string} */
+                kind: "simulation" | "limits";
+                /** @enum {string} */
+                status: "pending" | "completed" | "failed";
+                designRevision: number;
+                matchesRevision: boolean;
+                engineVersion: string;
+                /** Format: date-time */
+                createdAt: string;
+                traffic: {
+                    /** @enum {string} */
+                    preset: "custom" | "steady" | "evening" | "flash" | "launch" | "ingest";
+                    rps: number;
+                    burst: number;
+                    readRatio: number;
+                    sloP95: number;
+                    errorBudget: number;
+                    durationMin: number;
+                    /** @enum {string} */
+                    shape: "steady" | "ramp" | "spike";
+                };
+                simulation: {
+                    /** @enum {string} */
+                    verdict: "pass" | "strained" | "fail";
+                    p50: number;
+                    p95: number;
+                    p99: number;
+                    errorRate: number;
+                    throughput: number;
+                    sloMet: boolean;
+                    p95Target: number;
+                    errorBudget: number;
+                    bottleneck: {
+                        label: string;
+                        type: string;
+                        rho: number;
+                    } | null;
+                    components: {
+                        id: string;
+                        label: string;
+                        type: string;
+                        region: string;
+                        peak: number;
+                        rho: number;
+                        /** @enum {string} */
+                        status: "idle" | "ok" | "warn" | "fail";
+                        errors: number;
+                    }[];
+                } | null;
+                failure: {
+                    code: string;
+                    message: string;
+                } | null;
+            } | null;
+            limits: {
+                /** Format: uuid */
+                runId: string;
+                /** Format: date-time */
+                createdAt: string;
+                /** @enum {string} */
+                state: "found" | "failsAtMinimumLoad" | "notReachedWithinRange";
+                passingRps: number | null;
+                failingRps: number | null;
+                headroom: number | null;
+                firstComponent: string | null;
+                cause: ("latency" | "errors" | "both") | null;
+            } | null;
+            /** @enum {string} */
+            noteScope: "all" | "decisions" | "none";
+            notes: {
+                revision: number;
+                component: string | null;
+                /** @enum {string} */
+                kind: "decision" | "assumption";
+                text: string;
+                /** Format: date-time */
+                createdAt: string;
+            }[];
+            limitations: string[];
+        };
+        CreateShareRequest: {
+            /** @enum {string} */
+            scope: "design" | "design_report";
+            revision?: number;
+            /** Format: uuid */
+            run?: string;
+            /** @default false */
+            includeDecisions: boolean;
+            /** @default 30 */
+            expiresInDays: 7 | 30 | 90 | null;
+        };
+        OpenShareRequest: {
+            token: string;
+        };
+        ShareLink: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            designId: string;
+            /** @enum {string} */
+            scope: "design" | "design_report";
+            revision: number;
+            runId: string | null;
+            includeDecisions: boolean;
+            /** Format: date-time */
+            createdAt: string;
+            expiresAt: string | null;
+            revokedAt: string | null;
+            lastOpenedAt: string | null;
+            openCount: number;
+            /** @enum {string} */
+            status: "active" | "expired" | "revoked";
+        };
+        ShareCreated: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            designId: string;
+            /** @enum {string} */
+            scope: "design" | "design_report";
+            revision: number;
+            runId: string | null;
+            includeDecisions: boolean;
+            /** Format: date-time */
+            createdAt: string;
+            expiresAt: string | null;
+            revokedAt: string | null;
+            lastOpenedAt: string | null;
+            openCount: number;
+            /** @enum {string} */
+            status: "active" | "expired" | "revoked";
+            token: string;
+        };
+        SharedView: {
+            /** @enum {string} */
+            scope: "design" | "design_report";
+            /** Format: date-time */
+            sharedAt: string;
+            expiresAt: string | null;
+            report: {
+                name: string;
+                description: string;
+                /** @enum {string} */
+                source: "blank" | "template" | "import" | "scripted" | "ai";
+                revision: number;
+                isCurrentRevision: boolean;
+                /** Format: date-time */
+                versionCreatedAt: string;
+                /** Format: date-time */
+                generatedAt: string;
+                graph: {
+                    nodes: ({
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "client";
+                        props: {
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            share?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "cdn";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            hitRatio?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "lb";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "gateway";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "app";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "worker";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "cache";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            hitRatio?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "db";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "replica";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "queue";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            maxDepth?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "storage";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            share?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "external";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            share?: number;
+                        };
+                    })[];
+                    edges: {
+                        id: string;
+                        from: string;
+                        to: string;
+                    }[];
+                };
+                traffic: {
+                    /** @enum {string} */
+                    preset: "custom" | "steady" | "evening" | "flash" | "launch" | "ingest";
+                    rps: number;
+                    burst: number;
+                    readRatio: number;
+                    sloP95: number;
+                    errorBudget: number;
+                    durationMin: number;
+                    /** @enum {string} */
+                    shape: "steady" | "ramp" | "spike";
+                };
+                run: {
+                    /** Format: uuid */
+                    id: string;
+                    /** @enum {string} */
+                    kind: "simulation" | "limits";
+                    /** @enum {string} */
+                    status: "pending" | "completed" | "failed";
+                    designRevision: number;
+                    matchesRevision: boolean;
+                    engineVersion: string;
+                    /** Format: date-time */
+                    createdAt: string;
+                    traffic: {
+                        /** @enum {string} */
+                        preset: "custom" | "steady" | "evening" | "flash" | "launch" | "ingest";
+                        rps: number;
+                        burst: number;
+                        readRatio: number;
+                        sloP95: number;
+                        errorBudget: number;
+                        durationMin: number;
+                        /** @enum {string} */
+                        shape: "steady" | "ramp" | "spike";
+                    };
+                    simulation: {
+                        /** @enum {string} */
+                        verdict: "pass" | "strained" | "fail";
+                        p50: number;
+                        p95: number;
+                        p99: number;
+                        errorRate: number;
+                        throughput: number;
+                        sloMet: boolean;
+                        p95Target: number;
+                        errorBudget: number;
+                        bottleneck: {
+                            label: string;
+                            type: string;
+                            rho: number;
+                        } | null;
+                        components: {
+                            id: string;
+                            label: string;
+                            type: string;
+                            region: string;
+                            peak: number;
+                            rho: number;
+                            /** @enum {string} */
+                            status: "idle" | "ok" | "warn" | "fail";
+                            errors: number;
+                        }[];
+                    } | null;
+                    failure: {
+                        code: string;
+                        message: string;
+                    } | null;
+                } | null;
+                limits: {
+                    /** Format: uuid */
+                    runId: string;
+                    /** Format: date-time */
+                    createdAt: string;
+                    /** @enum {string} */
+                    state: "found" | "failsAtMinimumLoad" | "notReachedWithinRange";
+                    passingRps: number | null;
+                    failingRps: number | null;
+                    headroom: number | null;
+                    firstComponent: string | null;
+                    cause: ("latency" | "errors" | "both") | null;
+                } | null;
+                /** @enum {string} */
+                noteScope: "all" | "decisions" | "none";
+                notes: {
+                    revision: number;
+                    component: string | null;
+                    /** @enum {string} */
+                    kind: "decision" | "assumption";
+                    text: string;
+                    /** Format: date-time */
+                    createdAt: string;
+                }[];
+                limitations: string[];
+            };
+        };
+        AccountRoles: {
+            roles: ("user" | "instructor" | "reviewer" | "support" | "admin")[];
+        };
+        GrantRoleRequest: {
+            /** @enum {string} */
+            role: "instructor" | "reviewer" | "support" | "admin";
+        };
+        AdminUser: {
+            /** Format: uuid */
+            id: string;
+            displayName: string;
+            email: string;
+            roles: ("user" | "instructor" | "reviewer" | "support" | "admin")[];
+            /** @enum {string} */
+            status: "active" | "suspended";
+            /** Format: date-time */
+            createdAt: string;
+        };
+        AdminMetrics: {
+            heatmap: {
+                /** @constant */
+                windowDays: 28;
+                /** Format: date-time */
+                windowStart: string;
+                /** Format: date-time */
+                windowEnd: string;
+                designsCreated: number;
+                runsCreated: number;
+                total: number;
+                cells: number[];
+            };
+            /** Format: date-time */
+            generatedAt: string;
+            /** @constant */
+            windowHours: 24;
+            /** Format: date-time */
+            seriesStart: string;
+            totals: {
+                users: number;
+                suspendedUsers: number;
+                designs: number;
+                archivedDesigns: number;
+                runs: number;
+                shares: number;
+                openShares: number;
+                notes: number;
+            };
+            activeNow: number;
+            last24h: {
+                signups: number;
+                designsCreated: number;
+                runsCompleted: number;
+                runsFailed: number;
+                aiCalls: number;
+            };
+            series: {
+                signups: number[];
+                designsCreated: number[];
+                runsCompleted: number[];
+                runsFailed: number[];
+                aiCalls: number[];
+            };
+            roles: {
+                user: number;
+                instructor: number;
+                reviewer: number;
+                admin: number;
+                support: number;
+            };
+            support: {
+                total: number;
+                unresolved: number;
+                responded: number;
+                medianFirstResponseMs: number | null;
+                byCategory: {
+                    bug: number;
+                    wrong_result: number;
+                    account: number;
+                    performance: number;
+                    idea: number;
+                    other: number;
+                };
+                byStatus: {
+                    open: number;
+                    in_progress: number;
+                    waiting: number;
+                    resolved: number;
+                };
+            };
+            runs: {
+                byVerdict: {
+                    pass: number;
+                    strained: number;
+                    fail: number;
+                    unknown: number;
+                };
+                queue: {
+                    pending: number;
+                    oldestPendingSeconds: number | null;
+                };
+                bottlenecks: {
+                    client: number;
+                    cdn: number;
+                    lb: number;
+                    gateway: number;
+                    app: number;
+                    worker: number;
+                    cache: number;
+                    db: number;
+                    replica: number;
+                    queue: number;
+                    storage: number;
+                    external: number;
+                };
+            };
+            ai: {
+                byTask: {
+                    describe: number;
+                    whatif: number;
+                    fixes: number;
+                };
+                completed: number;
+                failed: number;
+                byOutcome: {
+                    completed: number;
+                    rate_limited: number;
+                    invalid_output: number;
+                    unavailable: number;
+                    cancelled: number;
+                    other: number;
+                };
+                tokens24h: number;
+                latencyMs: {
+                    p50: number | null;
+                    p95: number | null;
+                };
+                usage: {
+                    lastMinute: number;
+                    today: number;
+                    limitPerMinute: number;
+                    limitPerDay: number;
+                };
+            };
+            funnel: {
+                registered: number;
+                createdDesign: number;
+                ranDesign: number;
+                sharedDesign: number;
+            };
+            system: {
+                database: {
+                    ok: boolean;
+                    latencyMs: number;
+                };
+                cache: {
+                    ok: boolean;
+                };
+                uptimeSeconds: number;
+            };
+            alerts: {
+                /** @enum {string} */
+                key: "queue_backlog" | "run_failures_high" | "ai_failures_high" | "ai_quota_near" | "database_slow" | "cache_down";
+                /** @enum {string} */
+                level: "info" | "warning" | "critical";
+            }[];
+            snapshotKey: string;
+        };
+        AdminMetricsExport: {
+            fileName: string;
+            /** @enum {string} */
+            contentType: "application/json;charset=utf-8" | "text/csv;charset=utf-8";
+            content: string;
+            snapshotKey: string;
+        };
+        ReportContext: {
+            page?: string;
+            app?: string;
+            browser?: string;
+            screen?: {
+                width: number;
+                height: number;
+            };
+            /** Format: date-time */
+            at?: string;
+            errorId?: string;
+        };
+        CreateReportRequest: {
+            /** @enum {string} */
+            category: "bug" | "wrong_result" | "account" | "performance" | "idea" | "other";
+            title: string;
+            body: string;
+            expected?: string;
+            /** @default {} */
+            context: {
+                page?: string;
+                app?: string;
+                browser?: string;
+                screen?: {
+                    width: number;
+                    height: number;
+                };
+                /** Format: date-time */
+                at?: string;
+                errorId?: string;
+            };
+            confirmDuplicate?: boolean;
+        };
+        ReportMessageRequest: {
+            body: string;
+        };
+        SupportMessageRequest: {
+            body: string;
+            /** @default false */
+            internal: boolean;
+        };
+        TicketUpdate: {
+            /** @enum {string} */
+            status?: "open" | "in_progress" | "waiting" | "resolved";
+            /** @enum {string} */
+            priority?: "low" | "normal" | "high" | "urgent";
+            assigneeId?: string | null;
+        };
+        ReportSummary: {
+            /** Format: uuid */
+            id: string;
+            ref: number;
+            code: string;
+            /** @enum {string} */
+            category: "bug" | "wrong_result" | "account" | "performance" | "idea" | "other";
+            title: string;
+            /** @enum {string} */
+            status: "open" | "in_progress" | "waiting" | "resolved";
+            /** @enum {string} */
+            priority: "low" | "normal" | "high" | "urgent";
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            resolvedAt: string | null;
+            mergedInto?: {
+                /** Format: uuid */
+                id: string;
+                code: string;
+            } | null;
+        };
+        ReportDetail: {
+            /** Format: uuid */
+            id: string;
+            ref: number;
+            code: string;
+            /** @enum {string} */
+            category: "bug" | "wrong_result" | "account" | "performance" | "idea" | "other";
+            title: string;
+            /** @enum {string} */
+            status: "open" | "in_progress" | "waiting" | "resolved";
+            /** @enum {string} */
+            priority: "low" | "normal" | "high" | "urgent";
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            resolvedAt: string | null;
+            mergedInto?: {
+                /** Format: uuid */
+                id: string;
+                code: string;
+            } | null;
+            body: string;
+            expected: string | null;
+            context: {
+                page?: string;
+                app?: string;
+                browser?: string;
+                screen?: {
+                    width: number;
+                    height: number;
+                };
+                /** Format: date-time */
+                at?: string;
+                errorId?: string;
+            };
+            messages: {
+                /** Format: uuid */
+                id: string;
+                /** @enum {string} */
+                from: "you" | "support";
+                body: string;
+                /** Format: date-time */
+                at: string;
+            }[];
+            reopenUntil: string | null;
+        };
+        InboxItem: {
+            /** Format: uuid */
+            id: string;
+            ref: number;
+            code: string;
+            /** @enum {string} */
+            category: "bug" | "wrong_result" | "account" | "performance" | "idea" | "other";
+            title: string;
+            /** @enum {string} */
+            status: "open" | "in_progress" | "waiting" | "resolved";
+            /** @enum {string} */
+            priority: "low" | "normal" | "high" | "urgent";
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            resolvedAt: string | null;
+            mergedInto?: {
+                /** Format: uuid */
+                id: string;
+                code: string;
+            } | null;
+            authorName: string | null;
+            assigneeId: string | null;
+            assigneeName: string | null;
+            unread: boolean;
+        };
+        InboxDetail: {
+            /** Format: uuid */
+            id: string;
+            ref: number;
+            code: string;
+            /** @enum {string} */
+            category: "bug" | "wrong_result" | "account" | "performance" | "idea" | "other";
+            title: string;
+            /** @enum {string} */
+            status: "open" | "in_progress" | "waiting" | "resolved";
+            /** @enum {string} */
+            priority: "low" | "normal" | "high" | "urgent";
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            resolvedAt: string | null;
+            mergedInto?: {
+                /** Format: uuid */
+                id: string;
+                code: string;
+            } | null;
+            authorName: string | null;
+            assigneeId: string | null;
+            assigneeName: string | null;
+            unread: boolean;
+            duplicates?: {
+                /** Format: uuid */
+                id: string;
+                code: string;
+            }[];
+            body: string;
+            expected: string | null;
+            context: {
+                page?: string;
+                app?: string;
+                browser?: string;
+                screen?: {
+                    width: number;
+                    height: number;
+                };
+                /** Format: date-time */
+                at?: string;
+                errorId?: string;
+            };
+            messages: {
+                /** Format: uuid */
+                id: string;
+                /** @enum {string} */
+                kind: "user" | "support" | "note";
+                authorName: string | null;
+                body: string;
+                /** Format: date-time */
+                at: string;
+            }[];
+        };
+        InboxPage: {
+            items: {
+                /** Format: uuid */
+                id: string;
+                ref: number;
+                code: string;
+                /** @enum {string} */
+                category: "bug" | "wrong_result" | "account" | "performance" | "idea" | "other";
+                title: string;
+                /** @enum {string} */
+                status: "open" | "in_progress" | "waiting" | "resolved";
+                /** @enum {string} */
+                priority: "low" | "normal" | "high" | "urgent";
+                /** Format: date-time */
+                createdAt: string;
+                /** Format: date-time */
+                updatedAt: string;
+                resolvedAt: string | null;
+                mergedInto?: {
+                    /** Format: uuid */
+                    id: string;
+                    code: string;
+                } | null;
+                authorName: string | null;
+                assigneeId: string | null;
+                assigneeName: string | null;
+                unread: boolean;
+            }[];
+            next: {
+                /** Format: date-time */
+                at: string;
+                /** Format: uuid */
+                id: string;
+            } | null;
+        };
+        SupportAgent: {
+            /** Format: uuid */
+            id: string;
+            displayName: string;
+        };
+        StatusChange: {
+            /** Format: uuid */
+            userId: string;
+            /** @enum {string} */
+            status: "active" | "suspended";
+        };
+        CreateReviewRequest: {
+            email: string;
+            revision?: number;
+            /** Format: uuid */
+            run?: string;
+        };
+        ReviewGrant: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            designId: string;
+            reviewer: {
+                displayName: string;
+                email: string;
+            };
+            revision: number;
+            runId: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            revokedAt: string | null;
+            /** @enum {string} */
+            status: "active" | "revoked";
+            commentCount: number;
+        };
+        ReviewItem: {
+            /** Format: uuid */
+            id: string;
+            designName: string;
+            ownerDisplayName: string;
+            revision: number;
+            /** Format: date-time */
+            sharedAt: string;
+            verdict: ("pass" | "strained" | "fail") | null;
+        };
+        ReviewView: {
+            /** Format: uuid */
+            id: string;
+            ownerDisplayName: string;
+            /** Format: date-time */
+            sharedAt: string;
+            report: {
+                name: string;
+                description: string;
+                /** @enum {string} */
+                source: "blank" | "template" | "import" | "scripted" | "ai";
+                revision: number;
+                isCurrentRevision: boolean;
+                /** Format: date-time */
+                versionCreatedAt: string;
+                /** Format: date-time */
+                generatedAt: string;
+                graph: {
+                    nodes: ({
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "client";
+                        props: {
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            share?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "cdn";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            hitRatio?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "lb";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "gateway";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "app";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "worker";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "cache";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            hitRatio?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "db";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "replica";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "queue";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            maxDepth?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "storage";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            share?: number;
+                        };
+                    } | {
+                        id: string;
+                        label: string;
+                        x: number;
+                        y: number;
+                        /** @constant */
+                        type: "external";
+                        props: {
+                            replicas?: number;
+                            capacity?: number;
+                            latency?: number;
+                            /** @enum {string} */
+                            region?: "us-east" | "eu-west" | "ap-south";
+                            share?: number;
+                        };
+                    })[];
+                    edges: {
+                        id: string;
+                        from: string;
+                        to: string;
+                    }[];
+                };
+                traffic: {
+                    /** @enum {string} */
+                    preset: "custom" | "steady" | "evening" | "flash" | "launch" | "ingest";
+                    rps: number;
+                    burst: number;
+                    readRatio: number;
+                    sloP95: number;
+                    errorBudget: number;
+                    durationMin: number;
+                    /** @enum {string} */
+                    shape: "steady" | "ramp" | "spike";
+                };
+                run: {
+                    /** Format: uuid */
+                    id: string;
+                    /** @enum {string} */
+                    kind: "simulation" | "limits";
+                    /** @enum {string} */
+                    status: "pending" | "completed" | "failed";
+                    designRevision: number;
+                    matchesRevision: boolean;
+                    engineVersion: string;
+                    /** Format: date-time */
+                    createdAt: string;
+                    traffic: {
+                        /** @enum {string} */
+                        preset: "custom" | "steady" | "evening" | "flash" | "launch" | "ingest";
+                        rps: number;
+                        burst: number;
+                        readRatio: number;
+                        sloP95: number;
+                        errorBudget: number;
+                        durationMin: number;
+                        /** @enum {string} */
+                        shape: "steady" | "ramp" | "spike";
+                    };
+                    simulation: {
+                        /** @enum {string} */
+                        verdict: "pass" | "strained" | "fail";
+                        p50: number;
+                        p95: number;
+                        p99: number;
+                        errorRate: number;
+                        throughput: number;
+                        sloMet: boolean;
+                        p95Target: number;
+                        errorBudget: number;
+                        bottleneck: {
+                            label: string;
+                            type: string;
+                            rho: number;
+                        } | null;
+                        components: {
+                            id: string;
+                            label: string;
+                            type: string;
+                            region: string;
+                            peak: number;
+                            rho: number;
+                            /** @enum {string} */
+                            status: "idle" | "ok" | "warn" | "fail";
+                            errors: number;
+                        }[];
+                    } | null;
+                    failure: {
+                        code: string;
+                        message: string;
+                    } | null;
+                } | null;
+                limits: {
+                    /** Format: uuid */
+                    runId: string;
+                    /** Format: date-time */
+                    createdAt: string;
+                    /** @enum {string} */
+                    state: "found" | "failsAtMinimumLoad" | "notReachedWithinRange";
+                    passingRps: number | null;
+                    failingRps: number | null;
+                    headroom: number | null;
+                    firstComponent: string | null;
+                    cause: ("latency" | "errors" | "both") | null;
+                } | null;
+                /** @enum {string} */
+                noteScope: "all" | "decisions" | "none";
+                notes: {
+                    revision: number;
+                    component: string | null;
+                    /** @enum {string} */
+                    kind: "decision" | "assumption";
+                    text: string;
+                    /** Format: date-time */
+                    createdAt: string;
+                }[];
+                limitations: string[];
+            };
+        };
+        CreateCommentRequest: {
+            text: string;
+        };
+        EditCommentRequest: {
+            text: string;
+        };
+        OwnerReplyRequest: {
+            text: string;
+            /** Format: uuid */
+            parentId: string;
+        };
+        ReviewComment: {
+            /** Format: uuid */
+            id: string;
+            parentId: string | null;
+            author: {
+                /** @enum {string} */
+                role: "owner" | "reviewer";
+                displayName: string;
+            };
+            text: string | null;
+            removed: boolean;
+            /** Format: date-time */
+            createdAt: string;
+            editedAt: string | null;
+        };
+        Challenge: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            summary: string;
+            goal: {
+                p95Ms: number;
+                errorRate: number;
+            };
+            traffic: {
+                /** @enum {string} */
+                preset: "custom" | "steady" | "evening" | "flash" | "launch" | "ingest";
+                rps: number;
+                burst: number;
+                readRatio: number;
+                sloP95: number;
+                errorBudget: number;
+                durationMin: number;
+                /** @enum {string} */
+                shape: "steady" | "ramp" | "spike";
+            };
+            /** @enum {string} */
+            status: "draft" | "published" | "archived";
+            baseline: {
+                p95: number;
+                errorRate: number;
+                passes: boolean;
+                engineVersion: string;
+            } | null;
+            componentCount: number;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            publishedAt: string | null;
+            archivedAt: string | null;
+        };
+        CreateChallengeRequest: {
+            title: string;
+            summary: string;
+            goal: {
+                p95Ms: number;
+                errorRate: number;
+            };
+            traffic: {
+                /** @enum {string} */
+                preset: "custom" | "steady" | "evening" | "flash" | "launch" | "ingest";
+                rps: number;
+                burst: number;
+                readRatio: number;
+                durationMin: number;
+                /** @enum {string} */
+                shape: "steady" | "ramp" | "spike";
+            };
+            from: {
+                /** Format: uuid */
+                designId: string;
+                revision?: number;
+            };
+        };
+        PatchChallengeRequest: {
+            title?: string;
+            summary?: string;
+            goal?: {
+                p95Ms: number;
+                errorRate: number;
+            };
+            traffic?: {
+                /** @enum {string} */
+                preset: "custom" | "steady" | "evening" | "flash" | "launch" | "ingest";
+                rps: number;
+                burst: number;
+                readRatio: number;
+                durationMin: number;
+                /** @enum {string} */
+                shape: "steady" | "ramp" | "spike";
+            };
+            from?: {
+                /** Format: uuid */
+                designId: string;
+                revision?: number;
+            };
+        };
+        RoleChange: {
+            /** Format: uuid */
+            userId: string;
+            roles: ("user" | "instructor" | "reviewer" | "support" | "admin")[];
+        };
+        AuditEntry: {
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            at: string;
+            /** @enum {string} */
+            action: "grant" | "revoke" | "bootstrap" | "suspend" | "restore";
+            role: ("instructor" | "reviewer" | "support" | "admin") | null;
+            actor: {
+                id: string | null;
+                email: string;
+            };
+            target: {
+                id: string | null;
+                email: string;
+            };
+        };
+        DesignLibraryList: {
+            data: {
+                /** Format: uuid */
+                id: string;
+                name: string;
+                description: string;
+                revision: number;
+                /** Format: date-time */
+                createdAt: string;
+                /** Format: date-time */
+                updatedAt: string;
+                archivedAt: string | null;
+                nodeCount: number;
+                edgeCount: number;
+                latestRun: {
+                    /** Format: uuid */
+                    id: string;
+                    /** @enum {string} */
+                    kind: "simulation" | "limits";
+                    /** @enum {string} */
+                    status: "pending" | "completed" | "failed";
+                    designRevision: number;
+                    /** Format: date-time */
+                    createdAt: string;
+                    verdict: ("pass" | "strained" | "fail") | null;
+                    p95: number | null;
+                } | null;
+            }[];
+            meta: {
+                page: number;
+                pageSize: number;
+                total: number;
+            };
+        };
+        ArchiveState: {
+            /** Format: uuid */
+            designId: string;
+            archived: boolean;
+            archivedAt: string | null;
+        };
+        DuplicatedDesign: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            description: string;
+            /** @enum {string} */
+            source: "blank" | "template" | "import" | "scripted" | "ai";
+            templateId: ("three-tier" | "content" | "ingest" | "checkout" | "mvp" | "media") | null;
+            revision: number;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            /** @constant */
+            schemaVersion: 1;
+            graph: {
+                nodes: ({
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "client";
+                    props: {
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        share?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "cdn";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        hitRatio?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "lb";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "gateway";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "app";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "worker";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "cache";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        hitRatio?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "db";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "replica";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "queue";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        maxDepth?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "storage";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        share?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "external";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        share?: number;
+                    };
+                })[];
+                edges: {
+                    id: string;
+                    from: string;
+                    to: string;
+                }[];
+            };
+            traffic: {
+                /** @enum {string} */
+                preset: "custom" | "steady" | "evening" | "flash" | "launch" | "ingest";
+                rps: number;
+                burst: number;
+                readRatio: number;
+                sloP95: number;
+                errorBudget: number;
+                durationMin: number;
+                /** @enum {string} */
+                shape: "steady" | "ramp" | "spike";
+            };
+        };
+        CreateNoteRequest: {
+            /** @enum {string} */
+            kind: "decision" | "assumption";
+            text: string;
+            revision?: number;
+            componentId?: string;
+        };
+        PatchNoteRequest: {
+            /** Format: date-time */
+            expectedUpdatedAt: string;
+            /** @enum {string} */
+            kind?: "decision" | "assumption";
+            text?: string;
+        };
+        RestoredDesign: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            description: string;
+            /** @enum {string} */
+            source: "blank" | "template" | "import" | "scripted" | "ai";
+            templateId: ("three-tier" | "content" | "ingest" | "checkout" | "mvp" | "media") | null;
+            revision: number;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            /** @constant */
+            schemaVersion: 1;
+            graph: {
+                nodes: ({
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "client";
+                    props: {
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        share?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "cdn";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        hitRatio?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "lb";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "gateway";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "app";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "worker";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "cache";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        hitRatio?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "db";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "replica";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "queue";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        maxDepth?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "storage";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        share?: number;
+                    };
+                } | {
+                    id: string;
+                    label: string;
+                    x: number;
+                    y: number;
+                    /** @constant */
+                    type: "external";
+                    props: {
+                        replicas?: number;
+                        capacity?: number;
+                        latency?: number;
+                        /** @enum {string} */
+                        region?: "us-east" | "eu-west" | "ap-south";
+                        share?: number;
+                    };
+                })[];
+                edges: {
+                    id: string;
+                    from: string;
+                    to: string;
+                }[];
+            };
+            traffic: {
+                /** @enum {string} */
+                preset: "custom" | "steady" | "evening" | "flash" | "launch" | "ingest";
+                rps: number;
+                burst: number;
+                readRatio: number;
+                sloP95: number;
+                errorBudget: number;
+                durationMin: number;
+                /** @enum {string} */
+                shape: "steady" | "ramp" | "spike";
+            };
         };
     };
     responses: never;
@@ -251,6 +7896,104 @@ export interface operations {
             };
         };
     };
+    changeMyPassword: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PasswordChange"];
+            };
+        };
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AccountSession"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
     AuthController_me: {
         parameters: {
             query?: never;
@@ -289,6 +8032,10791 @@ export interface operations {
                     "application/json": {
                         data: components["schemas"]["HealthDto"];
                     };
+                };
+            };
+        };
+    };
+    previewSimulation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreviewRequest"];
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PreviewResponse"];
+                    };
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    prepareDesign: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    input: {
+                        /** @constant */
+                        source: "blank";
+                        name: string;
+                        /** @enum {string} */
+                        region: "us-east" | "eu-west" | "ap-south";
+                        /** @enum {string} */
+                        start: "clients" | "empty";
+                        /** @enum {string} */
+                        preset: "steady" | "evening" | "flash" | "launch" | "ingest";
+                    } | {
+                        /** @constant */
+                        source: "import";
+                        text: string;
+                    } | {
+                        /** @constant */
+                        source: "scripted";
+                        text: string;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description Validated draft; nothing persisted */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            design: {
+                                name: string;
+                                description: string;
+                                /** @enum {string} */
+                                source: "blank" | "template" | "import" | "scripted" | "ai";
+                                templateId: ("three-tier" | "content" | "ingest" | "checkout" | "mvp" | "media") | null;
+                                /** @constant */
+                                schemaVersion: 1;
+                                graph: {
+                                    nodes: ({
+                                        id: string;
+                                        label: string;
+                                        x: number;
+                                        y: number;
+                                        /** @constant */
+                                        type: "client";
+                                        props: {
+                                            /** @enum {string} */
+                                            region?: "us-east" | "eu-west" | "ap-south";
+                                            share?: number;
+                                        };
+                                    } | {
+                                        id: string;
+                                        label: string;
+                                        x: number;
+                                        y: number;
+                                        /** @constant */
+                                        type: "cdn";
+                                        props: {
+                                            replicas?: number;
+                                            capacity?: number;
+                                            latency?: number;
+                                            hitRatio?: number;
+                                        };
+                                    } | {
+                                        id: string;
+                                        label: string;
+                                        x: number;
+                                        y: number;
+                                        /** @constant */
+                                        type: "lb";
+                                        props: {
+                                            replicas?: number;
+                                            capacity?: number;
+                                            latency?: number;
+                                            /** @enum {string} */
+                                            region?: "us-east" | "eu-west" | "ap-south";
+                                        };
+                                    } | {
+                                        id: string;
+                                        label: string;
+                                        x: number;
+                                        y: number;
+                                        /** @constant */
+                                        type: "gateway";
+                                        props: {
+                                            replicas?: number;
+                                            capacity?: number;
+                                            latency?: number;
+                                            /** @enum {string} */
+                                            region?: "us-east" | "eu-west" | "ap-south";
+                                        };
+                                    } | {
+                                        id: string;
+                                        label: string;
+                                        x: number;
+                                        y: number;
+                                        /** @constant */
+                                        type: "app";
+                                        props: {
+                                            replicas?: number;
+                                            capacity?: number;
+                                            latency?: number;
+                                            /** @enum {string} */
+                                            region?: "us-east" | "eu-west" | "ap-south";
+                                        };
+                                    } | {
+                                        id: string;
+                                        label: string;
+                                        x: number;
+                                        y: number;
+                                        /** @constant */
+                                        type: "worker";
+                                        props: {
+                                            replicas?: number;
+                                            capacity?: number;
+                                            latency?: number;
+                                            /** @enum {string} */
+                                            region?: "us-east" | "eu-west" | "ap-south";
+                                        };
+                                    } | {
+                                        id: string;
+                                        label: string;
+                                        x: number;
+                                        y: number;
+                                        /** @constant */
+                                        type: "cache";
+                                        props: {
+                                            replicas?: number;
+                                            capacity?: number;
+                                            latency?: number;
+                                            /** @enum {string} */
+                                            region?: "us-east" | "eu-west" | "ap-south";
+                                            hitRatio?: number;
+                                        };
+                                    } | {
+                                        id: string;
+                                        label: string;
+                                        x: number;
+                                        y: number;
+                                        /** @constant */
+                                        type: "db";
+                                        props: {
+                                            replicas?: number;
+                                            capacity?: number;
+                                            latency?: number;
+                                            /** @enum {string} */
+                                            region?: "us-east" | "eu-west" | "ap-south";
+                                        };
+                                    } | {
+                                        id: string;
+                                        label: string;
+                                        x: number;
+                                        y: number;
+                                        /** @constant */
+                                        type: "replica";
+                                        props: {
+                                            replicas?: number;
+                                            capacity?: number;
+                                            latency?: number;
+                                            /** @enum {string} */
+                                            region?: "us-east" | "eu-west" | "ap-south";
+                                        };
+                                    } | {
+                                        id: string;
+                                        label: string;
+                                        x: number;
+                                        y: number;
+                                        /** @constant */
+                                        type: "queue";
+                                        props: {
+                                            replicas?: number;
+                                            capacity?: number;
+                                            latency?: number;
+                                            /** @enum {string} */
+                                            region?: "us-east" | "eu-west" | "ap-south";
+                                            maxDepth?: number;
+                                        };
+                                    } | {
+                                        id: string;
+                                        label: string;
+                                        x: number;
+                                        y: number;
+                                        /** @constant */
+                                        type: "storage";
+                                        props: {
+                                            replicas?: number;
+                                            capacity?: number;
+                                            latency?: number;
+                                            /** @enum {string} */
+                                            region?: "us-east" | "eu-west" | "ap-south";
+                                            share?: number;
+                                        };
+                                    } | {
+                                        id: string;
+                                        label: string;
+                                        x: number;
+                                        y: number;
+                                        /** @constant */
+                                        type: "external";
+                                        props: {
+                                            replicas?: number;
+                                            capacity?: number;
+                                            latency?: number;
+                                            /** @enum {string} */
+                                            region?: "us-east" | "eu-west" | "ap-south";
+                                            share?: number;
+                                        };
+                                    })[];
+                                    edges: {
+                                        id: string;
+                                        from: string;
+                                        to: string;
+                                    }[];
+                                };
+                                traffic: {
+                                    /** @enum {string} */
+                                    preset: "custom" | "steady" | "evening" | "flash" | "launch" | "ingest";
+                                    rps: number;
+                                    burst: number;
+                                    readRatio: number;
+                                    sloP95: number;
+                                    errorBudget: number;
+                                    durationMin: number;
+                                    /** @enum {string} */
+                                    shape: "steady" | "ramp" | "spike";
+                                };
+                            };
+                            assumptions: string[];
+                        };
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listDesigns: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DesignList"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    createDesign: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateDesign"];
+            };
+        };
+        responses: {
+            /** @description Success */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Design"];
+                    };
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getDesign: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Design"];
+                    };
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    deleteDesign: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    patchDesign: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatchDesign"];
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Design"];
+                    };
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listDesignVersions: {
+        parameters: {
+            query?: {
+                beforeRevision?: number;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Retained versions, descending revision (cursor pagination) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DesignVersion"][];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listDesignShares: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Links for this design, newest first (at most 50). Never includes a secret. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ShareLink"][];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    createDesignShare: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateShareRequest"];
+            };
+        };
+        responses: {
+            /** @description The new link. The secret is shown only in this response. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ShareCreated"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    revokeDesignShare: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                shareId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ShareLink"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getDesignReport: {
+        parameters: {
+            query?: {
+                revision?: number;
+                run?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DesignReport"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    compareDesignVersions: {
+        parameters: {
+            query: {
+                a: number;
+                b: number;
+                runA?: string;
+                runB?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Comparison"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listDesignRuns: {
+        parameters: {
+            query?: {
+                limit?: number;
+                before?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Recorded runs of this design, newest first (cursor: before = createdAt) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["RunSummary"][];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    restoreDesignVersion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                revision: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RestoreVersionRequest"];
+            };
+        };
+        responses: {
+            /** @description The restored content, saved as a new revision */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["RestoredDesign"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    duplicateDesign: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A new design with the same content, revision 1 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DuplicatedDesign"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    archiveDesign: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ArchiveState"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    unarchiveDesign: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ArchiveState"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listDesignNotes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Notes for this design, newest first (at most 100) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DesignNote"][];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    createDesignNote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateNoteRequest"];
+            };
+        };
+        responses: {
+            /** @description The saved note */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DesignNote"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    deleteDesignNote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                noteId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    patchDesignNote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                noteId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatchNoteRequest"];
+            };
+        };
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DesignNote"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    validateDesign: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ValidateRequest"];
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Validation"];
+                    };
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    simulateDesign: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RunRequest"];
+            };
+        };
+        responses: {
+            /** @description Retained terminal request replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AcceptedRun"];
+                    };
+                };
+            };
+            /** @description Success */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AcceptedRun"];
+                    };
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    suggestDesignFixes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FixesRequest"];
+            };
+        };
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DesignFixes"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    climbDesignLadder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LadderRequest"];
+            };
+        };
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DesignLadder"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    askDesignWhatIf: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WhatIfRequest"];
+            };
+        };
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DesignWhatIf"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    findDesignLimits: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RunRequest"];
+            };
+        };
+        responses: {
+            /** @description Retained terminal request replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AcceptedRun"];
+                    };
+                };
+            };
+            /** @description Success */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AcceptedRun"];
+                    };
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getDesignRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                runId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Run"];
+                    };
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getTemplates: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Six source templates */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Template"][];
+                    };
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getSimulationCatalog: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Catalog"];
+                    };
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getDashboard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Dashboard"];
+                    };
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error; 409/422/preview pressure stay inline */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listDesignLibrary: {
+        parameters: {
+            query?: {
+                q?: string;
+                sort?: "updated" | "name" | "lastRun";
+                verdict?: "pass" | "strained" | "fail" | "none";
+                archived?: "active" | "archived" | "all";
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Owned designs with filters, sorting and paging */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DesignLibraryList"];
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    openSharedView: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpenShareRequest"];
+            };
+        };
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SharedView"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    aiReadiness: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AiReadiness"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    submitAiJob: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AiRequest"];
+            };
+        };
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AcceptedAiJob"];
+                    };
+                };
+            };
+            /** @description Accepted durable local job; poll statusUrl */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AcceptedAiJob"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getAiJob: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AiJob"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getAiJobEvidence: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AiEvidence"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    cancelAiJob: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AiJob"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getAiTasksReadiness: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AiTasksReadiness"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    describeDesignWithAi: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AiDescribeRequest"];
+            };
+        };
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AiDescribePrepared"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    interpretFixGoalWithAi: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AiFixIntentRequest"];
+            };
+        };
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AiFixIntent"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    interpretWhatIfWithAi: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AiWhatIfRequest"];
+            };
+        };
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AiWhatIf"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getAccountRoles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AccountRoles"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getAdminMetrics: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminMetrics"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    exportAdminMetrics: {
+        parameters: {
+            query: {
+                format: "csv" | "json";
+                snapshot: string;
+                purpose?: "download" | "pdf";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminMetricsExport"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    searchAdminUsers: {
+        parameters: {
+            query: {
+                q: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Matching accounts, newest first (at most 20) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminUser"][];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    suspendUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["StatusChange"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    restoreUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["StatusChange"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    lookupAdminUser: {
+        parameters: {
+            query: {
+                email: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AdminUser"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listUserRoles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["RoleChange"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    grantUserRole: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GrantRoleRequest"];
+            };
+        };
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["RoleChange"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    revokeUserRole: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                role: "instructor" | "reviewer" | "support" | "admin";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["RoleChange"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listRoleAudit: {
+        parameters: {
+            query?: {
+                limit?: number;
+                before?: string;
+                beforeId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Role changes, newest first (at most 50 per page) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AuditEntry"][];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listDesignReviews: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Reviews of this design, newest first (at most 50) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReviewGrant"][];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    createDesignReview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateReviewRequest"];
+            };
+        };
+        responses: {
+            /** @description The new review grant */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReviewGrant"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    revokeDesignReview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                grantId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReviewGrant"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listOwnerReviewComments: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                grantId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The thread on one of the owner's reviews, oldest first (at most 50), readable even after the review is stopped */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReviewComment"][];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    replyToReviewComment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                grantId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OwnerReplyRequest"];
+            };
+        };
+        responses: {
+            /** @description The new reply */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReviewComment"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listSharedWithMe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Designs shared with the signed-in Reviewer, newest first (at most 100) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReviewItem"][];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getSharedReview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReviewView"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listReviewComments: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The thread on a review shared with the signed-in Reviewer, oldest first (at most 50) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReviewComment"][];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    addReviewComment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCommentRequest"];
+            };
+        };
+        responses: {
+            /** @description The new comment */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReviewComment"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    removeReviewComment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                commentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReviewComment"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    editReviewComment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                commentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EditCommentRequest"];
+            };
+        };
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReviewComment"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listMyChallenges: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The signed-in Instructor's own challenges, most recently changed first (at most 100) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Challenge"][];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    createChallenge: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateChallengeRequest"];
+            };
+        };
+        responses: {
+            /** @description The new draft challenge */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Challenge"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getMyChallenge: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Challenge"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    updateMyChallenge: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatchChallengeRequest"];
+            };
+        };
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Challenge"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    publishChallenge: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Challenge"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    archiveChallenge: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Challenge"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    duplicateChallenge: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The new draft copy */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Challenge"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listChallengeSubmissions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["InstructorSubmissionList"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getChallengeSubmission: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["InstructorSubmissionDetail"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    addSubmissionFeedback: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateChallengeFeedbackRequest"];
+            };
+        };
+        responses: {
+            /** @description The new feedback note */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ChallengeFeedback"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listPublishedChallenges: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PublicChallengeList"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getPublishedChallenge: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PublicChallenge"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    startChallengeAttempt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ChallengeAttempt"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getChallengeAttempt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ChallengeAttemptView"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    submitChallengeAttempt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubmitAttempt"];
+            };
+        };
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ChallengeSubmission"];
+                    };
+                };
+            };
+            /** @description Accepted or idempotent replay */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ChallengeSubmission"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getChallengeProgress: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ChallengeProgress"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    updateMyProfile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProfileUpdate"];
+            };
+        };
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AccountUser"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    exportMyAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AccountExport"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    deleteMyAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeleteAccount"];
+            };
+        };
+        responses: {
+            /** @description The account and everything that belonged only to it is deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listMyReports: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The account's own reports, newest first (at most 100) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReportSummary"][];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    createReport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateReportRequest"];
+            };
+        };
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReportDetail"];
+                    };
+                };
+            };
+            /** @description The report was received */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReportDetail"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getMyReport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReportDetail"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    addReportMessage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportMessageRequest"];
+            };
+        };
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReportDetail"];
+                    };
+                };
+            };
+            /** @description The message was added */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ReportDetail"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    mergeSupportReport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SupportMergeRequest"];
+            };
+        };
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["InboxDetail"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    unmergeSupportReport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SupportUnmergeRequest"];
+            };
+        };
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["InboxDetail"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listSupportAgents: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Accounts that hold the Support role */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupportAgent"][];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listInbox: {
+        parameters: {
+            query?: {
+                status?: "open" | "in_progress" | "waiting" | "resolved";
+                category?: "bug" | "wrong_result" | "account" | "performance" | "idea" | "other";
+                priority?: "low" | "normal" | "high" | "urgent";
+                /** @description me, none, or a Support account id */
+                assignee?: string;
+                /** @description Part of a title or body, or a reference such as SF-1042 */
+                q?: string;
+                /** @description Only reports that are unread for this account */
+                unread?: "true";
+                limit?: number;
+                before?: string;
+                beforeId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["InboxPage"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getInboxReport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["InboxDetail"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    updateInboxReport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TicketUpdate"];
+            };
+        };
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["InboxDetail"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    markInboxReportRead: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Marked as read for this Support account */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            /** @constant */
+                            read: true;
+                        };
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    replyInboxReport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SupportMessageRequest"];
+            };
+        };
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["InboxDetail"];
+                    };
+                };
+            };
+            /** @description The reply or note was added */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["InboxDetail"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listSavedReplies: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SavedReplies"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    createSavedReply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SavedReplyInput"];
+            };
+        };
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SavedReply"];
+                    };
+                };
+            };
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SavedReply"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    deleteSavedReply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SavedReplyDelete"];
+            };
+        };
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SavedReplyDeleted"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    editSavedReply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SavedReplyEdit"];
+            };
+        };
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SavedReply"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    previewSavedReply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SavedReplyPreviewRequest"];
+            };
+        };
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SavedReplyPreview"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listNotifications: {
+        parameters: {
+            query?: {
+                limit?: number;
+                before?: string;
+                beforeId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["NotificationsPage"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    notificationCount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["NotificationCount"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getNotificationPreferences: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["NotificationPreferences"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    setNotificationPreference: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NotificationPreference"];
+            };
+        };
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["NotificationPreferences"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    readAllNotifications: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["NotificationRead"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    readNotification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["NotificationRead"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    openNotification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success or retained terminal replay */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["NotificationTarget"];
+                    };
+                };
+            };
+            /** @description Stable API error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stable API error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
                 };
             };
         };

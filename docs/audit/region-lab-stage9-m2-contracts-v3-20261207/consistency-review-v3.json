@@ -1,0 +1,86 @@
+{
+  "format": "stressforge-stage9-m2-contract-consistency-review-v3",
+  "date": "2026-12-07",
+  "baselineHead": "c82ce35fef6153cf2d3cdaf29ca5652362541718",
+  "checkScope": "Solo source-only V3 R4 canonical queue-property adapter/helper correction, full in-memory V2 contract replay, canonical-shape regressions, and mutation proof ONLY. Zero application runtime, Jest, Playwright, native, SQL, or physical tests executed.",
+  "applicationRuntimeTestsRun": 0,
+  "originalAuditPinsChecked": 59,
+  "originalAuditPinMismatches": [],
+  "codexStage9V2PlanningFilesExact": {
+    "previousScope": true,
+    "currentScope": true,
+    "extensionPlan": true
+  },
+  "reviewedV1ArtifactsExact": {
+    "docs/REGION-LAB-STAGE9-M2-CONTRACTS-2026-12-07.md": true,
+    "docs/audit/region-lab-stage9-m2-contracts-20261207/verify-m2-contracts.mjs": true,
+    "docs/audit/region-lab-stage9-m2-contracts-20261207/draft-v2-examples.json": true,
+    "docs/audit/region-lab-stage9-m2-contracts-20261207/consistency-review.json": true
+  },
+  "reviewedV2ArtifactsExact": {
+    "docs/REGION-LAB-STAGE9-M2-CONTRACTS-V2-2026-12-07.md": true,
+    "docs/audit/region-lab-stage9-m2-contracts-v2-20261207/draft-v2-examples.json": true,
+    "docs/audit/region-lab-stage9-m2-contracts-v2-20261207/verify-m2-contracts-v2.mjs": true,
+    "docs/audit/region-lab-stage9-m2-contracts-v2-20261207/consistency-review-v2.json": true
+  },
+  "nonDocTrackedModifications": [],
+  "v2ReplaySummary": {
+    "overallConsistent": true,
+    "structuralPassed": "16/16",
+    "validFixtures": "8/8",
+    "invalidFixtures": "22/22",
+    "codexC01ToC08Rejected": "8/8",
+    "r2Passed": "7/7",
+    "r3WorstCaseExtBytes": 365151,
+    "r5Passed": "5/5",
+    "v2EvidenceWriteCapturedInMemory": true
+  },
+  "v3StructuralChecks": {
+    "v1_queue_max_delivery_1_to_3_anchored": true,
+    "v3_doc_specifies_canonical_property_and_adapter": true,
+    "v3_doc_preserves_status_boundaries": true
+  },
+  "r4CanonicalChecks": {
+    "R4_V3_1_codex_4_visit_counterexample": true,
+    "R4_V3_2_default_delivery_explicit_1": true,
+    "R4_V3_3_default_delivery_omitted_property": true,
+    "R4_V3_4_nested_queue_multiplication": true,
+    "R4_V3_5_profile_adapter_scenario_to_normalized": true,
+    "R4_V3_6_rejects_legacy_top_level_maxDeliveryAttempts": true,
+    "R4_V3_7_rejects_out_of_bounds_delivery_attempts": true,
+    "R4_V3_8_adapter_rejects_missing_or_mismatched_queue_profile": true
+  },
+  "r4MeasuredValues": {
+    "codex4VisitCounterexample": 4,
+    "defaultExplicit1": 2,
+    "defaultOmittedEmptyProps": 2,
+    "defaultOmittedNoProps": 2,
+    "nestedQueue3x2Plus1": 7,
+    "nestedQueue3x3Plus1": 10,
+    "scenarioAdapterResolvedVisits": 4,
+    "admissionWith4VisitsExtraPerSide": 1704
+  },
+  "r4MutationProof": {
+    "mutationDescription": "Restore buggy V2 field access `(n.maxDeliveryAttempts ?? 1)` in computeMaxPoolVisits",
+    "codexCounterexample": {
+      "expected": 4,
+      "correctedActual": 4,
+      "mutatedActual": 2,
+      "regressionFailsUnderMutation": true
+    },
+    "nestedQueueExample": {
+      "expected": 7,
+      "correctedActual": 7,
+      "mutatedActual": 2,
+      "regressionFailsUnderMutation": true
+    },
+    "mutationDetected": true
+  },
+  "v3DocSha256": "ebbb50c5147cf8b3d5e3bb607fe2d0c39b685e26f1d19fe47f4d6c284b8c3192",
+  "v3FixturesSha256": "b1104210a86ac5bebe004f8f4acb9ce3fc7d1c84b7c1f04ea2de5b4111d3af80",
+  "v3CheckerSha256": "8d9b97e709b5f07c98ce1d5a5531041ec3cd7c59d9d7ba5f61e09fabb6e17d72",
+  "stage8Status": "COMPLETE_CONTROLLED_FIXTURES_ONLY",
+  "stage9Status": "INCOMPLETE",
+  "stage9M2Status": "PARTIAL_R4_V3_CORRECTION_PENDING_CODEX_NARROW_REREVIEW",
+  "overallConsistent": true
+}

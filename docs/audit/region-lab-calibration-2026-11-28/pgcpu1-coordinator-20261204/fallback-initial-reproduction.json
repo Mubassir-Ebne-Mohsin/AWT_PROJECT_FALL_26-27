@@ -1,0 +1,5 @@
+{
+  "test": "failed cutoff acknowledgement still attempts scoped force cleanup under the original deadline",
+  "beforeFix": "FAILED: fallback-stop was not called after native cutoff acknowledgement rejection",
+  "correction": "One bounded stopScope fallback is attempted with unchanged frozen deadline after early primary cleanup failure. Primary failure remains uncertain; no rescue/retry/budget reset."
+}

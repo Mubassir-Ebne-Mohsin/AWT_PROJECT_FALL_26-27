@@ -1,0 +1,387 @@
+{
+  "checkpoint": "timing-r2-stage-b-r2a-cleanup-join-20261201",
+  "scope": "R2A_TOTAL_WATCHDOG_CLEANUP_JOIN_COORDINATION_ONLY",
+  "generatedAtUtc": "2026-12-01T16:39:10.584Z",
+  "reviewReference": "docs/CODEX-R2-SCHEDULING-WATCHDOGS-REVIEW-2026-12-01.md",
+  "remainingStageBFindingsDeferredToNextCheckpoints": [
+    "R3: real Stage B CLI & Phase 3 fixture wiring + partial evidence persistence",
+    "R4: Phase 3 invocation-count accounting, stop-on-first-failure, and repinned Stage B V3 packet"
+  ],
+  "initialFailureAndFixRecord": [
+    {
+      "finding": "R2 total-watchdog cleanup race (docs/CODEX-R2-SCHEDULING-WATCHDOGS-REVIEW-2026-12-01.md)",
+      "initialDefect": "runStageBValidationR2 raced the active phase against totalWatchdog and immediately returned null + saved final summary at 180000ms while nested Phase 3 (or Phase 1/2) teardown was still running.",
+      "fix": "Separated total-watchdog expiry/abort from finalization in runStageBValidationR2; locked ONE immutable shared 5000ms cleanup cutoff across orchestrator and Phases 1-3 (never renewed between layers); joined active phase teardown up to that cutoff before writing/returning final summary; preserved partial phase result and affirmative/unresolved cleanupProof (explicit non-null unresolved record for forever-pending phases); closed all timers prior to finalization.",
+      "retestResult": "PASS (44/44 R2 synthetic tests, 97/97 combined tests, 8/8 runtime mutations caught via AssertionError with zero timeouts)"
+    },
+    {
+      "test": "Initial R2a verification audit r2a-cleanup-join-verification.json (dbd9cad9..., preserved untouched)",
+      "initialFailure": "R2-6 Subcase A failed on summary.cleanupCoordination.cleanupComplete (false !== true) because allExecutedCleanupComplete checked !totalWatchdogExceeded on already-completed prior mock phases (phase1/phase2) that had no cleanupProof field, even though the timed-out phase3 returned affirmative cleanupProof.cleanupComplete=true.",
+      "fix": "Tracked timedOutPhaseNumber in runStageBValidationR2 so affirmative cleanupProof is unconditionally required on the timed-out phase and any phase carrying cleanupProof, while prior normally-completed mock phases without cleanupProof only require unresolvedContainers===0.",
+      "retestResult": "PASS (44/44 R2 synthetic tests, 97/97 combined tests, 8/8 runtime mutations caught via AssertionError)"
+    }
+  ],
+  "syntaxChecks": [
+    {
+      "file": "calibration/region-lab/lib/timing-r2-stage-b-runner.mjs",
+      "ok": true,
+      "status": 0,
+      "sha256": "1a747ba88cd518a1c445f530afd8777e6ce9128cf88be6469d6042fb5bcd3ffb"
+    },
+    {
+      "file": "calibration/region-lab/test/timing-r2-stage-b-runner.test.mjs",
+      "ok": true,
+      "status": 0,
+      "sha256": "da0d7d1ecf21fdec0e3126689bdba08fadf5975241631985a3fc140af6f5e713"
+    },
+    {
+      "file": "calibration/region-lab/test/timing-r2-stage-b-scheduling-watchdogs.test.mjs",
+      "ok": true,
+      "status": 0,
+      "sha256": "048c888f9cc3265e600347e3d70b27455e203a82284009d8e20ed4420ba0ef78"
+    }
+  ],
+  "r2SyntheticSuites": {
+    "suites": [
+      "calibration/region-lab/test/timing-r2-core-and-parser.test.mjs",
+      "calibration/region-lab/test/timing-r2-host-sampler.test.mjs",
+      "calibration/region-lab/test/timing-r2-ownership-deadlines.test.mjs",
+      "calibration/region-lab/test/timing-r2-package-binding.test.mjs",
+      "calibration/region-lab/test/timing-r2-csharp-contract.test.mjs",
+      "calibration/region-lab/test/timing-r2-stage-b-runner.test.mjs",
+      "calibration/region-lab/test/timing-r2-broker-v3-wire-protocol.test.mjs",
+      "calibration/region-lab/test/timing-r2-stage-b-scheduling-watchdogs.test.mjs"
+    ],
+    "exitStatus": 0,
+    "counts": {
+      "tests": 44,
+      "pass": 44,
+      "fail": 0,
+      "skipped": 0
+    },
+    "ok": true
+  },
+  "frozenR1CompatibleSuites": {
+    "suites": [
+      "calibration/region-lab/test/timing-r1-host-sampler.test.mjs",
+      "calibration/region-lab/test/timing-r1-win32-broker-v2.test.mjs",
+      "calibration/region-lab/test/timing-r1-integration-v4-correction.test.mjs",
+      "calibration/region-lab/test/timing-r1-integration-v4-r1-fix.test.mjs"
+    ],
+    "exitStatus": 0,
+    "counts": {
+      "tests": 53,
+      "pass": 53,
+      "fail": 0,
+      "skipped": 0
+    },
+    "ok": true
+  },
+  "totalCombinedTests": {
+    "tests": 97,
+    "pass": 97,
+    "fail": 0
+  },
+  "runtimeMutations": {
+    "total": 8,
+    "caught": 8,
+    "allCaught": true,
+    "results": [
+      {
+        "id": "R2M1_SKIP_NEXT_TICK_PRE_ARM",
+        "description": "Remove pre-arming of next anchored tick before previous sample finishes",
+        "targetSuite": "calibration/region-lab/test/timing-r2-stage-b-scheduling-watchdogs.test.mjs",
+        "caught": true,
+        "exitStatus": 1,
+        "timedOut": false,
+        "hasAssertionError": true,
+        "counts": {
+          "tests": 7,
+          "pass": 4,
+          "fail": 3,
+          "skipped": 0
+        },
+        "targetMissing": false
+      },
+      {
+        "id": "R2M2_DISABLE_LIVE_INFLIGHT_OVERLAP_CHECK",
+        "description": "Disable live inFlightCount / isOverlap check on anchored tick dispatch",
+        "targetSuite": "calibration/region-lab/test/timing-r2-stage-b-scheduling-watchdogs.test.mjs",
+        "caught": true,
+        "exitStatus": 1,
+        "timedOut": false,
+        "hasAssertionError": true,
+        "counts": {
+          "tests": 7,
+          "pass": 5,
+          "fail": 2,
+          "skipped": 0
+        },
+        "targetMissing": false
+      },
+      {
+        "id": "R2M3_DISABLE_BOUNDARY_OVERRUN_CHECK",
+        "description": "Disable fixed-schedule boundary overrun check for synchronous-advance slow samples",
+        "targetSuite": "calibration/region-lab/test/timing-r2-stage-b-scheduling-watchdogs.test.mjs",
+        "caught": true,
+        "exitStatus": 1,
+        "timedOut": false,
+        "hasAssertionError": true,
+        "counts": {
+          "tests": 7,
+          "pass": 6,
+          "fail": 1,
+          "skipped": 0
+        },
+        "targetMissing": false
+      },
+      {
+        "id": "R2M4_DISABLE_WATCHDOG_TIMER_ARM",
+        "description": "Skip arming cancellable DeadlineTimers watchdog expiry timer",
+        "targetSuite": "calibration/region-lab/test/timing-r2-stage-b-scheduling-watchdogs.test.mjs",
+        "caught": true,
+        "exitStatus": 1,
+        "timedOut": false,
+        "hasAssertionError": true,
+        "counts": {
+          "tests": 7,
+          "pass": 3,
+          "fail": 4,
+          "skipped": 0
+        },
+        "targetMissing": false
+      },
+      {
+        "id": "R2M5_DISABLE_WATCHDOG_POST_RECEIPT_CHECK",
+        "description": "Disable post-receipt deadline check after awaited operation resolves",
+        "targetSuite": "calibration/region-lab/test/timing-r2-stage-b-scheduling-watchdogs.test.mjs",
+        "caught": true,
+        "exitStatus": 1,
+        "timedOut": false,
+        "hasAssertionError": true,
+        "counts": {
+          "tests": 7,
+          "pass": 6,
+          "fail": 1,
+          "skipped": 0
+        },
+        "targetMissing": false
+      },
+      {
+        "id": "R2M6_DISABLE_POST_FINAL_PHASE_TOTAL_CHECK",
+        "description": "Disable post-final-phase 180000ms total watchdog enforcement in runStageBValidationR2",
+        "targetSuite": "calibration/region-lab/test/timing-r2-stage-b-scheduling-watchdogs.test.mjs",
+        "caught": true,
+        "exitStatus": 1,
+        "timedOut": false,
+        "hasAssertionError": true,
+        "counts": {
+          "tests": 7,
+          "pass": 6,
+          "fail": 1,
+          "skipped": 0
+        },
+        "targetMissing": false
+      },
+      {
+        "id": "R2M7_DISABLE_BOUNDED_CLEANUP_WATCHDOG",
+        "description": "Disable bounded DeadlineTimers cleanup watchdog around sampler.close / broker.shutdown",
+        "targetSuite": "calibration/region-lab/test/timing-r2-stage-b-scheduling-watchdogs.test.mjs",
+        "caught": true,
+        "exitStatus": 1,
+        "timedOut": false,
+        "hasAssertionError": true,
+        "counts": {
+          "tests": 7,
+          "pass": 6,
+          "fail": 1,
+          "skipped": 0
+        },
+        "targetMissing": false
+      },
+      {
+        "id": "R2AM8_PREMATURE_FINALIZATION_WITHOUT_CLEANUP_JOIN",
+        "description": "Restore premature finalization returning null immediately at total expiry without joining phase cleanup",
+        "targetSuite": "calibration/region-lab/test/timing-r2-stage-b-scheduling-watchdogs.test.mjs",
+        "caught": true,
+        "exitStatus": 1,
+        "timedOut": false,
+        "hasAssertionError": true,
+        "counts": {
+          "tests": 7,
+          "pass": 5,
+          "fail": 2,
+          "skipped": 0
+        },
+        "targetMissing": false
+      }
+    ]
+  },
+  "deferredCliChecks": {
+    "stageBCli": {
+      "exitStatus": 2,
+      "hasExpectedReason": true
+    },
+    "stageCCli": {
+      "exitStatus": 2,
+      "hasExpectedReason": true
+    }
+  },
+  "forbiddenAbsentFiles": [
+    {
+      "file": "calibration/region-lab/native/timing-r2-win32-power-status.exe",
+      "exists": false
+    },
+    {
+      "file": "calibration/region-lab/native/timing-r2-win32-job-broker-v3.exe",
+      "exists": false
+    },
+    {
+      "file": "calibration/region-lab/timing-feasibility-runs/timing-feasibility-r2-attempt-consumed.json",
+      "exists": false
+    }
+  ],
+  "allForbiddenAbsent": true,
+  "preservedChecks": [
+    {
+      "file": "calibration/region-lab/lib/timing-r2-win32-broker-client-v3.mjs",
+      "expected": "1a6974e5b6cc189b79f35e003385f53c564c50de626bc94da8afe777fa83c8f0",
+      "actual": "1a6974e5b6cc189b79f35e003385f53c564c50de626bc94da8afe777fa83c8f0",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/test/timing-r2-broker-v3-wire-protocol.test.mjs",
+      "expected": "8e2d8bc2cb7491261c5ac55d2d8468d22c339a05794766f5c363afcfb576f68d",
+      "actual": "8e2d8bc2cb7491261c5ac55d2d8468d22c339a05794766f5c363afcfb576f68d",
+      "match": true
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-r2a-cleanup-join-20261201/baseline/timing-r2-stage-b-runner.mjs",
+      "expected": "7d67b3c3cc6bdafcc08153ed31e26dc1484ee4c1893c3b56f1138e5996ebcc89",
+      "actual": "7d67b3c3cc6bdafcc08153ed31e26dc1484ee4c1893c3b56f1138e5996ebcc89",
+      "match": true
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-r2a-cleanup-join-20261201/baseline/timing-r2-stage-b-scheduling-watchdogs.test.mjs",
+      "expected": "022f5ff29f26b4ec554ca33485f1e5609de5466f3fe05a23a7255fd6985ed777",
+      "actual": "022f5ff29f26b4ec554ca33485f1e5609de5466f3fe05a23a7255fd6985ed777",
+      "match": true
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-r2a-cleanup-join-20261201/baseline/r2-scheduling-watchdogs-verification-v2.json",
+      "expected": "3452d4405be66dba73e2bdf6e167787a0518b0dc44d7493a1db3cdb57e55e927",
+      "actual": "3452d4405be66dba73e2bdf6e167787a0518b0dc44d7493a1db3cdb57e55e927",
+      "match": true
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-r2a-cleanup-join-20261201/r2a-cleanup-join-verification.json",
+      "expected": "dbd9cad9f15e381282755ad83db5c3458f8e90526dd37dbb2d1ce372528d41bf",
+      "actual": "dbd9cad9f15e381282755ad83db5c3458f8e90526dd37dbb2d1ce372528d41bf",
+      "match": true
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-r2-scheduling-watchdogs-20261201/r2-scheduling-watchdogs-verification-v2.json",
+      "expected": "3452d4405be66dba73e2bdf6e167787a0518b0dc44d7493a1db3cdb57e55e927",
+      "actual": "3452d4405be66dba73e2bdf6e167787a0518b0dc44d7493a1db3cdb57e55e927",
+      "match": true
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-r2-scheduling-watchdogs-20261201/r2-scheduling-watchdogs-verification.json",
+      "expected": "1747d0b8007f4355aaf4315c08d24671e1147270ba307db9007b39771248e3fb",
+      "actual": "1747d0b8007f4355aaf4315c08d24671e1147270ba307db9007b39771248e3fb",
+      "match": true
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-r1a-schema-fix-20261201/r1a-schema-verification.json",
+      "expected": "a5a2e8bf9ac94a47fb274962d78aa39c5694dc94cdc3c4d4244d202b9c3c5e77",
+      "actual": "a5a2e8bf9ac94a47fb274962d78aa39c5694dc94cdc3c4d4244d202b9c3c5e77",
+      "match": true
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-r1-transport-fix-20261201/r1-transport-verification-v2.json",
+      "expected": "d7931e626a93e52aa5b563acd3466f2775c7b7d2ad6578f212c6cd622cda4325",
+      "actual": "d7931e626a93e52aa5b563acd3466f2775c7b7d2ad6578f212c6cd622cda4325",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/native/timing-r2-win32-job-broker-v3.cs",
+      "expected": "cfbade5b7d7448ecf7436a15b14c0b33654dece0bbd840c9249ffedefc7f4723",
+      "actual": "cfbade5b7d7448ecf7436a15b14c0b33654dece0bbd840c9249ffedefc7f4723",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/native/timing-r2-win32-power-status.cs",
+      "expected": "c1dc900fefabe45f104e11a83f80bf118e0173e6d3d6ede9ad8159731ad91d36",
+      "actual": "c1dc900fefabe45f104e11a83f80bf118e0173e6d3d6ede9ad8159731ad91d36",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/approval.timing-feasibility-r2.json",
+      "expected": "9debada6a56be5e2da523d8c4c5785a6efb5a0440426358344513d49c9a24a37",
+      "actual": "9debada6a56be5e2da523d8c4c5785a6efb5a0440426358344513d49c9a24a37",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/timing-feasibility-r2.proposed.json",
+      "expected": "5fd608ea329669fd2a274dcdfb4a955afb4e6ed8b7c0a77b6705523f9aa7af4b",
+      "actual": "5fd608ea329669fd2a274dcdfb4a955afb4e6ed8b7c0a77b6705523f9aa7af4b",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/timing-feasibility-r2-stage-b.proposed.json",
+      "expected": "67f42749540d6f1e7f4524229e1e81f7b909a1727996461ba49f07e9307e7c74",
+      "actual": "67f42749540d6f1e7f4524229e1e81f7b909a1727996461ba49f07e9307e7c74",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/timing-feasibility-r2-stage-b-v2.proposed.json",
+      "expected": "4965b6139d245270912bb60db6b1541d189fa248363aa7c25d09cba422b35d6d",
+      "actual": "4965b6139d245270912bb60db6b1541d189fa248363aa7c25d09cba422b35d6d",
+      "match": true
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v2-20261201/stage-b-v2-verification.json",
+      "expected": "068bfd39d07a05fde85a4b847631762137750f309fd7c4b08ba9e919e7e1e537",
+      "actual": "068bfd39d07a05fde85a4b847631762137750f309fd7c4b08ba9e919e7e1e537",
+      "match": true
+    },
+    {
+      "file": "docs/audit/stage8-antigravity-takeover/timing-r2-stage-a-v3-20261201/stage-a-v3-verification.json",
+      "expected": "e055e127284d4af53785aec01525f03c0d62e9d07122bb62c7c92030bf1bf31c",
+      "actual": "e055e127284d4af53785aec01525f03c0d62e9d07122bb62c7c92030bf1bf31c",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/timing-feasibility-runs/timing-feasibility-r1-attempt-consumed.json",
+      "expected": "09f2c813a29aaf1f6bbc7146ad66877e55b65d729f96ade73665538782adfe13",
+      "actual": "09f2c813a29aaf1f6bbc7146ad66877e55b65d729f96ade73665538782adfe13",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/native/timing-r1-win32-job-broker-v2.exe",
+      "expected": "3981d195e3ed88c73f900cfab19536951a8c390ea6a48b751d62d1e97b7e256f",
+      "actual": "3981d195e3ed88c73f900cfab19536951a8c390ea6a48b751d62d1e97b7e256f",
+      "match": true
+    },
+    {
+      "file": "calibration/region-lab/native/timing-r1-win32-job-broker.exe",
+      "expected": "04bee4e0a56baeceb0769cc6f46795d227350fbcbd6d278b8dffae4da0524871",
+      "actual": "04bee4e0a56baeceb0769cc6f46795d227350fbcbd6d278b8dffae4da0524871",
+      "match": true
+    }
+  ],
+  "allPreservedMatched": true,
+  "frozenV4Inventory": {
+    "expectedSourceInventorySha256": "c857ca480852f9d2852d57e82792db9c163f9f17e6fcd707921dfd4743182c75",
+    "actualSourceInventorySha256": "c857ca480852f9d2852d57e82792db9c163f9f17e6fcd707921dfd4743182c75",
+    "pinCount": 44,
+    "matched": true
+  },
+  "screen1Verification": {
+    "verified": true,
+    "fileCount": 13
+  },
+  "stage8Status": "INCOMPLETE",
+  "latestFullReportedAccuracyResult": "29 passed, 9 failed, 4 inconclusive of 42",
+  "overallPass": true
+}

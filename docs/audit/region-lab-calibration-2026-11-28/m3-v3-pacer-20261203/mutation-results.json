@@ -1,0 +1,99 @@
+{
+  "format": "stressforge-m3-v3-mutation-audit-v1",
+  "generatedAtUtc": "2026-12-03T15:37:32.545Z",
+  "total": 10,
+  "caught": 10,
+  "allRestoredExactBytes": true,
+  "results": [
+    {
+      "id": "M3V3-M1",
+      "file": "calibration/region-lab/lib/timing-r2-m3-highres-timer-v3.mjs",
+      "description": "Disable timeBeginPeriod ban in C# static safety audit",
+      "testPattern": "M3V3-01",
+      "caught": true,
+      "exitCode": 1,
+      "restoredExactBytes": true
+    },
+    {
+      "id": "M3V3-M2",
+      "file": "calibration/region-lab/lib/timing-r2-m3-highres-timer-v3.mjs",
+      "description": "Allow CUI subsystem 3 in PE winexe check",
+      "testPattern": "M3V3-02",
+      "caught": true,
+      "exitCode": 1,
+      "restoredExactBytes": true
+    },
+    {
+      "id": "M3V3-M3",
+      "file": "calibration/region-lab/lib/timing-r2-m3-highres-timer-v3.mjs",
+      "description": "Disable one-build-and-freeze overwrite guard",
+      "testPattern": "M3V3-03",
+      "caught": true,
+      "exitCode": 1,
+      "restoredExactBytes": true
+    },
+    {
+      "id": "M3V3-M4",
+      "file": "calibration/region-lab/lib/timing-r2-m3-highres-timer-v3.mjs",
+      "description": "Swallow unavailable pacer instead of failing closed",
+      "testPattern": "M3V3-04",
+      "caught": true,
+      "exitCode": 1,
+      "restoredExactBytes": true
+    },
+    {
+      "id": "M3V3-M5",
+      "file": "calibration/region-lab/lib/timing-r2-m3-highres-timer-v3.mjs",
+      "description": "Ignore global timer resolution drift in DONE handler",
+      "testPattern": "M3V3-05",
+      "caught": true,
+      "exitCode": 1,
+      "restoredExactBytes": true
+    },
+    {
+      "id": "M3V3-M6",
+      "file": "calibration/region-lab/lib/timing-r2-m3-cleanup-proof-v3.mjs",
+      "description": "Ignore non-zero pacer exitCode in cleanup proof V3",
+      "testPattern": "M3V3-07",
+      "caught": true,
+      "exitCode": 1,
+      "restoredExactBytes": true
+    },
+    {
+      "id": "M3V3-M7",
+      "file": "calibration/region-lab/lib/timing-r2-m3-cleanup-proof-v3.mjs",
+      "description": "Ignore globalTimerResUnchanged in cleanup proof V3",
+      "testPattern": "M3V3-07",
+      "caught": true,
+      "exitCode": 1,
+      "restoredExactBytes": true
+    },
+    {
+      "id": "M3V3-M8",
+      "file": "calibration/region-lab/lib/timing-r2-m3-cleanup-proof-v3.mjs",
+      "description": "Ignore pacer cutoffEpoch mismatch in cleanup proof V3",
+      "testPattern": "M3V3-07",
+      "caught": true,
+      "exitCode": 1,
+      "restoredExactBytes": true
+    },
+    {
+      "id": "M3V3-M9",
+      "file": "calibration/region-lab/lib/timing-r2-m3-cleanup-proof-v3.mjs",
+      "description": "Ignore remaining helper active timers in cleanup proof V3",
+      "testPattern": "M3V3-07",
+      "caught": true,
+      "exitCode": 1,
+      "restoredExactBytes": true
+    },
+    {
+      "id": "M3V3-M10",
+      "file": "calibration/region-lab/lib/timing-r2-m3-verifier-v3.mjs",
+      "description": "Disable manifest artifact hash check in V3 verifier",
+      "testPattern": "M3V3-08",
+      "caught": true,
+      "exitCode": 1,
+      "restoredExactBytes": true
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "format": "RL_SV_CONFIRMATORY_P1_RUNNER_DEFECT_REPRO",
+  "reproducedAt": "2026-12-26T13:34:00.155Z",
+  "baselinePacketSha256": "e65f0c915f2ca4cfe3a3f8d40eeac9f1291f9080f2c12239c02bd62dc3029eae",
+  "baselineModuleHashes": {
+    "evaluator": "f3dd39a0f85d5e13d431e0995eee877cf0e8e5ceed16237162c47d3f0a26822e",
+    "runner": "660bab8089a8bf3811dbb24b1fbd8625c2120ee749c84ee0540fa6712c2e2089",
+    "storageStore": "7ed68dab3afbc712c275086ad68a4a0e782c1397cb4cf1aaca1f10331263f145"
+  },
+  "defect1_repeatedPrimarySeedAwards54Of54": {
+    "suppliedSeeds": [
+      2382576471,
+      2382576471,
+      2382576471
+    ],
+    "distinctSeedsSupplied": 1,
+    "uniqueMdRecordsSupplied": 12,
+    "candidateDPassCount": 54,
+    "totalCandidateDChecks": 54,
+    "confirmatoryNumericalAccepted": true,
+    "reproduced": true
+  },
+  "defect2_forgedOfflinePlanConsumesAttempt": {
+    "forgedTotalUniqueRecords": 252,
+    "actualBatchCount": 1,
+    "actualRecordCount": 1,
+    "status": "VERIFIED_COMPLETED",
+    "attemptConsumed": true,
+    "attemptFileExists": true,
+    "processedCount": 1,
+    "error": null,
+    "reproduced": true
+  },
+  "defect3_missingOfflineContinuationConsumesAttempt": {
+    "continuationReceiptProvided": false,
+    "priorBatchEvidenceProvided": false,
+    "status": "VERIFIED_COMPLETED",
+    "attemptConsumed": true,
+    "attemptFileExists": true,
+    "processedCount": 1,
+    "stopReason": "INSUFFICIENT_TIME_RESERVE",
+    "error": null,
+    "reproduced": true
+  }
+}

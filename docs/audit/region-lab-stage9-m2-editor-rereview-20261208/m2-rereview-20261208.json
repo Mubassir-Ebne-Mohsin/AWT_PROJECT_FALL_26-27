@@ -1,0 +1,174 @@
+{
+  "scope": "Offline actual client reducer/validator and server input adapter only; no numerical simulation, Worker, SQL, network, browser or services.",
+  "baseline": {
+    "client": true,
+    "server": {
+      "ok": true
+    }
+  },
+  "cases": [
+    {
+      "name": "palette_add_cdn",
+      "outcome": "OK",
+      "client": false,
+      "saveAllowed": false,
+      "server": {
+        "ok": false,
+        "code": "INVALID_INPUT",
+        "message": "Unreachable component"
+      }
+    },
+    {
+      "name": "palette_add_lb",
+      "outcome": "OK",
+      "client": false,
+      "saveAllowed": false,
+      "server": {
+        "ok": false,
+        "code": "INVALID_INPUT",
+        "message": "Unreachable component"
+      }
+    },
+    {
+      "name": "palette_add_gateway",
+      "outcome": "OK",
+      "client": false,
+      "saveAllowed": false,
+      "server": {
+        "ok": false,
+        "code": "INVALID_INPUT",
+        "message": "Unreachable component"
+      }
+    },
+    {
+      "name": "palette_add_app",
+      "outcome": "OK",
+      "client": false,
+      "saveAllowed": false,
+      "server": {
+        "ok": false,
+        "code": "INVALID_INPUT",
+        "message": "Unreachable component"
+      }
+    },
+    {
+      "name": "palette_add_worker",
+      "outcome": "OK",
+      "client": false,
+      "saveAllowed": false,
+      "server": {
+        "ok": false,
+        "code": "INVALID_INPUT",
+        "message": "Worker must consume exactly one queue; Unreachable component"
+      }
+    },
+    {
+      "name": "palette_add_cache",
+      "outcome": "OK",
+      "client": false,
+      "saveAllowed": false,
+      "server": {
+        "ok": false,
+        "code": "INVALID_INPUT",
+        "message": "Unreachable component"
+      }
+    },
+    {
+      "name": "palette_add_replica",
+      "outcome": "OK",
+      "client": true,
+      "saveAllowed": true,
+      "server": {
+        "ok": true
+      }
+    },
+    {
+      "name": "palette_add_queue",
+      "outcome": "OK",
+      "client": false,
+      "saveAllowed": false,
+      "server": {
+        "ok": false,
+        "code": "INVALID_INPUT",
+        "message": "Queue requires one explicitly scalable worker deployment; Unreachable component"
+      }
+    },
+    {
+      "name": "palette_add_storage",
+      "outcome": "OK",
+      "client": false,
+      "saveAllowed": false,
+      "server": {
+        "ok": false,
+        "code": "INVALID_INPUT",
+        "message": "Unreachable component"
+      }
+    },
+    {
+      "name": "palette_add_external",
+      "outcome": "OK",
+      "client": false,
+      "saveAllowed": false,
+      "server": {
+        "ok": false,
+        "code": "INVALID_INPUT",
+        "message": "Unreachable component"
+      }
+    },
+    {
+      "name": "apply_empty_app_properties",
+      "outcome": "UNSUPPORTED_CAPABILITY",
+      "client": true,
+      "saveAllowed": true,
+      "server": {
+        "ok": true
+      }
+    },
+    {
+      "name": "connected_replica_with_default_profile",
+      "client": true,
+      "saveAllowed": true,
+      "server": {
+        "ok": true
+      }
+    },
+    {
+      "name": "missing_region_operation_routes",
+      "client": false,
+      "saveAllowed": false,
+      "server": {
+        "ok": false,
+        "code": "INVALID_INPUT",
+        "message": "Invalid input: expected string, received undefined"
+      }
+    },
+    {
+      "name": "undo_with_pending_json",
+      "beforeDirty": true,
+      "afterDirty": true,
+      "pendingJsonPreserved": true,
+      "saveAllowedAfterUndo": false
+    },
+    {
+      "name": "inspector_two_profile_versions",
+      "clientValid": true,
+      "server": {
+        "ok": true
+      },
+      "selectedProfileVersion": 2,
+      "expectedServiceTimeMs": 99,
+      "renderedHas99": true,
+      "renderedHas10": false,
+      "renderedHasVersion1": false
+    }
+  ],
+  "sourcePins": {
+    "web/src/lib/region-lab/contract.ts": "8146bead351b51bf395069b21526d107091e3651d70d6d0d4a713e4db5e6c78e",
+    "web/src/lib/region-lab/editor-model.ts": "1ce011c4c704980a315db0e81b3350ef7a9db4b87c4d96209e08dcaeab645cda",
+    "web/src/components/region-lab/regional-canvas.tsx": "291e66a17a27dc5d22c40c5ea83ddcbbd7700fb6f696f6ed2a3ee0e40d1d0780",
+    "web/src/components/region-lab/properties-panel.tsx": "3dc8368d941a94a0a78cb7ec34a717be65b7630f9fd4d7dc19114f90f5bc14ee",
+    "web/src/components/region-lab/region-lab.tsx": "299c50807295b725b03889f807078c76dac71db79e87fdec5fadfefab2bf3ac4",
+    "web/src/styles/region-lab.css": "86d2b5cfb883d5d2620059bf2d4b7220c349cdb8e0980c6eadc1619507227b72",
+    "web/tests/region-lab-m2-editor.test.cjs": "aa288b203d66bf79e14dc8a30dfd50c1ae8ead64514e3d4c5beb5c3185107045"
+  }
+}

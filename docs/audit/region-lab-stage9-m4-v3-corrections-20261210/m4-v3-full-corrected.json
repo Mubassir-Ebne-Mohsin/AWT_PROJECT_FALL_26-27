@@ -1,0 +1,5542 @@
+{
+  "scope": "V3_FULL_OFFLINE_DIAGNOSTIC",
+  "acceptance": false,
+  "physicalProvenanceVerified": false,
+  "rows": [
+    {
+      "options": {
+        "family": "pool-healthy"
+      },
+      "mappingSha256": "88159fc1908b496443b0c820d23e6f3486e0a0f597af800fb273f3d6765aaf0f",
+      "model": {
+        "offeredRequests": 1000,
+        "successfulRequests": 1000,
+        "failedRequests": 0,
+        "unresolvedRequests": 0,
+        "attempts": 1000,
+        "failures": {
+          "QUEUE_FULL": 0,
+          "RATE_LIMITED": 0,
+          "DEADLINE": 0,
+          "UNAVAILABLE": 0,
+          "POOL_QUEUE_FULL": 0,
+          "POOL_TIMEOUT": 0,
+          "CIRCUIT_OPEN": 0
+        },
+        "errorRateRatio": 0,
+        "latency": {
+          "count": 1000,
+          "meanMs": 6,
+          "p50Ms": 6,
+          "p95Ms": 6,
+          "p99Ms": null
+        },
+        "verdict": "pass"
+      },
+      "reference": {
+        "planSha256": "fc4576ddbc9da85c1d33c7f75ab68f6ae17806f16bd47f9ef088199651314b77",
+        "operationallyValid": true,
+        "issues": [],
+        "measured": 1000,
+        "successes": 1000,
+        "errors": 0,
+        "metrics": {
+          "throughputRps": 100,
+          "errorRate": 0,
+          "p50Ms": 6,
+          "p95Ms": 6
+        },
+        "successfulSampleCount": 1000
+      },
+      "projection": {
+        "format": "s9-m4-full-reference-lifecycle-v3",
+        "mappingSha256": "88159fc1908b496443b0c820d23e6f3486e0a0f597af800fb273f3d6765aaf0f",
+        "planSha256": "fc4576ddbc9da85c1d33c7f75ab68f6ae17806f16bd47f9ef088199651314b77",
+        "extensions": {
+          "connectionPools": [
+            {
+              "poolId": "pool",
+              "targetDbNodeId": "database",
+              "calls": 1000,
+              "acquiredImmediate": 1000,
+              "acquiredAfterWait": 0,
+              "acquireTimeouts": 0,
+              "queueRejections": 0,
+              "cancelledWhileWaiting": 0,
+              "setupsStarted": 0,
+              "setupsCompleted": 0,
+              "evictions": 0,
+              "peakInUse": 1,
+              "peakConnecting": 0,
+              "peakWaiting": 0,
+              "occupancyRatio": 0.124975,
+              "acquireWaitMs": {
+                "meanMs": 0,
+                "p50Ms": 0,
+                "p95Ms": 0,
+                "p99Ms": 0,
+                "maxMs": 0
+              },
+              "leaseDurationMs": {
+                "meanMs": 5,
+                "p95Ms": 5
+              },
+              "endState": {
+                "ready": 3,
+                "inUse": 1,
+                "connecting": 0,
+                "waiting": 0
+              },
+              "postDrainState": {
+                "ready": 4,
+                "inUse": 0,
+                "connecting": 0,
+                "waiting": 0,
+                "unfinishedLeasesAtStop": 0,
+                "unfinishedSetupsAtStop": 0
+              }
+            }
+          ],
+          "circuitBreakers": [],
+          "retryBudgets": [],
+          "autoscaleControllers": [],
+          "dnsFailover": null
+        },
+        "coverageComplete": true,
+        "scope": "DECLARED_EXACT_FAMILIES_ONLY_OFFLINE",
+        "acceptance": false,
+        "physicalProvenanceVerified": false
+      },
+      "comparison": {
+        "scope": "FULL_IDEAL_LIFECYCLE_DIAGNOSTIC_NOT_PHYSICAL_ACCEPTANCE",
+        "checks": [
+          {
+            "metric": "extensions.connectionPools.0.poolId",
+            "observed": "pool",
+            "predicted": "pool",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.targetDbNodeId",
+            "observed": "database",
+            "predicted": "database",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.calls",
+            "observed": 1000,
+            "predicted": 1000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquiredImmediate",
+            "observed": 1000,
+            "predicted": 1000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquiredAfterWait",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireTimeouts",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.queueRejections",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.cancelledWhileWaiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.setupsStarted",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.setupsCompleted",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.evictions",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.peakInUse",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.peakConnecting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.peakWaiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.occupancyRatio",
+            "observed": 0.124975,
+            "predicted": 0.124975,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.meanMs",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.p50Ms",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.p95Ms",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.p99Ms",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.maxMs",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.leaseDurationMs.meanMs",
+            "observed": 5,
+            "predicted": 5,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.leaseDurationMs.p95Ms",
+            "observed": 5,
+            "predicted": 5,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.endState.ready",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.endState.inUse",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.endState.connecting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.endState.waiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.ready",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.inUse",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.connecting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.waiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.unfinishedLeasesAtStop",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.unfinishedSetupsAtStop",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover",
+            "observed": null,
+            "predicted": null,
+            "status": "pass"
+          }
+        ],
+        "status": "pass",
+        "coverageComplete": true,
+        "acceptance": false,
+        "physicalProvenanceVerified": false
+      },
+      "cleanupComplete": true,
+      "scope": "OFFLINE_IDEAL_CLOCK_ONLY",
+      "acceptance": false
+    },
+    {
+      "options": {
+        "family": "pool-pressure"
+      },
+      "mappingSha256": "b907e74f127c9597fc5da1d6b1a9ff99f706a920376ccbd88ffb8e2d2db15355",
+      "model": {
+        "offeredRequests": 937,
+        "successfulRequests": 252,
+        "failedRequests": 685,
+        "unresolvedRequests": 0,
+        "attempts": 937,
+        "failures": {
+          "QUEUE_FULL": 0,
+          "RATE_LIMITED": 0,
+          "DEADLINE": 0,
+          "UNAVAILABLE": 0,
+          "POOL_QUEUE_FULL": 315,
+          "POOL_TIMEOUT": 370,
+          "CIRCUIT_OPEN": 0
+        },
+        "errorRateRatio": 0.7310565635005336,
+        "latency": {
+          "count": 252,
+          "meanMs": 126.83270998696946,
+          "p50Ms": 122.66666666666606,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        "verdict": "fail"
+      },
+      "reference": {
+        "planSha256": "30a0563b779dcf7436c6229a0ca3e3660e4470277b0afbb61c738cf516a4cc14",
+        "operationallyValid": true,
+        "issues": [],
+        "measured": 937,
+        "successes": 252,
+        "errors": 685,
+        "metrics": {
+          "throughputRps": 25.2,
+          "errorRate": 0.7310565635005336,
+          "p50Ms": 122.66666666666606,
+          "p95Ms": 140.9999999999999
+        },
+        "successfulSampleCount": 252
+      },
+      "projection": {
+        "format": "s9-m4-full-reference-lifecycle-v3",
+        "mappingSha256": "b907e74f127c9597fc5da1d6b1a9ff99f706a920376ccbd88ffb8e2d2db15355",
+        "planSha256": "30a0563b779dcf7436c6229a0ca3e3660e4470277b0afbb61c738cf516a4cc14",
+        "extensions": {
+          "connectionPools": [
+            {
+              "poolId": "pool",
+              "targetDbNodeId": "database",
+              "calls": 937,
+              "acquiredImmediate": 1,
+              "acquiredAfterWait": 251,
+              "acquireTimeouts": 370,
+              "queueRejections": 315,
+              "cancelledWhileWaiting": 0,
+              "setupsStarted": 0,
+              "setupsCompleted": 0,
+              "evictions": 0,
+              "peakInUse": 1,
+              "peakConnecting": 0,
+              "peakWaiting": 16,
+              "occupancyRatio": 0.9997333333333334,
+              "acquireWaitMs": {
+                "meanMs": 85.83270998696901,
+                "p50Ms": 81.66666666666606,
+                "p95Ms": 99.99999999999989,
+                "p99Ms": 99.99999999999994,
+                "maxMs": 99.99999999999999
+              },
+              "leaseDurationMs": {
+                "meanMs": 40,
+                "p95Ms": 40
+              },
+              "endState": {
+                "ready": 0,
+                "inUse": 1,
+                "connecting": 0,
+                "waiting": 2
+              },
+              "postDrainState": {
+                "ready": 1,
+                "inUse": 0,
+                "connecting": 0,
+                "waiting": 0,
+                "unfinishedLeasesAtStop": 0,
+                "unfinishedSetupsAtStop": 0
+              }
+            }
+          ],
+          "circuitBreakers": [],
+          "retryBudgets": [],
+          "autoscaleControllers": [],
+          "dnsFailover": null
+        },
+        "coverageComplete": true,
+        "scope": "DECLARED_EXACT_FAMILIES_ONLY_OFFLINE",
+        "acceptance": false,
+        "physicalProvenanceVerified": false
+      },
+      "comparison": {
+        "scope": "FULL_IDEAL_LIFECYCLE_DIAGNOSTIC_NOT_PHYSICAL_ACCEPTANCE",
+        "checks": [
+          {
+            "metric": "extensions.connectionPools.0.poolId",
+            "observed": "pool",
+            "predicted": "pool",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.targetDbNodeId",
+            "observed": "database",
+            "predicted": "database",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.calls",
+            "observed": 937,
+            "predicted": 937,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquiredImmediate",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquiredAfterWait",
+            "observed": 251,
+            "predicted": 251,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireTimeouts",
+            "observed": 370,
+            "predicted": 370,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.queueRejections",
+            "observed": 315,
+            "predicted": 315,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.cancelledWhileWaiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.setupsStarted",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.setupsCompleted",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.evictions",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.peakInUse",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.peakConnecting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.peakWaiting",
+            "observed": 16,
+            "predicted": 16,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.occupancyRatio",
+            "observed": 0.9997333333333334,
+            "predicted": 0.9997333333333334,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.meanMs",
+            "observed": 85.83270998696901,
+            "predicted": 85.83270998696946,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.p50Ms",
+            "observed": 81.66666666666606,
+            "predicted": 81.66666666666606,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.p95Ms",
+            "observed": 99.99999999999989,
+            "predicted": 99.99999999999989,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.p99Ms",
+            "observed": 99.99999999999994,
+            "predicted": 99.99999999999994,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.maxMs",
+            "observed": 99.99999999999999,
+            "predicted": 99.99999999999999,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.leaseDurationMs.meanMs",
+            "observed": 40,
+            "predicted": 40,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.leaseDurationMs.p95Ms",
+            "observed": 40,
+            "predicted": 40,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.endState.ready",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.endState.inUse",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.endState.connecting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.endState.waiting",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.ready",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.inUse",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.connecting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.waiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.unfinishedLeasesAtStop",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.unfinishedSetupsAtStop",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover",
+            "observed": null,
+            "predicted": null,
+            "status": "pass"
+          }
+        ],
+        "status": "pass",
+        "coverageComplete": true,
+        "acceptance": false,
+        "physicalProvenanceVerified": false
+      },
+      "cleanupComplete": true,
+      "scope": "OFFLINE_IDEAL_CLOCK_ONLY",
+      "acceptance": false
+    },
+    {
+      "options": {
+        "family": "breaker-retry"
+      },
+      "mappingSha256": "5a154a3ba97c7a55499ee90b00ba3a5b44fc362c1af1dd7f4682a78a868db587",
+      "model": {
+        "offeredRequests": 937,
+        "successfulRequests": 198,
+        "failedRequests": 739,
+        "unresolvedRequests": 0,
+        "attempts": 1001,
+        "failures": {
+          "QUEUE_FULL": 0,
+          "RATE_LIMITED": 0,
+          "DEADLINE": 0,
+          "UNAVAILABLE": 0,
+          "POOL_QUEUE_FULL": 0,
+          "POOL_TIMEOUT": 10,
+          "CIRCUIT_OPEN": 729
+        },
+        "errorRateRatio": 0.7886872998932765,
+        "latency": {
+          "count": 198,
+          "meanMs": 47.202731759305365,
+          "p50Ms": 41,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        "verdict": "fail"
+      },
+      "reference": {
+        "planSha256": "4f30e5a6039762ddff3c891740c783d5b4e1b92825d095b64ddc056fe38b5427",
+        "operationallyValid": true,
+        "issues": [],
+        "measured": 937,
+        "successes": 198,
+        "errors": 739,
+        "metrics": {
+          "throughputRps": 19.8,
+          "errorRate": 0.7886872998932765,
+          "p50Ms": 41,
+          "p95Ms": 114.33333333333326
+        },
+        "successfulSampleCount": 198
+      },
+      "projection": {
+        "format": "s9-m4-full-reference-lifecycle-v3",
+        "mappingSha256": "5a154a3ba97c7a55499ee90b00ba3a5b44fc362c1af1dd7f4682a78a868db587",
+        "planSha256": "4f30e5a6039762ddff3c891740c783d5b4e1b92825d095b64ddc056fe38b5427",
+        "extensions": {
+          "connectionPools": [
+            {
+              "poolId": "pool",
+              "targetDbNodeId": "database",
+              "calls": 272,
+              "acquiredImmediate": 181,
+              "acquiredAfterWait": 17,
+              "acquireTimeouts": 69,
+              "queueRejections": 5,
+              "cancelledWhileWaiting": 0,
+              "setupsStarted": 0,
+              "setupsCompleted": 0,
+              "evictions": 0,
+              "peakInUse": 1,
+              "peakConnecting": 0,
+              "peakWaiting": 16,
+              "occupancyRatio": 0.7919,
+              "acquireWaitMs": {
+                "meanMs": 6.202731759305367,
+                "p50Ms": 0,
+                "p95Ms": 73.33333333333326,
+                "p99Ms": 99.75693199965917,
+                "maxMs": 99.99999999999999
+              },
+              "leaseDurationMs": {
+                "meanMs": 40,
+                "p95Ms": 40
+              },
+              "endState": {
+                "ready": 0,
+                "inUse": 1,
+                "connecting": 0,
+                "waiting": 0
+              },
+              "postDrainState": {
+                "ready": 1,
+                "inUse": 0,
+                "connecting": 0,
+                "waiting": 0,
+                "unfinishedLeasesAtStop": 0,
+                "unfinishedSetupsAtStop": 0
+              }
+            }
+          ],
+          "circuitBreakers": [
+            {
+              "breakerId": "breaker",
+              "edgeId": "primary_pool",
+              "admittedCalls": 272,
+              "rejectedOpenCalls": 729,
+              "probesAdmitted": 5,
+              "probesSucceeded": 5,
+              "probesFailed": 0,
+              "staleEpochCompletions": 84,
+              "transitionsToOpen": 5,
+              "transitionsToHalfOpen": 5,
+              "transitionsToClosed": 5,
+              "timeOpenMs": 2500,
+              "timeHalfOpenMs": 249.480778505976,
+              "timelineTruncated": false,
+              "droppedTimelineEntries": 0,
+              "stateTimeline": [
+                [
+                  62,
+                  1
+                ],
+                [
+                  562,
+                  2
+                ],
+                [
+                  602,
+                  0
+                ],
+                [
+                  666,
+                  1
+                ],
+                [
+                  1166,
+                  2
+                ],
+                [
+                  1209,
+                  0
+                ],
+                [
+                  1272,
+                  1
+                ],
+                [
+                  1772,
+                  2
+                ],
+                [
+                  1816,
+                  0
+                ],
+                [
+                  1879,
+                  1
+                ],
+                [
+                  2379,
+                  2
+                ],
+                [
+                  2422,
+                  0
+                ],
+                [
+                  2541,
+                  1
+                ],
+                [
+                  3041,
+                  2
+                ],
+                [
+                  3121,
+                  0
+                ]
+              ]
+            }
+          ],
+          "retryBudgets": [
+            {
+              "budgetId": "retry_budget",
+              "scopeKind": "global",
+              "scopeTarget": "global",
+              "firstAttempts": 937,
+              "retriesRequested": 74,
+              "retriesGranted": 64,
+              "retriesSuppressedByBudget": 10,
+              "retriesSuppressedByDeadline": 0,
+              "retriesSuppressedByPolicy": 729,
+              "amplificationRatio": 1.0683030949839916,
+              "minTokensObserved": 0,
+              "endTokens": 10
+            }
+          ],
+          "autoscaleControllers": [],
+          "dnsFailover": null
+        },
+        "coverageComplete": true,
+        "scope": "DECLARED_EXACT_FAMILIES_ONLY_OFFLINE",
+        "acceptance": false,
+        "physicalProvenanceVerified": false
+      },
+      "comparison": {
+        "scope": "FULL_IDEAL_LIFECYCLE_DIAGNOSTIC_NOT_PHYSICAL_ACCEPTANCE",
+        "checks": [
+          {
+            "metric": "extensions.connectionPools.0.poolId",
+            "observed": "pool",
+            "predicted": "pool",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.targetDbNodeId",
+            "observed": "database",
+            "predicted": "database",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.calls",
+            "observed": 272,
+            "predicted": 272,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquiredImmediate",
+            "observed": 181,
+            "predicted": 181,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquiredAfterWait",
+            "observed": 17,
+            "predicted": 17,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireTimeouts",
+            "observed": 69,
+            "predicted": 69,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.queueRejections",
+            "observed": 5,
+            "predicted": 5,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.cancelledWhileWaiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.setupsStarted",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.setupsCompleted",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.evictions",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.peakInUse",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.peakConnecting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.peakWaiting",
+            "observed": 16,
+            "predicted": 16,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.occupancyRatio",
+            "observed": 0.7919,
+            "predicted": 0.7919,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.meanMs",
+            "observed": 6.202731759305367,
+            "predicted": 6.202731759305365,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.p50Ms",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.p95Ms",
+            "observed": 73.33333333333326,
+            "predicted": 73.33333333333326,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.p99Ms",
+            "observed": 99.75693199965917,
+            "predicted": 99.75693199965917,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.maxMs",
+            "observed": 99.99999999999999,
+            "predicted": 99.99999999999999,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.leaseDurationMs.meanMs",
+            "observed": 40,
+            "predicted": 40,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.leaseDurationMs.p95Ms",
+            "observed": 40,
+            "predicted": 40,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.endState.ready",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.endState.inUse",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.endState.connecting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.endState.waiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.ready",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.inUse",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.connecting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.waiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.unfinishedLeasesAtStop",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.unfinishedSetupsAtStop",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.breakerId",
+            "observed": "breaker",
+            "predicted": "breaker",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.edgeId",
+            "observed": "primary_pool",
+            "predicted": "primary_pool",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.admittedCalls",
+            "observed": 272,
+            "predicted": 272,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.rejectedOpenCalls",
+            "observed": 729,
+            "predicted": 729,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.probesAdmitted",
+            "observed": 5,
+            "predicted": 5,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.probesSucceeded",
+            "observed": 5,
+            "predicted": 5,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.probesFailed",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.staleEpochCompletions",
+            "observed": 84,
+            "predicted": 84,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.transitionsToOpen",
+            "observed": 5,
+            "predicted": 5,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.transitionsToHalfOpen",
+            "observed": 5,
+            "predicted": 5,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.transitionsToClosed",
+            "observed": 5,
+            "predicted": 5,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.timeOpenMs",
+            "observed": 2500,
+            "predicted": 2500,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.timeHalfOpenMs",
+            "observed": 249.480778505976,
+            "predicted": 249.480778505976,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.timelineTruncated",
+            "observed": false,
+            "predicted": false,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.droppedTimelineEntries",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.0.0",
+            "observed": 62,
+            "predicted": 62,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.0.1",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.1.0",
+            "observed": 562,
+            "predicted": 562,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.1.1",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.2.0",
+            "observed": 602,
+            "predicted": 602,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.2.1",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.3.0",
+            "observed": 666,
+            "predicted": 666,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.3.1",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.4.0",
+            "observed": 1166,
+            "predicted": 1166,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.4.1",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.5.0",
+            "observed": 1209,
+            "predicted": 1209,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.5.1",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.6.0",
+            "observed": 1272,
+            "predicted": 1272,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.6.1",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.7.0",
+            "observed": 1772,
+            "predicted": 1772,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.7.1",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.8.0",
+            "observed": 1816,
+            "predicted": 1816,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.8.1",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.9.0",
+            "observed": 1879,
+            "predicted": 1879,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.9.1",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.10.0",
+            "observed": 2379,
+            "predicted": 2379,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.10.1",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.11.0",
+            "observed": 2422,
+            "predicted": 2422,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.11.1",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.12.0",
+            "observed": 2541,
+            "predicted": 2541,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.12.1",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.13.0",
+            "observed": 3041,
+            "predicted": 3041,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.13.1",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.14.0",
+            "observed": 3121,
+            "predicted": 3121,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.14.1",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.retryBudgets.0.budgetId",
+            "observed": "retry_budget",
+            "predicted": "retry_budget",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.retryBudgets.0.scopeKind",
+            "observed": "global",
+            "predicted": "global",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.retryBudgets.0.scopeTarget",
+            "observed": "global",
+            "predicted": "global",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.retryBudgets.0.firstAttempts",
+            "observed": 937,
+            "predicted": 937,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.retryBudgets.0.retriesRequested",
+            "observed": 74,
+            "predicted": 74,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.retryBudgets.0.retriesGranted",
+            "observed": 64,
+            "predicted": 64,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.retryBudgets.0.retriesSuppressedByBudget",
+            "observed": 10,
+            "predicted": 10,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.retryBudgets.0.retriesSuppressedByDeadline",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.retryBudgets.0.retriesSuppressedByPolicy",
+            "observed": 729,
+            "predicted": 729,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.retryBudgets.0.amplificationRatio",
+            "observed": 1.0683030949839916,
+            "predicted": 1.0683030949839916,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.retryBudgets.0.minTokensObserved",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.retryBudgets.0.endTokens",
+            "observed": 10,
+            "predicted": 10,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover",
+            "observed": null,
+            "predicted": null,
+            "status": "pass"
+          }
+        ],
+        "status": "pass",
+        "coverageComplete": true,
+        "acceptance": false,
+        "physicalProvenanceVerified": false
+      },
+      "cleanupComplete": true,
+      "scope": "OFFLINE_IDEAL_CLOCK_ONLY",
+      "acceptance": false
+    },
+    {
+      "options": {
+        "family": "autoscale-ramp"
+      },
+      "mappingSha256": "77fbe96714a88b9ea54afdfe7dbef70440d0344cefbbe51e316dada9c45a069d",
+      "model": {
+        "offeredRequests": 1000,
+        "successfulRequests": 1000,
+        "failedRequests": 0,
+        "unresolvedRequests": 0,
+        "attempts": 1000,
+        "failures": {
+          "QUEUE_FULL": 0,
+          "RATE_LIMITED": 0,
+          "DEADLINE": 0,
+          "UNAVAILABLE": 0,
+          "POOL_QUEUE_FULL": 0,
+          "POOL_TIMEOUT": 0,
+          "CIRCUIT_OPEN": 0
+        },
+        "errorRateRatio": 0,
+        "latency": {
+          "count": 1000,
+          "meanMs": 25,
+          "p50Ms": 25,
+          "p95Ms": 25,
+          "p99Ms": null
+        },
+        "verdict": "pass"
+      },
+      "reference": {
+        "planSha256": "8e8a1628efd34332977045ae92fa8b9ab6456836ee673dac4161c2388b627e98",
+        "operationallyValid": true,
+        "issues": [],
+        "measured": 1000,
+        "successes": 1000,
+        "errors": 0,
+        "metrics": {
+          "throughputRps": 100,
+          "errorRate": 0,
+          "p50Ms": 25,
+          "p95Ms": 25
+        },
+        "successfulSampleCount": 1000
+      },
+      "projection": {
+        "format": "s9-m4-full-reference-lifecycle-v3",
+        "mappingSha256": "77fbe96714a88b9ea54afdfe7dbef70440d0344cefbbe51e316dada9c45a069d",
+        "planSha256": "8e8a1628efd34332977045ae92fa8b9ab6456836ee673dac4161c2388b627e98",
+        "extensions": {
+          "connectionPools": [
+            {
+              "poolId": "pool",
+              "targetDbNodeId": "database",
+              "calls": 1000,
+              "acquiredImmediate": 1000,
+              "acquiredAfterWait": 0,
+              "acquireTimeouts": 0,
+              "queueRejections": 0,
+              "cancelledWhileWaiting": 0,
+              "setupsStarted": 0,
+              "setupsCompleted": 0,
+              "evictions": 0,
+              "peakInUse": 1,
+              "peakConnecting": 0,
+              "peakWaiting": 0,
+              "occupancyRatio": 0.12443813424034529,
+              "acquireWaitMs": {
+                "meanMs": 0,
+                "p50Ms": 0,
+                "p95Ms": 0,
+                "p99Ms": 0,
+                "maxMs": 0
+              },
+              "leaseDurationMs": {
+                "meanMs": 5,
+                "p95Ms": 5
+              },
+              "endState": {
+                "ready": 3,
+                "inUse": 1,
+                "connecting": 0,
+                "waiting": 0
+              },
+              "postDrainState": {
+                "ready": 4,
+                "inUse": 0,
+                "connecting": 0,
+                "waiting": 0,
+                "unfinishedLeasesAtStop": 0,
+                "unfinishedSetupsAtStop": 0
+              }
+            }
+          ],
+          "circuitBreakers": [],
+          "retryBudgets": [],
+          "autoscaleControllers": [
+            {
+              "controllerId": "autoscaler",
+              "targetNodeId": "primary",
+              "evaluations": 9,
+              "scaleUpDecisions": 3,
+              "scaleDownDecisions": 0,
+              "replicasStarted": 3,
+              "replicasReady": 3,
+              "replicasDrainedClean": 0,
+              "replicasForceTerminated": 0,
+              "callsAbortedOnForceDrain": 0,
+              "minReadyReplicas": 1,
+              "maxReadyReplicas": 4,
+              "endReplicas": {
+                "desired": 4,
+                "ready": 4,
+                "starting": 0,
+                "draining": 0
+              },
+              "timelineTruncated": false,
+              "droppedTimelineEntries": 0,
+              "timeline": [
+                [
+                  1000,
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  2000,
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  3000,
+                  2,
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  3500,
+                  2,
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  4000,
+                  3,
+                  2,
+                  1,
+                  0
+                ],
+                [
+                  4500,
+                  3,
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  5000,
+                  3,
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  6000,
+                  3,
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  7000,
+                  3,
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  8000,
+                  4,
+                  3,
+                  1,
+                  0
+                ],
+                [
+                  8500,
+                  4,
+                  4,
+                  0,
+                  0
+                ],
+                [
+                  9000,
+                  4,
+                  4,
+                  0,
+                  0
+                ]
+              ]
+            }
+          ],
+          "dnsFailover": null
+        },
+        "coverageComplete": true,
+        "scope": "DECLARED_EXACT_FAMILIES_ONLY_OFFLINE",
+        "acceptance": false,
+        "physicalProvenanceVerified": false
+      },
+      "comparison": {
+        "scope": "FULL_IDEAL_LIFECYCLE_DIAGNOSTIC_NOT_PHYSICAL_ACCEPTANCE",
+        "checks": [
+          {
+            "metric": "extensions.connectionPools.0.poolId",
+            "observed": "pool",
+            "predicted": "pool",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.targetDbNodeId",
+            "observed": "database",
+            "predicted": "database",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.calls",
+            "observed": 1000,
+            "predicted": 1000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquiredImmediate",
+            "observed": 1000,
+            "predicted": 1000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquiredAfterWait",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireTimeouts",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.queueRejections",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.cancelledWhileWaiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.setupsStarted",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.setupsCompleted",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.evictions",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.peakInUse",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.peakConnecting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.peakWaiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.occupancyRatio",
+            "observed": 0.12443813424034529,
+            "predicted": 0.12443813424034529,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.meanMs",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.p50Ms",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.p95Ms",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.p99Ms",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.maxMs",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.leaseDurationMs.meanMs",
+            "observed": 5,
+            "predicted": 5,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.leaseDurationMs.p95Ms",
+            "observed": 5,
+            "predicted": 5,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.endState.ready",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.endState.inUse",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.endState.connecting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.endState.waiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.ready",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.inUse",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.connecting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.waiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.unfinishedLeasesAtStop",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.unfinishedSetupsAtStop",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.controllerId",
+            "observed": "autoscaler",
+            "predicted": "autoscaler",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.targetNodeId",
+            "observed": "primary",
+            "predicted": "primary",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.evaluations",
+            "observed": 9,
+            "predicted": 9,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.scaleUpDecisions",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.scaleDownDecisions",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.replicasStarted",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.replicasReady",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.replicasDrainedClean",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.replicasForceTerminated",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.callsAbortedOnForceDrain",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.minReadyReplicas",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.maxReadyReplicas",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.endReplicas.desired",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.endReplicas.ready",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.endReplicas.starting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.endReplicas.draining",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timelineTruncated",
+            "observed": false,
+            "predicted": false,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.droppedTimelineEntries",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.0.0",
+            "observed": 1000,
+            "predicted": 1000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.0.1",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.0.2",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.0.3",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.0.4",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.1.0",
+            "observed": 2000,
+            "predicted": 2000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.1.1",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.1.2",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.1.3",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.1.4",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.2.0",
+            "observed": 3000,
+            "predicted": 3000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.2.1",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.2.2",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.2.3",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.2.4",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.3.0",
+            "observed": 3500,
+            "predicted": 3500,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.3.1",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.3.2",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.3.3",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.3.4",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.4.0",
+            "observed": 4000,
+            "predicted": 4000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.4.1",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.4.2",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.4.3",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.4.4",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.5.0",
+            "observed": 4500,
+            "predicted": 4500,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.5.1",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.5.2",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.5.3",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.5.4",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.6.0",
+            "observed": 5000,
+            "predicted": 5000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.6.1",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.6.2",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.6.3",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.6.4",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.7.0",
+            "observed": 6000,
+            "predicted": 6000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.7.1",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.7.2",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.7.3",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.7.4",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.8.0",
+            "observed": 7000,
+            "predicted": 7000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.8.1",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.8.2",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.8.3",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.8.4",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.9.0",
+            "observed": 8000,
+            "predicted": 8000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.9.1",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.9.2",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.9.3",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.9.4",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.10.0",
+            "observed": 8500,
+            "predicted": 8500,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.10.1",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.10.2",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.10.3",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.10.4",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.11.0",
+            "observed": 9000,
+            "predicted": 9000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.11.1",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.11.2",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.11.3",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.11.4",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover",
+            "observed": null,
+            "predicted": null,
+            "status": "pass"
+          }
+        ],
+        "status": "pass",
+        "coverageComplete": true,
+        "acceptance": false,
+        "physicalProvenanceVerified": false
+      },
+      "cleanupComplete": true,
+      "scope": "OFFLINE_IDEAL_CLOCK_ONLY",
+      "acceptance": false
+    },
+    {
+      "options": {
+        "family": "dns-no-fallback"
+      },
+      "mappingSha256": "2037a10fa9888dc1fb813b870d8fb967196fef9b2347d3f02de543929666c70d",
+      "model": {
+        "offeredRequests": 1000,
+        "successfulRequests": 799,
+        "failedRequests": 201,
+        "unresolvedRequests": 0,
+        "attempts": 1000,
+        "failures": {
+          "QUEUE_FULL": 0,
+          "RATE_LIMITED": 0,
+          "DEADLINE": 0,
+          "UNAVAILABLE": 201,
+          "POOL_QUEUE_FULL": 0,
+          "POOL_TIMEOUT": 0,
+          "CIRCUIT_OPEN": 0
+        },
+        "errorRateRatio": 0.201,
+        "latency": {
+          "count": 799,
+          "meanMs": 6.025031289111389,
+          "p50Ms": 6,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        "verdict": "fail"
+      },
+      "reference": {
+        "planSha256": "9a90fb119b4d55ffc4bfd5bbc0a5339799f2d74ac80ce311319f3f4a94a2830a",
+        "operationallyValid": true,
+        "issues": [],
+        "measured": 1000,
+        "successes": 799,
+        "errors": 201,
+        "metrics": {
+          "throughputRps": 79.9,
+          "errorRate": 0.201,
+          "p50Ms": 6,
+          "p95Ms": 6
+        },
+        "successfulSampleCount": 799
+      },
+      "projection": {
+        "format": "s9-m4-full-reference-lifecycle-v3",
+        "mappingSha256": "2037a10fa9888dc1fb813b870d8fb967196fef9b2347d3f02de543929666c70d",
+        "planSha256": "9a90fb119b4d55ffc4bfd5bbc0a5339799f2d74ac80ce311319f3f4a94a2830a",
+        "extensions": {
+          "connectionPools": [
+            {
+              "poolId": "pool",
+              "targetDbNodeId": "database",
+              "calls": 800,
+              "acquiredImmediate": 800,
+              "acquiredAfterWait": 0,
+              "acquireTimeouts": 0,
+              "queueRejections": 0,
+              "cancelledWhileWaiting": 0,
+              "setupsStarted": 0,
+              "setupsCompleted": 0,
+              "evictions": 0,
+              "peakInUse": 2,
+              "peakConnecting": 0,
+              "peakWaiting": 0,
+              "occupancyRatio": 0.099975,
+              "acquireWaitMs": {
+                "meanMs": 0,
+                "p50Ms": 0,
+                "p95Ms": 0,
+                "p99Ms": 0,
+                "maxMs": 0
+              },
+              "leaseDurationMs": {
+                "meanMs": 5,
+                "p95Ms": 5
+              },
+              "endState": {
+                "ready": 3,
+                "inUse": 1,
+                "connecting": 0,
+                "waiting": 0
+              },
+              "postDrainState": {
+                "ready": 4,
+                "inUse": 0,
+                "connecting": 0,
+                "waiting": 0,
+                "unfinishedLeasesAtStop": 0,
+                "unfinishedSetupsAtStop": 0
+              }
+            }
+          ],
+          "circuitBreakers": [],
+          "retryBudgets": [],
+          "autoscaleControllers": [],
+          "dnsFailover": {
+            "totalResolutions": 1000,
+            "cacheHits": 998,
+            "cacheMisses": 2,
+            "coalescedWaiters": 0,
+            "lookupDeadlineExpiries": 0,
+            "requestsSentToStaleAnswer": 200,
+            "authoritativeAnswerChanges": 4,
+            "perCohort": [
+              {
+                "cohortId": "cohort",
+                "region": "us-east",
+                "hits": 998,
+                "misses": 2,
+                "staleRequests": 200,
+                "answerChanges": 0,
+                "avgLookupMs": 10
+              },
+              {
+                "cohortId": "unused_eu_cohort",
+                "region": "eu-west",
+                "hits": 0,
+                "misses": 0,
+                "staleRequests": 0,
+                "answerChanges": 0,
+                "avgLookupMs": 0
+              }
+            ],
+            "timelineTruncated": false,
+            "droppedTimelineEntries": 0,
+            "timeline": [
+              [
+                0,
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                2,
+                0
+              ],
+              [
+                2000,
+                -1,
+                3,
+                1
+              ],
+              [
+                2000,
+                -1,
+                3,
+                1
+              ],
+              [
+                4000,
+                -1,
+                2,
+                2
+              ],
+              [
+                4000,
+                -1,
+                2,
+                2
+              ],
+              [
+                4015,
+                0,
+                2,
+                3
+              ],
+              [
+                8025,
+                0,
+                2,
+                3
+              ]
+            ]
+          }
+        },
+        "coverageComplete": true,
+        "scope": "DECLARED_EXACT_FAMILIES_ONLY_OFFLINE",
+        "acceptance": false,
+        "physicalProvenanceVerified": false
+      },
+      "comparison": {
+        "scope": "FULL_IDEAL_LIFECYCLE_DIAGNOSTIC_NOT_PHYSICAL_ACCEPTANCE",
+        "checks": [
+          {
+            "metric": "extensions.connectionPools.0.poolId",
+            "observed": "pool",
+            "predicted": "pool",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.targetDbNodeId",
+            "observed": "database",
+            "predicted": "database",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.calls",
+            "observed": 800,
+            "predicted": 800,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquiredImmediate",
+            "observed": 800,
+            "predicted": 800,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquiredAfterWait",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireTimeouts",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.queueRejections",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.cancelledWhileWaiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.setupsStarted",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.setupsCompleted",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.evictions",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.peakInUse",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.peakConnecting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.peakWaiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.occupancyRatio",
+            "observed": 0.099975,
+            "predicted": 0.099975,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.meanMs",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.p50Ms",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.p95Ms",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.p99Ms",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.maxMs",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.leaseDurationMs.meanMs",
+            "observed": 5,
+            "predicted": 5,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.leaseDurationMs.p95Ms",
+            "observed": 5,
+            "predicted": 5,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.endState.ready",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.endState.inUse",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.endState.connecting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.endState.waiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.ready",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.inUse",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.connecting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.waiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.unfinishedLeasesAtStop",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.unfinishedSetupsAtStop",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.totalResolutions",
+            "observed": 1000,
+            "predicted": 1000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.cacheHits",
+            "observed": 998,
+            "predicted": 998,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.cacheMisses",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.coalescedWaiters",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.lookupDeadlineExpiries",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.requestsSentToStaleAnswer",
+            "observed": 200,
+            "predicted": 200,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.authoritativeAnswerChanges",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.0.cohortId",
+            "observed": "cohort",
+            "predicted": "cohort",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.0.region",
+            "observed": "us-east",
+            "predicted": "us-east",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.0.hits",
+            "observed": 998,
+            "predicted": 998,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.0.misses",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.0.staleRequests",
+            "observed": 200,
+            "predicted": 200,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.0.answerChanges",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.0.avgLookupMs",
+            "observed": 10,
+            "predicted": 10,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.1.cohortId",
+            "observed": "unused_eu_cohort",
+            "predicted": "unused_eu_cohort",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.1.region",
+            "observed": "eu-west",
+            "predicted": "eu-west",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.1.hits",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.1.misses",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.1.staleRequests",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.1.answerChanges",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.1.avgLookupMs",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timelineTruncated",
+            "observed": false,
+            "predicted": false,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.droppedTimelineEntries",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.0.0",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.0.1",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.0.2",
+            "observed": 2,
+            "predicted": 4,
+            "status": "fail"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.0.3",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.1.0",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.1.1",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.1.2",
+            "observed": 2,
+            "predicted": 4,
+            "status": "fail"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.1.3",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.2.0",
+            "observed": 2000,
+            "predicted": 2000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.2.1",
+            "observed": -1,
+            "predicted": -1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.2.2",
+            "observed": 3,
+            "predicted": 5,
+            "status": "fail"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.2.3",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.3.0",
+            "observed": 2000,
+            "predicted": 2000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.3.1",
+            "observed": -1,
+            "predicted": -1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.3.2",
+            "observed": 3,
+            "predicted": 5,
+            "status": "fail"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.3.3",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.4.0",
+            "observed": 4000,
+            "predicted": 4000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.4.1",
+            "observed": -1,
+            "predicted": -1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.4.2",
+            "observed": 2,
+            "predicted": 4,
+            "status": "fail"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.4.3",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.5.0",
+            "observed": 4000,
+            "predicted": 4000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.5.1",
+            "observed": -1,
+            "predicted": -1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.5.2",
+            "observed": 2,
+            "predicted": 4,
+            "status": "fail"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.5.3",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.6.0",
+            "observed": 4015,
+            "predicted": 4015,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.6.1",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.6.2",
+            "observed": 2,
+            "predicted": 4,
+            "status": "fail"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.6.3",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.7.0",
+            "observed": 8025,
+            "predicted": 8025,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.7.1",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.7.2",
+            "observed": 2,
+            "predicted": 4,
+            "status": "fail"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.7.3",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          }
+        ],
+        "status": "fail",
+        "coverageComplete": true,
+        "acceptance": false,
+        "physicalProvenanceVerified": false
+      },
+      "cleanupComplete": true,
+      "scope": "OFFLINE_IDEAL_CLOCK_ONLY",
+      "acceptance": false
+    },
+    {
+      "options": {
+        "family": "dns-fallback"
+      },
+      "mappingSha256": "d8d283135babe9d1163627a84dc4e3c52d63f4aaf8b5cd22cf3f1316b1aa7838",
+      "model": {
+        "offeredRequests": 1000,
+        "successfulRequests": 939,
+        "failedRequests": 61,
+        "unresolvedRequests": 0,
+        "attempts": 1000,
+        "failures": {
+          "QUEUE_FULL": 0,
+          "RATE_LIMITED": 0,
+          "DEADLINE": 0,
+          "UNAVAILABLE": 61,
+          "POOL_QUEUE_FULL": 0,
+          "POOL_TIMEOUT": 0,
+          "CIRCUIT_OPEN": 0
+        },
+        "errorRateRatio": 0.061,
+        "latency": {
+          "count": 939,
+          "meanMs": 6.021299254526092,
+          "p50Ms": 6,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        "verdict": "fail"
+      },
+      "reference": {
+        "planSha256": "bd5c9da5eda2cfa384b8d451224943bd3d47e14af7423f37e6a15e7237059b1a",
+        "operationallyValid": true,
+        "issues": [],
+        "measured": 1000,
+        "successes": 939,
+        "errors": 61,
+        "metrics": {
+          "throughputRps": 93.9,
+          "errorRate": 0.061,
+          "p50Ms": 6,
+          "p95Ms": 6
+        },
+        "successfulSampleCount": 939
+      },
+      "projection": {
+        "format": "s9-m4-full-reference-lifecycle-v3",
+        "mappingSha256": "d8d283135babe9d1163627a84dc4e3c52d63f4aaf8b5cd22cf3f1316b1aa7838",
+        "planSha256": "bd5c9da5eda2cfa384b8d451224943bd3d47e14af7423f37e6a15e7237059b1a",
+        "extensions": {
+          "connectionPools": [
+            {
+              "poolId": "pool",
+              "targetDbNodeId": "database",
+              "calls": 940,
+              "acquiredImmediate": 940,
+              "acquiredAfterWait": 0,
+              "acquireTimeouts": 0,
+              "queueRejections": 0,
+              "cancelledWhileWaiting": 0,
+              "setupsStarted": 0,
+              "setupsCompleted": 0,
+              "evictions": 0,
+              "peakInUse": 2,
+              "peakConnecting": 0,
+              "peakWaiting": 0,
+              "occupancyRatio": 0.117475,
+              "acquireWaitMs": {
+                "meanMs": 0,
+                "p50Ms": 0,
+                "p95Ms": 0,
+                "p99Ms": 0,
+                "maxMs": 0
+              },
+              "leaseDurationMs": {
+                "meanMs": 5,
+                "p95Ms": 5
+              },
+              "endState": {
+                "ready": 3,
+                "inUse": 1,
+                "connecting": 0,
+                "waiting": 0
+              },
+              "postDrainState": {
+                "ready": 4,
+                "inUse": 0,
+                "connecting": 0,
+                "waiting": 0,
+                "unfinishedLeasesAtStop": 0,
+                "unfinishedSetupsAtStop": 0
+              }
+            }
+          ],
+          "circuitBreakers": [],
+          "retryBudgets": [],
+          "autoscaleControllers": [],
+          "dnsFailover": {
+            "totalResolutions": 1000,
+            "cacheHits": 998,
+            "cacheMisses": 2,
+            "coalescedWaiters": 0,
+            "lookupDeadlineExpiries": 0,
+            "requestsSentToStaleAnswer": 200,
+            "authoritativeAnswerChanges": 4,
+            "perCohort": [
+              {
+                "cohortId": "cohort",
+                "region": "us-east",
+                "hits": 998,
+                "misses": 2,
+                "staleRequests": 200,
+                "answerChanges": 0,
+                "avgLookupMs": 10
+              },
+              {
+                "cohortId": "unused_eu_cohort",
+                "region": "eu-west",
+                "hits": 0,
+                "misses": 0,
+                "staleRequests": 0,
+                "answerChanges": 0,
+                "avgLookupMs": 0
+              }
+            ],
+            "timelineTruncated": false,
+            "droppedTimelineEntries": 0,
+            "timeline": [
+              [
+                0,
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                2,
+                0
+              ],
+              [
+                2000,
+                -1,
+                3,
+                1
+              ],
+              [
+                2000,
+                -1,
+                3,
+                1
+              ],
+              [
+                4000,
+                -1,
+                2,
+                2
+              ],
+              [
+                4000,
+                -1,
+                2,
+                2
+              ],
+              [
+                4015,
+                0,
+                2,
+                3
+              ],
+              [
+                8025,
+                0,
+                2,
+                3
+              ]
+            ]
+          }
+        },
+        "coverageComplete": true,
+        "scope": "DECLARED_EXACT_FAMILIES_ONLY_OFFLINE",
+        "acceptance": false,
+        "physicalProvenanceVerified": false
+      },
+      "comparison": {
+        "scope": "FULL_IDEAL_LIFECYCLE_DIAGNOSTIC_NOT_PHYSICAL_ACCEPTANCE",
+        "checks": [
+          {
+            "metric": "extensions.connectionPools.0.poolId",
+            "observed": "pool",
+            "predicted": "pool",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.targetDbNodeId",
+            "observed": "database",
+            "predicted": "database",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.calls",
+            "observed": 940,
+            "predicted": 940,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquiredImmediate",
+            "observed": 940,
+            "predicted": 940,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquiredAfterWait",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireTimeouts",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.queueRejections",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.cancelledWhileWaiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.setupsStarted",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.setupsCompleted",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.evictions",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.peakInUse",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.peakConnecting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.peakWaiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.occupancyRatio",
+            "observed": 0.117475,
+            "predicted": 0.117475,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.meanMs",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.p50Ms",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.p95Ms",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.p99Ms",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.maxMs",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.leaseDurationMs.meanMs",
+            "observed": 5,
+            "predicted": 5,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.leaseDurationMs.p95Ms",
+            "observed": 5,
+            "predicted": 5,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.endState.ready",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.endState.inUse",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.endState.connecting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.endState.waiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.ready",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.inUse",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.connecting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.waiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.unfinishedLeasesAtStop",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.unfinishedSetupsAtStop",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.totalResolutions",
+            "observed": 1000,
+            "predicted": 1000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.cacheHits",
+            "observed": 998,
+            "predicted": 998,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.cacheMisses",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.coalescedWaiters",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.lookupDeadlineExpiries",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.requestsSentToStaleAnswer",
+            "observed": 200,
+            "predicted": 200,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.authoritativeAnswerChanges",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.0.cohortId",
+            "observed": "cohort",
+            "predicted": "cohort",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.0.region",
+            "observed": "us-east",
+            "predicted": "us-east",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.0.hits",
+            "observed": 998,
+            "predicted": 998,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.0.misses",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.0.staleRequests",
+            "observed": 200,
+            "predicted": 200,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.0.answerChanges",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.0.avgLookupMs",
+            "observed": 10,
+            "predicted": 10,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.1.cohortId",
+            "observed": "unused_eu_cohort",
+            "predicted": "unused_eu_cohort",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.1.region",
+            "observed": "eu-west",
+            "predicted": "eu-west",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.1.hits",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.1.misses",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.1.staleRequests",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.1.answerChanges",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.1.avgLookupMs",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timelineTruncated",
+            "observed": false,
+            "predicted": false,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.droppedTimelineEntries",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.0.0",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.0.1",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.0.2",
+            "observed": 2,
+            "predicted": 4,
+            "status": "fail"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.0.3",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.1.0",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.1.1",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.1.2",
+            "observed": 2,
+            "predicted": 4,
+            "status": "fail"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.1.3",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.2.0",
+            "observed": 2000,
+            "predicted": 2000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.2.1",
+            "observed": -1,
+            "predicted": -1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.2.2",
+            "observed": 3,
+            "predicted": 5,
+            "status": "fail"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.2.3",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.3.0",
+            "observed": 2000,
+            "predicted": 2000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.3.1",
+            "observed": -1,
+            "predicted": -1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.3.2",
+            "observed": 3,
+            "predicted": 5,
+            "status": "fail"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.3.3",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.4.0",
+            "observed": 4000,
+            "predicted": 4000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.4.1",
+            "observed": -1,
+            "predicted": -1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.4.2",
+            "observed": 2,
+            "predicted": 4,
+            "status": "fail"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.4.3",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.5.0",
+            "observed": 4000,
+            "predicted": 4000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.5.1",
+            "observed": -1,
+            "predicted": -1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.5.2",
+            "observed": 2,
+            "predicted": 4,
+            "status": "fail"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.5.3",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.6.0",
+            "observed": 4015,
+            "predicted": 4015,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.6.1",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.6.2",
+            "observed": 2,
+            "predicted": 4,
+            "status": "fail"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.6.3",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.7.0",
+            "observed": 8025,
+            "predicted": 8025,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.7.1",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.7.2",
+            "observed": 2,
+            "predicted": 4,
+            "status": "fail"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.7.3",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          }
+        ],
+        "status": "fail",
+        "coverageComplete": true,
+        "acceptance": false,
+        "physicalProvenanceVerified": false
+      },
+      "cleanupComplete": true,
+      "scope": "OFFLINE_IDEAL_CLOCK_ONLY",
+      "acceptance": false
+    },
+    {
+      "options": {
+        "family": "all-five"
+      },
+      "mappingSha256": "a8734af735c04bd2352ec519dda38e5bf48a16577f953506fe631fa274128e49",
+      "model": {
+        "offeredRequests": 1000,
+        "successfulRequests": 176,
+        "failedRequests": 824,
+        "unresolvedRequests": 0,
+        "attempts": 1192,
+        "failures": {
+          "QUEUE_FULL": 297,
+          "RATE_LIMITED": 0,
+          "DEADLINE": 0,
+          "UNAVAILABLE": 64,
+          "POOL_QUEUE_FULL": 0,
+          "POOL_TIMEOUT": 139,
+          "CIRCUIT_OPEN": 324
+        },
+        "errorRateRatio": 0.824,
+        "latency": {
+          "count": 176,
+          "meanMs": 123.80681818181819,
+          "p50Ms": 120,
+          "p95Ms": null,
+          "p99Ms": null
+        },
+        "verdict": "fail"
+      },
+      "reference": {
+        "planSha256": "09add58a09bb0e63f127d94ba961b4f7cf6d81d6c87b120e942a385beeeacd07",
+        "operationallyValid": true,
+        "issues": [],
+        "measured": 1000,
+        "successes": 176,
+        "errors": 824,
+        "metrics": {
+          "throughputRps": 17.6,
+          "errorRate": 0.824,
+          "p50Ms": 120,
+          "p95Ms": 150
+        },
+        "successfulSampleCount": 176
+      },
+      "projection": {
+        "format": "s9-m4-full-reference-lifecycle-v3",
+        "mappingSha256": "a8734af735c04bd2352ec519dda38e5bf48a16577f953506fe631fa274128e49",
+        "planSha256": "09add58a09bb0e63f127d94ba961b4f7cf6d81d6c87b120e942a385beeeacd07",
+        "extensions": {
+          "connectionPools": [
+            {
+              "poolId": "pool",
+              "targetDbNodeId": "database",
+              "calls": 370,
+              "acquiredImmediate": 12,
+              "acquiredAfterWait": 165,
+              "acquireTimeouts": 192,
+              "queueRejections": 0,
+              "cancelledWhileWaiting": 1,
+              "setupsStarted": 0,
+              "setupsCompleted": 0,
+              "evictions": 0,
+              "peakInUse": 1,
+              "peakConnecting": 0,
+              "peakWaiting": 15,
+              "occupancyRatio": 0.708,
+              "acquireWaitMs": {
+                "meanMs": 58.644067796610166,
+                "p50Ms": 60,
+                "p95Ms": 90,
+                "p99Ms": 90,
+                "maxMs": 90
+              },
+              "leaseDurationMs": {
+                "meanMs": 40,
+                "p95Ms": 40
+              },
+              "endState": {
+                "ready": 1,
+                "inUse": 0,
+                "connecting": 0,
+                "waiting": 0
+              },
+              "postDrainState": {
+                "ready": 1,
+                "inUse": 0,
+                "connecting": 0,
+                "waiting": 0,
+                "unfinishedLeasesAtStop": 0,
+                "unfinishedSetupsAtStop": 0
+              }
+            }
+          ],
+          "circuitBreakers": [
+            {
+              "breakerId": "breaker",
+              "edgeId": "primary_pool",
+              "admittedCalls": 202,
+              "rejectedOpenCalls": 324,
+              "probesAdmitted": 5,
+              "probesSucceeded": 5,
+              "probesFailed": 0,
+              "staleEpochCompletions": 32,
+              "transitionsToOpen": 6,
+              "transitionsToHalfOpen": 5,
+              "transitionsToClosed": 5,
+              "timeOpenMs": 2845,
+              "timeHalfOpenMs": 250,
+              "timelineTruncated": false,
+              "droppedTimelineEntries": 0,
+              "stateTimeline": [
+                [
+                  4135,
+                  1
+                ],
+                [
+                  4635,
+                  2
+                ],
+                [
+                  4685,
+                  0
+                ],
+                [
+                  6775,
+                  1
+                ],
+                [
+                  7275,
+                  2
+                ],
+                [
+                  7325,
+                  0
+                ],
+                [
+                  7495,
+                  1
+                ],
+                [
+                  7995,
+                  2
+                ],
+                [
+                  8045,
+                  0
+                ],
+                [
+                  8215,
+                  1
+                ],
+                [
+                  8715,
+                  2
+                ],
+                [
+                  8765,
+                  0
+                ],
+                [
+                  8935,
+                  1
+                ],
+                [
+                  9435,
+                  2
+                ],
+                [
+                  9485,
+                  0
+                ],
+                [
+                  9655,
+                  1
+                ]
+              ]
+            }
+          ],
+          "retryBudgets": [
+            {
+              "budgetId": "retry_budget",
+              "scopeKind": "global",
+              "scopeTarget": "global",
+              "firstAttempts": 1000,
+              "retriesRequested": 534,
+              "retriesGranted": 192,
+              "retriesSuppressedByBudget": 342,
+              "retriesSuppressedByDeadline": 0,
+              "retriesSuppressedByPolicy": 482,
+              "amplificationRatio": 1.192,
+              "minTokensObserved": 0,
+              "endTokens": 6.600000000000002
+            }
+          ],
+          "autoscaleControllers": [
+            {
+              "controllerId": "autoscaler",
+              "targetNodeId": "primary",
+              "evaluations": 9,
+              "scaleUpDecisions": 4,
+              "scaleDownDecisions": 1,
+              "replicasStarted": 4,
+              "replicasReady": 4,
+              "replicasDrainedClean": 1,
+              "replicasForceTerminated": 0,
+              "callsAbortedOnForceDrain": 0,
+              "minReadyReplicas": 1,
+              "maxReadyReplicas": 4,
+              "endReplicas": {
+                "desired": 4,
+                "ready": 4,
+                "starting": 0,
+                "draining": 0
+              },
+              "timelineTruncated": false,
+              "droppedTimelineEntries": 0,
+              "timeline": [
+                [
+                  1000,
+                  2,
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  1500,
+                  2,
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  2000,
+                  3,
+                  2,
+                  1,
+                  0
+                ],
+                [
+                  2500,
+                  3,
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  3000,
+                  3,
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  4000,
+                  2,
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  4000,
+                  2,
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  5000,
+                  3,
+                  2,
+                  1,
+                  0
+                ],
+                [
+                  5500,
+                  3,
+                  3,
+                  0,
+                  0
+                ],
+                [
+                  6000,
+                  4,
+                  3,
+                  1,
+                  0
+                ],
+                [
+                  6500,
+                  4,
+                  4,
+                  0,
+                  0
+                ],
+                [
+                  7000,
+                  4,
+                  4,
+                  0,
+                  0
+                ],
+                [
+                  8000,
+                  4,
+                  4,
+                  0,
+                  0
+                ],
+                [
+                  9000,
+                  4,
+                  4,
+                  0,
+                  0
+                ]
+              ]
+            }
+          ],
+          "dnsFailover": {
+            "totalResolutions": 1192,
+            "cacheHits": 1190,
+            "cacheMisses": 2,
+            "coalescedWaiters": 0,
+            "lookupDeadlineExpiries": 0,
+            "requestsSentToStaleAnswer": 240,
+            "authoritativeAnswerChanges": 4,
+            "perCohort": [
+              {
+                "cohortId": "cohort",
+                "region": "us-east",
+                "hits": 1190,
+                "misses": 2,
+                "staleRequests": 240,
+                "answerChanges": 0,
+                "avgLookupMs": 10
+              },
+              {
+                "cohortId": "unused_eu_cohort",
+                "region": "eu-west",
+                "hits": 0,
+                "misses": 0,
+                "staleRequests": 0,
+                "answerChanges": 0,
+                "avgLookupMs": 0
+              }
+            ],
+            "timelineTruncated": false,
+            "droppedTimelineEntries": 0,
+            "timeline": [
+              [
+                0,
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                2,
+                0
+              ],
+              [
+                2000,
+                -1,
+                3,
+                1
+              ],
+              [
+                2000,
+                -1,
+                3,
+                1
+              ],
+              [
+                4000,
+                -1,
+                2,
+                2
+              ],
+              [
+                4000,
+                -1,
+                2,
+                2
+              ],
+              [
+                4015,
+                0,
+                2,
+                3
+              ],
+              [
+                8025,
+                0,
+                2,
+                3
+              ]
+            ]
+          }
+        },
+        "coverageComplete": true,
+        "scope": "DECLARED_EXACT_FAMILIES_ONLY_OFFLINE",
+        "acceptance": false,
+        "physicalProvenanceVerified": false
+      },
+      "comparison": {
+        "scope": "FULL_IDEAL_LIFECYCLE_DIAGNOSTIC_NOT_PHYSICAL_ACCEPTANCE",
+        "checks": [
+          {
+            "metric": "extensions.connectionPools.0.poolId",
+            "observed": "pool",
+            "predicted": "pool",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.targetDbNodeId",
+            "observed": "database",
+            "predicted": "database",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.calls",
+            "observed": 370,
+            "predicted": 370,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquiredImmediate",
+            "observed": 12,
+            "predicted": 12,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquiredAfterWait",
+            "observed": 165,
+            "predicted": 165,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireTimeouts",
+            "observed": 192,
+            "predicted": 192,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.queueRejections",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.cancelledWhileWaiting",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.setupsStarted",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.setupsCompleted",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.evictions",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.peakInUse",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.peakConnecting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.peakWaiting",
+            "observed": 15,
+            "predicted": 15,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.occupancyRatio",
+            "observed": 0.708,
+            "predicted": 0.708,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.meanMs",
+            "observed": 58.644067796610166,
+            "predicted": 58.644067796610166,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.p50Ms",
+            "observed": 60,
+            "predicted": 60,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.p95Ms",
+            "observed": 90,
+            "predicted": 90,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.p99Ms",
+            "observed": 90,
+            "predicted": 90,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.acquireWaitMs.maxMs",
+            "observed": 90,
+            "predicted": 90,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.leaseDurationMs.meanMs",
+            "observed": 40,
+            "predicted": 40,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.leaseDurationMs.p95Ms",
+            "observed": 40,
+            "predicted": 40,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.endState.ready",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.endState.inUse",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.endState.connecting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.endState.waiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.ready",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.inUse",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.connecting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.waiting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.unfinishedLeasesAtStop",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.connectionPools.0.postDrainState.unfinishedSetupsAtStop",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.breakerId",
+            "observed": "breaker",
+            "predicted": "breaker",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.edgeId",
+            "observed": "primary_pool",
+            "predicted": "primary_pool",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.admittedCalls",
+            "observed": 202,
+            "predicted": 202,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.rejectedOpenCalls",
+            "observed": 324,
+            "predicted": 324,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.probesAdmitted",
+            "observed": 5,
+            "predicted": 5,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.probesSucceeded",
+            "observed": 5,
+            "predicted": 5,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.probesFailed",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.staleEpochCompletions",
+            "observed": 32,
+            "predicted": 32,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.transitionsToOpen",
+            "observed": 6,
+            "predicted": 6,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.transitionsToHalfOpen",
+            "observed": 5,
+            "predicted": 5,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.transitionsToClosed",
+            "observed": 5,
+            "predicted": 5,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.timeOpenMs",
+            "observed": 2845,
+            "predicted": 2845,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.timeHalfOpenMs",
+            "observed": 250,
+            "predicted": 250,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.timelineTruncated",
+            "observed": false,
+            "predicted": false,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.droppedTimelineEntries",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.0.0",
+            "observed": 4135,
+            "predicted": 4135,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.0.1",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.1.0",
+            "observed": 4635,
+            "predicted": 4635,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.1.1",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.2.0",
+            "observed": 4685,
+            "predicted": 4685,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.2.1",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.3.0",
+            "observed": 6775,
+            "predicted": 6775,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.3.1",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.4.0",
+            "observed": 7275,
+            "predicted": 7275,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.4.1",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.5.0",
+            "observed": 7325,
+            "predicted": 7325,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.5.1",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.6.0",
+            "observed": 7495,
+            "predicted": 7495,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.6.1",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.7.0",
+            "observed": 7995,
+            "predicted": 7995,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.7.1",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.8.0",
+            "observed": 8045,
+            "predicted": 8045,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.8.1",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.9.0",
+            "observed": 8215,
+            "predicted": 8215,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.9.1",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.10.0",
+            "observed": 8715,
+            "predicted": 8715,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.10.1",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.11.0",
+            "observed": 8765,
+            "predicted": 8765,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.11.1",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.12.0",
+            "observed": 8935,
+            "predicted": 8935,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.12.1",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.13.0",
+            "observed": 9435,
+            "predicted": 9435,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.13.1",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.14.0",
+            "observed": 9485,
+            "predicted": 9485,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.14.1",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.15.0",
+            "observed": 9655,
+            "predicted": 9655,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.circuitBreakers.0.stateTimeline.15.1",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.retryBudgets.0.budgetId",
+            "observed": "retry_budget",
+            "predicted": "retry_budget",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.retryBudgets.0.scopeKind",
+            "observed": "global",
+            "predicted": "global",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.retryBudgets.0.scopeTarget",
+            "observed": "global",
+            "predicted": "global",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.retryBudgets.0.firstAttempts",
+            "observed": 1000,
+            "predicted": 1000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.retryBudgets.0.retriesRequested",
+            "observed": 534,
+            "predicted": 534,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.retryBudgets.0.retriesGranted",
+            "observed": 192,
+            "predicted": 192,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.retryBudgets.0.retriesSuppressedByBudget",
+            "observed": 342,
+            "predicted": 342,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.retryBudgets.0.retriesSuppressedByDeadline",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.retryBudgets.0.retriesSuppressedByPolicy",
+            "observed": 482,
+            "predicted": 482,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.retryBudgets.0.amplificationRatio",
+            "observed": 1.192,
+            "predicted": 1.192,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.retryBudgets.0.minTokensObserved",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.retryBudgets.0.endTokens",
+            "observed": 6.600000000000002,
+            "predicted": 6.600000000000002,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.controllerId",
+            "observed": "autoscaler",
+            "predicted": "autoscaler",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.targetNodeId",
+            "observed": "primary",
+            "predicted": "primary",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.evaluations",
+            "observed": 9,
+            "predicted": 9,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.scaleUpDecisions",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.scaleDownDecisions",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.replicasStarted",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.replicasReady",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.replicasDrainedClean",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.replicasForceTerminated",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.callsAbortedOnForceDrain",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.minReadyReplicas",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.maxReadyReplicas",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.endReplicas.desired",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.endReplicas.ready",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.endReplicas.starting",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.endReplicas.draining",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timelineTruncated",
+            "observed": false,
+            "predicted": false,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.droppedTimelineEntries",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.0.0",
+            "observed": 1000,
+            "predicted": 1000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.0.1",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.0.2",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.0.3",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.0.4",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.1.0",
+            "observed": 1500,
+            "predicted": 1500,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.1.1",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.1.2",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.1.3",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.1.4",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.2.0",
+            "observed": 2000,
+            "predicted": 2000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.2.1",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.2.2",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.2.3",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.2.4",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.3.0",
+            "observed": 2500,
+            "predicted": 2500,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.3.1",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.3.2",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.3.3",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.3.4",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.4.0",
+            "observed": 3000,
+            "predicted": 3000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.4.1",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.4.2",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.4.3",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.4.4",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.5.0",
+            "observed": 4000,
+            "predicted": 4000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.5.1",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.5.2",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.5.3",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.5.4",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.6.0",
+            "observed": 4000,
+            "predicted": 4000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.6.1",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.6.2",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.6.3",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.6.4",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.7.0",
+            "observed": 5000,
+            "predicted": 5000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.7.1",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.7.2",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.7.3",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.7.4",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.8.0",
+            "observed": 5500,
+            "predicted": 5500,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.8.1",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.8.2",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.8.3",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.8.4",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.9.0",
+            "observed": 6000,
+            "predicted": 6000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.9.1",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.9.2",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.9.3",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.9.4",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.10.0",
+            "observed": 6500,
+            "predicted": 6500,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.10.1",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.10.2",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.10.3",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.10.4",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.11.0",
+            "observed": 7000,
+            "predicted": 7000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.11.1",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.11.2",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.11.3",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.11.4",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.12.0",
+            "observed": 8000,
+            "predicted": 8000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.12.1",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.12.2",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.12.3",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.12.4",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.13.0",
+            "observed": 9000,
+            "predicted": 9000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.13.1",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.13.2",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.13.3",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.autoscaleControllers.0.timeline.13.4",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.totalResolutions",
+            "observed": 1192,
+            "predicted": 1192,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.cacheHits",
+            "observed": 1190,
+            "predicted": 1190,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.cacheMisses",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.coalescedWaiters",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.lookupDeadlineExpiries",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.requestsSentToStaleAnswer",
+            "observed": 240,
+            "predicted": 240,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.authoritativeAnswerChanges",
+            "observed": 4,
+            "predicted": 4,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.0.cohortId",
+            "observed": "cohort",
+            "predicted": "cohort",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.0.region",
+            "observed": "us-east",
+            "predicted": "us-east",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.0.hits",
+            "observed": 1190,
+            "predicted": 1190,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.0.misses",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.0.staleRequests",
+            "observed": 240,
+            "predicted": 240,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.0.answerChanges",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.0.avgLookupMs",
+            "observed": 10,
+            "predicted": 10,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.1.cohortId",
+            "observed": "unused_eu_cohort",
+            "predicted": "unused_eu_cohort",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.1.region",
+            "observed": "eu-west",
+            "predicted": "eu-west",
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.1.hits",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.1.misses",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.1.staleRequests",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.1.answerChanges",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.perCohort.1.avgLookupMs",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timelineTruncated",
+            "observed": false,
+            "predicted": false,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.droppedTimelineEntries",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.0.0",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.0.1",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.0.2",
+            "observed": 2,
+            "predicted": 4,
+            "status": "fail"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.0.3",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.1.0",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.1.1",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.1.2",
+            "observed": 2,
+            "predicted": 4,
+            "status": "fail"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.1.3",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.2.0",
+            "observed": 2000,
+            "predicted": 2000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.2.1",
+            "observed": -1,
+            "predicted": -1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.2.2",
+            "observed": 3,
+            "predicted": 5,
+            "status": "fail"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.2.3",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.3.0",
+            "observed": 2000,
+            "predicted": 2000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.3.1",
+            "observed": -1,
+            "predicted": -1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.3.2",
+            "observed": 3,
+            "predicted": 5,
+            "status": "fail"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.3.3",
+            "observed": 1,
+            "predicted": 1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.4.0",
+            "observed": 4000,
+            "predicted": 4000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.4.1",
+            "observed": -1,
+            "predicted": -1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.4.2",
+            "observed": 2,
+            "predicted": 4,
+            "status": "fail"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.4.3",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.5.0",
+            "observed": 4000,
+            "predicted": 4000,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.5.1",
+            "observed": -1,
+            "predicted": -1,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.5.2",
+            "observed": 2,
+            "predicted": 4,
+            "status": "fail"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.5.3",
+            "observed": 2,
+            "predicted": 2,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.6.0",
+            "observed": 4015,
+            "predicted": 4015,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.6.1",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.6.2",
+            "observed": 2,
+            "predicted": 4,
+            "status": "fail"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.6.3",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.7.0",
+            "observed": 8025,
+            "predicted": 8025,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.7.1",
+            "observed": 0,
+            "predicted": 0,
+            "status": "pass"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.7.2",
+            "observed": 2,
+            "predicted": 4,
+            "status": "fail"
+          },
+          {
+            "metric": "extensions.dnsFailover.timeline.7.3",
+            "observed": 3,
+            "predicted": 3,
+            "status": "pass"
+          }
+        ],
+        "status": "fail",
+        "coverageComplete": true,
+        "acceptance": false,
+        "physicalProvenanceVerified": false
+      },
+      "cleanupComplete": true,
+      "scope": "OFFLINE_IDEAL_CLOCK_ONLY",
+      "acceptance": false
+    }
+  ]
+}

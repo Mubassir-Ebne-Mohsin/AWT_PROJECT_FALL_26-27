@@ -1,0 +1,7 @@
+const fs=require('fs'),cp=require('child_process'),assert=require('assert/strict'),path=require('path');
+const repo='C:/ADVANCED WEB TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE',entry=repo+'/calibration/region-lab/postgres-stability.mjs',root=repo+'/calibration/region-lab/pg-stability-runs';
+const list=()=>fs.existsSync(root)?fs.readdirSync(root).sort():[];const before=list();
+const receipt=JSON.parse(fs.readFileSync(repo+'/calibration/region-lab/approval.postgres-stability-r1.json'));assert.equal(receipt.measurementExecution,'deferred_by_owner');
+let r=cp.spawnSync(process.execPath,['--max-old-space-size=192',entry,'--help'],{encoding:'utf8',maxBuffer:1024*1024});assert.equal(r.status,0);assert.ok(r.stdout.includes('Engineering approval cannot authorize measurements'));
+r=cp.spawnSync(process.execPath,['--max-old-space-size=192',entry,'--preflight'],{encoding:'utf8',maxBuffer:1024*1024});assert.equal(r.status,2);const result=JSON.parse(r.stdout);assert.equal(result.allowed,false);assert.equal(result.started,false);assert.ok(result.reasons.some(s=>s.includes('not authorized')));assert.deepEqual(list(),before);
+const record={helpPassed:true,engineeringOnlyPreflightRefused:true,noRunDirectoryCreated:true,measuredExecution:false,reasons:result.reasons};fs.writeFileSync(path.join(__dirname,'pg-stability-cli-checks.json'),JSON.stringify(record,null,2));console.log(JSON.stringify(record,null,2));

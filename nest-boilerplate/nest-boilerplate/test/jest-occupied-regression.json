@@ -1,0 +1,17 @@
+{
+  "rootDir": "../",
+  "testEnvironment": "node",
+  "testMatch": [
+    "<rootDir>/src/modules/region-lab/engine/foundation.spec.ts",
+    "<rootDir>/src/modules/region-lab/engine/queueing.spec.ts",
+    "<rootDir>/src/modules/region-lab/engine/component.spec.ts",
+    "<rootDir>/src/modules/region-lab/engine/regional.spec.ts",
+    "<rootDir>/src/modules/region-lab/engine/occupied-cpu.spec.ts"
+  ],
+  "moduleNameMapper": {
+    "^@/(.*)$": "<rootDir>/src/$1"
+  },
+  "transform": {
+    "^.+\\.tsx?$": "<rootDir>/test/occupied-transform.cjs"
+  }
+}

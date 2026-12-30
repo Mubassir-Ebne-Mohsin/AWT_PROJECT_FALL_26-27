@@ -1,0 +1,7 @@
+{
+  "tests": 8,
+  "passed": 6,
+  "failed": 2,
+  "issue": "Concrete stopScope terminated worker threads in parallel with outstanding client.end RPCs; accepted lifecycle intentionally starts those operations concurrently.",
+  "correction": "Concrete launcher waits for raw MessagePort idle before terminating threads, bounded by the unchanged parent cutoff with a 500ms termination reserve. Pending raw RPC evidence remains retained. No success assertion weakened; engineering reserve requires exact packet review."
+}

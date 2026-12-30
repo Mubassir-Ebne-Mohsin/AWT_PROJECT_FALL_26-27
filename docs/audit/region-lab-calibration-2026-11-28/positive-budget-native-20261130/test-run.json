@@ -1,0 +1,8 @@
+{
+  "command": "node --test --test-concurrency=1 --test-reporter=tap calibration/region-lab/test/timing-r1-win32-positive-budget.test.mjs",
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "stdout": "TAP version 13\n# Subtest: native shutdown enters with positive <=250ms budget and two live jobs, verifies empty in budget\nok 1 - native shutdown enters with positive <=250ms budget and two live jobs, verifies empty in budget\n  ---\n  duration_ms: 1534.7948\n  type: 'test'\n  ...\n# Subtest: proof validator rejects missing dispatch, expired dispatch, late receipt and unverified native reply\nok 2 - proof validator rejects missing dispatch, expired dispatch, late receipt and unverified native reply\n  ---\n  duration_ms: 5.0561\n  type: 'test'\n  ...\n# Subtest: native shutdown source clamps per-job wait and rejects a fixed-fresh-wait mutation\nok 3 - native shutdown source clamps per-job wait and rejects a fixed-fresh-wait mutation\n  ---\n  duration_ms: 1.2228\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 5748.8836\n",
+  "stderr": ""
+}

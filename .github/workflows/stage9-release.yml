@@ -1,0 +1,60 @@
+name: Stage 9 release checks
+on:
+  pull_request:
+  push:
+    branches: [main, 'codex/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      AI_ENABLED: 'false'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22.16.0'
+      - name: API frozen dependencies
+        working-directory: nest-boilerplate/nest-boilerplate
+        run: |
+          npm install --global pnpm@10.34.7
+          pnpm install --frozen-lockfile
+      - name: Backend offline contracts and diagnostics
+        working-directory: nest-boilerplate/nest-boilerplate
+        run: |
+          node node_modules/typescript/bin/tsc --project tsconfig.test.json --noEmit
+          node node_modules/jest/bin/jest.js --config test/jest-off03-unit.json --runInBand --runTestsByPath src/modules/region-lab/off03-preparation.spec.ts src/modules/region-lab/off03-comparison.spec.ts src/modules/region-lab/off03-lease-fixture.spec.ts src/modules/region-lab/worker/region-containment.spec.ts src/modules/region-lab/worker/region-release-containment.spec.ts src/modules/operations/readiness.spec.ts
+      - name: Release-tool offline tests
+        run: |
+          node --test deploy/environment.test.cjs
+          node --test deploy/stage9/*.test.cjs
+          node deploy/stage9/fault-readiness.cjs
+      - name: Web frozen dependencies
+        working-directory: web
+        run: |
+          npm install --global pnpm@12.14.0
+          pnpm install --frozen-lockfile
+      - name: Web tests and routing
+        working-directory: web
+        run: |
+          pnpm test
+          pnpm check:routes
+  serial-production-builds:
+    needs: offline-contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: API then web then proxy (no deployment or publishing)
+        run: |
+          docker build --target production --tag sf-ci-api:$GITHUB_SHA nest-boilerplate/nest-boilerplate
+          docker build --build-arg NEXT_PUBLIC_API_URL=https://localhost:15443/v1 --target production --tag sf-ci-web:$GITHUB_SHA web
+          docker build --tag sf-ci-proxy:$GITHUB_SHA deploy/caddy

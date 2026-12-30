@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-01",
+  "kind": "timing-r1-v4-final-package-verification",
+  "status": "passed",
+  "packageFile": "docs/audit/stage8-antigravity-takeover/timing-screen-package-20261201/timing-r1-v4-final-package-20261201.json",
+  "packageSha256": "2e0636de871083af822ddd546514c7ad0f69e533159eadb2b35fa5dc29439fc1",
+  "finalSourcePinCount": 39,
+  "finalSourceInventorySha256": "8af8ee92bafda94cb7ef09f1967db5aab26c71085a6a29ecb1c66d08a9c43a0b",
+  "planCount": 9,
+  "priorFrozenHashesVerified": 64,
+  "faultsCaught": 6,
+  "faultsTotal": 6,
+  "faults": [
+    {
+      "name": "self-authorizing package (executable/authorizesMeasurement/attemptsAuthorized)",
+      "caught": true,
+      "errorName": "AssertionError",
+      "errorMessage": "package must remain non-executable\n\ntrue !== false\n"
+    },
+    {
+      "name": "tampered source pin hash in 39-file inventory",
+      "caught": true,
+      "errorName": "AssertionError",
+      "errorMessage": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    'calibration/region-lab/approval.timing-feasibility-r1-win32-containment-v4.json': 'c5a8cb1605a04fa6f682b17c99e9d21f32b66776caeb29ae6111f7cebaf24777',\n    'calibration/region-lab/lib/pg-stability-native.mjs': '3e2cfb1b65e0adaf4025e66ecfa490c0e154ea6b16bfb8031f480bc3e0ec07ae',\n    'calibration/region-lab/lib/protocol.mjs': 'd452e2ad865b7146d396dd8471bfcf9bd103359efbec8ddf517e5d0bde8c24d9',\n    'calibration/region-lab/lib/timing-r1-campaign-v3.mjs': '6b64488bd3a9b3198f757cf30e5525a34906c36f890c9f2f0ab991ae26d656e2',\n...\n    'calibration/region-lab/lib/timing-r1-host-sampler.mjs': 'dda55aec4c32cdb83d66cfef4cf1dbc3ed36c2c9e6fd0f27ee2f4a39bd9a9a67',\n+   'calibration/region-lab/lib/timing-r1-integration-v4.mjs': '0000000000000000000000000000000000000000000000000000000000000000',\n-   'calibration/region-lab/lib/timing-r1-integration-v4.mjs': '2644c7f7c9036999764e06693cc5a5db1b22ed2313d14b098af4dc7b4696231b',\n    'calibration/region-lab/lib/timing-r1-native-v3.mjs': '3747023c659f5b2255afc434aee19fd6be93c156f34d9383ace79213cf1c6c1a',\n    'calibration/region-lab/lib/timing-r1-resource-worker-v3.mjs': '035c8b2bad8d1d6b1adcceb492f97295b830831413060ec1f08d13fb487721d5',\n    'calibration/region-lab/lib/timing-r1-resource-worker-v4.mjs': '00632dbeaf71211d86f18a38ac4013a0c834f91f62c879ef72c286757a060eae',\n    'calibration/region-lab/lib/timing-r1-timers.mjs': '53ed824f06bf13e24db2bae3b8dcb785e8872ea15065204b5df20bf64b57094a',\n    'calibration/region-lab/lib/timing-r1-win32-broker-adapter-v2.mjs': '324ac41dc1625bc7546b327e0e64213020b6b521fbe684ec3353acc7a5fbe233',\n"
+    },
+    {
+      "name": "missing file in 39-file source inventory",
+      "caught": true,
+      "errorName": "AssertionError",
+      "errorMessage": "Expected values to be strictly equal:\n\n38 !== 39\n"
+    },
+    {
+      "name": "relaxed timing/memory threshold (maxSendLatenessP99Ms=6, minFreeMemoryMiB=1024)",
+      "caught": true,
+      "errorName": "AssertionError",
+      "errorMessage": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    campaignWatchdogMs: 300000,\n    cellWatchdogMs: 60000,\n    hostCallDeadlineMs: 5000,\n    maxBeginHandshakeMs: 10,\n...\n    maxSendLatenessMs: 50,\n+   maxSendLatenessP99Ms: 6,\n-   maxSendLatenessP99Ms: 5,\n    maxSummaryBytes: 2097152,\n    minAvailableDuringRunMiB: 1536,\n+   minFreeMemoryMiB: 1024,\n-   minFreeMemoryMiB: 2048,\n    minLogicalCpus: 4,\n    ownedCleanupMs: 5000,\n    powerQueryOutputBytes: 1024,\n    powerQueryTimeoutMs: 5000,\n    workerOldSpaceMiB: 192,\n"
+    },
+    {
+      "name": "tampered frozen broker binary hash",
+      "caught": true,
+      "errorName": "AssertionError",
+      "errorMessage": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'\n- '3981d195e3ed88c73f900cfab19536951a8c390ea6a48b751d62d1e97b7e256f'\n"
+    },
+    {
+      "name": "premature stage8Complete or physicalExecutionPerformed claim",
+      "caught": true,
+      "errorName": "AssertionError",
+      "errorMessage": "no physical execution performed\n\ntrue !== false\n"
+    }
+  ],
+  "cliFailClosedChecks": {
+    "preflight": {
+      "status": 2,
+      "parsed": {
+        "ledgerExists": false,
+        "ledgerRunId": null,
+        "started": false,
+        "attemptConsumed": false,
+        "priorAttemptConsumed": false,
+        "runDirectory": null,
+        "registrationExists": false,
+        "reportExists": false,
+        "manifestExists": false,
+        "partialEvidencePreserved": false,
+        "error": "TIMING_R1_PHYSICAL_NOT_AUTHORIZED",
+        "allowed": false
+      }
+    },
+    "measure": {
+      "status": 2,
+      "parsed": {
+        "ledgerExists": false,
+        "ledgerRunId": null,
+        "started": false,
+        "attemptConsumed": false,
+        "priorAttemptConsumed": false,
+        "runDirectory": null,
+        "registrationExists": false,
+        "reportExists": false,
+        "manifestExists": false,
+        "partialEvidencePreserved": false,
+        "error": "TIMING_R1_PHYSICAL_NOT_AUTHORIZED",
+        "allowed": false
+      }
+    }
+  },
+  "postCheckLedgerState": {
+    "ledgerExists": false,
+    "ledgerRunId": null,
+    "started": false,
+    "attemptConsumed": false,
+    "priorAttemptConsumed": false,
+    "runDirectory": null,
+    "registrationExists": false,
+    "reportExists": false,
+    "manifestExists": false,
+    "partialEvidencePreserved": false
+  },
+  "scriptSha256": "043ab8212cee3052039490a80f14be60adc06b1838a77a0e15164c746cbbd882",
+  "nativeWorkloadsExecuted": false,
+  "physicalPreflightExecuted": false,
+  "physicalTimingScreenExecuted": false,
+  "stage8Complete": false
+}

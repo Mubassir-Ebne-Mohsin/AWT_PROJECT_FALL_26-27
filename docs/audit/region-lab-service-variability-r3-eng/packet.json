@@ -1,0 +1,249 @@
+{
+  "format": "RL_SV_ENG_PACKET_R3",
+  "packetId": "rl-sv-p1-r3-eng-screen1",
+  "version": "RL-SV-P1-R3-ENG-1",
+  "status": "INACTIVE_ENGINEERING_PACKET_PENDING_REVIEW_AND_AUTHORIZATION",
+  "authorized": false,
+  "physicalExecutionAuthorized": false,
+  "baselineHead": "ba246e651c7b4adc1f2ebe364bd28dfeb5819f20",
+  "baselineHash": "7c9d8399bcf7a49f4d4743de31fe2c4b263add127294acca7cfee866eed1f7d9",
+  "protectedFilesVerified": 172,
+  "runtimePrerequisites": {
+    "nodeRequiredMajor": 24,
+    "platform": "win32",
+    "dockerRequired": false,
+    "postgresRequired": false,
+    "redisRequired": false,
+    "browserRequired": false,
+    "networkRequired": false,
+    "aiCallsAllowed": false,
+    "nativeCompilationAllowed": false,
+    "frozenNativeHelpers": [
+      {
+        "path": "calibration/region-lab/native/timing-r2-win32-job-broker-v5.exe",
+        "sha256": "4f472660be7d958311c9505dba64322efe50c424c6a35c58813ab9ea1599bf83"
+      },
+      {
+        "path": "calibration/region-lab/native/timing-r2-win32-power-status-v2.exe",
+        "sha256": "78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a91"
+      }
+    ],
+    "ownerPortsForbidden": [
+      3000,
+      5001
+    ],
+    "ownerContainersForbidden": [
+      "stressforge-dev-*",
+      "sf-qa-p1-*"
+    ]
+  },
+  "rules": {
+    "maxRoots": 20000,
+    "maxEvents": 160000,
+    "maxRowBytes": 2048,
+    "maxRawBytes": 33554432,
+    "maxMonitorSamples": 2000,
+    "monitorIntervalMs": 500,
+    "monitorMaxGapMs": 1000,
+    "minAvailableBeforeMiB": 2048,
+    "minAvailableDuringMiB": 1536,
+    "minCpus": 4,
+    "generatorP99Ms": 5,
+    "generatorMaxMs": 50,
+    "minSuccesses": 1000,
+    "maxInputBytes": 92160,
+    "maxEngineEvents": 2000000,
+    "maxEngineWallMs": 45000,
+    "maxEngineBytes": 268435456,
+    "maxResultBytes": 2097152,
+    "throughputRelative": 0.1,
+    "p50Relative": 0.15,
+    "p50AbsoluteMs": 1,
+    "p95Relative": 0.2,
+    "p95AbsoluteMs": 2,
+    "errorRelative": 0.2,
+    "errorAbsolute": 0.01,
+    "improvementRelative": 0.2,
+    "materialGapFloor": 0.05
+  },
+  "rulesSha256": "475226cd4881c90c97ff921abd71318a04dc5f9d9f173744768bd8418784e005",
+  "engineeringBounds": {
+    "parentHeapLimitMiB": 256,
+    "workerHeapLimitMiB": 192,
+    "maxDescendants": 1,
+    "handshakeTimeoutMs": 5000,
+    "maxClockRttNs": 50000000,
+    "caseWallTimeoutMs": 90000,
+    "totalWorkTimeoutMs": 300000,
+    "cleanupTimeoutMs": 30000,
+    "maxTotalArtifactBytes": 67108864,
+    "maxEarlyWakeups": 1000,
+    "acRequired": true
+  },
+  "monitorPhases": [
+    "prelaunch",
+    "handshake",
+    "running",
+    "persisting",
+    "cleanup",
+    "complete"
+  ],
+  "failureCodes": [
+    "WORKER_CRASH",
+    "HANDSHAKE_TIMEOUT",
+    "CASE_STALL_TIMEOUT",
+    "MISSING_OBSERVATIONS",
+    "INCOMPLETE_CLEANUP",
+    "DESCENDANT_LEAK",
+    "RESOURCE_GATE",
+    "MONITOR_COVERAGE",
+    "GENERATOR_LAG",
+    "CLOCK_REGRESSION",
+    "PERSISTENCE_FAILURE",
+    "UNMODELED_HOLD_OVERHEAD"
+  ],
+  "caseOrder": [
+    "eng/C/low",
+    "eng/V/low",
+    "eng/V/stress",
+    "eng/V/deadline"
+  ],
+  "cases": [
+    {
+      "caseId": "eng/C/low",
+      "family": "C",
+      "rateRps": 5,
+      "warmupMs": 5000,
+      "measurementMs": 30000,
+      "drainMs": 5000,
+      "streamSeed": 2196402160,
+      "arrivalCount": 179,
+      "planHash": "4eb9179a400fd417fffdec9a09975dd9822b407c9278874b3ebae764a527e67f"
+    },
+    {
+      "caseId": "eng/V/low",
+      "family": "V",
+      "rateRps": 5,
+      "warmupMs": 5000,
+      "measurementMs": 30000,
+      "drainMs": 5000,
+      "streamSeed": 190995214,
+      "arrivalCount": 178,
+      "planHash": "d53f2dbabfe53d224f0d5e5c8a74626b55c768c51245483f52d0f73d90eeb13e"
+    },
+    {
+      "caseId": "eng/V/stress",
+      "family": "V",
+      "rateRps": 32,
+      "warmupMs": 5000,
+      "measurementMs": 30000,
+      "drainMs": 5000,
+      "streamSeed": 531572140,
+      "arrivalCount": 1179,
+      "planHash": "954ecd0a2fdaa20708a36ab1bcb24392c9eb72e0174d30e54891159b13dd37c5"
+    },
+    {
+      "caseId": "eng/V/deadline",
+      "family": "V",
+      "rateRps": 60,
+      "warmupMs": 2000,
+      "measurementMs": 15000,
+      "drainMs": 5000,
+      "streamSeed": 2057883624,
+      "arrivalCount": 1000,
+      "planHash": "b2d02b394472f9676698a10f1ff4f3bd21d47abc704c153e010dee23ce8e6bbd"
+    }
+  ],
+  "totalPlannedWindowSeconds": 142,
+  "attemptConsumption": {
+    "point": "ATOMIC_WX_CREATION_OF_attempt.engineering.json_AFTER_PRELAUNCH_AND_BEFORE_FIRST_WORKER_SPAWN",
+    "prelaunchFailureLeavesAttemptUnused": true,
+    "postLedgerFailureConsumesAttempt": true,
+    "automaticRetry": false,
+    "retainEvidenceOnFailure": true
+  },
+  "statusSeparation": {
+    "engineeringValid": false,
+    "numericalAccepted": false,
+    "releaseAccepted": false,
+    "productionCalibrated": false
+  },
+  "sourcePins": [
+    {
+      "path": "calibration/region-lab/native/timing-r2-win32-job-broker-v5.exe",
+      "sha256": "4f472660be7d958311c9505dba64322efe50c424c6a35c58813ab9ea1599bf83"
+    },
+    {
+      "path": "calibration/region-lab/native/timing-r2-win32-power-status-v2.exe",
+      "sha256": "78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a91"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng/README.md",
+      "sha256": "c08d3f6f21fa95f92d83bbb0911225b8304bd24f46fbcad116748a4a3fc31158"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng/baseline.json",
+      "sha256": "a7f54e1c94ba2e46a98590bf0754300f7840e4748ff9a3a672554b44f750477b"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng/collector.mjs",
+      "sha256": "385b8beba572a9cbc8752d3ca985965c8f3e509ad3bfb658a18ea39f5154996e"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng/driver.mjs",
+      "sha256": "a2dd5b65f92d73fe142e14992ae65e5cfab7f6bce550df8017daab01f976e5ad"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng/eng-contract.mjs",
+      "sha256": "3600091bad7cd5d1ca7eab2f83e1fe414741bce2a24d2e7fe3f9c0457d0923f4"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng/eng-plan.mjs",
+      "sha256": "e0ec62bf29224d4ed28c7f5c5546a5c813883bd2c15aab0b8aef51aa582ad64c"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng/eng.test.mjs",
+      "sha256": "20b2193df6afeb273879f664b652b2761d370b7a86b92c9eec19af9949000e6b"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng/fixture-worker.mjs",
+      "sha256": "316f5579a613368f2aef3ee531a012de11667ab1055676608abdf54d02c65edc"
+    },
+    {
+      "path": "calibration/region-lab/pilots/service-variability-r3-eng/verifier.mjs",
+      "sha256": "1e00f23d4cde18c6457db26998c7f93749a952b12b40f08f52be90fd460e0b92"
+    },
+    {
+      "path": "docs/REGION-LAB-CALIBRATION-PILOT-ENGINEERING-DESIGN-R3.md",
+      "sha256": "b7aac35bcfe6e9efec97111d0e10bb75c27f1862ae17bdf8d6e364499fff81c6"
+    },
+    {
+      "path": "docs/audit/region-lab-service-variability-r3-eng/Run-EngineeringQualification.ps1",
+      "sha256": "dbd1b32af4b4df8ce3ffafe18e7d049293a8e33b949f2f5ef137867120d1c516"
+    }
+  ],
+  "sourcePinsSha256": "6f00a85e42314a38bda35cc20ff6a7ae3cc3ed897ea88ba82456eb4e5ba397a8",
+  "launcher": {
+    "path": "docs/audit/region-lab-service-variability-r3-eng/Run-EngineeringQualification.ps1",
+    "sha256": "dbd1b32af4b4df8ce3ffafe18e7d049293a8e33b949f2f5ef137867120d1c516",
+    "physicalRuntimeAdapterBound": false,
+    "note": "Standalone launcher source prepared and AST-validated only; physical Win32 broker/worker runtime adapter must be wired and reviewed before activating -Execute."
+  },
+  "verifier": {
+    "path": "calibration/region-lab/pilots/service-variability-r3-eng/verifier.mjs",
+    "sha256": "1e00f23d4cde18c6457db26998c7f93749a952b12b40f08f52be90fd460e0b92",
+    "linksVerified": 9
+  },
+  "storage": {
+    "runDirectory": "docs/audit/region-lab-service-variability-r3-eng/runs/rl-sv-p1-r3-eng-screen1",
+    "attemptLedgerPath": "docs/audit/region-lab-service-variability-r3-eng/attempt.engineering.json",
+    "expectedArtifacts": [
+      "attempt.engineering.json",
+      "runs/<packetId>/cases/<caseId>/rows.ndjson",
+      "runs/<packetId>/cases/<caseId>/monitor.ndjson",
+      "runs/<packetId>/cases/<caseId>/handshake.json",
+      "runs/<packetId>/cases/<caseId>/cleanup-proof.json",
+      "runs/<packetId>/summary.json"
+    ]
+  }
+}

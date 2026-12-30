@@ -1,0 +1,39 @@
+{
+  "initialTests": {
+    "tests": 15,
+    "pass": 12,
+    "fail": 3,
+    "causes": [
+      "Proposal-control reader inherited2MiBcap but the18completeplans exceed it; newproposal-onlycap8MiB, raw/resultgatesunchanged.",
+      "Virtualclock advanced beforefinitepromisechains settled, causing2fixturefailures; allowed200microtaskturns beforetimeradvance, assertionsretained."
+    ],
+    "correctedFailedTests": 3
+  },
+  "mutationAudits": [
+    {
+      "file": "mutation-results.json",
+      "status": "HARNESS_FAILED",
+      "cause": "Windows absolute--import path needed fileURL; zero valid mutation conclusions."
+    },
+    {
+      "file": "mutation-results-v2.json",
+      "caught": 12,
+      "total": 13,
+      "cause": "Removing only normal save did not disable retention because recovery save remained; central-save mutation replaced it."
+    },
+    {
+      "file": "mutation-results-v3.json",
+      "caught": 13,
+      "total": 13
+    },
+    {
+      "file": "final-mutations.json",
+      "caught": 15,
+      "total": 15
+    }
+  ],
+  "independentLateStartupFindingClosed": true,
+  "finalTests": 19,
+  "originalReviewedR2FilesEdited": false,
+  "nativeExecuted": false
+}

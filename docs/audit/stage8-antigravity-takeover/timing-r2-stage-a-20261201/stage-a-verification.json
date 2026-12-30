@@ -1,0 +1,211 @@
+{
+  "date": "2026-12-01",
+  "kind": "timing-r2-stage-a-verification",
+  "head": "f22701d",
+  "authorizedProposalSha256": "5fd608ea329669fd2a274dcdfb4a955afb4e6ed8b7c0a77b6705523f9aa7af4b",
+  "stageAOnlyScope": true,
+  "compilationPerformed": false,
+  "stageBBinariesExist": false,
+  "nativeExecutionPerformed": false,
+  "physicalExecutionPerformed": false,
+  "r2LedgerExists": false,
+  "initialFailuresAndFixesRecorded": [
+    "timing-r2-csharp-contract.test.mjs initially scanned XML comments in timing-r2-win32-power-status.cs which mentioned zero System.Windows.Forms; updated assertion to strip comments before checking executable code.",
+    "timing-r2-harness.mjs initially passed repository workspace constant to assertRunRootInsideWorkspace even when custom isolated root was injected in synthetic tests; updated to use (root === repository ? workspace : root) while keeping production workspace containment identical.",
+    "Initial run-stage-a-verification.mjs replayed pre-consumption R1 deferred-receipt/absent-ledger suites against the post-consumption on-disk R1 receipt and consumed ledger (timing-feasibility-r1-attempt-consumed.json); narrowed R1 replay to the 4 post-consumption-compatible frozen suites while verifying all 44/44 frozen V4 source/test pins byte-identical without editing old R1 tests, receipt, or ledger.",
+    "Mutant M4_STAGE_C_AUTH_BYPASS caught a real single-flag test gap in timing-r2-core-and-parser.test.mjs (which initially tested Stage C refusal only when all 4 flags were deferred together); added isolated single-flag Stage C refusal assertions for every flag so M4 is caught."
+  ],
+  "esmSyntaxChecksPassed": 9,
+  "newR2SyntheticTests": {
+    "suites": 4,
+    "passed": 16,
+    "failed": 0
+  },
+  "existingFrozenR1V4CompatibleSuites": {
+    "suites": 4,
+    "passed": 53,
+    "failed": 0,
+    "note": "Remaining 4 historical R1 suites assert pre-consumption deferred R1 receipt/absent R1 ledger; preserved untouched (all 44/44 frozen V4 source/test pins verified byte-identical)."
+  },
+  "liveDeferredCliFailClosedChecks": [
+    {
+      "args": [
+        "--preflight"
+      ],
+      "exitCode": 2,
+      "error": "TIMING_R2_PHYSICAL_NOT_AUTHORIZED",
+      "ledgerExists": false
+    },
+    {
+      "args": [
+        "--measure",
+        "timing-r2-20261201-screen1"
+      ],
+      "exitCode": 2,
+      "error": "TIMING_R2_PHYSICAL_NOT_AUTHORIZED",
+      "ledgerExists": false
+    }
+  ],
+  "inMemoryRuntimeMutations": {
+    "total": 7,
+    "caught": 7,
+    "results": [
+      {
+        "id": "M1_PARSER_ACCEPTS_NONEMPTY_STDERR",
+        "caught": true,
+        "exitCode": 1,
+        "failedTests": 1
+      },
+      {
+        "id": "M2_PARSER_ACCEPTS_LOWERCASE_MALFORMED",
+        "caught": true,
+        "exitCode": 1,
+        "failedTests": 1
+      },
+      {
+        "id": "M3_UNKNOWN_POWER_AFTER_READABLE_ALLOWED",
+        "caught": true,
+        "exitCode": 1,
+        "failedTests": 1
+      },
+      {
+        "id": "M4_STAGE_C_AUTH_BYPASS",
+        "caught": true,
+        "exitCode": 1,
+        "failedTests": 1
+      },
+      {
+        "id": "M5_ALLOW_R1_PROPOSAL_REUSE",
+        "caught": true,
+        "exitCode": 1,
+        "failedTests": 1
+      },
+      {
+        "id": "M6_ALLOW_V2_BROKER_REUSE",
+        "caught": true,
+        "exitCode": 1,
+        "failedTests": 1
+      },
+      {
+        "id": "M7_SUBPHASE_MONOTONICITY_DISABLED",
+        "caught": true,
+        "exitCode": 1,
+        "failedTests": 1
+      }
+    ]
+  },
+  "preservationVerified": {
+    "consumedScreen1VerifiedFiles": 13,
+    "frozenV4InventoryPinCount": 44,
+    "frozenV4InventorySha256": "c857ca480852f9d2852d57e82792db9c163f9f17e6fcd707921dfd4743182c75",
+    "pinnedPreservedHashes": {
+      "calibration/region-lab/timing-feasibility-r2.proposed.json": "5fd608ea329669fd2a274dcdfb4a955afb4e6ed8b7c0a77b6705523f9aa7af4b",
+      "calibration/region-lab/timing-feasibility-runs/timing-feasibility-r1-attempt-consumed.json": "09f2c813a29aaf1f6bbc7146ad66877e55b65d729f96ade73665538782adfe13",
+      "calibration/region-lab/native/timing-r1-win32-job-broker-v2.exe": "3981d195e3ed88c73f900cfab19536951a8c390ea6a48b751d62d1e97b7e256f",
+      "calibration/region-lab/native/timing-r1-win32-job-broker.exe": "04bee4e0a56baeceb0769cc6f46795d227350fbcbd6d278b8dffae4da0524871"
+    }
+  },
+  "stageAReceiptSha256": "9debada6a56be5e2da523d8c4c5785a6efb5a0440426358344513d49c9a24a37",
+  "stageASourcePinCount": 14,
+  "stageASourceInventorySha256": "dcccaefd4f5ad6dc2805b29b4cf6617dda2a0d41d970c74d1452e455746843cc",
+  "stageASourcePins": {
+    "calibration/region-lab/timing-feasibility-r2.proposed.json": "5fd608ea329669fd2a274dcdfb4a955afb4e6ed8b7c0a77b6705523f9aa7af4b",
+    "calibration/region-lab/timing-feasibility-r2.mjs": "7b5aee0523a3c3e14f05f6cff2f0f90f6ff7b4f58428c68916b040f606c12a31",
+    "calibration/region-lab/lib/protocol.mjs": "d452e2ad865b7146d396dd8471bfcf9bd103359efbec8ddf517e5d0bde8c24d9",
+    "calibration/region-lab/lib/timing-r1-timers.mjs": "53ed824f06bf13e24db2bae3b8dcb785e8872ea15065204b5df20bf64b57094a",
+    "calibration/region-lab/lib/timing-r2-core.mjs": "a64039db7879f7c468c9127b028fb0c054f053ba02bf13c2271e9ce61590d0fa",
+    "calibration/region-lab/lib/timing-r2-host-sampler.mjs": "94c21df3fda366d252b8579adb7c4abab195593855de1d19551d15dcb7eac8fb",
+    "calibration/region-lab/lib/timing-r2-package-binding.mjs": "8efdac784d189a5f0cc7cd72373c68fe7092510e03cea8aa9e5693c7576d38fc",
+    "calibration/region-lab/lib/timing-r2-harness.mjs": "73e0aa544fa3b32c1474a1c485631c832173d173d5c49c22a8e43809cfe33d0e",
+    "calibration/region-lab/native/timing-r2-win32-job-broker-v3.cs": "cfbade5b7d7448ecf7436a15b14c0b33654dece0bbd840c9249ffedefc7f4723",
+    "calibration/region-lab/native/timing-r2-win32-power-status.cs": "c1dc900fefabe45f104e11a83f80bf118e0173e6d3d6ede9ad8159731ad91d36",
+    "calibration/region-lab/test/timing-r2-core-and-parser.test.mjs": "432965fad5601cd2591cd78d75f33255fa10d8847e3edec8d4a6a0139ff82cef",
+    "calibration/region-lab/test/timing-r2-host-sampler.test.mjs": "87ef04d0356becba930e4227433e931fbbe7c8c1aa09d70e5e14d491231eeee0",
+    "calibration/region-lab/test/timing-r2-package-binding.test.mjs": "903bf3f0c9bd5c8a7ae6bff4a7e7baf8def9d397836eac06eb883a6a3fa07581",
+    "calibration/region-lab/test/timing-r2-csharp-contract.test.mjs": "6041df7ce3ee80fa667f360121da57911baaf1cf296a7a477ae181ade8a3232e"
+  },
+  "r2PlansSeed9209": [
+    {
+      "position": 1,
+      "cellId": "timer-r2-baseline-40-seed9209",
+      "mode": "baseline",
+      "rps": 40,
+      "seed": 9209,
+      "scheduledRoots": 530,
+      "planSha256": "bd6060617c94c733421a6a7f98a11f13ee9bb3b0c322dc676f5bc5b48bde7a37"
+    },
+    {
+      "position": 2,
+      "cellId": "timer-r2-monitoring-80-seed9209",
+      "mode": "monitoring",
+      "rps": 80,
+      "seed": 9209,
+      "scheduledRoots": 1064,
+      "planSha256": "5befe9ea116c1bb107f4408d65c6a0359f30807b8677dc1d51c53868a6cbf681"
+    },
+    {
+      "position": 3,
+      "cellId": "timer-r2-messaging-220-seed9209",
+      "mode": "messaging",
+      "rps": 220,
+      "seed": 9209,
+      "scheduledRoots": 2856,
+      "planSha256": "55182844cf5e443a62e695a5a825604a23cad25b486bf0584c45a1fcad734b1c"
+    },
+    {
+      "position": 4,
+      "cellId": "timer-r2-baseline-80-seed9209",
+      "mode": "baseline",
+      "rps": 80,
+      "seed": 9209,
+      "scheduledRoots": 1064,
+      "planSha256": "4d60ec7ad4a7c86db2f0c522e124893f8ea6cbb95f9d4ebb48b6dc318631e32f"
+    },
+    {
+      "position": 5,
+      "cellId": "timer-r2-monitoring-220-seed9209",
+      "mode": "monitoring",
+      "rps": 220,
+      "seed": 9209,
+      "scheduledRoots": 2856,
+      "planSha256": "1a8650d1c90b8406bb3423020996a686986e897c4f7f0d664616359928555182"
+    },
+    {
+      "position": 6,
+      "cellId": "timer-r2-messaging-40-seed9209",
+      "mode": "messaging",
+      "rps": 40,
+      "seed": 9209,
+      "scheduledRoots": 530,
+      "planSha256": "2f6cd37e656644ed6971239ac0daed8541c142dd8b4940b0df6a1601f02f320c"
+    },
+    {
+      "position": 7,
+      "cellId": "timer-r2-baseline-220-seed9209",
+      "mode": "baseline",
+      "rps": 220,
+      "seed": 9209,
+      "scheduledRoots": 2856,
+      "planSha256": "6821389fe9eeda117f8a39ff1f80cbb96bd4ee608bed6755451227f519b64bc1"
+    },
+    {
+      "position": 8,
+      "cellId": "timer-r2-monitoring-40-seed9209",
+      "mode": "monitoring",
+      "rps": 40,
+      "seed": 9209,
+      "scheduledRoots": 530,
+      "planSha256": "11958b6944f404f1b0aa0926c07346965dbfc246054138205eca310c371cdde1"
+    },
+    {
+      "position": 9,
+      "cellId": "timer-r2-messaging-80-seed9209",
+      "mode": "messaging",
+      "rps": 80,
+      "seed": 9209,
+      "scheduledRoots": 1064,
+      "planSha256": "4a0a6c92af3a2431908631f3d4fb7d6c7a851e1028456f1d2f35a09cd9f3d122"
+    }
+  ],
+  "stage8Complete": false
+}

@@ -1,0 +1,39 @@
+{
+  "kind": "review-only-synthetic-counterexamples",
+  "nativeProcessStarted": false,
+  "liveWorkerStarted": false,
+  "measurementAuthorized": false,
+  "submittedCandidateHashesVerified": 9,
+  "counterexamples": [
+    {
+      "id": "default-descendant-proof",
+      "rootClosed": true,
+      "modelledDescendantAlive": true,
+      "actualReturnedProof": {
+        "exited": true,
+        "remainingPids": []
+      }
+    },
+    {
+      "id": "error-not-exit",
+      "modelledRootStillAlive": true,
+      "actualReturnedProof": {
+        "exited": true,
+        "remainingPids": []
+      }
+    },
+    {
+      "id": "stale-after-delivery",
+      "sampleOriginsEqualParent": true,
+      "deliveryAgeMs": 3001,
+      "resourcesAccepted": true
+    },
+    {
+      "id": "invalid-timer-lineage",
+      "armRecord": {},
+      "callbackRecord": {},
+      "lifecycleAccepted": true
+    }
+  ],
+  "decision": "Do not authorize physical screen. Correct native ownership proof, resource freshness, trace validation and protocol/cleanup gaps first."
+}

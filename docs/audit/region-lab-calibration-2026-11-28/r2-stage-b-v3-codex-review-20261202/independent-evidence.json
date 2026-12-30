@@ -1,0 +1,57 @@
+{
+  "falseEmergencyCleanupProof": {
+    "passed": true,
+    "cleanupComplete": true,
+    "unresolvedContainers": 0,
+    "knownActiveJobs": [
+      [
+        "unverified-job-0"
+      ],
+      [
+        "unverified-job-1"
+      ]
+    ],
+    "evidence": {
+      "clientOversizeRejected": true,
+      "framingFatalReason": "CONTROL_LINE_TOO_LARGE",
+      "exitA": {
+        "exited": true,
+        "exitCode": 1,
+        "timedOut": false
+      },
+      "exitB": {
+        "exited": true,
+        "exitCode": 0,
+        "timedOut": false
+      },
+      "cleanup": {
+        "cleanupComplete": true,
+        "noOwnedResources": false,
+        "unresolvedContainers": 0,
+        "unresolvedIds": [],
+        "reason": null
+      }
+    }
+  },
+  "continuedAfterAbort": {
+    "brokersAtAbort": 1,
+    "brokersAfterLateLaunch": 2,
+    "abortProof": {
+      "cleanupComplete": false,
+      "noOwnedResources": false,
+      "unresolvedContainers": 1,
+      "unresolvedIds": [],
+      "reason": "BROKER_SHUTDOWN_INCOMPLETE"
+    },
+    "lateResultPassed": true,
+    "knownActiveJobs": [
+      [
+        "unverified-job-0"
+      ],
+      [
+        "unverified-job-1"
+      ]
+    ]
+  },
+  "nativeExecutions": 0
+}

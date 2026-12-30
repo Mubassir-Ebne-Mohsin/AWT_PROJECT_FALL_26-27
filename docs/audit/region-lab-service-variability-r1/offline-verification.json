@@ -1,0 +1,85 @@
+{
+  "format": "RL_SV_OFFLINE_CHECKPOINT_R1",
+  "head": "ba246e651c7b4adc1f2ebe364bd28dfeb5819f20",
+  "status": "PARTIAL_R1_TOPOLOGY_BLOCKED",
+  "initialRun": {
+    "tests": 27,
+    "pass": 24,
+    "fail": 3,
+    "exitCode": 1,
+    "rawLogSaved": false
+  },
+  "finalRun": {
+    "tests": 36,
+    "pass": 33,
+    "fail": 3,
+    "exitCode": 1,
+    "rawLog": "pilot-run2.tap"
+  },
+  "faultChecks": {
+    "baselineGated": true,
+    "detected": 9,
+    "total": 9,
+    "mutationMode": "DISPOSABLE_IN_MEMORY_ONLY"
+  },
+  "syntaxModules": 8,
+  "protectedFiles": 140,
+  "protectedDrift": 0,
+  "blocker": "PUBLIC_V2_REJECTS_ZERO_PROCESSING_DEMAND_PILOT_STUB",
+  "runtime": {
+    "node": "v24.14.1",
+    "typescript": "5.9.3",
+    "zod": "4.6.7"
+  },
+  "baselineHash": "b2e19d9137e12bbf8fd389defecb2fbc13a7fbb6e9d594832e3c642e45a8f228",
+  "applicationSourceModified": false,
+  "legacyTestsModified": false,
+  "physicalExecutions": 0,
+  "servicesStarted": 0,
+  "receiptsActivated": 0,
+  "colabConnected": false,
+  "acceptance": false,
+  "productionCalibrated": false,
+  "sourceFiles": [
+    {
+      "file": "adapter.mjs",
+      "sha256": "eed397166caf0541f1dd8859e76bd24548a27027fd1be31c02a83802c642d600"
+    },
+    {
+      "file": "analysis.mjs",
+      "sha256": "85bc9f400f8d2b4870ff88db054e454a5916c6e3457ab5298a705244c7666a37"
+    },
+    {
+      "file": "baseline.json",
+      "sha256": "0ec23db182c6401098f918e6d1feb6aa91995e1f623c2646eb3c167090dc430e"
+    },
+    {
+      "file": "binding.mjs",
+      "sha256": "99937af080cd890466231e3552231dfb78bab4573116d279528f316b143a9513"
+    },
+    {
+      "file": "collector.mjs",
+      "sha256": "470a165a70ba3624a029f6b2c378ac1e57e7a4d076b97ca4da7644e952af07ac"
+    },
+    {
+      "file": "contract.mjs",
+      "sha256": "c60d0a2cd046d2716a0165fb24c5312c69b19e186676176dff8e4eb3c472f21a"
+    },
+    {
+      "file": "pilot.test.mjs",
+      "sha256": "1a00c0318f0465f33def3845b83c8c572e046d53c5fdd2c9cfeac36c88d756b7"
+    },
+    {
+      "file": "plan.mjs",
+      "sha256": "c2375faa961da41d41f29a9a96c3eedbeda6398ea0cfbdf0b5057a5b3528d5a1"
+    },
+    {
+      "file": "README.md",
+      "sha256": "ff4bb88230186cee2e045071249796f0953d16236e98f426da40b4009eebfa5d"
+    },
+    {
+      "file": "reference.mjs",
+      "sha256": "9f954ea42a031687e959a164c091a30eec02bb0ebbdaac847a2631ae7484da55"
+    }
+  ]
+}

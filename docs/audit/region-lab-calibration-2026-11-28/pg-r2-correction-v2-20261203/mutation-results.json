@@ -1,0 +1,113 @@
+{
+  "total": 13,
+  "caught": 0,
+  "inMemoryOnly": true,
+  "sourceBytesUnchanged": true,
+  "nativeExecuted": false,
+  "results": [
+    {
+      "id": "watchdog-race",
+      "file": "pg-stability-r2v2-campaign.mjs",
+      "pattern": "FIX-1",
+      "exitCode": 1,
+      "caught": false,
+      "timedOut": false
+    },
+    {
+      "id": "bounded-cleanup",
+      "file": "pg-stability-r2v2-campaign.mjs",
+      "pattern": "FIX-2",
+      "exitCode": 1,
+      "caught": false,
+      "timedOut": false
+    },
+    {
+      "id": "retain-executed-raw",
+      "file": "pg-stability-r2v2-campaign.mjs",
+      "pattern": "FIX-3",
+      "exitCode": 1,
+      "caught": false,
+      "timedOut": false
+    },
+    {
+      "id": "mark-executed",
+      "file": "pg-stability-r2v2-campaign.mjs",
+      "pattern": "FIX-1",
+      "exitCode": 1,
+      "caught": false,
+      "timedOut": false
+    },
+    {
+      "id": "preflight-parity",
+      "file": "pg-stability-r2v2-verifier.mjs",
+      "pattern": "FIX-5",
+      "exitCode": 1,
+      "caught": false,
+      "timedOut": false
+    },
+    {
+      "id": "preflight-resource",
+      "file": "pg-stability-r2v2-guards.mjs",
+      "pattern": "FIX-5",
+      "exitCode": 1,
+      "caught": false,
+      "timedOut": false
+    },
+    {
+      "id": "preflight-cleanup-debt",
+      "file": "pg-stability-r2v2-guards.mjs",
+      "pattern": "FIX-6",
+      "exitCode": 1,
+      "caught": false,
+      "timedOut": false
+    },
+    {
+      "id": "preflight-broker-exit",
+      "file": "pg-stability-r2v2-guards.mjs",
+      "pattern": "FIX-6",
+      "exitCode": 1,
+      "caught": false,
+      "timedOut": false
+    },
+    {
+      "id": "no-early-exhaustion",
+      "file": "pg-stability-r2v2-runtime.mjs",
+      "pattern": "FIX-7",
+      "exitCode": 1,
+      "caught": false,
+      "timedOut": false
+    },
+    {
+      "id": "timer-fence",
+      "file": "pg-stability-r2v2-runtime.mjs",
+      "pattern": "FIX-7",
+      "exitCode": 1,
+      "caught": false,
+      "timedOut": false
+    },
+    {
+      "id": "strict-host-valid",
+      "file": "pg-stability-r2v2-runtime.mjs",
+      "pattern": "FIX-8",
+      "exitCode": 1,
+      "caught": false,
+      "timedOut": false
+    },
+    {
+      "id": "strict-host-ac",
+      "file": "pg-stability-r2v2-runtime.mjs",
+      "pattern": "FIX-8",
+      "exitCode": 1,
+      "caught": false,
+      "timedOut": false
+    },
+    {
+      "id": "strict-host-cleanup",
+      "file": "pg-stability-r2v2-runtime.mjs",
+      "pattern": "FIX-8",
+      "exitCode": 1,
+      "caught": false,
+      "timedOut": false
+    }
+  ]
+}

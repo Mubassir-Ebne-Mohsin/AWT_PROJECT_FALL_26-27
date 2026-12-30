@@ -1,0 +1,12 @@
+import fs from'node:fs';import assert from'node:assert/strict';import{pathToFileURL}from'node:url';
+const{buildStageBPhase3NativeChecksR2}=await import(pathToFileURL('C:/ADVANCED WEB TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/lib/timing-r2-stage-b-fixtures.mjs'));
+const brokers=[];let firstLaunchResolve;const gate=new Promise(r=>firstLaunchResolve=r);let pauseFirst=false;
+function createBrokerClient(){const b={activeJobIds:new Set(),exited:false,exitCode:null,protocolFault:null,start(){},async hello(){},async launchContainedQuery(){if(pauseFirst&&brokers.length===1)await gate;b.activeJobIds.add('unverified-job-'+brokers.indexOf(b));return{}},async sendRpc(){throw Error('TIMING_R2_CONTROL_LINE_TOO_LARGE')},destroyStdinForEof(){b.exited=true;b.exitCode=0},async shutdown(){b.exited=true;b.exitCode=0;return{cleanupComplete:false,exited:true,unresolvedJobIds:[...b.activeJobIds]}}};b.child={stdin:{write(){b.protocolFault={reason:'CONTROL_LINE_TOO_LARGE'};b.exited=true;b.exitCode=1}}};brokers.push(b);return b}
+function makeCheck(){return buildStageBPhase3NativeChecksR2({receipt:{},helperBinarySha256:'c'.repeat(64),createBrokerClient,now:()=>1000,timeOrigin:1000000})[9]}
+const normal=await makeCheck().run({deadlineAt:60000});
+assert.equal(normal.passed,false);assert.equal(normal.cleanupComplete,false);assert.equal(normal.unresolvedContainers,2);assert.ok(brokers.every(b=>b.activeJobIds.size===1));
+const falseProof={passed:normal.passed,cleanupComplete:normal.cleanupComplete,unresolvedContainers:normal.unresolvedContainers,knownActiveJobs:brokers.map(b=>[...b.activeJobIds]),evidence:normal.evidence};
+brokers.length=0;pauseFirst=true;const check=makeCheck();const pending=check.run({deadlineAt:60000});for(let i=0;i<15;i++)await Promise.resolve();assert.equal(brokers.length,1);const abortProof=await check.onAbort({cleanupDeadlineEpochMs:1006000});const atAbort=brokers.length;firstLaunchResolve();const late=await pending;assert.equal(brokers.length,1);assert.equal(late.passed,false);
+const afterAbort={brokersAtAbort:atAbort,brokersAfterLateLaunch:brokers.length,abortProof,lateResultPassed:late.passed,knownActiveJobs:brokers.map(b=>[...b.activeJobIds])};
+const evidence={falseEmergencyCleanupProof:falseProof,continuedAfterAbort:afterAbort,nativeExecutions:0};fs.writeFileSync(new URL('./codex-stage-b-v4-independent-evidence.json',import.meta.url),JSON.stringify(evidence,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify(evidence,null,2));
+

@@ -1,0 +1,39 @@
+{
+    "scope":  "INV03_V7_RUN1_RESULT_VERIFICATION",
+    "auditedUtc":  "2026-12-14T20:18:52.6199700Z",
+    "status":  "FAILED_PHASEA_TEST_DTO_MISMATCH",
+    "attemptConsumed":  true,
+    "backendAndContainmentChecksPassed":  false,
+    "m4G2Closed":  false,
+    "m6Closed":  false,
+    "stage9Complete":  false,
+    "productionCalibrated":  false,
+    "hostPreflight":  {
+                          "availableMiB":  2171,
+                          "ac":  "Online",
+                          "logicalCpus":  12,
+                          "ownerContainersUntouched":  true
+                      },
+    "phaseAPassed":  [
+                         "M4-G2.2",
+                         "M4-G2.3"
+                     ],
+    "phaseAFailed":  [
+                         "M4-G2.1"
+                     ],
+    "rootCause":  "test/region-lab-s9-m6.e2e-spec.ts:320 sent { scenario: v2 } to POST /v1/region-lab/validate, whereas ValidateRegionDto expects the scenario object directly (same wrong wrapper on lines 589,712,726,739,751; proactive audit also found Phase B ThrottlerStorage IP-bucket exhaustion between M6-G1.1 and M6-G1.4)",
+    "strictVerifyRunExitCode":  1,
+    "strictVerifyRunFailedClosed":  true,
+    "nativeHostTreesTotal":  18,
+    "nativeHostTreesVerified":  18,
+    "hostDescendantsVerifiedEmpty":  true,
+    "remainingOwnedContainers":  0,
+    "cleanupErrors":  [
+
+                      ],
+    "portsFree":  {
+                      "port6396":  true,
+                      "port5562":  true
+                  },
+    "inventorySha256":  "0ca485e556df471d445d7004d1c3e6ecb6fd289d27153d06032e9f19f8e009fa"
+}

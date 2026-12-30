@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-17",
+  "status": "PREPARED_PINNED_EXECUTION_BLOCKED_BY_RAM",
+  "packetSha256": "aeca77f0a51f9acd4e970787208529998024ab4195ebeca9ccab670a5e954954",
+  "pins": 1168,
+  "runId": "investigation-i2-94c5d8e62f684a8c9784c92f44343512",
+  "plannedCases": {
+    "sqlhttp": 8,
+    "actualComponentBrowser": 4
+  },
+  "actualPhysicalCasesExecuted": 0,
+  "attemptConsumed": false,
+  "liveModelCalls": 0,
+  "productionCalibrated": false,
+  "featureComplete": false,
+  "offlineEvidence": {
+    "backendTests": 40,
+    "harnessGuardTests": 7,
+    "baselineGatedFaults": 7,
+    "actualAiModuleOfflineProbe": "PASS_NO_DB_NO_SERVER_NO_MODEL",
+    "focusedProductionTypecheck": "PASS",
+    "javascriptSyntax": "PASS",
+    "powershell5Preflight": {
+      "powershell": "Windows PowerShell 5.1",
+      "mode": "PREFLIGHT_ONLY",
+      "exit": 0,
+      "packetVerified": true,
+      "availableMiBSamples": [
+        87,
+        75,
+        55
+      ],
+      "requiredAvailableMiB": 2048,
+      "logicalCpus": 12,
+      "eligible": false,
+      "attemptConsumed": false,
+      "databaseStarted": false,
+      "apiStarted": false,
+      "browserStarted": false
+    }
+  },
+  "fix": {
+    "reason": "Global daily quota incorrectly reduced when account deletion cascaded request rows",
+    "existingChanged": [
+      "nest-boilerplate/nest-boilerplate/src/modules/ai/investigation/investigation-model.store.ts"
+    ],
+    "newMigration": "1797500002000-InvestigationGlobalUsage",
+    "accountIdentitiesRetainedInCounter": false
+  },
+  "preserved": {
+    "previousSourcePins": 17,
+    "intentionalSourceChanges": 1,
+    "originalRunArtifacts": 47,
+    "closureArtifacts": 5,
+    "oldManifestsRewritten": false
+  },
+  "limitations": [
+    "No real PostgreSQL migration, registered HTTP or Chromium run has occurred for this revision.",
+    "Browser harness uses the actual React review component and API client; it is not a Next.js production workspace/full-stack rehearsal.",
+    "Explicit injected replies qualify lifecycle mechanics only, never real-model quality or entitlement.",
+    "The 2048 MiB floor remains unchanged throughout each actor phase and its cleanup; wrapper/native launch/terminal byte verification have preflight checks, not continuous actor sampling.",
+    "Abnormal browser cleanup stays unverified and preserves owned temporary files; no broad process or directory cleanup is authorized.",
+    "Counter migration rollback drops anonymous aggregate history; disable model access before rollback and do not treat a later backfill as recovery of deleted-account counts."
+  ]
+}

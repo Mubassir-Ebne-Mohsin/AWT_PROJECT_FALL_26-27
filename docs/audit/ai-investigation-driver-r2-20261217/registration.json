@@ -1,0 +1,46 @@
+{
+  "format": "INVESTIGATION_I2_QUALIFICATION_DRIVER_R2",
+  "runId": "investigation-i2-e24609268e9b494db97e8bcad1560ded",
+  "attempts": 1,
+  "minimumAvailableMiB": 2048,
+  "minimumLogicalCpus": 4,
+  "memoryIntervalMs": 500,
+  "ports": {
+    "postgres": 55443,
+    "api": 55444,
+    "ui": 55445,
+    "browserControl": 55446
+  },
+  "phaseSeconds": {
+    "sqlhttp": 180,
+    "browser": 150
+  },
+  "scope": "REAL_SQL_HTTP_AND_ACTUAL_REVIEW_COMPONENT_BROWSER_NOT_NEXT_PRODUCTION",
+  "cases": {
+    "sqlhttp": [
+      "fresh owned cluster and reversible model-request/global-usage migrations",
+      "registered routes keep live inference off and enforce JWT/CSRF/no-store/strict DTOs without charging",
+      "injected test response uses one durable request under concurrent replay and private owner reads",
+      "exact reviewed-model plan freezes without execution or design mutation",
+      "invalid/cancelled test replies retain usage and reservations without retry",
+      "design deletion preserves nonce/usage and account deletion preserves anonymous global allowance",
+      "database owner/running uniqueness and rollback; expired consumed receipt never redispatches",
+      "prepare restart/browser fixtures then prove anonymous global cap with fresh-owner admission"
+    ],
+    "browser": [
+      "desktop actual component: disabled model; manual review then separate approval; real worker failure retained",
+      "restart: reopen exact saved model receipt with inference disabled and explicitly review it without extra model dispatch",
+      "narrow light layout, keyboard focus, reopen and explicit cancellation",
+      "no automatic inference, no external page requests, retained backend outcomes and no browser exceptions"
+    ]
+  },
+  "liveModelCallsAuthorized": false,
+  "fixtures": "Explicit injected replies only; no fallback, no real API provider",
+  "automaticRetry": false,
+  "activationRequired": true,
+  "supersedes": {
+    "packetSha256": "aeca77f0a51f9acd4e970787208529998024ab4195ebeca9ccab670a5e954954",
+    "reason": "DIRECT_PG_CLIENT_USERNAME_AND_TIMEOUT_MAPPING",
+    "oldAttemptConsumed": true
+  }
+}

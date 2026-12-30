@@ -1,0 +1,104 @@
+{
+    "scope":  "ENGINEERING_MEMORY_ONLY",
+    "captureMode":  "REAL_HOST_ENGINEERING",
+    "runId":  "memory1-20261213-diagnostic2",
+    "packetSha256":  "3383a5e3becb477aed23112e8760f501342dfb66ccb950958977780118562c29",
+    "producerPid":  22440,
+    "producerCreationFileTime":  "134415803103440984",
+    "requestId":  9,
+    "requestNonce":  "4cdedcf8e349f95d8c1f0116fde89209",
+    "sequence":  9,
+    "queryDurationMs":  576.10160000000178,
+    "host":  {
+                 "index":  9,
+                 "elapsedMs":  14848.716600000002,
+                 "queryDurationMs":  576.10160000000178,
+                 "captureMode":  "REAL_HOST",
+                 "memoryValid":  true,
+                 "cpuValid":  true,
+                 "observerMemoryValid":  true,
+                 "availableMiB":  2471.36328125,
+                 "committedMiB":  8274.20703125,
+                 "commitLimitMiB":  31468.0546875,
+                 "commitHeadroomMiB":  23193.84765625,
+                 "pagesInputPerSecond":  0,
+                 "pagesOutputPerSecond":  0,
+                 "cacheMiB":  456.0703125,
+                 "nonpagedPoolMiB":  1412.2578125,
+                 "cpuPercent":  6,
+                 "observerWorkingSetMiB":  121.35546875,
+                 "observerPrivateMiB":  95.44140625,
+                 "topProcesses":  [
+
+                                  ],
+                 "errors":  [
+
+                            ]
+             },
+    "processes":  [
+                      {
+                          "role":  "runner",
+                          "caseId":  "runner",
+                          "pid":  7652,
+                          "creationFileTime":  "134415803200779236",
+                          "identityMatched":  true,
+                          "status":  "ALIVE",
+                          "workingSetMiB":  45.28515625,
+                          "privateMiB":  25.80078125,
+                          "peakWorkingSetMiB":  158.3515625
+                      },
+                      {
+                          "role":  "observer",
+                          "caseId":  "observer",
+                          "pid":  22440,
+                          "creationFileTime":  "134415803103440984",
+                          "identityMatched":  true,
+                          "status":  "ALIVE",
+                          "workingSetMiB":  121.359375,
+                          "privateMiB":  95.44140625,
+                          "peakWorkingSetMiB":  147.859375
+                      },
+                      {
+                          "role":  "shim",
+                          "caseId":  "control-healthy",
+                          "pid":  6640,
+                          "creationFileTime":  "134415803269376753",
+                          "identityMatched":  true,
+                          "status":  "EXITED_UNSAMPLED",
+                          "workingSetMiB":  null,
+                          "privateMiB":  null,
+                          "peakWorkingSetMiB":  null
+                      },
+                      {
+                          "role":  "root",
+                          "caseId":  "control-healthy",
+                          "pid":  19284,
+                          "creationFileTime":  "134415803271691902",
+                          "identityMatched":  true,
+                          "status":  "EXITED_UNSAMPLED",
+                          "workingSetMiB":  null,
+                          "privateMiB":  null,
+                          "peakWorkingSetMiB":  null
+                      }
+                  ],
+    "errors":  [
+
+               ],
+    "phaseBefore":  {
+                        "scope":  "ENGINEERING_MEMORY_ONLY",
+                        "runId":  "memory1-20261213-diagnostic2",
+                        "packetSha256":  "3383a5e3becb477aed23112e8760f501342dfb66ccb950958977780118562c29",
+                        "sequence":  2,
+                        "phase":  "CASE_0_RUNNING",
+                        "observedParentMs":  7158.931
+                    },
+    "phaseAfter":  {
+                       "scope":  "ENGINEERING_MEMORY_ONLY",
+                       "runId":  "memory1-20261213-diagnostic2",
+                       "packetSha256":  "3383a5e3becb477aed23112e8760f501342dfb66ccb950958977780118562c29",
+                       "sequence":  3,
+                       "phase":  "CASE_0_RECOVERY",
+                       "observedParentMs":  10394.2478
+                   },
+    "observedObserverMs":  14848.716600000002
+}

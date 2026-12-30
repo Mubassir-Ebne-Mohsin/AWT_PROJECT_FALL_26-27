@@ -1,0 +1,30 @@
+{
+  "status": "IMPLEMENTED_AND_TESTED_SOURCE_ONLY",
+  "tests": 33,
+  "regressions": 25,
+  "syntaxValidFaultsDetected": 8,
+  "syntaxChecks": 2,
+  "installedSourceExecution": "VM with fake child_process; actual installed loadJsConfig, TypeScript CLI and compiled cross-spawn",
+  "launch": [
+    "node.exe",
+    "--max-old-space-size=768",
+    "PINNED_TYPESCRIPT_BIN",
+    "--showConfig",
+    "--project",
+    "OWNED_TSCONFIG",
+    "--pretty",
+    "false"
+  ],
+  "w6SealedFilesVerified": 25,
+  "r5SavedChecksVerified": 12,
+  "liveModelCalls": 0,
+  "buildExecuted": false,
+  "integratedIntoLiveBootstrap": false,
+  "newPacketPrepared": false,
+  "limitations": [
+    "W6 saved rejection has no executable/argv/caller; exact historical launch bytes cannot be recovered. Installed startup path reproduced offline, not a new physical observation.",
+    "Injected verifyBinding and frozen ledger must be bound by a future versioned bootstrap; same native Job and raw child evidence remain mandatory.",
+    "At most three configuration queries, one MiB output per child; this is a conservative admission cap, not measured runtime demand.",
+    "No proof of complete production build, memory peak or actual CSS parity."
+  ]
+}

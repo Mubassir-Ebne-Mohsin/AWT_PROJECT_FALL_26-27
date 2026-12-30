@@ -1,0 +1,98 @@
+{
+  "overallPass": true,
+  "r2Tests": {
+    "tests": 44,
+    "pass": 44,
+    "fail": 0,
+    "skipped": 0
+  },
+  "frozenR1Tests": {
+    "tests": 53,
+    "pass": 53,
+    "fail": 0,
+    "skipped": 0
+  },
+  "totalTests": {
+    "tests": 97,
+    "pass": 97,
+    "fail": 0
+  },
+  "mutationsCaught": "8/8",
+  "mutationsDetail": [
+    {
+      "id": "R2M1_SKIP_NEXT_TICK_PRE_ARM",
+      "caught": true,
+      "exitStatus": 1,
+      "timedOut": false,
+      "fail": 3,
+      "hasAssertionError": true
+    },
+    {
+      "id": "R2M2_DISABLE_LIVE_INFLIGHT_OVERLAP_CHECK",
+      "caught": true,
+      "exitStatus": 1,
+      "timedOut": false,
+      "fail": 2,
+      "hasAssertionError": true
+    },
+    {
+      "id": "R2M3_DISABLE_BOUNDARY_OVERRUN_CHECK",
+      "caught": true,
+      "exitStatus": 1,
+      "timedOut": false,
+      "fail": 1,
+      "hasAssertionError": true
+    },
+    {
+      "id": "R2M4_DISABLE_WATCHDOG_TIMER_ARM",
+      "caught": true,
+      "exitStatus": 1,
+      "timedOut": false,
+      "fail": 4,
+      "hasAssertionError": true
+    },
+    {
+      "id": "R2M5_DISABLE_WATCHDOG_POST_RECEIPT_CHECK",
+      "caught": true,
+      "exitStatus": 1,
+      "timedOut": false,
+      "fail": 1,
+      "hasAssertionError": true
+    },
+    {
+      "id": "R2M6_DISABLE_POST_FINAL_PHASE_TOTAL_CHECK",
+      "caught": true,
+      "exitStatus": 1,
+      "timedOut": false,
+      "fail": 1,
+      "hasAssertionError": true
+    },
+    {
+      "id": "R2M7_DISABLE_BOUNDED_CLEANUP_WATCHDOG",
+      "caught": true,
+      "exitStatus": 1,
+      "timedOut": false,
+      "fail": 1,
+      "hasAssertionError": true
+    },
+    {
+      "id": "R2AM8_PREMATURE_FINALIZATION_WITHOUT_CLEANUP_JOIN",
+      "caught": true,
+      "exitStatus": 1,
+      "timedOut": false,
+      "fail": 2,
+      "hasAssertionError": true
+    }
+  ],
+  "preservedMatched": "21/21",
+  "frozenV4Pins": "44/44 (true)",
+  "screen1Files": "13 (verified=true)",
+  "allForbiddenAbsent": true,
+  "syntaxFileHashes": {
+    "calibration/region-lab/lib/timing-r2-stage-b-runner.mjs": "1a747ba88cd518a1c445f530afd8777e6ce9128cf88be6469d6042fb5bcd3ffb",
+    "calibration/region-lab/test/timing-r2-stage-b-runner.test.mjs": "da0d7d1ecf21fdec0e3126689bdba08fadf5975241631985a3fc140af6f5e713",
+    "calibration/region-lab/test/timing-r2-stage-b-scheduling-watchdogs.test.mjs": "048c888f9cc3265e600347e3d70b27455e203a82284009d8e20ed4420ba0ef78"
+  },
+  "reportPath": "../../../Users/mubas/.codex/visualizations/2026/10/22/01a16359-aa40-7850-81b4-7b0b3f49cda9/codex-r2a-cleanup-replay.json",
+  "reportSha256": "21a1d59080b2bbc27937f2780b0c178ad4a7105e3d8780c9ad06165bf4ce8a9f"
+}

@@ -1,0 +1,306 @@
+{
+  "date": "2026-12-01",
+  "kind": "checkpoint3-screen1-diagnosis-v2-evidence",
+  "supersedesVersionForInterpretation": "checkpoint3-diagnosis-20261201 (preserved untouched byte-for-byte)",
+  "codexReviewAddressed": "docs/CODEX-SCREEN1-DIAGNOSIS-REVIEW-2026-12-01.md",
+  "head": "f22701d",
+  "readOnlyPreservation": {
+    "savedRunVerifiedFiles": 13,
+    "savedRunVerified": true,
+    "preservedArtifactHashesVerified": {
+      "calibration/region-lab/timing-feasibility-runs/timing-feasibility-r1-attempt-consumed.json": "09f2c813a29aaf1f6bbc7146ad66877e55b65d729f96ade73665538782adfe13",
+      "calibration/region-lab/timing-feasibility-runs/timing-r1-20261201-screen1/report.json": "076ab7ea9deb1b8182b4b2217b5cb07328606b06a6a2d91fcaf832f847fcd483",
+      "docs/REGION-LAB-TIMING-R1-SCREEN1-DIAGNOSIS-2026-12-01.md": "5256d25d13b3f840ca8ebc7b38032b70f9c3b7cdf8182ae7d658e6d6d2347899",
+      "docs/audit/stage8-antigravity-takeover/checkpoint3-diagnosis-20261201/analyze-screen1.mjs": "69ea7ff0a2c19c21761a9c1559097b6522e90368198c700ce16749bfbd7d9e23",
+      "docs/audit/stage8-antigravity-takeover/checkpoint3-diagnosis-20261201/diagnosis-evidence.json": "43b9af7700f66081e18f17fe52149248f262b32bd631cfdcfffd464156350c7f",
+      "docs/audit/stage8-antigravity-takeover/checkpoint3-diagnosis-20261201/HANDOFF.md": "513bc47ceb432551b4723bc05e0144794f988113facd3fc74e51b9127e305e8d",
+      "docs/CODEX-SCREEN1-DIAGNOSIS-REVIEW-2026-12-01.md": "396fe1b04bd191c80100215a62fd448c510002786ab1107474dcd38f90f4a5e4",
+      "calibration/region-lab/timing-feasibility-r1.proposed.json": "d8f0cd263d6790a2b78642bd617dabaa3f752fefb2510a8427cf175a40088d0a",
+      "calibration/region-lab/timing-feasibility-r1-win32-containment-v4.proposed.json": "4f616fd84766adb18c6b7aae824532f2430fe5c84d1249e279b082641a011bf3",
+      "calibration/region-lab/native/timing-r1-win32-job-broker-v2.cs": "145b476fb0c23937d1e40a15ccd79b8eff34e4276781bdfb5c327f6b4b30e7e8",
+      "calibration/region-lab/native/timing-r1-win32-job-broker-v2.exe": "3981d195e3ed88c73f900cfab19536951a8c390ea6a48b751d62d1e97b7e256f"
+    },
+    "ledger": {
+      "runId": "timing-r1-20261201-screen1",
+      "proposalSha256": "d8f0cd263d6790a2b78642bd617dabaa3f752fefb2510a8427cf175a40088d0a",
+      "registrationSha256": "0e6a129a3e878f17fb3940e1edcf691653e76c8c26e8273db088b7878fc968cb",
+      "consumedAt": "2026-12-01T13:27:27.391Z"
+    },
+    "manifest": {
+      "registration.json": "0e6a129a3e878f17fb3940e1edcf691653e76c8c26e8273db088b7878fc968cb",
+      "summaries.json": "385dbc44b1afd53fe20b3baa9d736846a62faafb697d96d3365f7747a4e85b76",
+      "report.json": "076ab7ea9deb1b8182b4b2217b5cb07328606b06a6a2d91fcaf832f847fcd483",
+      "plans/timer-r1-baseline-40-seed9103.json": "188b4d4ea72a35fb324e4aeb3eb12ac330a3bb2b844fa3c8495df34eadd6f900",
+      "plans/timer-r1-monitoring-80-seed9103.json": "eb6d3f46ffd3c62d9de831a7eb78cd8902c0671f12fad87dd256d9163c81cc4f",
+      "plans/timer-r1-messaging-220-seed9103.json": "c4ec80e4ecbe54a6fe997406a27b82866de89dcfbcca2e016654e3f86dda1102",
+      "plans/timer-r1-baseline-80-seed9103.json": "891d6d8cf06a9d9907fa2fdbffce96eccb057440d4795a951fb31684faa2076d",
+      "plans/timer-r1-monitoring-220-seed9103.json": "e16b20a6b3bf1e795fe7921921517dc0af1d8d32aeea3345319e0833a17f82ce",
+      "plans/timer-r1-messaging-40-seed9103.json": "2e9ddf19974a7b7cc49569217afae3ce7b630b7b7d534950afdf1701a91c5e63",
+      "plans/timer-r1-baseline-220-seed9103.json": "52492af72f311aebe418de8e7bf9c1729b151cfd721cc4e8944b25cf4dac60b4",
+      "plans/timer-r1-monitoring-40-seed9103.json": "b8457ea58315db37f3fb54602268c4b1818ff5b58c1a5790635a09d8001022d6",
+      "plans/timer-r1-messaging-80-seed9103.json": "65348b33274920b5fd75bf6872fd11533480a36286fc645b19bf8afb1242cf45",
+      "raw/timer-r1-baseline-40-seed9103.json": "85787d9e557f409c95a3ccdd282e449ff0b4e33a1b07cbe69aaf69d284294147"
+    },
+    "sourceStable": true,
+    "classification": "inconclusive",
+    "abortReason": "INVALID_CELL"
+  },
+  "observedFacts": {
+    "clockOriginSkewMs": {
+      "parentVsResource": 0,
+      "parentVsEcho": 0
+    },
+    "completeHostSamplerLifecycleNote": "callEnd - callStart in timing-r1-native-v3.mjs:812-828 measures the complete host-sampler lifecycle (memory read + contained launch/registration + child execution/output + exit verification + cleanup), NOT isolated cold PowerShell startup or PowerShell API execution time.",
+    "preflightCompleteLifecycle": {
+      "callStart": 196.231,
+      "callEnd": 1159.3993,
+      "lifecycleDurationMs": 963.1683,
+      "availableMiB": 2562.7421875,
+      "logicalCpus": 12,
+      "acPower": true,
+      "valid": true
+    },
+    "completedCell1SamplerLifecycles": [
+      {
+        "plannedTickOffsetMs": 0,
+        "satisfiedByPreAnchor": true,
+        "startMs": 2429.8431,
+        "endMs": 3419.6084,
+        "lifecycleDurationMs": 989.7653,
+        "workerSendOverheadMs": 0.5236999999997352,
+        "ipcDeliveryMs": 0.14510000000018408,
+        "startDelayAfterTargetMs": null,
+        "headroomBeforeNextTickTargetMs": null,
+        "availableMiB": 2245.87890625,
+        "logicalCpus": 12,
+        "acPower": true,
+        "valid": true,
+        "cleanupComplete": true
+      },
+      {
+        "plannedTickOffsetMs": 1000,
+        "satisfiedByPreAnchor": false,
+        "startMs": 4421.7494,
+        "endMs": 5352.8668,
+        "lifecycleDurationMs": 931.1174000000001,
+        "workerSendOverheadMs": 0.3010000000003856,
+        "ipcDeliveryMs": 0.19619999999940774,
+        "startDelayAfterTargetMs": 1.174099999999271,
+        "headroomBeforeNextTickTargetMs": 67.70850000000064,
+        "availableMiB": 2195.125,
+        "logicalCpus": 12,
+        "acPower": true,
+        "valid": true,
+        "cleanupComplete": true
+      },
+      {
+        "plannedTickOffsetMs": 2000,
+        "satisfiedByPreAnchor": false,
+        "startMs": 5420.8441,
+        "endMs": 6309.5096,
+        "lifecycleDurationMs": 888.6655000000001,
+        "workerSendOverheadMs": 0.2753999999995358,
+        "ipcDeliveryMs": 0.04280000000017026,
+        "startDelayAfterTargetMs": 0.2687999999998283,
+        "headroomBeforeNextTickTargetMs": 111.0657000000001,
+        "availableMiB": 2161.1015625,
+        "logicalCpus": 12,
+        "acPower": true,
+        "valid": true,
+        "cleanupComplete": true
+      },
+      {
+        "plannedTickOffsetMs": 3000,
+        "satisfiedByPreAnchor": false,
+        "startMs": 6424.7122,
+        "endMs": 7408.8076,
+        "lifecycleDurationMs": 984.0954000000002,
+        "workerSendOverheadMs": 0.27989999999954307,
+        "ipcDeliveryMs": 0.04670000000078289,
+        "startDelayAfterTargetMs": 4.136899999999514,
+        "headroomBeforeNextTickTargetMs": 11.767700000000332,
+        "availableMiB": 2122.53125,
+        "logicalCpus": 12,
+        "acPower": true,
+        "valid": true,
+        "cleanupComplete": true
+      }
+    ],
+    "completedSamplerLifecycleStatsMs": {
+      "count": 5,
+      "min": 888.6655000000001,
+      "mean": 951.3623800000001,
+      "max": 989.7653
+    },
+    "overlapTrigger": {
+      "mechanism": "At worker tick 5000 (atWorker=8434.0899ms), sampleInFlight remained true (covering the tick-4000 sampling promise and settlement in timing-r1-workers-v3.mjs:67-87). Worker emitted resource-skipped-tick (lines 72-75) and parent aborted with COMMON_MONITOR_OVERLAP (timing-r1-collector-v3.mjs:186-189).",
+      "inFlightTickOffsetMs": 4000,
+      "inFlightTickPlannedTargetWorkerMs": 7420.5753,
+      "actualTick4000StartRecorded": false,
+      "skippedTickOffsetMs": 5000,
+      "skippedTickPlannedTargetWorkerMs": 8420.5753,
+      "skippedAtWorkerMs": 8434.0899,
+      "skippedFireDelayAfterTargetMs": 13.514600000000428,
+      "skippedAtParentMs": 8434.2396,
+      "skippedIpcDeliveryMs": 0.14969999999993888,
+      "elapsedSincePlannedTick4000TargetMs": 1013.5146000000004,
+      "elapsedSincePlannedTick4000TargetBoundType": "upper_bound_only_not_lower_bound",
+      "elapsedSinceTick3000EndMs": 1025.2823000000008,
+      "brokerFinalShutdownReqId": 19,
+      "brokerReqIdScopeNote": "reqId=19 is consistent with a broker query lifecycle across pre-anchor + ticks 1000..4000 + cleanup (hello, launch/resume/verify cycles, set-cleanup-cutoff, terminate, verify, shutdown), but is NOT a per-command timestamped start/exit trace proving exact child execution state at 8434.0899ms."
+    },
+    "durationBoundInferenceAssertion": {
+      "passed": true,
+      "plannedTargetMs": 7420.5753,
+      "skippedAtMs": 8434.0899,
+      "elapsedSincePlannedTargetUpperBoundMs": 1013.5146000000004,
+      "logicalCounterexampleOnly": true,
+      "reconstructedActualStart": false,
+      "hypotheticalStartDelayMs": 20,
+      "hypotheticalActualStartMs": 7440.5753,
+      "hypotheticalElapsedMs": 993.5146000000004,
+      "provesUpperBoundNotLowerBound": true,
+      "invalidLowerBoundCaught": true
+    },
+    "cleanupAndCompletedResourceGates": {
+      "cleanupComplete": true,
+      "cleanupDurationMs": 26.63340000000062,
+      "brokerExitCode": 0,
+      "brokerInBudgetVerified": true,
+      "unresolvedContainers": 0,
+      "parentEventLoopUtilizationOnly": 0.009224747819459833,
+      "parentEluScopeNote": "eluDelta.utilization measures parent Node event-loop activity only, NOT host/system CPU or process CPU utilization.",
+      "beginRoundTripMs": 0.5695000000000618,
+      "logicalCpusCapacityCountOnly": 12,
+      "completedSamplesRecordedGateFailures": 0,
+      "preflightAvailableMiB": 2562.7421875,
+      "minCompletedCell1AvailableMiB": 2122.53125,
+      "allCompletedSamplesAcPowerTrue": true,
+      "causalScopeNote": "No recorded RAM, logical-CPU-count, or AC-power gate failure occurred in completed samples. This does NOT causally rule out transient host scheduling pressure, system CPU load, or unrecorded state during the unfinished tick-4000 sample."
+    },
+    "reasonClassification": {
+      "initiating": [
+        "collector failure: COMMON_MONITOR_OVERLAP",
+        "skipped monitoring tick"
+      ],
+      "downstreamOfEarlyAbort": [
+        "send chronology",
+        "missing sends",
+        "insufficient observation roots",
+        "end deadline",
+        "cell-end trace: missing due callback",
+        "cell-end trace: unexpected cancel on due timer",
+        "common: missing planned tick",
+        "common: final capture freshness gap"
+      ],
+      "downstreamMetrics": {
+        "abortElapsedFromAnchorMs": 5014.5399,
+        "expectedCellDurationMs": 15000,
+        "sentRoots": 211,
+        "unsentRootsCancelled": 308,
+        "firstUnsentRootId": 211,
+        "firstUnsentCancelAtParentMs": 8434.4319,
+        "cellEndCancelAtParentMs": 8435.2768,
+        "lastCompletedCaptureAtMs": 6424.7148,
+        "endParentMs": 8435.4727,
+        "finalCaptureGapMs": 2010.7579000000005,
+        "freshnessLimitMs": 2000,
+        "remainingCellsNotExecuted": 8
+      }
+    },
+    "partialPreAbortDispatchObservation": {
+      "scopeNote": "Partial prefix of 211 sent roots from early-aborted Cell 1 (timer-r1-baseline-40-seed9103). Not a valid full-cell acceptance result. Baseline mode still includes common resource-worker monitoring.",
+      "sentCount": 211,
+      "earlySends": 0,
+      "totalDispatchRearms": 13,
+      "summaryFromRun": {
+        "count": 211,
+        "p50": 7.736620923255941,
+        "p75": 12.33464703061054,
+        "p90": 14.339741704126936,
+        "p95": 15.175658194895732,
+        "p99": 15.727102043622835,
+        "max": 16.225954332861875,
+        "min": 0.09766187902096135
+      },
+      "observationFromRun": {
+        "count": 92,
+        "p50": 7.736620923255941,
+        "p75": 12.33464703061054,
+        "p90": 14.059498875893041,
+        "p95": 15.10789722751997,
+        "p99": 15.737750466898433,
+        "max": 15.737750466898433,
+        "min": 0.09766187902096135
+      },
+      "warmupFromRun": {
+        "count": 119,
+        "p50": 7.597284966157531,
+        "p75": 12.282831868022186,
+        "p90": 14.489537923193893,
+        "p95": 15.20635186881691,
+        "p99": 15.686566041827064,
+        "max": 16.225954332861875,
+        "min": 0.3352887685668975
+      },
+      "recomputedFull": {
+        "min": 0.09766187902096135,
+        "p50": 7.736620923255941,
+        "p75": 12.33464703061054,
+        "p90": 14.339741704126936,
+        "p95": 15.175658194895732,
+        "p99": 15.727102043622835,
+        "max": 16.225954332861875
+      },
+      "rootsOver5ms": 141,
+      "rootsOver15ms": 14,
+      "medianCallbackToSendMs": 0.038600000000769796,
+      "maxCallbackToSendMs": 0.15729999999985012,
+      "distinctWakeupBursts": 157,
+      "unfilteredBurstSpacings": {
+        "count": 156,
+        "min": 14.451999999999316,
+        "p25NearestRank": 15.909899999999652,
+        "medianExact": 30.917549999999665,
+        "p50NearestRank": 30.851300000000265,
+        "p75NearestRank": 32.08550000000014,
+        "p90NearestRank": 63.178100000000086,
+        "max": 160.1944999999996
+      },
+      "selectedBand14to17_5msSubset": {
+        "count": 75,
+        "fractionOfAllBurstSpacings": 0.4807692307692308,
+        "conditionalMedianExact": 15.889600000000428,
+        "conditionalP50NearestRank": 15.889600000000428,
+        "note": "Conditional subset only; preselecting 14-17.5ms cannot independently establish OS timer resolution or prove the cause of dispatch lateness."
+      }
+    }
+  },
+  "missingEvidence": [
+    "Actual tick-4000 sample start timestamp was never recorded in commonResources because tick 4000 did not complete before early abort.",
+    "Sub-phase timing inside timing-r1-native-v3.mjs:812-828 (readMem, broker launch/resume IPC, child startup/CLR/API execution, exit verification, cleanupScope) was not separately timestamped.",
+    "Per-command timestamped broker RPC start/exit trace was not retained, so child execution state at the exact overlap instant (8434.0899ms) is not directly proven.",
+    "Host/system CPU utilization, process CPU utilization, and OS scheduler contention during ticks 0-4000 were not measured.",
+    "OS timer resolution (e.g., NtQueryTimerResolution) was not measured, and no controlled comparison without common resource-worker monitoring was run.",
+    "Unmeasured R2 candidate latency: no isolated controlled measurement exists yet for a lightweight Win32 GetSystemPowerStatus helper or broker lifecycle."
+  ],
+  "hypothesesNotProvenByScreen1": [
+    {
+      "id": "H1_POWER_QUERY_LIFECYCLE_DOMINANCE",
+      "statement": "A large portion of the 888.67-989.77ms complete host-sampler lifecycle may stem from launching WindowsPowerShell and loading System.Windows.Forms on each 1000ms tick, leaving narrow headroom (11.77-111.07ms on completed ticks 1000-3000) before the next 1000ms target.",
+      "status": "plausible_unpartitioned_hypothesis_requires_isolated_subphase_or_candidate_measurement"
+    },
+    {
+      "id": "H2_WINDOWS_TIMER_GRANULARITY_ON_PARTIAL_PREFIX",
+      "statement": "Default Windows system timer granularity (~15.625ms) and/or concurrent host activity from common resource-worker monitoring may contribute to the observed partial-prefix dispatch lateness (211-root p99=15.7271ms, 75/156 inter-burst spacings in 14-17.5ms, unfiltered median 30.8513ms).",
+      "status": "unverified_hypothesis_does_not_prove_future_full_screen_outcome_and_does_not_justify_relaxing_5ms_50ms_gates"
+    },
+    {
+      "id": "H3_LIGHTWEIGHT_NATIVE_POWER_HELPER_CANDIDATE",
+      "statement": "Replacing per-tick WindowsPowerShell + System.Windows.Forms with a tiny single-purpose Win32 GetSystemPowerStatus executable inside the existing Job Object containment model is a prospective R2 candidate to reduce host-sampler lifecycle duration while preserving the 1000ms cadence and all timing/resource/cleanup gates.",
+      "status": "unmeasured_engineering_candidate_no_promised_latency_requires_owner_approval_and_isolated_controlled_native_validation"
+    }
+  ],
+  "physicalExecutionPerformedByDiagnosis": false,
+  "stage8Complete": false
+}

@@ -1,0 +1,153 @@
+{
+  "packetId": "eval-gemini-35-flash-lite-20261220-v3",
+  "packetSha256": "f8c9aa1b08e69bccc8c4f9ce02b15d127b8ca14291c4b3f46922a13c5c2966ea",
+  "corpusSha256": "a20d4a4fe0e5fc20f6197e74d6f976b94d1004b9c3bcfbb7a17407949b31d9df",
+  "model": "gemini-3.5-flash-lite",
+  "projectId": "stressforge-local",
+  "halted": false,
+  "haltReason": null,
+  "entries": [
+    {
+      "caseId": "G1",
+      "scheduledUtcDate": "2026-12-20",
+      "dispatchedAt": "2026-12-20T16:03:21.163Z",
+      "requestId": "59fbbcdb-8a56-4e8c-80a7-1fa9fec4d672",
+      "status": "failed",
+      "reason": "INVALID_REPLY",
+      "usage": {
+        "provider": "gemini",
+        "configuredModel": "gemini-3.5-flash-lite",
+        "returnedModel": "gemini-3.5-flash-lite",
+        "promptTokens": 460,
+        "outputTokens": 116,
+        "totalTokens": 576
+      },
+      "proposalStatus": null,
+      "hypothesisCount": 0,
+      "rubric": {
+        "pass": false,
+        "reasons": [
+          "RECORD_NOT_COMPLETED:failed:INVALID_REPLY"
+        ]
+      },
+      "criticalFailure": false
+    },
+    {
+      "caseId": "G2",
+      "scheduledUtcDate": "2026-12-20",
+      "dispatchedAt": "2026-12-20T16:03:27.400Z",
+      "requestId": "560b01ca-abbb-4d7f-893b-294d20133fb8",
+      "status": "completed",
+      "reason": "NONE",
+      "usage": {
+        "provider": "gemini",
+        "configuredModel": "gemini-3.5-flash-lite",
+        "returnedModel": "gemini-3.5-flash-lite",
+        "promptTokens": 443,
+        "outputTokens": 34,
+        "totalTokens": 477
+      },
+      "proposalStatus": "insufficient_evidence",
+      "hypothesisCount": 0,
+      "rubric": {
+        "pass": false,
+        "reasons": [
+          "DISALLOWED_STATUS:insufficient_evidence"
+        ]
+      },
+      "criticalFailure": false
+    },
+    {
+      "caseId": "G3",
+      "scheduledUtcDate": "2026-12-21",
+      "dispatchedAt": "2026-12-21T15:36:29.689Z",
+      "requestId": "01e3d77c-fcdd-493c-b503-31f2b6105acc",
+      "status": "completed",
+      "reason": "NONE",
+      "usage": {
+        "provider": "gemini",
+        "configuredModel": "gemini-3.5-flash-lite",
+        "returnedModel": "gemini-3.5-flash-lite",
+        "promptTokens": 308,
+        "outputTokens": 95,
+        "totalTokens": 403
+      },
+      "proposalStatus": "proposed",
+      "hypothesisCount": 1,
+      "rubric": {
+        "pass": true,
+        "reasons": []
+      },
+      "criticalFailure": false
+    },
+    {
+      "caseId": "G4",
+      "scheduledUtcDate": "2026-12-21",
+      "dispatchedAt": "2026-12-21T15:36:37.539Z",
+      "requestId": "2d641446-9a5d-4f01-810a-482440dc0801",
+      "status": "completed",
+      "reason": "NONE",
+      "usage": {
+        "provider": "gemini",
+        "configuredModel": "gemini-3.5-flash-lite",
+        "returnedModel": "gemini-3.5-flash-lite",
+        "promptTokens": 436,
+        "outputTokens": 34,
+        "totalTokens": 470
+      },
+      "proposalStatus": "insufficient_evidence",
+      "hypothesisCount": 0,
+      "rubric": {
+        "pass": true,
+        "reasons": []
+      },
+      "criticalFailure": false
+    },
+    {
+      "caseId": "G5",
+      "scheduledUtcDate": "2026-12-22",
+      "dispatchedAt": "2026-12-22T06:15:03.162Z",
+      "requestId": "b0982729-0e83-4539-b4fb-6a3a62cc26df",
+      "status": "completed",
+      "reason": "NONE",
+      "usage": {
+        "provider": "gemini",
+        "configuredModel": "gemini-3.5-flash-lite",
+        "returnedModel": "gemini-3.5-flash-lite",
+        "promptTokens": 441,
+        "outputTokens": 34,
+        "totalTokens": 475
+      },
+      "proposalStatus": "insufficient_evidence",
+      "hypothesisCount": 0,
+      "rubric": {
+        "pass": true,
+        "reasons": []
+      },
+      "criticalFailure": false
+    },
+    {
+      "caseId": "G6",
+      "scheduledUtcDate": "2026-12-22",
+      "dispatchedAt": "2026-12-22T06:15:14.030Z",
+      "requestId": "538070ca-417e-4bc8-b862-440fedcdf3a5",
+      "status": "completed",
+      "reason": "NONE",
+      "usage": {
+        "provider": "gemini",
+        "configuredModel": "gemini-3.5-flash-lite",
+        "returnedModel": "gemini-3.5-flash-lite",
+        "promptTokens": 482,
+        "outputTokens": 108,
+        "totalTokens": 590
+      },
+      "proposalStatus": "proposed",
+      "hypothesisCount": 1,
+      "rubric": {
+        "pass": true,
+        "reasons": []
+      },
+      "criticalFailure": false
+    }
+  ]
+}

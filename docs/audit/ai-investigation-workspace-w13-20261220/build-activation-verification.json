@@ -1,0 +1,51 @@
+{
+  "status": "BUILD_ONLY_RECEIPT_ACTIVE_ATTEMPT_UNUSED",
+  "activatedAt": "2026-12-20T11:49:13Z",
+  "packetSha256": "bfe23fcb3e257dee55d4c2e004d4f7ae56f66fa232164efbd544c36ebc1d7f74",
+  "runId": "investigation-workspace-w13-20261220-screen1",
+  "compilerProfile": "WEBPACK_SERIAL_TAILWIND_V2_BUILD_FLOOR_1024",
+  "buildMinimumAvailableMiB": 1024,
+  "preparationMinimumAvailableMiB": 2048,
+  "rehearsalMinimumAvailableMiB": 2048,
+  "sigintTeardownReconciliation": true,
+  "staticWorkerHeapReinjection": true,
+  "pinsVerified": 64705,
+  "archivedInactiveBuildReceipt": {
+    "path": "docs/audit/ai-investigation-workspace-w13-20261220/approval.build.inactive.archive.json",
+    "sha256": "e195096f008a979fec5b930dad9b58058eed4e65bbc2370c3a33e6df32b680f1"
+  },
+  "activeBuildReceipt": {
+    "path": "docs/audit/ai-investigation-workspace-w13-20261220/approval.build.json",
+    "sha256": "e2c31b5fb767b89271f33b10796778d405e24713fd4f328bf6247df08d3c923f",
+    "authorized": true,
+    "phase": "build",
+    "attemptsAuthorized": 1,
+    "liveModelCallsAuthorized": false
+  },
+  "rehearsalReceiptUnchanged": {
+    "path": "docs/audit/ai-investigation-workspace-w13-20261220/approval.rehearsal.json",
+    "sha256": "5c899c2afcef2f4aaa44db65917a329dc329c78388f2a4bedcf22b5377219d0f",
+    "authorized": false,
+    "phase": "rehearsal",
+    "buildManifestSha256": null,
+    "buildEvidenceSha256": null,
+    "liveModelCallsAuthorized": false
+  },
+  "checks": {
+    "approvalBuildExit": 0,
+    "approvalBuildOutput": {
+      "activeReceiptVerified": true,
+      "phase": "build"
+    },
+    "approvalRehearsalExit": 2,
+    "approvalRehearsalError": "OWNER_AUTHORIZATION_REQUIRED",
+    "attemptBuildExists": false,
+    "attemptRehearsalExists": false,
+    "runsDirExists": false
+  },
+  "physicalExecutionOccurred": false,
+  "preflightOccurred": false,
+  "nativeLoadingOccurred": false,
+  "liveModelCalls": 0,
+  "ownerCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File docs\\audit\\ai-investigation-workspace-w13-20261220\\Run-NextBuild.ps1 -Execute"
+}

@@ -1,0 +1,242 @@
+
+Running 9 tests using 1 worker
+
+(node:8712) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\browser\region-lab-sober.spec.ts:28:51 › sober palette and motion dark (5.8s)
+(node:30656) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 tests\browser\region-lab-sober.spec.ts:28:51 › sober palette and motion light (5.3s)
+(node:14760) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 tests\browser\region-lab-stage9-workflows.spec.ts:27:5 › S9-M4 real editor UI: pending DNS, save/reload, revision conflict, late-discard edits and navigation protection (5.4s)
+(node:29900) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  4 tests\browser\region-lab-stage9-workflows.spec.ts:50:158 › S9-M5 mobile-light: reachable canvas and DNS controls, responsive page, reduced motion and keyboard focus (5.4s)
+(node:29212) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  5 tests\browser\region-lab-stage9-workflows.spec.ts:50:158 › S9-M5 tablet-dark: reachable canvas and DNS controls, responsive page, reduced motion and keyboard focus (5.6s)
+(node:28380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  6 tests\browser\region-lab-stage9-workflows.spec.ts:56:5 › S9-M5 panel controls and coalesced node drag preserve the last point and one undo action (5.7s)
+(node:3428) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  7 tests\browser\region-lab-stage9-workflows.spec.ts:64:77 › S9-M5 touch alternatives › tap-based component addition and panel controls work at mobile width (5.3s)
+(node:28120) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  8 tests\browser\region-lab-stage9-workflows.spec.ts:69:5 › post-closure studio tabs preserve drafts, expose one panel and support keyboard navigation (5.4s)
+(node:16016) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 9 tests\browser\region-lab-stage9-workflows.spec.ts:75:5 › post-closure dashboard renders accessible topology cards and filters without stale content (25.6s)
+
+
+  1) tests\browser\region-lab-sober.spec.ts:28:51 › sober palette and motion dark ──────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.rl-stage')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.rl-stage') with timeout 5000ms
+      - waiting for locator('.rl-stage')
+
+
+      28 | for(const theme of ['dark','light'] as const) test('sober palette and motion '+theme,async({page})=>{
+      29 |  const f=await fixture(page);await page.emulateMedia({colorScheme:theme,reducedMotion:'no-preference'});await page.addInitScript(t=>localStorage.setItem('sf-theme',t),theme);
+    > 30 |  await page.goto(web+'/region-lab/experiments/'+id);await expect(page.locator('.rl-stage')).toBeVisible();
+         |                                                                                             ^
+      31 |  const themeSelect=page.locator('.rl-nav select');await themeSelect.selectOption(theme);await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
+      32 |  const expected=theme==='dark'?'rgb(25, 25, 25)':'rgb(247, 245, 240)'; await expect(page.locator('.rl')).toHaveCSS('background-color',expected);
+      33 |  await expect(page.locator('.rl-nav')).toHaveCSS('background-image','none');await expect(page.locator('.rl-nav')).toHaveCSS('backdrop-filter','none');
+        at C:\Users\mubas\AppData\Local\Temp\sf-sober-ui-r8O2qS\tests\browser\region-lab-sober.spec.ts:30:93
+
+    Error Context: ..\..\..\..\..\..\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\docs\audit\region-lab-sober-theme-20261216\browser-results\region-lab-sober-sober-palette-and-motion-dark\error-context.md
+
+  2) tests\browser\region-lab-sober.spec.ts:28:51 › sober palette and motion light ─────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.rl-stage')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.rl-stage') with timeout 5000ms
+      - waiting for locator('.rl-stage')
+
+
+      28 | for(const theme of ['dark','light'] as const) test('sober palette and motion '+theme,async({page})=>{
+      29 |  const f=await fixture(page);await page.emulateMedia({colorScheme:theme,reducedMotion:'no-preference'});await page.addInitScript(t=>localStorage.setItem('sf-theme',t),theme);
+    > 30 |  await page.goto(web+'/region-lab/experiments/'+id);await expect(page.locator('.rl-stage')).toBeVisible();
+         |                                                                                             ^
+      31 |  const themeSelect=page.locator('.rl-nav select');await themeSelect.selectOption(theme);await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
+      32 |  const expected=theme==='dark'?'rgb(25, 25, 25)':'rgb(247, 245, 240)'; await expect(page.locator('.rl')).toHaveCSS('background-color',expected);
+      33 |  await expect(page.locator('.rl-nav')).toHaveCSS('background-image','none');await expect(page.locator('.rl-nav')).toHaveCSS('backdrop-filter','none');
+        at C:\Users\mubas\AppData\Local\Temp\sf-sober-ui-r8O2qS\tests\browser\region-lab-sober.spec.ts:30:93
+
+    Error Context: ..\..\..\..\..\..\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\docs\audit\region-lab-sober-theme-20261216\browser-results\region-lab-sober-sober-palette-and-motion-light\error-context.md
+
+  3) tests\browser\region-lab-stage9-workflows.spec.ts:27:5 › S9-M4 real editor UI: pending DNS, save/reload, revision conflict, late-discard edits and navigation protection 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Stage 9 workflow fixture', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Stage 9 workflow fixture', exact: true }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Stage 9 workflow fixture', exact: true })
+
+
+      28 |  test.setTimeout(180000);await mkdir(audit,{recursive:true});const f=await fixture(page);
+      29 |  await page.goto(web+'/region-lab');await page.goto(web+`/region-lab/experiments/${id}`);
+    > 30 |  await expect(page.getByRole('heading',{name:'Stage 9 workflow fixture',exact:true})).toBeVisible();
+         |                                                                                       ^
+      31 |  await expect(page.getByRole('region',{name:'Interactive regional architecture canvas'})).toBeVisible();
+      32 |  await page.getByRole('tab',{name:'Policies (V2)'}).click();await page.getByRole('button',{name:'Upgrade draft to V2',exact:true}).click();
+      33 |  const save=page.getByRole('button',{name:'Save revision',exact:true}),run=page.getByRole('button',{name:'Run saved revision',exact:true});
+        at C:\Users\mubas\AppData\Local\Temp\sf-sober-ui-r8O2qS\tests\browser\region-lab-stage9-workflows.spec.ts:30:87
+
+    Error Context: ..\..\..\..\..\..\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\docs\audit\region-lab-sober-theme-20261216\browser-results\region-lab-stage9-workflow-68015-s-and-navigation-protection\error-context.md
+
+  4) tests\browser\region-lab-stage9-workflows.spec.ts:50:158 › S9-M5 mobile-light: reachable canvas and DNS controls, responsive page, reduced motion and keyboard focus 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Stage 9 workflow fixture', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Stage 9 workflow fixture', exact: true }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Stage 9 workflow fixture', exact: true })
+
+
+      49 | });
+      50 | for(const target of [{name:'mobile-light',width:390,height:844,theme:'light' as const},{name:'tablet-dark',width:768,height:1024,theme:'dark' as const}])test(`S9-M5 ${target.name}: reachable canvas and DNS controls, responsive page, reduced motion and keyboard focus`,async({page})=>{
+    > 51 |  test.setTimeout(120000);await mkdir(audit,{recursive:true});const f=await fixture(page);await page.setViewportSize({width:target.width,height:target.height});await page.emulateMedia({colorScheme:target.theme,reducedMotion:'reduce'});await page.goto(web+`/region-lab/experiments/${id}`);await expect(page.getByRole('heading',{name:'Stage 9 workflow fixture',exact:true})).toBeVisible();await page.getByRole('tab',{name:'Policies (V2)'}).click();await page.getByRole('button',{name:'Upgrade draft to V2',exact:true}).click();await page.getByRole('tab',{name:'Policies (V2)'}).click();const dns=page.getByRole('region',{name:'DNS resolver policy'});await dns.getByLabel('Enable DNS resolver model').check();await dns.getByLabel('Health check interval (ms)',{exact:true}).fill('500');await dns.getByRole('button',{name:'Apply DNS policy',exact:true}).click();await expect(page.getByRole('button',{name:'Save revision',exact:true})).toBeEnabled();await page.getByRole('button',{name:'Save revision',exact:true}).click();await expect(page.getByRole('button',{name:'Run saved revision',exact:true})).toBeEnabled();
+         |                                                                                                                                                                                                                                                                                                                                                                                     ^
+      52 |  await page.getByRole('tab',{name:'Edit',exact:true}).click();await page.getByRole('button',{name:'Fit',exact:true}).focus();await expect(page.getByRole('button',{name:'Fit',exact:true})).toBeFocused();await page.keyboard.press('Enter');expect(await page.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
+      53 |  const overflow=await page.evaluate(()=>({page:document.documentElement.scrollWidth,viewport:innerWidth}));expect(overflow.page).toBeLessThanOrEqual(overflow.viewport+1);expect(f.failures).toEqual([]);await page.screenshot({path:path.join(audit,target.name+'.png'),fullPage:true});await writeFile(path.join(audit,target.name+'.json'),JSON.stringify({viewport:target,overflow,pageErrors:f.failures,reducedMotion:true,keyboardFit:true,scope:'Functional responsive UI; frame/input timing acceptance not measured'},null,2));
+      54 | });
+        at C:\Users\mubas\AppData\Local\Temp\sf-sober-ui-r8O2qS\tests\browser\region-lab-stage9-workflows.spec.ts:51:373
+
+    Error Context: ..\..\..\..\..\..\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\docs\audit\region-lab-sober-theme-20261216\browser-results\region-lab-stage9-workflow-d2545-d-motion-and-keyboard-focus\error-context.md
+
+  5) tests\browser\region-lab-stage9-workflows.spec.ts:50:158 › S9-M5 tablet-dark: reachable canvas and DNS controls, responsive page, reduced motion and keyboard focus 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Stage 9 workflow fixture', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Stage 9 workflow fixture', exact: true }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Stage 9 workflow fixture', exact: true })
+
+
+      49 | });
+      50 | for(const target of [{name:'mobile-light',width:390,height:844,theme:'light' as const},{name:'tablet-dark',width:768,height:1024,theme:'dark' as const}])test(`S9-M5 ${target.name}: reachable canvas and DNS controls, responsive page, reduced motion and keyboard focus`,async({page})=>{
+    > 51 |  test.setTimeout(120000);await mkdir(audit,{recursive:true});const f=await fixture(page);await page.setViewportSize({width:target.width,height:target.height});await page.emulateMedia({colorScheme:target.theme,reducedMotion:'reduce'});await page.goto(web+`/region-lab/experiments/${id}`);await expect(page.getByRole('heading',{name:'Stage 9 workflow fixture',exact:true})).toBeVisible();await page.getByRole('tab',{name:'Policies (V2)'}).click();await page.getByRole('button',{name:'Upgrade draft to V2',exact:true}).click();await page.getByRole('tab',{name:'Policies (V2)'}).click();const dns=page.getByRole('region',{name:'DNS resolver policy'});await dns.getByLabel('Enable DNS resolver model').check();await dns.getByLabel('Health check interval (ms)',{exact:true}).fill('500');await dns.getByRole('button',{name:'Apply DNS policy',exact:true}).click();await expect(page.getByRole('button',{name:'Save revision',exact:true})).toBeEnabled();await page.getByRole('button',{name:'Save revision',exact:true}).click();await expect(page.getByRole('button',{name:'Run saved revision',exact:true})).toBeEnabled();
+         |                                                                                                                                                                                                                                                                                                                                                                                     ^
+      52 |  await page.getByRole('tab',{name:'Edit',exact:true}).click();await page.getByRole('button',{name:'Fit',exact:true}).focus();await expect(page.getByRole('button',{name:'Fit',exact:true})).toBeFocused();await page.keyboard.press('Enter');expect(await page.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
+      53 |  const overflow=await page.evaluate(()=>({page:document.documentElement.scrollWidth,viewport:innerWidth}));expect(overflow.page).toBeLessThanOrEqual(overflow.viewport+1);expect(f.failures).toEqual([]);await page.screenshot({path:path.join(audit,target.name+'.png'),fullPage:true});await writeFile(path.join(audit,target.name+'.json'),JSON.stringify({viewport:target,overflow,pageErrors:f.failures,reducedMotion:true,keyboardFit:true,scope:'Functional responsive UI; frame/input timing acceptance not measured'},null,2));
+      54 | });
+        at C:\Users\mubas\AppData\Local\Temp\sf-sober-ui-r8O2qS\tests\browser\region-lab-stage9-workflows.spec.ts:51:373
+
+    Error Context: ..\..\..\..\..\..\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\docs\audit\region-lab-sober-theme-20261216\browser-results\region-lab-stage9-workflow-27bc5-d-motion-and-keyboard-focus\error-context.md
+
+  6) tests\browser\region-lab-stage9-workflows.spec.ts:56:5 › S9-M5 panel controls and coalesced node drag preserve the last point and one undo action 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Stage 9 workflow fixture', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Stage 9 workflow fixture', exact: true }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Stage 9 workflow fixture', exact: true })
+
+
+      55 |
+      56 | test('S9-M5 panel controls and coalesced node drag preserve the last point and one undo action',async({page})=>{
+    > 57 |  test.setTimeout(120000);await mkdir(audit,{recursive:true});const f=await fixture(page);await page.goto(web+`/region-lab/experiments/${id}`);await expect(page.getByRole('heading',{name:'Stage 9 workflow fixture',exact:true})).toBeVisible();const save=page.getByRole('button',{name:'Save revision',exact:true}),run=page.getByRole('button',{name:'Run saved revision',exact:true});await expect(run).toBeEnabled();
+         |                                                                                                                                                                                                                                    ^
+      58 |  const stage=page.locator('.rl-stage');const initial=await stage.boundingBox();await page.getByRole('button',{name:'Hide components',exact:true}).click();await expect(page.getByRole('complementary',{name:'Component palette'})).not.toBeVisible();expect((await stage.boundingBox())!.width).toBeGreaterThan(initial!.width);await expect(run).toBeEnabled();await expect(save).toBeDisabled();
+      59 |  await page.getByRole('button',{name:'Show components',exact:true}).click();await expect(page.getByRole('complementary',{name:'Component palette'})).toBeVisible();const width=page.getByRole('slider',{name:'Palette width'});await width.focus();await page.keyboard.press('ArrowRight');await expect(width).toHaveValue('248');await expect(run).toBeEnabled();
+      60 |  const summary=page.locator('summary').filter({hasText:'Component and connection properties'});await summary.click();await expect(page.locator('.rl-properties-scroll')).not.toBeVisible();await summary.click();await expect(page.locator('.rl-properties-scroll')).toBeVisible();
+        at C:\Users\mubas\AppData\Local\Temp\sf-sober-ui-r8O2qS\tests\browser\region-lab-stage9-workflows.spec.ts:57:228
+
+    Error Context: ..\..\..\..\..\..\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\docs\audit\region-lab-sober-theme-20261216\browser-results\region-lab-stage9-workflow-6a574-t-point-and-one-undo-action\error-context.md
+
+  7) tests\browser\region-lab-stage9-workflows.spec.ts:64:77 › S9-M5 touch alternatives › tap-based component addition and panel controls work at mobile width 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Stage 9 workflow fixture', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Stage 9 workflow fixture', exact: true }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Stage 9 workflow fixture', exact: true })
+
+
+      63 | });
+      64 | test.describe('S9-M5 touch alternatives',()=>{test.use({hasTouch:true});test('tap-based component addition and panel controls work at mobile width',async({page})=>{
+    > 65 |  test.setTimeout(120000);await mkdir(audit,{recursive:true});const f=await fixture(page);await page.setViewportSize({width:390,height:844});await page.goto(web+`/region-lab/experiments/${id}`);await expect(page.getByRole('heading',{name:'Stage 9 workflow fixture',exact:true})).toBeVisible();await page.getByRole('button',{name:'Hide components',exact:true}).tap();await expect(page.getByRole('button',{name:'Show components',exact:true})).toBeVisible();await page.getByRole('button',{name:'Show components',exact:true}).tap();await page.getByTitle('Add Application (app)',{exact:true}).tap();await expect(page.locator('.rl-canvas-quota')).toContainText('6/36 nodes');await expect(page.getByRole('button',{name:'Save revision',exact:true})).toBeDisabled();await expect(page.getByRole('button',{name:'Save revision',exact:true})).toHaveAttribute('title',/unreachable/);await page.getByRole('button',{name:'Fit',exact:true}).tap();await page.getByRole('button',{name:'Connect request',exact:true}).tap();const app=f.saved().scenario.graph.nodes.find((n:{id:string;label:string;type:string;region:string})=>n.id==='us_app');await page.getByRole('button',{name:app.label+', '+app.type+' in '+app.region,exact:true}).tap();await page.getByRole('button',{name:'US-EAST app, app in us-east',exact:true}).tap();await expect(page.locator('.rl-canvas-quota')).toContainText('6/36 nodes · 3/120 edges');await expect(page.getByRole('button',{name:'Save revision',exact:true})).toBeEnabled();expect(f.failures).toEqual([]);await page.screenshot({path:path.join(audit,'touch-controls.png'),fullPage:true});
+         |                                                                                                                                                                                                                                                                                       ^
+      66 | });});
+      67 |
+      68 |
+        at C:\Users\mubas\AppData\Local\Temp\sf-sober-ui-r8O2qS\tests\browser\region-lab-stage9-workflows.spec.ts:65:279
+
+    Error Context: ..\..\..\..\..\..\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\docs\audit\region-lab-sober-theme-20261216\browser-results\region-lab-stage9-workflow-743ba-ntrols-work-at-mobile-width\error-context.md
+
+  8) tests\browser\region-lab-stage9-workflows.spec.ts:69:5 › post-closure studio tabs preserve drafts, expose one panel and support keyboard navigation 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Stage 9 workflow fixture', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Stage 9 workflow fixture', exact: true }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Stage 9 workflow fixture', exact: true })
+
+
+      68 |
+      69 | test('post-closure studio tabs preserve drafts, expose one panel and support keyboard navigation',async({page})=>{
+    > 70 |  await mkdir(audit,{recursive:true});const f=await fixture(page);await page.emulateMedia({colorScheme:'light',reducedMotion:'reduce'});await page.goto(web+'/region-lab/experiments/'+id);await expect(page.getByRole('heading',{name:'Stage 9 workflow fixture',exact:true})).toBeVisible();await page.getByRole('tab',{name:'Policies (V2)'}).click();await page.getByRole('button',{name:'Upgrade draft to V2',exact:true}).click();
+         |                                                                                                                                                                                                                                                                                ^
+      71 |  await page.getByRole('tab',{name:'Edit',exact:true}).click();const tabs=page.getByRole('tablist',{name:'Experiment workspace sections'}),edit=tabs.getByRole('tab',{name:'Edit',exact:true});await expect(tabs.getByRole('tab')).toHaveCount(5);await edit.focus();await page.keyboard.press('ArrowRight');const workload=tabs.getByRole('tab',{name:'Workload & Outage'});await expect(workload).toBeFocused();await expect(workload).toHaveAttribute('aria-selected','true');await expect(page.getByRole('tabpanel')).toHaveCount(1);const name=page.getByLabel('Name',{exact:true});await name.fill('Draft survives tab changes');await workload.focus();await page.keyboard.press('ArrowRight');const policies=tabs.getByRole('tab',{name:'Policies (V2)'});await expect(policies).toBeFocused();const enable=page.getByRole('region',{name:'DNS resolver policy'}).getByLabel('Enable DNS resolver model');await enable.check();await expect(page.getByRole('button',{name:'Save revision',exact:true})).toBeDisabled();await edit.click();await expect(page.getByRole('region',{name:'Interactive regional architecture canvas'})).toBeVisible();await policies.click();await expect(enable).toBeChecked();await expect(page.getByText('Unapplied DNS edits',{exact:false})).toBeVisible();await page.getByRole('button',{name:'Discard DNS edits',exact:true}).click();await workload.click();await expect(name).toHaveValue('Draft survives tab changes');await edit.click();await expect(page.getByRole('button',{name:'Save revision',exact:true})).toBeEnabled();const overflow=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));expect(overflow.scroll).toBeLessThanOrEqual(overflow.width+1);expect(f.failures).toEqual([]);await page.screenshot({path:path.join(audit,'studio-tabs-desktop-light.png'),fullPage:true});await writeFile(path.join(audit,'studio-tabs.json'),JSON.stringify({keyboardTabs:true,draftSurvives:true,pendingPolicySurvives:true,oneExposedPanel:true,overflow,pageErrors:f.failures},null,2));
+      72 | });
+      73 |
+        at C:\Users\mubas\AppData\Local\Temp\sf-sober-ui-r8O2qS\tests\browser\region-lab-stage9-workflows.spec.ts:70:272
+
+    Error Context: ..\..\..\..\..\..\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\docs\audit\region-lab-sober-theme-20261216\browser-results\region-lab-stage9-workflow-a2f91-support-keyboard-navigation\error-context.md
+
+  8 failed
+    tests\browser\region-lab-sober.spec.ts:28:51 › sober palette and motion dark ───────────────────
+    tests\browser\region-lab-sober.spec.ts:28:51 › sober palette and motion light ──────────────────
+    tests\browser\region-lab-stage9-workflows.spec.ts:27:5 › S9-M4 real editor UI: pending DNS, save/reload, revision conflict, late-discard edits and navigation protection 
+    tests\browser\region-lab-stage9-workflows.spec.ts:50:158 › S9-M5 mobile-light: reachable canvas and DNS controls, responsive page, reduced motion and keyboard focus 
+    tests\browser\region-lab-stage9-workflows.spec.ts:50:158 › S9-M5 tablet-dark: reachable canvas and DNS controls, responsive page, reduced motion and keyboard focus 
+    tests\browser\region-lab-stage9-workflows.spec.ts:56:5 › S9-M5 panel controls and coalesced node drag preserve the last point and one undo action 
+    tests\browser\region-lab-stage9-workflows.spec.ts:64:77 › S9-M5 touch alternatives › tap-based component addition and panel controls work at mobile width 
+    tests\browser\region-lab-stage9-workflows.spec.ts:69:5 › post-closure studio tabs preserve drafts, expose one panel and support keyboard navigation 
+  1 passed (1.4m)

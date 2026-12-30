@@ -1,0 +1,257 @@
+{
+  "format": "stressforge-timing-feasibility-containment-addendum-v4",
+  "id": "timing-feasibility-r1-win32-containment-v4",
+  "date": "2026-11-30",
+  "status": "proposed-not-approved-not-executable",
+  "supersedesProposals": [
+    {
+      "file": "calibration/region-lab/timing-feasibility-r1-win32-containment.proposed.json",
+      "sha256": "7126a0ada0e10421a71fb79f0f721dc0aea59d7ce4d76f39c3c86adea0a9b739",
+      "supersededReason": "V1 specified unsupported /deterministic flag for Framework csc.exe 4.8.9221.0 (preserved byte-for-byte)."
+    },
+    {
+      "file": "calibration/region-lab/timing-feasibility-r1-win32-containment-v2.proposed.json",
+      "sha256": "8da2c6c92d9ab318eb062d2f5416f61524589474b8ec24963be3e0de2b2b337b",
+      "supersededReason": "V2 lockRule permitted relative remainingMsFromCutoffLock at receipt on first set-cleanup-cutoff (preserved byte-for-byte)."
+    },
+    {
+      "file": "calibration/region-lab/timing-feasibility-r1-win32-containment-v3.proposed.json",
+      "sha256": "8eac28cce4f9d980f0ef9f68fa323a813c470b4642be56de9237c2897ae45be3",
+      "supersededReason": "V3 6-command launch called ResumeThread before returning launch reply to the parent coordinator, allowing child code to execute before parent onPreResume registration, and did not specify per-wait shared-budget clamping or immediate fail-closed framing termination on oversized frames (preserved byte-for-byte alongside its frozen binary 04bee4e0... and provenance 5fe83fa7...)."
+    }
+  ],
+  "preservedPriorFrozenBrokerEvidence": {
+    "sourceFile": "calibration/region-lab/native/timing-r1-win32-job-broker.cs",
+    "sourceSha256": "5e3a98fd518ef21a3537329c9e302bd83aa12428da789bddd4891c85e42bbe1c",
+    "binaryFile": "calibration/region-lab/native/timing-r1-win32-job-broker.exe",
+    "binarySha256": "04bee4e0a56baeceb0769cc6f46795d227350fbcbd6d278b8dffae4da0524871",
+    "provenanceFile": "docs/audit/stage8-antigravity-takeover/timing-r1-win32-broker/broker-build-provenance.json",
+    "provenanceSha256": "5fe83fa7ece4f0b0b21bda511589236d71fa866860da3424b4c9c6cf16509dec",
+    "nativeAuditFile": "docs/audit/stage8-antigravity-takeover/timing-r1-win32-broker/win32-broker-native-checks.json",
+    "nativeAuditSha256": "6d4e1eed0c576e2a882905a61e07bb4386264ef72d1d5011631964117c1e004d"
+  },
+  "parent": {
+    "file": "calibration/region-lab/timing-feasibility-r1.proposed.json",
+    "sha256": "d8f0cd263d6790a2b78642bd617dabaa3f752fefb2510a8427cf175a40088d0a"
+  },
+  "authorization": {
+    "exactOwnerApprovalBeforeCompilationOrNativeExecution": true,
+    "approvalRequestedScope": "win32_job_broker_v2_compilation_and_isolated_controlled_native_containment_tests_only",
+    "physicalTimingCampaignAuthorized": false,
+    "requiresSeparateMeasurementAuthorizationAfterNativeReview": true,
+    "attemptsAuthorized": 0,
+    "automaticRetry": false,
+    "dependencyInstall": false,
+    "modelOrThresholdChange": false,
+    "commitPushDeploy": false
+  },
+  "toolchain": {
+    "selectedCompiler": {
+      "executable": "C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe",
+      "version": "Microsoft (R) Visual C# Compiler version 4.8.9221.0 for C# 5",
+      "sha256": "46809206887326d2d24db1eff1f3064de972c3451abe766b49111450a5e08e00",
+      "sourceLanguage": "C# 5 (strictly compatible with Framework csc.exe 4.8.9221.0; no C# 6+ syntax)",
+      "supportedFlags": [
+        "/nologo",
+        "/target:exe",
+        "/platform:x64",
+        "/optimize+",
+        "/warnaserror+",
+        "/debug-"
+      ],
+      "forbiddenFlags": [
+        "/deterministic"
+      ],
+      "outputFlag": "/out:calibration/region-lab/native/timing-r1-win32-job-broker-v2.exe",
+      "sourceInput": "calibration/region-lab/native/timing-r1-win32-job-broker-v2.cs",
+      "dependencies": "Windows OS built-in kernel32.dll P/Invoke and .NET Framework 4.x BCL only; zero NuGet/npm installs and zero sidecar .runtimeconfig.json/.deps.json files."
+    },
+    "provenanceAndBuildDeterminism": {
+      "reproducibleSourceAndCommandProvenance": true,
+      "deterministicBinaryRebuilds": false,
+      "binaryFreezePolicy": "Compile timing-r1-win32-job-broker-v2.exe ONCE only AFTER explicit owner approval of this V4 packet SHA-256, preserving the earlier V3 binary (04bee4e0...) and provenance untouched. Save compiler command, compiler SHA-256, source SHA-256, stdout/stderr build log, and compiled V2 binary SHA-256 in an exclusive build-provenance JSON; forbid silent rebuilds after freeze; pin both V2 .cs and frozen V2 .exe hashes before isolated native verification and any future harness registration."
+    }
+  },
+  "processInventoryDelta": {
+    "addedProcessCount": 1,
+    "processRole": "One hidden, parent-owned timing-r1-win32-job-broker-v2.exe process per cell (and per preflight), started before anchor and shut down inside the shared 5000ms cleanup deadline.",
+    "unchangedWorkload": "Every power query executes the exact approved hidden PowerShell command (POWER_COMMAND) with 1024-byte stdout+stderr cap, 5000ms host call deadline, and scrubbed TEMP/TMP/SystemRoot env. All broker and PowerShell overhead is included in measured timing, never subtracted."
+  },
+  "protocolDeltaSummary": [
+    "Finding 1 (True pre-resume parent ownership protocol): Expand allowedControlCommands from 6 to 7 by adding explicit 'resume'. 'launch' creates the Job Object, spawns CREATE_SUSPENDED, calls AssignProcessToJobObject, keeps pi.hThread suspended, and returns { ok: true, state: 'suspended', jobId, scopeId, pid, identityToken, preExecutionBound: true, survivesWorkerTermination: true }. Zero child instructions execute until parent onPreResume registration succeeds, cutoff is rechecked, and parent sends explicit 'resume' { type: 'resume', jobId } which executes ResumeThread and returns { ok: true, state: 'running', jobId, pid }.",
+    "Finding 2 (Fail-closed verified rollback): Adapter NEVER fabricates rolledBack: true when termination, verification, or RPC fails or cleanup expires. Rollback requires handle-bound isVerifiedExitProof(proof) === true within the shared cutoff; failed or unverified rollback reports rolledBack: false, verified: false and preserves unresolved ownership.",
+    "Finding 3 (Strict remaining shared cleanup budget clamping): Both native broker (HandleTerminate, HandleVerify, HandleShutdown, assign-failure rollback) and parent adapter (launch, resume, terminate, verify, shutdown) clamp every single wait/RPC to the remaining ticks/ms before the single immutable absolute cutoff, recheck before every next job/operation and before accepting proof, and mark late evidence invalid. Emergency handle-close (KILL_ON_JOB_CLOSE) still runs on expiry without reporting inBudgetVerified or allVerifiedEmpty.",
+    "Finding 4 (Symmetric immediate 4096-byte control framing): Both broker stdin reader and adapter stdout parser operate on exact raw UTF-8 byte counts capped at 4096 bytes. Oversized complete frames, oversized unterminated streams (>4096 bytes without newline), invalid UTF-8, or malformed JSON fail closed immediately without retaining oversized buffers or waiting for newline/EOF: broker immediately emits fatal error JSON, terminates active jobs, and exits; adapter clears rxBuf, settles pending requests safely, invokes fault cleanup, and destroys broker stdin (triggering KILL_ON_JOB_CLOSE)."
+  ],
+  "brokerContract": {
+    "transport": {
+      "kind": "line-delimited-utf8-json-over-private-parent-stdin-stdout-pipes",
+      "spawnOptions": {
+        "shell": false,
+        "windowsHide": true,
+        "stdio": ["pipe", "pipe", "pipe"],
+        "envAllowlist": ["TEMP", "TMP", "SystemRoot"]
+      },
+      "maxControlRequestLineBytes": 4096,
+      "maxControlResponseLineBytes": 4096,
+      "maxChildOutputBytesPerJob": 1024,
+      "maxConcurrentInFlightJobs": 2,
+      "maxPowerQueriesInFlightPerSampler": 1,
+      "immediateOversizeRejection": true,
+      "brokerOversizePolicy": "Count exact raw UTF-8 bytes before newline (capping raw bytes including CR as well). The instant byte 4097 arrives without a terminating newline, immediately emit {\"ok\":false,\"reason\":\"CONTROL_LINE_TOO_LARGE\",\"fatal\":true}, execute emergency TerminateJobObject + handle close on all active jobs, and exit fail-closed without waiting for newline/EOF or keeping partial parser state.",
+      "adapterReceiveFramePolicy": "Buffer raw UTF-8 bytes (not unbounded JS strings), support fragmented chunks and multi-byte UTF-8 split across chunks, validate exact UTF-8 byte length <= 4096 before JSON.parse, and fail closed immediately on >4096 unterminated bytes, >4096 complete frames, invalid UTF-8, or malformed JSON: clear receive buffer to 0 bytes, settle all pending RPCs and job waiters safely, invoke owned-job fault callback, and destroy broker stdin to trigger KILL_ON_JOB_CLOSE."
+    },
+    "allowedControlCommands": [
+      "hello",
+      "set-cleanup-cutoff",
+      "launch",
+      "resume",
+      "terminate",
+      "verify",
+      "shutdown"
+    ],
+    "arbitraryCommandEscapeHatch": false,
+    "twoPhasePreResumeContract": {
+      "launchReturnsState": "suspended",
+      "resumeThreadOnlyOnResumeCommand": true,
+      "parentRegistrationBeforeResumeRequired": true,
+      "cutoffRecheckedBeforeResume": true,
+      "doubleResumeRejectedReason": "JOB_NOT_SUSPENDED",
+      "preResumeRollbackClosesThreadAndPipeHandles": true,
+      "rollbackRequiresVerifiedExitProof": true,
+      "preserveUnresolvedOwnershipOnUnverifiedRollback": true
+    },
+    "workloadProfiles": {
+      "powerQueryMode": {
+        "cliFlag": "--mode=power-query",
+        "usedBy": ["preflight", "timing-feasibility-campaign"],
+        "allowedProfiles": [
+          {
+            "id": "power_query_exact",
+            "executable": "<SystemRoot>\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "args": [
+              "-NoProfile",
+              "-NonInteractive",
+              "-Command",
+              "Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SystemInformation]::PowerStatus.PowerLineStatus.ToString()"
+            ]
+          }
+        ],
+        "rejectsAllTestProfilesAndFaultHooks": true
+      },
+      "controlledSelfTestMode": {
+        "cliFlag": "--mode=controlled-self-test",
+        "usedBy": ["isolated-controlled-native-containment-tests-only"],
+        "forbiddenInPreflightAndMeasure": true,
+        "allowedProfiles": [
+          {
+            "id": "test_power_query_exact",
+            "purpose": "Verify normal two-phase launch->register->resume, 1024-byte cap, and Job empty proof with exact approved POWER_COMMAND."
+          },
+          {
+            "id": "test_spawn_grandchild_and_exit_root",
+            "purpose": "Verify surviving grandchild after root exit, QueryInformationJobObject, TerminateJobObject, forced worker.terminate() survival, and broker stdin EOF KILL_ON_JOB_CLOSE."
+          },
+          {
+            "id": "test_breakaway_attempt",
+            "purpose": "Verify omitted breakaway flags prevent Job escape and contained child is terminated."
+          },
+          {
+            "id": "test_slow_exit_for_cutoff",
+            "purpose": "Hardcoded hidden PowerShell sleep inside Job (Start-Sleep -Seconds 10) used solely in isolated controlled native tests to verify near-cutoff, multi-job, and slow-exit remaining-budget clamping without running arbitrary commands."
+          }
+        ],
+        "allowedFaultHooks": [
+          {
+            "id": "simulateAssignFailure",
+            "purpose": "Triggers pre-resume rollback (TerminateProcess + bounded WaitForSingleObject + CloseHandle while CREATE_SUSPENDED) to verify 0 leaked processes and verified exit reporting."
+          }
+        ]
+      }
+    },
+    "kernelContainmentGuarantees": {
+      "jobFlags": [
+        "JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE"
+      ],
+      "explicitlyOmittedJobFlags": [
+        "JOB_OBJECT_LIMIT_BREAKAWAY_OK",
+        "JOB_OBJECT_LIMIT_SILENT_BREAKAWAY_OK"
+      ],
+      "createProcessFlags": [
+        "CREATE_SUSPENDED",
+        "CREATE_NO_WINDOW",
+        "EXTENDED_STARTUPINFO_PRESENT"
+      ],
+      "handleInheritance": "Use STARTUPINFOEX with PROC_THREAD_ATTRIBUTE_HANDLE_LIST restricting child handle inheritance strictly to per-query NUL stdin and stdout/stderr write pipe handles; parent broker control stdin/stdout pipes and Win32 Job handles are never inheritable or passed to children.",
+      "assignmentAndRollback": "Call AssignProcessToJobObject(jobHandle, pi.hProcess) while main thread is suspended. On assign failure, immediately TerminateProcess(pi.hProcess, 1), wait bounded by remaining cleanup budget, verify WAIT_OBJECT_0, and close all handles.",
+      "resumeOrder": "Hold main thread CREATE_SUSPENDED on launch reply. Call ResumeThread(job.ThreadHandle) ONLY upon receiving explicit 'resume' command after parent coordinator registration succeeds and remaining cleanup budget is still positive.",
+      "terminationAndProof": "TerminateJobObject(jobHandle, 1) kills root and all descendants atomically regardless of root exit order. Every WaitForSingleObject is clamped to min(2000ms, remainingSharedBudgetMs). verify calls QueryInformationJobObject(JobObjectBasicProcessIdList) plus WaitForSingleObject(0), rechecking cutoff before and after proof collection.",
+      "eofAndParentDeath": "Dedicated stdin reader detects parent pipe EOF or fatal oversize frame; broker immediately calls TerminateJobObject on all active jobs, closes all Job/process/thread/pipe handles (triggering kernel KILL_ON_JOB_CLOSE), and exits cleanly."
+    },
+    "monotonicCleanupCutoffEnforcement": {
+      "allowRelativeRemainingAtReceipt": false,
+      "forbiddenFields": [
+        "remainingMs",
+        "remainingMsFromCutoffLock",
+        "timeoutMs"
+      ],
+      "clocks": {
+        "parentClock": "Node performance.now() monotonic milliseconds (no wall-clock equality assumed).",
+        "brokerClock": "System.Diagnostics.Stopwatch.GetTimestamp() and Stopwatch.Frequency (Win32 QueryPerformanceCounter monotonic ticks).",
+        "zeroTransportDelayAssumed": false,
+        "wallClockEqualityAssumed": false
+      },
+      "helloCoordinateHandshake": {
+        "maxHelloRoundTripMs": 1000,
+        "parentObservations": [
+          "helloSentParentMs: captured immediately before writing hello request",
+          "helloRecvParentMs: captured immediately after reading hello-ack"
+        ],
+        "brokerObservations": [
+          "sessionId: unique per-broker-instance identifier bound at hello and never mutable",
+          "brokerHelloTick: Stopwatch.GetTimestamp() captured while handling hello",
+          "brokerTickFrequency: Stopwatch.Frequency (positive integer ticks per second)"
+        ],
+        "causalBracketInvariant": "helloSentParentMs <= t_hello_parent <= helloRecvParentMs, with 0 <= helloRecvParentMs - helloSentParentMs <= 1000."
+      },
+      "absoluteCutoffMappingRule": {
+        "parentPayloadFields": [
+          "sessionId",
+          "brokerHelloTick",
+          "brokerTickFrequency",
+          "helloSentParentMs",
+          "helloRecvParentMs",
+          "cleanupDeadlineParentMs",
+          "cutoffDeltaFromHelloRecvMs"
+        ],
+        "formula": "deltaConservativeMs = cleanupDeadlineParentMs - helloRecvParentMs; brokerMappedTicks = brokerHelloTick + floor(deltaConservativeMs * brokerTickFrequency / 1000); brokerCutoffTicks = min(brokerMappedTicks, brokerNowTicks + floor(5000 * brokerTickFrequency / 1000)).",
+        "firstLockRule": "No relative remaining-duration conversion at receipt permitted even on first lock. Validate helloCompleted, exact sessionId/brokerHelloTick/brokerTickFrequency, 0 <= RTT <= 1000, exact delta match, and checked overflow arithmetic.",
+        "expiredFirstLockRule": "If brokerNowTicks >= brokerCutoffTicks on arrival (or deltaConservativeMs <= 0), write immutable expired cutoffTicks and return { ok: false, expiredBeforeReceipt: true, reason: 'CLEANUP_ALREADY_EXPIRED' } before any action.",
+        "duplicateAndReplayRule": "brokerCutoffTicks is write-once immutable. Repeated or replayed lock fails closed with CUTOFF_ALREADY_LOCKED without extending cutoff.",
+        "remainingBudgetClampingRule": "Every native wait (HandleTerminate, HandleShutdown per-job loop, rollback wait) and every adapter RPC/shutdown wait MUST clamp strictly to remaining ticks/ms before the single immutable cutoff, recheck cutoff before every next job/operation and before accepting proof, and mark late evidence invalid. On expiry, emergency TerminateJobObject + handle close still runs without claiming inBudgetVerified or allVerifiedEmpty."
+      }
+    }
+  },
+  "unchangedParentLimits": {
+    "maxSendLatenessP99Ms": 5,
+    "maxSendLatenessMs": 50,
+    "minFreeMemoryMiB": 2048,
+    "minAvailableDuringRunMiB": 1536,
+    "minLogicalCpus": 4,
+    "rearmLimit": 128,
+    "ownedCleanupMs": 5000,
+    "hostCallDeadlineMs": 5000,
+    "powerQueryTimeoutMs": 5000,
+    "powerQueryOutputBytes": 1024,
+    "maxRawBytesPerCell": 67108864,
+    "maxRecordsPerCell": 400000
+  },
+  "requiredControlledNativeVerificationAfterApproval": [
+    "Build provenance check: single compilation of timing-r1-win32-job-broker-v2.cs with pinned Framework csc.exe (46809206...), build log preserved, new frozen V2 .exe SHA-256 recorded while preserving V3 .exe (04bee4e0...) untouched.",
+    "True pre-resume parent registration check: delayed onPreResume (e.g. 250ms) and rejected onPreResume prove ZERO child code runs before explicit 'resume' command; rejected registration rolls back suspended child with verified exit proof and zero stdout/grandchild side effects.",
+    "Failed rollback fail-closed check: failed termination, negative/missing exit proof, thrown RPC, and expired cleanup never report rolledBack: true and preserve unresolved ownership.",
+    "Near-cutoff, multi-job, and slow-exit shared-budget clamping check: two concurrent test_slow_exit_for_cutoff jobs terminated/shut down near cutoff stay strictly within remaining shared budget, recheck before each job/proof, reject late proof as invalid, and perform emergency KILL_ON_JOB_CLOSE without claiming inBudgetVerified.",
+    "Symmetric immediate 4096-byte framing check: broker immediately rejects byte 4097 without waiting for newline/EOF and cleans up active jobs; adapter rejects fragmented multibyte >4096B, 8192B unterminated, 8226B complete, and malformed JSON frames with 0 retained buffer bytes and fail-closed owned-job cleanup.",
+    "Existing V3 guarantees re-verified on frozen V2 binary: mode isolation (--mode=power-query rejects test_slow_exit_for_cutoff and all test profiles/hooks), real POWER_COMMAND, CREATE_SUSPENDED assign rollback, grandchild-after-root-exit, no-breakaway, forced Node worker.terminate() survival, stdin EOF KILL_ON_JOB_CLOSE + handle isolation, and immutable hello-anchored cutoff enforcement."
+  ]
+}

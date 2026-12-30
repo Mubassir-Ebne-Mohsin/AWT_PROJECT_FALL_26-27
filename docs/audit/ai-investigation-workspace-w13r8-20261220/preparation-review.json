@@ -1,0 +1,65 @@
+{
+  "verdict": "ACCEPTED_SOURCE_ONLY",
+  "reviewType": "SOLO_OFFLINE_PACKET_REVIEW",
+  "packetSha256": "7d9a5a0dc4b37afb7e9a9242bf300709acf6ea53fcae7bd5a2fd61621378e319",
+  "runId": "investigation-workspace-w13r8-20261220-screen1",
+  "pins": 65224,
+  "packetBytes": 4832,
+  "offlineTests": 57,
+  "syntaxValidFaults": 32,
+  "syntaxChecks": 16,
+  "powershellOfflineChecks": 16,
+  "reviewOnlyLauncher": {
+    "verified": true,
+    "packetSha256": "7d9a5a0dc4b37afb7e9a9242bf300709acf6ea53fcae7bd5a2fd61621378e319",
+    "pins": 65224,
+    "runId": "investigation-workspace-w13r8-20261220-screen1",
+    "phases": [
+      "rehearsal"
+    ],
+    "reusedBuild": {
+      "packetSha256": "bfe23fcb3e257dee55d4c2e004d4f7ae56f66fa232164efbd544c36ebc1d7f74",
+      "runId": "investigation-workspace-w13-20261220-screen1",
+      "buildManifestSha256": "2e1e74b3684c8a80b0663734551ae855fa67221cc81a6dec444e8ceb34324c06",
+      "buildEvidenceSha256": "54d79ab32e3eb2a0f9c1fd4a47eef83460f66dd1e8b9073ab6bf32a446bd1462"
+    },
+    "rehearsalMinimumAvailableMiB": 768,
+    "rehearsalAttemptConsumed": false,
+    "liveModelCallsAuthorized": false
+  },
+  "inactiveApproval": {
+    "method": "ACTUAL_APPROVAL_FUNCTION_WITH_REAL_INACTIVE_RECEIPT",
+    "rejected": true,
+    "reason": "OWNER_AUTHORIZATION_REQUIRED",
+    "cliModeInvoked": false,
+    "receiptActive": false,
+    "attemptConsumed": false,
+    "safetyAndBuildFieldsCompared": 15,
+    "runId": "investigation-workspace-w13r8-20261220-screen1",
+    "packetSha256": "7d9a5a0dc4b37afb7e9a9242bf300709acf6ea53fcae7bd5a2fd61621378e319"
+  },
+  "safetyAndBuildFieldsUnchanged": 15,
+  "r7SealedFilesVerified": 66,
+  "r5SavedChecksVerified": 12,
+  "reusedBuild": {
+    "packetSha256": "bfe23fcb3e257dee55d4c2e004d4f7ae56f66fa232164efbd544c36ebc1d7f74",
+    "runId": "investigation-workspace-w13-20261220-screen1",
+    "buildManifestSha256": "2e1e74b3684c8a80b0663734551ae855fa67221cc81a6dec444e8ceb34324c06",
+    "buildEvidenceSha256": "54d79ab32e3eb2a0f9c1fd4a47eef83460f66dd1e8b9073ab6bf32a446bd1462"
+  },
+  "receiptActive": false,
+  "attemptConsumed": false,
+  "rebuild": false,
+  "physicalExecution": false,
+  "liveModelCalls": 0,
+  "limitations": [
+    "Rehearsal-only packet reusing sealed W13 production Build read-only; zero rebuild performed.",
+    "Sets the fixture runtime environment after consumed-phase verification, because lazy W13 common-module imports sanitize it; retains the R6 host-PG PS5 exit-code handling.",
+    "Scopes parent TEMP/TMP around awaited Playwright launch; restores exact prior presence/values and retains the owned profile realpath guard.",
+    "Rehearsal-phase RAM floor remains owner-requested 768 MiB.",
+    "HTTP loopback rehearsal with development backend cookie policy, not HTTPS production deployment.",
+    "Existing frozen Win32 Job containment is reused; this invocation does not build or qualify native binaries.",
+    "PostgreSQL is fresh native Windows; Redis requires the existing Docker Linux engine and exact local immutable image; no pull.",
+    "No API process restart, live model calls, or full accessibility certification is claimed."
+  ]
+}

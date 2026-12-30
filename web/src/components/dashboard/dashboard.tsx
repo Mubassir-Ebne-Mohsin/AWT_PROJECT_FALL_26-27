@@ -1,171 +1,345 @@
 "use client";
-
-import { Crumbs } from "@/components/shell/crumbs";
-import { resolveRoute } from "@/lib/routes";
+import "@/styles/dashboard-preview.css";
+import { GalleryPreview } from "@/components/gallery/gallery-preview";
 import Link from "next/link";
-import { useQuery } from "@tanstack/react-query";
+import { kindLabel, runHref, workspaceHref } from "@/lib/run-links";
+import { useRef, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/components/auth/auth-provider";
-import { Icon } from "@/components/ui/icon";
+import { useDrafts } from "@/components/workspace/draft-provider";
+import { Crumbs } from "@/components/shell/crumbs";
+import { Modal } from "@/components/ui/modal";
+import { CREATION_CHOICES } from "@/components/creation/chooser";
+import { resolveRoute } from "@/lib/routes";
+import { fetchDashboard, deleteDesign, DashboardData } from "@/lib/api/designs";
+import { designStatus } from "@/lib/design-status";
 import { fetchMe } from "@/lib/api/auth";
-import { LEARN_TOPICS } from "@/lib/catalog";
-
-const greeting = () => {
-  const h = new Date().getHours();
-  return h < 5 ? "Working late" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
-};
-
-const START_OPTIONS: Array<[string, string, string, string]> = [
-  ["/new/describe", "wand", "Describe it in words", "Get an AI draft from a paragraph"],
-  ["/new/template", "grid", "From a template", "Working designs to start from"],
-  ["/new/blank", "square", "Blank canvas", "Draw it yourself"],
-  ["/new/import", "upload", "Import JSON", "Bring a saved design"],
-];
-
-/** Phase 1 dashboard: the real greeting from GET /auth/me, with the prototype's cards as Phase 2 placeholders. */
+import { useActiveView } from "@/lib/use-active-view";
 export function Dashboard() {
-  const { user: sessionUser } = useAuth();
+  const { user } = useAuth(),
+    queries = useQueryClient(),
+    drafts = useDrafts(),
+    active = useActiveView();
   const me = useQuery({ queryKey: ["me"], queryFn: fetchMe });
-  const name = me.data?.displayName ?? sessionUser?.displayName;
-  const first = name?.split(" ")[0];
-
+  const dashboard = useQuery({
+    queryKey: ["dashboard", user?.id],
+    queryFn: fetchDashboard,
+    enabled: !!user,
+    refetchOnMount: "always",
+    refetchOnWindowFocus: true,
+    refetchInterval: (q) =>
+      q.state.data?.designs.some((d) => d.latestRun?.status === "pending")
+        ? 5000
+        : false,
+  });
+  const [removing, setRemoving] = useState<
+      DashboardData["designs"][number] | null
+    >(null),
+    [busy, setBusy] = useState(false),
+    [error, setError] = useState("");
+  const deleting = useRef(false),
+    data = dashboard.data;
+  const attention =
+    data?.designs.filter(
+      (d) =>
+        d.latestRun?.status === "completed" &&
+        d.latestRun.designRevision === d.revision &&
+        ["fail", "strained"].includes(d.latestRun.verdict ?? ""),
+    ) ?? [];
+  async function remove() {
+    if (!removing || deleting.current || !user) return;
+    deleting.current = true;
+    setBusy(true);
+    setError("");
+    try {
+      await deleteDesign(removing.id);
+      const key = user.id + ":" + removing.id;
+      drafts.get(key)?.dispose();
+      drafts.delete(key);
+      queries.removeQueries({ queryKey: ["design", user.id, removing.id] });
+      queries.removeQueries({ queryKey: ["run", user.id, removing.id] });
+      if (!active()) return;
+      setRemoving(null);
+      await queries.invalidateQueries({ queryKey: ["dashboard"] });
+    } catch (e) {
+      if (active())
+        setError(e instanceof Error ? e.message : "Deletion failed");
+    } finally {
+      deleting.current = false;
+      if (active()) setBusy(false);
+    }
+  }
   return (
-    <div className="page">
+    <div className="page stack lg">
       <Crumbs resolved={resolveRoute("/dashboard")} />
       <div className="page-head">
         <div className="stack">
           <span className="eyebrow">Dashboard</span>
-          <h1 className="h1">{first ? `${greeting()}, ${first}.` : `${greeting()}.`}</h1>
+          <h1 className="h1">
+            Welcome, {(user?.displayName ?? "").split(" ")[0]}.
+          </h1>
           <p className="lede">
-            {me.isError
-              ? "We could not load your profile. Your designs will appear here in phase 2."
-              : "Your designs and test runs will appear here. Designs, the editor and the simulator arrive in phase 2."}
+            Your architectures, saved progress and predicted results.
           </p>
         </div>
         <div className="row">
-          <Link href="/new/describe" className="btn">
-            <Icon n="wand" /> Describe a system
+          <Link className="btn" href="/new/describe">
+            Describe a system
           </Link>
-          <Link href="/new" className="btn btn-primary">
-            <Icon n="plus" /> New design
+          <Link className="btn btn-primary" href="/new">
+            New design
           </Link>
         </div>
       </div>
-
-      <div className="stack xl">
-        {me.data && (
-          <div className="note accent" data-testid="me-card">
-            <Icon n="user" />
-            <div>
-              Signed in as <b>{me.data.displayName}</b> ({me.data.email}), role <code>{me.data.role}</code>. Loaded from <code>GET /v1/auth/me</code>.
-            </div>
-          </div>
-        )}
-
-        <div className="readouts" aria-label="Summary (available in phase 2)">
-          {[
-            ["Designs", "—", "none yet"],
-            ["Tests this week", "—", "none yet"],
-            ["Missing target", "—", "needs a design"],
-            ["AI calls left today", "—", "AI arrives in phase 3"],
-          ].map(([label, value, sub]) => (
-            <div className="readout" key={label}>
-              <div className="eyebrow">{label}</div>
-              <div className="v num muted">{value}</div>
-              <div className="s">{sub}</div>
-            </div>
-          ))}
+      {me.data && (
+        <p className="hint" data-testid="me-card">
+          Signed in as {me.data.displayName} ({me.data.email}).
+        </p>
+      )}
+      <div className="readouts">
+        <div className="readout">
+          <span className="eyebrow">Designs</span>
+          <div className="v num">{data?.counts.designs ?? "—"}</div>
+          <span className="hint">Owned by your account</span>
         </div>
-
+        <div className="readout">
+          <span className="eyebrow">Stored test runs</span>
+          <div className="v num">{data?.counts.retainedRuns ?? "—"}</div>
+          <span className="hint">
+            {data?.countsLabel ?? "Runs in the retained window"}
+          </span>
+        </div>
+        <div className="readout">
+          <span className="eyebrow">Needs attention</span>
+          <div className="v num">{data ? attention.length : "—"}</div>
+          <span className="hint">Current results in the 10 recent designs</span>
+        </div>
+        <div className="readout">
+          <span className="eyebrow">Draft assistant</span>
+          <div className="v m4-small-value">Scripted mock</div>
+          <span className="hint">Local rules · no AI calls</span>
+        </div>
+      </div>
+      {dashboard.isPending && <p role="status">Loading saved designs…</p>}
+      {dashboard.isError && (
+        <div className="note warn" role="alert">
+          <p>Could not load saved designs.</p>
+          <button className="btn" onClick={() => dashboard.refetch()}>
+            Retry
+          </button>
+        </div>
+      )}
+      {attention.length > 0 && (
         <section className="stack">
           <div className="row between">
             <h2 className="h2">Needs attention</h2>
-            <span className="tag accent">Phase 2</span>
+            <span className="hint">Saved results, not live recalculations</span>
           </div>
-          <div className="panel empty">Designs that miss their p95 or error target at the traffic you set will be listed here.</div>
+          <div className="panel">
+            {attention.map((d) => (
+              <div key={d.id} className="m4-attention row between">
+                <span>
+                  <b>{d.name}</b> · {designStatus(d).label}
+                </span>
+                <Link
+                  className="btn btn-sm"
+                  href={runHref(d.id, d.latestRun!)}
+                >
+                  {d.latestRun!.kind === "limits" ? "Open Limits" : "Open results"}
+                </Link>
+              </div>
+            ))}
+          </div>
         </section>
-
-        <section className="stack">
-          <div className="row between">
-            <h2 className="h2">Your designs</h2>
-            <span className="tag accent">Phase 2</span>
-          </div>
-          <div className="panel empty">
-            <p>No designs yet.</p>
-            <p className="hint" style={{ marginTop: 6 }}>
-              Cards with a diagram, a live verdict and a breaking point will appear here.
+      )}
+      <section className="stack">
+        <div className="row between">
+          <h2 className="h2">Your designs</h2>
+          <span className="hint">10 most recently edited</span>
+        </div>
+        {data && !data.designs.length && (
+          <div className="panel empty stack">
+            <h3 className="h3">Your first design starts here</h3>
+            <p>
+              Choose a template, describe a system, start blank or import JSON.
             </p>
+            <Link className="btn btn-primary" href="/new">
+              Start a design
+            </Link>
+            <Link href="/welcome">New here? Take the one-minute tour</Link>
           </div>
-        </section>
-
-        <div className="split">
-          <section className="panel">
-            <div className="panel-h">
-              <h2 className="h3">Recent test runs</h2>
-              <span className="tag accent">Phase 2</span>
-            </div>
-            <div className="tbl-wrap">
-              <table className="tbl">
-                <thead>
-                  <tr>
-                    <th>Design</th>
-                    <th>When</th>
-                    <th className="r">Traffic</th>
-                    <th className="r">p95</th>
-                    <th className="r">Errors</th>
-                    <th>Result</th>
+        )}
+        <div className="m3-template-grid">
+          {data?.designs.map((d) => {
+            const status = designStatus(d);
+            return (
+              <article className="panel m4-design-card dashboard-design-card" key={d.id}>
+                <Link
+                  className="m4-design-link stack"
+                  href={workspaceHref(
+                    d.id,
+                    "edit",
+                    d.latestRun
+                      ? d.latestRun.kind === "limits"
+                        ? { limits: d.latestRun.id }
+                        : { run: d.latestRun.id }
+                      : {},
+                  )}
+                >
+                  <div className="dashboard-preview"><GalleryPreview graph={d.preview} title={d.name} context="saved" /></div>
+                  <div className="m4-card-head">
+                    <span className="eyebrow">
+                      {d.source === "scripted" ? "Scripted mock" : d.source === "ai" ? "AI draft" : d.source}
+                    </span>
+                    <span className={"tag " + status.tone}>{status.label}</span>
+                  </div>
+                  <h3 className="h3">{d.name}</h3>
+                  <p className="muted">
+                    {d.nodeCount} components · {d.edgeCount} connections
+                  </p>
+                  <span className="hint">
+                    Revision {d.revision} · edited{" "}
+                    {new Date(d.updatedAt).toLocaleDateString()}
+                  </span>
+                </Link>
+                <div className="m4-card-footer row between">
+                  <span className="hint">
+                    {d.latestRun?.p95 == null
+                      ? "No completed latency"
+                      : d.latestRun.p95.toFixed(2) +
+                        (d.latestRun.kind === "limits"
+                          ? " ms p95 at current load (Limits search)"
+                          : " ms p95 (stored)")}
+                  </span>
+                  <button
+                    className="btn btn-ghost btn-sm"
+                    aria-label={"Delete " + d.name}
+                    onClick={() => {
+                      setError("");
+                      setRemoving(d);
+                    }}
+                  >
+                    Delete
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+      <div className="split">
+        <section className="panel">
+          <div className="panel-h">
+            <h2 className="h3">Recent test runs</h2>
+            <span className="hint">Latest 10 retained</span>
+          </div>
+          <div className="tbl-wrap">
+            <table className="tbl">
+              <thead>
+                <tr>
+                  <th>Design</th>
+                  <th>Revision</th>
+                  <th>Result</th>
+                  <th>p95</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data?.recentRuns.map((r) => (
+                  <tr key={r.id}>
+                    <td>
+                      <Link
+                        href={runHref(r.designId, r)}
+                      >
+                        {r.designName}
+                      </Link>
+                      <span className="hint"> · {kindLabel(r.kind)}</span>
+                    </td>
+                    <td>{r.designRevision}</td>
+                    <td>
+                      {r.status === "failed"
+                        ? "Calculation failed"
+                        : r.status === "pending"
+                          ? r.kind === "limits"
+                            ? "Limits search running"
+                            : "Test running"
+                          : r.kind === "limits"
+                            ? (r.verdict ?? "completed") + " at current load"
+                            : r.verdict}
+                    </td>
+                    <td>{r.p95 == null ? "—" : r.p95.toFixed(2) + " ms"}</td>
                   </tr>
-                </thead>
-                <tbody>
+                ))}
+                {data && !data.recentRuns.length && (
                   <tr>
-                    <td colSpan={6} className="muted">
-                      No runs yet.
+                    <td colSpan={4}>
+                      No runs yet. Open a saved design to run the model.
                     </td>
                   </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-          <div className="stack lg">
-            <section className="panel">
-              <div className="panel-h">
-                <h2 className="h3">Start something new</h2>
-                <span className="tag accent">Phase 2</span>
-              </div>
-              <div className="panel-b stack">
-                {START_OPTIONS.map(([to, icon, title, sub]) => (
-                  <Link key={to} href={to} className="row" style={{ color: "var(--ink)", textDecoration: "none", gap: 12 }}>
-                    <span className="pal-item" style={{ padding: 0 }}>
-                      <span className="gl">
-                        <Icon n={icon} />
-                      </span>
-                    </span>
-                    <span className="grow">
-                      <b style={{ fontWeight: 650 }}>{title}</b>
-                      <br />
-                      <span className="muted small">{sub}</span>
-                    </span>
-                    <Icon n="chevR" s={14} />
-                  </Link>
-                ))}
-              </div>
-            </section>
-            <section className="panel">
-              <div className="panel-h">
-                <h2 className="h3">Learn next</h2>
-                <span className="tag">Phase 4</span>
-              </div>
-              <div className="panel-b row tight">
-                {["p95", "caching", "queues", "replicas"].map((k) => (
-                  <Link key={k} href={`/learn/${k}`} className="chip">
-                    <Icon n="book" s={13} /> {LEARN_TOPICS[k]}
-                  </Link>
-                ))}
-              </div>
-            </section>
+                )}
+              </tbody>
+            </table>
           </div>
-        </div>
-        <p className="hint">Every card above is a placeholder for phase 2. Only your name and role come from the API.</p>
+        </section>
+        <section className="panel">
+          <div className="panel-h">
+            <h2 className="h3">Start something new</h2>
+          </div>
+          <div className="panel-b stack">
+            {CREATION_CHOICES.map(([path, title, description]) => (
+              <Link key={path} href={"/new/" + path} className="m4-shortcut">
+                <b>{title}</b>
+                <span className="muted small">{description}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
       </div>
+      <Link className="btn btn-ghost" href="/new/template">
+        New design from template
+      </Link>
+      <p className="hint">
+        Results are mathematical predictions from saved runs. Earlier revisions are labelled; open results to compare tested inputs. Canvas connections and undo are available in Edit.
+      </p>
+      {removing && (
+        <Modal
+          label="Delete design"
+          onClose={busy ? undefined : () => setRemoving(null)}
+          alert
+          center
+        >
+          <div className="modal-h">
+            <h2 className="h3">Delete “{removing.name}”?</h2>
+          </div>
+          <div className="modal-b stack">
+            <p>
+              This permanently removes the design and its stored test results.
+              Active calculations will be cancelled.
+            </p>
+            {error && (
+              <p role="alert" className="note fail">
+                {error} Check the dashboard before retrying if the response was
+                lost.
+              </p>
+            )}
+          </div>
+          <div className="modal-f">
+            <button
+              className="btn"
+              disabled={busy}
+              onClick={() => setRemoving(null)}
+            >
+              Cancel
+            </button>
+            <button
+              className="btn btn-primary"
+              disabled={busy}
+              onClick={() => void remove()}
+            >
+              {busy ? "Deleting…" : "Delete design"}
+            </button>
+          </div>
+        </Modal>
+      )}
     </div>
   );
 }

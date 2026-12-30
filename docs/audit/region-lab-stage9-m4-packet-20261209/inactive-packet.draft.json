@@ -1,0 +1,57 @@
+{
+  "format": "stressforge-s9-m4-inactive-packet-draft1",
+  "status": "BLOCKED_NOT_READY_FOR_EXECUTION_REVIEW",
+  "executionAuthorized": false,
+  "receiptActive": false,
+  "acceptance": false,
+  "productionCalibrated": false,
+  "physicalProvenanceVerified": false,
+  "physicalCollectionOccurred": false,
+  "modelSha256": "2ab1f32d5d6632d2f0586f829a8c77e34d187bd27bc9df0b73bfef66984925de",
+  "engineBindingFile": "docs/audit/region-lab-stage9-m4-packet-20261209/offline-engine-binding.json",
+  "sourceInventory": [
+    {
+      "path": "calibration/region-lab/stage9-qualification/analysis.mjs",
+      "sha256": "ac265d5b9fa3d10b70c4322cae74e3d2e04d2744a7f879507f868bd6e1dc290a"
+    },
+    {
+      "path": "calibration/region-lab/stage9-qualification/analysis.test.mjs",
+      "sha256": "b86841ed9926d0d64dc6e2d327a9fd44d79fd755c09c102ad3822cfd8b05eb57"
+    },
+    {
+      "path": "calibration/region-lab/stage9-qualification/collector-core.mjs",
+      "sha256": "850864fa0bde429197438e6549ce9f3ec8f4e95fe5319bdc8572c2257a7fbebf"
+    },
+    {
+      "path": "calibration/region-lab/stage9-qualification/collector-core.test.mjs",
+      "sha256": "ced57912f40287004f199c0ac03fb96a83c400c0f2a09ec5e3a170fcafc49436"
+    },
+    {
+      "path": "calibration/region-lab/stage9-qualification/prediction-adapter.mjs",
+      "sha256": "a86abe08afc3e743cfec14175459db58d6973fdf9a9e63cd5c421f11864a17b1"
+    },
+    {
+      "path": "calibration/region-lab/stage9-qualification/prediction-adapter.test.mjs",
+      "sha256": "50d968368d068fe7e21957b56ecfe55474ac0dcbbc0500a793f109972487c06d"
+    }
+  ],
+  "offline": {
+    "passed": 25,
+    "failed": 0,
+    "faultsDetected": 8,
+    "faultsTotal": 8
+  },
+  "blockers": [
+    "Live monotonic-clock transport driver and qualified worker/resource/ownership/cleanup proof are not implemented; collector core is injected/synchronous only.",
+    "Seven independent physical reference workloads and extension lifecycle metric comparisons are not implemented.",
+    "Exact family scenarios/profiles/arrival identities/seeds/repetitions/metric gates and campaign budget are not frozen.",
+    "Physical source/runtime provenance, serialized raw artifact lineage and final acceptance aggregation are not qualified.",
+    "Inactive activation/receipt/registration/one-attempt ledger and executable launcher require complete final bindings and negative tests before owner execution authorization.",
+    "Offline loader uses current trusted in-process compiler/zod module environment; cached-module/native/runtime provenance needs isolated execution qualification before physical acceptance."
+  ],
+  "restrictions": [
+    "No physical/native/live services, compilation, fitting, preflight or activation authorized by this packet.",
+    "No commit/push/deploy or owner-service/data changes.",
+    "No Stage8 calibration claim for the new extensions."
+  ]
+}

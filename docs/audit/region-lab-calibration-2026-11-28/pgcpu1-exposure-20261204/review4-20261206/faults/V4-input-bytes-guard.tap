@@ -1,0 +1,40 @@
+TAP version 13
+# node:internal/modules/esm/resolve:275
+#     throw new ERR_MODULE_NOT_FOUND(
+#           ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\mubas\\AppData\\Local\\Temp\\sf-review4-fault-JgLU6s\\pgcpu1-descendants-v2.mjs' imported from C:\\Users\\mubas\\AppData\\Local\\Temp\\sf-review4-fault-JgLU6s\\pgcpu1-bootstrap-admission-v3.mjs
+#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:865:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:991:11)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:719:20)
+#     at \#resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:736:38)
+#     at ModuleLoader.resolveSync (node:internal/modules/esm/loader:765:52)
+#     at \#resolve (node:internal/modules/esm/loader:701:17)
+#     at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:621:35)
+#     at ModuleJob.syncLink (node:internal/modules/esm/module_job:160:33)
+#     at ModuleJob.link (node:internal/modules/esm/module_job:245:17) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///C:/Users/mubas/AppData/Local/Temp/sf-review4-fault-JgLU6s/pgcpu1-descendants-v2.mjs'
+# }
+# Node.js v24.14.1
+# Subtest: C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\test\\pgcpu1-inactive-review-v4.test.mjs
+not ok 1 - C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\test\\pgcpu1-inactive-review-v4.test.mjs
+  ---
+  duration_ms: 89.4174
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\test\\pgcpu1-inactive-review-v4.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 97.6283

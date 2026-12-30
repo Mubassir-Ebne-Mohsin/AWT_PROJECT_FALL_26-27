@@ -1,0 +1,164 @@
+{
+  "status": "VERIFIED_TIMING_NOT_DEMONSTRATED",
+  "runId": "timing-r2-m3-20261203-cleanup2-screen1",
+  "verification": {
+    "verified": true,
+    "classification": "timing_not_demonstrated",
+    "testOnly": false,
+    "files": 22,
+    "nativeExecuted": false,
+    "stage8Complete": false
+  },
+  "attemptConsumed": true,
+  "ledger": {
+    "runId": "timing-r2-m3-20261203-cleanup2-screen1",
+    "packageSha256": "0e9ed1c8cfefca6472d92187bdb031d84cb81e94d74f1892182b7fe1333aef4c",
+    "inventorySha256": "26f29d2427297a377fee60796837ca4182ecd637f15b4e7e975fc8c121ea4858",
+    "startedAtUtc": "2026-12-03T14:29:55.610Z",
+    "testOnly": false
+  },
+  "preflight": {
+    "valid": true,
+    "acPower": true,
+    "availableMiB": 2392.79296875,
+    "logicalCpus": 12,
+    "cleanupComplete": true
+  },
+  "cells": [
+    {
+      "cell": "timer-r2-baseline-40-seed9209",
+      "mode": "baseline",
+      "rps": 40,
+      "operationalValid": true,
+      "timingPass": false,
+      "fullP99Ms": 15.977395642410329,
+      "observationP99Ms": 15.937360318755054,
+      "maxSendLatenessMs": 24.159288520922928,
+      "cleanupProofValid": true
+    },
+    {
+      "cell": "timer-r2-monitoring-80-seed9209",
+      "mode": "monitoring",
+      "rps": 80,
+      "operationalValid": true,
+      "timingPass": false,
+      "fullP99Ms": 15.914964174917259,
+      "observationP99Ms": 15.911791351692955,
+      "maxSendLatenessMs": 18.947411171851854,
+      "cleanupProofValid": true
+    },
+    {
+      "cell": "timer-r2-messaging-220-seed9209",
+      "mode": "messaging",
+      "rps": 220,
+      "operationalValid": true,
+      "timingPass": false,
+      "fullP99Ms": 15.199641643041105,
+      "observationP99Ms": 15.029205880047812,
+      "maxSendLatenessMs": 17.708925977720355,
+      "cleanupProofValid": true
+    },
+    {
+      "cell": "timer-r2-baseline-80-seed9209",
+      "mode": "baseline",
+      "rps": 80,
+      "operationalValid": true,
+      "timingPass": false,
+      "fullP99Ms": 15.843404668594303,
+      "observationP99Ms": 15.81308208579867,
+      "maxSendLatenessMs": 16.535424310481176,
+      "cleanupProofValid": true
+    },
+    {
+      "cell": "timer-r2-monitoring-220-seed9209",
+      "mode": "monitoring",
+      "rps": 220,
+      "operationalValid": true,
+      "timingPass": false,
+      "fullP99Ms": 15.842543446764466,
+      "observationP99Ms": 15.80497216276126,
+      "maxSendLatenessMs": 17.39858336778707,
+      "cleanupProofValid": true
+    },
+    {
+      "cell": "timer-r2-messaging-40-seed9209",
+      "mode": "messaging",
+      "rps": 40,
+      "operationalValid": true,
+      "timingPass": false,
+      "fullP99Ms": 15.861905500103603,
+      "observationP99Ms": 15.639454220741754,
+      "maxSendLatenessMs": 16.146843005131814,
+      "cleanupProofValid": true
+    },
+    {
+      "cell": "timer-r2-baseline-220-seed9209",
+      "mode": "baseline",
+      "rps": 220,
+      "operationalValid": true,
+      "timingPass": false,
+      "fullP99Ms": 15.88544012841885,
+      "observationP99Ms": 15.93131976989389,
+      "maxSendLatenessMs": 16.59679472296557,
+      "cleanupProofValid": true
+    },
+    {
+      "cell": "timer-r2-monitoring-40-seed9209",
+      "mode": "monitoring",
+      "rps": 40,
+      "operationalValid": true,
+      "timingPass": false,
+      "fullP99Ms": 15.93762430587958,
+      "observationP99Ms": 15.924673475965392,
+      "maxSendLatenessMs": 17.05414574839233,
+      "cleanupProofValid": true
+    },
+    {
+      "cell": "timer-r2-messaging-80-seed9209",
+      "mode": "messaging",
+      "rps": 80,
+      "operationalValid": true,
+      "timingPass": false,
+      "fullP99Ms": 15.645811535330722,
+      "observationP99Ms": 15.534323912928812,
+      "maxSendLatenessMs": 17.55012323136907,
+      "cleanupProofValid": true
+    }
+  ],
+  "observationP99RangeMs": [
+    15.029205880047812,
+    15.937360318755054
+  ],
+  "largestSendLatenessMs": 24.159288520922928,
+  "requiredP99Ms": 5,
+  "requiredMaxMs": 50,
+  "manifestSha256": "1a5222885af046efe4b521af32ab54476343495c29193ab7290ea8ab6f5fc1ab",
+  "artifactHashes": {
+    "registration.json": "bb1a3d60bde6d18494e95a10e413abb996aff57743f98035926845020e7bcc46",
+    "report.json": "e402852749becaf8f750c114ae0a3507c1eee4031ef31f6e3ee0d34b73d95d3d",
+    "summaries.json": "d5cad4d986a5f83f9b9249f9393a5d2925ee789583396e279837f104848dd144",
+    "preflight.json": "bb901a026096eb4ae5a6070cbf0762962fde0d1c622d49474b2649a284d1e854",
+    "plans/timer-r2-baseline-220-seed9209.json": "aaa943e88837050830d669b8a066e1641b75289dc97d7c66e3963c2dd69ce956",
+    "plans/timer-r2-baseline-40-seed9209.json": "c4b7e29af1229c32968858b227dbbdd5b759f874e3d2f352dfe6cf1a6e10fbb1",
+    "plans/timer-r2-baseline-80-seed9209.json": "c2dd1773dd99065b28045397468fdce566c1bd22c983878efee266c067139753",
+    "plans/timer-r2-messaging-220-seed9209.json": "30b723421304ef8cf46d5239b622ed8051d4345b026170e84a3b581311263e72",
+    "plans/timer-r2-messaging-40-seed9209.json": "9c12560242460d93ad32033ef14ff734a3f8d68ca7d0feada8ac9028c3a3fb2c",
+    "plans/timer-r2-messaging-80-seed9209.json": "4341dc6a8e8c2b9bc03cff2838dedf367142f1379757c0274536ba3c3ed5d348",
+    "plans/timer-r2-monitoring-220-seed9209.json": "ed4b816eb07580b987af74c81d6884a3588ef1587241d3e6875d3d735236356a",
+    "plans/timer-r2-monitoring-40-seed9209.json": "9e7d435f845eb7ed0c32d589f161153542d44635d095c5c1497539d6bbf56572",
+    "plans/timer-r2-monitoring-80-seed9209.json": "2cab896a58ea95cf38f8c7a0ea3debd773548f14c7574c8bdab81c9ac68e9dc6",
+    "raw/timer-r2-baseline-220-seed9209.json": "494d00128ddb391ed6a49d18b07b6c0626a9e156f986050d763995ba2842542d",
+    "raw/timer-r2-baseline-40-seed9209.json": "0bc6ad0a4be25059036afa4f528930c65620452f1802594394e09e9639e8f7c8",
+    "raw/timer-r2-baseline-80-seed9209.json": "ecef62ee5bd6cd898701d1b964b3c5ee6bdcb8a8301f952b05d67d36bea96332",
+    "raw/timer-r2-messaging-220-seed9209.json": "30bc121e474a3091f800076ebc24493798f5b5dc682e6ab01b5e025f7c9e3f09",
+    "raw/timer-r2-messaging-40-seed9209.json": "b87da830ee8cc2283a1f50b139d0095a043427a45bd21cd544740add07aa0cfd",
+    "raw/timer-r2-messaging-80-seed9209.json": "e7fbb0080da4b915c99b896edc6662743b302f0bfe6de92551fa23719249e225",
+    "raw/timer-r2-monitoring-220-seed9209.json": "2d622077d62b9b57d8b9dfddc518a87f3cc2212836c60b994b730f62dbcb3680",
+    "raw/timer-r2-monitoring-40-seed9209.json": "ed14bad01a2b25295333fd5db8576126422403cb88bb495b082bf0550ef2ac2c",
+    "raw/timer-r2-monitoring-80-seed9209.json": "f993ba6b936593bab646486d7a68d7d138baee4818f62e56741c08adb81fc91c"
+  },
+  "processInspection": "Read-only elevated CIM found no matching runner/helper/broker processes after completion",
+  "sourceChanges": false,
+  "rerun": false,
+  "stage8Complete": false
+}

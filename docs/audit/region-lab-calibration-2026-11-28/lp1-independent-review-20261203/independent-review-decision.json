@@ -1,0 +1,107 @@
+{
+  "dateLocal": "2026-12-03",
+  "status": "CHANGES_REQUIRED",
+  "reviewer": {
+    "kind": "separate read-only review agent",
+    "name": "Ampere",
+    "id": "01a23aeb-6e68-7203-9e23-eb41279b7c70",
+    "contextForked": false,
+    "notExternalHumanAudit": true,
+    "closedAfterReview": true
+  },
+  "manifestSha256": "850211877cb43712b9fce2b9f4b582efee1978a7cbaa7c4e75a83f4011da4761",
+  "sourceInventorySha256": "d529a23f6b726a356fdbfd064433d8b475af0446c47fba81336e7cdae2289dbf",
+  "replay": {
+    "testGroupsPassed": 14,
+    "mutationsCaughtByAssertion": 10,
+    "syntaxPassed": 4,
+    "pinnedFilesMatched": 40,
+    "baselineSourcePinsPreserved": 36,
+    "frozenBinaries": 2,
+    "preservedHistoryFiles": 17
+  },
+  "findings": [
+    {
+      "id": "LP1-R1",
+      "priority": "P2",
+      "file": "calibration/region-lab/lib/timing-r2-low-perturbation-observer.mjs",
+      "line": 83,
+      "title": "Resume reply emitted PID not bound to launch identity",
+      "evidence": {
+        "classification": "INCONCLUSIVE_NO_RECURRENCE_IN_30_SAMPLES",
+        "fault": null,
+        "launches": 30,
+        "cleanup": true,
+        "reasons": []
+      }
+    },
+    {
+      "id": "LP1-R2",
+      "priority": "P2",
+      "file": "calibration/region-lab/lib/timing-r2-low-perturbation-observer.mjs",
+      "line": 133,
+      "title": "Contradictory JOB_QUERY_FAILED evidence classified as H3",
+      "evidence": {
+        "classification": "H3_JOB_QUERY_FAILED_OBSERVED",
+        "fault": null,
+        "launches": 1,
+        "cleanup": true,
+        "reasons": [
+          "OWNED_QUERY_TERMINATED"
+        ]
+      }
+    },
+    {
+      "id": "LP1-R3",
+      "priority": "P2",
+      "file": "calibration/region-lab/lib/timing-r2-low-perturbation-observer.mjs",
+      "line": 113,
+      "title": "Discriminating raw and baseline normalized proof fields not compared",
+      "evidence": {
+        "classification": "H2_NON_ROOT_PROCESS_OBSERVED",
+        "fault": null,
+        "launches": 1,
+        "cleanup": true,
+        "reasons": [
+          "OWNED_QUERY_TERMINATED"
+        ]
+      },
+      "sameLengthVariant": {
+        "classification": "H2_NON_ROOT_PROCESS_OBSERVED",
+        "fault": null,
+        "launches": 1,
+        "cleanup": true,
+        "reasons": [
+          "OWNED_QUERY_TERMINATED"
+        ]
+      },
+      "limitation": "Injected retained-capture mismatch after base handling;not proof of ordinary wire/capture corruption"
+    },
+    {
+      "id": "LP1-R4",
+      "priority": "P3",
+      "file": "calibration/region-lab/lib/timing-r2-low-perturbation-observer.mjs",
+      "line": 146,
+      "title": "Serialized overflow fallback exceeds allowed small configured cap",
+      "evidence": {
+        "cap": 200,
+        "actual": 385,
+        "fault": {
+          "reason": "LP1_SERIALIZED_LIMIT",
+          "atMs": 29729.100000000002
+        }
+      },
+      "limitation": "200-byte accepted test cap only;no observed default4MiB breach"
+    }
+  ],
+  "coverageGap": {
+    "file": "calibration/region-lab/test/timing-r2-low-perturbation-diag.test.mjs",
+    "line": 382,
+    "issue": "Abort test fires in post-cleanup hook,not during an active query;add active running/suspended cancellation regression",
+    "confirmedAdditionalTeardownDefect": false
+  },
+  "mainReproducedAllFour": true,
+  "newNativeExecution": false,
+  "implementationFixes": false,
+  "stage8Complete": false
+}

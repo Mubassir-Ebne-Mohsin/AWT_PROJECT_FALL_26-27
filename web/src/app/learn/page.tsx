@@ -1,5 +1,6 @@
-import { RoutePlaceholder } from "@/components/placeholder";
+import "@/styles/learn-library.css";
+import { LearnIndex } from "@/components/learn/learn";
 
 export default function Page() {
-  return <RoutePlaceholder />;
+  return <LearnIndex />;
 }

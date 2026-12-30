@@ -1,0 +1,124 @@
+{
+  "kind": "timing-r1-win32-containment-proposal-v3-checks",
+  "generatedAt": "2026-11-29T19:50:07.072Z",
+  "parentPacketSha256": "d8f0cd263d6790a2b78642bd617dabaa3f752fefb2510a8427cf175a40088d0a",
+  "proposal": {
+    "file": "calibration/region-lab/timing-feasibility-r1-win32-containment-v3.proposed.json",
+    "sha256": "8eac28cce4f9d980f0ef9f68fa323a813c470b4642be56de9237c2897ae45be3",
+    "status": "proposed-not-approved-not-executable",
+    "supersedesSha256s": [
+      "7126a0ada0e10421a71fb79f0f721dc0aea59d7ce4d76f39c3c86adea0a9b739",
+      "8da2c6c92d9ab318eb062d2f5416f61524589474b8ec24963be3e0de2b2b337b"
+    ]
+  },
+  "compilerProbe": {
+    "executable": "C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe",
+    "compilerSha256": "46809206887326d2d24db1eff1f3064de972c3451abe766b49111450a5e08e00",
+    "supportedFlags": [
+      "/nologo",
+      "/target:exe",
+      "/platform:x64",
+      "/optimize+",
+      "/warnaserror+",
+      "/debug-"
+    ],
+    "supportedFlagsProbeOutput": "warning CS2008: No source files specified\r\nerror CS1562: Outputs without source must have the /out option specified",
+    "negativeDeterministicProbeOutput": "fatal error CS2007: Unrecognized option: '/deterministic'",
+    "sourceFilesSupplied": false,
+    "binaryOutputRequested": false,
+    "compilationPerformed": false,
+    "brokerCompiled": false,
+    "brokerExecuted": false
+  },
+  "contractCheckPassed": true,
+  "protocolRegressions": [
+    {
+      "id": "delayed-first-lock-codex-counterexample",
+      "passed": true,
+      "lockedCutoffMs": 5000
+    },
+    {
+      "id": "conservative-hello-rtt-uncertainty",
+      "passed": true,
+      "lockedCutoffMs": 10890,
+      "trueMaxBrokerCutoffMs": 10898
+    },
+    {
+      "id": "expired-first-lock-delivery",
+      "passed": true,
+      "testedDeliveryMs": [
+        5000,
+        5200
+      ],
+      "actionsStarted": 0
+    },
+    {
+      "id": "duplicate-and-replayed-lock-immutability",
+      "passed": true,
+      "immutableCutoffMs": 5000
+    },
+    {
+      "id": "mismatched-coordinates-and-changed-origin-mapping",
+      "passed": true,
+      "rejectedBadCases": 7,
+      "changedOriginCutoffMs": 9000,
+      "farFutureCappedMs": 9500
+    }
+  ],
+  "faultyProposalVariantsRejected": [
+    {
+      "name": "re-allows relative remaining-at-receipt on first lock",
+      "caught": true,
+      "message": "relative remaining-at-receipt must be forbidden\n\ntrue !== false\n"
+    },
+    {
+      "name": "re-adds unsupported /deterministic flag",
+      "caught": true,
+      "message": "Framework csc.exe must NOT include /deterministic\n\ntrue !== false\n"
+    },
+    {
+      "name": "wrong compiler SHA-256",
+      "caught": true,
+      "message": "selected compiler SHA-256 mismatch\n+ actual - expected\n\n+ '0000000000000000000000000000000000000000000000000000000000000000'\n- '46809206887326d2d24db1eff1f3064de972c3451abe766b49111450a5e08e00'\n"
+    },
+    {
+      "name": "falsely promises deterministic binary rebuilds on Framework csc.exe",
+      "caught": true,
+      "message": "Expected values to be strictly equal:\n\ntrue !== false\n"
+    },
+    {
+      "name": "enables arbitrary command escape hatch",
+      "caught": true,
+      "message": "Expected values to be strictly equal:\n\ntrue !== false\n"
+    },
+    {
+      "name": "relaxes maxSendLatenessP99Ms or ownedCleanupMs",
+      "caught": true,
+      "message": "maxSendLatenessP99Ms\n\n15 !== 5\n"
+    }
+  ],
+  "preservation": {
+    "registeredDiagnosticSourcesVerified": 10,
+    "savedMeasuredArtifactsVerified": 22,
+    "priorCandidateFilesVerified": 19,
+    "v1CandidateFilesVerified": 9,
+    "v2CandidateFilesVerified": 9,
+    "v3CandidateFilesVerified": 10,
+    "proposalV2SubmittedFilesVerified": 3,
+    "originalProposalV1Sha256Preserved": "7126a0ada0e10421a71fb79f0f721dc0aea59d7ce4d76f39c3c86adea0a9b739",
+    "supersededProposalV2Sha256Preserved": "8da2c6c92d9ab318eb062d2f5416f61524589474b8ec24963be3e0de2b2b337b"
+  },
+  "submittedHashes": {
+    "calibration/region-lab/timing-feasibility-r1-win32-containment-v3.proposed.json": "8eac28cce4f9d980f0ef9f68fa323a813c470b4642be56de9237c2897ae45be3",
+    "docs/REGION-LAB-TIMING-R1-WIN32-CONTAINMENT-PROPOSAL-V3.md": "2c4c189c04404a87a47836983d4befa74edd6018de3bc8a15c43b184a4f8a748",
+    "docs/audit/stage8-antigravity-takeover/timing-r1-containment-proposal-v3/run-containment-proposal-v3-checks.cjs": "ee4ae0dc7278ca54812a979ff072756c8bb3494b8095fc76a94716aa936b02a9"
+  },
+  "authorization": {
+    "engineering": true,
+    "measurementExecution": "deferred_pending_separate_authorization",
+    "attemptsAuthorized": 0,
+    "attemptConsumed": false
+  },
+  "physicalProbeExecuted": false,
+  "stage8Complete": false
+}

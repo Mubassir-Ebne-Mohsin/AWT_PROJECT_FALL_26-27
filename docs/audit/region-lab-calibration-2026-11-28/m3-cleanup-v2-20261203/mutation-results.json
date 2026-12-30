@@ -1,0 +1,145 @@
+{
+  "status": "ALL_MUTATIONS_CAUGHT",
+  "total": 26,
+  "caught": 26,
+  "restoredExactBytes": true,
+  "validatorSha256": "e58950424aacbf14c2db91a286151320fc9ed531e2dbef1f6feffecf206323c4",
+  "results": [
+    {
+      "id": "baseline-unmutated",
+      "exitCode": 0,
+      "expected": 0
+    },
+    {
+      "id": "no-op wrapper (V1 verdict only)",
+      "caught": true,
+      "exitCode": 1
+    },
+    {
+      "id": "skip physical branch",
+      "caught": true,
+      "exitCode": 1
+    },
+    {
+      "id": "accept missing broker",
+      "caught": true,
+      "exitCode": 1
+    },
+    {
+      "id": "ignore broker aggregate",
+      "caught": true,
+      "exitCode": 1
+    },
+    {
+      "id": "ignore broker cutoff",
+      "caught": true,
+      "exitCode": 1
+    },
+    {
+      "id": "ignore broker exit",
+      "caught": true,
+      "exitCode": 1
+    },
+    {
+      "id": "ignore broker in-budget",
+      "caught": true,
+      "exitCode": 1
+    },
+    {
+      "id": "ignore broker unresolved jobs",
+      "caught": true,
+      "exitCode": 1
+    },
+    {
+      "id": "ignore shutdown reply",
+      "caught": true,
+      "exitCode": 1
+    },
+    {
+      "id": "ignore ownership debt",
+      "caught": true,
+      "exitCode": 1
+    },
+    {
+      "id": "ignore process inventory",
+      "caught": true,
+      "exitCode": 1
+    },
+    {
+      "id": "ignore endpoint inventory list",
+      "caught": true,
+      "exitCode": 1
+    },
+    {
+      "id": "ignore endpoint/raw proof disagreement",
+      "caught": true,
+      "exitCode": 1
+    },
+    {
+      "id": "ignore echo exit",
+      "caught": true,
+      "exitCode": 1
+    },
+    {
+      "id": "ignore worker timedOut",
+      "caught": true,
+      "exitCode": 1
+    },
+    {
+      "id": "ignore worker close reply generation",
+      "caught": true,
+      "exitCode": 1
+    },
+    {
+      "id": "ignore sampler cleanupComplete",
+      "caught": true,
+      "exitCode": 1
+    },
+    {
+      "id": "ignore sampler unverified query",
+      "caught": true,
+      "exitCode": 1
+    },
+    {
+      "id": "ignore sampler unresolved scopes",
+      "caught": true,
+      "exitCode": 1
+    },
+    {
+      "id": "ignore containment incomplete",
+      "caught": true,
+      "exitCode": 1
+    },
+    {
+      "id": "ignore containment cutoff",
+      "caught": true,
+      "exitCode": 1
+    },
+    {
+      "id": "ignore finished-after-cutoff",
+      "caught": true,
+      "exitCode": 1
+    },
+    {
+      "id": "ignore duration mismatch",
+      "caught": true,
+      "exitCode": 1
+    },
+    {
+      "id": "ignore deadlineExceeded absence",
+      "caught": true,
+      "exitCode": 1
+    },
+    {
+      "id": "allow broker on synthetic",
+      "caught": true,
+      "exitCode": 1
+    },
+    {
+      "id": "throwing instead of rejecting",
+      "caught": true,
+      "exitCode": 1
+    }
+  ],
+  "nativeExecuted": false
+}

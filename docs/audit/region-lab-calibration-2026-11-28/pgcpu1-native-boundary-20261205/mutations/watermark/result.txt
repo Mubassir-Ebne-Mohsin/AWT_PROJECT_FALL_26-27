@@ -1,0 +1,32 @@
+✖ a flushed-but-unproven live source cannot pass the current watermark gate (2.7522ms)
+✔ after-birth attach is refused for a persistent child despite before-phase readiness (0.4008ms)
+✔ a parent baseline provides continuity but never claims the pre-existing birth (0.2453ms)
+✔ Node worker identity cannot silently be replaced with the native OS event thread ID (0.4245ms)
+✔ events delivered during source close are rejected rather than certified as a sealed trace (0.2546ms)
+✔ an exit-only ephemeral trace is not accepted as a full lifetime (0.2048ms)
+✔ a complete synthetic ephemeral lifetime retains every module event (0.9916ms)
+✔ loss stays disqualifying even when the live source asserts a complete barrier (0.2249ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 98.4361
+
+✖ failing tests:
+
+test at ..\..\..\..\.codex\visualizations\2026\10\22\01a16359-aa40-7850-81b4-7b0b3f49cda9\pgcpu1-native-boundary-20261205\mutations\watermark\test\boundary.test.mjs:31:1
+✖ a flushed-but-unproven live source cannot pass the current watermark gate (2.7522ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///C:/Users/mubas/.codex/visualizations/2026/10/22/01a16359-aa40-7850-81b4-7b0b3f49cda9/pgcpu1-native-boundary-20261205/mutations/watermark/test/boundary.test.mjs:34:3)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /WATERMARK/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

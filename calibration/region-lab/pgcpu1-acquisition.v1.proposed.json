@@ -1,0 +1,531 @@
+{
+  "format": "pgcpu1-acquisition-design-v1-proposal",
+  "dateLocal": "2026-12-05",
+  "status": "REQUIRES_EXACT_OWNER_METHOD_APPROVAL",
+  "scope": "design-and-offline-consistency-only",
+  "executable": false,
+  "implementationAuthorized": false,
+  "compilationAuthorized": false,
+  "nativeExecutionAuthorized": false,
+  "fittingAuthorized": false,
+  "attemptsAuthorized": 0,
+  "automaticRetry": false,
+  "stage8Complete": false,
+  "baselinePins": [
+    {
+      "path": "calibration/region-lab/protocol.v4.proposed.json",
+      "bytes": 29020,
+      "sha256": "7b2a97f7cac4e3ec62cd6eb24cee2a4037825e99d0b4218c7235d333659f3694"
+    },
+    {
+      "path": "calibration/region-lab/pgcpu1-live-producer-contract.v1.proposed.json",
+      "bytes": 2643,
+      "sha256": "ebe56d873f612053a898b1c4260f0c32d785094bdf66fcba1e5e90ffa421592a"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-native-lifetime-journal-v1.mjs",
+      "bytes": 5383,
+      "sha256": "72acbc89ea697ac9b39da1a76648fcf350c074a6221c6d3bd41e0ec9df62e578"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-lifecycle-capture-v1.mjs",
+      "bytes": 9723,
+      "sha256": "a266513bbeef0adde93ee016efb64a3d75472c434d22dc3993173a294ee96640"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-runtime-capture-v1.mjs",
+      "bytes": 10857,
+      "sha256": "837d2c3e6a5fa7a4e29d7440ff4db6f919a392603c249104d6e6a36ea68f140c"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-win32-etw-v1.cs",
+      "bytes": 18765,
+      "sha256": "9dd6bd1c1c54b1f64d3a6051823324928957c16f76e2dddb5e38308bfe25b0a9"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-deferred-native-journal-v2.mjs",
+      "bytes": 12057,
+      "sha256": "af5310f896da60f4216a61eadd195f722de8cf645ba16efa578c9d75b5fce8cb"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-deferred-runtime-v2.mjs",
+      "bytes": 9922,
+      "sha256": "6c245f7b7e83a3ee3830a0291efa622e7fcd7cece7659b90a1a86ff7f043f289"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-deferred-native-v2.test.mjs",
+      "bytes": 17317,
+      "sha256": "6d0a0ebb87a42e3cf11d944b1de8c1886f755a918f894c5995d6694a3188f204"
+    },
+    {
+      "path": "calibration/region-lab/pgcpu1-discover-capture-prefix-v1.mjs",
+      "bytes": 3971,
+      "sha256": "fe43e1007abe7631ea6978911eed5fba3fab2ca989bfae2163676acd1e495daf"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-early-entry-v1.mjs",
+      "bytes": 1567,
+      "sha256": "d26c11f3170f21733550f750d7326c223f0b32fce6c90cd38e2a237ee0c734be"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-early-observed-launch-v2.mjs",
+      "bytes": 17504,
+      "sha256": "6dbc576a711cb2ee52040239e018958d2e1ab3cb390d57178b67803ed05ee2d8"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-early-observer-v1.mjs",
+      "bytes": 6438,
+      "sha256": "a71469e2720cf2c7f2eb0e6c47dc1c4458af59ebc03523a053fa83aa93be86a2"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observation-authority-v1.mjs",
+      "bytes": 7430,
+      "sha256": "6e85c91755d8a83681189085d5a68907ed552ff046075c7e564911b6637aaf21"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observation-port-v1.mjs",
+      "bytes": 4344,
+      "sha256": "88bfae4433304798c3520d34e4d72d257757f4e5b2e65d364e260142533265ff"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observed-parent-bootstrap-v1.mjs",
+      "bytes": 1461,
+      "sha256": "3ae3eb933df46160ab86bf8dea36cfff91fc5ec4eec019c3d01651725804d892"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observed-thread-bootstrap-v2.mjs",
+      "bytes": 1968,
+      "sha256": "fe1a967e2fda462a7dbca2b15c8b0df120883a6e5faa1744b12c161bc623a6ea"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-private-capture-v1.test.mjs",
+      "bytes": 23057,
+      "sha256": "555e314db70c91f72d82abd8dfa9689bbc231422465df622c7777ff522d436be"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-private-etw-host-v1.cs",
+      "bytes": 10247,
+      "sha256": "1ffcc2b4db2331421b9bd1add51fe932454f5c7b4fef4a03e073c8870e7229a6"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-private-launch-fixture-v1.mjs",
+      "bytes": 9195,
+      "sha256": "c4a13e485ab08f26cd5243065088916f6245291e60b0d700b059ffdee6f97783"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-private-native-transport-v1.mjs",
+      "bytes": 12908,
+      "sha256": "299ccca60f0ee38fcf8bc2bc06ae18aee42f7c76f2ddc59f5e659ba41d3e0705"
+    },
+    {
+      "path": "calibration/region-lab/native/pgcpu1-win32-etw-v2.cs",
+      "bytes": 19036,
+      "sha256": "0e8af7cc79aa524b8f900838be8e002f21af99b06ca37cb75d9867568179d154"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-live-collector-v2.mjs",
+      "bytes": 18212,
+      "sha256": "a319448a2caa69f564e3505d97b0e2676b8763965152927b29ec5377ca95d810"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-deferred-native-journal-v3.mjs",
+      "bytes": 12121,
+      "sha256": "1066f5f93f26c57c66d2da64973fe6dc25e92824776cf02df3af2ce081fc2e54"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-deferred-runtime-v3.mjs",
+      "bytes": 15070,
+      "sha256": "e0ea8b6fe424d2605b34ae0557c5320646903671a9c3ae5b90d5e9b6446803c8"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-live-collector-fixture-v2.mjs",
+      "bytes": 9485,
+      "sha256": "00dfb6a96c6d36d57eb13c97464941e32dc11086f66dc03c4728ea2ab3cdf25b"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-collector-launch-fixture-v2.mjs",
+      "bytes": 9192,
+      "sha256": "0fd3a152bd73b61fc2f1ccd18c7eae548fcbf65d6c352664fa07f302f851bccd"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-live-collector-v2.test.mjs",
+      "bytes": 14347,
+      "sha256": "27da8e1bd8f63e85b2b1d57f166cdff4cbc039ca4be0a6edac7c266eeeb65701"
+    },
+    {
+      "path": "calibration/region-lab/pgcpu1-discover-live-prefix-v2.mjs",
+      "bytes": 4002,
+      "sha256": "18728709f46edab7e55ce2ad26c6024c68e62d0016f7cccb8ac3d00b249b1a1f"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-live-collector-v3.mjs",
+      "bytes": 19207,
+      "sha256": "e6b520d8901936f707502227979ee186dacb837ad1e447bee0acfbcd25ae4245"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observed-coordinator-v2.mjs",
+      "bytes": 19427,
+      "sha256": "61de01309f6f02d2332c7544c8f16e50c10e327628f4af595a63a8d08d527ab3"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observed-campaign-v2.mjs",
+      "bytes": 11536,
+      "sha256": "4c1589b9f8d03cfba32118972a1a9cf4596fc319b9df60cf3999c01d015b3f53"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-deferred-lifecycle-v2.mjs",
+      "bytes": 9483,
+      "sha256": "046f2c51aa8db78aaa32d727e9ba0bf58879b82b88e9feb2ddfb5c54e5a3c1ba"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-deferred-command-capture-v2.mjs",
+      "bytes": 3663,
+      "sha256": "8a97cdc449c7207ab305443113f42389e93c3584f6887f83682ab47724ae1a6d"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observed-cluster-v2.mjs",
+      "bytes": 12521,
+      "sha256": "c31c1f76b94452c817f36602a646d64debaa2d0e08717121642b21ae80bf30b2"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-live-cell-binding-v2.mjs",
+      "bytes": 10222,
+      "sha256": "ba85b03bbd145ce42f9d7abe896b1aa1793cc334476076a71e9f9fd1af2fcfea"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-observation-close-v2.mjs",
+      "bytes": 1343,
+      "sha256": "4401083d0731ddd396c9a2dc218401901f9f95abb585dd40bbc5113b3495ed18"
+    },
+    {
+      "path": "calibration/region-lab/lib/pgcpu1-owned-parent-bootstrap-v2.mjs",
+      "bytes": 2880,
+      "sha256": "968a45e2ee5b3c41adead3133e384a0eed4ca73bdeb139e7791a8846f9bfd27b"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-deferred-cell-fixture-v2.mjs",
+      "bytes": 9595,
+      "sha256": "ab7cf586593350d3e11602c39401422bf5b36f1cda150852dada5435317d5858"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-deferred-cell-launch-fixture-v2.mjs",
+      "bytes": 9333,
+      "sha256": "54180f9aabbc3d675d825089d5bf3a1b2da798e03765ffc54d6aac1352e52f11"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-deferred-cell-integration-fixture-v2.mjs",
+      "bytes": 6648,
+      "sha256": "e5ddf21a60e10d71fde2a6eca70e85d2054adf39848d7d2164f1b8b89eadaccf"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-deferred-cell-v2.test.mjs",
+      "bytes": 9506,
+      "sha256": "60b8ee6fa714301ca54be303a4bb90b4dc70bfb2515545c43b20cde677f9ba81"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-versioned-run-fixture-v2.mjs",
+      "bytes": 1860,
+      "sha256": "94fe8b6b47d0382ad44955651fc49941f42d898b08649b3ba52e7a1d7dbd2c4e"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-versioned-cluster-fixture-v2.mjs",
+      "bytes": 3128,
+      "sha256": "0f2742ad521ce2086f732e25245f0b0497fe4ca0411dc0f68238150c74e97dc6"
+    },
+    {
+      "path": "calibration/region-lab/test/pgcpu1-versioned-campaign-v2.test.mjs",
+      "bytes": 6144,
+      "sha256": "20e7f834eca56306d9ddb9ef486f4e5711f4fa4f47e9a1dbce0fece1e45df497"
+    },
+    {
+      "path": "calibration/region-lab/pgcpu1-discover-lifecycle-prefix-v3.mjs",
+      "bytes": 4036,
+      "sha256": "83ae30393944e40533492ba133a513b1f367c839476efa9615bd63118609303d"
+    }
+  ],
+  "references": [
+    {
+      "path": "calibration/region-lab/m4-postgres-cpu1-method.proposed.json",
+      "bytes": 14970,
+      "sha256": "7b78939a3880986d4b13809f0fc1e7f9001ef22044e75ec5b2e15fa87c04032b"
+    },
+    {
+      "path": "calibration/region-lab/pgcpu1-native-completion.v2.proposed.json",
+      "bytes": 5701,
+      "sha256": "efae13cb84d92b6e1170c069b06151a5221b5da9e7d81378811fb5304885ddb3"
+    },
+    {
+      "path": "docs/audit/region-lab-calibration-2026-11-28/pgcpu1-readiness-review-20261205/findings.json",
+      "bytes": 5198,
+      "sha256": "c0e315d117e868a460700fa88de7502d9d8162914a5b5125231cb8f1a41892d2"
+    }
+  ],
+  "unchangedAcceptance": {
+    "path": "calibration/region-lab/protocol.v4.proposed.json",
+    "sha256": "7b2a97f7cac4e3ec62cd6eb24cee2a4037825e99d0b4218c7235d333659f3694",
+    "rules": {
+      "throughputRelative": 0.1,
+      "p50Relative": 0.15,
+      "p50AbsoluteMs": 1,
+      "p95Relative": 0.2,
+      "p95AbsoluteMs": 2,
+      "errorAbsoluteRatio": 0.01,
+      "errorRelative": 0.2,
+      "saturationRelative": 0.15,
+      "phaseAbsoluteMs": 50,
+      "phaseRelative": 0.05,
+      "p50Samples": 1,
+      "p95Samples": 1000,
+      "p99Samples": 10000
+    },
+    "validity": {
+      "minFreeMemoryMiB": 2048,
+      "minAvailableDuringRunMiB": 1536,
+      "minLogicalCpus": 4,
+      "maxSendLatenessP99Ms": 5,
+      "maxSendLatenessMs": 50,
+      "maxFixtureBeginRoundTripMs": 10,
+      "maxOutstandingRequests": 1000,
+      "intervalMemorySampleMs": 1000,
+      "unresolvedAllowed": 0,
+      "requireACPowerIfReadable": true,
+      "paging": "record as diagnostic, never exclude by page counter alone",
+      "retry": "retain every invalid attempt; no best-of retries and no automatic acceptance rerun. Failed start/resource invalidation yields inconclusive, not a model pass.",
+      "monitoring": "Missing/nonfinite memory samples, sample gaps>2000ms, non-AC readable battery, generator outstanding cap or response byte cap exhaustion invalidate the attempt. Retain all scheduled roots and raw errors. Missing disposable PostgreSQL blocks required pool family, never substitutes a sleep."
+    }
+  },
+  "changesRequiringApproval": [
+    "Replace future numeric-parent intent with a pinned logical launch graph and explicit post-create identity binding before root resume",
+    "For newly created processes, replace mandatory live DLL baseline with held executable identity plus prearmed full-lifetime native trace; no DLL completeness asserted before seal",
+    "Permit narrowly declared PostgreSQL descendant edges reconciled through strong parent/child birth identities and containment, never PID/path wildcards",
+    "Introduce truthful planned capability-fence emergency proof; do not project file-unavailability claims into legacy v1 evidence",
+    "Version native launch broker/observer/journal/runtime/configuration adapters; retain original source, binaries and evidence unchanged"
+  ],
+  "roles": {
+    "principal": [
+      "parent",
+      "sql-worker",
+      "resource-worker",
+      "postgres",
+      "broker",
+      "power-helper",
+      "emergency-control"
+    ],
+    "auxiliary": [
+      "native-observer",
+      "native-control",
+      "postgres-descendant"
+    ],
+    "existingPrincipalRolesPreserved": true,
+    "allOwnedImagesRetained": true
+  },
+  "architecture": {
+    "separateObserverAndLauncher": true,
+    "observerSelfJobActiveLimit": 1,
+    "launcher": "new versioned native launch broker; bootstrap containment separately qualified",
+    "reuseFrozenBrokerBinaryAsExtendedLauncher": false,
+    "productionDefaultsChanged": false,
+    "untrustedExecutableRequestsAllowed": false
+  },
+  "limits": {
+    "nativeEvents": 8192,
+    "nativeBytes": 8388608,
+    "images": 1024,
+    "pathsPerImage": 2048,
+    "frameBytes": 16384,
+    "cleanupMs": 5000,
+    "cutoffResetsAllowed": 0,
+    "unresolvedAllowed": 0,
+    "descendantsBoundedByExistingGlobalCaps": true
+  },
+  "protocol": {
+    "identity": [
+      "runId",
+      "cellId",
+      "generation",
+      "scopeToken",
+      "planSha256",
+      "sessionId",
+      "launchKey",
+      "nonce",
+      "pid",
+      "creationFileTime",
+      "imageFileId",
+      "imageSha256",
+      "containerId"
+    ],
+    "messages": [
+      "ARM_PLAN",
+      "CREATE_OWNED_SUSPENDED",
+      "BIND_HELD_IDENTITY",
+      "OWNERSHIP_READY",
+      "RESUME_ONCE",
+      "ROOT_EXIT",
+      "LOCK_CLEANUP",
+      "FENCE_NORMAL_CONTROL",
+      "CLOSE_AND_SEAL"
+    ],
+    "states": [
+      "DECLARED",
+      "PLAN_ARMED",
+      "CREATED_SUSPENDED_CONTAINED",
+      "IDENTITY_BOUND",
+      "OWNERSHIP_READY",
+      "RESUME_COMMITTED",
+      "EXIT_OBSERVED",
+      "TRACE_SEALED",
+      "VALIDATED"
+    ],
+    "failureState": "INVALID_STOPPING",
+    "resumeAtMostOnce": true,
+    "observerAcknowledgementIsLiveCompleteness": false,
+    "originalDeadlinesPreserved": true,
+    "staleGenerationRefused": true,
+    "handlesRetainedThroughEvidenceJoin": true
+  },
+  "rootAcquisition": {
+    "planAcknowledgedBeforeCreate": true,
+    "createSuspended": true,
+    "creationTimeJobAssociation": "PROC_THREAD_ATTRIBUTE_JOB_LIST; capability-qualified or refuse",
+    "assignOnlyAfterCreateFallbackAllowed": false,
+    "breakawayAllowed": false,
+    "silentBreakawayAllowed": false,
+    "arbitraryHandleInheritanceAllowed": false,
+    "imageIdentityHeldAndRechecked": true,
+    "processAndThreadHandlesRetained": true,
+    "resumeRequires": [
+      "plan-armed",
+      "held-pid-and-birth-match",
+      "exact-image-and-file-identity-match",
+      "effective-job-membership-and-limits",
+      "ownership-ready-ack",
+      "original-deadline-open"
+    ],
+    "dllEnumerationBeforeResumeRequired": false,
+    "newProcessBaselineKind": "held-executable-plus-prearmed-lifetime-trace",
+    "preexistingNodeBaselineKind": "existing-live-pinned-process-baseline",
+    "allDllEventsRequiredAtSeal": true
+  },
+  "launchGraph": {
+    "roots": [
+      "initdb",
+      "pgctl-start",
+      "createdb",
+      "power-helper",
+      "emergency-stop",
+      "safety-control"
+    ],
+    "preservePgCtlStartupTopology": true,
+    "postgresServer": {
+      "parentSlot": "pgctl-start",
+      "imageRole": "pg-postgres",
+      "maxInstances": 1,
+      "principalRole": "postgres",
+      "lateBoundNumericParentAllowedOnlyThroughDeclaredSlot": true
+    },
+    "postgresDescendants": {
+      "parentKinds": [
+        "postgres",
+        "postgres-descendant"
+      ],
+      "imageRole": "pg-postgres",
+      "sameContainmentDomainRequired": true,
+      "completeStrongBirthAncestryRequired": true,
+      "creationBeforeParentDeathRequired": true,
+      "retainedAs": "postgres-descendant",
+      "unknownEdgeAction": "INVALID",
+      "jobNotificationsAreSoleEvidence": false,
+      "unresolvedEventsAtSealAllowed": 0,
+      "ordering": "bounded raw queue; reconcile after immutable seal without replacing event times"
+    },
+    "retainStartupJobAfterPgCtlExit": true,
+    "uniquePerJobAccountingJoinRequired": true,
+    "accountingLimitViolationAction": "INVALID_NOT_NORMALIZED_AWAY",
+    "safetyControl": {
+      "onlyAfterInvalidation": true,
+      "onlyWithinOriginalCutoff": true,
+      "ownedHandlesOrPinnedTaskControlOnly": true,
+      "retainedAs": "native-control",
+      "cannotRepairAcceptance": true
+    }
+  },
+  "eventEvidence": {
+    "schemaMustBeQualifiedAndPinned": true,
+    "descendantBirthIdentityFromQualifiedSchema": true,
+    "pidLookupAfterExitAsIdentityFallback": false,
+    "pidAloneAsIdentity": false,
+    "nodeWorkerIdIsOsThreadId": false,
+    "nativeQpcStringsAndUncertaintyRetained": true,
+    "systemScopeDisclosureAndSeparateApprovalRequired": true,
+    "rawUnknownAmbiguousAndFailedEventsRetained": true,
+    "completionRequires": [
+      "controller-stopped",
+      "consumer-EOF",
+      "consumer-closed",
+      "zero-loss",
+      "zero-unresolved-owned-lifetimes",
+      "schema-and-hash-valid",
+      "job-accounting-joined",
+      "before-original-cutoff"
+    ],
+    "quietIntervalIsCompleteness": false
+  },
+  "emergency": {
+    "format": "pgcpu1-planned-emergency-exercise-proof-v2",
+    "phase": "after-fixed-drain-under-original-cleanup-cutoff",
+    "plannedAttemptsPerCell": 1,
+    "reason": "EXERCISE_NORMAL_CONTROL_CAPABILITY_FENCED",
+    "normalBinaryRemainsPresent": true,
+    "normalBinaryHashUnchanged": true,
+    "normalCapabilityRevoked": true,
+    "deniedNormalRequestRecorded": true,
+    "normalNativeStopInvocationsAfterFence": 0,
+    "copySha256MustEqualPinnedPgCtl": true,
+    "copyAndDependenciesFrozenBeforeTraffic": true,
+    "ownedClusterBirthAndMarkerRequired": true,
+    "actualEmergencyChildBirthExitAndStatusRequired": true,
+    "actualStoppedPidFileAbsentAndListenerAbsentRequired": true,
+    "originalFileUnavailable": false,
+    "legacyOriginalUnavailableProjectionAllowed": false,
+    "scopeOnlyOwnedDisposable": true,
+    "failureAction": "INVALID; owned-job safety teardown only within original cutoff",
+    "safetyActionsCannotRepairAcceptance": true,
+    "retryForPassingEvidenceAllowed": false
+  },
+  "qualificationPrerequisites": [
+    "exact engineering-method approval before implementation",
+    "real provider and decoder implementation with negative/race tests and source faults",
+    "native API/ABI, atomic job association, held-identity, nested-job and bootstrap feasibility independently qualified",
+    "complete event-schema and birth-identity coverage for short-lived descendants; no Job-message-only completion",
+    "same-image/unknown-child/PID-reuse/out-of-order/loss/crash tests plus emergency exercise truthfulness",
+    "fresh complete source/native/runtime inventory, exposure registry and exact inactive package",
+    "separate applicable build/freeze and physical scope/run authorization",
+    "original resource, cadence, lateness, workload and accuracy gates all pass"
+  ],
+  "sources": [
+    {
+      "title": "Process creation flags",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/process-creation-flags"
+    },
+    {
+      "title": "Process handles and identifiers",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/process-handles-and-identifiers"
+    },
+    {
+      "title": "Job Objects",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects"
+    },
+    {
+      "title": "UpdateProcThreadAttribute",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-updateprocthreadattribute"
+    },
+    {
+      "title": "Job basic accounting",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_basic_accounting_information"
+    },
+    {
+      "title": "Consuming ETW events",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/etw/consuming-events"
+    }
+  ]
+}

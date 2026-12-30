@@ -1,0 +1,57 @@
+FAULT_APPLIED:allowTopLevelOverride
+✔ W8 offline reproduction: frozen bridge-v1 rejects actual installed Client+App+Prod CSS config (159.4353ms)
+✔ installed Client+App+Prod: augments 4 CSS chains and preserves all 4 error-loader rules, Sass, font, assets and plugins (5.63ms)
+✔ installed Server+App+Prod: preserves string ignore-loader and 4 error-loader rules, augments 2 CSS module chains (4.7687ms)
+✔ installed Server+App+Dev: preserves flight-only object rule, ignore-loader string rule, and error-loader rules (1.8431ms)
+✔ installed Client+Pages+customApp+Prod: preserves include, issuer, issuerLayer and customAppFile rule (2.7736ms)
+✔ installed Client+App+Prod+useLightningcss: augments 4 lightningcss-loader chains with importLoaders incremented (4.7421ms)
+✔ synthetic fail-closed rejections leave preceding valid chain completely unmutated (3.0265ms)
+✖ synthetic graph bounds, top-level override, cycles, zero chains, and version bindings reject cleanly (0.6358ms)
+✔ wire returns accurate classification counts and is idempotent-safe by rejecting a second run (1.7489ms)
+FAULT_APPLIED:allowTopLevelOverride
+✔ profile-v2 descriptor preserves unchanged safety budgets and passes Next config schema (264.3114ms)
+✔ profile-v2 rejects ownership failure, existing webpack hook, typecheck bypass, and dev mode (102.1695ms)
+✔ config-derive-v2 derives from actual web/next.config.ts and wires css-bridge-v2 (not v1) (7.2278ms)
+✔ config-derive-v2 validates build log typechecking markers and rejects missing binding (0.6512ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 504.693
+
+✖ failing tests:
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v2\css-bridge-v2.test.cjs:386:1
+✖ synthetic graph bounds, top-level override, cycles, zero chains, and version bindings reject cleanly (0.6358ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /TOP_LEVEL_CSS_OVERRIDE/. Input:
+  
+  'AssertionError [ERR_ASSERTION]: UNKNOWN_CSS_CHAIN'
+  
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v2\css-bridge-v2.test.cjs:390:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: AssertionError [ERR_ASSERTION]: UNKNOWN_CSS_CHAIN
+        at classifyRule (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v2\css-bridge-v2.cjs:123:12)
+        at visit (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v2\css-bridge-v2.cjs:191:28)
+        at Array.forEach (<anonymous>)
+        at Object.wire (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v2\css-bridge-v2.cjs:209:23)
+        at C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v2\css-bridge-v2.test.cjs:390:32
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v2\css-bridge-v2.test.cjs:390:10)
+        at Test.runInAsyncScope (node:async_hooks:228:14)
+        at Test.run (node:internal/test_runner/test:1118:25),
+    expected: /TOP_LEVEL_CSS_OVERRIDE/,
+    operator: 'throws',
+    diff: 'simple'
+  }

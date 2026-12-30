@@ -1,0 +1,19 @@
+# Codex Stage B V7 native result review
+
+2026-12-02. **FAILED_NO_GO: authorized build succeeded; native Phase1 stopped on sample5. Do not rerun or rebuild.** Reviewed saved standalone PowerShell execution at15:11:32–15:11:37UTC (21:11 Asia/Dhaka). No new native execution performed during this review. This result is Stage B native validation, not a new simulator-accuracy campaign.
+
+## Verified outcome
+
+Both reviewed native targets compiled once with pinned Framework64 compiler eca02e6b..., exit0, empty stdout/stderr and buildPassed:true. Frozen helper SHA256f515a59e89febb1f1b77d66579a52bd26ce1be597cbee2331bed9d59606deb94; frozen Broker V4 SHA2562ccd7299a94bcba022c9eecbaeddb7ee2c22311cdaa8416195fea6e0339f0207. Live binary hashes match their provenance. V7 packet/33 source pins and historical V1/V2 frozen binaries remain intact.
+
+Initial execution RAM2149.50MiB passed the2048MiB gate. Phase1 has5 completed sample records,4 valid and the fifth invalid. Stop reason SAMPLE_INVALID:OWNED_QUERY_TERMINATED. Fifth sample observed2070.48MiB RAM,12 CPUs,AC true,41.0172ms lifecycle; no overlap. Phase2 andPhase3 are null/not executed. Whole decision FAILED_NO_GO; operationalFailures1. Do not use these incomplete observations to claim a30-sample latency margin pass.
+
+Cleanup proof reports cleanupComplete:true,unresolvedContainers0, no sampler faults, broker exit0/inBudgetVerified:true and no protocol fault. Read-only Get-Process found no running timing-r2-win32-job-broker-v4 or timing-r2-win32-power-status at review time. R2 consumption ledger remains absent; Stage C remains unauthorized. Activated Stage B receipt and exclusive execution-start marker now exist: the one native build/validation execution has been used. Do not reset the receipt/marker or overwrite/delete frozen outputs.
+
+## Meaning of the failure and next scoped task
+
+OWNED_QUERY_TERMINATED is emitted when OwnedHostSamplerR2 cleanup records forced:true. Source inspection shows cleanupScope can set forced=true when initial exit proof is not affirmative, then terminate and reverify. The saved Phase1 projection retains the final reason but not the original rejected verify reply, so exact underlying cause is NOT established by this result. Do not assume RAM caused the failure, classify it as a latency overrun, or remove the forced-cleanup validity rule just to pass.
+
+Antigravity next: source-only diagnosis of normal child completion -> initial root/job exit verification -> forced cleanup transition. Preserve exact V7 evidence/binaries/source baselines. Trace protocol/event/stream timing and existing kernel verification paths; add a deterministic regression reproducing the evidence-backed failure mechanism and retain raw initial/forced verify/termination outcomes in a separately reviewed diagnostic contract if needed. Keep deadlines, cadence, validity, accuracy and ownership gates unchanged. Do not run a new native experiment, retry, rebuild, weaken tests or activate a changed receipt under the used V7 authorization. Any source correction/new diagnostic protocol must be versioned, source-reviewed and separately authorized before further physical/native execution.
+
+Saved execution: docs/audit/stage8-antigravity-takeover/codex-stage-b-v7-standalone-20261202/execution-result.json and docs/audit/stage8-antigravity-takeover/timing-r2-stage-b-v7-run-20261202/stage-b-validation-summary.json. Review manifest: docs/audit/region-lab-calibration-2026-11-28/r2-stage-b-v7-native-result-review-20261202/verified-result.json (hashes of original evidence; no overwrite). No code edits/receipt changes/ledger reset/process termination/commit/push in this review. Review/docs uncommitted; claim released. Antigravity remains implementation owner. Stage8 incomplete; prior full accuracy29passed/9failed/4inconclusive of42 unchanged.

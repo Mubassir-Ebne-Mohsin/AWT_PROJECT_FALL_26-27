@@ -1,0 +1,29 @@
+{
+  "scope": "I2_ISOLATED_SQLHTTP",
+  "status": "FAILED",
+  "tests": [
+    {
+      "name": "fresh owned cluster and reversible model-request/global-usage migrations",
+      "status": "FAIL",
+      "code": "42601",
+      "message": "unterminated dollar-quoted string at or near \"$$ BEGIN INSERT INTO ai_investigation_model_daily_usage(day,requests) VALUES ((NEW.created_at AT TIME ZONE 'UTC'):"
+    }
+  ],
+  "resourceFailure": false,
+  "liveModelRequests": 0,
+  "productionCalibrated": false,
+  "featureComplete": false,
+  "runtime": {
+    "compilerFree": true
+  },
+  "memory": {
+    "file": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\ai-investigation-driver-r2-20261217\\runs\\investigation-i2-e24609268e9b494db97e8bcad1560ded\\memory-parent-3472.jsonl",
+    "samples": 5,
+    "bytes": 1969,
+    "triggered": false,
+    "failed": false,
+    "requiredAvailableMiB": 2048,
+    "intervalMs": 500
+  },
+  "hostCleanupVerified": true
+}

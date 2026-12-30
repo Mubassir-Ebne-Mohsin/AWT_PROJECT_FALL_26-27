@@ -1,0 +1,27 @@
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: CLOSURE_COMMIT:web/src/components/region-lab/region-lab.tsx
++ actual - expected
+
++ 'b00cb47e6bb63e0051c5de37530eb2f0b1c08f2ac9f42a888d1d2974bdc91d4d'
+- 'adc82efebdd80eddfea4b29860883e19065519d0bdef779140fcfae15d53649f'
+
+    at Object.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\docs\audit\codex-stage9-final-review-20261215\verify-evidence.cjs:9:1125)
+    at Module._compile (node:internal/modules/cjs/loader:1812:14)
+    at Object..js (node:internal/modules/cjs/loader:1943:10)
+    at Module.load (node:internal/modules/cjs/loader:1533:32)
+    at Module._load (node:internal/modules/cjs/loader:1335:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'b00cb47e6bb63e0051c5de37530eb2f0b1c08f2ac9f42a888d1d2974bdc91d4d',
+  expected: 'adc82efebdd80eddfea4b29860883e19065519d0bdef779140fcfae15d53649f',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.14.1

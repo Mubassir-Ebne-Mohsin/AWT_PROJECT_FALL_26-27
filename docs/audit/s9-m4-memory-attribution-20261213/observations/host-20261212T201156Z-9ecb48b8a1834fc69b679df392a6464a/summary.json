@@ -1,0 +1,111 @@
+{
+    "format":  "SF_HOST_MEMORY_ATTRIBUTION_V1",
+    "scope":  "HOST_MEMORY_ATTRIBUTION_ONLY",
+    "captureMode":  "REAL_HOST",
+    "status":  "BASELINE_CAPTURED",
+    "largestObservedProcesses":  [
+                                     {
+                                         "name":  "Memory Compression",
+                                         "pid":  3828,
+                                         "maximumObservedWorkingSetMiB":  348.906,
+                                         "maximumObservedPrivateMiB":  1.371,
+                                         "appearances":  7
+                                     },
+                                     {
+                                         "name":  "MsMpEng",
+                                         "pid":  5920,
+                                         "maximumObservedWorkingSetMiB":  347.328,
+                                         "maximumObservedPrivateMiB":  499.223,
+                                         "appearances":  7
+                                     },
+                                     {
+                                         "name":  "explorer",
+                                         "pid":  12172,
+                                         "maximumObservedWorkingSetMiB":  147.633,
+                                         "maximumObservedPrivateMiB":  146.887,
+                                         "appearances":  7
+                                     },
+                                     {
+                                         "name":  "SearchHost",
+                                         "pid":  1844,
+                                         "maximumObservedWorkingSetMiB":  124.953,
+                                         "maximumObservedPrivateMiB":  93.914,
+                                         "appearances":  7
+                                     },
+                                     {
+                                         "name":  "powershell",
+                                         "pid":  14836,
+                                         "maximumObservedWorkingSetMiB":  112.75,
+                                         "maximumObservedPrivateMiB":  86.137,
+                                         "appearances":  7
+                                     },
+                                     {
+                                         "name":  "msedgewebview2",
+                                         "pid":  8224,
+                                         "maximumObservedWorkingSetMiB":  109.445,
+                                         "maximumObservedPrivateMiB":  76.836,
+                                         "appearances":  7
+                                     },
+                                     {
+                                         "name":  "msedgewebview2",
+                                         "pid":  17612,
+                                         "maximumObservedWorkingSetMiB":  104.379,
+                                         "maximumObservedPrivateMiB":  38.934,
+                                         "appearances":  7
+                                     },
+                                     {
+                                         "name":  "WindowsTerminal",
+                                         "pid":  6152,
+                                         "maximumObservedWorkingSetMiB":  102.328,
+                                         "maximumObservedPrivateMiB":  74.586,
+                                         "appearances":  7
+                                     },
+                                     {
+                                         "name":  "CrossDeviceService",
+                                         "pid":  12824,
+                                         "maximumObservedWorkingSetMiB":  97.219,
+                                         "maximumObservedPrivateMiB":  38.273,
+                                         "appearances":  7
+                                     },
+                                     {
+                                         "name":  "StartMenuExperienceHost",
+                                         "pid":  6880,
+                                         "maximumObservedWorkingSetMiB":  93.602,
+                                         "maximumObservedPrivateMiB":  114.723,
+                                         "appearances":  7
+                                     }
+                                 ],
+    "processRankingMeaning":  "Maximum sampled working set by observed PID/name; PID reuse possible, not ownership identity. Top10 snapshots are partial and must not be summed as unique RAM.",
+    "samples":  7,
+    "maximumSamples":  7,
+    "validMemorySamples":  7,
+    "validCpuSamples":  7,
+    "validObserverSamples":  7,
+    "minimumAvailableMiB":  2593.95703125,
+    "maximumAvailableMiB":  2609.9765625,
+    "minimumCommitHeadroomMiB":  23728.86328125,
+    "maximumPagesInputPerSecond":  60,
+    "maximumPagesOutputPerSecond":  0,
+    "maximumCpuPercent":  12,
+    "maximumObservedDiagnosticWorkingSetMiB":  112.75,
+    "maximumObservedDiagnosticPrivateMiB":  86.13671875,
+    "runtimeQualified":  false,
+    "acceptance":  false,
+    "productionCalibrated":  false,
+    "memoryGateChangeAuthorized":  false,
+    "qualificationAttemptsConsumed":  0,
+    "limitations":  [
+                        "Host attribution only: no workload/process-tree peak measured.",
+                        "Top10 sampled process lists omit other processes, kernel memory and between-sample changes; PID/name groups are not durable process identities.",
+                        "Sampled values and CIM queries have observer effects; query time and observer memory are included.",
+                        "CIM operation timeouts are requested; this script is not an OS-enforced wall-time sandbox.",
+                        "Working sets include shared pages; top-process values must not be summed as unique physical memory.",
+                        "Paging rates include more than pagefile swapping; no automatic pressure verdict or new RAM threshold is inferred."
+                    ],
+    "runtimeErrorCode":  null,
+    "earlyWakeups":  0,
+    "waitCalls":  6,
+    "queryTimeoutRequestedSeconds":  5,
+    "outputDirectory":  "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\s9-m4-memory-attribution-20261213\\observations\\host-20261212T201156Z-9ecb48b8a1834fc69b679df392a6464a",
+    "powershellVersion":  "5.1.26100.10248"
+}

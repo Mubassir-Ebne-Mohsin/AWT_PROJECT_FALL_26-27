@@ -1,0 +1,1 @@
+import {registerHooks} from 'node:module';import fs from 'node:fs';const m=JSON.parse(fs.readFileSync(process.env.SF_PG_STAMP_MUTATION));registerHooks({load(url,ctx,next){const r=next(url,ctx);if(url.endsWith('/'+m.file)){const s=String(r.source);if(!s.includes(m.from))throw Error('ANCHOR_MISSING');return{...r,source:s.replace(m.from,m.to)};}return r;}});

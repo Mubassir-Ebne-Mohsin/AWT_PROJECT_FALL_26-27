@@ -1,0 +1,140 @@
+﻿{
+  "format": "RL_SV_FOLLOWUP_MUTATION_CHECK_R1",
+  "baselinePassed": true,
+  "mutationsRun": 22,
+  "mutationsDetected": 22,
+  "results": [
+    {
+      "id": "CM_01_RATE_ANCHOR_GUARD",
+      "file": "builder.mjs",
+      "detected": true,
+      "expectedHint": "RATE_ANCHOR_CHANGED"
+    },
+    {
+      "id": "CM_02_HELDOUT_CONTAMINATION_GUARD",
+      "file": "planner.mjs",
+      "detected": true,
+      "expectedHint": "HELDOUT_CONTAMINATION"
+    },
+    {
+      "id": "CM_03_PROVENANCE_SWAP_GUARD",
+      "file": "planner.mjs",
+      "detected": true,
+      "expectedHint": "PROVENANCE_SWAP_DETECTED"
+    },
+    {
+      "id": "CM_04_INCOMPLETE_GRID_GUARD",
+      "file": "analysis.mjs",
+      "detected": true,
+      "expectedHint": "INCOMPLETE_GRID_DECOMPOSITION"
+    },
+    {
+      "id": "CM_05_BATCH_DEADLINE_RESET_GUARD",
+      "file": "budget.mjs",
+      "detected": true,
+      "expectedHint": "invocationDeadlineMs"
+    },
+    {
+      "id": "CM_06_RETRY_GUARD",
+      "file": "budget.mjs",
+      "detected": true,
+      "expectedHint": "RETRY_NOT_ALLOWED"
+    },
+    {
+      "id": "CM_07_BYTE_RESERVE_GUARD",
+      "file": "budget.mjs",
+      "detected": true,
+      "expectedHint": "ARTIFACT_BUDGET_EXHAUSTED"
+    },
+    {
+      "id": "CM_08_PROBE_PAIR_SEED_GUARD",
+      "file": "analysis.mjs",
+      "detected": true,
+      "expectedHint": "PROBE_PAIRED_SEED_MISMATCH"
+    },
+    {
+      "id": "CM_09_CONCURRENCY_GUARD",
+      "file": "budget.mjs",
+      "detected": true,
+      "expectedHint": "CONCURRENCY_LIMIT_EXCEEDED"
+    },
+    {
+      "id": "CM_10_MONOTONIC_CLOCK_GUARD",
+      "file": "budget.mjs",
+      "detected": true,
+      "expectedHint": "CLOCK_REGRESSION"
+    },
+    {
+      "id": "CM_11_CHECKPOINT_300S_GUARD",
+      "file": "budget.mjs",
+      "detected": true,
+      "expectedHint": "INVOCATION_WALL_BUDGET_EXCEEDED"
+    },
+    {
+      "id": "CM_12_STORE_BYTES_REGRESSION_GUARD",
+      "file": "budget.mjs",
+      "detected": true,
+      "expectedHint": "STORE_BYTES_REGRESSION"
+    },
+    {
+      "id": "CM_13_RAW_METRIC_GUARD",
+      "file": "planner.mjs",
+      "detected": true,
+      "expectedHint": "RAW_METRIC_MISMATCH"
+    },
+    {
+      "id": "CM_14_SCENARIO_SEED_GUARD",
+      "file": "planner.mjs",
+      "detected": true,
+      "expectedHint": "SCENARIO_SEED_MISMATCH"
+    },
+    {
+      "id": "CM_15_FIT_1000_FLOOR_GUARD",
+      "file": "planner.mjs",
+      "detected": true,
+      "expectedHint": "FIT_SAMPLE_FLOOR"
+    },
+    {
+      "id": "CM_16_PROBE_TIMESTAMP_GUARD",
+      "file": "analysis.mjs",
+      "detected": true,
+      "expectedHint": "INCOMPLETE_SERVICE_TIMESTAMPS"
+    },
+    {
+      "id": "CM_17_PERSISTED_ARTIFACT_GUARD",
+      "file": "budget.mjs",
+      "detected": true,
+      "expectedHint": "PERSISTENCE_UNVERIFIED"
+    },
+    {
+      "id": "CM_18_STORAGE_GROWTH_DELTA_GUARD",
+      "file": "budget.mjs",
+      "detected": true,
+      "expectedHint": "PERSISTED_BYTES_MISMATCH"
+    },
+    {
+      "id": "CM_19_FAILURE_ABORT_NO_RETRY_GUARD",
+      "file": "budget.mjs",
+      "detected": true,
+      "expectedHint": "RETRY_NOT_ALLOWED"
+    },
+    {
+      "id": "CM_20_INDEPENDENT_INPUT_HASH_GUARD",
+      "file": "planner.mjs",
+      "detected": true,
+      "expectedHint": "ADAPTED_INPUT_HASH_MISMATCH"
+    },
+    {
+      "id": "CM_21_FROZEN_PHYSICAL_FIT_GUARD",
+      "file": "planner.mjs",
+      "detected": true,
+      "expectedHint": "FROZEN_FIT_CAPTURE_MISMATCH"
+    },
+    {
+      "id": "CM_22_SYNTHETIC_PROFILE_BUILDER_GUARD",
+      "file": "builder.mjs",
+      "detected": true,
+      "expectedHint": "SYNTHETIC_PROFILE_FORBIDDEN"
+    }
+  ]
+}

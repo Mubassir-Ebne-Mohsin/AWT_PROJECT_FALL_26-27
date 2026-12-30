@@ -1,0 +1,45 @@
+{
+  "scope": "Real browser UI with isolated mocked API/auth; not production security acceptance",
+  "savedRevision": 5,
+  "patches": 3,
+  "dns": {
+    "enabled": true,
+    "dnsAvailable": true,
+    "authoritativeHealthCheckMs": 5000,
+    "unhealthyThreshold": 2,
+    "healthyThreshold": 2,
+    "answerTtlMs": 30000,
+    "lookupDelay": {
+      "kind": "constant",
+      "valueMs": 15
+    },
+    "cohorts": [
+      {
+        "id": "dns_us_east",
+        "region": "us-east",
+        "shareBps": 10000,
+        "initialCacheState": "warm",
+        "initialRemainingTtlMs": 30000,
+        "ttlClampMinMs": 1000,
+        "ttlClampMaxMs": 300000,
+        "respectsApplicationFallback": false
+      },
+      {
+        "id": "dns_eu_west",
+        "region": "eu-west",
+        "shareBps": 10000,
+        "initialCacheState": "warm",
+        "initialRemainingTtlMs": 30000,
+        "ttlClampMinMs": 1000,
+        "ttlClampMaxMs": 300000,
+        "respectsApplicationFallback": false
+      }
+    ]
+  },
+  "pendingDnsBlockedSaveRun": true,
+  "conflictKeptLocal": true,
+  "lateReloadKeptNewEdits": true,
+  "discardExplicit": true,
+  "linkGuardPassed": true,
+  "pageErrors": []
+}

@@ -1,0 +1,70 @@
+{
+  "scope": "OFF02_DELIBERATE_SOURCE_FAULT_DETECTION",
+  "baselinePassed": true,
+  "repoBytesUnchanged": true,
+  "totalFaults": 10,
+  "detectedFaults": 10,
+  "allDetected": true,
+  "results": [
+    {
+      "id": "FAULT-01_LABEL_BOTTLENECK_AS_RECORDED",
+      "file": "web/src/lib/region-lab/result-linkage.ts",
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-02_SELECT_CLIENT_AS_BOTTLENECK",
+      "file": "web/src/lib/region-lab/result-linkage.ts",
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-03_ALLOW_MUTATION_WHEN_OFFLINE",
+      "file": "web/src/lib/region-lab/result-linkage.ts",
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-04_SKIP_FORBIDDEN_403_STATE",
+      "file": "web/src/lib/region-lab/result-linkage.ts",
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-05_STRIP_VERDICT_FAIL_TEXT",
+      "file": "web/src/lib/region-lab/result-linkage.ts",
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-06_RELAX_HARDWARE_RAM_FLOOR",
+      "file": "web/src/lib/region-lab/m5-perf-fixtures.ts",
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-07_ALLOW_SIM_CALL_DURING_DRAG",
+      "file": "web/src/lib/region-lab/m5-perf-fixtures.ts",
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-08_SHRINK_MAX_FIXTURE_NODES",
+      "file": "web/src/lib/region-lab/m5-perf-fixtures.ts",
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-09_REMOVE_CANVAS_MEMO",
+      "file": "web/src/components/region-lab/regional-canvas.tsx",
+      "exitCode": 1,
+      "detected": true
+    },
+    {
+      "id": "FAULT-10_REMOVE_ARIA_LIVE_ANNOUNCER",
+      "file": "web/src/components/region-lab/regional-canvas.tsx",
+      "exitCode": 1,
+      "detected": true
+    }
+  ]
+}

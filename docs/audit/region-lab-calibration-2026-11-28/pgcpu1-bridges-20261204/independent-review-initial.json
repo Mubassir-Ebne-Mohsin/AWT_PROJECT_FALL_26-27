@@ -1,0 +1,20 @@
+{
+  "reviewer": "Erdos",
+  "agentId": "01a23f84-7f27-73c1-9e8f-6024a64e73c7",
+  "verdict": "CHANGES_REQUIRED",
+  "p1": 0,
+  "p2": 2,
+  "findings": [
+    "Sampler power queryId mismatch rejected only after pending ownership cleared, allowing clean containment proof.",
+    "SET/settings/oracle payload clientId/backendPid not bound to opened connection."
+  ],
+  "corrections": [
+    "Full sampler helper identity/resource/remote causality validated inside wire capture before ownership clear; real parent capture validated after receive.",
+    "SET/settings/oracle identity and semantic checks moved inside capture."
+  ],
+  "regressions": "Each setup operation checked independently; sampler wrong queryId/helper hash/capture time prevents clean transport proof; startup malformed evidence leaves cleanup UNCERTAIN.",
+  "initialCorrectionFailures": [
+    "Startup malformed settings fixture still expected clean cleanup; corrected to require UNCERTAIN.",
+    "Assertion used absent reasons field; corrected to assert CLEANUP_UNCERTAIN in lifecycle issues."
+  ]
+}

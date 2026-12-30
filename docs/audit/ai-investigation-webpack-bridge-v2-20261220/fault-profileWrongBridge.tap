@@ -1,0 +1,45 @@
+✔ W8 offline reproduction: frozen bridge-v1 rejects actual installed Client+App+Prod CSS config (174.0099ms)
+✔ installed Client+App+Prod: augments 4 CSS chains and preserves all 4 error-loader rules, Sass, font, assets and plugins (4.5085ms)
+✔ installed Server+App+Prod: preserves string ignore-loader and 4 error-loader rules, augments 2 CSS module chains (2.7298ms)
+✔ installed Server+App+Dev: preserves flight-only object rule, ignore-loader string rule, and error-loader rules (1.1018ms)
+✔ installed Client+Pages+customApp+Prod: preserves include, issuer, issuerLayer and customAppFile rule (1.2857ms)
+✔ installed Client+App+Prod+useLightningcss: augments 4 lightningcss-loader chains with importLoaders incremented (2.533ms)
+✔ synthetic fail-closed rejections leave preceding valid chain completely unmutated (2.4284ms)
+✔ synthetic graph bounds, top-level override, cycles, zero chains, and version bindings reject cleanly (4.4204ms)
+✔ wire returns accurate classification counts and is idempotent-safe by rejecting a second run (1.07ms)
+FAULT_APPLIED:profileWrongBridge
+✔ profile-v2 descriptor preserves unchanged safety budgets and passes Next config schema (272.1857ms)
+✔ profile-v2 rejects ownership failure, existing webpack hook, typecheck bypass, and dev mode (113.3972ms)
+✖ config-derive-v2 derives from actual web/next.config.ts and wires css-bridge-v2 (not v1) (2.978ms)
+✔ config-derive-v2 validates build log typechecking markers and rejects missing binding (0.5778ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 542.4778
+
+✖ failing tests:
+
+test at nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v2\integration-v2.test.cjs:137:1
+✖ config-derive-v2 derives from actual web/next.config.ts and wires css-bridge-v2 (not v1) (2.978ms)
+  AssertionError [ERR_ASSERTION]: DYNAMIC_CSS_CHAIN_UNSUPPORTED
+      at visit (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\css-bridge.cjs:5:504)
+      at Array.forEach (<anonymous>)
+      at visit (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\css-bridge.cjs:5:308)
+      at Array.forEach (<anonymous>)
+      at wire (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v1\css-bridge.cjs:6:21)
+      at config.webpack (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v2\profile-v2.cjs:48:5)
+      at TestContext.<anonymous> (C:\ADVANCED WEB TECH\AWT_PROJECT_FALL_26-27\STRESSFORGE\nest-boilerplate\nest-boilerplate\test\investigation-webpack-bridge-v2\integration-v2.test.cjs:192:34)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
