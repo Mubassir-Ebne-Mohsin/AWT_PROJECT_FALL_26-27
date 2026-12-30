@@ -1,0 +1,103 @@
+{
+  "scope": "INV04_V8_POSTFIX_INACTIVE_REVIEW",
+  "verifiedUtc": "2026-12-30T14:33:26.909Z",
+  "candidateHead": "b82381f74887ecc60695718ff40384135273ac40",
+  "cleanRoot": "C:\\Users\\mubas\\sf9-rc-b82381f-postfix-20261230",
+  "priorCleanRootPreserved": {
+    "path": "C:\\Users\\mubas\\sf9-rc-b82381f-20261230",
+    "inv04V7PacketSha256": "245a875fa758f818465b168c3ed9eac01f4690c99619cc3b55bb77f923a9ed15",
+    "inv05V15PacketSha256": "18995d322c1c4df2e6013b5cfc0d71ca13fc70b5af2a738e704c3adb35f06df2",
+    "unchanged": true
+  },
+  "invocationId": "INV-04",
+  "runId": "s9-m7-build-20261230-b82381f-postfix-run1",
+  "relativePacket": "docs/audit/s9-m7-inv04-v8-20261230/release-packet.proposed.json",
+  "packetSha256": "0d1afe7839d8949c2571a168d0093644490398985f6dc6a7d3fd68a5ec388cfb",
+  "inactiveReceiptSha256": "93cced103e984fa0881fc6aeeff5316da33bd7353bee3647077c074867be9dd2",
+  "sourcePolicy": "CANDIDATE_SOURCE_V2",
+  "sourcePinsCount": 1648,
+  "controlPinsCount": 14,
+  "sourceSha256": "765b8fdf3836365f43393931bed90ab3f694e87db16643c546e46e5282bd033a",
+  "imageSourceSha256": "cc39030cb105b2d9d6516bb6e741d0bea008a65558fc2f026b300e461e3b2c17",
+  "priorSourceSha256": "d088364422e39d5b485cadd657d3905cfe0d26be357cd0ca3553cb29bdd87fd0",
+  "priorImageSourceSha256": "11c0c1d28366551285cde087e7e11e6ee74f92108768e67df9e392735865843b",
+  "deltaCount": {
+    "modified": 8,
+    "added": 3,
+    "total": 11
+  },
+  "modifiedFromB82381f": [
+    {
+      "path": "deploy/stage9/live-probes.test.cjs",
+      "oldSha256": "5e9abb7e316bd29b869600ce9798a4e8b5b4f9cca0ff2af2e7a5e1e2416d68bf",
+      "newSha256": "06984c2f5073752dbc321801430794d9d74dec4a56b031fa8736d51ad0ff0118"
+    },
+    {
+      "path": "deploy/stage9/rehearsal-probe.cjs",
+      "oldSha256": "49c789cc8ef538641547ed1cc3eec91e88acebe6e94b7ef7314b9d52d9ca7ea2",
+      "newSha256": "762f10aadbb7ccb0226b058be1af43ac160690b47b9755441ef30977c5523572"
+    },
+    {
+      "path": "web/src/components/region-lab/properties-panel.tsx",
+      "oldSha256": "222f3df34acbb8c0af73d83bf53558f9338a5ec89a60417b27c67c1468ab0e24",
+      "newSha256": "7544fefc2df281a2358f84f3ac53f394d8a381ab88a4470d649b4f50738b9c54"
+    },
+    {
+      "path": "web/src/components/region-lab/region-lab.tsx",
+      "oldSha256": "8b2205841d78f0a377f1e93d97ea1400bdcfa7af2b33272677cf3a335fdf9f8e",
+      "newSha256": "f925d1130a11667f4e28b939f74fb4e3294e6393a1c8c59738f0c935bc782961"
+    },
+    {
+      "path": "web/src/components/region-lab/regional-canvas.tsx",
+      "oldSha256": "87c490ae92e9ffe64f96340f4a8d85f143c906efc6c8a1671a000832d6d3c208",
+      "newSha256": "2368604097729eeb5c44a5eee76962be3446d63eba01d0df62991e97736ade8d"
+    },
+    {
+      "path": "web/src/components/shell/app-shell.tsx",
+      "oldSha256": "2bfc04876429439c89c450de56d88019dc4bc09663cbb68ddb11509425e73905",
+      "newSha256": "8aaca6794b03e60f25c0826475617c1b52b72649263f342bf6fa1609d98018c3"
+    },
+    {
+      "path": "web/src/styles/region-lab.css",
+      "oldSha256": "187bfe4219c470cfdb4ef689dcb420b7134786e0b1cd172dbb29c30c94cad6cd",
+      "newSha256": "2b0da9b6ff92b2f61371ded631d03eb4234296d18f3cc696f32feed316b56e18"
+    },
+    {
+      "path": "web/tests/region-lab-m2-editor.test.cjs",
+      "oldSha256": "fde92ab98cde7769c8c75d52f76111ab06c04f1bfc389f062d9882044d0066ad",
+      "newSha256": "11f5ca4f1adfee6b34f150c451638a8de0d43ed1df740e6b900bdbb951d962e8"
+    }
+  ],
+  "addedFromB82381f": [
+    {
+      "path": "web/src/lib/region-lab/run-comparison-helpers.ts",
+      "sha256": "8badd9dbcf19540f64c80e4b729397384f83d3a8f9b309a7ea86c3a2551042a5"
+    },
+    {
+      "path": "web/tests/region-lab-inspector-scroll.test.cjs",
+      "sha256": "4a455595d7d8e036e90c1e89d38f9d88c7bf52853d3881117a844054650006eb"
+    },
+    {
+      "path": "web/tests/region-lab-run-compare-and-focus.test.cjs",
+      "sha256": "b915f5857e7de939064a6df4bf696965959be7f39d1641ffaaac09f9141ba3ad"
+    }
+  ],
+  "checks": {
+    "registryVerifyPass": true,
+    "physicalExecution": false,
+    "ps5ReviewOnlyPass": true,
+    "negativeInactiveApprovalRejected": true,
+    "cleanRootDeployTestsExitCode": 0,
+    "cleanRootDeployTestsSummary": [
+      "ℹ tests 45",
+      "ℹ pass 45",
+      "ℹ fail 0"
+    ],
+    "noActiveReceipt": true,
+    "noConsumedMarker": true,
+    "noRunDir": true
+  },
+  "status": "INACTIVE_REVIEW_ONLY",
+  "executionAuthorized": false,
+  "readyForExecution": true
+}

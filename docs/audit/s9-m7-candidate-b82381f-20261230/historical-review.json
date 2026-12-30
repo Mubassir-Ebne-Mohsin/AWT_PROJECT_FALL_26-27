@@ -1,0 +1,46 @@
+{
+  "review": "SAVED_HISTORICAL_ONLY",
+  "candidateAccepted": false,
+  "batches": {
+    "INV-04": {
+      "run": "s9-m7-build-20261215-run1",
+      "consumed": true,
+      "verifiedCleanup": true,
+      "packetSha256": "f82010c97261e6e11c2c4388ab3859ace5cf3e31631f8e45141fd1812cb56037"
+    },
+    "INV-05": {
+      "run": "s9-m7-rehearsal-20261215-run1",
+      "consumed": true,
+      "verifiedCleanup": true,
+      "packetSha256": "177035871e781d8f5dfae7faa7894e71206e4c087e67a3eb1254b8d694c8b6f5"
+    }
+  },
+  "artifacts": [
+    "docs/audit/s9-m7-off05-reconciliation-20261215/reconciliation-verification.json",
+    "docs/REGION-LAB-STAGE9-OFF05-RECONCILIATION-2026-12-15.md",
+    "docs/audit/s9-m7-closure-20261215/man01-observation-record.json",
+    "docs/REGION-LAB-STAGE9-MAN01-RECORD-2026-12-15.md",
+    "docs/REGION-LAB-STAGE9-CLOSURE-2026-12-15.md"
+  ],
+  "controlDrift": [],
+  "currentHost": {
+    "dockerEnginePipe": false
+  },
+  "previousBinding": {
+    "previousImageContext": "e42a248519ffb32e80b11fd4a066c87b5731c2efe480bca5cb6f0f90687ecd81",
+    "priorSourceFiles": 1231,
+    "previousChecks": 19,
+    "closureReferences": 5,
+    "reviewedImageContext": "11c0c1d28366551285cde087e7e11e6ee74f92108768e67df9e392735865843b",
+    "imageContextDrift": true,
+    "previousAcceptance": "COMPLETE_ISOLATED_VERIFICATION_SCOPE"
+  },
+  "oldGates": [
+    "RUNTIME_LOAD_QUALIFIED",
+    "CONTROLLED_EXTENSION_ACCEPTED_NOT_PRODUCTION_CALIBRATED",
+    "INV02_ACCEPTED_M5_G1_CLOSED_M5_G2_AUTOMATED_CLOSED",
+    "INV03_ACCEPTED_FOR_REGISTERED_BACKEND_AND_CONTAINMENT_SCOPE",
+    "INV04_BUILDS_ACCEPTED_FOR_INV05_BINDING",
+    "ACCEPTED_INV05_ISOLATED_REHEARSAL_ONLY"
+  ]
+}

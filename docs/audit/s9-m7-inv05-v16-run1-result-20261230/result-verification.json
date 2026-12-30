@@ -1,0 +1,340 @@
+{
+  "scope": "INV05_V16_REHEARSAL_RESULT_ACCEPTANCE",
+  "verifiedUtc": "2026-12-30T14:54:19.183Z",
+  "verdict": "ACCEPTED_INV05_ISOLATED_REHEARSAL_ONLY",
+  "cleanRoot": "C:\\Users\\mubas\\sf9-rc-b82381f-postfix-20261230",
+  "runId": "s9-m7-rehearsal-20261230-b82381f-postfix-v16-run1",
+  "verifySavedOutput": {
+    "checks": [
+      {
+        "id": "https-trusted-ca",
+        "passed": true
+      },
+      {
+        "id": "https-untrusted-ca-rejected",
+        "passed": true
+      },
+      {
+        "id": "pg-tls-trusted",
+        "passed": true
+      },
+      {
+        "id": "pg-tls-untrusted-rejected",
+        "passed": true
+      },
+      {
+        "id": "pg-tls-hostname-rejected",
+        "passed": true
+      },
+      {
+        "id": "proxy-csrf-and-forwarding",
+        "passed": true
+      },
+      {
+        "id": "least-privilege",
+        "passed": true
+      },
+      {
+        "id": "populated-prior-schema-migration",
+        "passed": true
+      },
+      {
+        "id": "populated-rollback-refused",
+        "passed": true
+      },
+      {
+        "id": "real-auth-region-v2-browser",
+        "passed": true
+      },
+      {
+        "id": "designs-browser-smoke",
+        "passed": true
+      },
+      {
+        "id": "zero-page-errors",
+        "passed": true
+      },
+      {
+        "id": "redis-revocation-survives-restart",
+        "passed": true
+      },
+      {
+        "id": "api-worker-restart-recovery",
+        "passed": true
+      },
+      {
+        "id": "backup-restored-and-compared",
+        "passed": true
+      },
+      {
+        "id": "safe-clone-rollback-reapply",
+        "passed": true
+      },
+      {
+        "id": "operations-ready",
+        "passed": true
+      },
+      {
+        "id": "operations-faults-rejected",
+        "passed": true
+      },
+      {
+        "id": "owned-teardown",
+        "passed": true
+      }
+    ],
+    "resourcesClean": true,
+    "cleanupComplete": true,
+    "hostCleanupPending": false,
+    "productionCalibrated": false,
+    "stage9Complete": false,
+    "status": "REHEARSAL_CHECKS_PASSED_REQUIRES_REVIEW",
+    "packetSha256": "8358520c8ac4e162f132fe12cf4b687027e2d3a43d63504744b94d29c0c4ebed",
+    "verified": true,
+    "scope": "INV05_ISOLATED_REHEARSAL_ONLY"
+  },
+  "hashes": {
+    "packetSha256": "8358520c8ac4e162f132fe12cf4b687027e2d3a43d63504744b94d29c0c4ebed",
+    "activeReceiptSha256": "8dbbb78d6df8782a93aa7c9e75c4c173b2691bdebaac318465c6bbbc0228a6fc",
+    "consumedMarkerSha256": "9035d2b07666c857c73572eef458074c900603ffed3841dc7dd847a61b3ac6a0",
+    "hostProofSha256": "cdde923cb3adb8be243a3e0fa91563af34a04ed41e29c958a6a843158d6a0d2e",
+    "workloadResultSha256": "4918ea48f0c340d9ef6342ccc52f5d6746451213fd732b398aa12dc8a9c1ca41",
+    "ownedCleanupSha256": "3b89261666ce1390f1a59b3bf695b04e0cc7022d9bc8560e8bb32311d8721f32",
+    "realAuthBrowserSha256": "8f8ce0b82ea21a2e08c0e35c1f60b508decd4d9541617d5ed3ec897fd1b7099c"
+  },
+  "checksPassed": 19,
+  "checksTotal": 19,
+  "checks": [],
+  "ownedCleanup": {
+    "ownedContainers": 0,
+    "ownedVolumes": 0,
+    "ownedNetworks": 0,
+    "portsFree": true,
+    "errors": [],
+    "hostCleanupPendingAfterExternal": false
+  },
+  "browserSummary": {
+    "pageErrors": [],
+    "keys": [
+      "experimentId",
+      "runId",
+      "firstRunId",
+      "cancelledRunId",
+      "cancelled",
+      "completedRuns",
+      "schemaVersion",
+      "savedRevision",
+      "realLogin",
+      "canvasVisible",
+      "reopened",
+      "exports",
+      "comparison",
+      "pageErrors",
+      "designsSmoke",
+      "localCaBrowserException",
+      "strictTlsSeparatelyVerified"
+    ]
+  },
+  "screenshots": [
+    {
+      "name": "designs-real-auth.png",
+      "sha256": "ec01288e8b5baed7b70ce14ec2fbbb2d60ad15660bb7ca9d6e01c51b9b946519",
+      "bytes": 169363
+    },
+    {
+      "name": "region-v2-real-auth.png",
+      "sha256": "20d7dd5cd00190e793b4830b1a433fb16214bd10820e811923b89c82870f5e81",
+      "bytes": 188934
+    }
+  ],
+  "dumpFiles": [
+    {
+      "name": "backup.dump",
+      "sha256": "53a7788d4d06dc5ae71cf698ad96c135157d77e7350572196f7e0cba1658021e",
+      "bytes": 133453
+    }
+  ],
+  "hostTelemetry": {
+    "records": [
+      {
+        "exitCode": 0,
+        "activeProcesses": 0,
+        "verified": true
+      },
+      {
+        "exitCode": 0,
+        "activeProcesses": 0,
+        "verified": true
+      }
+    ],
+    "hostDescendantsVerifiedEmpty": true,
+    "cleanupErrors": [],
+    "sampleCount": 30,
+    "initialFreeMiB": 2504,
+    "minFreeMiB": 1464,
+    "maxFreeMiB": 2504,
+    "finalFreeMiB": 2085,
+    "acAllOnline": true,
+    "stderrFiles": [
+      {
+        "name": "inv05-cleanup.err.log",
+        "bytes": 0
+      },
+      {
+        "name": "inv05-parent.err.log",
+        "bytes": 0
+      }
+    ]
+  },
+  "runFiles": [
+    "backup.dump",
+    "designs-real-auth.png",
+    "docker-0001.log",
+    "docker-0002.log",
+    "docker-0003.log",
+    "docker-0004.log",
+    "docker-0005.log",
+    "docker-0006.log",
+    "docker-0007.log",
+    "docker-0008.log",
+    "docker-0009.log",
+    "docker-0010.log",
+    "docker-0011.log",
+    "docker-0012.log",
+    "docker-0013.log",
+    "docker-0014.log",
+    "docker-0015.log",
+    "docker-0016.log",
+    "docker-0017.log",
+    "docker-0018.log",
+    "docker-0019.log",
+    "docker-0020.log",
+    "docker-0021.log",
+    "docker-0022.log",
+    "docker-0023.log",
+    "docker-0024.log",
+    "docker-0025.log",
+    "docker-0026.log",
+    "docker-0027.log",
+    "docker-0028.log",
+    "docker-0029.log",
+    "docker-0030.log",
+    "docker-0031.log",
+    "docker-0032.log",
+    "docker-0033.log",
+    "docker-0034.log",
+    "docker-0035.log",
+    "docker-0036.log",
+    "docker-0037.log",
+    "docker-0038.log",
+    "docker-0039.log",
+    "docker-0040.log",
+    "docker-0041.log",
+    "docker-0042.log",
+    "docker-0043.log",
+    "docker-0044.log",
+    "docker-0045.log",
+    "docker-0046.log",
+    "docker-0047.log",
+    "docker-0048.log",
+    "docker-0049.log",
+    "docker-0050.log",
+    "docker-0051.log",
+    "docker-0052.log",
+    "docker-0053.log",
+    "docker-0054.log",
+    "docker-0055.log",
+    "docker-0056.log",
+    "docker-0057.log",
+    "docker-0058.log",
+    "docker-0059.log",
+    "docker-0060.log",
+    "docker-0061.log",
+    "docker-0062.log",
+    "docker-0063.log",
+    "docker-0064.log",
+    "docker-0065.log",
+    "docker-0066.log",
+    "docker-0067.log",
+    "docker-0068.log",
+    "docker-0069.log",
+    "docker-0070.log",
+    "docker-0071.log",
+    "docker-0072.log",
+    "docker-0073.log",
+    "docker-0074.log",
+    "docker-0075.log",
+    "docker-0076.log",
+    "docker-0077.log",
+    "docker-0078.log",
+    "docker-0079.log",
+    "docker-0080.log",
+    "docker-0081.log",
+    "docker-0082.log",
+    "docker-0083.log",
+    "docker-0084.log",
+    "docker-0085.log",
+    "docker-0086.log",
+    "docker-0087.log",
+    "docker-0088.log",
+    "docker-0089.log",
+    "docker-0090.log",
+    "docker-0091.log",
+    "docker-0092.log",
+    "docker-0093.log",
+    "docker-0094.log",
+    "docker-0095.log",
+    "docker-0096.log",
+    "docker-0097.log",
+    "docker-0098.log",
+    "docker-0099.log",
+    "docker-0100.log",
+    "docker-0101.log",
+    "docker-0102.log",
+    "docker-0103.log",
+    "docker-0104.log",
+    "docker-0105.log",
+    "docker-0106.log",
+    "docker-0107.log",
+    "docker-0108.log",
+    "docker-0109.log",
+    "docker-0110.log",
+    "docker-0111.log",
+    "docker-0112.log",
+    "docker-0113.log",
+    "docker-0114.log",
+    "docker-0115.log",
+    "docker-0116.log",
+    "docker-0117.log",
+    "docker-0118.log",
+    "docker-0119.log",
+    "docker-0120.log",
+    "docker-0121.log",
+    "docker-0122.log",
+    "docker-0123.log",
+    "docker-0124.log",
+    "docker-0125.log",
+    "docker-0126.log",
+    "docker-0127.log",
+    "migration-and-roles.json",
+    "operations-verification.json",
+    "owned-cleanup.json",
+    "ownership-events.jsonl",
+    "ownership.json",
+    "populated-backup-restore.json",
+    "private",
+    "real-auth-browser.json",
+    "region-run.json",
+    "region-run.pdf",
+    "region-v2-real-auth.png",
+    "restart-recovery.json",
+    "tls-and-proxy.json",
+    "workload-result.json"
+  ],
+  "preservation": {
+    "inv04V8Unchanged": true,
+    "priorCleanRootUnchanged": true
+  },
+  "stage9Complete": false,
+  "productionCalibrated": false
+}

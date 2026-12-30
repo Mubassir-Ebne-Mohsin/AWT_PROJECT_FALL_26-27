@@ -1,0 +1,225 @@
+{
+  "format": "S9_M5_PERF_A11Y_PROTOCOL_V2",
+  "protocolVersion": "stage9-m5-perf-a11y-b82381f-postfix-v3",
+  "invocationId": "INV-02-R3",
+  "runId": "s9-m5-perf-a11y-b82381f-postfix-run1",
+  "candidateHead": "b82381f74887ecc60695718ff40384135273ac40",
+  "reasonForRequalification": "Commit 436ff61 and post-MAN-01 workspace UI fixes modified regional-canvas.tsx, properties-panel.tsx, region-lab.tsx, app-shell.tsx, region-lab.css, and added run-comparison-helpers.ts after INV-02 run5.",
+  "status": "PREREGISTERED_REVIEW_ONLY_NOT_EXECUTED",
+  "executionAuthorized": false,
+  "automaticRetry": false,
+  "serverMode": "compiled-production-audit-build",
+  "gatesCovered": [
+    "M5-G1",
+    "M5-G2 (automated only; MAN-01 remains human)"
+  ],
+  "measuredOnTargetHardware": false,
+  "sixtyFpsGuaranteed": false,
+  "productionCalibrated": false,
+  "hardware": {
+    "ramGiB": 8,
+    "minimumFreeRamMiB": 2048,
+    "minimumLogicalCpus": 4,
+    "acPowerRequired": true,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "isolation": {
+    "port": 3027,
+    "forbiddenOwnerPorts": [
+      3000,
+      5001
+    ],
+    "nextJsHeapCapMiB": 768,
+    "dockerAllowed": false,
+    "playwrightWorkers": 1,
+    "playwrightRetries": 0
+  },
+  "thresholds": {
+    "representative": {
+      "fixtureId": "m5-representative-v2",
+      "expectedNodes": 6,
+      "expectedEdges": 3,
+      "dragSteps": 48,
+      "panSteps": 48,
+      "frameDeltaP50MaxMs": 20,
+      "frameDeltaP95MaxMs": 33.4,
+      "inputToPaintP95MaxMs": 40,
+      "maxUndoActionsPerDrag": 1,
+      "maxSimulationRequestsDuringGesture": 0,
+      "maxWorkspaceRerendersDuringDrag": 0
+    },
+    "maxSupported": {
+      "fixtureId": "m5-max-36n-120e-v2",
+      "expectedNodes": 36,
+      "expectedEdges": 120,
+      "dragSteps": 48,
+      "panSteps": 48,
+      "frameDeltaP50MaxMs": 25,
+      "frameDeltaP95MaxMs": 50,
+      "inputToPaintP95MaxMs": 60,
+      "maxUndoActionsPerDrag": 1,
+      "maxSimulationRequestsDuringGesture": 0,
+      "maxWorkspaceRerendersDuringDrag": 0
+    },
+    "wcagContrastMinRatioAA": 4.5
+  },
+  "a11yViewports": [
+    {
+      "name": "desktop-dark",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark"
+    },
+    {
+      "name": "desktop-light",
+      "width": 1440,
+      "height": 900,
+      "theme": "light"
+    },
+    {
+      "name": "tablet-dark",
+      "width": 768,
+      "height": 1024,
+      "theme": "dark"
+    },
+    {
+      "name": "tablet-light",
+      "width": 768,
+      "height": 1024,
+      "theme": "light"
+    },
+    {
+      "name": "mobile-dark",
+      "width": 390,
+      "height": 844,
+      "theme": "dark"
+    },
+    {
+      "name": "mobile-light",
+      "width": 390,
+      "height": 844,
+      "theme": "light"
+    }
+  ],
+  "uiStatesRequired": [
+    "empty",
+    "loading",
+    "offline",
+    "forbidden",
+    "failed",
+    "cancelled",
+    "stale"
+  ],
+  "baselines": [
+    {
+      "path": "calibration/region-lab/protocol.v6.proposed.json",
+      "sha256": "1baef7141c80251dcfbb3cca6d9f6b4f877a0ccb99e4ec682d4fc5048fcfc0c0"
+    },
+    {
+      "path": "docs/audit/s9-m4-workload-v20-20261213/runtime-qualification.proposed.json",
+      "sha256": "50643b7d7995e9fcf9b2d38360a94537dd61c7deb996bd3502b05d9350f651fb"
+    },
+    {
+      "path": "docs/audit/s9-m4-controlled-acceptance-v23-20261213/acceptance-campaign.proposed.json",
+      "sha256": "e024c10304ae257406913a2d326264072b6fc57b296702a1d41373b9425e3837"
+    },
+    {
+      "path": "docs/audit/s9-m5-perf-a11y-prep-20261213/m5-perf-protocol.proposed.json",
+      "sha256": "21e8b1c65efe579a8e2e70ccbb62c96cd39a33b732fe8d3036761f5359f86267"
+    },
+    {
+      "path": "docs/audit/s9-m5-perf-a11y-b82381f-20261230/m5-perf-protocol.proposed.json",
+      "sha256": "c767d9bf64d3181e91d66e777013a205cccaf84f640b918fef8a2eafa7a81c6f"
+    }
+  ],
+  "pins": [
+    {
+      "path": "web/src/lib/region-lab/result-linkage.ts",
+      "bytes": 15679,
+      "sha256": "6fe97f0180125eb7c01ab6dc711e7cae33bcf4a2dbd2b5026c6a2c1293ce22a9"
+    },
+    {
+      "path": "web/src/lib/region-lab/m5-perf-fixtures.ts",
+      "bytes": 12716,
+      "sha256": "1d5d19981d753a76682bbb73be14b1a14ecddbcdf84151e46d92d06f2b0c92fe"
+    },
+    {
+      "path": "web/src/lib/region-lab/frame-coalescer.ts",
+      "bytes": 660,
+      "sha256": "0c255afae869c6e659fe28cfe81c24fe6349a63cbcdef4c8a6182bb268e81eff"
+    },
+    {
+      "path": "web/src/lib/region-lab/run-comparison-helpers.ts",
+      "bytes": 4340,
+      "sha256": "8badd9dbcf19540f64c80e4b729397384f83d3a8f9b309a7ea86c3a2551042a5"
+    },
+    {
+      "path": "web/src/components/region-lab/regional-canvas.tsx",
+      "bytes": 52593,
+      "sha256": "2368604097729eeb5c44a5eee76962be3446d63eba01d0df62991e97736ade8d"
+    },
+    {
+      "path": "web/src/components/region-lab/region-topology-preview.tsx",
+      "bytes": 9331,
+      "sha256": "28ac45fb119f9fb55e4e0ba7a37016dcbb42c588345e3be73d93ac3545f46322"
+    },
+    {
+      "path": "web/src/components/region-lab/properties-panel.tsx",
+      "bytes": 64686,
+      "sha256": "7544fefc2df281a2358f84f3ac53f394d8a381ab88a4470d649b4f50738b9c54"
+    },
+    {
+      "path": "web/src/components/region-lab/region-lab.tsx",
+      "bytes": 131144,
+      "sha256": "f925d1130a11667f4e28b939f74fb4e3294e6393a1c8c59738f0c935bc782961"
+    },
+    {
+      "path": "web/src/components/shell/app-shell.tsx",
+      "bytes": 9407,
+      "sha256": "8aaca6794b03e60f25c0826475617c1b52b72649263f342bf6fa1609d98018c3"
+    },
+    {
+      "path": "web/src/styles/region-lab.css",
+      "bytes": 60895,
+      "sha256": "2b0da9b6ff92b2f61371ded631d03eb4234296d18f3cc696f32feed316b56e18"
+    },
+    {
+      "path": "web/next.config.ts",
+      "bytes": 1379,
+      "sha256": "44a06a130670a4d875a88444983bcad251966991423ec6fd799b3b455f5cbb47"
+    },
+    {
+      "path": "web/tests/region-lab-m5-off02.test.cjs",
+      "bytes": 8843,
+      "sha256": "048d4e222730de5000c2b9aa0245e8e0218cce764ea0351feb242051f63185a4"
+    },
+    {
+      "path": "web/tests/region-lab-inspector-scroll.test.cjs",
+      "bytes": 2327,
+      "sha256": "4a455595d7d8e036e90c1e89d38f9d88c7bf52853d3881117a844054650006eb"
+    },
+    {
+      "path": "web/tests/region-lab-run-compare-and-focus.test.cjs",
+      "bytes": 11691,
+      "sha256": "b915f5857e7de939064a6df4bf696965959be7f39d1641ffaaac09f9141ba3ad"
+    },
+    {
+      "path": "web/tests/browser/region-lab-m5-perf-a11y.spec.ts",
+      "bytes": 23481,
+      "sha256": "2056ea29d84326f0d84ad3189accb3e602334df8e49ad33521cd4ff9a90837e0"
+    },
+    {
+      "path": "docs/audit/s9-m5-perf-a11y-b82381f-postfix-20261230/Run-M5PerfAndA11y.ps1",
+      "bytes": 6954,
+      "sha256": "997ead632dde588dbb2ce29db1d50500a8ce002ca9d922df50b2d936790f1c5f"
+    },
+    {
+      "path": "docs/audit/s9-m5-perf-a11y-b82381f-postfix-20261230/verify-m5-protocol.mjs",
+      "bytes": 13093,
+      "sha256": "c21d2b6ef10122a045b04b1da6e0be0bf026dd1fdc9d3c24960af209ecf70118"
+    }
+  ]
+}

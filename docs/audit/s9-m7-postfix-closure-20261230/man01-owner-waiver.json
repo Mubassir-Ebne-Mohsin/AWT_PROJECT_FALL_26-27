@@ -1,0 +1,75 @@
+{
+  "scope": "STAGE9_POSTFIX_MAN01_OWNER_WAIVER",
+  "recordedUtc": "2026-12-30T14:57:00.000Z",
+  "disposition": "WAIVED_BY_OWNER",
+  "stage9Decision": "PASS_WITH_OWNER_WAIVER",
+  "humanScreenReaderAudioPerformed": false,
+  "fabricatedObservations": false,
+  "automatedVerificationPassed": true,
+  "releaseScope": "ISOLATED_VERIFICATION_ONLY",
+  "productionCalibrated": false,
+  "aiEnabled": false,
+  "ownerDecision": "Proceed with option B",
+  "ownerOptionContext": "Waive human MAN-01 screen-reader audio check; close Stage 9 M7-G4 as PASS_WITH_OWNER_WAIVER (isolated verification scope only, productionCalibrated: false).",
+  "bindings": {
+    "candidateHead": "b82381f74887ecc60695718ff40384135273ac40",
+    "cleanRoot": "C:\\Users\\mubas\\sf9-rc-b82381f-postfix-20261230",
+    "sourcePolicy": "CANDIDATE_SOURCE_V2",
+    "sourcePinsCount": 1648,
+    "controlPinsCount": 14,
+    "sourceSha256": "765b8fdf3836365f43393931bed90ab3f694e87db16643c546e46e5282bd033a",
+    "imageSourceSha256": "cc39030cb105b2d9d6516bb6e741d0bea008a65558fc2f026b300e461e3b2c17",
+    "inv02R3RunId": "s9-m5-perf-a11y-b82381f-postfix-run1",
+    "inv02R3ProtocolSha256": "29f075e0697ac2f692c06cf4c19f11d9ba20c505cfe487554f22911767bce412",
+    "inv02R3Verdict": "ACCEPTED_M5_G1_AND_AUTOMATED_M5_G2_CLOSED",
+    "inv04V8RunId": "s9-m7-build-20261230-b82381f-postfix-run1",
+    "inv04V8PacketSha256": "0d1afe7839d8949c2571a168d0093644490398985f6dc6a7d3fd68a5ec388cfb",
+    "imageManifestSha256": "089d08e2efa7fbe546a95eb3a87654e4e87a135337fa712d58c2646d270df737",
+    "verifiedApiImageId": "sha256:ba9ba97a8272014141cb67eba4157cd5149659c04c22f1a7e23e4d35dedcde0b",
+    "verifiedWebImageId": "sha256:532791e5110818522c086b2ab1c93fad5110eff581c9a8aeffdbde139c689c43",
+    "verifiedProxyImageId": "sha256:e8c2204f8a0abea05b690314f055632e3ac73a0aa1de50b236cb5ae2c6c1371e",
+    "inv05V16RunId": "s9-m7-rehearsal-20261230-b82381f-postfix-v16-run1",
+    "inv05V16PacketSha256": "8358520c8ac4e162f132fe12cf4b687027e2d3a43d63504744b94d29c0c4ebed",
+    "inv05V16ChecksPassed": 19,
+    "inv05V16ChecksTotal": 19,
+    "realAuthBrowserSha256": "8f8ce0b82ea21a2e08c0e35c1f60b508decd4d9541617d5ed3ec897fd1b7099c"
+  },
+  "checks": [
+    {
+      "id": 1,
+      "topic": "Keyboard-only navigation & accessible names across heading, nav, palette, canvas alternatives, and properties",
+      "automatedEvidence": "INV-02 R3 Phase B, Step 1 local browser retest (empty M3 section removed, Inspector Tab reachability at 1280x800 and 888x807), and web/tests/region-lab-m2-editor.test.cjs + region-lab-inspector-scroll.test.cjs",
+      "liveScreenReaderAudio": "WAIVED_BY_OWNER"
+    },
+    {
+      "id": 2,
+      "topic": "V2 experiment creation/upgrade, traversal, placement/connection, undo/redo, save, run, and cancellation without focus trap",
+      "automatedEvidence": "INV-05 V16 real-auth-region-v2-browser (0 page errors) + Step 1 local browser V2 upgrade/save/Policies (V2) check + INV-02 R3 Phase A (0 rerenders, 1 undo, 0 sim requests)",
+      "liveScreenReaderAudio": "WAIVED_BY_OWNER"
+    },
+    {
+      "id": 3,
+      "topic": "Dirty state, validation errors, loading, saved revision, run lifecycle states, and comparison incompatibility messaging",
+      "automatedEvidence": "INV-02 R3 Phase B (7/7 UI states verified), web/tests/region-lab-run-compare-and-focus.test.cjs (MAN-01-DEFECT-3 fix + 4/4 mutations), and Step 1 baseline-only compare + invalid cross-run check (zero raw JSON/internal codes)",
+      "liveScreenReaderAudio": "WAIVED_BY_OWNER"
+    },
+    {
+      "id": 4,
+      "topic": "Results, charts/tables, comparison, and exports with non-color cues, units, and recorded/derived distinction",
+      "automatedEvidence": "INV-02 R3 Phase B (nonColorVerdictBadgesVerified, topologyResultLinkageVerified, recordedVsDerivedDistinctionVerified) and INV-05 V16 JSON/PDF exports",
+      "liveScreenReaderAudio": "WAIVED_BY_OWNER"
+    },
+    {
+      "id": 5,
+      "topic": "Light/dark and narrow layouts, 200% zoom, reduced motion, and touch alternatives without clipping or horizontal overflow",
+      "automatedEvidence": "INV-02 R3 Phase B (6/6 light/dark viewports at 1440x900, 768x1024, 390x844, reducedMotion: true, 0 overflow) + Step 1 640x400 200% zoom equivalent (0 horizontal overflow across experiments, editor, and run pages)",
+      "liveScreenReaderAudio": "WAIVED_BY_OWNER"
+    },
+    {
+      "id": 6,
+      "topic": "Back/Forward focus restoration and leaving with unsaved edits",
+      "automatedEvidence": "web/tests/region-lab-run-compare-and-focus.test.cjs (AppShell pathname + popstate restoration to #main) + Step 1 Back/Forward (MAIN#main) & unsaved discard flow + INV-02 R3 Phase B Back/Forward traversal",
+      "liveScreenReaderAudio": "WAIVED_BY_OWNER"
+    }
+  ]
+}

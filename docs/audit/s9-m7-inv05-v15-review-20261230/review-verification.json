@@ -1,0 +1,68 @@
+{
+  "scope": "INV05_V15_OPTION1_PROBE_UPDATE_AND_BOUND_INACTIVE_REVIEW",
+  "reviewedUtc": "2026-12-30T12:31:39.000Z",
+  "reviewRoot": "C:\\Users\\mubas\\sf9-rc-b82381f-20261230",
+  "invocationId": "INV-05",
+  "runId": "s9-m7-rehearsal-20261230-b82381f-v15-run1",
+  "packetPath": "docs/audit/s9-m7-inv05-v15-20261230/release-packet.proposed.json",
+  "packetSha256": "18995d322c1c4df2e6013b5cfc0d71ca13fc70b5af2a738e704c3adb35f06df2",
+  "inactiveReceiptSha256": "87b3931b5de22834deb515e270e70b759203390abbaeeec591f8a931bfd6e056",
+  "status": "INACTIVE_REVIEW_ONLY",
+  "executionAuthorized": false,
+  "readyForExecution": true,
+  "probeUpdate": {
+    "rehearsalProbeSha256": "762f10aadbb7ccb0226b058be1af43ac160690b47b9755441ef30977c5523572",
+    "liveProbesTestSha256": "06984c2f5073752dbc321801430794d9d74dec4a56b031fa8736d51ad0ff0118",
+    "regionLabMigration": "RegionLabStorage1795600000000",
+    "postRegionMigrations": [
+      "AiInvestigations1797500000000",
+      "InvestigationModelRequests1797500001000",
+      "InvestigationGlobalUsage1797500002000"
+    ],
+    "headMigration": "InvestigationGlobalUsage1797500002000",
+    "updatedCandidateSourceSha256": "3d67dece95f017aa7194353edd29f8fe509e2523461370eaa8de711cf3b3bcce",
+    "imageSourceSha256": "11c0c1d28366551285cde087e7e11e6ee74f92108768e67df9e392735865843b",
+    "imageSourceUnchanged": true,
+    "inv04V7VerifyBuildStillPasses": true,
+    "nonBlockingNote": "The three Investigation migrations use unconditional DROP TABLE in down() without retained-data refusal checks; unchanged under Option 1."
+  },
+  "tests": {
+    "workspacePass": 109,
+    "workspaceFail": 0,
+    "cleanRootPass": 109,
+    "cleanRootFail": 0,
+    "mutationsTotal": 4,
+    "mutationsCaught": 4,
+    "mutationIds": [
+      "M1_skip_tail_check",
+      "M2_migrate_prior_only_last",
+      "M3_accept_any_rollback_error",
+      "M4_empty_rollback_single_undo"
+    ]
+  },
+  "boundInv04": {
+    "runId": "s9-m7-build-20261230-b82381f-run1",
+    "sourcePacketSha256": "245a875fa758f818465b168c3ed9eac01f4690c99619cc3b55bb77f923a9ed15",
+    "imageManifestSha256": "8d1ccc280e600cf34611b49790a8aa61fdefa70e84a35e60183c3d374faddd68",
+    "hostProofSha256": "0bc499598bab883e8e758e0cfba1d6845f4cb8f9ed7d1c881211a1b7666372df",
+    "apiImageId": "sha256:62ba5c303f6e2e9292da8502547871414377b4cf2f7b88c383fb3204c68fe4da",
+    "webImageId": "sha256:dfaca3555fd57d319edfbc789039acfff9f19abbb8fab0e97cda658c0561a5fc",
+    "proxyImageId": "sha256:54b287d98900de5ccbd6bedfb1264fb301f9b451793bfd6c468fc6d29e71b010"
+  },
+  "verification": {
+    "verifyExitCode": 0,
+    "reviewOnlyPs1ExitCode": 0,
+    "negativeCheckApprovalExitCode": 1,
+    "negativeCheckExpectedError": "INACTIVE",
+    "activeReceiptExists": false,
+    "attemptConsumed": false
+  },
+  "preservation": {
+    "inv05V13PacketSha256": "771f67fa0263ee6be2462eaf0cb291b33efe680888045744722fafe3f0912b63",
+    "inv05V14PacketSha256": "c68e5338d17e2391d788f9e91fea401788463de51e6ba1d95fb1c3174e503fea",
+    "inv05V14ConsumedSha256": "3740f426b4e7db325dac36eb1032a97f9e750793498b7089b5d8b5bf3b5ace43"
+  },
+  "stage8Complete": true,
+  "stage9Complete": false,
+  "productionCalibrated": false
+}

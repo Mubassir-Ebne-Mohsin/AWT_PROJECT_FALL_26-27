@@ -1,0 +1,85 @@
+{
+  "scope": "INV05_V15_RUN1_RESULT_VERIFICATION",
+  "auditedUtc": "2026-12-30T12:45:00.000Z",
+  "status": "ACCEPTED_INV05_ISOLATED_REHEARSAL_ONLY",
+  "reviewRoot": "C:\\Users\\mubas\\sf9-rc-b82381f-20261230",
+  "runId": "s9-m7-rehearsal-20261230-b82381f-v15-run1",
+  "attemptConsumed": true,
+  "verified": true,
+  "checksPassedCount": 19,
+  "checksTotal": 19,
+  "checks": [
+    "https-trusted-ca",
+    "https-untrusted-ca-rejected",
+    "pg-tls-trusted",
+    "pg-tls-untrusted-rejected",
+    "pg-tls-hostname-rejected",
+    "proxy-csrf-and-forwarding",
+    "least-privilege",
+    "populated-prior-schema-migration",
+    "populated-rollback-refused",
+    "real-auth-region-v2-browser",
+    "designs-browser-smoke",
+    "zero-page-errors",
+    "redis-revocation-survives-restart",
+    "api-worker-restart-recovery",
+    "backup-restored-and-compared",
+    "safe-clone-rollback-reapply",
+    "operations-ready",
+    "operations-faults-rejected",
+    "owned-teardown"
+  ],
+  "hashes": {
+    "packetSha256": "18995d322c1c4df2e6013b5cfc0d71ca13fc70b5af2a738e704c3adb35f06df2",
+    "activeReceiptSha256": "25864fd0e326b496ed1660ae931c35f8961e93202e68d56441ff5ed1e85f9dd0",
+    "consumedMarkerSha256": "d8922fbd017ae0b9170d8fc80cf9ab24426858bd38cd793e1f096b4219282df7",
+    "workloadResultSha256": "05755e387de91d1c2e6ede537405bcfe5455fcbe2aeb63120d0917ad999526df",
+    "externalCleanupSha256": "3b89261666ce1390f1a59b3bf695b04e0cc7022d9bc8560e8bb32311d8721f32",
+    "hostProofSha256": "65a6f5637f2c434780a1f254f726282b96a99b113776eb03bc3c64a0ad4efc7a",
+    "tlsAndProxySha256": "011b64d147c1b43e1581dceef8cf5aaab7f6bb4105f93d97c64c890b1abc67ad",
+    "migrationAndRolesSha256": "6110db72c4506523b7c0d9403205b47b840fe6312cb6cff39dcffa27b36113aa",
+    "realAuthBrowserSha256": "78ed8b009844d6bea9efcaea5d828db8282c2a3b666a03a47f17d0ee76ea7715",
+    "restartRecoverySha256": "bb1747021aea74b2f55b7b78b0d245f5957654ff24725c55614850397b729a1c",
+    "populatedBackupRestoreSha256": "237b3e47d2a71b49cd19dce30f03c81ea4bdbe851e5ce77e0bc328818ad05fe9",
+    "backupDumpSha256": "438d649b4b5b4cf910683815017eff1f8647d4ce4c95c2c60c76027ff45eb3e9",
+    "operationsVerificationSha256": "164200ebcd95c97e2f82f3791e0d38514345d33d96dfdc7a2b87aa1776f33746",
+    "screenshots": [
+      {
+        "file": "designs-real-auth.png",
+        "bytes": 169328,
+        "sha256": "da5d5f912ec4ef0efc84dea94c3e19cee89e15a7b6a367399a3110a81acfd8bc"
+      },
+      {
+        "file": "region-v2-real-auth.png",
+        "bytes": 189089,
+        "sha256": "d94a2b6705c94f4b2975cce0c17ac4848e4ff1b282f502e59296caa69c21e3cd"
+      }
+    ]
+  },
+  "cleanup": {
+    "resourcesClean": true,
+    "cleanupComplete": true,
+    "ownedContainers": 0,
+    "ownedVolumes": 0,
+    "ownedNetworks": 0,
+    "portsFree": true,
+    "externalCleanupErrors": [],
+    "hostDescendantsVerifiedEmpty": true,
+    "hostCleanupErrors": [],
+    "parentExitCode": 0,
+    "cleanupExitCode": 0,
+    "parentErrBytes": 0,
+    "cleanupErrBytes": 0
+  },
+  "hostTelemetry": {
+    "resourceSampleCount": 27,
+    "preflightAvailableMiB": 2391,
+    "minObservedAvailableMiB": 1429,
+    "maxObservedAvailableMiB": 2391,
+    "lastAvailableMiB": 1814,
+    "allAcOnline": true
+  },
+  "stage8Complete": true,
+  "stage9Complete": false,
+  "productionCalibrated": false
+}
