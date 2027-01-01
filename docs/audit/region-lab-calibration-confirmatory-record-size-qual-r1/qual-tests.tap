@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: 1. Independent byte-count model matches serializer, .tmp files & disk across all 16 role shapes (252 planned records)
+ok 1 - 1. Independent byte-count model matches serializer, .tmp files & disk across all 16 role shapes (252 planned records)
+  ---
+  duration_ms: 665.3865
+  type: 'test'
+  ...
+# Subtest: 2. Exact writer-boundary fixtures at 16383, 16384, 16385 bytes (recordHash, UTF-8 multibyte, escapes, numeric extremes)
+ok 2 - 2. Exact writer-boundary fixtures at 16383, 16384, 16385 bytes (recordHash, UTF-8 multibyte, escapes, numeric extremes)
+  ---
+  duration_ms: 96.5473
+  type: 'test'
+  ...
+# Subtest: 3. Producer contract-gap counterexamples: unbounded metrics, unbounded errorCode leaving orphaned admitted marker, extra top-level keys
+ok 3 - 3. Producer contract-gap counterexamples: unbounded metrics, unbounded errorCode leaving orphaned admitted marker, extra top-level keys
+  ---
+  duration_ms: 42438.2478
+  type: 'test'
+  ...
+# Subtest: 4. Oversized write leaves no partial/tmp/overwrite/lost charge; oversized persisted record rejected on reopen and preflight
+ok 4 - 4. Oversized write leaves no partial/tmp/overwrite/lost charge; oversized persisted record rejected on reopen and preflight
+  ---
+  duration_ms: 40325.2874
+  type: 'test'
+  ...
+# Subtest: 5. Exact 64 MiB admission & +1 B rejection across writer, unit reserve, offline-1/2 with recovered raw reservation, and 6 P12 scenarios
+ok 5 - 5. Exact 64 MiB admission & +1 B rejection across writer, unit reserve, offline-1/2 with recovered raw reservation, and 6 P12 scenarios
+  ---
+  duration_ms: 48592.7804
+  type: 'test'
+  ...
+# Subtest: 6. Full two-slot synthetic offline lifecycle (offline-1 partial SUCCESS+ERROR -> restart -> offline-2 resume -> 252/252 reconciled)
+ok 6 - 6. Full two-slot synthetic offline lifecycle (offline-1 partial SUCCESS+ERROR -> restart -> offline-2 resume -> 252/252 reconciled)
+  ---
+  duration_ms: 58689.5229
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 191134.7039

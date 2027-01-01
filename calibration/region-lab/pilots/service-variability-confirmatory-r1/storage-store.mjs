@@ -11,6 +11,7 @@ import {
   COLLECTION_PIN_CONTRACT_VERSION,
   CONFIRMATORY_LIMITS,
   CONFIRMATORY_VERSION,
+  CONTINUATION_GRANT_FORMAT,
   FAILURE_EVIDENCE_RESERVE_BYTES,
   FINALIZATION_CONFLICT_FORMAT,
   FINALIZATION_RECORD_FORMAT,
@@ -18,6 +19,8 @@ import {
   OFFLINE_RECORD_FORMAT,
   OPTION_C_SCHEMA_BOUNDS,
   PIN_INTACT_OK_TOKEN,
+  RAW_RESERVATION_FORMAT,
+  RAW_RESERVATION_MAX_BYTES,
   RULES,
   STUDY_LOCK_MAX_BYTES,
   TRANSCRIPT_FORMAT,
@@ -493,7 +496,9 @@ export function admitFittingPhaseStorage({
   const META = bounds.maxMetadataBytesPerInvocation;
   const FAIL = FAILURE_EVIDENCE_RESERVE_BYTES;
 
-  const currentBytes = store.getTotalBytesUsed();
+  const currentBytes = typeof store.getEffectiveChargedBytes === 'function'
+    ? store.getEffectiveChargedBytes()
+    : store.getTotalBytesUsed();
   const lockDelta = typeof store.hasStudyLock === 'function' && store.hasStudyLock() ? 0 : STUDY_LOCK_MAX_BYTES;
   let running = currentBytes;
   let peak = currentBytes;
@@ -615,7 +620,9 @@ export function verifyAndAdmitRemainingStudyStorage({
   const ADM = ADMITTED_MARKER_MAX_BYTES;
   const lockDelta = typeof store.hasStudyLock === 'function' && store.hasStudyLock() ? 0 : STUDY_LOCK_MAX_BYTES;
 
-  const currentBytes = store.getTotalBytesUsed();
+  const currentBytes = typeof store.getEffectiveChargedBytes === 'function'
+    ? store.getEffectiveChargedBytes()
+    : store.getTotalBytesUsed();
   let running = currentBytes;
   let peak = currentBytes;
   let peakStep = 'CURRENT_DISK';
@@ -1003,8 +1010,9 @@ export function createConfirmatoryStore({
       const full = path.join(dirPath, ent.name);
       if (ent.isDirectory()) total += sumDirBytesTracked(full, seenFiles);
       else if (ent.isFile()) {
-        if (seenFiles != null) seenFiles.add(path.resolve(full));
-        total += fsOps.statSync(full).size;
+        const sz = fsOps.statSync(full).size;
+        if (seenFiles != null) seenFiles.set(path.resolve(full), sz);
+        total += sz;
       }
     }
     return total;
@@ -1018,18 +1026,153 @@ export function createConfirmatoryStore({
     return sumDirBytes(studyDir);
   }
 
+  function rawReservationPathFor(unitId) {
+    const safe = unitId.replace(/[^a-zA-Z0-9._-]/g, '_');
+    return path.join(studyDir, 'storage-reservations', `${safe}.raw-reservation.json`);
+  }
+
+  function writeRawReservation(unitId, { absPath, bytesWritten, maxTotalBytes, state }) {
+    const resPath = rawReservationPathFor(unitId);
+    const body = {
+      format: RAW_RESERVATION_FORMAT,
+      unitId,
+      absPath: path.resolve(absPath),
+      bytesWritten,
+      maxTotalBytes,
+      state,
+    };
+    const buf = serializeCompactCanonical({ ...body, reservationHash: hash(body) });
+    check(buf.length <= RAW_RESERVATION_MAX_BYTES, `RAW_RESERVATION_CAP_EXCEEDED:${unitId}:${buf.length}`);
+    return writeAtomicBuffer(resPath, buf, { fsOps, beforeRenameHook });
+  }
+
+  function parseAndValidateRawReservationFile(fullPath, expectedName, metadataSizes) {
+    const name = path.basename(fullPath);
+    if (expectedName != null) {
+      check(name === expectedName, `RAW_RESERVATION_NAME_MISMATCH:${name}`);
+    }
+    check(/^[a-zA-Z0-9._-]+\.raw-reservation\.json$/.test(name), `RAW_RESERVATION_UNEXPECTED_FILENAME:${name}`);
+    const st = fsOps.lstatSync(fullPath);
+    check(!st.isSymbolicLink() && st.isFile(), `RAW_RESERVATION_UNSAFE:${name}`);
+    check(st.size <= RAW_RESERVATION_MAX_BYTES, `RAW_RESERVATION_SIZE_INVALID:${name}:${st.size}`);
+    let parsed;
+    try {
+      parsed = JSON.parse(fsOps.readFileSync(fullPath, 'utf8'));
+    } catch {
+      throw new Error(`RAW_RESERVATION_MALFORMED_JSON:${name}`);
+    }
+    check(parsed && typeof parsed === 'object', `RAW_RESERVATION_INVALID:${name}`);
+    check(parsed.format === RAW_RESERVATION_FORMAT, `RAW_RESERVATION_FORMAT_INVALID:${name}`);
+    check(typeof parsed.unitId === 'string' && parsed.unitId.length > 0, `RAW_RESERVATION_UNIT_INVALID:${name}`);
+    const safeUnit = parsed.unitId.replace(/[^a-zA-Z0-9._-]/g, '_');
+    check(name === `${safeUnit}.raw-reservation.json`, `RAW_RESERVATION_UNIT_NAME_MISMATCH:${name}`);
+    check(typeof parsed.absPath === 'string' && path.isAbsolute(parsed.absPath), `RAW_RESERVATION_ABSPATH_INVALID:${name}`);
+    const expectedRawAbs = path.resolve(studyDir, 'tmp-stdout', `${safeUnit}.stdout.ndjson`);
+    check(path.resolve(parsed.absPath) === expectedRawAbs, `RAW_RESERVATION_ABSPATH_MISMATCH:${name}`);
+    check(Number.isInteger(parsed.bytesWritten) && parsed.bytesWritten >= 0, `RAW_RESERVATION_BYTES_INVALID:${name}`);
+    check(Number.isInteger(parsed.maxTotalBytes) && parsed.maxTotalBytes >= 0, `RAW_RESERVATION_MAX_BYTES_INVALID:${name}`);
+    check(typeof parsed.state === 'string' && parsed.state.length > 0, `RAW_RESERVATION_STATE_INVALID:${name}`);
+    const { reservationHash, ...body } = parsed;
+    check(typeof reservationHash === 'string' && hash(body) === reservationHash, `RAW_RESERVATION_HASH_MISMATCH:${name}`);
+    metadataSizes?.set(path.resolve(fullPath), st.size);
+    return freeze({
+      unitId: parsed.unitId,
+      absPath: expectedRawAbs,
+      bytesWritten: parsed.bytesWritten,
+      maxTotalBytes: parsed.maxTotalBytes,
+      state: parsed.state,
+    });
+  }
+
+  function mergeRawReservation(map, entry) {
+    const prev = map.get(entry.unitId);
+    if (!prev) {
+      map.set(entry.unitId, {
+        absPath: path.resolve(entry.absPath),
+        bytesWritten: entry.bytesWritten,
+        maxTotalBytes: entry.maxTotalBytes,
+        state: entry.state ?? 'RAW_ACTIVE',
+      });
+    } else {
+      map.set(entry.unitId, {
+        absPath: path.resolve(prev.absPath),
+        bytesWritten: Math.max(prev.bytesWritten, entry.bytesWritten),
+        maxTotalBytes: Math.max(prev.maxTotalBytes, entry.maxTotalBytes),
+        state: entry.state ?? prev.state,
+      });
+    }
+  }
+
+  function loadPersistedRawReservations(metadataSizes) {
+    const merged = new Map();
+    for (const [unitId, entry] of uncertainRawReservations.entries()) {
+      mergeRawReservation(merged, { unitId, ...entry });
+    }
+    const resDir = path.join(studyDir, 'storage-reservations');
+    const resDirProbe = statIfPresent(resDir, fsOps);
+    if (resDirProbe.exists) {
+      check(!resDirProbe.stat.isSymbolicLink() && resDirProbe.stat.isDirectory(), 'RAW_RESERVATIONS_DIR_UNSAFE');
+      const entries = fsOps.readdirSync(resDir).sort();
+      for (const name of entries) {
+        const full = path.join(resDir, name);
+        const rec = parseAndValidateRawReservationFile(full, name, metadataSizes);
+        mergeRawReservation(merged, rec);
+      }
+    }
+    // Direct-probe fallback for any unit visible under captures/ or tmp-stdout/ so readdirSync omission
+    // on storage-reservations/ cannot hide an existing durable reservation.
+    const candidateSafes = new Set();
+    for (const [subDir, suffix] of [['captures', '.collection.json'], ['tmp-stdout', '.stdout.ndjson']]) {
+      const d = path.join(studyDir, subDir);
+      let dProbe;
+      try { dProbe = statIfPresent(d, fsOps); } catch { continue; }
+      if (dProbe.exists && dProbe.stat.isDirectory() && !dProbe.stat.isSymbolicLink()) {
+        let entries;
+        try { entries = fsOps.readdirSync(d); } catch { continue; }
+        for (const name of entries) {
+          if (typeof name === 'string' && name.endsWith(suffix)) {
+            candidateSafes.add(name.slice(0, -suffix.length));
+          }
+        }
+      }
+    }
+    for (const safe of candidateSafes) {
+      const full = path.join(resDir, `${safe}.raw-reservation.json`);
+      const p = statIfPresent(full, fsOps);
+      if (p.exists) {
+        const rec = parseAndValidateRawReservationFile(full, `${safe}.raw-reservation.json`, metadataSizes);
+        mergeRawReservation(merged, rec);
+      }
+    }
+    return merged;
+  }
+
   function getUncertainRawReservedBytes(seenFiles = null) {
+    // The listing and direct probe can each see the same file. Deduplicate by
+    // path and add only the bytes missing from the original disk snapshot.
+    const metadataSizes = seenFiles == null ? null : new Map();
+    const merged = loadPersistedRawReservations(metadataSizes);
     let extra = 0;
-    for (const entry of uncertainRawReservations.values()) {
-      const resolved = path.resolve(entry.absPath);
-      if (seenFiles != null && seenFiles.has(resolved)) continue;
-      extra += Math.max(entry.bytesWritten, entry.maxTotalBytes);
+    if (metadataSizes) {
+      for (const [file, size] of metadataSizes) {
+        extra += Math.max(0, size - (seenFiles.get(file) ?? 0));
+      }
+    }
+    for (const entry of merged.values()) {
+      const floor = Math.max(entry.bytesWritten, entry.maxTotalBytes);
+      if (seenFiles == null) {
+        extra += floor;
+      } else {
+        const resolved = path.resolve(entry.absPath);
+        const seenSize = seenFiles.get(resolved) ?? 0;
+        extra += Math.max(0, floor - seenSize);
+      }
     }
     return extra;
   }
 
   function getEffectiveChargedBytes() {
-    const seenFiles = new Set();
+    const seenFiles = new Map();
     const diskBytes = sumDirBytesTracked(studyDir, seenFiles);
     return diskBytes + getUncertainRawReservedBytes(seenFiles);
   }
@@ -1189,6 +1332,8 @@ export function createConfirmatoryStore({
     fsOps.mkdirSync(dir, { recursive: true });
     const absPath = path.join(dir, `${safe}.stdout.ndjson`);
     const maxTotalBytes = expectedRootCount * maxRowBytesCompact;
+    // Write-ahead durable reservation BEFORE creating the raw stdout file so crash/restart/omission never drops the charge.
+    writeRawReservation(unitId, { absPath, bytesWritten: 0, maxTotalBytes, state: 'RAW_ACTIVE' });
     const fd = fsOps.openSync(absPath, 'wx');
     const rawFileHasher = crypto.createHash('sha256');
     const orderedRowStreamHasher = crypto.createHash('sha256');
@@ -1237,6 +1382,11 @@ export function createConfirmatoryStore({
         check(rawStat.size === bytesWritten, `STDOUT_RAW_SIZE_MISMATCH_ON_CLOSE:${unitId}:expected=${bytesWritten}:actual=${rawStat.size}`);
         expectedRawSha256 = rawFileHasher.digest('hex');
         expectedOrderedRowsHash = orderedRowStreamHasher.digest('hex');
+        try {
+          writeRawReservation(unitId, { absPath, bytesWritten, maxTotalBytes, state: 'RAW_CLOSED_PENDING_DISPOSE' });
+        } catch {
+          // Existing write-ahead reservation already protects the full maxTotalBytes on disk.
+        }
       }
       return freeze({
         absPath,
@@ -1431,7 +1581,8 @@ export function createConfirmatoryStore({
           }
           if (confirmErr != null) {
             const cErrMsg = String(confirmErr?.message ?? confirmErr);
-            uncertainRawReservations.set(unitId, { absPath, bytesWritten, maxTotalBytes });
+            uncertainRawReservations.set(unitId, { absPath, bytesWritten, maxTotalBytes, state: 'RAW_DELETION_UNCERTAIN' });
+            try { writeRawReservation(unitId, { absPath, bytesWritten, maxTotalBytes, state: 'RAW_DELETION_UNCERTAIN' }); } catch { /* write-ahead reservation remains intact */ }
             rawDeleted = null;
             rawDeletionUncertain = true;
             rawState = 'RAW_DELETION_UNCERTAIN';
@@ -1448,6 +1599,8 @@ export function createConfirmatoryStore({
             throw new Error(`STDOUT_UNLINK_UNCERTAIN:${unitId}:pinIntact=${pinIntact}:confirmErr=${cErrMsg}`);
           }
           if (confirmProbe?.exists === true || confirmInDir === true) {
+            uncertainRawReservations.set(unitId, { absPath, bytesWritten, maxTotalBytes, state: 'RAW_STILL_PRESENT' });
+            try { writeRawReservation(unitId, { absPath, bytesWritten, maxTotalBytes, state: 'RAW_STILL_PRESENT' }); } catch { /* write-ahead reservation remains intact */ }
             rawDeleted = false;
             rawDeletionUncertain = false;
             rawState = 'RAW_STILL_PRESENT';
@@ -1464,6 +1617,8 @@ export function createConfirmatoryStore({
           const corr = corroborateRawAbsence(absPath);
 
           if (corr.classification === 'UNANIMOUS_PRESENT') {
+            uncertainRawReservations.set(unitId, { absPath, bytesWritten, maxTotalBytes, state: 'RAW_STILL_PRESENT' });
+            try { writeRawReservation(unitId, { absPath, bytesWritten, maxTotalBytes, state: 'RAW_STILL_PRESENT' }); } catch { /* write-ahead reservation remains intact */ }
             rawDeleted = false;
             rawDeletionUncertain = false;
             rawState = 'RAW_STILL_PRESENT';
@@ -1474,7 +1629,8 @@ export function createConfirmatoryStore({
           }
 
           if (corr.classification === 'CONTRADICTORY_PRESENT') {
-            uncertainRawReservations.set(unitId, { absPath, bytesWritten, maxTotalBytes });
+            uncertainRawReservations.set(unitId, { absPath, bytesWritten, maxTotalBytes, state: 'RAW_STILL_PRESENT_AFTER_CONTRADICTORY_PROBE' });
+            try { writeRawReservation(unitId, { absPath, bytesWritten, maxTotalBytes, state: 'RAW_STILL_PRESENT_AFTER_CONTRADICTORY_PROBE' }); } catch { /* write-ahead reservation remains intact */ }
             rawDeleted = false;
             rawDeletionUncertain = true;
             rawState = 'RAW_STILL_PRESENT_AFTER_CONTRADICTORY_PROBE';
@@ -1496,7 +1652,8 @@ export function createConfirmatoryStore({
           }
 
           if (corr.classification !== 'UNANIMOUS_ABSENT') {
-            uncertainRawReservations.set(unitId, { absPath, bytesWritten, maxTotalBytes });
+            uncertainRawReservations.set(unitId, { absPath, bytesWritten, maxTotalBytes, state: 'RAW_DELETION_UNCERTAIN' });
+            try { writeRawReservation(unitId, { absPath, bytesWritten, maxTotalBytes, state: 'RAW_DELETION_UNCERTAIN' }); } catch { /* write-ahead reservation remains intact */ }
             rawDeleted = null;
             rawDeletionUncertain = true;
             rawState = 'RAW_DELETION_UNCERTAIN';
@@ -1613,6 +1770,17 @@ export function createConfirmatoryStore({
           }
         }
 
+        // Raw deletion AND post-unlink pinned collection verification succeeded cleanly: retire durable reservation.
+        try {
+          const resPath = rawReservationPathFor(unitId);
+          fsOps.unlinkSync(resPath);
+          uncertainRawReservations.delete(unitId);
+        } catch (resErr) {
+          if (resErr && resErr.code === 'ENOENT') {
+            uncertainRawReservations.delete(unitId);
+          }
+          // Otherwise retain conservatively so storage accounting never under-charges.
+        }
         disposed = true;
         return freeze({
           disposed: true,
@@ -1821,18 +1989,19 @@ export function createConfirmatoryStore({
       path.join(studyDir, 'process-evidence', `${safeUnit}.process-transcript.json`),
       path.join(studyDir, 'process-evidence', `${safeUnit}.finalization.json`),
       path.join(studyDir, 'process-evidence', `${safeUnit}.observer-ack.json`),
+      path.join(studyDir, 'process-evidence', `${safeUnit}.continuation-grant.json`),
       path.join(studyDir, 'process-evidence', `${safeUnit}.finalization-conflict.json`),
     ];
     for (const p of candidates) {
-      if (fsOps.existsSync(p)) {
+      if (statIfPresent(p, fsOps).exists) {
         try {
           const parsed = JSON.parse(fsOps.readFileSync(p, 'utf8'));
-          if (parsed?.invocationId === invocationId) total += fsOps.statSync(p).size;
+          if (parsed?.invocationId === invocationId) total += fsOps.lstatSync(p).size;
         } catch { /* ignore unreadable */ }
       }
     }
     const rejPath = path.join(studyDir, 'process-evidence', 'rejected', `${safeUnit}.rejected-${safeInv}.json`);
-    if (fsOps.existsSync(rejPath)) total += fsOps.statSync(rejPath).size;
+    if (statIfPresent(rejPath, fsOps).exists) total += fsOps.lstatSync(rejPath).size;
     return total;
   }
 
@@ -1995,7 +2164,7 @@ export function createConfirmatoryStore({
     check(ackRecord && typeof ackRecord === 'object', `OBSERVER_ACK_INVALID:${unitId}`);
     check(ackRecord.authority === 'INDEPENDENT_POST_RENAME_OBSERVER', `OBSERVER_ACK_AUTHORITY_INVALID:${unitId}`);
     check(ackRecord.status === 'OBSERVER_VERIFIED_COMPLETED', `OBSERVER_ACK_STATUS_INVALID:${unitId}`);
-    check(ackRecord.eligibleForContinuation === true, `OBSERVER_ACK_ELIGIBILITY_INVALID:${unitId}`);
+    check(ackRecord.eligibleForContinuation === false, `OBSERVER_ACK_ELIGIBILITY_INVALID:${unitId}`);
     check(
       ackRecord.observerMode === 'LIVE_PARENT_OBSERVER' || ackRecord.observerMode === 'SYNTHETIC_TEST_OBSERVER',
       `OBSERVER_ACK_MODE_INVALID:${unitId}:${ackRecord.observerMode}`
@@ -2151,19 +2320,7 @@ export function createConfirmatoryStore({
     return freeze({ removed: true, existedBefore, obsPath });
   }
 
-  function verifyAuthoritativeUnitCompletion(unitId, {
-    expectedPacketSha256 = null,
-    expectedAttemptSha256 = null,
-    expectedTranscriptSha256 = null,
-    expectedFinalizationSha256 = null,
-    expectedObserverAckSha256 = null,
-    expectedObservedPostAckMs = null,
-    expectedInvocationId = null,
-    isDryRunForTestOnly = false,
-    requiredOnDisk = true,
-    allowedActiveLockInvocationId = null,
-  } = {}) {
-    // Reject any unit if an unresolved study.lock.json remains from another / crashed invocation.
+  function assertStudyLockClearOrOwned(unitId, allowedActiveLockInvocationId = null) {
     const lockPath = path.join(studyDir, 'study.lock.json');
     const lockProbe = statIfPresent(lockPath, fsOps);
     if (lockProbe.exists) {
@@ -2179,30 +2336,54 @@ export function createConfirmatoryStore({
         `PREDECESSOR_STUDY_LOCK_UNRESOLVED:${unitId}`
       );
     }
+  }
+
+  function corroborateContinuationGrantAbsence(unitId) {
+    const safe = unitId.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const grantPath = path.join(studyDir, 'process-evidence', `${safe}.continuation-grant.json`);
+    return corroborateRawAbsence(grantPath);
+  }
+
+  function verifyObserverAckForGrant(unitId, {
+    expectedPacketSha256 = null,
+    expectedAttemptSha256 = null,
+    expectedTranscriptSha256 = null,
+    expectedFinalizationSha256 = null,
+    expectedObserverAckSha256 = null,
+    expectedObservedPostAckMs = null,
+    expectedInvocationId = null,
+    isDryRunForTestOnly = false,
+    requiredOnDisk = true,
+    allowedActiveLockInvocationId = null,
+  } = {}) {
+    assertStudyLockClearOrOwned(unitId, allowedActiveLockInvocationId);
 
     const safe = unitId.replace(/[^a-zA-Z0-9._-]/g, '_');
     const attPath = path.join(studyDir, 'attempts', `attempt.${safe}.json`);
     const txPath = path.join(studyDir, 'process-evidence', `${safe}.process-transcript.json`);
     const finPath = path.join(studyDir, 'process-evidence', `${safe}.finalization.json`);
     const obsPath = path.join(studyDir, 'process-evidence', `${safe}.observer-ack.json`);
+    const grantPath = path.join(studyDir, 'process-evidence', `${safe}.continuation-grant.json`);
     const conflictPath = path.join(studyDir, 'process-evidence', `${safe}.finalization-conflict.json`);
 
     const attProbe = statIfPresent(attPath, fsOps);
     const txProbe = statIfPresent(txPath, fsOps);
     const finProbe = statIfPresent(finPath, fsOps);
     const obsProbe = statIfPresent(obsPath, fsOps);
+    const grantProbe = statIfPresent(grantPath, fsOps);
     const conflictProbe = statIfPresent(conflictPath, fsOps);
 
     const attExists = attProbe.exists;
     const txExists = txProbe.exists;
     const finExists = finProbe.exists;
     const obsExists = obsProbe.exists;
+    const grantExists = grantProbe.exists;
     const conflictExists = conflictProbe.exists;
 
     if (requiredOnDisk) {
       check(attExists, `PREDECESSOR_ATTEMPT_MISSING_ON_DISK:${unitId}`);
       check(txExists, `PREDECESSOR_TRANSCRIPT_MISSING_ON_DISK:${unitId}`);
-    } else if (!attExists && !txExists && !finExists && !obsExists && !conflictExists) {
+    } else if (!attExists && !txExists && !finExists && !obsExists && !grantExists && !conflictExists) {
       return null;
     } else {
       check(attExists && txExists, `PREDECESSOR_EVIDENCE_INCOMPLETE_ON_DISK:${unitId}`);
@@ -2259,7 +2440,7 @@ export function createConfirmatoryStore({
       } catch {
         throw new Error(`PREDECESSOR_FINALIZATION_CONFLICT:${unitId}`);
       }
-      if (obsExists || parsedConflict?.status !== 'REVOKED_ACK_REMOVED_DEFENSE_IN_DEPTH') {
+      if (obsExists || grantExists || parsedConflict?.status !== 'REVOKED_ACK_REMOVED_DEFENSE_IN_DEPTH') {
         throw new Error(`PREDECESSOR_FINALIZATION_CONFLICT:${unitId}`);
       }
     }
@@ -2299,7 +2480,7 @@ export function createConfirmatoryStore({
     const { finalizationHash, ...finBody } = parsedFin;
     check(typeof finalizationHash === 'string' && hash(finBody) === finalizationHash, `PREDECESSOR_FINALIZATION_SELF_HASH_MISMATCH:${unitId}`);
 
-    // Mandatory independent post-rename observer acknowledgment (provisional finalization alone NEVER suffices).
+    // Mandatory independent post-rename observer attestation (observer-ack alone NEVER grants continuation).
     check(obsExists, `PREDECESSOR_OBSERVER_ACK_MISSING_ON_DISK:${unitId}`);
     const obsStat = fsOps.lstatSync(obsPath);
     check(!obsStat.isSymbolicLink() && obsStat.isFile(), `PREDECESSOR_OBSERVER_ACK_UNSAFE:${unitId}`);
@@ -2318,7 +2499,7 @@ export function createConfirmatoryStore({
     check(parsedObs.format === OBSERVER_ACK_FORMAT, `PREDECESSOR_OBSERVER_ACK_FORMAT_INVALID:${unitId}`);
     check(parsedObs.authority === 'INDEPENDENT_POST_RENAME_OBSERVER', `PREDECESSOR_OBSERVER_ACK_AUTHORITY_INVALID:${unitId}`);
     check(parsedObs.status === 'OBSERVER_VERIFIED_COMPLETED', `PREDECESSOR_OBSERVER_ACK_NOT_VERIFIED:${unitId}:${parsedObs.status}`);
-    check(parsedObs.eligibleForContinuation === true, `PREDECESSOR_OBSERVER_ACK_NOT_ELIGIBLE:${unitId}`);
+    check(parsedObs.eligibleForContinuation === false, `PREDECESSOR_OBSERVER_ACK_SELF_CERTIFIED_FORBIDDEN:${unitId}`);
     check(parsedObs.unitId === unitId, `PREDECESSOR_OBSERVER_ACK_UNIT_MISMATCH:${unitId}`);
     if (expectedInvocationId != null) {
       check(parsedAtt.invocationId === expectedInvocationId, `PREDECESSOR_ATTEMPT_INVOCATION_MISMATCH:${unitId}`);
@@ -2381,7 +2562,6 @@ export function createConfirmatoryStore({
     check(typeof ackHash === 'string' && hash(obsBody) === ackHash, `PREDECESSOR_OBSERVER_ACK_SELF_HASH_MISMATCH:${unitId}`);
 
     return freeze({
-      authoritativeCommitPoint: AUTHORITATIVE_COMMIT_POINT,
       attempt: parsedAtt,
       transcript: parsedTx,
       finalization: parsedFin,
@@ -2391,6 +2571,160 @@ export function createConfirmatoryStore({
       finalizationSha256: actualFinSha,
       observerAckSha256: actualObsSha,
       observedPostAckElapsedMs: parsedObs.observedPostAckElapsedMs,
+      grantProbe,
+      grantPath,
+    });
+  }
+
+  function writeContinuationGrant(unitId, invocationId, grantRecord, { preCommitDeadlineCheck = null, isDryRunForTestOnly = false, allowedActiveLockInvocationId = null } = {}) {
+    const safeUnit = unitId.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const relPath = path.join('process-evidence', `${safeUnit}.continuation-grant.json`);
+    const absPath = path.resolve(studyDir, relPath);
+    if (statIfPresent(absPath, fsOps).exists) {
+      throw new Error(`CONTINUATION_GRANT_ALREADY_EXISTS:${unitId}`);
+    }
+    check(grantRecord && typeof grantRecord === 'object', `CONTINUATION_GRANT_INVALID:${unitId}`);
+    const verifiedObs = verifyObserverAckForGrant(unitId, {
+      expectedPacketSha256: grantRecord.packetSha256,
+      expectedAttemptSha256: grantRecord.attemptSha256,
+      expectedTranscriptSha256: grantRecord.transcriptSha256,
+      expectedFinalizationSha256: grantRecord.finalizationSha256,
+      expectedObserverAckSha256: grantRecord.observerAckSha256,
+      expectedObservedPostAckMs: grantRecord.observedPostAckElapsedMs,
+      expectedInvocationId: invocationId,
+      isDryRunForTestOnly,
+      requiredOnDisk: true,
+      allowedActiveLockInvocationId: allowedActiveLockInvocationId ?? invocationId,
+    });
+    verifyStudyIntegrity();
+    const { grantHash: _ignored, ...rest } = grantRecord;
+    const body = {
+      ...rest,
+      format: CONTINUATION_GRANT_FORMAT,
+      authority: 'AUTHORITATIVE_CONTINUATION_GRANT',
+      authoritativeCommitPoint: AUTHORITATIVE_COMMIT_POINT,
+      status: 'VERIFIED_COMPLETED',
+      eligibleForContinuation: true,
+      unitId,
+      invocationId,
+      packetSha256: verifiedObs.attempt.packetSha256,
+      attemptSha256: verifiedObs.attemptSha256,
+      transcriptSha256: verifiedObs.transcriptSha256,
+      finalizationSha256: verifiedObs.finalizationSha256,
+      observerAckSha256: verifiedObs.observerAckSha256,
+      observedPostAckElapsedMs: verifiedObs.observedPostAckElapsedMs,
+      observerMode: verifiedObs.observerAck.observerMode,
+      syntheticTestOnly: verifiedObs.observerAck.syntheticTestOnly === true,
+    };
+    const grantHash = hash(body);
+    const buf = serializeCompactCanonical({ ...body, grantHash });
+    const priorMeta = getInvocationMetadataBytes(unitId, invocationId);
+    check(
+      priorMeta + buf.length <= OPTION_C_SCHEMA_BOUNDS.maxMetadataBytesPerInvocation,
+      `INVOCATION_METADATA_CAP_EXCEEDED:${unitId}:${priorMeta + buf.length}`
+    );
+    reserveBytes(buf.length * 2, `CONTINUATION_GRANT:${relPath}`);
+    const written = writeAtomicBuffer(absPath, buf, { fsOps, beforeRenameHook, preCommitDeadlineCheck });
+    return freeze({
+      relPath,
+      absPath,
+      grantHash,
+      authoritativeCommitPoint: AUTHORITATIVE_COMMIT_POINT,
+      ...written,
+    });
+  }
+
+  function verifyAuthoritativeUnitCompletion(unitId, {
+    expectedPacketSha256 = null,
+    expectedAttemptSha256 = null,
+    expectedTranscriptSha256 = null,
+    expectedFinalizationSha256 = null,
+    expectedObserverAckSha256 = null,
+    expectedContinuationGrantSha256 = null,
+    expectedObservedPostAckMs = null,
+    expectedInvocationId = null,
+    isDryRunForTestOnly = false,
+    requiredOnDisk = true,
+    allowedActiveLockInvocationId = null,
+  } = {}) {
+    const base = verifyObserverAckForGrant(unitId, {
+      expectedPacketSha256,
+      expectedAttemptSha256,
+      expectedTranscriptSha256,
+      expectedFinalizationSha256,
+      expectedObserverAckSha256,
+      expectedObservedPostAckMs,
+      expectedInvocationId,
+      isDryRunForTestOnly,
+      requiredOnDisk,
+      allowedActiveLockInvocationId,
+    });
+    if (base == null) return null;
+
+    // Positive-only completion proof: missing, unreadable, invalid, or mismatched continuation-grant.json
+    // ALWAYS rejects continuation regardless of whether finalization-conflict.json is visible.
+    check(base.grantProbe.exists, `PREDECESSOR_CONTINUATION_GRANT_MISSING_ON_DISK:${unitId}`);
+    const grantStat = fsOps.lstatSync(base.grantPath);
+    check(!grantStat.isSymbolicLink() && grantStat.isFile(), `PREDECESSOR_CONTINUATION_GRANT_UNSAFE:${unitId}`);
+    const grantBuf = fsOps.readFileSync(base.grantPath);
+    const actualGrantSha = sha256Buffer(grantBuf);
+    if (expectedContinuationGrantSha256 != null) {
+      check(actualGrantSha === expectedContinuationGrantSha256, `PREDECESSOR_CONTINUATION_GRANT_DISK_HASH_MISMATCH:${unitId}`);
+    }
+    let parsedGrant;
+    try {
+      parsedGrant = JSON.parse(grantBuf.toString('utf8'));
+    } catch {
+      throw new Error(`PREDECESSOR_CONTINUATION_GRANT_MALFORMED_JSON:${unitId}`);
+    }
+    check(parsedGrant && typeof parsedGrant === 'object', `PREDECESSOR_CONTINUATION_GRANT_INVALID:${unitId}`);
+    check(parsedGrant.format === CONTINUATION_GRANT_FORMAT, `PREDECESSOR_CONTINUATION_GRANT_FORMAT_INVALID:${unitId}`);
+    check(parsedGrant.authority === 'AUTHORITATIVE_CONTINUATION_GRANT', `PREDECESSOR_CONTINUATION_GRANT_AUTHORITY_INVALID:${unitId}`);
+    check(parsedGrant.authoritativeCommitPoint === AUTHORITATIVE_COMMIT_POINT, `PREDECESSOR_CONTINUATION_GRANT_COMMIT_POINT_INVALID:${unitId}`);
+    check(parsedGrant.status === 'VERIFIED_COMPLETED', `PREDECESSOR_CONTINUATION_GRANT_STATUS_INVALID:${unitId}:${parsedGrant.status}`);
+    check(parsedGrant.eligibleForContinuation === true, `PREDECESSOR_CONTINUATION_GRANT_NOT_ELIGIBLE:${unitId}`);
+    check(parsedGrant.unitId === unitId, `PREDECESSOR_CONTINUATION_GRANT_UNIT_MISMATCH:${unitId}`);
+    check(parsedGrant.invocationId === base.attempt.invocationId, `PREDECESSOR_CONTINUATION_GRANT_INVOCATION_MISMATCH:${unitId}`);
+    if (expectedPacketSha256 != null) {
+      check(parsedGrant.packetSha256 === expectedPacketSha256, `PREDECESSOR_CONTINUATION_GRANT_PACKET_MISMATCH:${unitId}`);
+    }
+    check(parsedGrant.attemptSha256 === base.attemptSha256, `PREDECESSOR_CONTINUATION_GRANT_ATTEMPT_HASH_MISMATCH:${unitId}`);
+    check(parsedGrant.transcriptSha256 === base.transcriptSha256, `PREDECESSOR_CONTINUATION_GRANT_TRANSCRIPT_HASH_MISMATCH:${unitId}`);
+    check(parsedGrant.finalizationSha256 === base.finalizationSha256, `PREDECESSOR_CONTINUATION_GRANT_FINALIZATION_HASH_MISMATCH:${unitId}`);
+    check(parsedGrant.observerAckSha256 === base.observerAckSha256, `PREDECESSOR_CONTINUATION_GRANT_OBSERVER_ACK_HASH_MISMATCH:${unitId}`);
+    check(
+      typeof parsedGrant.observedPostAckElapsedMs === 'number' &&
+        Number.isFinite(parsedGrant.observedPostAckElapsedMs) &&
+        Math.abs(parsedGrant.observedPostAckElapsedMs - base.observedPostAckElapsedMs) <= 1e-9,
+      `PREDECESSOR_CONTINUATION_GRANT_TIMING_MISMATCH:${unitId}`
+    );
+    if (!isDryRunForTestOnly) {
+      check(
+        parsedGrant.observerMode === 'LIVE_PARENT_OBSERVER' && parsedGrant.syntheticTestOnly !== true,
+        `SYNTHETIC_CONTINUATION_GRANT_FORBIDDEN_IN_LIVE_MODE:${unitId}`
+      );
+    }
+    if (parsedGrant.observerMode === 'LIVE_PARENT_OBSERVER') {
+      check(base.attempt.executionMode === 'AUTHORIZED_CONFIRMATORY' && parsedGrant.syntheticTestOnly !== true, `PREDECESSOR_CONTINUATION_GRANT_MODE_MISMATCH:${unitId}`);
+    } else {
+      check(base.attempt.executionMode === 'SYNTHETIC_DRY_RUN' && parsedGrant.syntheticTestOnly === true, `PREDECESSOR_CONTINUATION_GRANT_MODE_MISMATCH:${unitId}`);
+    }
+    const { grantHash, ...grantBody } = parsedGrant;
+    check(typeof grantHash === 'string' && hash(grantBody) === grantHash, `PREDECESSOR_CONTINUATION_GRANT_SELF_HASH_MISMATCH:${unitId}`);
+
+    return freeze({
+      authoritativeCommitPoint: AUTHORITATIVE_COMMIT_POINT,
+      attempt: base.attempt,
+      transcript: base.transcript,
+      finalization: base.finalization,
+      observerAck: base.observerAck,
+      continuationGrant: parsedGrant,
+      attemptSha256: base.attemptSha256,
+      transcriptSha256: base.transcriptSha256,
+      finalizationSha256: base.finalizationSha256,
+      observerAckSha256: base.observerAckSha256,
+      continuationGrantSha256: actualGrantSha,
+      observedPostAckElapsedMs: base.observedPostAckElapsedMs,
     });
   }
 
@@ -2501,6 +2835,7 @@ export function createConfirmatoryStore({
           captureHash: seg.captureHash,
           finalizationSha256: verified.finalizationSha256,
           observerAckSha256: verified.observerAckSha256,
+          continuationGrantSha256: verified.continuationGrantSha256,
         });
       }
     }
@@ -2556,6 +2891,9 @@ export function createConfirmatoryStore({
     writeProcessTranscript,
     writeFinalizationRecord,
     writeObserverAck,
+    verifyObserverAckForGrant,
+    writeContinuationGrant,
+    corroborateContinuationGrantAbsence,
     removeUnverifiedObserverAck,
     writeFinalizationConflict,
     writeAndVerifyFinalizationConflict,

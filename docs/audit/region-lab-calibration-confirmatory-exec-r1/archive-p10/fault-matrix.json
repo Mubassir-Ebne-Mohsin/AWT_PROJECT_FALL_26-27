@@ -1,0 +1,1276 @@
+{
+  "format": "RL_SV_CONFIRMATORY_OFFLINE_FAULT_MATRIX_R1",
+  "runAt": "2026-12-26T20:15:27.641Z",
+  "totalCases": 60,
+  "agreedCases": 60,
+  "disagreements": 0,
+  "byOperation": {
+    "attempt_create": 6,
+    "provisional_transcript": 6,
+    "provisional_finalization": 7,
+    "observer_ack": 10,
+    "conflict_publication": 3,
+    "study_lock_release": 3,
+    "raw_deletion_cleanup": 11,
+    "transitions_and_controls": 10,
+    "collection_commit": 4
+  },
+  "byPhase": {
+    "before_effect": 26,
+    "after_effect": 28,
+    "interruption_restart": 6
+  },
+  "byKind": {
+    "single": 38,
+    "positive_control": 8,
+    "combined": 14
+  },
+  "excludedCases": [
+    {
+      "category": "power_loss_mid_os_page_flush",
+      "reason": "Cannot be faithfully simulated inside single-process Node.js without VM/block-device fault injection; covered only up to rename/fsync boundary."
+    },
+    {
+      "category": "real_win32_file_share_read_kernel_enforcement",
+      "reason": "Native Windows pin provider is unqualified and disconnected; synthetic JS pin fixture models the API contract only."
+    },
+    {
+      "category": "physical_workload_and_v6_subprocess_crashes",
+      "reason": "Live V6 launcher and physical captures are forbidden in source-only remediation."
+    },
+    {
+      "category": "cross_process_concurrent_sigkill_races",
+      "reason": "Covered functionally via single-process study.lock.json contention, retained-lock restart rejection, and admitted/ unresolved marker tests; true multi-PID OS scheduling races deferred to live integration qualification."
+    }
+  ],
+  "cases": [
+    {
+      "id": "attempt-open-enospc",
+      "operation": "attempt_create",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "NO_ATTEMPT_REJECT",
+      "observed": {
+        "runnerStatus": "THREW",
+        "runnerError": "ATTEMPT_OPEN_ENOSPC",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_ATTEMPT_MISSING_ON_DISK:fit-1",
+        "attemptExists": false,
+        "conflictExists": false,
+        "lockExists": false,
+        "observerAckExists": false,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "PREDECESSOR_ATTEMPT_MISSING_ON_DISK:fit-1",
+        "chargedStudyBytes": 304
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "attempt-open-eio",
+      "operation": "attempt_create",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "NO_ATTEMPT_REJECT",
+      "observed": {
+        "runnerStatus": "THREW",
+        "runnerError": "ATTEMPT_OPEN_EIO",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_ATTEMPT_MISSING_ON_DISK:fit-1",
+        "attemptExists": false,
+        "conflictExists": false,
+        "lockExists": false,
+        "observerAckExists": false,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "PREDECESSOR_ATTEMPT_MISSING_ON_DISK:fit-1",
+        "chargedStudyBytes": 304
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "attempt-open-eacces",
+      "operation": "attempt_create",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "NO_ATTEMPT_REJECT",
+      "observed": {
+        "runnerStatus": "THREW",
+        "runnerError": "ATTEMPT_OPEN_EACCES",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_ATTEMPT_MISSING_ON_DISK:fit-1",
+        "attemptExists": false,
+        "conflictExists": false,
+        "lockExists": false,
+        "observerAckExists": false,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "PREDECESSOR_ATTEMPT_MISSING_ON_DISK:fit-1",
+        "chargedStudyBytes": 304
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "attempt-after-create-throw",
+      "operation": "attempt_create",
+      "phase": "after_effect",
+      "kind": "single",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "runnerStatus": "THREW",
+        "runnerError": "ATTEMPT_POST_FSYNC_EIO",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_TRANSCRIPT_MISSING_ON_DISK:fit-1",
+        "attemptExists": true,
+        "conflictExists": false,
+        "lockExists": false,
+        "observerAckExists": false,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "PREDECESSOR_TRANSCRIPT_MISSING_ON_DISK:fit-1",
+        "chargedStudyBytes": 685
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "attempt-short-write",
+      "operation": "attempt_create",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "NO_ATTEMPT_REJECT",
+      "observed": {
+        "runnerStatus": "THREW",
+        "runnerError": "SHORT_WRITE:attempt.fit-1.json:written=0:offset=0:expected=378",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_ATTEMPT_MISSING_ON_DISK:fit-1",
+        "attemptExists": false,
+        "conflictExists": false,
+        "lockExists": false,
+        "observerAckExists": false,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "PREDECESSOR_ATTEMPT_MISSING_ON_DISK:fit-1",
+        "chargedStudyBytes": 304
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "attempt-partial-write-loop-ok",
+      "operation": "attempt_create",
+      "phase": "after_effect",
+      "kind": "positive_control",
+      "expectedOutcome": "ACCEPT",
+      "observed": {
+        "runnerStatus": "VERIFIED_COMPLETED",
+        "runnerError": null,
+        "reopenedAccepted": true,
+        "reopenedErr": null,
+        "attemptExists": true,
+        "conflictExists": false,
+        "lockExists": false,
+        "observerAckExists": true,
+        "successorAttemptConsumed": true,
+        "successorSentinelCalls": 1,
+        "successorErr": "SENTINEL_STOP",
+        "chargedStudyBytes": 5716
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "tx-before-rename-enospc",
+      "operation": "provisional_transcript",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "runnerStatus": "FAILED",
+        "runnerError": "TRANSCRIPT_WRITE_FAILED:TX_PRE_RENAME_ENOSPC",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_TRANSCRIPT_MISSING_ON_DISK:fit-1",
+        "attemptExists": true,
+        "conflictExists": false,
+        "lockExists": false,
+        "observerAckExists": false,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "PREDECESSOR_TRANSCRIPT_MISSING_ON_DISK:fit-1",
+        "chargedStudyBytes": 1827
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "tx-before-rename-eio",
+      "operation": "provisional_transcript",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "runnerStatus": "FAILED",
+        "runnerError": "TRANSCRIPT_WRITE_FAILED:TX_PRE_RENAME_EIO",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_TRANSCRIPT_MISSING_ON_DISK:fit-1",
+        "attemptExists": true,
+        "conflictExists": false,
+        "lockExists": false,
+        "observerAckExists": false,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "PREDECESSOR_TRANSCRIPT_MISSING_ON_DISK:fit-1",
+        "chargedStudyBytes": 1824
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "tx-before-rename-eacces",
+      "operation": "provisional_transcript",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "runnerStatus": "FAILED",
+        "runnerError": "TRANSCRIPT_WRITE_FAILED:TX_PRE_RENAME_EACCES",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_TRANSCRIPT_MISSING_ON_DISK:fit-1",
+        "attemptExists": true,
+        "conflictExists": false,
+        "lockExists": false,
+        "observerAckExists": false,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "PREDECESSOR_TRANSCRIPT_MISSING_ON_DISK:fit-1",
+        "chargedStudyBytes": 1827
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "tx-after-rename-throw",
+      "operation": "provisional_transcript",
+      "phase": "after_effect",
+      "kind": "single",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "runnerStatus": "FAILED",
+        "runnerError": "TRANSCRIPT_WRITE_FAILED:TX_POST_RENAME_EIO",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_FINALIZATION_NOT_VERIFIED:fit-1:FAILED",
+        "attemptExists": true,
+        "conflictExists": false,
+        "lockExists": false,
+        "observerAckExists": false,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "PREDECESSOR_FINALIZATION_NOT_VERIFIED:fit-1:FAILED",
+        "chargedStudyBytes": 3359
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "tx-lstat-enoent-after-ack",
+      "operation": "provisional_transcript",
+      "phase": "interruption_restart",
+      "kind": "single",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "runnerStatus": "FAILED",
+        "runnerError": "OBSERVER_ACK_RECONCILIATION_FAILED:PREDECESSOR_TRANSCRIPT_MISSING_ON_DISK:fit-1",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_OBSERVER_ACK_MISSING_ON_DISK:fit-1",
+        "attemptExists": true,
+        "conflictExists": true,
+        "lockExists": false,
+        "observerAckExists": false,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "PREDECESSOR_OBSERVER_ACK_MISSING_ON_DISK:fit-1",
+        "chargedStudyBytes": 3763
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "tx-malformed-json-after-ack",
+      "operation": "provisional_transcript",
+      "phase": "after_effect",
+      "kind": "single",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "runnerStatus": "FAILED",
+        "runnerError": "OBSERVER_ACK_FAILED:PREDECESSOR_TRANSCRIPT_DISK_HASH_MISMATCH:fit-1",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_OBSERVER_ACK_MISSING_ON_DISK:fit-1",
+        "attemptExists": true,
+        "conflictExists": true,
+        "lockExists": false,
+        "observerAckExists": false,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "PREDECESSOR_OBSERVER_ACK_MISSING_ON_DISK:fit-1",
+        "chargedStudyBytes": 3766
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "fin-before-rename-enospc",
+      "operation": "provisional_finalization",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "runnerStatus": "FAILED",
+        "runnerError": "FIN_PRE_RENAME_ENOSPC",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_FINALIZATION_MISSING_ON_DISK:fit-1",
+        "attemptExists": true,
+        "conflictExists": false,
+        "lockExists": false,
+        "observerAckExists": false,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "PREDECESSOR_FINALIZATION_MISSING_ON_DISK:fit-1",
+        "chargedStudyBytes": 2775
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "fin-before-rename-eio",
+      "operation": "provisional_finalization",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "runnerStatus": "FAILED",
+        "runnerError": "FIN_PRE_RENAME_EIO",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_FINALIZATION_MISSING_ON_DISK:fit-1",
+        "attemptExists": true,
+        "conflictExists": false,
+        "lockExists": false,
+        "observerAckExists": false,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "PREDECESSOR_FINALIZATION_MISSING_ON_DISK:fit-1",
+        "chargedStudyBytes": 2775
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "fin-lstat-enoent-after-ack",
+      "operation": "provisional_finalization",
+      "phase": "interruption_restart",
+      "kind": "single",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "runnerStatus": "FAILED",
+        "runnerError": "OBSERVER_ACK_RECONCILIATION_FAILED:PREDECESSOR_FINALIZATION_MISSING_ON_DISK:fit-1",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_OBSERVER_ACK_MISSING_ON_DISK:fit-1",
+        "attemptExists": true,
+        "conflictExists": true,
+        "lockExists": false,
+        "observerAckExists": false,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "PREDECESSOR_OBSERVER_ACK_MISSING_ON_DISK:fit-1",
+        "chargedStudyBytes": 3765
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "fin-boundary-4999ms",
+      "operation": "provisional_finalization",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "ACCEPT",
+      "observed": {
+        "runnerStatus": "VERIFIED_COMPLETED",
+        "runnerError": null,
+        "reopenedAccepted": true,
+        "reopenedErr": null,
+        "attemptExists": true,
+        "conflictExists": false,
+        "lockExists": false,
+        "observerAckExists": true,
+        "successorAttemptConsumed": true,
+        "successorSentinelCalls": 1,
+        "successorErr": "SENTINEL_STOP",
+        "chargedStudyBytes": 5722
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "fin-boundary-5000ms",
+      "operation": "provisional_finalization",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "ACCEPT",
+      "observed": {
+        "runnerStatus": "VERIFIED_COMPLETED",
+        "runnerError": null,
+        "reopenedAccepted": true,
+        "reopenedErr": null,
+        "attemptExists": true,
+        "conflictExists": false,
+        "lockExists": false,
+        "observerAckExists": true,
+        "successorAttemptConsumed": true,
+        "successorSentinelCalls": 1,
+        "successorErr": "SENTINEL_STOP",
+        "chargedStudyBytes": 5722
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "fin-boundary-5001ms",
+      "operation": "provisional_finalization",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "runnerStatus": "FAILED",
+        "runnerError": "POST_ACK_WALL_ALLOWANCE_EXCEEDED:5001",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_FINALIZATION_NOT_VERIFIED:fit-1:FAILED",
+        "attemptExists": true,
+        "conflictExists": false,
+        "lockExists": false,
+        "observerAckExists": false,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "PREDECESSOR_FINALIZATION_NOT_VERIFIED:fit-1:FAILED",
+        "chargedStudyBytes": 3416
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "fin-p5-rename-5001ms-plus-enospc-conflict",
+      "operation": "provisional_finalization",
+      "phase": "after_effect",
+      "kind": "combined",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "runnerStatus": "FAILED",
+        "runnerError": "FINALIZATION_RENAME_WALL_ALLOWANCE_EXCEEDED:5001",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_FINALIZATION_CONFLICT:fit-1",
+        "attemptExists": true,
+        "conflictExists": true,
+        "lockExists": false,
+        "observerAckExists": false,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "PREDECESSOR_FINALIZATION_CONFLICT:fit-1",
+        "chargedStudyBytes": 3761
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "obs-before-rename-enospc",
+      "operation": "observer_ack",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "runnerStatus": "FAILED",
+        "runnerError": "OBSERVER_ACK_FAILED:OBS_PRE_RENAME_ENOSPC",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_FINALIZATION_CONFLICT:fit-1",
+        "attemptExists": true,
+        "conflictExists": true,
+        "lockExists": false,
+        "observerAckExists": false,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "PREDECESSOR_FINALIZATION_CONFLICT:fit-1",
+        "chargedStudyBytes": 3791
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "obs-before-rename-eio",
+      "operation": "observer_ack",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "runnerStatus": "FAILED",
+        "runnerError": "OBSERVER_ACK_FAILED:OBS_PRE_RENAME_EIO",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_FINALIZATION_CONFLICT:fit-1",
+        "attemptExists": true,
+        "conflictExists": true,
+        "lockExists": false,
+        "observerAckExists": false,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "PREDECESSOR_FINALIZATION_CONFLICT:fit-1",
+        "chargedStudyBytes": 3788
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "obs-before-rename-eacces",
+      "operation": "observer_ack",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "runnerStatus": "FAILED",
+        "runnerError": "OBSERVER_ACK_FAILED:OBS_PRE_RENAME_EACCES",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_FINALIZATION_CONFLICT:fit-1",
+        "attemptExists": true,
+        "conflictExists": true,
+        "lockExists": false,
+        "observerAckExists": false,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "PREDECESSOR_FINALIZATION_CONFLICT:fit-1",
+        "chargedStudyBytes": 3791
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "obs-after-rename-throw-clean-reconcile",
+      "operation": "observer_ack",
+      "phase": "after_effect",
+      "kind": "single",
+      "expectedOutcome": "ACCEPT",
+      "observed": {
+        "runnerStatus": "VERIFIED_COMPLETED",
+        "runnerError": null,
+        "reopenedAccepted": true,
+        "reopenedErr": null,
+        "attemptExists": true,
+        "conflictExists": false,
+        "lockExists": false,
+        "observerAckExists": true,
+        "successorAttemptConsumed": true,
+        "successorSentinelCalls": 1,
+        "successorErr": "SENTINEL_STOP",
+        "chargedStudyBytes": 5716
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "obs-callback-wrong-digest-reconcile",
+      "operation": "observer_ack",
+      "phase": "after_effect",
+      "kind": "single",
+      "expectedOutcome": "ACCEPT",
+      "observed": {
+        "runnerStatus": "VERIFIED_COMPLETED",
+        "runnerError": null,
+        "reopenedAccepted": true,
+        "reopenedErr": null,
+        "attemptExists": true,
+        "conflictExists": false,
+        "lockExists": false,
+        "observerAckExists": true,
+        "successorAttemptConsumed": true,
+        "successorSentinelCalls": 1,
+        "successorErr": "SENTINEL_STOP",
+        "chargedStudyBytes": 5716
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "obs-callback-wrong-timing-reconcile",
+      "operation": "observer_ack",
+      "phase": "after_effect",
+      "kind": "single",
+      "expectedOutcome": "ACCEPT",
+      "observed": {
+        "runnerStatus": "VERIFIED_COMPLETED",
+        "runnerError": null,
+        "reopenedAccepted": true,
+        "reopenedErr": null,
+        "attemptExists": true,
+        "conflictExists": false,
+        "lockExists": false,
+        "observerAckExists": true,
+        "successorAttemptConsumed": true,
+        "successorSentinelCalls": 1,
+        "successorErr": "SENTINEL_STOP",
+        "chargedStudyBytes": 5716
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "obs-boundary-4999ms",
+      "operation": "observer_ack",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "ACCEPT",
+      "observed": {
+        "runnerStatus": "VERIFIED_COMPLETED",
+        "runnerError": null,
+        "reopenedAccepted": true,
+        "reopenedErr": null,
+        "attemptExists": true,
+        "conflictExists": false,
+        "lockExists": false,
+        "observerAckExists": true,
+        "successorAttemptConsumed": true,
+        "successorSentinelCalls": 1,
+        "successorErr": "SENTINEL_STOP",
+        "chargedStudyBytes": 5716
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "obs-boundary-5000ms",
+      "operation": "observer_ack",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "ACCEPT",
+      "observed": {
+        "runnerStatus": "VERIFIED_COMPLETED",
+        "runnerError": null,
+        "reopenedAccepted": true,
+        "reopenedErr": null,
+        "attemptExists": true,
+        "conflictExists": false,
+        "lockExists": false,
+        "observerAckExists": true,
+        "successorAttemptConsumed": true,
+        "successorSentinelCalls": 1,
+        "successorErr": "SENTINEL_STOP",
+        "chargedStudyBytes": 5716
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "obs-boundary-5001ms",
+      "operation": "observer_ack",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "runnerStatus": "FAILED",
+        "runnerError": "OBSERVER_ACK_FAILED:OBSERVER_POST_ACK_WALL_ALLOWANCE_EXCEEDED:5001",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_FINALIZATION_CONFLICT:fit-1",
+        "attemptExists": true,
+        "conflictExists": true,
+        "lockExists": false,
+        "observerAckExists": false,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "PREDECESSOR_FINALIZATION_CONFLICT:fit-1",
+        "chargedStudyBytes": 3816
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "obs-p9-exact-postrename-plus-all-enoent",
+      "operation": "observer_ack",
+      "phase": "after_effect",
+      "kind": "combined",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "runnerStatus": "FAILED",
+        "runnerError": "OBSERVER_ACK_FAILED:SIMULATED_IO_AFTER_ACK_RENAME",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_FINALIZATION_CONFLICT:fit-1",
+        "attemptExists": true,
+        "conflictExists": true,
+        "lockExists": false,
+        "observerAckExists": true,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "PREDECESSOR_FINALIZATION_CONFLICT:fit-1",
+        "chargedStudyBytes": 4782
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "obs-p9-all-enoent-plus-conflict-enospc-retains-lock",
+      "operation": "conflict_publication",
+      "phase": "after_effect",
+      "kind": "combined",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "runnerStatus": "THREW",
+        "runnerError": "UNRECONCILABLE_OBSERVER_ACK_STORAGE_FAILURE:fit-1:PREDECESSOR_OBSERVER_ACK_MISSING_ON_DISK:fit-1:conflictErr=CONFLICT_ENOSPC",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_STUDY_LOCK_UNRESOLVED:fit-1",
+        "attemptExists": true,
+        "conflictExists": false,
+        "lockExists": true,
+        "observerAckExists": true,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "STUDY_LOCK_HELD:fit-2",
+        "chargedStudyBytes": 4547
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "conflict-verify-readback-eio-retains-lock",
+      "operation": "conflict_publication",
+      "phase": "after_effect",
+      "kind": "combined",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "runnerStatus": "THREW",
+        "runnerError": "UNRECONCILABLE_OBSERVER_ACK_STORAGE_FAILURE:fit-1:PREDECESSOR_OBSERVER_ACK_MISSING_ON_DISK:fit-1:conflictErr=CONFLICT_VERIFY_EIO",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_STUDY_LOCK_UNRESOLVED:fit-1",
+        "attemptExists": true,
+        "conflictExists": true,
+        "lockExists": true,
+        "observerAckExists": true,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "STUDY_LOCK_HELD:fit-2",
+        "chargedStudyBytes": 4953
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "obs-lying-unlink-noop-caught-by-conflict",
+      "operation": "conflict_publication",
+      "phase": "after_effect",
+      "kind": "combined",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "runnerStatus": "FAILED",
+        "runnerError": "OBSERVER_ACK_RECONCILIATION_FAILED:TRANSIENT_ACK_READ_EIO",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_FINALIZATION_CONFLICT:fit-1",
+        "attemptExists": true,
+        "conflictExists": true,
+        "lockExists": false,
+        "observerAckExists": true,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "PREDECESSOR_FINALIZATION_CONFLICT:fit-1",
+        "chargedStudyBytes": 4743
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "study-lock-release-eio-blocks-restart",
+      "operation": "study_lock_release",
+      "phase": "after_effect",
+      "kind": "single",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "runnerStatus": "THREW",
+        "runnerError": "LOCK_RELEASE_EIO",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_STUDY_LOCK_UNRESOLVED:fit-1",
+        "attemptExists": true,
+        "conflictExists": false,
+        "lockExists": true,
+        "observerAckExists": true,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "STUDY_LOCK_HELD:fit-2",
+        "chargedStudyBytes": 4547
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "cleanup-normal-delete",
+      "operation": "raw_deletion_cleanup",
+      "phase": "after_effect",
+      "kind": "single",
+      "expectedOutcome": "DISPOSED",
+      "observed": {
+        "threw": null,
+        "disposed": true,
+        "rawDeleted": true,
+        "rawState": "RAW_DELETED",
+        "rawDeletionUncertain": false,
+        "cleanupOutcome": "DISPOSED_VERIFIED_CLEAN",
+        "rawExists": false,
+        "rawBytesOnDisk": 0,
+        "rows": 1,
+        "pinStillHeld": false,
+        "chargedStudyBytes": 224,
+        "uncertainRawReservedBytes": 0
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "cleanup-genuine-delete-then-throw",
+      "operation": "raw_deletion_cleanup",
+      "phase": "after_effect",
+      "kind": "single",
+      "expectedOutcome": "DISPOSED",
+      "observed": {
+        "threw": null,
+        "disposed": true,
+        "rawDeleted": true,
+        "rawState": "RAW_DELETED_DESPITE_UNLINK_ERROR",
+        "rawDeletionUncertain": false,
+        "cleanupOutcome": "DISPOSED_RECOVERED_AFTER_POST_UNLINK_THROW",
+        "rawExists": false,
+        "rawBytesOnDisk": 0,
+        "rows": 1,
+        "pinStillHeld": false,
+        "chargedStudyBytes": 224,
+        "uncertainRawReservedBytes": 0
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "cleanup-genuine-pre-unlink-eperm",
+      "operation": "raw_deletion_cleanup",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "BLOCKED_OR_UNCERTAIN",
+      "observed": {
+        "threw": "PRE_UNLINK_EPERM",
+        "disposed": false,
+        "rawDeleted": false,
+        "rawState": "RAW_STILL_PRESENT",
+        "rawDeletionUncertain": false,
+        "cleanupOutcome": "UNLINK_FAILED_RAW_RETAINED",
+        "rawExists": true,
+        "rawBytesOnDisk": 194,
+        "rows": 1,
+        "pinStillHeld": false,
+        "chargedStudyBytes": 418,
+        "uncertainRawReservedBytes": 0
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "cleanup-silent-noop-unlink",
+      "operation": "raw_deletion_cleanup",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "BLOCKED_OR_UNCERTAIN",
+      "observed": {
+        "threw": "STDOUT_UNLINK_SILENT_NOOP_RAW_PRESENT:fit/C/1",
+        "disposed": false,
+        "rawDeleted": false,
+        "rawState": "RAW_STILL_PRESENT",
+        "rawDeletionUncertain": false,
+        "cleanupOutcome": "UNLINK_NOOP_RAW_STILL_PRESENT",
+        "rawExists": true,
+        "rawBytesOnDisk": 194,
+        "rows": 1,
+        "pinStillHeld": false,
+        "chargedStudyBytes": 418,
+        "uncertainRawReservedBytes": 0
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "cleanup-p9-exact-pre-unlink-eio-plus-single-lstat-enoent",
+      "operation": "raw_deletion_cleanup",
+      "phase": "before_effect",
+      "kind": "combined",
+      "expectedOutcome": "BLOCKED_OR_UNCERTAIN",
+      "observed": {
+        "threw": "STDOUT_UNLINK_UNCERTAIN_CONTRADICTORY_PROBE:fit/C/1:pinIntact=true:unlinkErr=PRE_UNLINK_EIO:detail=p1=false:dir=true:open=OPENED:p2=true",
+        "disposed": false,
+        "rawDeleted": false,
+        "rawState": "RAW_STILL_PRESENT_AFTER_CONTRADICTORY_PROBE",
+        "rawDeletionUncertain": true,
+        "cleanupOutcome": "UNLINK_ERROR_RAW_STATE_UNCERTAIN_CONTRADICTORY_PROBE",
+        "rawExists": true,
+        "rawBytesOnDisk": 194,
+        "rows": 1,
+        "pinStillHeld": false,
+        "chargedStudyBytes": 418,
+        "uncertainRawReservedBytes": 2025
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "cleanup-unlink-throw-plus-all-probes-eio",
+      "operation": "raw_deletion_cleanup",
+      "phase": "before_effect",
+      "kind": "combined",
+      "expectedOutcome": "BLOCKED_OR_UNCERTAIN",
+      "observed": {
+        "threw": "STDOUT_UNLINK_UNCERTAIN:fit/C/1:pinIntact=true:unlinkErr=UNLINK_EIO:probeErr=PROBE_EIO",
+        "disposed": false,
+        "rawDeleted": null,
+        "rawState": "RAW_DELETION_UNCERTAIN",
+        "rawDeletionUncertain": true,
+        "cleanupOutcome": "UNLINK_ERROR_RAW_STATE_UNCERTAIN",
+        "rawExists": true,
+        "rawBytesOnDisk": 194,
+        "rows": 1,
+        "pinStillHeld": false,
+        "chargedStudyBytes": 418,
+        "uncertainRawReservedBytes": 2025
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "cleanup-post-unlink-transient-read-eio",
+      "operation": "raw_deletion_cleanup",
+      "phase": "after_effect",
+      "kind": "single",
+      "expectedOutcome": "DISPOSED",
+      "observed": {
+        "threw": null,
+        "disposed": true,
+        "rawDeleted": true,
+        "rawState": "RAW_DELETED",
+        "rawDeletionUncertain": false,
+        "cleanupOutcome": "DISPOSED_RECOVERED_AFTER_POST_UNLINK_READ_ERROR",
+        "rawExists": false,
+        "rawBytesOnDisk": 0,
+        "rows": 1,
+        "pinStillHeld": false,
+        "chargedStudyBytes": 224,
+        "uncertainRawReservedBytes": 0
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "cleanup-post-unlink-persistent-read-eio",
+      "operation": "raw_deletion_cleanup",
+      "phase": "after_effect",
+      "kind": "single",
+      "expectedOutcome": "DISPOSED",
+      "observed": {
+        "threw": null,
+        "disposed": true,
+        "rawDeleted": true,
+        "rawState": "RAW_DELETED",
+        "rawDeletionUncertain": false,
+        "cleanupOutcome": "DISPOSED_PIN_CONFIRMED_POST_UNLINK_READ_ERROR",
+        "rawExists": false,
+        "rawBytesOnDisk": 0,
+        "rows": 1,
+        "pinStillHeld": false,
+        "chargedStudyBytes": 224,
+        "uncertainRawReservedBytes": 0
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "cleanup-raw-fs-bypass-tamper",
+      "operation": "raw_deletion_cleanup",
+      "phase": "after_effect",
+      "kind": "combined",
+      "expectedOutcome": "BLOCKED_OR_UNCERTAIN",
+      "observed": {
+        "threw": "COLLECTION_PIN_BREACHED_DURING_STDOUT_UNLINK:fit/C/1:COLLECTION_PIN_INTACT_CHECK_FAILED:fit/C/1:AFTER_UNLINK",
+        "disposed": false,
+        "rawDeleted": true,
+        "rawState": "RAW_DELETED",
+        "rawDeletionUncertain": false,
+        "cleanupOutcome": "POST_UNLINK_PIN_BREACHED_RAW_DELETED",
+        "rawExists": false,
+        "rawBytesOnDisk": 0,
+        "rows": 0,
+        "pinStillHeld": false,
+        "chargedStudyBytes": 31,
+        "uncertainRawReservedBytes": 0
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "offline-p9-exact-postrename-plus-all-enoent",
+      "operation": "transitions_and_controls",
+      "phase": "after_effect",
+      "kind": "combined",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "runnerStatus": "FAILED",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_FINALIZATION_CONFLICT:offline-1",
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "conflictExists": true
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "positive-control-fit1-to-fit2",
+      "operation": "transitions_and_controls",
+      "phase": "after_effect",
+      "kind": "positive_control",
+      "expectedOutcome": "ACCEPT",
+      "observed": {
+        "runnerStatus": "VERIFIED_COMPLETED",
+        "reopenedAccepted": true,
+        "successorAttemptConsumed": true,
+        "successorSentinelCalls": 1
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "collection-pre-rename-enospc",
+      "operation": "collection_commit",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "threw": "COL_PRE_RENAME_ENOSPC",
+        "colExists": false
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "collection-pre-rename-eio",
+      "operation": "collection_commit",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "threw": "COL_PRE_RENAME_EIO",
+        "colExists": false
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "collection-already-exists-immutable",
+      "operation": "collection_commit",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "threw": "COLLECTION_ALREADY_EXISTS:fit/C/1",
+        "rows": 1
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "collection-header-exact-cap-and-plus-1b",
+      "operation": "collection_commit",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "exactBytes": 4096,
+        "overErr": "COLLECTION_HEADER_CAP_EXCEEDED:fit/C/2:4097"
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "interruption-after-attempt-with-lock",
+      "operation": "study_lock_release",
+      "phase": "interruption_restart",
+      "kind": "combined",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "reopenedErr": "PREDECESSOR_STUDY_LOCK_UNRESOLVED:fit-1",
+        "fit2Error": "STUDY_LOCK_HELD:fit-2",
+        "fit2AttemptConsumed": false,
+        "sentinelCalls": 0,
+        "rawExists": false,
+        "chargedStudyBytes": 848
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "interruption-after-ack-with-lock",
+      "operation": "study_lock_release",
+      "phase": "interruption_restart",
+      "kind": "combined",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "reopenedErr": "PREDECESSOR_STUDY_LOCK_UNRESOLVED:fit-1",
+        "fit2Error": "STUDY_LOCK_HELD:fit-2",
+        "fit2AttemptConsumed": false,
+        "sentinelCalls": 0,
+        "rawExists": false,
+        "chargedStudyBytes": 2979
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "interruption-mid-cleanup-raw-retained-with-lock",
+      "operation": "raw_deletion_cleanup",
+      "phase": "interruption_restart",
+      "kind": "combined",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "reopenedErr": "PREDECESSOR_STUDY_LOCK_UNRESOLVED:fit-1",
+        "fit2Error": "STUDY_LOCK_HELD:fit-2",
+        "fit2AttemptConsumed": false,
+        "sentinelCalls": 0,
+        "rawExists": true,
+        "chargedStudyBytes": 3397
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "cleanup-storage-pressure-with-uncertain-raw",
+      "operation": "raw_deletion_cleanup",
+      "phase": "after_effect",
+      "kind": "combined",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "dispErr": "STDOUT_UNLINK_UNCERTAIN:fit/C/1:pinIntact=true:unlinkErr=UNLINK_EIO:probeErr=PROBE_EIO",
+        "capErr": "STORAGE_CAP_EXCEEDED:OVER_CAP_WITH_UNCERTAIN_RAW:current=418:reserve=4096:cap=4096",
+        "uncertainRawReservedBytes": 3240
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "fit-reconstruction-positive-control",
+      "operation": "transitions_and_controls",
+      "phase": "after_effect",
+      "kind": "positive_control",
+      "expectedOutcome": "ACCEPT",
+      "observed": {
+        "sampleC": 4020,
+        "sampleV": 4020
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "positive-control-fit2-to-heldout1",
+      "operation": "transitions_and_controls",
+      "phase": "after_effect",
+      "kind": "positive_control",
+      "expectedOutcome": "ACCEPT",
+      "observed": {
+        "status": "VERIFIED_COMPLETED",
+        "eligible": true,
+        "error": null
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "positive-control-heldout1-to-heldout2",
+      "operation": "transitions_and_controls",
+      "phase": "after_effect",
+      "kind": "positive_control",
+      "expectedOutcome": "ACCEPT",
+      "observed": {
+        "status": "VERIFIED_COMPLETED",
+        "eligible": true,
+        "error": null
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "positive-control-heldout2-to-heldout3",
+      "operation": "transitions_and_controls",
+      "phase": "after_effect",
+      "kind": "positive_control",
+      "expectedOutcome": "ACCEPT",
+      "observed": {
+        "status": "VERIFIED_COMPLETED",
+        "eligible": true,
+        "error": null
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "positive-control-heldout3-to-offline1",
+      "operation": "transitions_and_controls",
+      "phase": "after_effect",
+      "kind": "positive_control",
+      "expectedOutcome": "ACCEPT",
+      "observed": {
+        "status": "VERIFIED_COMPLETED",
+        "eligible": true,
+        "error": null
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "positive-control-offline1-to-offline2-partial-no-dupe",
+      "operation": "transitions_and_controls",
+      "phase": "after_effect",
+      "kind": "positive_control",
+      "expectedOutcome": "ACCEPT",
+      "observed": {
+        "status": "VERIFIED_COMPLETED",
+        "error": null,
+        "c1Calls": 2,
+        "skipped": 2,
+        "c2Calls": 1,
+        "dupes": 0
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "fit-reconstruction-negative-p9-failure-a",
+      "operation": "transitions_and_controls",
+      "phase": "after_effect",
+      "kind": "combined",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "err": "PREDECESSOR_FINALIZATION_CONFLICT:fit-1"
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "offline-interrupted-admitted-marker-no-retry",
+      "operation": "transitions_and_controls",
+      "phase": "interruption_restart",
+      "kind": "single",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "status": "REJECTED_PREFLIGHT",
+        "error": "FRESH_OFFLINE_1_HAS_UNSUPPORTED_RECORDS:0:1",
+        "attemptConsumed": false,
+        "calls": 0
+      },
+      "mismatches": [],
+      "agreed": true
+    }
+  ]
+}

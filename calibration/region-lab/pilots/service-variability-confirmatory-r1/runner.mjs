@@ -182,6 +182,7 @@ export function verifyContinuationApproval(contReceipt, {
   expectedPriorTranscriptSha256,
   expectedPriorFinalizationSha256,
   expectedPriorObserverAckSha256,
+  expectedPriorContinuationGrantSha256,
   expectedPriorObservedPostAckMs = null,
   isDryRunForTestOnly = false,
 }) {
@@ -211,6 +212,11 @@ export function verifyContinuationApproval(contReceipt, {
     'CONTINUATION_OBSERVER_ACK_HASH_REQUIRED'
   );
   check(contReceipt.priorObserverAckSha256 === expectedPriorObserverAckSha256, 'CONTINUATION_OBSERVER_ACK_HASH_MISMATCH');
+  check(
+    typeof contReceipt.priorContinuationGrantSha256 === 'string' && /^[a-f0-9]{64}$/.test(contReceipt.priorContinuationGrantSha256),
+    'CONTINUATION_GRANT_HASH_REQUIRED'
+  );
+  check(contReceipt.priorContinuationGrantSha256 === expectedPriorContinuationGrantSha256, 'CONTINUATION_GRANT_HASH_MISMATCH');
   check(
     typeof contReceipt.priorObservedPostAckMs === 'number' &&
       Number.isFinite(contReceipt.priorObservedPostAckMs) &&
@@ -269,6 +275,7 @@ function verifyPredecessorOnDisk(
     expectedTranscriptSha256: priorBatchEvidence.transcriptSha256,
     expectedFinalizationSha256: priorBatchEvidence.finalizationSha256,
     expectedObserverAckSha256: priorBatchEvidence.observerAckSha256,
+    expectedContinuationGrantSha256: priorBatchEvidence.continuationGrantSha256,
     expectedObservedPostAckMs: priorBatchEvidence.observedPostAckMs ?? null,
     isDryRunForTestOnly,
     requiredOnDisk: true,
@@ -359,7 +366,7 @@ export function recordIndependentObserverAck({
     {
       authority: 'INDEPENDENT_POST_RENAME_OBSERVER',
       status: 'OBSERVER_VERIFIED_COMPLETED',
-      eligibleForContinuation: true,
+      eligibleForContinuation: false,
       observerMode,
       syntheticTestOnly,
       observerId,
@@ -394,21 +401,24 @@ function isDeterministicValidationError(msg) {
   }
   return (
     msg.startsWith('PREDECESSOR_OBSERVER_ACK_') ||
+    msg.startsWith('PREDECESSOR_CONTINUATION_GRANT_') ||
     msg.startsWith('PREDECESSOR_FINALIZATION_') ||
     msg.startsWith('PREDECESSOR_ATTEMPT_') ||
     msg.startsWith('PREDECESSOR_TRANSCRIPT_') ||
     msg.startsWith('SYNTHETIC_OBSERVER_ACK_FORBIDDEN_IN_LIVE_MODE') ||
+    msg.startsWith('SYNTHETIC_CONTINUATION_GRANT_FORBIDDEN_IN_LIVE_MODE') ||
     msg.startsWith('STUDY_BYTE_CAP_EXCEEDED')
   );
 }
 
 /**
  * Single authoritative completion reconciliation executed under exclusive `studyLock`.
- * Commit point: `OBSERVER_ACK_ATOMIC_RENAME` — once a precondition-verified `observer-ack.json`
- * is atomically renamed into place, any subsequent I/O error, callback throw, or callback return
- * mismatch reconciles from disk to the exact same verified completion (preserving diagnostics in
- * `postPublishDiagnostic`). Conversely, a FAILED/ineligible return must NEVER coexist with an
- * accepted durable ack on disk.
+ * Commit point: `CONTINUATION_GRANT_ATOMIC_RENAME` — positive-only authorization proof.
+ * `observer-ack.json` alone NEVER authorizes continuation (`eligibleForContinuation: false`).
+ * Only after disk verification passes does the runner atomically publish `continuation-grant.json`.
+ * If pre-grant checks fail, no grant is created; a verified conflict record (or retained `study.lock.json`)
+ * is persisted as defense-in-depth, and absence of a valid grant guarantees fail-closed continuation even
+ * if a conflict lookup returns `ENOENT` or the conflict file is deleted.
  */
 function reconcileObserverCompletion({
   store,
@@ -418,6 +428,7 @@ function reconcileObserverCompletion({
   attemptSha256,
   finalized,
   activeObserver,
+  clock,
   postAckStartMs,
   isDryRunForTestOnly,
   onUnreconcilableFailure = null,
@@ -440,11 +451,11 @@ function reconcileObserverCompletion({
     obsErr = err;
   }
 
-  let verified = null;
+  let verifiedObs = null;
   let recErr = null;
   try {
     // Reconcile strictly from durable disk evidence — NEVER pass untrusted callback digest/timing.
-    verified = store.verifyAuthoritativeUnitCompletion(unitId, {
+    verifiedObs = store.verifyObserverAckForGrant(unitId, {
       expectedPacketSha256: packetSha256,
       expectedAttemptSha256: attemptSha256,
       expectedTranscriptSha256: finalized.transcriptSha256,
@@ -459,163 +470,258 @@ function reconcileObserverCompletion({
     recErr = err;
   }
 
-  if (verified != null && recErr == null) {
-    if (obsErr == null) {
-      const digestMatch = obsRes != null && obsRes.observerAckSha256 === verified.observerAckSha256;
-      const timingMatch =
-        obsRes != null &&
-        typeof obsRes.observedPostAckElapsedMs === 'number' &&
-        Math.abs(obsRes.observedPostAckElapsedMs - verified.observedPostAckElapsedMs) <= 1e-9;
-      if (digestMatch && timingMatch) {
-        return freeze({
-          status: 'VERIFIED_COMPLETED',
-          eligibleForContinuation: true,
-          observerAckSha256: verified.observerAckSha256,
-          observedPostAckElapsedMs: verified.observedPostAckElapsedMs,
-          error: null,
-          postPublishDiagnostic: null,
-          observerReconciliation: freeze({
-            outcome: 'PUBLISHED_CLEAN',
-            authoritativeCommitPoint: AUTHORITATIVE_COMMIT_POINT,
-            publicationFailed: false,
-            reconciledFromDisk: true,
-            callbackMismatch: false,
-            postPublishError: null,
-          }),
-        });
-      }
-      const mismatchDetail = `OBSERVER_CALLBACK_RETURN_MISMATCH_DISK:digestMatch=${digestMatch}:timingMatch=${timingMatch}:returnedSha=${String(obsRes?.observerAckSha256 ?? null)}:diskSha=${verified.observerAckSha256}:returnedMs=${String(obsRes?.observedPostAckElapsedMs ?? null)}:diskMs=${verified.observedPostAckElapsedMs}`;
-      return freeze({
-        status: 'VERIFIED_COMPLETED',
-        eligibleForContinuation: true,
-        observerAckSha256: verified.observerAckSha256,
-        observedPostAckElapsedMs: verified.observedPostAckElapsedMs,
-        error: null,
-        postPublishDiagnostic: mismatchDetail,
-        observerReconciliation: freeze({
-          outcome: 'RECONCILED_PUBLISHED_AFTER_CALLBACK_RETURN_MISMATCH',
-          authoritativeCommitPoint: AUTHORITATIVE_COMMIT_POINT,
-          publicationFailed: false,
-          reconciledFromDisk: true,
-          callbackMismatch: true,
-          postPublishError: mismatchDetail,
-        }),
-      });
-    }
-    const postErrMsg = String(obsErr?.message ?? obsErr);
-    return freeze({
-      status: 'VERIFIED_COMPLETED',
-      eligibleForContinuation: true,
-      observerAckSha256: verified.observerAckSha256,
-      observedPostAckElapsedMs: verified.observedPostAckElapsedMs,
-      error: null,
-      postPublishDiagnostic: postErrMsg,
-      observerReconciliation: freeze({
-        outcome: 'RECONCILED_PUBLISHED_AFTER_POST_PUBLISH_ERROR',
-        authoritativeCommitPoint: AUTHORITATIVE_COMMIT_POINT,
-        publicationFailed: false,
-        reconciledFromDisk: true,
-        postPublishError: postErrMsg,
-      }),
-    });
-  }
-
-  const recMsg = String(recErr?.message ?? recErr ?? '');
-  const obsMsg = obsErr != null ? String(obsErr?.message ?? obsErr) : null;
   const writeVerifiedConflict = typeof store.writeAndVerifyFinalizationConflict === 'function'
     ? store.writeAndVerifyFinalizationConflict
     : store.writeFinalizationConflict;
 
-  // Unconditional durable-decision invariant (P10):
-  // NEVER trust obsErr, ENOENT, or a missing conflict file alone as proof that no ack exists.
-  // Every FAILED return MUST be backed by a durably written AND read-back-verified finalization-conflict.json.
-  // If persisting or verifying that conflict fails, retain study.lock.json so every consumer fails closed after restart.
-  const isAckMissingErr = recMsg.startsWith('PREDECESSOR_OBSERVER_ACK_MISSING_ON_DISK');
-  const isValidationFailure = !isAckMissingErr && isDeterministicValidationError(recMsg);
-  let ackRemoved = false;
-  let removeErrMsg = null;
-  try {
-    const remRes = store.removeUnverifiedObserverAck(unitId);
-    ackRemoved = remRes?.existedBefore === true && remRes?.removed === true;
-  } catch (remErr) {
-    ackRemoved = false;
-    removeErrMsg = String(remErr?.message ?? remErr);
-  }
-
-  let conflictStatus;
-  let outcome;
-  let errorText;
-  let ackAbsenceProven;
-  let reconciledFromDisk;
-  if (ackRemoved) {
-    conflictStatus = 'REVOKED_ACK_REMOVED_DEFENSE_IN_DEPTH';
-    outcome = isValidationFailure ? 'PUBLICATION_INVALID_ON_DISK' : 'RECONCILIATION_FAILED_ACK_REMOVED';
-    errorText = isValidationFailure
-      ? `OBSERVER_ACK_FAILED:${recMsg}`
-      : `OBSERVER_ACK_RECONCILIATION_FAILED:${recMsg}`;
-    ackAbsenceProven = true;
-    reconciledFromDisk = isValidationFailure;
-  } else if (isAckMissingErr && obsErr != null) {
-    conflictStatus = 'REVOKED_OBSERVER_PUBLICATION_FAILED_OR_UNVERIFIED';
-    outcome = 'PUBLICATION_FAILED_NO_ACK';
-    errorText = `OBSERVER_ACK_FAILED:${obsMsg ?? recMsg}`;
-    ackAbsenceProven = false;
-    reconciledFromDisk = false;
-  } else if (isAckMissingErr) {
-    conflictStatus = 'REVOKED_UNVERIFIED_OBSERVER_LOOKUP';
-    outcome = 'RECONCILIATION_FAILED_CONFLICT_RECORDED';
-    errorText = `OBSERVER_ACK_RECONCILIATION_FAILED:${recMsg}`;
-    ackAbsenceProven = false;
-    reconciledFromDisk = false;
-  } else {
-    conflictStatus = isValidationFailure ? 'REVOKED_INVALID_RECONCILIATION' : 'REVOKED_RECONCILIATION_FAILURE';
-    outcome = 'RECONCILIATION_FAILED_CONFLICT_RECORDED';
-    errorText = isValidationFailure
-      ? `OBSERVER_ACK_FAILED:${recMsg}`
-      : `OBSERVER_ACK_RECONCILIATION_FAILED:${recMsg}`;
-    ackAbsenceProven = false;
-    reconciledFromDisk = false;
-  }
-
-  try {
-    const conflictWritten = writeVerifiedConflict(unitId, invocationId, {
-      format: FINALIZATION_CONFLICT_FORMAT,
-      status: conflictStatus,
-      packetSha256,
-      reconciliationError: recMsg,
-      observerError: obsMsg,
-      ackRemoved,
-      removeError: removeErrMsg,
-    });
-    return freeze({
-      status: 'FAILED',
-      eligibleForContinuation: false,
-      observerAckSha256: null,
-      observedPostAckElapsedMs: null,
-      error: errorText,
-      postPublishDiagnostic: obsMsg,
-      observerReconciliation: freeze({
-        outcome,
-        durableDecision: 'FAILED_CONFLICT_RECORDED',
-        conflictRecorded: true,
-        conflictSha256: conflictWritten?.sha256 ?? null,
-        ackAbsenceProven,
-        authoritativeCommitPoint: AUTHORITATIVE_COMMIT_POINT,
-        publicationFailed: true,
-        reconciledFromDisk,
-        postPublishError: obsMsg,
-        reconciliationError: recMsg,
-        removeError: removeErrMsg,
-      }),
-    });
-  } catch (conflictErr) {
-    if (typeof onUnreconcilableFailure === 'function') {
-      onUnreconcilableFailure(conflictErr);
+  function failWithDurableConflict(recMsg, obsMsg) {
+    const isAckMissingErr = recMsg.startsWith('PREDECESSOR_OBSERVER_ACK_MISSING_ON_DISK');
+    const isValidationFailure = !isAckMissingErr && isDeterministicValidationError(recMsg);
+    let ackRemoved = false;
+    let removeErrMsg = null;
+    try {
+      const remRes = store.removeUnverifiedObserverAck(unitId);
+      ackRemoved = remRes?.existedBefore === true && remRes?.removed === true;
+    } catch (remErr) {
+      ackRemoved = false;
+      removeErrMsg = String(remErr?.message ?? remErr);
     }
-    throw new Error(
-      `UNRECONCILABLE_OBSERVER_ACK_STORAGE_FAILURE:${unitId}:${recMsg}:conflictErr=${String(conflictErr?.message ?? conflictErr)}`
+
+    let conflictStatus;
+    let outcome;
+    let errorText;
+    let ackAbsenceProven;
+    let reconciledFromDisk;
+    if (ackRemoved) {
+      conflictStatus = 'REVOKED_ACK_REMOVED_DEFENSE_IN_DEPTH';
+      outcome = isValidationFailure ? 'PUBLICATION_INVALID_ON_DISK' : 'RECONCILIATION_FAILED_ACK_REMOVED';
+      errorText = isValidationFailure
+        ? `OBSERVER_ACK_FAILED:${recMsg}`
+        : `OBSERVER_ACK_RECONCILIATION_FAILED:${recMsg}`;
+      ackAbsenceProven = true;
+      reconciledFromDisk = isValidationFailure;
+    } else if (isAckMissingErr && obsErr != null) {
+      conflictStatus = 'REVOKED_OBSERVER_PUBLICATION_FAILED_OR_UNVERIFIED';
+      outcome = 'PUBLICATION_FAILED_NO_ACK';
+      errorText = `OBSERVER_ACK_FAILED:${obsMsg ?? recMsg}`;
+      ackAbsenceProven = false;
+      reconciledFromDisk = false;
+    } else if (isAckMissingErr) {
+      conflictStatus = 'REVOKED_UNVERIFIED_OBSERVER_LOOKUP';
+      outcome = 'RECONCILIATION_FAILED_CONFLICT_RECORDED';
+      errorText = `OBSERVER_ACK_RECONCILIATION_FAILED:${recMsg}`;
+      ackAbsenceProven = false;
+      reconciledFromDisk = false;
+    } else {
+      conflictStatus = isValidationFailure ? 'REVOKED_INVALID_RECONCILIATION' : 'REVOKED_RECONCILIATION_FAILURE';
+      outcome = 'RECONCILIATION_FAILED_CONFLICT_RECORDED';
+      errorText = isValidationFailure
+        ? `OBSERVER_ACK_FAILED:${recMsg}`
+        : `OBSERVER_ACK_RECONCILIATION_FAILED:${recMsg}`;
+      ackAbsenceProven = false;
+      reconciledFromDisk = false;
+    }
+
+    try {
+      const conflictWritten = writeVerifiedConflict(unitId, invocationId, {
+        format: FINALIZATION_CONFLICT_FORMAT,
+        status: conflictStatus,
+        packetSha256,
+        reconciliationError: recMsg,
+        observerError: obsMsg,
+        ackRemoved,
+        removeError: removeErrMsg,
+      });
+      return freeze({
+        status: 'FAILED',
+        eligibleForContinuation: false,
+        observerAckSha256: null,
+        continuationGrantSha256: null,
+        observedPostAckElapsedMs: null,
+        error: errorText,
+        postPublishDiagnostic: obsMsg,
+        observerReconciliation: freeze({
+          outcome,
+          durableDecision: 'FAILED_CONFLICT_RECORDED',
+          conflictRecorded: true,
+          conflictSha256: conflictWritten?.sha256 ?? null,
+          ackAbsenceProven,
+          authoritativeCommitPoint: AUTHORITATIVE_COMMIT_POINT,
+          publicationFailed: true,
+          reconciledFromDisk,
+          postPublishError: obsMsg,
+          reconciliationError: recMsg,
+          removeError: removeErrMsg,
+        }),
+      });
+    } catch (conflictErr) {
+      if (typeof onUnreconcilableFailure === 'function') {
+        onUnreconcilableFailure(conflictErr);
+      }
+      throw new Error(
+        `UNRECONCILABLE_OBSERVER_ACK_STORAGE_FAILURE:${unitId}:${recMsg}:conflictErr=${String(conflictErr?.message ?? conflictErr)}`
+      );
+    }
+  }
+
+  if (verifiedObs == null || recErr != null) {
+    return failWithDurableConflict(
+      String(recErr?.message ?? recErr ?? ''),
+      obsErr != null ? String(obsErr?.message ?? obsErr) : null
     );
   }
+
+  // Publish the positive-only continuation grant atomically AFTER all observer & integrity checks pass.
+  let grantWritten = null;
+  let grantErr = null;
+  try {
+    grantWritten = store.writeContinuationGrant(
+      unitId,
+      invocationId,
+      {
+        packetSha256,
+        attemptSha256,
+        transcriptSha256: finalized.transcriptSha256,
+        finalizationSha256: finalized.finalizationSha256,
+        observerAckSha256: verifiedObs.observerAckSha256,
+        observedPostAckElapsedMs: verifiedObs.observedPostAckElapsedMs,
+      },
+      {
+        isDryRunForTestOnly,
+        allowedActiveLockInvocationId: invocationId,
+        preCommitDeadlineCheck:
+          clock != null && typeof postAckStartMs === 'number'
+            ? () => {
+                const elapsed = clock.nowMs() - postAckStartMs;
+                check(
+                  elapsed >= 0 && elapsed >= verifiedObs.observedPostAckElapsedMs,
+                  `CONTINUATION_GRANT_CLOCK_REGRESSION:${elapsed}`
+                );
+                check(
+                  elapsed <= CONFIRMATORY_LIMITS.supervisorAckAllowanceMs,
+                  `CONTINUATION_GRANT_POST_ACK_WALL_ALLOWANCE_EXCEEDED:${elapsed}`
+                );
+              }
+            : null,
+      }
+    );
+  } catch (err) {
+    grantErr = err;
+  }
+
+  if (grantErr != null) {
+    // Post-rename ambiguity: check if the authoritative grant actually landed on disk cleanly.
+    try {
+      const reconciledGrant = store.verifyAuthoritativeUnitCompletion(unitId, {
+        expectedPacketSha256: packetSha256,
+        expectedAttemptSha256: attemptSha256,
+        expectedTranscriptSha256: finalized.transcriptSha256,
+        expectedFinalizationSha256: finalized.finalizationSha256,
+        expectedObserverAckSha256: verifiedObs.observerAckSha256,
+        expectedInvocationId: invocationId,
+        isDryRunForTestOnly,
+        requiredOnDisk: true,
+        allowedActiveLockInvocationId: invocationId,
+      });
+      const diagParts = [];
+      if (obsErr != null) diagParts.push(String(obsErr?.message ?? obsErr));
+      diagParts.push(`GRANT_POST_PUBLISH_ERROR:${String(grantErr?.message ?? grantErr)}`);
+      return freeze({
+        status: 'VERIFIED_COMPLETED',
+        eligibleForContinuation: true,
+        observerAckSha256: reconciledGrant.observerAckSha256,
+        continuationGrantSha256: reconciledGrant.continuationGrantSha256,
+        observedPostAckElapsedMs: reconciledGrant.observedPostAckElapsedMs,
+        error: null,
+        postPublishDiagnostic: diagParts.join(';'),
+        observerReconciliation: freeze({
+          outcome: 'RECONCILED_GRANT_PUBLISHED_AFTER_POST_PUBLISH_ERROR',
+          authoritativeCommitPoint: AUTHORITATIVE_COMMIT_POINT,
+          publicationFailed: false,
+          reconciledFromDisk: true,
+          postPublishError: diagParts.join(';'),
+        }),
+      });
+    } catch (verifyGrantErr) {
+      const corr = store.corroborateContinuationGrantAbsence(unitId);
+      if (corr.classification === 'UNANIMOUS_ABSENT') {
+        const obsMsg = obsErr != null ? String(obsErr?.message ?? obsErr) : null;
+        return failWithDurableConflict(
+          `CONTINUATION_GRANT_PUBLISH_FAILED:${String(grantErr?.message ?? grantErr)}`,
+          obsMsg
+        );
+      }
+      if (typeof onUnreconcilableFailure === 'function') {
+        onUnreconcilableFailure(grantErr);
+      }
+      throw new Error(
+        `UNRECONCILABLE_CONTINUATION_GRANT_STORAGE_FAILURE:${unitId}:grantErr=${String(grantErr?.message ?? grantErr)}:verifyErr=${String(verifyGrantErr?.message ?? verifyGrantErr)}:probe=${corr.classification}:${corr.detail}`
+      );
+    }
+  }
+
+  const grantSha = grantWritten.sha256;
+  if (obsErr == null) {
+    const digestMatch = obsRes != null && obsRes.observerAckSha256 === verifiedObs.observerAckSha256;
+    const timingMatch =
+      obsRes != null &&
+      typeof obsRes.observedPostAckElapsedMs === 'number' &&
+      Math.abs(obsRes.observedPostAckElapsedMs - verifiedObs.observedPostAckElapsedMs) <= 1e-9;
+    if (digestMatch && timingMatch) {
+      return freeze({
+        status: 'VERIFIED_COMPLETED',
+        eligibleForContinuation: true,
+        observerAckSha256: verifiedObs.observerAckSha256,
+        continuationGrantSha256: grantSha,
+        observedPostAckElapsedMs: verifiedObs.observedPostAckElapsedMs,
+        error: null,
+        postPublishDiagnostic: null,
+        observerReconciliation: freeze({
+          outcome: 'PUBLISHED_CLEAN',
+          authoritativeCommitPoint: AUTHORITATIVE_COMMIT_POINT,
+          publicationFailed: false,
+          reconciledFromDisk: true,
+          callbackMismatch: false,
+          postPublishError: null,
+        }),
+      });
+    }
+    const mismatchDetail = `OBSERVER_CALLBACK_RETURN_MISMATCH_DISK:digestMatch=${digestMatch}:timingMatch=${timingMatch}:returnedSha=${String(obsRes?.observerAckSha256 ?? null)}:diskSha=${verifiedObs.observerAckSha256}:returnedMs=${String(obsRes?.observedPostAckElapsedMs ?? null)}:diskMs=${verifiedObs.observedPostAckElapsedMs}`;
+    return freeze({
+      status: 'VERIFIED_COMPLETED',
+      eligibleForContinuation: true,
+      observerAckSha256: verifiedObs.observerAckSha256,
+      continuationGrantSha256: grantSha,
+      observedPostAckElapsedMs: verifiedObs.observedPostAckElapsedMs,
+      error: null,
+      postPublishDiagnostic: mismatchDetail,
+      observerReconciliation: freeze({
+        outcome: 'RECONCILED_PUBLISHED_AFTER_CALLBACK_RETURN_MISMATCH',
+        authoritativeCommitPoint: AUTHORITATIVE_COMMIT_POINT,
+        publicationFailed: false,
+        reconciledFromDisk: true,
+        callbackMismatch: true,
+        postPublishError: mismatchDetail,
+      }),
+    });
+  }
+  const postErrMsg = String(obsErr?.message ?? obsErr);
+  return freeze({
+    status: 'VERIFIED_COMPLETED',
+    eligibleForContinuation: true,
+    observerAckSha256: verifiedObs.observerAckSha256,
+    continuationGrantSha256: grantSha,
+    observedPostAckElapsedMs: verifiedObs.observedPostAckElapsedMs,
+    error: null,
+    postPublishDiagnostic: postErrMsg,
+    observerReconciliation: freeze({
+      outcome: 'RECONCILED_PUBLISHED_AFTER_POST_PUBLISH_ERROR',
+      authoritativeCommitPoint: AUTHORITATIVE_COMMIT_POINT,
+      publicationFailed: false,
+      reconciledFromDisk: true,
+      postPublishError: postErrMsg,
+    }),
+  });
 }
 
 function finalizeConfirmatoryUnitInvocation({
@@ -814,6 +920,10 @@ export function verifyCompletedUnitForContinuation({
     'INVOCATION_OBSERVER_ACK_SHA_MISSING'
   );
   check(
+    typeof invocationResult.continuationGrantSha256 === 'string' && /^[a-f0-9]{64}$/.test(invocationResult.continuationGrantSha256),
+    'INVOCATION_CONTINUATION_GRANT_SHA_MISSING'
+  );
+  check(
     typeof outerObservedPostAckElapsedMs === 'number' &&
       Number.isFinite(outerObservedPostAckElapsedMs) &&
       outerObservedPostAckElapsedMs >= 0 &&
@@ -826,6 +936,7 @@ export function verifyCompletedUnitForContinuation({
     expectedTranscriptSha256: invocationResult.transcriptSha256,
     expectedFinalizationSha256: invocationResult.finalizationSha256,
     expectedObserverAckSha256: invocationResult.observerAckSha256,
+    expectedContinuationGrantSha256: invocationResult.continuationGrantSha256,
     expectedObservedPostAckMs: outerObservedPostAckElapsedMs,
     expectedInvocationId: invocationResult.invocationId ?? null,
     isDryRunForTestOnly,
@@ -839,6 +950,7 @@ export function verifyCompletedUnitForContinuation({
     priorTranscriptSha256: verified.transcriptSha256,
     priorFinalizationSha256: verified.finalizationSha256,
     priorObserverAckSha256: verified.observerAckSha256,
+    priorContinuationGrantSha256: verified.continuationGrantSha256,
     priorObservedPostAckMs: verified.observedPostAckElapsedMs,
   });
 }
@@ -944,6 +1056,7 @@ export function runConfirmatoryPhysicalBatch({
           expectedPriorTranscriptSha256: priorBatchEvidence.transcriptSha256,
           expectedPriorFinalizationSha256: priorBatchEvidence.finalizationSha256,
           expectedPriorObserverAckSha256: priorBatchEvidence.observerAckSha256,
+          expectedPriorContinuationGrantSha256: priorBatchEvidence.continuationGrantSha256,
           expectedPriorObservedPostAckMs: priorBatchEvidence.observedPostAckMs ?? null,
           isDryRunForTestOnly,
         });
@@ -978,7 +1091,9 @@ export function runConfirmatoryPhysicalBatch({
           admittedDispatchUnits = expectedFitBatchUnits;
         } else {
           // Cumulative sum across all units in this batch when full design is omitted in isolated unit tests.
-          let running = store.getTotalBytesUsed();
+          let running = typeof store.getEffectiveChargedBytes === 'function'
+            ? store.getEffectiveChargedBytes()
+            : store.getTotalBytesUsed();
           let peak = running;
           const ROW = OPTION_C_SCHEMA_BOUNDS.maxRowBytesCompact;
           const ARR = OPTION_C_SCHEMA_BOUNDS.maxArrivalBytesCompact;
@@ -1206,6 +1321,7 @@ export function runConfirmatoryPhysicalBatch({
     let finalStatus = finalized.status;
     let eligibleForContinuation = false;
     let observerAckSha256 = null;
+    let continuationGrantSha256 = null;
     let observedPostAckElapsedMs = null;
     let finalError = finalized.error;
     let postPublishDiagnostic = null;
@@ -1224,6 +1340,7 @@ export function runConfirmatoryPhysicalBatch({
           attemptSha256: attemptRecord.sha256,
           finalized,
           activeObserver,
+          clock,
           postAckStartMs,
           isDryRunForTestOnly,
           onUnreconcilableFailure: () => { retainStudyLock = true; },
@@ -1231,6 +1348,7 @@ export function runConfirmatoryPhysicalBatch({
         finalStatus = rec.status;
         eligibleForContinuation = rec.eligibleForContinuation;
         observerAckSha256 = rec.observerAckSha256;
+        continuationGrantSha256 = rec.continuationGrantSha256;
         observedPostAckElapsedMs = rec.observedPostAckElapsedMs;
         finalError = rec.error;
         postPublishDiagnostic = rec.postPublishDiagnostic;
@@ -1248,6 +1366,7 @@ export function runConfirmatoryPhysicalBatch({
       transcriptSha256: finalized.transcriptSha256,
       finalizationSha256: finalized.finalizationSha256,
       observerAckSha256,
+      continuationGrantSha256,
       observedPostAckElapsedMs,
       postPublishDiagnostic,
       observerReconciliation,
@@ -1328,6 +1447,7 @@ export function runConfirmatoryOfflineSlot({
         expectedPriorTranscriptSha256: priorBatchEvidence.transcriptSha256,
         expectedPriorFinalizationSha256: priorBatchEvidence.finalizationSha256,
         expectedPriorObserverAckSha256: priorBatchEvidence.observerAckSha256,
+        expectedPriorContinuationGrantSha256: priorBatchEvidence.continuationGrantSha256,
         expectedPriorObservedPostAckMs: priorBatchEvidence.observedPostAckMs ?? null,
         isDryRunForTestOnly,
       });
@@ -1398,7 +1518,9 @@ export function runConfirmatoryOfflineSlot({
       const remainingSlots = slotId === 'offline-1' ? 2 : 1;
       const OFF = OPTION_C_SCHEMA_BOUNDS.maxConfirmatoryOfflineRecordBytes;
       const META = OPTION_C_SCHEMA_BOUNDS.maxMetadataBytesPerInvocation;
-      let running = store.getTotalBytesUsed();
+      let running = typeof store.getEffectiveChargedBytes === 'function'
+        ? store.getEffectiveChargedBytes()
+        : store.getTotalBytesUsed();
       let peak = running;
       for (let i = 0; i < remainingOfflineRecords; i++) {
         const p = running + ADMITTED_MARKER_MAX_BYTES + OFF * 2 + FAILURE_EVIDENCE_RESERVE_BYTES;
@@ -1652,6 +1774,7 @@ export function runConfirmatoryOfflineSlot({
     let finalStatus = finalized.status;
     let eligibleForContinuation = false;
     let observerAckSha256 = null;
+    let continuationGrantSha256 = null;
     let observedPostAckElapsedMs = null;
     let finalError = finalized.error;
     let postPublishDiagnostic = null;
@@ -1670,6 +1793,7 @@ export function runConfirmatoryOfflineSlot({
           attemptSha256: attempt.sha256,
           finalized,
           activeObserver,
+          clock,
           postAckStartMs: postAckStart,
           isDryRunForTestOnly,
           onUnreconcilableFailure: () => { retainStudyLock = true; },
@@ -1677,6 +1801,7 @@ export function runConfirmatoryOfflineSlot({
         finalStatus = rec.status;
         eligibleForContinuation = rec.eligibleForContinuation;
         observerAckSha256 = rec.observerAckSha256;
+        continuationGrantSha256 = rec.continuationGrantSha256;
         observedPostAckElapsedMs = rec.observedPostAckElapsedMs;
         finalError = rec.error;
         postPublishDiagnostic = rec.postPublishDiagnostic;
@@ -1694,6 +1819,7 @@ export function runConfirmatoryOfflineSlot({
       transcriptSha256: finalized.transcriptSha256,
       finalizationSha256: finalized.finalizationSha256,
       observerAckSha256,
+      continuationGrantSha256,
       observedPostAckElapsedMs,
       postPublishDiagnostic,
       observerReconciliation,

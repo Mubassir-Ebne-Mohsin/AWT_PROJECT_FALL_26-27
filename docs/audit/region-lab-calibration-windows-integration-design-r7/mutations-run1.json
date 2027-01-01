@@ -1,0 +1,213 @@
+{
+  "format": "RL_SV_CONFIRMATORY_WINDOWS_INTEGRATION_DESIGN_MUTATIONS_R7",
+  "executedAt": "2026-12-28T18:34:31.511Z",
+  "modelSha256": "5bba24db7b65938d5cfa47caf1a2245a043615b6dec8bf32e1aece3ffeb37758",
+  "testSha256": "e5d79e96b0412687276d722d2f533f11b9ed2fa60ede9aa4bf94818eb95e080c",
+  "limits": {
+    "baselineTimeoutMs": 180000,
+    "syntaxTimeoutMs": 30000,
+    "mutantTimeoutMs": 120000,
+    "nodeOldSpaceMiB": 256,
+    "testConcurrency": 1
+  },
+  "baselineDurationMs": 224,
+  "totalMutations": 32,
+  "behavioralDetected": 31,
+  "survivors": 1,
+  "syntaxErrors": 0,
+  "timeouts": 0,
+  "results": [
+    {
+      "id": "wd-finish-on-resume",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 228.91,
+      "detail": "not ok 2 - W-Q11a: resumed job that never exits stays pending until workEnd and fails"
+    },
+    {
+      "id": "wd-sync-only-verify",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 265.74,
+      "detail": "not ok 1 - W-Q9: pre-armed workEnd timer kills broker that never sends suspended_ready"
+    },
+    {
+      "id": "wd-drop-post-verify-deadline",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 241.91,
+      "detail": "not ok 3 - W-Q11b: async verify() timely passes full lifecycle; late verify/open skip next step; F1 fails closed"
+    },
+    {
+      "id": "wd-drop-post-open-deadline",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 203.86,
+      "detail": "not ok 3 - W-Q11b: async verify() timely passes full lifecycle; late verify/open skip next step; F1 fails closed"
+    },
+    {
+      "id": "wd-late-arm-timer",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 244.8,
+      "detail": "not ok 1 - W-Q9: pre-armed workEnd timer kills broker that never sends suspended_ready"
+    },
+    {
+      "id": "wd-reset-work-end-on-resume",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 240.19,
+      "detail": "not ok 2 - W-Q11a: resumed job that never exits stays pending until workEnd and fails"
+    },
+    {
+      "id": "wd-allow-c4-before-c3",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 246.83,
+      "detail": "not ok 4 - W-Q10: unified cleanup rejects C4-before-C3, bad release contract, and all disconnects"
+    },
+    {
+      "id": "wd-allow-release-closing-handles",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 266.95,
+      "detail": "not ok 4 - W-Q10: unified cleanup rejects C4-before-C3, bad release contract, and all disconnects"
+    },
+    {
+      "id": "wd-skip-final-verify",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 258.09,
+      "detail": "not ok 3 - W-Q11b: async verify() timely passes full lifecycle; late verify/open skip next step; F1 fails closed"
+    },
+    {
+      "id": "pin-disable-duplicate-handle",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 227.35,
+      "detail": "not ok 13 - P-Q10: helper death before vs after unlinkSync emits identical conservative outcome; hParentPin keeps EBUSY lock"
+    },
+    {
+      "id": "pin-skip-final-pre-unlink-check",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 245.03,
+      "detail": "not ok 12 - P-Q7: Phase 1A crash (incl. during re-hash) and DuplicateHandle failure preserve raw stdout"
+    },
+    {
+      "id": "pin-claim-raw-preserved-after-phase1b",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 240.62,
+      "detail": "not ok 13 - P-Q10: helper death before vs after unlinkSync emits identical conservative outcome; hParentPin keeps EBUSY lock"
+    },
+    {
+      "id": "pin-drop-reservation-on-phase1b",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 218.04,
+      "detail": "not ok 13 - P-Q10: helper death before vs after unlinkSync emits identical conservative outcome; hParentPin keeps EBUSY lock"
+    },
+    {
+      "id": "pin-swallow-release-error",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 254.85,
+      "detail": "not ok 15 - P-Q9: pin.release() throw/timeout force-kills helper and fails; clean release drops all locks"
+    },
+    {
+      "id": "wd-disarm-before-final-verify",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 232.72,
+      "detail": "not ok 5 - W-Q12: final verify keeps independent deadline active; stalled and late verify fail closed"
+    },
+    {
+      "id": "wd-drop-final-verify-deadline-check",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 232.14,
+      "detail": "not ok 5 - W-Q12: final verify keeps independent deadline active; stalled and late verify fail closed"
+    },
+    {
+      "id": "wd-accept-exit-before-resume-ack",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 264,
+      "detail": "not ok 6 - W-Q13: early valid exit requires timely true resume() ack and kills broker on failure"
+    },
+    {
+      "id": "wd-drop-late-resume-ack-check",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 226.95,
+      "detail": "not ok 6 - W-Q13: early valid exit requires timely true resume() ack and kills broker on failure"
+    },
+    {
+      "id": "wd-skip-dll-hash-check",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 218.29,
+      "detail": "not ok 7 - W-Q14: missing or incorrect dllSha256 or V6 limits reject before resume()"
+    },
+    {
+      "id": "wd-skip-v6-limits-check",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 227.97,
+      "detail": "not ok 7 - W-Q14: missing or incorrect dllSha256 or V6 limits reject before resume()"
+    },
+    {
+      "id": "wd-allow-duplicate-exit",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 237.47,
+      "detail": "not ok 8 - W-Q15: duplicate matching exits (identical, conflicting, or during cleanup) fail closed"
+    },
+    {
+      "id": "wd-skip-failure-broker-kill",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 244.73,
+      "detail": "not ok 2 - W-Q11a: resumed job that never exits stays pending until workEnd and fails"
+    },
+    {
+      "id": "wd-allow-live-broker-after-release",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 245.72,
+      "detail": "not ok 9 - W-Q16: explicit broker liveness enforces termination or confirmed exit on every path"
+    },
+    {
+      "id": "wd-treat-non-true-liveness-as-exited",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 248.89,
+      "detail": "not ok 10 - W-Q17: unknown/invalid/missing/throwing broker liveness never counts as confirmed exit"
+    },
+    {
+      "id": "wd-fallback-missing-liveness-to-kill-flag",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 258.91,
+      "detail": "not ok 10 - W-Q17: unknown/invalid/missing/throwing broker liveness never counts as confirmed exit"
+    },
+    {
+      "id": "wd-skip-token-validation",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 236.61,
+      "detail": "not ok 11 - W-Q18: missing/empty/non-string tokens fail upfront with 0 launches; request mutation ignored"
+    },
+    {
+      "id": "wd-read-mutable-request-token",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 259.98,
+      "detail": "not ok 11 - W-Q18: missing/empty/non-string tokens fail upfront with 0 launches; request mutation ignored"
+    },
+    {
+      "id": "wd-skip-clock-finiteness-check",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 235.32,
+      "detail": "not ok 16 - W-Q19: invalid/non-finite/backward/throwing clocks and mutable slotEnd fail closed"
+    },
+    {
+      "id": "wd-skip-clock-monotonicity-check",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 228.68,
+      "detail": "not ok 16 - W-Q19: invalid/non-finite/backward/throwing clocks and mutable slotEnd fail closed"
+    },
+    {
+      "id": "wd-read-mutable-clock-end",
+      "classification": "SURVIVOR",
+      "elapsedMs": 221.2,
+      "detail": "ALL_TESTS_PASSED"
+    },
+    {
+      "id": "wd-drop-final-verify-try-catch",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 258.31,
+      "detail": "not ok 17 - W-Q20: throwing clock or scheduler inside FINAL_VERIFY settles fail-closed without deadlock"
+    },
+    {
+      "id": "wd-skip-s5-terminate-tree",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 252.99,
+      "detail": "not ok 18 - W-Q21: S5/startup rejection of an opened job calls terminateTree() before killBroker()"
+    }
+  ]
+}

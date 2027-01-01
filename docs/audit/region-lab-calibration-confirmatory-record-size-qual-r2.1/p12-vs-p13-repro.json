@@ -1,0 +1,68 @@
+{
+  "format": "RL_SV_CONFIRMATORY_P12_VS_P13_REPRO_R2",
+  "generatedAt": "2026-12-27T12:31:56.378Z",
+  "issueA": {
+    "p12": {
+      "extraMetricAccepted": true,
+      "extraTopKeyAccepted": true,
+      "nanAccepted": true
+    },
+    "p13": {
+      "extraMetric": {
+        "rejected": true,
+        "error": "OFFLINE_METRICS_KEYS_INVALID:fit-4x-pooled|C|0.20|M|2382576471"
+      },
+      "extraTopKey": {
+        "rejected": true,
+        "error": "OFFLINE_RECORD_KEYS_INVALID:fit-4x-pooled|C|0.20|M|2382576471"
+      },
+      "nan": {
+        "rejected": true,
+        "error": "OFFLINE_METRICS_VALUE_INVALID:fit-4x-pooled|C|0.20|M|2382576471:p95Ms"
+      }
+    }
+  },
+  "issueB": {
+    "p12": {
+      "status": "FAILED",
+      "stopReason": "ERROR",
+      "error": "OFFLINE_RECORD_SCHEMA_CAP_EXCEEDED:fit-4x-pooled|C|0.20|M|2382576471:17612:16384",
+      "persistedTotalCount": 0,
+      "unresolvedInterruptedCount": 1,
+      "studyCompletionState": "INCOMPLETE_WITH_UNRESOLVED_INTERRUPTED"
+    },
+    "p13": {
+      "status": "VERIFIED_COMPLETED",
+      "stopReason": "INSUFFICIENT_TIME_RESERVE",
+      "persistedTotalCount": 2,
+      "persistedErrorCount": 1,
+      "unresolvedInterruptedCount": 0,
+      "recordedErrorCode": "ENGINE_EXCEPTION_THROWN",
+      "secretLeaked": false
+    }
+  },
+  "issueC": {
+    "p12PreflightAdmittedWithout512BMarker": true,
+    "p12Result": {
+      "status": "FAILED",
+      "attemptConsumed": true,
+      "stopReason": "ERROR",
+      "error": "MARKER_EIO",
+      "persistedTotalCount": 252
+    },
+    "p12FormulaShortByBytes": 512,
+    "p13PreflightAtP12Cap": {
+      "status": "REJECTED_PREFLIGHT",
+      "attemptConsumed": false,
+      "error": "STORAGE_REMAINING_STUDY_CAP_EXCEEDED:offline-2:peak=67109376:cap=67108864:shortfall=512",
+      "engineCalls": 0
+    },
+    "p12TheoreticalPeakWithLingeringMarker": 67109376,
+    "p12OverBudgetBytesCheck": 66915006
+  },
+  "issueD": {
+    "p13PureAdapterExported": true,
+    "liveEngineAdapterWired": false,
+    "liveProducerCompatibility": "UNVERIFIED"
+  }
+}

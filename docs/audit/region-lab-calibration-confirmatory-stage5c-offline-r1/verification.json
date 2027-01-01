@@ -1,0 +1,162 @@
+{
+  "format": "RL_SV_CONFIRMATORY_STAGE5C_OFFLINE_R1_VERIFICATION",
+  "verifiedAt": "2026-12-30T07:58:56.184Z",
+  "overallVerdict": "PASS_STAGE5C_OFFLINE_R1_OFFLINE_VERIFIED",
+  "runnerStatus": {
+    "revision": "R1",
+    "active": false,
+    "liveExecutionAuthorized": false,
+    "qualificationGapsOpen": true
+  },
+  "hostFreeMiBAtStart": 2050.9,
+  "enforcedLimits": {
+    "candidateSuiteTimeoutMs": 180000,
+    "watchdogSuiteTimeoutMs": 180000,
+    "mutationBaselineTimeoutMs": 180000,
+    "syntaxCheckTimeoutMs": 30000,
+    "targetedMutationTimeoutMs": 120000,
+    "nodeOldSpaceMiB": 256,
+    "testConcurrency": 1
+  },
+  "syntaxChecks": {
+    "totalMjs": 5,
+    "passMjs": 5,
+    "failMjs": 0
+  },
+  "suites": {
+    "stage5cOfflineR1": {
+      "name": "stage5c-offline-r1",
+      "ok": true,
+      "failures": [],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "errorCode": null,
+      "parentElapsedMs": 148057.092,
+      "tapDurationMs": 147973.2898,
+      "maxTimeoutMs": 180000,
+      "policyLimitMs": 180000,
+      "withinTimeout": true,
+      "total": 13,
+      "pass": 13,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "mutations": {
+    "total": 24,
+    "killedBehavioral": 24,
+    "survivors": [],
+    "nonBehavioral": [],
+    "baselineElapsedMs": 145148.7,
+    "totalWallMs": 330896.3
+  },
+  "cliChecks": {
+    "verifyOnlyExecR3AndConfR3": {
+      "ok": true,
+      "runnerRevision": "R1",
+      "runnerActive": false,
+      "liveExecutionAuthorized": false,
+      "qualificationGapsOpen": true,
+      "offlineReceiptsInactive": true,
+      "pinnedFilesVerified": 43,
+      "studyCheck": {
+        "studyDir": "C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-calibration-confirmatory-stage5a-physical-r1.2-live\\runs\\confirmatory-r3",
+        "capturesCount": 26,
+        "monitorsCount": 26,
+        "captureMonitorPairsOk": true,
+        "tmpStdoutCount": 0,
+        "scratchCount": 0,
+        "lockExists": false,
+        "chargedBytes": 24952969,
+        "uncertainRawReservedBytes": 0,
+        "fitEvidenceHash": "597cd272638e458f5fad9f93fe2b38ffb1ec48e5af9930dd3e08b45ae6bc8461",
+        "fitHashesByTierFamily": {
+          "fit-1x-seg1|C": "3c599f0c5abb1c5a4ccb0a891ecf3a3d94bfd82f4afd7ddae40a8c239547bc2b",
+          "fit-2x-seg1-2|C": "faf920bc3d5da4645d6cf86812b08bc46bb35d5e224524c4a5306e93dafd39a9",
+          "fit-4x-pooled|C": "dbfaf3fdbc3c87b1ad39e860549e9659f05f54831b90b72835ad07ccf3691b47",
+          "fit-1x-seg1|V": "6f192e58b3ae134e73eef5b4ea722756a90094be62220917472fe41e0d86f8ef",
+          "fit-2x-seg1-2|V": "eff0821cf1371c7b8a3d0f43b7ffe31c3f892bbdc4d78eaa689078d45b845285",
+          "fit-4x-pooled|V": "4eaa8114ba232592ce11633d68e24c7785cfc870df0e376758b694566769bf24"
+        },
+        "planIdentityHash": "4842ee883919a92289bea735b7459f488763ecd512d667489b66dbc6cfbd074e",
+        "admissionHash": "807a21ed14a9f0a5e5c4595d9d433c3591b9f5433c98c8813173faa08f696ca0",
+        "storageAdmitted": true,
+        "projectedPeakBytes": 29344905,
+        "capBytes": 67108864,
+        "headroomBytes": 37763959,
+        "persistedOfflineRecords": 0,
+        "unresolvedInterruptedOffline": 0
+      }
+    },
+    "inactiveBatchChecks": {
+      "offline1FailClosed": true,
+      "offline2FailClosed": true,
+      "fit1Rejected": true,
+      "runsDirAbsent": true
+    }
+  },
+  "preservation": {
+    "ok": true,
+    "failures": [],
+    "p12": {
+      "pinsPassed": 37,
+      "pinsTotal": 37,
+      "inactive": true
+    },
+    "p14": {
+      "pinsPassed": 43,
+      "pinsTotal": 43
+    },
+    "execR2Ok": true,
+    "execR3": {
+      "matched": 4,
+      "total": 4
+    },
+    "confirmatoryR1Captures": 14,
+    "confirmatoryR2AttemptOk": true,
+    "confirmatoryR3": {
+      "attempts": {
+        "matched": 5,
+        "total": 5
+      },
+      "summaries": {
+        "matched": 5,
+        "total": 5
+      },
+      "proposals": {
+        "matched": 5,
+        "total": 5
+      },
+      "captures": 26,
+      "monitors": 26,
+      "records": 0,
+      "admitted": 0
+    },
+    "r14": {
+      "matched": 18,
+      "total": 18
+    },
+    "stage5Prep": {
+      "matched": 9,
+      "total": 9
+    },
+    "r2BindingFiles": 155,
+    "designChecksPassed": 27,
+    "designInvalidRejected": 45,
+    "followupRecords": 912,
+    "nativeDirClean": true
+  },
+  "fileHashes": {
+    "mutation-check-stage5c-r1.mjs": "ad0501855d74cd8832920c298a6e66eef9823769ed5e00cc6b8dde4923b1b2eb",
+    "mutations-stage5c-r1-run1.json": "55dad4c0c9097c4b8c2dd4853f0e6abe2ff19c7a93cecc696a7473cce3b487da",
+    "mutations-stage5c-r1.json": "49c79be4226a7f06b8ff480e2f4402f45ff340a1c8d24442297177c4d40d84c8",
+    "run-stage5c-r1-verify.mjs": "2a49c4c65fc765724067d6a6f9ffa4704f07c17a0a7d718cc36086546375f841",
+    "stage5c-offline-r1.tap": "0a2400b48a3d346d6aa78285dc7aacc1896e4c1366f2f3b0bed08d204eec8740",
+    "stage5c-offline-r1.test.mjs": "18dc3ecab949882c228b460a2c2183248463630182c25353621e431744acc24c",
+    "stage5c-offline-runner.mjs": "6adad32404712d638c6bc4626d203c7661a701916dfd375ed2d00e44058f046f",
+    "stage5c-offline-slot-core.mjs": "75413b821c7763b74ce20da0258abd270d461faebc36f174a32a7834b94840b9"
+  }
+}

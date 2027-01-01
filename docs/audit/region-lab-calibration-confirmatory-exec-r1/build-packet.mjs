@@ -51,6 +51,8 @@ const PIN_PATHS = [
   'docs/audit/region-lab-calibration-confirmatory-exec-r1/repro-p7-blockers.json',
   'docs/audit/region-lab-calibration-confirmatory-exec-r1/repro-p8-blockers.json',
   'docs/audit/region-lab-calibration-confirmatory-exec-r1/repro-p9-blockers.json',
+  'docs/audit/region-lab-calibration-confirmatory-exec-r1/repro-p10-blockers.json',
+  'docs/audit/region-lab-calibration-confirmatory-exec-r1/repro-p11-blockers.json',
   'docs/audit/region-lab-calibration-confirmatory-exec-r1/fault-matrix.mjs',
   'docs/audit/region-lab-calibration-confirmatory-exec-r1/fault-matrix.json',
   'calibration/region-lab/pilots/service-variability-confirmatory-r1/contract.mjs',
@@ -83,7 +85,7 @@ const pinnedFiles = PIN_PATHS.map(rel => {
 const packet = canonical({
   format: 'RL_SV_CONFIRMATORY_EXEC_PACKET_R1',
   version: CONFIRMATORY_VERSION,
-  packetId: 'rl-sv-confirmatory-r1-p10',
+  packetId: 'rl-sv-confirmatory-r1-p12',
   packetStatus: 'BLOCKED_PENDING_OPTION_C_STORAGE_POLICY_SIGNOFF_AND_LIVE_WIRING',
   authoritativeCommitPoint: AUTHORITATIVE_COMMIT_POINT,
   collectionPinContractRequired: COLLECTION_PIN_CONTRACT_VERSION,
@@ -153,7 +155,7 @@ const approvalReceipt = canonical({
   productionPromotionAuthorized: false,
   authorizedBy: null,
   authorizedAt: null,
-  statement: `INACTIVE & BLOCKED — P10 fixes the shared P9 completion/cleanup defect across the full save -> restart -> continuation -> cleanup lifecycle: (1) durable conflict-or-lock completion authority at ${AUTHORITATIVE_COMMIT_POINT} (unconditional writeAndVerifyFinalizationConflict on every FAILED reconciliation — never trusts obsErr, ENOENT, or missing conflict file alone as proof of absence; retains study.lock.json and throws UNRECONCILABLE_OBSERVER_ACK_STORAGE_FAILURE if conflict write or read-back verification fails; verifyAuthoritativeUnitCompletion propagates allowedActiveLockInvocationId and rejects unresolved locks or lying unlinkSync leaving observer-ack.json behind REVOKED_ACK_REMOVED_DEFENSE_IN_DEPTH) and (2) 4-probe corroborated raw deletion under ${COLLECTION_PIN_CONTRACT_VERSION} (lstat #1, readdir, open, lstat #2; silent no-op unlink detection; uncertainRawReservations + getEffectiveChargedBytes charged in reserveBytes/verifyStudyIntegrity; failedUnitCleanup recorded in process-transcript.json and runner result even under persistent readdirSync EIO; writeAllSync short-write loops in writeAtomicBuffer and consumeUnitAttemptAtomic; explicit failurePathPeaksByScenario) under unchanged 64 MiB cap (${storageFeasibility.exactExecutionOrderScenarios['25/25'].peakMiB} MiB peak at 25/25 ms, ${storageFeasibility.exactExecutionOrderScenarios['22/22'].peakMiB} MiB at 22/22 ms, ${storageFeasibility.exactExecutionOrderScenarios['20/20'].peakMiB} MiB at 20/20 ms, ${storageFeasibility.exactExecutionOrderScenarios['15/15'].peakMiB} MiB infeasible at 15/15 ms; 0 B delta vs P9; all 5 admitted worst-case failure-path peaks <= 64 MiB), pending Option C owner sign-off, offline-record size qualification, live V6 launcher + qualified native Win32 FILE_SHARE_READ pin + live parent observer wiring, independent review, and separate execution authorization.`,
+  statement: `INACTIVE & BLOCKED — P12 charges validated raw reservation metadata once across restart and directory omissions, retains the raw byte floor and P11 positive continuation grant, and covers short and long temporary paths in offline cleanup tests. The 64 MiB storage cap and all other gates remain in force. Pending Option C owner sign-off, offline-record size qualification, live V6 launcher, qualified native Win32 FILE_SHARE_READ pin and live parent observer wiring, independent review and separate execution authorization.`,
 });
 fs.writeFileSync(path.join(HERE, 'approval.confirmatory.json'), JSON.stringify(approvalReceipt, null, 2) + '\n', 'utf8');
 
@@ -179,6 +181,7 @@ for (const [fromBatch, toBatch, filename] of TRANSITIONS) {
     priorTranscriptSha256: null,
     priorFinalizationSha256: null,
     priorObserverAckSha256: null,
+    priorContinuationGrantSha256: null,
     priorObservedPostAckMs: null,
     authoritativeCommitPoint: AUTHORITATIVE_COMMIT_POINT,
     collectionPinContractRequired: COLLECTION_PIN_CONTRACT_VERSION,

@@ -1,0 +1,65 @@
+{
+  "format": "RL_SV_CONFIRMATORY_OBSERVER_WATCHDOG_REPRO_R1",
+  "runAt": "2026-12-28T09:44:44.702Z",
+  "allReproduced": true,
+  "defects": {
+    "D1_uninterruptibleSyncEngineCall": {
+      "reproduced": true,
+      "location": "calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.1/engine-adapter.mjs:391-396",
+      "returnType": "SYNCHRONOUS_VALUE",
+      "timerFiredWhileInEngine": false,
+      "engineArgsPassed": 1,
+      "observedResult": {
+        "status": "ERROR",
+        "errorCode": "ENGINE_WALL_EXCEEDED"
+      },
+      "liveLauncherThrows": "LIVE_EXECUTION_NOT_WIRED_IN_SOURCE_ONLY_CHECKPOINT",
+      "events": [
+        {
+          "event": "ENGINE_ENTER",
+          "argsLength": 1,
+          "atMs": 0
+        },
+        {
+          "event": "ENGINE_LATE_RETURN",
+          "atMs": 45001,
+          "timerFiredWhileInEngine": false
+        }
+      ]
+    },
+    "D2a_offlineSlotExceeds300sPublishesGrant": {
+      "reproduced": true,
+      "location": "calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.1/runner.mjs:1687-1860",
+      "maxOfflineInvocationWallMs": 300000,
+      "observedTotalElapsedMs": 304999,
+      "observedStatus": "VERIFIED_COMPLETED",
+      "eligibleForContinuation": true,
+      "grantFileExistsOnDisk": true,
+      "stopReason": "INSUFFICIENT_TIME_RESERVE",
+      "processedCount": 2
+    },
+    "D2b_backwardAndNaNClockBypassLoopReserve": {
+      "reproduced": true,
+      "location": "calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.1/runner.mjs:1687-1692",
+      "engineCallsDispatchedAfterNegativeAndNaNClock": 4,
+      "processedCount": 4,
+      "observedStatus": "VERIFIED_COMPLETED",
+      "stopReason": "INSUFFICIENT_TIME_RESERVE"
+    },
+    "D3_followupParentSpawnSyncNoTimeout": {
+      "reproduced": true,
+      "location": "calibration/region-lab/pilots/service-variability-followup-exec-r1/continuation-verifier.mjs:86-93",
+      "hasTimeout": false,
+      "hasJobContainment": false,
+      "spawnBlockSnippet": "spawnSync(process.execPath, args, {\n        cwd: root,\n        encoding: 'utf8',\n        stdio: ['ignore', 'pipe', 'pipe'],\n        windowsHide: true,\n        maxBuffer: 16 * 1024 * 1024,\n      })"
+    },
+    "D4_negativeDurationsAndMissingTimedOutCheck": {
+      "reproduced": true,
+      "location": "calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.1/runner.mjs:256-260",
+      "physicalBatchStatusWithNegativeDurationsAndTimedOutTrue": "VERIFIED_COMPLETED",
+      "eligibleForContinuation": true,
+      "v6HostAdapterAccepted30001msCleanup": true,
+      "v6HostAdapterError": null
+    }
+  }
+}

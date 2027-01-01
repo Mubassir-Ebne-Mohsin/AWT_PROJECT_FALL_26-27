@@ -1,0 +1,130 @@
+TAP version 13
+# Subtest: S5A-01: stage5a-physical-worker validates fit/C/1 & heldout/V/0.80/1 plans and rejects legacy/bad plans
+ok 1 - S5A-01: stage5a-physical-worker validates fit/C/1 & heldout/V/0.80/1 plans and rejects legacy/bad plans
+  ---
+  duration_ms: 147.8394
+  type: 'test'
+  ...
+# Subtest: S5A-02: runConfirmatoryPhysicalWorkerInProcess emits handshake_ack + capture NDJSON matching exact arrivals
+ok 2 - S5A-02: runConfirmatoryPhysicalWorkerInProcess emits handshake_ack + capture NDJSON matching exact arrivals
+  ---
+  duration_ms: 39.5829
+  type: 'test'
+  ...
+# Subtest: S5A-03: collector outputs compact collection accepted by writePhysicalCollection and buildLockedPooledFit (4x C)
+ok 3 - S5A-03: collector outputs compact collection accepted by writePhysicalCollection and buildLockedPooledFit (4x C)
+  ---
+  duration_ms: 315.6291
+  type: 'test'
+  ...
+# Subtest: S5A-04: collector rejects every invalid V6 host provenance field
+ok 4 - S5A-04: collector rejects every invalid V6 host provenance field
+  ---
+  duration_ms: 10.3785
+  type: 'test'
+  ...
+# Subtest: S5A-05: collector rejects causality/closure/monitor/lag faults and writeRowsToBoundedStdoutWriter enforces compact bound & closes
+ok 5 - S5A-05: collector rejects causality/closure/monitor/lag faults and writeRowsToBoundedStdoutWriter enforces compact bound & closes
+  ---
+  duration_ms: 181.7645
+  type: 'test'
+  ...
+# Subtest: S5A-06: Invoke-V6PhysicalUnit.ps1 (R1.2) passes PowerShell AST parse with 0 errors and enforces safety + binding + no-WMI invariants
+ok 6 - S5A-06: Invoke-V6PhysicalUnit.ps1 (R1.2) passes PowerShell AST parse with 0 errors and enforces safety + binding + no-WMI invariants
+  ---
+  duration_ms: 738.1221
+  type: 'test'
+  ...
+# Subtest: S5A-07: stage5a-physical-runner R1.2 --verify-only passes read-only and reports INACTIVE status
+ok 7 - S5A-07: stage5a-physical-runner R1.2 --verify-only passes read-only and reports INACTIVE status
+  ---
+  duration_ms: 1101.4709
+  type: 'test'
+  ...
+# Subtest: S5A-08: stage5a-physical-runner R1.2 CLI fails closed on fit-1 (inactive gate) and heldout-3 (unauthorized)
+ok 8 - S5A-08: stage5a-physical-runner R1.2 CLI fails closed on fit-1 (inactive gate) and heldout-3 (unauthorized)
+  ---
+  duration_ms: 910.5582
+  type: 'test'
+  ...
+# Subtest: S5A-09: runStage5aPhysicalBatch rejects all FORBIDDEN_LIVE_KEYS, offline/unknown batches, and bad continuation before host/pin init
+ok 9 - S5A-09: runStage5aPhysicalBatch rejects all FORBIDDEN_LIVE_KEYS, offline/unknown batches, and bad continuation before host/pin init
+  ---
+  duration_ms: 450.3481
+  type: 'test'
+  ...
+# Subtest: S5A-10: runStage5aPhysicalBatchForTestOnly enforces exact pre-init check order and refuses missing flag
+ok 10 - S5A-10: runStage5aPhysicalBatchForTestOnly enforces exact pre-init check order and refuses missing flag
+  ---
+  duration_ms: 17.4826
+  type: 'test'
+  ...
+# Subtest: S5A-11: end-to-end synthetic fit-1 writes 4 collections, monitors, disposes stdout under pin, records observer ack, and writes inactive proposal
+ok 11 - S5A-11: end-to-end synthetic fit-1 writes 4 collections, monitors, disposes stdout under pin, records observer ack, and writes inactive proposal
+  ---
+  duration_ms: 29731.0142
+  type: 'test'
+  ...
+# Subtest: S5A-12: continuation from fit-1 into fit-2 reconstructs both 4x locked pooled fits (C & V) from disk and admits remaining study storage
+ok 12 - S5A-12: continuation from fit-1 into fit-2 reconstructs both 4x locked pooled fits (C & V) from disk and admits remaining study storage
+  ---
+  duration_ms: 61751.0619
+  type: 'test'
+  ...
+# Subtest: S5A-13: valid helper failure preserves exitCode, redacted stderr, and validated telemetry BEFORE scratch cleanup
+ok 13 - S5A-13: valid helper failure preserves exitCode, redacted stderr, and validated telemetry BEFORE scratch cleanup
+  ---
+  duration_ms: 242.4355
+  type: 'test'
+  ...
+# Subtest: S5A-14: stderr is strictly bounded (<= 2048 B) and secrets, tokens, PEM blocks, and OS user paths are redacted everywhere
+ok 14 - S5A-14: stderr is strictly bounded (<= 2048 B) and secrets, tokens, PEM blocks, and OS user paths are redacted everywhere
+  ---
+  duration_ms: 211.24
+  type: 'test'
+  ...
+# Subtest: S5A-15: missing and malformed v6-unit-result.json preserve original failure without masking
+ok 15 - S5A-15: missing and malformed v6-unit-result.json preserve original failure without masking
+  ---
+  duration_ms: 1174.1923
+  type: 'test'
+  ...
+# Subtest: S5A-16: stale v6-unit-result.json (pre-existing file, old mtime, wrong/missing runNonce) is rejected without masking original failure
+ok 16 - S5A-16: stale v6-unit-result.json (pre-existing file, old mtime, wrong/missing runNonce) is rejected without masking original failure
+  ---
+  duration_ms: 787.6183
+  type: 'test'
+  ...
+# Subtest: S5A-17: mismatched results, exit 0 ok:false, invalid fields, and throwing err.message getter fail closed without masking
+ok 17 - S5A-17: mismatched results, exit 0 ok:false, invalid fields, and throwing err.message getter fail closed without masking
+  ---
+  duration_ms: 1423.3192
+  type: 'test'
+  ...
+# Subtest: S5A-18: multi-unit helper failure cleans all scratch, releases lock, blocks retry and continuation, and preserves prior captures
+ok 18 - S5A-18: multi-unit helper failure cleans all scratch, releases lock, blocks retry and continuation, and preserves prior captures
+  ---
+  duration_ms: 34172.5823
+  type: 'test'
+  ...
+# Subtest: S5A-19: R1.2 inactive gate blocks live execution on active P14 copy and rejects execHelper/nowEpochMs live injection
+ok 19 - S5A-19: R1.2 inactive gate blocks live execution on active P14 copy and rejects execHelper/nowEpochMs live injection
+  ---
+  duration_ms: 64.74
+  type: 'test'
+  ...
+# Subtest: S5A-20: R1.2 monitor interval (450 ms) fits Option C 700-sample cap at 300 s and is forwarded verbatim to PS1
+ok 20 - S5A-20: R1.2 monitor interval (450 ms) fits Option C 700-sample cap at 300 s and is forwarded verbatim to PS1
+  ---
+  duration_ms: 200.205
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 134104.5582

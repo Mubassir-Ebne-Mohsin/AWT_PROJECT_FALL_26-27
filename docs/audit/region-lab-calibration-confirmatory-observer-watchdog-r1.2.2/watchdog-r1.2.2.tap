@@ -1,0 +1,148 @@
+TAP version 13
+# Subtest: W01. Silent worker, early wake, progress and stale results cannot extend the parent deadline
+ok 1 - W01. Silent worker, early wake, progress and stale results cannot extend the parent deadline
+  ---
+  duration_ms: 3.4101
+  type: 'test'
+  ...
+# Subtest: W02. Trusted receipt order decides equality, delayed timers and late/duplicate success
+ok 2 - W02. Trusted receipt order decides equality, delayed timers and late/duplicate success
+  ---
+  duration_ms: 0.4354
+  type: 'test'
+  ...
+# Subtest: W03. Surviving descendants, exact cleanup boundary and unverified handle ownership
+ok 3 - W03. Surviving descendants, exact cleanup boundary and unverified handle ownership
+  ---
+  duration_ms: 0.5611
+  type: 'test'
+  ...
+# Subtest: W04. Invalid time, observer failure, oversize, crash and final integrity veto
+ok 4 - W04. Invalid time, observer failure, oversize, crash and final integrity veto
+  ---
+  duration_ms: 1.4467
+  type: 'test'
+  ...
+# Subtest: W05. Physical outcome and qualified host require explicit finite exit and cleanup proof
+ok 5 - W05. Physical outcome and qualified host require explicit finite exit and cleanup proof
+  ---
+  duration_ms: 3.4229
+  type: 'test'
+  ...
+# Subtest: W06. Supervised slot retains marker on worker deadline and prevents duplicate dispatch
+ok 6 - W06. Supervised slot retains marker on worker deadline and prevents duplicate dispatch
+  ---
+  duration_ms: 43063.4795
+  type: 'test'
+  ...
+# Subtest: W07. Unknown descendant cleanup retains lock, no grant, no retry
+ok 7 - W07. Unknown descendant cleanup retains lock, no grant, no retry
+  ---
+  duration_ms: 184.6323
+  type: 'test'
+  ...
+# Subtest: W08. Successful supervised synthetic dispatch, post-cleanup late result ignored, clean partial continuation
+ok 8 - W08. Successful supervised synthetic dispatch, post-cleanup late result ignored, clean partial continuation
+  ---
+  duration_ms: 287.1138
+  type: 'test'
+  ...
+# Subtest: W09. Slot 304999 ms, slow final scan, clock regression, invalid time and exact deadline
+ok 9 - W09. Slot 304999 ms, slow final scan, clock regression, invalid time and exact deadline
+  ---
+  duration_ms: 1536.0299
+  type: 'test'
+  ...
+# Subtest: W10. A worker failure never becomes a clean partial batch or dispatches another role
+ok 10 - W10. A worker failure never becomes a clean partial batch or dispatches another role
+  ---
+  duration_ms: 179.1189
+  type: 'test'
+  ...
+# Subtest: W11. Invalid setup cannot resume; timer cancellation, final pin and transport faults fail closed
+ok 11 - W11. Invalid setup cannot resume; timer cancellation, final pin and transport faults fail closed
+  ---
+  duration_ms: 0.7087
+  type: 'test'
+  ...
+# Subtest: W12. Stale token, stale alarm, timed-out receipt, observer veto and cleanup races
+ok 12 - W12. Stale token, stale alarm, timed-out receipt, observer veto and cleanup races
+  ---
+  duration_ms: 1.8203
+  type: 'test'
+  ...
+# Subtest: W13. Invalid baseline and later regressions stay invalid; 300 s guard at pre-rename and ambiguous publication
+ok 13 - W13. Invalid baseline and later regressions stay invalid; 300 s guard at pre-rename and ambiguous publication
+  ---
+  duration_ms: 517.8759
+  type: 'test'
+  ...
+# Subtest: W14. Preflight fit mismatch and invalid initial clock spend no attempt and start no worker
+ok 14 - W14. Preflight fit mismatch and invalid initial clock spend no attempt and start no worker
+  ---
+  duration_ms: 119.5418
+  type: 'test'
+  ...
+# Subtest: W15. The supervised route never dispatches in a depleted slot and rejects non-synthetic ports
+ok 15 - W15. The supervised route never dispatches in a depleted slot and rejects non-synthetic ports
+  ---
+  duration_ms: 97.3558
+  type: 'test'
+  ...
+# Subtest: W16. Readiness, transport and long persistence count against the original dispatch budget
+ok 16 - W16. Readiness, transport and long persistence count against the original dispatch budget
+  ---
+  duration_ms: 162.4492
+  type: 'test'
+  ...
+# Subtest: W17. Last known good evidence survives a failed store write and no retry can redispatch
+ok 17 - W17. Last known good evidence survives a failed store write and no retry can redispatch
+  ---
+  duration_ms: 263.8413
+  type: 'test'
+  ...
+# Subtest: W18. A delayed event loop cannot create a new cleanup window, accept stale tokens or skip the exact timeout
+ok 18 - W18. A delayed event loop cannot create a new cleanup window, accept stale tokens or skip the exact timeout
+  ---
+  duration_ms: 0.34
+  type: 'test'
+  ...
+# Subtest: W19. Physical monotonic clock guard, finite RAM/CPU checks, and preflight reserve rejected transcript
+ok 19 - W19. Physical monotonic clock guard, finite RAM/CPU checks, and preflight reserve rejected transcript
+  ---
+  duration_ms: 712.0176
+  type: 'test'
+  ...
+# Subtest: W20. Pre-consumption clock faults reject preflight with zero attempt consumption and zero worker calls
+ok 20 - W20. Pre-consumption clock faults reject preflight with zero attempt consumption and zero worker calls
+  ---
+  duration_ms: 2898.2286
+  type: 'test'
+  ...
+# Subtest: W21. Post-consumption clock faults block further dispatch, retain lock, latch fault, and block restart/retry
+ok 21 - W21. Post-consumption clock faults block further dispatch, retain lock, latch fault, and block restart/retry
+  ---
+  duration_ms: 1764.7534
+  type: 'test'
+  ...
+# Subtest: W22. Equal timestamps, physical batch beyond 300 s, and finite RAM/safe-integer CPU checks
+ok 22 - W22. Equal timestamps, physical batch beyond 300 s, and finite RAM/safe-integer CPU checks
+  ---
+  duration_ms: 735.7955
+  type: 'test'
+  ...
+# Subtest: W23. Strict 180 s verifier gate rejects R1.2.1 209311 ms, 180001 ms, 360 s policy, parent timeouts, malformed TAP, and contradictions
+ok 23 - W23. Strict 180 s verifier gate rejects R1.2.1 209311 ms, 180001 ms, 360 s policy, parent timeouts, malformed TAP, and contradictions
+  ---
+  duration_ms: 2.5711
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 52960.7488

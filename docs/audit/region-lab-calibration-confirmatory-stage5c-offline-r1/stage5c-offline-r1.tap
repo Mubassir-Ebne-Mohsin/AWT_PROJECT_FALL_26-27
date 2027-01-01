@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: S5C-01: inactive gates, forbidden live keys, frozen R1.4 guard trace, and read-only verify-only
+ok 1 - S5C-01: inactive gates, forbidden live keys, frozen R1.4 guard trace, and read-only verify-only
+  ---
+  duration_ms: 293.3257
+  type: 'test'
+  ...
+# Subtest: S5C-02: inactive, mismatched, wrong-packet, auto-retry receipts fail closed at preflight
+ok 2 - S5C-02: inactive, mismatched, wrong-packet, auto-retry receipts fail closed at preflight
+  ---
+  duration_ms: 3217.6424
+  type: 'test'
+  ...
+# Subtest: S5C-03: premature offline-2 before offline-1 completion fails closed without consuming attempt
+ok 3 - S5C-03: premature offline-2 before offline-1 completion fails closed without consuming attempt
+  ---
+  duration_ms: 2679.9944
+  type: 'test'
+  ...
+# Subtest: S5C-04: altered fits, adapter binding mismatch, altered offlinePlan, and stale planIdentityHash rejected
+ok 4 - S5C-04: altered fits, adapter binding mismatch, altered offlinePlan, and stale planIdentityHash rejected
+  ---
+  duration_ms: 3579.3719
+  type: 'test'
+  ...
+# Subtest: S5C-05: clean full 252/252 offline-1 run verifies exact split, zero duplicates, clean lock, and pending verdict
+ok 5 - S5C-05: clean full 252/252 offline-1 run verifies exact split, zero duplicates, clean lock, and pending verdict
+  ---
+  duration_ms: 24357.3382
+  type: 'test'
+  ...
+# Subtest: S5C-06: partial offline-1 (time reserve stop at 126/252) + offline-2 restart completes exact 252/252
+ok 6 - S5C-06: partial offline-1 (time reserve stop at 126/252) + offline-2 restart completes exact 252/252
+  ---
+  duration_ms: 25987.8853
+  type: 'test'
+  ...
+# Subtest: S5C-07: missing/tampered prior record caught at offline-2 preflight & mid-invocation mutation caught at reconciliation
+ok 7 - S5C-07: missing/tampered prior record caught at offline-2 preflight & mid-invocation mutation caught at reconciliation
+  ---
+  duration_ms: 26546.6502
+  type: 'test'
+  ...
+# Subtest: S5C-08: unresolved interrupted admitted role is never auto-retried and duplicate slot attempt is blocked
+ok 8 - S5C-08: unresolved interrupted admitted role is never auto-retried and duplicate slot attempt is blocked
+  ---
+  duration_ms: 25465.1053
+  type: 'test'
+  ...
+# Subtest: S5C-09: engine wall timeout, slot deadline lock retention, and preflight reserve exhaustion
+ok 9 - S5C-09: engine wall timeout, slot deadline lock retention, and preflight reserve exhaustion
+  ---
+  duration_ms: 6579.9036
+  type: 'test'
+  ...
+# Subtest: S5C-10: cleanup uncertainty, broker liveness, final verify fail, and peak commit >192 MiB fail closed retaining lock
+ok 10 - S5C-10: cleanup uncertainty, broker liveness, final verify fail, and peak commit >192 MiB fail closed retaining lock
+  ---
+  duration_ms: 18074.2109
+  type: 'test'
+  ...
+# Subtest: S5C-11: storage exhaustion, oversized frame, low RAM during slot, and AC offline fail closed
+ok 11 - S5C-11: storage exhaustion, oversized frame, low RAM during slot, and AC offline fail closed
+  ---
+  duration_ms: 10171.2762
+  type: 'test'
+  ...
+# Subtest: S5C-12: worker frame validation & synthetic stage5-offline-worker PRODUCER_METRICS_INVALID contract
+ok 12 - S5C-12: worker frame validation & synthetic stage5-offline-worker PRODUCER_METRICS_INVALID contract
+  ---
+  duration_ms: 4.1142
+  type: 'test'
+  ...
+# Subtest: S5C-13: read-only verification against real confirmatory-r3 & exec-r3-p14 causes zero side effects
+ok 13 - S5C-13: read-only verification against real confirmatory-r3 & exec-r3-p14 causes zero side effects
+  ---
+  duration_ms: 765.4727
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 147973.2898

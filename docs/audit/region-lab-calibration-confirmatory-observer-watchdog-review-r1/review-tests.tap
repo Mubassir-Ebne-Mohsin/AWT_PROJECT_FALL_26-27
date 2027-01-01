@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: T01. Exact deadline boundary precision: 44,999 / 45,000 / 45,000.001 / 45,001 ms, 5,000 / 5,001 ms post-ack, and host cutoff
+ok 1 - T01. Exact deadline boundary precision: 44,999 / 45,000 / 45,000.001 / 45,001 ms, 5,000 / 5,001 ms post-ack, and host cutoff
+  ---
+  duration_ms: 1717.5226
+  type: 'test'
+  ...
+# Subtest: T02. Uninterruptible synchronous engine call (D1) vs reference out-of-process watchdog interruption model
+ok 2 - T02. Uninterruptible synchronous engine call (D1) vs reference out-of-process watchdog interruption model
+  ---
+  duration_ms: 1.749
+  type: 'test'
+  ...
+# Subtest: T03. Stalled worker, progress-forever heartbeat, early wakeup, delayed callback, invalid/backward clock, and completion/timeout races
+ok 3 - T03. Stalled worker, progress-forever heartbeat, early wakeup, delayed callback, invalid/backward clock, and completion/timeout races
+  ---
+  duration_ms: 2.6788
+  type: 'test'
+  ...
+# Subtest: T04. Late success after timeout, duplicate completion, stale invocation event, and result during cleanup
+ok 4 - T04. Late success after timeout, duplicate completion, stale invocation event, and result during cleanup
+  ---
+  duration_ms: 86241.5562
+  type: 'test'
+  ...
+# Subtest: T05. Crash before readiness, crash during work, parent observer failure, and surviving descendants
+ok 5 - T05. Crash before readiness, crash during work, parent observer failure, and surviving descendants
+  ---
+  duration_ms: 38110.3719
+  type: 'test'
+  ...
+# Subtest: T06. Termination failure, missing/contradictory cleanup evidence, and separate 30,000 ms cleanup deadline
+ok 6 - T06. Termination failure, missing/contradictory cleanup evidence, and separate 30,000 ms cleanup deadline
+  ---
+  duration_ms: 645.1069
+  type: 'test'
+  ...
+# Subtest: T07. Final binding.verify() failure overrides success, throw, wall overrun, oversized output, and serialization failure
+ok 7 - T07. Final binding.verify() failure overrides success, throw, wall overrun, oversized output, and serialization failure
+  ---
+  duration_ms: 9.6494
+  type: 'test'
+  ...
+# Subtest: T08. Persistence failure, interrupted finalization, restart blocking, ambiguous grant, and D2 over-300s note
+ok 8 - T08. Persistence failure, interrupted finalization, restart blocking, ambiguous grant, and D2 over-300s note
+  ---
+  duration_ms: 3051.812
+  type: 'test'
+  ...
+# Subtest: T09. Preflight rejections consume zero attempts and make zero engine calls; admitted failure preserves consumed attempt
+ok 9 - T09. Preflight rejections consume zero attempts and make zero engine calls; admitted failure preserves consumed attempt
+  ---
+  duration_ms: 683.9509
+  type: 'test'
+  ...
+# Subtest: T10. Fit binding, pooled-key override refusal, R1.1 limit ceilings, and D3 spawnSync timeout audit
+ok 10 - T10. Fit binding, pooled-key override refusal, R1.1 limit ceilings, and D3 spawnSync timeout audit
+  ---
+  duration_ms: 183.812
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 131579.9618

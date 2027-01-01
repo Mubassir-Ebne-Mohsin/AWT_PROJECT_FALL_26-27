@@ -1,0 +1,33 @@
+{
+  "format": "RL_SV_CONFIRMATORY_P10_REPRO_R1",
+  "reproducedAt": "2026-12-27T06:03:21.708Z",
+  "baselinePacketId": "rl-sv-confirmatory-r1-p10",
+  "baselinePacketSha256": "b090a86bd8fcfa9d9332ac606319f41c3878cda99aa33547c3a11751bdc8185d",
+  "blocker1": {
+    "reproduced": true,
+    "fit1Status": "FAILED",
+    "conflictExists": true,
+    "observerAckExists": true,
+    "cleanReopenErr": "PREDECESSOR_FINALIZATION_CONFLICT:fit-1",
+    "conflictHiddenOnce": true,
+    "fit2Status": "FAILED",
+    "fit2AttemptConsumed": true,
+    "fit2Error": "SENTINEL_REACHED",
+    "sentinelCalls": 1
+  },
+  "blocker2": {
+    "reproduced": true,
+    "dispErr": "STDOUT_UNLINK_UNCERTAIN_CONTRADICTORY_PROBE:fit/C/1:pinIntact=true:unlinkErr=PRE_UNLINK_EIO:detail=p1=false:dir=true:open=OPENED:p2=true",
+    "rawBytes": 194,
+    "origReserved": 2025,
+    "reopenedReserved": 0,
+    "actualDiskBytes": 418,
+    "capBytes": 67108864,
+    "requestedBytes": 67108447,
+    "actualPlusRequestedBytes": 67108865,
+    "reportedCurrentBytesOnOmit": 224,
+    "admittedOverCap": true,
+    "reserveErr": null
+  },
+  "allReproduced": true
+}

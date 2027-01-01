@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: S5C-01: inactive gates, forbidden live keys, frozen R1.4 guard trace, and no pin-bridge leak
+ok 1 - S5C-01: inactive gates, forbidden live keys, frozen R1.4 guard trace, and no pin-bridge leak
+  ---
+  duration_ms: 272.536
+  type: 'test'
+  ...
+# Subtest: S5C-02: inactive, mismatched, wrong-packet, auto-retry, and live-path receipts fail closed at preflight
+ok 2 - S5C-02: inactive, mismatched, wrong-packet, auto-retry, and live-path receipts fail closed at preflight
+  ---
+  duration_ms: 3632.2362
+  type: 'test'
+  ...
+# Subtest: S5C-03: premature offline-2 before offline-1 completion fails closed without consuming attempt or writing summary
+ok 3 - S5C-03: premature offline-2 before offline-1 completion fails closed without consuming attempt or writing summary
+  ---
+  duration_ms: 113.1646
+  type: 'test'
+  ...
+# Subtest: S5C-04: altered fits, adapter binding mismatch, altered offlinePlan, and stale planIdentityHash rejected
+ok 4 - S5C-04: altered fits, adapter binding mismatch, altered offlinePlan, and stale planIdentityHash rejected
+  ---
+  duration_ms: 1104.6546
+  type: 'test'
+  ...
+# Subtest: S5C-05: clean full 252/252 offline-1 run verifies exact split, compact summary, evaluator compatibility, and pending verdict
+ok 5 - S5C-05: clean full 252/252 offline-1 run verifies exact split, compact summary, evaluator compatibility, and pending verdict
+  ---
+  duration_ms: 21366.7128
+  type: 'test'
+  ...
+# Subtest: S5C-06: partial offline-1 (time reserve stop at ~126/252) + offline-2 restart completes exact 252/252
+ok 6 - S5C-06: partial offline-1 (time reserve stop at ~126/252) + offline-2 restart completes exact 252/252
+  ---
+  duration_ms: 23013.8794
+  type: 'test'
+  ...
+# Subtest: S5C-07: missing/tampered prior record caught at offline-2 preflight & mid-invocation mutation caught at reconciliation
+ok 7 - S5C-07: missing/tampered prior record caught at offline-2 preflight & mid-invocation mutation caught at reconciliation
+  ---
+  duration_ms: 2277.7918
+  type: 'test'
+  ...
+# Subtest: S5C-08: unresolved interrupted role never retried & REJECTED_PREFLIGHT does not clobber completed summary/proposal
+ok 8 - S5C-08: unresolved interrupted role never retried & REJECTED_PREFLIGHT does not clobber completed summary/proposal
+  ---
+  duration_ms: 2443.8891
+  type: 'test'
+  ...
+# Subtest: S5C-09: engine wall timeout, slot deadline lock retention, and preflight reserve exhaustion
+ok 9 - S5C-09: engine wall timeout, slot deadline lock retention, and preflight reserve exhaustion
+  ---
+  duration_ms: 2144.2085
+  type: 'test'
+  ...
+# Subtest: S5C-10: cleanup uncertainty, broker liveness, final verify fail, peak commit >192 MiB, and abrupt post-port throw
+ok 10 - S5C-10: cleanup uncertainty, broker liveness, final verify fail, peak commit >192 MiB, and abrupt post-port throw
+  ---
+  duration_ms: 5838.5946
+  type: 'test'
+  ...
+# Subtest: S5C-11: storage exhaustion, oversized frame, prelaunch RAM, and periodic async during-slot monitor gates (Finding \#6)
+ok 11 - S5C-11: storage exhaustion, oversized frame, prelaunch RAM, and periodic async during-slot monitor gates (Finding \#6)
+  ---
+  duration_ms: 2364.3782
+  type: 'test'
+  ...
+# Subtest: S5C-12: strict validateWorkerOutcomeFrame (Finding \#2) & synthetic stage5-offline-worker contract
+ok 12 - S5C-12: strict validateWorkerOutcomeFrame (Finding \#2) & synthetic stage5-offline-worker contract
+  ---
+  duration_ms: 7.1791
+  type: 'test'
+  ...
+# Subtest: S5C-13: read-only verify-only checks all 5 physical batches + DEFAULT_STAGED_MANIFEST_PATH parity (Finding \#8)
+ok 13 - S5C-13: read-only verify-only checks all 5 physical batches + DEFAULT_STAGED_MANIFEST_PATH parity (Finding \#8)
+  ---
+  duration_ms: 1584.8461
+  type: 'test'
+  ...
+# Subtest: S5C-14: observedPostAckElapsedMs summary field mismatch rejected (Finding \#5)
+ok 14 - S5C-14: observedPostAckElapsedMs summary field mismatch rejected (Finding \#5)
+  ---
+  duration_ms: 64.6903
+  type: 'test'
+  ...
+# Subtest: S5C-15: launchSpec and on-disk role-spec.json round-trip through real runOfflineRoleSpec (Finding \#9)
+ok 15 - S5C-15: launchSpec and on-disk role-spec.json round-trip through real runOfflineRoleSpec (Finding \#9)
+  ---
+  duration_ms: 733.8717
+  type: 'test'
+  ...
+# Subtest: S5C-16: live completion observer wrapper returns PUBLISHED_CLEAN & reconcile fault paths retain lock (Findings \#7 & \#9)
+ok 16 - S5C-16: live completion observer wrapper returns PUBLISHED_CLEAN & reconcile fault paths retain lock (Findings \#7 & \#9)
+  ---
+  duration_ms: 7.2043
+  type: 'test'
+  ...
+# Subtest: S5C-17: missing planIdentityHash on predecessor heldout-3 transcript fails closed (Finding \#10)
+ok 17 - S5C-17: missing planIdentityHash on predecessor heldout-3 transcript fails closed (Finding \#10)
+  ---
+  duration_ms: 109.0664
+  type: 'test'
+  ...
+# Subtest: S5C-18: missing planIdentityHash on valid-hash predecessor transcript rejected directly by core check (Finding \#10)
+ok 18 - S5C-18: missing planIdentityHash on valid-hash predecessor transcript rejected directly by core check (Finding \#10)
+  ---
+  duration_ms: 617.6803
+  type: 'test'
+  ...
+# Subtest: S5C-19: missing observer ack after continuation grant write failure cleanly fails with conflict recorded
+ok 19 - S5C-19: missing observer ack after continuation grant write failure cleanly fails with conflict recorded
+  ---
+  duration_ms: 0.3743
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 68095.9658

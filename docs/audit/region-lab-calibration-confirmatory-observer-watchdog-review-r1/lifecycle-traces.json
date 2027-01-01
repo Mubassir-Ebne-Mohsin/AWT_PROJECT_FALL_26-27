@@ -1,0 +1,438 @@
+{
+  "format": "RL_SV_CONFIRMATORY_OBSERVER_WATCHDOG_TRACES_R1",
+  "generatedAt": "2026-12-28T09:46:56.370Z",
+  "referenceModelNotice": "Entries with targetScope=REFERENCE_WATCHDOG_MODEL_ONLY model missing out-of-process interruption semantics; they do NOT prove production enforcement.",
+  "totalCases": 13,
+  "traces": [
+    {
+      "caseId": "T01a-engine-wall-boundaries",
+      "category": "deadline_boundaries",
+      "targetScope": "EXISTING_P13_R1_1",
+      "eventSequence": [
+        {
+          "delta": 44999,
+          "status": "SUCCESS",
+          "errorCode": null
+        },
+        {
+          "delta": 45000,
+          "status": "SUCCESS",
+          "errorCode": null
+        },
+        {
+          "delta": 45000.001,
+          "status": "ERROR",
+          "errorCode": "ENGINE_WALL_EXCEEDED"
+        },
+        {
+          "delta": 45001,
+          "status": "ERROR",
+          "errorCode": "ENGINE_WALL_EXCEEDED"
+        }
+      ],
+      "timestamps": {
+        "maxEngineWallMs": 45000
+      },
+      "expectedOutcome": "44999/45000 SUCCESS; 45000.001/45001 ENGINE_WALL_EXCEEDED",
+      "observedOutcome": [
+        {
+          "delta": 44999,
+          "status": "SUCCESS",
+          "errorCode": null
+        },
+        {
+          "delta": 45000,
+          "status": "SUCCESS",
+          "errorCode": null
+        },
+        {
+          "delta": 45000.001,
+          "status": "ERROR",
+          "errorCode": "ENGINE_WALL_EXCEEDED"
+        },
+        {
+          "delta": 45001,
+          "status": "ERROR",
+          "errorCode": "ENGINE_WALL_EXCEEDED"
+        }
+      ],
+      "cancellationCalls": [],
+      "cleanupCalls": [],
+      "recordState": "N/A",
+      "attemptState": "N/A",
+      "lockState": "N/A",
+      "continuationDecision": "N/A"
+    },
+    {
+      "caseId": "T01b-post-ack-5000ms",
+      "category": "deadline_boundaries",
+      "targetScope": "EXISTING_P13_R1_1",
+      "eventSequence": [],
+      "timestamps": {
+        "ackDelay": 5000,
+        "supervisorAckAllowanceMs": 5000
+      },
+      "expectedOutcome": "VERIFIED_COMPLETED",
+      "observedOutcome": "VERIFIED_COMPLETED",
+      "cancellationCalls": [],
+      "cleanupCalls": [],
+      "recordState": "N/A",
+      "attemptState": "CONSUMED",
+      "lockState": "N/A",
+      "continuationDecision": "ELIGIBLE"
+    },
+    {
+      "caseId": "T01b-post-ack-5001ms",
+      "category": "deadline_boundaries",
+      "targetScope": "EXISTING_P13_R1_1",
+      "eventSequence": [],
+      "timestamps": {
+        "ackDelay": 5001,
+        "supervisorAckAllowanceMs": 5000
+      },
+      "expectedOutcome": "FAILED",
+      "observedOutcome": "FAILED",
+      "cancellationCalls": [],
+      "cleanupCalls": [],
+      "recordState": "N/A",
+      "attemptState": "CONSUMED",
+      "lockState": "N/A",
+      "continuationDecision": "DENIED"
+    },
+    {
+      "caseId": "T02a-p13-r1.1-sync-no-preemption",
+      "category": "uninterruptible_sync_hang",
+      "targetScope": "EXISTING_P13_R1_1",
+      "eventSequence": [],
+      "timestamps": {
+        "simulatedStallMs": 45001,
+        "maxEngineWallMs": 45000
+      },
+      "expectedOutcome": "DEFECT_D1: synchronous return-only check cannot fire timer mid-call",
+      "observedOutcome": {
+        "returnSync": true,
+        "timerFiredInsideEngine": false,
+        "passedArgsLen": 1,
+        "errorCode": "ENGINE_WALL_EXCEEDED"
+      },
+      "cancellationCalls": [],
+      "cleanupCalls": [],
+      "recordState": "N/A",
+      "attemptState": "N/A",
+      "lockState": "N/A",
+      "continuationDecision": "N/A"
+    },
+    {
+      "caseId": "T02b-reference-watchdog-interrupt",
+      "category": "uninterruptible_sync_hang",
+      "targetScope": "REFERENCE_WATCHDOG_MODEL_ONLY",
+      "eventSequence": [
+        {
+          "event": "WATCHDOG_START",
+          "invocationId": "inv-ref-hang-001",
+          "atMs": 1000,
+          "workCutoffMs": 46000,
+          "cleanupDeadlineMs": 30000
+        },
+        {
+          "event": "WATCHDOG_FIRED",
+          "atMs": 46000,
+          "overdueMs": 0
+        },
+        {
+          "event": "TERMINATE_JOB_OBJECT",
+          "atMs": 46000
+        }
+      ],
+      "timestamps": {
+        "originMs": 1000,
+        "workCutoffMs": 46000,
+        "cleanupStartMs": 46000,
+        "cleanupCutoffMs": 76000,
+        "afterCleanupMs": 46120
+      },
+      "expectedOutcome": "FAILED_CONTAINED / ENGINE_WALL_EXCEEDED / DENIED",
+      "observedOutcome": {
+        "status": "FAILED_CONTAINED",
+        "terminal": "ENGINE_WALL_EXCEEDED"
+      },
+      "cancellationCalls": [
+        {
+          "op": "TERMINATE_JOB_OBJECT",
+          "atMs": 46000
+        }
+      ],
+      "cleanupCalls": [
+        {
+          "op": "VERIFY_JOB_EMPTY",
+          "atMs": 46120,
+          "elapsedMs": 120
+        }
+      ],
+      "recordState": "ERROR_RETAINED",
+      "attemptState": "CONSUMED",
+      "lockState": "RELEASED",
+      "continuationDecision": "DENIED"
+    },
+    {
+      "caseId": "T03-heartbeat-wakeup-races-clocks",
+      "category": "stalled_and_clock_faults",
+      "targetScope": "EXISTING_P13_R1_1_AND_EXISTING_V6_HOST_MODEL_AND_REF",
+      "eventSequence": [
+        {
+          "event": "WATCHDOG_START",
+          "invocationId": "inv-ref-hb-001",
+          "atMs": 0,
+          "workCutoffMs": 45000,
+          "cleanupDeadlineMs": 30000
+        },
+        {
+          "event": "HEARTBEAT",
+          "atMs": 15000,
+          "deadlineUnchanged": 45000
+        },
+        {
+          "event": "HEARTBEAT",
+          "atMs": 30000,
+          "deadlineUnchanged": 45000
+        },
+        {
+          "event": "EARLY_WAKEUP_REARM",
+          "atMs": 35000,
+          "remainingMs": 10000
+        },
+        {
+          "event": "HEARTBEAT",
+          "atMs": 44999,
+          "deadlineUnchanged": 45000
+        },
+        {
+          "event": "HEARTBEAT",
+          "atMs": 45000,
+          "deadlineUnchanged": 45000
+        },
+        {
+          "event": "DEADLINE_REACHED_ON_HEARTBEAT",
+          "atMs": 45000
+        },
+        {
+          "event": "TERMINATE_JOB_OBJECT",
+          "atMs": 45000
+        }
+      ],
+      "timestamps": {},
+      "expectedOutcome": "absolute deadline enforced; early wakeup re-arms; races deterministic; bad clocks rejected",
+      "observedOutcome": {
+        "hbTerminal": "ENGINE_WALL_EXCEEDED",
+        "raceA": "VERIFIED_COMPLETED",
+        "raceB": "ENGINE_WALL_EXCEEDED",
+        "badClocksRejected": true,
+        "hostClockRegressionRejected": true
+      },
+      "cancellationCalls": [],
+      "cleanupCalls": [],
+      "recordState": "N/A",
+      "attemptState": "N/A",
+      "lockState": "N/A",
+      "continuationDecision": "RACE_A_ELIGIBLE_RACE_B_DENIED"
+    },
+    {
+      "caseId": "T04-late-duplicate-stale-events",
+      "category": "late_and_duplicate_events",
+      "targetScope": "EXISTING_P13_R1_1_AND_V6_ADAPTER_AND_REF",
+      "eventSequence": [],
+      "timestamps": {},
+      "expectedOutcome": "stale/duplicate/late events rejected without corrupting committed state",
+      "observedOutcome": {
+        "duplicateCaptureRejected": true,
+        "staleInvocationRejected": true,
+        "duplicateAckRejected": true,
+        "lateResultIgnored": true
+      },
+      "cancellationCalls": [],
+      "cleanupCalls": [],
+      "recordState": "N/A",
+      "attemptState": "N/A",
+      "lockState": "N/A",
+      "continuationDecision": "DENIED_ON_STALE_OR_LATE"
+    },
+    {
+      "caseId": "T05-crashes-observer-failure-descendants",
+      "category": "crashes_and_descendants",
+      "targetScope": "EXISTING_P13_R1_1_AND_V6_HOST_MODEL",
+      "eventSequence": [],
+      "timestamps": {},
+      "expectedOutcome": "all crashes, observer failures, and surviving descendants fail closed",
+      "observedOutcome": {
+        "preReadyRejected": true,
+        "handshakeMissingRejected": true,
+        "obsFailStatus": "FAILED",
+        "leakRunStatus": "FAILED"
+      },
+      "cancellationCalls": [],
+      "cleanupCalls": [],
+      "recordState": "N/A",
+      "attemptState": "N/A",
+      "lockState": "N/A",
+      "continuationDecision": "DENIED"
+    },
+    {
+      "caseId": "T06-termination-and-cleanup-deadline",
+      "category": "cleanup_and_termination",
+      "targetScope": "EXISTING_P13_R1_1_AND_V6_HOST_MODEL_AND_REF",
+      "eventSequence": [],
+      "timestamps": {},
+      "expectedOutcome": "failed termination, unverified cleanup, and >30,000 ms cleanup all fail closed",
+      "observedOutcome": {
+        "hostTermFail": true,
+        "hostWaitFail": true,
+        "runnerCln30001": "CLEANUP_WALL_EXCEEDED:30001",
+        "runnerTmpFalse": "CLEANUP_INCOMPLETE",
+        "refOver30s": "CLEANUP_TIMEOUT"
+      },
+      "cancellationCalls": [],
+      "cleanupCalls": [],
+      "recordState": "N/A",
+      "attemptState": "N/A",
+      "lockState": "N/A",
+      "continuationDecision": "DENIED"
+    },
+    {
+      "caseId": "T07-final-binding-verify-all-exits",
+      "category": "adapter_source_verification",
+      "targetScope": "EXISTING_P13_R1_1",
+      "eventSequence": [
+        {
+          "name": "normal_success",
+          "verifyCalls": 2,
+          "status": "ERROR",
+          "errorCode": "ENGINE_EXCEPTION_THROWN"
+        },
+        {
+          "name": "engine_throw",
+          "verifyCalls": 2,
+          "status": "ERROR",
+          "errorCode": "ENGINE_EXCEPTION_THROWN"
+        },
+        {
+          "name": "wall_overrun",
+          "verifyCalls": 2,
+          "status": "ERROR",
+          "errorCode": "ENGINE_EXCEPTION_THROWN"
+        },
+        {
+          "name": "oversized_output",
+          "verifyCalls": 2,
+          "status": "ERROR",
+          "errorCode": "ENGINE_EXCEPTION_THROWN"
+        },
+        {
+          "name": "serialization_failure",
+          "verifyCalls": 2,
+          "status": "ERROR",
+          "errorCode": "ENGINE_EXCEPTION_THROWN"
+        }
+      ],
+      "timestamps": {},
+      "expectedOutcome": "every exit calls final binding.verify() and fails closed as ERROR",
+      "observedOutcome": [
+        {
+          "name": "normal_success",
+          "verifyCalls": 2,
+          "status": "ERROR",
+          "errorCode": "ENGINE_EXCEPTION_THROWN"
+        },
+        {
+          "name": "engine_throw",
+          "verifyCalls": 2,
+          "status": "ERROR",
+          "errorCode": "ENGINE_EXCEPTION_THROWN"
+        },
+        {
+          "name": "wall_overrun",
+          "verifyCalls": 2,
+          "status": "ERROR",
+          "errorCode": "ENGINE_EXCEPTION_THROWN"
+        },
+        {
+          "name": "oversized_output",
+          "verifyCalls": 2,
+          "status": "ERROR",
+          "errorCode": "ENGINE_EXCEPTION_THROWN"
+        },
+        {
+          "name": "serialization_failure",
+          "verifyCalls": 2,
+          "status": "ERROR",
+          "errorCode": "ENGINE_EXCEPTION_THROWN"
+        }
+      ],
+      "cancellationCalls": [],
+      "cleanupCalls": [],
+      "recordState": "N/A",
+      "attemptState": "N/A",
+      "lockState": "N/A",
+      "continuationDecision": "N/A"
+    },
+    {
+      "caseId": "T08-persistence-lock-grant-restart",
+      "category": "persistence_and_restart",
+      "targetScope": "EXISTING_P13_R1_1",
+      "eventSequence": [],
+      "timestamps": {},
+      "expectedOutcome": "slow ack fails, missing grant fails, retained lock blocks, admitted marker skips redispatch",
+      "observedOutcome": {
+        "slowAckStatus": "FAILED",
+        "missingGrantRejected": true,
+        "retainedLockBlocked": true,
+        "unresolvedSkipped": 1,
+        "completionState": "INCOMPLETE_WITH_UNRESOLVED_INTERRUPTED"
+      },
+      "cancellationCalls": [],
+      "cleanupCalls": [],
+      "recordState": "N/A",
+      "attemptState": "N/A",
+      "lockState": "N/A",
+      "continuationDecision": "DENIED"
+    },
+    {
+      "caseId": "T09-preflight-vs-admitted-accounting",
+      "category": "attempt_accounting",
+      "targetScope": "EXISTING_P13_R1_1",
+      "eventSequence": [],
+      "timestamps": {},
+      "expectedOutcome": "preflight fails without consuming attempt or calling engine; admitted failure blocks retry",
+      "observedOutcome": {
+        "preflightStatus": "REJECTED_PREFLIGHT",
+        "engineCalls": 0,
+        "admittedFailureStatus": "FAILED",
+        "retryBlocked": "UNIT_ATTEMPT_ALREADY_CONSUMED:fit-1"
+      },
+      "cancellationCalls": [],
+      "cleanupCalls": [],
+      "recordState": "N/A",
+      "attemptState": "CONSUMED_ON_ADMITTED_ONLY",
+      "lockState": "N/A",
+      "continuationDecision": "DENIED"
+    },
+    {
+      "caseId": "T10-fit-binding-limits-and-d3-audit",
+      "category": "limits_and_fit_binding",
+      "targetScope": "EXISTING_P13_R1_1_AND_EXISTING_FOLLOWUP_PARENT",
+      "eventSequence": [],
+      "timestamps": {},
+      "expectedOutcome": "pooled override rejected, invalid limit overrides rejected, stricter limit enforced, D3 unbounded spawnSync confirmed",
+      "observedOutcome": {
+        "pooledOverrideRejected": true,
+        "strictLimitEnforced": true,
+        "d3HasTimeout": false
+      },
+      "cancellationCalls": [],
+      "cleanupCalls": [],
+      "recordState": "N/A",
+      "attemptState": "N/A",
+      "lockState": "N/A",
+      "continuationDecision": "DENIED_ON_VIOLATION"
+    }
+  ]
+}

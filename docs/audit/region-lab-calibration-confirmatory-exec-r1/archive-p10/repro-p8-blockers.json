@@ -1,0 +1,45 @@
+{
+  "format": "RL_SV_CONFIRMATORY_P8_BLOCKER_REPRO_R1",
+  "reproducedAgainstPacketId": "rl-sv-confirmatory-r1-p8",
+  "reproducedAgainstPacketSha256": "3924a4335b9c0bdd01da7e8518ac57625e8a88438f6ef2f569f255a7c31a3a65",
+  "archiveP8ManifestSha256": "61f6acf61fa958069cb24a426fd701b2d3cb7bf43de15b3ae0fd9ff193e73dc3",
+  "archiveP8FileCount": 40,
+  "reproducedAt": "2026-12-26T19:23:21.032Z",
+  "blocker1TranscriptMissingOnce": {
+    "caseId": "B1-transcript",
+    "targetSuffix": "fit-1.process-transcript.json",
+    "fit1ReturnedStatus": "FAILED",
+    "fit1EligibleForContinuation": false,
+    "fit1Error": "OBSERVER_ACK_FAILED:PREDECESSOR_TRANSCRIPT_MISSING_ON_DISK:fit-1",
+    "fit1Outcome": "PUBLICATION_INVALID_ON_DISK",
+    "reopenedAccepted": true,
+    "reopenedObserverAckEligible": true,
+    "fit2AttemptConsumed": true,
+    "fit2SentinelCalls": 1,
+    "reproduced": true
+  },
+  "blocker1FinalizationMissingOnce": {
+    "caseId": "B1-finalization",
+    "targetSuffix": "fit-1.finalization.json",
+    "fit1ReturnedStatus": "FAILED",
+    "fit1EligibleForContinuation": false,
+    "fit1Error": "OBSERVER_ACK_FAILED:PREDECESSOR_FINALIZATION_MISSING_ON_DISK:fit-1",
+    "fit1Outcome": "PUBLICATION_INVALID_ON_DISK",
+    "reopenedAccepted": true,
+    "reopenedObserverAckEligible": true,
+    "fit2AttemptConsumed": true,
+    "fit2SentinelCalls": 1,
+    "reproduced": true
+  },
+  "blocker2PostUnlinkThrow": {
+    "caseId": "B2-post-unlink-throw",
+    "threw": "SIMULATED_IO_AFTER_RAW_UNLINK",
+    "rawDeleted": false,
+    "disposed": false,
+    "cleanupOutcome": null,
+    "rawExistsAfter": false,
+    "persistedRowsAfter": 1,
+    "reproduced": true
+  },
+  "allReproduced": true
+}

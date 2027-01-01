@@ -344,6 +344,7 @@ test('6. Runner enforces preflight rejection before attempt consumption, cleanup
       priorTranscriptSha256: ok1.transcriptSha256,
       priorFinalizationSha256: ok1.finalizationSha256,
       priorObserverAckSha256: ok1.observerAckSha256,
+      priorContinuationGrantSha256: ok1.continuationGrantSha256,
       priorObservedPostAckMs: ok1.observedPostAckElapsedMs,
       syntheticTestOnly: true,
     };
@@ -382,6 +383,7 @@ test('7. Offline slot skips persisted records on resume, stops on time/byte rese
       packetSha256: packetSha, fromBatch: 'heldout-3', toBatch: 'offline-1',
       priorAttemptSha256: priorHeldout3.attemptSha256, priorTranscriptSha256: priorHeldout3.transcriptSha256,
       priorFinalizationSha256: priorHeldout3.finalizationSha256, priorObserverAckSha256: priorHeldout3.observerAckSha256,
+      priorContinuationGrantSha256: priorHeldout3.continuationGrantSha256,
       priorObservedPostAckMs: priorHeldout3.observedPostAckMs,
       syntheticTestOnly: true,
     };
@@ -408,6 +410,7 @@ test('7. Offline slot skips persisted records on resume, stops on time/byte rese
       packetSha256: packetSha, fromBatch: 'offline-1', toBatch: 'offline-2',
       priorAttemptSha256: res1.attemptSha256, priorTranscriptSha256: res1.transcriptSha256,
       priorFinalizationSha256: res1.finalizationSha256, priorObserverAckSha256: res1.observerAckSha256,
+      priorContinuationGrantSha256: res1.continuationGrantSha256,
       priorObservedPostAckMs: res1.observedPostAckElapsedMs,
       syntheticTestOnly: true,
     };
@@ -547,6 +550,7 @@ test('10. Offline runner rejects forged/duplicate/tampered offline plans BEFORE 
       packetSha256: packetSha, fromBatch: 'heldout-3', toBatch: 'offline-1',
       priorAttemptSha256: prior.attemptSha256, priorTranscriptSha256: prior.transcriptSha256,
       priorFinalizationSha256: prior.finalizationSha256, priorObserverAckSha256: prior.observerAckSha256,
+      priorContinuationGrantSha256: prior.continuationGrantSha256,
       priorObservedPostAckMs: prior.observedPostAckMs,
       syntheticTestOnly: true,
     };
@@ -634,6 +638,7 @@ test('11. Offline runner enforces heldout-3 -> offline-1 and offline-1 -> offlin
       packetSha256: packetSha, fromBatch: 'heldout-2', toBatch: 'offline-1',
       priorAttemptSha256: priorH3.attemptSha256, priorTranscriptSha256: priorH3.transcriptSha256,
       priorFinalizationSha256: priorH3.finalizationSha256, priorObserverAckSha256: priorH3.observerAckSha256,
+      priorContinuationGrantSha256: priorH3.continuationGrantSha256,
       priorObservedPostAckMs: priorH3.observedPostAckMs, syntheticTestOnly: true,
     };
     const rWrongFrom = runConfirmatoryOfflineSlot({
@@ -653,6 +658,7 @@ test('11. Offline runner enforces heldout-3 -> offline-1 and offline-1 -> offlin
       packetSha256: packetSha, fromBatch: 'heldout-3', toBatch: 'offline-1',
       priorAttemptSha256: priorH3.attemptSha256, priorTranscriptSha256: priorH3.transcriptSha256,
       priorFinalizationSha256: priorH3.finalizationSha256, priorObserverAckSha256: priorH3.observerAckSha256,
+      priorContinuationGrantSha256: priorH3.continuationGrantSha256,
       priorObservedPostAckMs: priorH3.observedPostAckMs, syntheticTestOnly: true,
     };
     const liveReceipt = { ...receipt, syntheticTestOnly: false };
@@ -802,6 +808,7 @@ function priorFromResult(batchId, res) {
     transcriptSha256: res.transcriptSha256,
     finalizationSha256: res.finalizationSha256,
     observerAckSha256: res.observerAckSha256,
+    continuationGrantSha256: res.continuationGrantSha256,
     observedPostAckMs: res.observedPostAckElapsedMs,
   };
 }
@@ -845,7 +852,7 @@ function seedObservedPredecessor(store, unitId, { packetSha256, receipt, invocat
   const obs = store.writeObserverAck(unitId, invocationId, {
     authority: 'INDEPENDENT_POST_RENAME_OBSERVER',
     status: 'OBSERVER_VERIFIED_COMPLETED',
-    eligibleForContinuation: true,
+    eligibleForContinuation: false,
     observerMode,
     syntheticTestOnly,
     observerId: 'synthetic-seed-observer',
@@ -859,12 +866,26 @@ function seedObservedPredecessor(store, unitId, { packetSha256, receipt, invocat
     workerPostAckElapsedMs: observedPostAckMs,
     observedPostAckElapsedMs: observedPostAckMs,
   });
+  const grant = store.writeContinuationGrant(
+    unitId,
+    invocationId,
+    {
+      packetSha256,
+      attemptSha256: att.sha256,
+      transcriptSha256: tx.sha256,
+      finalizationSha256: fin.sha256,
+      observerAckSha256: obs.sha256,
+      observedPostAckElapsedMs: observedPostAckMs,
+    },
+    { isDryRunForTestOnly: syntheticTestOnly }
+  );
   return {
     batchId: unitId,
     attemptSha256: att.sha256,
     transcriptSha256: tx.sha256,
     finalizationSha256: fin.sha256,
     observerAckSha256: obs.sha256,
+    continuationGrantSha256: grant.sha256,
     observedPostAckMs,
   };
 }
@@ -883,6 +904,7 @@ function makeOfflineTestFixtures(packetSha = 'a'.repeat(64)) {
     priorTranscriptSha256: prior.transcriptSha256,
     priorFinalizationSha256: prior.finalizationSha256 ?? null,
     priorObserverAckSha256: prior.observerAckSha256 ?? null,
+    priorContinuationGrantSha256: prior.continuationGrantSha256 ?? null,
     priorObservedPostAckMs: prior.observedPostAckMs ?? 0,
     syntheticTestOnly: true,
   });
@@ -1750,14 +1772,15 @@ test('23. Blocker 2 fix: altered metric/error with recomputed recordHash, missin
       const txPath = path.join(dir, 'process-evidence/offline-1.process-transcript.json');
       const finPath = path.join(dir, 'process-evidence/offline-1.finalization.json');
       const obsPath = path.join(dir, 'process-evidence/offline-1.observer-ack.json');
+      const grantPath = path.join(dir, 'process-evidence/offline-1.continuation-grant.json');
       const tx = JSON.parse(fs.readFileSync(txPath, 'utf8'));
       mutateTx(tx);
       fs.writeFileSync(txPath, JSON.stringify(canonical(tx)) + '\n', 'utf8');
       const newTxSha = sha256File(txPath);
-      // Note (AGENTS.md): In P6, re-bind the synthetic fixture's provisional finalization & observer-ack
-      // records to the mutated transcript so MISSING_HASH/MALFORMED_HASH verify PRIOR_STORE_RECORDS_HASH_MISSING_OR_INVALID
-      // independently of the finalization/observer hash guards (tested directly in Tests 25-26 & 29-30).
-      if (label !== 'FAILED_STATUS' && fs.existsSync(finPath) && fs.existsSync(obsPath)) {
+      // Note (AGENTS.md): In P6/P11, re-bind the synthetic fixture's provisional finalization, observer-ack
+      // & continuation-grant records to the mutated transcript so MISSING_HASH/MALFORMED_HASH verify
+      // PRIOR_STORE_RECORDS_HASH_MISSING_OR_INVALID independently of predecessor hash guards.
+      if (label !== 'FAILED_STATUS' && fs.existsSync(finPath) && fs.existsSync(obsPath) && fs.existsSync(grantPath)) {
         const { finalizationHash: _fh, ...finBody } = JSON.parse(fs.readFileSync(finPath, 'utf8'));
         finBody.transcriptSha256 = newTxSha;
         fs.writeFileSync(finPath, JSON.stringify(canonical({ ...finBody, finalizationHash: hash(finBody) })) + '\n', 'utf8');
@@ -1766,6 +1789,12 @@ test('23. Blocker 2 fix: altered metric/error with recomputed recordHash, missin
         obsBody.transcriptSha256 = newTxSha;
         obsBody.finalizationSha256 = newFinSha;
         fs.writeFileSync(obsPath, JSON.stringify(canonical({ ...obsBody, ackHash: hash(obsBody) })) + '\n', 'utf8');
+        const newObsSha = sha256File(obsPath);
+        const { grantHash: _gh, ...grantBody } = JSON.parse(fs.readFileSync(grantPath, 'utf8'));
+        grantBody.transcriptSha256 = newTxSha;
+        grantBody.finalizationSha256 = newFinSha;
+        grantBody.observerAckSha256 = newObsSha;
+        fs.writeFileSync(grantPath, JSON.stringify(canonical({ ...grantBody, grantHash: hash(grantBody) })) + '\n', 'utf8');
       }
       const newPrior = {
         batchId: 'offline-1',
@@ -1773,6 +1802,7 @@ test('23. Blocker 2 fix: altered metric/error with recomputed recordHash, missin
         transcriptSha256: newTxSha,
         finalizationSha256: sha256File(finPath),
         observerAckSha256: sha256File(obsPath),
+        continuationGrantSha256: sha256File(grantPath),
         observedPostAckMs: 0,
       };
       const res2 = runConfirmatoryOfflineSlot({
@@ -1904,6 +1934,7 @@ test('25. Blocker A physical (fit-1->fit-2) & fit reconstruction finalization gu
           transcriptSha256: r1.transcriptSha256,
           finalizationSha256: '0'.repeat(64),
           observerAckSha256: '0'.repeat(64),
+          continuationGrantSha256: '0'.repeat(64),
           observedPostAckMs: 0,
         };
         const r2 = runConfirmatoryPhysicalBatch({
@@ -1950,6 +1981,7 @@ test('25. Blocker A physical (fit-1->fit-2) & fit reconstruction finalization gu
         transcriptSha256: r1.transcriptSha256,
         finalizationSha256: '0'.repeat(64),
         observerAckSha256: '0'.repeat(64),
+        continuationGrantSha256: '0'.repeat(64),
         observedPostAckMs: 0,
       };
       const r2 = runConfirmatoryPhysicalBatch({
@@ -1998,6 +2030,7 @@ test('25. Blocker A physical (fit-1->fit-2) & fit reconstruction finalization gu
         transcriptSha256: r1.transcriptSha256,
         finalizationSha256: '0'.repeat(64),
         observerAckSha256: '0'.repeat(64),
+        continuationGrantSha256: '0'.repeat(64),
         observedPostAckMs: 0,
       };
       const r2 = runConfirmatoryPhysicalBatch({
@@ -2042,6 +2075,7 @@ test('25. Blocker A physical (fit-1->fit-2) & fit reconstruction finalization gu
         transcriptSha256: r1.transcriptSha256,
         finalizationSha256: '0'.repeat(64),
         observerAckSha256: '0'.repeat(64),
+        continuationGrantSha256: '0'.repeat(64),
         observedPostAckMs: 0,
       };
       const r2 = runConfirmatoryPhysicalBatch({
@@ -2127,6 +2161,7 @@ test('26. Blocker A offline (offline-1->offline-2), combined BYTE_CAP fault, liv
         transcriptSha256: r1.transcriptSha256,
         finalizationSha256: sha256File(path.join(dir, 'process-evidence/offline-1.finalization.json')),
         observerAckSha256: '0'.repeat(64),
+        continuationGrantSha256: '0'.repeat(64),
         observedPostAckMs: 0,
       };
       const r2 = runConfirmatoryOfflineSlot({
@@ -2171,6 +2206,7 @@ test('26. Blocker A offline (offline-1->offline-2), combined BYTE_CAP fault, liv
         transcriptSha256: r1.transcriptSha256,
         finalizationSha256: '0'.repeat(64),
         observerAckSha256: '0'.repeat(64),
+        continuationGrantSha256: '0'.repeat(64),
         observedPostAckMs: 0,
       };
       const r2 = runConfirmatoryOfflineSlot({
@@ -2234,11 +2270,13 @@ test('26. Blocker A offline (offline-1->offline-2), combined BYTE_CAP fault, liv
         packetSha256: packetSha, fromBatch: 'offline-1', toBatch: 'offline-2',
         priorAttemptSha256: r1.attemptSha256, priorTranscriptSha256: r1.transcriptSha256,
         priorFinalizationSha256: r1.finalizationSha256, priorObserverAckSha256: r1.observerAckSha256,
+        priorContinuationGrantSha256: r1.continuationGrantSha256,
         priorObservedPostAckMs: r1.observedPostAckElapsedMs,
       }, {
         expectedPacketSha256: packetSha, expectedFromBatch: 'offline-1', expectedToBatch: 'offline-2',
         expectedPriorAttemptSha256: r1.attemptSha256, expectedPriorTranscriptSha256: r1.transcriptSha256,
         expectedPriorFinalizationSha256: r1.finalizationSha256, expectedPriorObserverAckSha256: r1.observerAckSha256,
+        expectedPriorContinuationGrantSha256: r1.continuationGrantSha256,
         expectedPriorObservedPostAckMs: r1.observedPostAckElapsedMs,
         isDryRunForTestOnly: false,
       });
@@ -2458,7 +2496,8 @@ test('28. P5 metadata cap sums attempt+transcript+finalization+conflict and pres
     });
     assert.equal(fit1.status, 'VERIFIED_COMPLETED');
     const usedMeta = store.getInvocationMetadataBytes('fit-1', 'inv-t28-meta-01');
-    assert.ok(usedMeta > 0 && usedMeta < 4096, `usedMeta=${usedMeta}`);
+    // Note (AGENTS.md): P11 adds continuation-grant.json (~1 KB) -> total ~4.4 KB, well inside 65,536 B cap.
+    assert.ok(usedMeta > 0 && usedMeta < 8192, `usedMeta=${usedMeta}`);
     assert.throws(
       () => store.writeFinalizationConflict('fit-1', 'inv-t28-meta-01', { dump: 'x'.repeat(OPTION_C_SCHEMA_BOUNDS.maxMetadataBytesPerInvocation) }),
       /INVOCATION_METADATA_CAP_EXCEEDED/
@@ -2526,6 +2565,7 @@ test('29. Blocker A exact combined fault (renameSync +5001 ms + ENOSPC conflict 
         transcriptSha256: fit1.transcriptSha256,
         finalizationSha256: sha256File(finPath),
         observerAckSha256: '0'.repeat(64),
+        continuationGrantSha256: '0'.repeat(64),
         observedPostAckMs: 0,
       };
       let sentinelCalls = 0;
@@ -2580,6 +2620,7 @@ test('29. Blocker A exact combined fault (renameSync +5001 ms + ENOSPC conflict 
         transcriptSha256: off1.transcriptSha256,
         finalizationSha256: sha256File(path.join(dir, 'process-evidence/offline-1.finalization.json')),
         observerAckSha256: '0'.repeat(64),
+        continuationGrantSha256: '0'.repeat(64),
         observedPostAckMs: 0,
       };
       let sentinelEngineCalls = 0;
@@ -2674,7 +2715,7 @@ test('30. Blocker A observer boundaries (4999/5000/5001 ms), missing/failed/stal
       assert.equal(r1.status, 'AWAITING_OBSERVER_ACK');
       assert.equal(r1.eligibleForContinuation, false);
       assert.equal(r1.observerAckSha256, null);
-      const prior1 = { ...priorFromResult('fit-1', r1), observerAckSha256: '0'.repeat(64), observedPostAckMs: 0 };
+      const prior1 = { ...priorFromResult('fit-1', r1), observerAckSha256: '0'.repeat(64), continuationGrantSha256: '0'.repeat(64), observedPostAckMs: 0 };
       const r2 = runConfirmatoryPhysicalBatch({
         batchId: 'fit-2', units: fit2Units, packetSha256: packetSha, receipt,
         continuationReceipt: makeCont('fit-1', 'fit-2', prior1), priorBatchEvidence: prior1,
@@ -3123,7 +3164,7 @@ test('34. P7 Fix A pre-rename/callback/readback/triple-fault reconciliation, 499
       assert.equal(fs.existsSync(path.join(dir, 'process-evidence/fit-1.observer-ack.json')), false);
 
       let sentinelCalls = 0;
-      const prior1 = { ...priorFromResult('fit-1', fit1), observerAckSha256: '0'.repeat(64), observedPostAckMs: 0 };
+      const prior1 = { ...priorFromResult('fit-1', fit1), observerAckSha256: '0'.repeat(64), continuationGrantSha256: '0'.repeat(64), observedPostAckMs: 0 };
       const fit2 = runConfirmatoryPhysicalBatch({
         batchId: 'fit-2', units: fit2Units, packetSha256: packetSha, receipt,
         continuationReceipt: makeCont('fit-1', 'fit-2', prior1), priorBatchEvidence: prior1,
@@ -3198,7 +3239,7 @@ test('34. P7 Fix A pre-rename/callback/readback/triple-fault reconciliation, 499
       assert.equal(fs.existsSync(path.join(dir, 'process-evidence/fit-1.observer-ack.json')), false);
 
       let sentinelCalls = 0;
-      const prior1 = { ...priorFromResult('fit-1', fit1), observerAckSha256: '0'.repeat(64), observedPostAckMs: 0 };
+      const prior1 = { ...priorFromResult('fit-1', fit1), observerAckSha256: '0'.repeat(64), continuationGrantSha256: '0'.repeat(64), observedPostAckMs: 0 };
       const reopened = createConfirmatoryStore({ studyDir: dir, allowCreate: false });
       const fit2 = runConfirmatoryPhysicalBatch({
         batchId: 'fit-2', units: fit2Units, packetSha256: packetSha, receipt,
@@ -3497,7 +3538,7 @@ test('36. P7 runner disposal failure propagation, unlink EIO raw preservation, p
       assert.equal(JSON.parse(fs.readFileSync(path.join(dir, 'captures/fit_C_1.collection.json'), 'utf8')).rows.length, 1);
 
       let sentinelCalls = 0;
-      const prior1 = { ...priorFromResult('fit-1', fit1), observerAckSha256: '0'.repeat(64), observedPostAckMs: 0 };
+      const prior1 = { ...priorFromResult('fit-1', fit1), observerAckSha256: '0'.repeat(64), continuationGrantSha256: '0'.repeat(64), observedPostAckMs: 0 };
       const fit2 = runConfirmatoryPhysicalBatch({
         batchId: 'fit-2', units: phys.fitUnits.filter(u => u.batchId === 'fit-2'),
         packetSha256: packetSha, receipt, continuationReceipt: makeCont('fit-1', 'fit-2', prior1), priorBatchEvidence: prior1,
@@ -3695,7 +3736,7 @@ test('37. P8 Fix 1 reconciles wrong callback digest, mismatched elapsed time, tr
       assert.equal(fs.existsSync(path.join(dir, 'process-evidence/fit-1.observer-ack.json')), false);
 
       let sentinelCalls = 0;
-      const prior1 = { ...priorFromResult('fit-1', fit1), observerAckSha256: '0'.repeat(64), observedPostAckMs: 0 };
+      const prior1 = { ...priorFromResult('fit-1', fit1), observerAckSha256: '0'.repeat(64), continuationGrantSha256: '0'.repeat(64), observedPostAckMs: 0 };
       const reopened = createConfirmatoryStore({ studyDir: dir, allowCreate: false });
       const fit2 = runConfirmatoryPhysicalBatch({
         batchId: 'fit-2', units: fit2Units, packetSha256: packetSha, receipt,
@@ -3759,7 +3800,7 @@ test('37. P8 Fix 1 reconciles wrong callback digest, mismatched elapsed time, tr
         () => reopened.verifyAuthoritativeUnitCompletion('fit-1', { expectedPacketSha256: packetSha, isDryRunForTestOnly: true, requiredOnDisk: true }),
         /PREDECESSOR_FINALIZATION_CONFLICT:fit-1/
       );
-      const prior1 = { ...priorFromResult('fit-1', fit1), observerAckSha256: '0'.repeat(64), observedPostAckMs: 0 };
+      const prior1 = { ...priorFromResult('fit-1', fit1), observerAckSha256: '0'.repeat(64), continuationGrantSha256: '0'.repeat(64), observedPostAckMs: 0 };
       const fit2 = runConfirmatoryPhysicalBatch({
         batchId: 'fit-2', units: fit2Units, packetSha256: packetSha, receipt,
         continuationReceipt: makeCont('fit-1', 'fit-2', prior1), priorBatchEvidence: prior1,
@@ -4004,7 +4045,7 @@ test('39. P9 Fix 1 prevents failed batch from authorizing successor on transient
         /PREDECESSOR_OBSERVER_ACK_MISSING_ON_DISK:fit-1/
       );
       let sentinelCalls = 0;
-      const prior1 = { ...priorFromResult('fit-1', fit1), observerAckSha256: '0'.repeat(64), observedPostAckMs: 0 };
+      const prior1 = { ...priorFromResult('fit-1', fit1), observerAckSha256: '0'.repeat(64), continuationGrantSha256: '0'.repeat(64), observedPostAckMs: 0 };
       const fit2 = runConfirmatoryPhysicalBatch({
         batchId: 'fit-2', units: fit2Units, packetSha256: packetSha, receipt,
         continuationReceipt: makeCont('fit-1', 'fit-2', prior1), priorBatchEvidence: prior1,
@@ -4068,7 +4109,7 @@ test('39. P9 Fix 1 prevents failed batch from authorizing successor on transient
         /PREDECESSOR_OBSERVER_ACK_MISSING_ON_DISK:offline-1/
       );
       let sentinelCalls = 0;
-      const prior1 = { ...priorFromResult('offline-1', off1), observerAckSha256: '0'.repeat(64), observedPostAckMs: 0 };
+      const prior1 = { ...priorFromResult('offline-1', off1), observerAckSha256: '0'.repeat(64), continuationGrantSha256: '0'.repeat(64), observedPostAckMs: 0 };
       const off2 = runConfirmatoryOfflineSlot({
         slotId: 'offline-2', offlinePlan: off, packetSha256: packetSha, receipt,
         continuationReceipt: makeCont('offline-1', 'offline-2', prior1), priorBatchEvidence: prior1,
@@ -4131,7 +4172,7 @@ test('39. P9 Fix 1 prevents failed batch from authorizing successor on transient
         /PREDECESSOR_FINALIZATION_CONFLICT:fit-1/
       );
       let sentinelCalls = 0;
-      const prior1 = { ...priorFromResult('fit-1', fit1), observerAckSha256: '0'.repeat(64), observedPostAckMs: 0 };
+      const prior1 = { ...priorFromResult('fit-1', fit1), observerAckSha256: '0'.repeat(64), continuationGrantSha256: '0'.repeat(64), observedPostAckMs: 0 };
       const fit2 = runConfirmatoryPhysicalBatch({
         batchId: 'fit-2', units: fit2Units, packetSha256: packetSha, receipt,
         continuationReceipt: makeCont('fit-1', 'fit-2', prior1), priorBatchEvidence: prior1,
@@ -4801,19 +4842,574 @@ test('43. P10 failure-path storage peaks fit inside 64 MiB for all 5 admitted sc
   assert.equal(feas.exactExecutionOrderScenarios['15/15'].peakBytes, 72551561);
 });
 
-test('44. P10 parameterized offline fault matrix passes with zero state disagreements across all operation families & combined faults', async () => {
+test('44. P11 parameterized offline fault matrix passes with zero state disagreements across all operation families, restart faults & combined faults', async () => {
   const modPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../../docs/audit/region-lab-calibration-confirmatory-exec-r1/fault-matrix.mjs');
   const { runOfflineFaultMatrix } = await import(pathToFileURL(modPath).href);
   const report = runOfflineFaultMatrix({ rootDir: path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..') });
   assert.equal(report.disagreements, 0, `Fault matrix disagreements: ${JSON.stringify(report.cases.filter(c => !c.agreed))}`);
   assert.equal(report.agreedCases, report.totalCases);
-  assert.ok(report.totalCases >= 40);
+  assert.ok(report.totalCases >= 50);
   assert.ok(report.byOperation.attempt_create >= 5);
   assert.ok(report.byOperation.provisional_transcript >= 5);
   assert.ok(report.byOperation.provisional_finalization >= 6);
   assert.ok(report.byOperation.observer_ack >= 9);
+  assert.ok(report.byOperation.continuation_grant >= 6);
   assert.ok(report.byOperation.conflict_publication >= 3);
-  assert.ok(report.byOperation.raw_deletion_cleanup >= 8);
-  assert.ok(report.byKind.combined >= 8);
+  assert.ok(report.byOperation.raw_deletion_cleanup >= 10);
+  assert.ok(report.byKind.combined >= 10);
   assert.ok(report.excludedCases.length >= 3);
+});
+
+test('45. P11 positive-only continuation grant blocks conflict-ENOENT/deleted-conflict, enforces grant deadlines, digest binding & ambiguous-grant lock retention', () => {
+  const { packetSha, receipt, makeCont } = makeOfflineTestFixtures('5'.repeat(64));
+  const phys = buildConfirmatoryPhysicalPlan(design, { pooledFitTotalMeanMsByFamily: { C: 25, V: 25 } });
+  const fit1Units = phys.fitUnits.filter(u => u.batchId === 'fit-1');
+  const fit2Units = phys.fitUnits.filter(u => u.batchId === 'fit-2');
+
+  function makePostRenameAllEnoentFs(targetFile) {
+    let ackRenamed = false;
+    return {
+      ...fs,
+      renameSync: (from, to) => {
+        fs.renameSync(from, to);
+        if (String(to).endsWith(targetFile)) {
+          ackRenamed = true;
+          const err = new Error('SIMULATED_IO_AFTER_ACK_RENAME');
+          err.code = 'EIO';
+          throw err;
+        }
+      },
+      lstatSync: (p, opts) => {
+        if (ackRenamed && String(p).endsWith(targetFile)) {
+          const err = new Error(`ENOENT: ${targetFile}`);
+          err.code = 'ENOENT';
+          throw err;
+        }
+        return opts !== undefined ? fs.lstatSync(p, opts) : fs.lstatSync(p);
+      },
+      unlinkSync: (p) => {
+        if (ackRenamed && String(p).endsWith(targetFile)) {
+          const err = new Error(`ENOENT: unlink ${targetFile}`);
+          err.code = 'ENOENT';
+          throw err;
+        }
+        return fs.unlinkSync(p);
+      },
+    };
+  }
+
+  // a) Exact P10 Blocker 1 repro: conflict saved + ONE ENOENT lookup on fit-1.finalization-conflict.json during fit-2 preflight
+  {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-conf-p11-t45-b1-'));
+    try {
+      const store = createConfirmatoryStore({ studyDir: dir, allowCreate: true, fsOps: makePostRenameAllEnoentFs('fit-1.observer-ack.json') });
+      const fit1 = runConfirmatoryPhysicalBatch({
+        batchId: 'fit-1', units: fit1Units, packetSha256: packetSha, receipt,
+        store, hostProbe: makeGoodHost,
+        workerLauncher: (u) => ({ ...makeGoodOutcome(u), collection: makeSyntheticFitSegment(u.family, Number(u.unitId.split('/')[2]), 1005) }),
+        clock: makeFakeClock(), invocationId: 'inv-t45-b1-01', isDryRunForTestOnly: true,
+      });
+      assert.equal(fit1.status, 'FAILED');
+      assert.equal(fit1.continuationGrantSha256, null);
+      assert.equal(fs.existsSync(path.join(dir, 'process-evidence/fit-1.continuation-grant.json')), false);
+      assert.equal(fs.existsSync(path.join(dir, 'process-evidence/fit-1.observer-ack.json')), true);
+      assert.equal(fs.existsSync(path.join(dir, 'process-evidence/fit-1.finalization-conflict.json')), true);
+
+      let conflictHiddenOnce = false;
+      const hideConflictFs = {
+        ...fs,
+        lstatSync: (p, opts) => {
+          if (!conflictHiddenOnce && String(p).endsWith('fit-1.finalization-conflict.json')) {
+            conflictHiddenOnce = true;
+            const err = new Error('ENOENT: transient conflict');
+            err.code = 'ENOENT';
+            throw err;
+          }
+          return opts !== undefined ? fs.lstatSync(p, opts) : fs.lstatSync(p);
+        },
+      };
+      const reopened = createConfirmatoryStore({ studyDir: dir, allowCreate: false, fsOps: hideConflictFs });
+      const prior1 = {
+        batchId: 'fit-1',
+        attemptSha256: sha256File(path.join(dir, 'attempts/attempt.fit-1.json')),
+        transcriptSha256: sha256File(path.join(dir, 'process-evidence/fit-1.process-transcript.json')),
+        finalizationSha256: sha256File(path.join(dir, 'process-evidence/fit-1.finalization.json')),
+        observerAckSha256: sha256File(path.join(dir, 'process-evidence/fit-1.observer-ack.json')),
+        continuationGrantSha256: '0'.repeat(64),
+        observedPostAckMs: 0,
+      };
+      let sentinelCalls = 0;
+      const fit2 = runConfirmatoryPhysicalBatch({
+        batchId: 'fit-2', units: fit2Units, packetSha256: packetSha, receipt,
+        continuationReceipt: makeCont('fit-1', 'fit-2', prior1), priorBatchEvidence: prior1,
+        store: reopened, hostProbe: makeGoodHost,
+        workerLauncher: () => { sentinelCalls++; throw new Error('SENTINEL_MUST_NOT_RUN'); },
+        clock: makeFakeClock(), invocationId: 'inv-t45-b1-02', isDryRunForTestOnly: true,
+      });
+      assert.equal(conflictHiddenOnce, true);
+      assert.equal(fit2.status, 'REJECTED_PREFLIGHT');
+      assert.equal(fit2.attemptConsumed, false);
+      assert.equal(sentinelCalls, 0);
+      assert.match(fit2.error, /PREDECESSOR_CONTINUATION_GRANT_MISSING_ON_DISK:fit-1/);
+
+      // Even if finalization-conflict.json is completely deleted, absence of continuation-grant.json STILL blocks reopen & fit reconstruction!
+      fs.unlinkSync(path.join(dir, 'process-evidence/fit-1.finalization-conflict.json'));
+      const cleanReopen = createConfirmatoryStore({ studyDir: dir, allowCreate: false });
+      assert.throws(
+        () => cleanReopen.verifyAuthoritativeUnitCompletion('fit-1', { expectedPacketSha256: packetSha, isDryRunForTestOnly: true, requiredOnDisk: true }),
+        /PREDECESSOR_CONTINUATION_GRANT_MISSING_ON_DISK:fit-1/
+      );
+      assert.throws(
+        () => cleanReopen.loadAndVerifyPersistedFitSegments({ expectedPacketSha256: packetSha, isDryRunForTestOnly: true }),
+        /PREDECESSOR_CONTINUATION_GRANT_MISSING_ON_DISK:fit-1/
+      );
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
+
+  // b) Offline-1 -> offline-2 with transient ENOENT on offline-1.finalization-conflict.json rejects cleanly
+  {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-conf-p11-t45-off-'));
+    try {
+      const off = buildConfirmatoryOfflinePlan(design);
+      const store = createConfirmatoryStore({ studyDir: dir, allowCreate: true, fsOps: makePostRenameAllEnoentFs('offline-1.observer-ack.json') });
+      const priorH3 = seedObservedPredecessor(store, 'heldout-3', { packetSha256: packetSha, receipt, invocationId: 'inv-t45-h3' });
+      const c1 = makeFakeClock();
+      const off1 = runConfirmatoryOfflineSlot({
+        slotId: 'offline-1', offlinePlan: off, packetSha256: packetSha, receipt,
+        continuationReceipt: makeCont('heldout-3', 'offline-1', priorH3), priorBatchEvidence: priorH3,
+        store, enginePredict: () => { c1.advance(120000); return { status: 'SUCCESS', metrics: makeValidMetrics(25, 50, 8, 0) }; },
+        clock: c1, invocationId: 'inv-t45-off1-01', isDryRunForTestOnly: true,
+      });
+      assert.equal(off1.status, 'FAILED');
+      assert.equal(off1.continuationGrantSha256, null);
+      let hiddenOnce = false;
+      const hideConflictFs = {
+        ...fs,
+        lstatSync: (p, opts) => {
+          if (!hiddenOnce && String(p).endsWith('offline-1.finalization-conflict.json')) {
+            hiddenOnce = true;
+            const err = new Error('ENOENT'); err.code = 'ENOENT'; throw err;
+          }
+          return opts !== undefined ? fs.lstatSync(p, opts) : fs.lstatSync(p);
+        },
+      };
+      const prior1 = {
+        batchId: 'offline-1',
+        attemptSha256: sha256File(path.join(dir, 'attempts/attempt.offline-1.json')),
+        transcriptSha256: sha256File(path.join(dir, 'process-evidence/offline-1.process-transcript.json')),
+        finalizationSha256: sha256File(path.join(dir, 'process-evidence/offline-1.finalization.json')),
+        observerAckSha256: sha256File(path.join(dir, 'process-evidence/offline-1.observer-ack.json')),
+        continuationGrantSha256: '0'.repeat(64),
+        observedPostAckMs: 0,
+      };
+      let sentinelCalls = 0;
+      const off2 = runConfirmatoryOfflineSlot({
+        slotId: 'offline-2', offlinePlan: off, packetSha256: packetSha, receipt,
+        continuationReceipt: makeCont('offline-1', 'offline-2', prior1), priorBatchEvidence: prior1,
+        store: createConfirmatoryStore({ studyDir: dir, allowCreate: false, fsOps: hideConflictFs }),
+        enginePredict: () => { sentinelCalls++; throw new Error('SENTINEL_MUST_NOT_RUN'); },
+        clock: makeFakeClock(), invocationId: 'inv-t45-off2-02', isDryRunForTestOnly: true,
+      });
+      assert.equal(off2.status, 'REJECTED_PREFLIGHT');
+      assert.equal(off2.attemptConsumed, false);
+      assert.equal(sentinelCalls, 0);
+      assert.match(off2.error, /PREDECESSOR_CONTINUATION_GRANT_MISSING_ON_DISK:offline-1/);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
+
+  // c) Continuation grant deadline boundaries (4999/5000 PASS, 5001 FAIL no grant) & tampered observer-ack self-cert rejection
+  for (const [delayMs, expectPass] of [[4999, true], [5000, true], [5001, false]]) {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), `sf-conf-p11-t45-g-${delayMs}-`));
+    try {
+      const clock = makeFakeClock();
+      const store = createConfirmatoryStore({
+        studyDir: dir, allowCreate: true,
+        beforeRenameHook: (absPath) => {
+          if (absPath.endsWith('fit-1.continuation-grant.json')) clock.advance(delayMs);
+        },
+      });
+      const r1 = runConfirmatoryPhysicalBatch({
+        batchId: 'fit-1', units: fit1Units, packetSha256: packetSha, receipt,
+        store, hostProbe: makeGoodHost, workerLauncher: makeGoodOutcome,
+        clock, invocationId: `inv-t45-g-${delayMs}`, isDryRunForTestOnly: true,
+      });
+      if (expectPass) {
+        assert.equal(r1.status, 'VERIFIED_COMPLETED');
+        assert.ok(r1.continuationGrantSha256);
+      } else {
+        assert.equal(r1.status, 'FAILED');
+        assert.equal(r1.continuationGrantSha256, null);
+        assert.equal(fs.existsSync(path.join(dir, 'process-evidence/fit-1.continuation-grant.json')), false);
+        assert.match(r1.error, /CONTINUATION_GRANT_POST_ACK_WALL_ALLOWANCE_EXCEEDED:5001/);
+      }
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
+
+  // d) Tampered observer-ack (eligibleForContinuation: true) and missing/wrong priorContinuationGrantSha256 rejected
+  {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-conf-p11-t45-tamp-'));
+    try {
+      const store = createConfirmatoryStore({ studyDir: dir, allowCreate: true });
+      const r1 = runConfirmatoryPhysicalBatch({
+        batchId: 'fit-1', units: fit1Units, packetSha256: packetSha, receipt,
+        store, hostProbe: makeGoodHost, workerLauncher: makeGoodOutcome,
+        clock: makeFakeClock(), invocationId: 'inv-t45-tamp-01', isDryRunForTestOnly: true,
+      });
+      assert.throws(
+        () => verifyContinuationApproval(
+          { ...makeCont('fit-1', 'fit-2', priorFromResult('fit-1', r1)), priorContinuationGrantSha256: null },
+          {
+            expectedPacketSha256: packetSha, expectedFromBatch: 'fit-1', expectedToBatch: 'fit-2',
+            expectedPriorAttemptSha256: r1.attemptSha256, expectedPriorTranscriptSha256: r1.transcriptSha256,
+            expectedPriorFinalizationSha256: r1.finalizationSha256, expectedPriorObserverAckSha256: r1.observerAckSha256,
+            expectedPriorContinuationGrantSha256: r1.continuationGrantSha256,
+            isDryRunForTestOnly: true,
+          }
+        ),
+        /CONTINUATION_GRANT_HASH_REQUIRED/
+      );
+      const obsPath = path.join(dir, 'process-evidence/fit-1.observer-ack.json');
+      const { ackHash: _a, ...obsBody } = JSON.parse(fs.readFileSync(obsPath, 'utf8'));
+      const badObs = { ...obsBody, eligibleForContinuation: true };
+      fs.writeFileSync(obsPath, JSON.stringify(canonical({ ...badObs, ackHash: hash(badObs) })) + '\n', 'utf8');
+      assert.throws(
+        () => store.verifyAuthoritativeUnitCompletion('fit-1', { expectedPacketSha256: packetSha, isDryRunForTestOnly: true, requiredOnDisk: true }),
+        /PREDECESSOR_OBSERVER_ACK_SELF_CERTIFIED_FORBIDDEN:fit-1/
+      );
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
+
+  // e) Post-grant-rename EIO reconciles cleanly when grant exists, and retains study.lock.json when grant lookup is ambiguous
+  {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-conf-p11-t45-grec-'));
+    try {
+      const faultFs = {
+        ...fs,
+        renameSync: (from, to) => {
+          fs.renameSync(from, to);
+          if (String(to).endsWith('fit-1.continuation-grant.json')) {
+            const err = new Error('SIMULATED_IO_AFTER_GRANT_RENAME'); err.code = 'EIO'; throw err;
+          }
+        },
+      };
+      const store = createConfirmatoryStore({ studyDir: dir, allowCreate: true, fsOps: faultFs });
+      const r1 = runConfirmatoryPhysicalBatch({
+        batchId: 'fit-1', units: fit1Units, packetSha256: packetSha, receipt,
+        store, hostProbe: makeGoodHost, workerLauncher: makeGoodOutcome,
+        clock: makeFakeClock(), invocationId: 'inv-t45-gr-01', isDryRunForTestOnly: true,
+      });
+      assert.equal(r1.status, 'VERIFIED_COMPLETED');
+      assert.equal(r1.eligibleForContinuation, true);
+      assert.ok(r1.continuationGrantSha256);
+      assert.equal(r1.observerReconciliation.outcome, 'RECONCILED_GRANT_PUBLISHED_AFTER_POST_PUBLISH_ERROR');
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
+  {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-conf-p11-t45-glk-'));
+    try {
+      let grantRenamed = false;
+      const faultFs = {
+        ...fs,
+        renameSync: (from, to) => {
+          fs.renameSync(from, to);
+          if (String(to).endsWith('fit-1.continuation-grant.json')) {
+            grantRenamed = true;
+            const err = new Error('SIMULATED_IO_AFTER_GRANT_RENAME'); err.code = 'EIO'; throw err;
+          }
+        },
+        lstatSync: (p, opts) => {
+          if (grantRenamed && String(p).endsWith('fit-1.continuation-grant.json')) {
+            const err = new Error('ENOENT: ambiguous grant'); err.code = 'ENOENT'; throw err;
+          }
+          return opts !== undefined ? fs.lstatSync(p, opts) : fs.lstatSync(p);
+        },
+      };
+      const store = createConfirmatoryStore({ studyDir: dir, allowCreate: true, fsOps: faultFs });
+      assert.throws(
+        () => runConfirmatoryPhysicalBatch({
+          batchId: 'fit-1', units: fit1Units, packetSha256: packetSha, receipt,
+          store, hostProbe: makeGoodHost, workerLauncher: makeGoodOutcome,
+          clock: makeFakeClock(), invocationId: 'inv-t45-glk-01', isDryRunForTestOnly: true,
+        }),
+        /UNRECONCILABLE_CONTINUATION_GRANT_STORAGE_FAILURE:fit-1/
+      );
+      assert.equal(fs.existsSync(path.join(dir, 'study.lock.json')), true);
+      const reopened = createConfirmatoryStore({ studyDir: dir, allowCreate: false });
+      assert.throws(
+        () => reopened.verifyAuthoritativeUnitCompletion('fit-1', { expectedPacketSha256: packetSha, isDryRunForTestOnly: true, requiredOnDisk: true }),
+        /PREDECESSOR_STUDY_LOCK_UNRESOLVED:fit-1/
+      );
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
+});
+
+test('46. P11 durable write-ahead raw reservations survive restart, directory omission & ENOSPC, fail closed on corrupt/EIO & clear cleanly on dispose', () => {
+  const r0 = {
+    id: 0, scheduledMs: 1, targetMs: 20, stubTargetMs: 5,
+    dispatchMs: 1, serviceStartMs: 1, serviceEndMs: 21,
+    stubStartMs: 21, stubEndMs: 26, appReleaseMs: 26, terminalMs: 26,
+    outcome: 'SUCCESS',
+  };
+  const { packetSha, receipt } = makeOfflineTestFixtures('6'.repeat(64));
+
+  // a) Exact P10 Blocker 2 repro: reservation (2,025 B) survives restart and blocks cap+1B even when readdirSync omits raw file!
+  {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-conf-p11-t46-b2-'));
+    try {
+      const pinFx = createSyntheticProtectedPinFixture({ studyDir: dir });
+      let rawTarget = null;
+      let unlinkErrored = false;
+      let misledOnce = false;
+      const faultFs = {
+        ...pinFx.fsOps,
+        unlinkSync: (p) => {
+          if (rawTarget && path.resolve(String(p)) === path.resolve(rawTarget)) {
+            unlinkErrored = true;
+            const err = new Error('PRE_UNLINK_EIO'); err.code = 'EIO'; throw err;
+          }
+          return pinFx.fsOps.unlinkSync(p);
+        },
+        lstatSync: (p, opts) => {
+          if (unlinkErrored && !misledOnce && rawTarget && path.resolve(String(p)) === path.resolve(rawTarget)) {
+            misledOnce = true;
+            const err = new Error('ENOENT: misleading'); err.code = 'ENOENT'; throw err;
+          }
+          return opts !== undefined ? pinFx.fsOps.lstatSync(p, opts) : pinFx.fsOps.lstatSync(p);
+        },
+      };
+      const store = createConfirmatoryStore({ studyDir: dir, allowCreate: true, fsOps: faultFs, collectionPinProvider: pinFx.collectionPinProvider });
+      const w = store.createBoundedStdoutWriter('fit/C/1', { expectedRootCount: 5 });
+      rawTarget = w.absPath;
+      w.writeRow(r0);
+      w.close();
+      const col = store.writePhysicalCollection('fit/C/1', { unitId: 'fit/C/1', rows: [r0] });
+      assert.throws(
+        () => w.disposeAfterVerifiedCommit({ collectionPath: col.absPath, expectedCollectionSha256: col.sha256, allowSyntheticPinForTestOnly: true }),
+        /STDOUT_UNLINK_UNCERTAIN_CONTRADICTORY_PROBE/
+      );
+      assert.equal(fs.statSync(w.absPath).size, 194);
+      assert.equal(store.getUncertainRawReservedBytes(), 2025);
+
+      const reopenedClean = createConfirmatoryStore({ studyDir: dir, allowCreate: false });
+      assert.equal(reopenedClean.getUncertainRawReservedBytes(), 2025);
+      const actualDiskBytes = reopenedClean.getTotalBytesUsed();
+      const cap = CONFIRMATORY_LIMITS.maxCumulativeStudyBytes;
+
+      const omitRawFs = {
+        ...fs,
+        readdirSync: (p, opts) => {
+          const list = opts !== undefined ? fs.readdirSync(p, opts) : fs.readdirSync(p);
+          if (path.resolve(String(p)) === path.dirname(w.absPath)) {
+            return list.filter(ent => (typeof ent === 'string' ? ent : ent.name) !== path.basename(w.absPath));
+          }
+          return list;
+        },
+      };
+      const reopenedOmitRaw = createConfirmatoryStore({ studyDir: dir, allowCreate: false, fsOps: omitRawFs });
+      assert.ok(reopenedOmitRaw.getEffectiveChargedBytes() >= actualDiskBytes);
+      assert.throws(
+        () => reopenedOmitRaw.reserveBytes(cap - actualDiskBytes + 1, 'OVER_CAP_BY_1B'),
+        /STORAGE_CAP_EXCEEDED:OVER_CAP_BY_1B/
+      );
+
+      // Direct-probe fallback recovers 2,025 B even if readdirSync omits storage-reservations/ entry while captures/ exists!
+      const omitResDirFs = {
+        ...omitRawFs,
+        readdirSync: (p, opts) => {
+          const list = opts !== undefined ? omitRawFs.readdirSync(p, opts) : omitRawFs.readdirSync(p);
+          if (path.resolve(String(p)) === path.join(dir, 'storage-reservations')) {
+            return [];
+          }
+          return list;
+        },
+      };
+      const reopenedOmitRes = createConfirmatoryStore({ studyDir: dir, allowCreate: false, fsOps: omitResDirFs });
+      assert.equal(reopenedOmitRes.getUncertainRawReservedBytes(), 2025);
+      assert.throws(
+        () => reopenedOmitRes.reserveBytes(cap - actualDiskBytes + 1, 'OVER_CAP_OMIT_RES_DIR'),
+        /STORAGE_CAP_EXCEEDED:OVER_CAP_OMIT_RES_DIR/
+      );
+
+      // admitFittingPhaseStorage uses getEffectiveChargedBytes() after restart
+      const phys = buildConfirmatoryPhysicalPlan(design, { pooledFitTotalMeanMsByFamily: { C: 25, V: 25 } });
+      const adm = admitFittingPhaseStorage({
+        store: reopenedOmitRaw, design,
+        remainingFitUnits: phys.fitUnits.filter(u => u.batchId === 'fit-1'),
+        remainingFitBatches: 1,
+      });
+      assert.equal(adm.currentBytes, reopenedOmitRaw.getEffectiveChargedBytes());
+      assert.ok(adm.currentBytes > reopenedOmitRaw.getTotalBytesUsed());
+
+      // EIO on storage-reservations directory fails closed
+      const eioResFs = {
+        ...fs,
+        readdirSync: (p, opts) => {
+          if (path.resolve(String(p)) === path.join(dir, 'storage-reservations')) {
+            const err = new Error('RES_DIR_EIO'); err.code = 'EIO'; throw err;
+          }
+          return opts !== undefined ? fs.readdirSync(p, opts) : fs.readdirSync(p);
+        },
+      };
+      assert.throws(
+        () => createConfirmatoryStore({ studyDir: dir, allowCreate: false, fsOps: eioResFs }).getUncertainRawReservedBytes(),
+        /RES_DIR_EIO/
+      );
+
+      // Tampered reservation hash fails closed
+      const resPath = path.join(dir, 'storage-reservations/fit_C_1.raw-reservation.json');
+      const resObj = JSON.parse(fs.readFileSync(resPath, 'utf8'));
+      fs.writeFileSync(resPath, JSON.stringify({ ...resObj, maxTotalBytes: 0 }) + '\n', 'utf8');
+      assert.throws(
+        () => createConfirmatoryStore({ studyDir: dir, allowCreate: false }).getUncertainRawReservedBytes(),
+        /RAW_RESERVATION_HASH_MISMATCH/
+      );
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
+
+  // b) Write-ahead reservation exists immediately after createBoundedStdoutWriter and survives close()+post-fault update ENOSPC
+  {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-conf-p11-t46-enospc-'));
+    try {
+      const pinFx = createSyntheticProtectedPinFixture({ studyDir: dir });
+      let rawTarget = null;
+      let allowResWrites = true;
+      const faultFs = {
+        ...pinFx.fsOps,
+        renameSync: (from, to) => {
+          if (String(to).endsWith('fit_C_1.raw-reservation.json') && !allowResWrites) {
+            const err = new Error('RES_UPDATE_ENOSPC'); err.code = 'ENOSPC'; throw err;
+          }
+          return pinFx.fsOps.renameSync(from, to);
+        },
+        unlinkSync: (p) => {
+          if (rawTarget && path.resolve(String(p)) === path.resolve(rawTarget)) {
+            const err = new Error('PRE_UNLINK_EIO'); err.code = 'EIO'; throw err;
+          }
+          return pinFx.fsOps.unlinkSync(p);
+        },
+      };
+      const store = createConfirmatoryStore({ studyDir: dir, allowCreate: true, fsOps: faultFs, collectionPinProvider: pinFx.collectionPinProvider });
+      const w = store.createBoundedStdoutWriter('fit/C/1', { expectedRootCount: 5 });
+      const resPath = path.join(dir, 'storage-reservations/fit_C_1.raw-reservation.json');
+      assert.equal(fs.existsSync(resPath), true, 'write-ahead reservation must exist before writeRow/close');
+      assert.equal(JSON.parse(fs.readFileSync(resPath, 'utf8')).state, 'RAW_ACTIVE');
+      allowResWrites = false;
+      rawTarget = w.absPath;
+      w.writeRow(r0);
+      w.close();
+      const col = store.writePhysicalCollection('fit/C/1', { unitId: 'fit/C/1', rows: [r0] });
+      assert.throws(
+        () => w.disposeAfterVerifiedCommit({ collectionPath: col.absPath, expectedCollectionSha256: col.sha256, allowSyntheticPinForTestOnly: true }),
+        /PRE_UNLINK_EIO/
+      );
+      const reopened = createConfirmatoryStore({ studyDir: dir, allowCreate: false });
+      assert.equal(reopened.getUncertainRawReservedBytes(), 2025);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
+
+  // c) Clean disposal removes reservation file -> reopened store reports 0 uncertain bytes
+  {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-conf-p11-t46-clean-'));
+    try {
+      const pinFx = createSyntheticProtectedPinFixture({ studyDir: dir });
+      const store = createConfirmatoryStore({ studyDir: dir, allowCreate: true, fsOps: pinFx.fsOps, collectionPinProvider: pinFx.collectionPinProvider });
+      const w = store.createBoundedStdoutWriter('fit/C/1', { expectedRootCount: 5 });
+      w.writeRow(r0);
+      w.close();
+      assert.equal(fs.existsSync(path.join(dir, 'storage-reservations/fit_C_1.raw-reservation.json')), true);
+      const col = store.writePhysicalCollection('fit/C/1', { unitId: 'fit/C/1', rows: [r0] });
+      const disp = w.disposeAfterVerifiedCommit({ collectionPath: col.absPath, expectedCollectionSha256: col.sha256, allowSyntheticPinForTestOnly: true });
+      assert.equal(disp.disposed, true);
+      assert.equal(fs.existsSync(path.join(dir, 'storage-reservations/fit_C_1.raw-reservation.json')), false);
+      const reopened = createConfirmatoryStore({ studyDir: dir, allowCreate: false });
+      assert.equal(reopened.getUncertainRawReservedBytes(), 0);
+      assert.equal(reopened.getEffectiveChargedBytes(), reopened.getTotalBytesUsed());
+      assert.equal(packetSha.length, 64);
+      assert.equal(receipt.authorized, true);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
+});
+
+// P12: a direct probe recovers both the reserved raw floor and its metadata.
+test('47. Restart charges raw and reservation bytes exactly once at both cap boundaries', () => {
+  const row = {
+    id: 0, scheduledMs: 1, targetMs: 20, stubTargetMs: 5,
+    dispatchMs: 1, serviceStartMs: 1, serviceEndMs: 21,
+    stubStartMs: 21, stubEndMs: 26, appReleaseMs: 26, terminalMs: 26,
+    outcome: 'SUCCESS',
+  };
+  const studyDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-p12-'));
+  try {
+    const pin = createSyntheticProtectedPinFixture({ studyDir });
+    let failedUnlink = false;
+    let falseAbsence = false;
+    const fsOps = {
+      ...pin.fsOps,
+      unlinkSync(file) {
+        if (file.endsWith('.stdout.ndjson')) {
+          failedUnlink = true;
+          throw Object.assign(new Error('pre-unlink'), { code: 'EIO' });
+        }
+        return pin.fsOps.unlinkSync(file);
+      },
+      lstatSync(file, opts) {
+        if (failedUnlink && !falseAbsence && file.endsWith('.stdout.ndjson')) {
+          falseAbsence = true;
+          throw Object.assign(new Error('misleading probe'), { code: 'ENOENT' });
+        }
+        return pin.fsOps.lstatSync(file, opts);
+      },
+    };
+    const store = createConfirmatoryStore({ studyDir, allowCreate: true, fsOps, collectionPinProvider: pin.collectionPinProvider });
+    const writer = store.createBoundedStdoutWriter('fit/C/1', { expectedRootCount: 1 });
+    writer.writeRow(row);
+    writer.close();
+    const col = store.writePhysicalCollection('fit/C/1', { unitId: 'fit/C/1', rows: [row] });
+    assert.throws(() => writer.disposeAfterVerifiedCommit({
+      collectionPath: col.absPath, expectedCollectionSha256: col.sha256, allowSyntheticPinForTestOnly: true,
+    }), /STDOUT_UNLINK_UNCERTAIN_CONTRADICTORY_PROBE/);
+    const metadataDir = path.join(studyDir, 'storage-reservations');
+    const metadata = path.join(metadataDir, 'fit_C_1.raw-reservation.json');
+    const disk = [metadata, col.absPath, writer.absPath].reduce((total, file) => total + fs.statSync(file).size, 0);
+    const charged = disk - fs.statSync(writer.absPath).size + 405;
+    const cap = CONFIRMATORY_LIMITS.maxCumulativeStudyBytes;
+    for (const missing of [[], [metadata], [writer.absPath], [metadata, writer.absPath]]) {
+      // Each admission gets a fresh process-local map and just one stale listing per omitted entry.
+      const reopen = () => {
+        const hidden = new Set(missing);
+        const reopened = createConfirmatoryStore({
+          studyDir, allowCreate: false,
+          fsOps: { ...fs, readdirSync(folder, ...args) {
+            return fs.readdirSync(folder, ...args).filter(ent => !hidden.delete(path.join(folder, ent.name ?? ent)));
+          } },
+        });
+        return reopened;
+      };
+      assert.equal(reopen().getUncertainRawReservedBytes(), 405);
+      assert.equal(reopen().getEffectiveChargedBytes(), charged);
+      assert.equal(reopen().reserveBytes(cap - charged, 'EXACT').projectedBytes, cap);
+      assert.throws(() => reopen().reserveBytes(cap - charged + 1, 'FLOOR_PLUS_ONE'), /STORAGE_CAP_EXCEEDED:FLOOR_PLUS_ONE/);
+      assert.throws(() => reopen().reserveBytes(cap - disk + 1, 'DISK_PLUS_ONE'), /STORAGE_CAP_EXCEEDED:DISK_PLUS_ONE/);
+    }
+  } finally {
+    fs.rmSync(studyDir, { recursive: true, force: true });
+  }
 });

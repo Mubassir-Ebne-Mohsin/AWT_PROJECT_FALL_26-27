@@ -1,0 +1,140 @@
+{
+  "format": "RL_SV_CONFIRMATORY_P2_DEFECT_REPRO",
+  "reproducedAt": "2026-12-26T13:49:32.028Z",
+  "baselinePacketSha256": "3816544dc2dda1bb4221f6849a2eca49ad2e7da9a2221998763fd68a50c6bbc1",
+  "baselineModuleHashes": {
+    "contract": "1d42d7c25a8c8a194b80700ee4b7df5c85cf3def3ffb2d8849d6f20f46680ce6",
+    "planner": "78a908249e7a398528c550bb8a6ae515610a2f009bb0e2135f7c7c58a98c9172",
+    "storageStore": "287e1a1d54377e7e9178caa959b63f6fc63544efe56a59db611cf9f7eb20ca94",
+    "runner": "68118d8fc4d2e2c250270d9da3c18ed8b83ec78652c79b1991cc22c0c97d07ea"
+  },
+  "defectA_emptyStoreFalseCompletion": {
+    "claimedRetainedKeysCount": 252,
+    "persistedRecordCount": 0,
+    "engineCalls": 0,
+    "attemptFileExists": true,
+    "status": "VERIFIED_COMPLETED",
+    "stopReason": "ALL_252_RECORDS_COMPLETE",
+    "attemptConsumed": true,
+    "skippedCount": 252,
+    "processedCount": 0,
+    "error": null,
+    "reproduced": true
+  },
+  "defectB_unsupported22msStorageAssumption": {
+    "plannerAdmitted20MsMeans": false,
+    "planner20MsTotalUnits": 26,
+    "planner20MsMaxRateRps": 40,
+    "p2StaticComparison": {
+      "at22Ms": {
+        "total26Roots": 95558,
+        "singleCopyPersistentBytes": 55948024,
+        "transientSingleCaptureBytes": 6307396,
+        "singleCopyPeakBytes": 62255420,
+        "singleCopyPeakMiB": 59.37,
+        "headroomUnderCapBytes": 4853444,
+        "fits64MiB": true
+      },
+      "at20Ms": {
+        "total26Roots": 104102,
+        "singleCopyPersistentBytes": 60390904,
+        "transientSingleCaptureBytes": 6926236,
+        "singleCopyPeakBytes": 67317140,
+        "singleCopyPeakMiB": 64.2,
+        "headroomUnderCapBytes": -208276,
+        "fits64MiB": false
+      }
+    },
+    "exactExecutionOrderByScenario": {
+      "25/25": {
+        "meanC": 25,
+        "meanV": 25,
+        "fitRoots": 10307,
+        "heldoutRoots": 75041,
+        "totalRoots": 85348,
+        "fitPlanBytes": 851858,
+        "heldoutPlanBytes": 6229681,
+        "finalPersistentBytes": 47852095,
+        "peakBytes": 47917631,
+        "peakMiB": 45.7,
+        "headroomBytes": 19191233,
+        "admittedUnder64MiB": true,
+        "peakStep": "offline-slot-2:meta"
+      },
+      "22/22": {
+        "meanC": 22,
+        "meanV": 22,
+        "fitRoots": 10307,
+        "heldoutRoots": 85251,
+        "totalRoots": 95558,
+        "fitPlanBytes": 851858,
+        "heldoutPlanBytes": 7079371,
+        "finalPersistentBytes": 52836835,
+        "peakBytes": 52902371,
+        "peakMiB": 50.45,
+        "headroomBytes": 14206493,
+        "admittedUnder64MiB": true,
+        "peakStep": "offline-slot-2:meta"
+      },
+      "20/20": {
+        "meanC": 20,
+        "meanV": 20,
+        "fitRoots": 10307,
+        "heldoutRoots": 93795,
+        "totalRoots": 104102,
+        "fitPlanBytes": 851858,
+        "heldoutPlanBytes": 7789927,
+        "finalPersistentBytes": 57007711,
+        "peakBytes": 57073247,
+        "peakMiB": 54.43,
+        "headroomBytes": 10035617,
+        "admittedUnder64MiB": true,
+        "peakStep": "offline-slot-2:meta"
+      },
+      "20/25": {
+        "meanC": 20,
+        "meanV": 25,
+        "fitRoots": 10307,
+        "heldoutRoots": 84390,
+        "totalRoots": 94697,
+        "fitPlanBytes": 851858,
+        "heldoutPlanBytes": 6935081,
+        "finalPersistentBytes": 52343840,
+        "peakBytes": 52409376,
+        "peakMiB": 49.98,
+        "headroomBytes": 14699488,
+        "admittedUnder64MiB": true,
+        "peakStep": "offline-slot-2:meta"
+      },
+      "25/20": {
+        "meanC": 25,
+        "meanV": 20,
+        "fitRoots": 10307,
+        "heldoutRoots": 84446,
+        "totalRoots": 94753,
+        "fitPlanBytes": 851858,
+        "heldoutPlanBytes": 7084527,
+        "finalPersistentBytes": 52515966,
+        "peakBytes": 52581502,
+        "peakMiB": 50.15,
+        "headroomBytes": 14527362,
+        "admittedUnder64MiB": true,
+        "peakStep": "offline-slot-2:meta"
+      }
+    },
+    "discrepancyExplanation": [
+      "1. Exact serialized plan.json uses actual JSON numbers (e.g., constant C targetMs=20 is 2 chars, stubTargetMs=5 is 1 char -> ~83 B/arrival), whereas P2 static formula charged 115 B/arrival + 2,048 B/capture (overestimating plans by 3.11 MB at 22 ms and 3.38 MB at 20 ms).",
+      "2. P2 static formula added maxSingleCaptureRoots * 405 * 2 + 65,536 B on top of the post-study persistent total (after all 26 captures AND all 252 offline records), triple-counting the largest capture rows and overlapping capture-26 transient stdout with post-study offline records."
+    ],
+    "p2WriteBoundaryEnforcementAudit": {
+      "row405B": "HELPER_ONLY_NOT_CALLED_BY_WRITER (validateCompactRowBound existed, unused by runConfirmatoryPhysicalBatch)",
+      "arrival115BAndPlanSize": "NOT_ENFORCED_AT_WRITE_TIME",
+      "monitor83BAnd700Samples": "HELPER_ONLY_NOT_CALLED_BY_WRITER (validateCompactMonitorBound existed, unused)",
+      "metadata65536BPerInvocation": "NOT_ENFORCED_AT_WRITE_TIME",
+      "transientStdoutBytesAndLines": "NOT_ENFORCED_AT_WRITE_TIME",
+      "cumulativeMultiUnitBatchGrowth": "NOT_ENFORCED (runConfirmatoryPhysicalBatch looped reserveForPhysicalUnit against unchanged currentBytes)",
+      "offlineRecord16384B": "ENFORCED_IN_store.writeOfflineRecord"
+    },
+    "reproduced": true
+  }
+}

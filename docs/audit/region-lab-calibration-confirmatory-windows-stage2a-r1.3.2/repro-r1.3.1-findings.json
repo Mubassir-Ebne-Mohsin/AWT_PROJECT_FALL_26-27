@@ -1,0 +1,23 @@
+{
+  "format": "RL_SV_CONFIRMATORY_WINDOWS_STAGE2A_REPRO_R1_3_1",
+  "executedAt": "2026-12-29T08:17:16.633Z",
+  "targetCandidate": "calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.3.1",
+  "allReproduced": true,
+  "findings": {
+    "F1_delayed_broker_shutdown_exit_failed": {
+      "reproduced": true,
+      "ok": false,
+      "reason": "BROKER_STILL_ALIVE_AFTER_RELEASE",
+      "killCalls": 1
+    },
+    "F2_failed_pin_acquire_leaks_parent_handle": {
+      "reproduced": true,
+      "releaseCalls": 0,
+      "parentHandleHeld": true,
+      "thrownError": "PIN_PAIRED_FD_IDENTITY_MISMATCH",
+      "studyLockRetained": false,
+      "lockExists": false,
+      "manualAuditRequired": false
+    }
+  }
+}

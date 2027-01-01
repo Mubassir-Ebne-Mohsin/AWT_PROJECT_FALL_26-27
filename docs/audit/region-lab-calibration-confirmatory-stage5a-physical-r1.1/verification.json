@@ -1,0 +1,153 @@
+{
+  "format": "RL_SV_CONFIRMATORY_STAGE5A_PHYSICAL_R1_1_VERIFICATION",
+  "verifiedAt": "2026-12-29T17:48:31.587Z",
+  "overallVerdict": "PASS_STAGE5A_PHYSICAL_R1_1_OFFLINE_VERIFIED",
+  "runnerStatus": {
+    "revision": "R1.1",
+    "active": false,
+    "liveExecutionAuthorized": false
+  },
+  "hostFreeMiBAtStart": 1763.8,
+  "enforcedLimits": {
+    "candidateSuiteTimeoutMs": 180000,
+    "watchdogSuiteTimeoutMs": 180000,
+    "mutationBaselineTimeoutMs": 180000,
+    "syntaxCheckTimeoutMs": 30000,
+    "targetedMutationTimeoutMs": 120000,
+    "nodeOldSpaceMiB": 256,
+    "testConcurrency": 1
+  },
+  "syntaxChecks": {
+    "totalMjs": 6,
+    "passMjs": 6,
+    "failMjs": 0,
+    "ps1AstErrors": 0,
+    "ps1AstOk": true
+  },
+  "suites": {
+    "stage5aPhysicalR11": {
+      "name": "stage5a-physical-r1.1",
+      "ok": true,
+      "failures": [],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "errorCode": null,
+      "parentElapsedMs": 148387.024,
+      "tapDurationMs": 148258.1782,
+      "maxTimeoutMs": 180000,
+      "policyLimitMs": 180000,
+      "withinTimeout": true,
+      "total": 19,
+      "pass": 19,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "mutations": {
+    "total": 34,
+    "killedBehavioral": 34,
+    "survivors": [],
+    "nonBehavioral": [],
+    "baselineElapsedMs": 149060.1,
+    "totalWallMs": 173464.3
+  },
+  "cliChecks": {
+    "stage5aR11VerifyOnly": {
+      "ok": true,
+      "runnerRevision": "R1.1",
+      "runnerActive": false,
+      "liveExecutionAuthorized": false,
+      "packetSha256": "8e755d51f9c9f36f131c894cb2350ba30cfd77c84722d30549406dec7ee42db0",
+      "pinnedFilesVerified": 43,
+      "qualificationPinsExact": true,
+      "runsDirExists": false,
+      "livePathExecutes": false,
+      "v2SourcesVerified": 2,
+      "nativeArtifactsVerified": 5,
+      "manifestVerified": false
+    },
+    "stagedManifestCheck": {
+      "manifestAccessible": false,
+      "ok": null
+    },
+    "inactiveBatchFit1": {
+      "failClosed": true,
+      "exitCode": 1,
+      "stderr": "{\"ok\":false,\"error\":\"STAGE5A_R1_1_RUNNER_INACTIVE_EXECUTION_DISABLED\"}"
+    },
+    "inactiveBatchHeldout3": {
+      "failClosed": true,
+      "exitCode": 1,
+      "stderr": "{\"ok\":false,\"error\":\"BATCH_NOT_AUTHORIZED:heldout-3\"}"
+    },
+    "inactiveBatchFailClosed": true
+  },
+  "preservation": {
+    "ok": true,
+    "failures": [],
+    "p12": {
+      "pinsPassed": 37,
+      "pinsTotal": 37,
+      "inactive": true
+    },
+    "p14": {
+      "files": {
+        "matched": 13,
+        "total": 13
+      },
+      "pinsPassed": 43,
+      "pinsTotal": 43
+    },
+    "stage5aR1": {
+      "matched": 8,
+      "total": 8
+    },
+    "confirmatoryR1": {
+      "captures": {
+        "matched": 14,
+        "total": 14
+      },
+      "attempts": {
+        "matched": 4,
+        "total": 4
+      },
+      "summaries": {
+        "matched": 4,
+        "total": 4
+      },
+      "proposals": {
+        "matched": 4,
+        "total": 4
+      },
+      "heldout2TxOk": true,
+      "r2Exists": false
+    },
+    "r14": {
+      "matched": 18,
+      "total": 18
+    },
+    "stage5Prep": {
+      "matched": 9,
+      "total": 9
+    },
+    "r2BindingFiles": 155,
+    "designChecksPassed": 27,
+    "designInvalidRejected": 45,
+    "followupRecords": 912,
+    "nativeDirClean": true
+  },
+  "fileHashes": {
+    "Invoke-V6PhysicalUnit.ps1": "29bfa3393d6079524d92b88f10f0a643f98500b180098caa652d4acbcbe2dd24",
+    "mutation-check-stage5a-r1.1.mjs": "af0fddf0c2917f46ddce9c656e005987a5a0f229c2963b79351897c1a054d07a",
+    "mutations-stage5a-r1.1.json": "6d2971844c078e9f590c440a9ded87f2d2d6fa68ffdffb99d3236eecc46d8fab",
+    "run-stage5a-r1.1-verify.mjs": "c76c49d40e5804ece857e460285cd6bbda7f2d91906cfdd886f88e0ad7f73399",
+    "stage5a-physical-collector.mjs": "73eef232d477aaf5de9d09cc6503b9fcbc0f56cf9e1f56aa63e1e7dd961da44f",
+    "stage5a-physical-r1.1.tap": "9a4f838576b4c148605982168797c30375ef21feca6398fdafb7934b97fd36e5",
+    "stage5a-physical-r1.1.test.mjs": "02dca7a2a598c4ad4101e270e445e8d0f12b2617f9f21d8b78a4c404ae031588",
+    "stage5a-physical-runner.mjs": "0c4e514c28cf0505c311bc3a7f5a87ffd220f25a2fa50cba489aa1c74aefe368",
+    "stage5a-physical-worker.mjs": "4adc9d8ae06679d7e38d81ddc8f1c0c10717ebee262df5462cf8f7667da28038"
+  }
+}

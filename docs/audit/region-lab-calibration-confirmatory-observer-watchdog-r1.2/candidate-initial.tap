@@ -1,0 +1,540 @@
+TAP version 13
+# Subtest: 1. Deterministic 26-capture physical plan and 252-record unique offline plan
+ok 1 - 1. Deterministic 26-capture physical plan and 252-record unique offline plan
+  ---
+  duration_ms: 5.5258
+  type: 'test'
+  ...
+# Subtest: 2. Storage feasibility proves dual-copy > 64 MiB and Option C single-copy fits inside 64 MiB pending sign-off
+ok 2 - 2. Storage feasibility proves dual-copy > 64 MiB and Option C single-copy fits inside 64 MiB pending sign-off
+  ---
+  duration_ms: 14447.3084
+  type: 'test'
+  ...
+# Subtest: 3. Locked 4x pooled fit enforces segment validity, sample floor, family and no held-out contamination
+ok 3 - 3. Locked 4x pooled fit enforces segment validity, sample floor, family and no held-out contamination
+  ---
+  duration_ms: 39.9591
+  type: 'test'
+  ...
+# Subtest: 4. Strict primary evaluator enforces 26/26, 54/54, parity, improvement, and blocks diagnostic override
+ok 4 - 4. Strict primary evaluator enforces 26/26, 54/54, parity, improvement, and blocks diagnostic override
+  ---
+  duration_ms: 10.6391
+  type: 'test'
+  ...
+# Subtest: 5. Diagnostics reconcile exact 252 records without double-counting and remain non-overriding
+ok 5 - 5. Diagnostics reconcile exact 252 records without double-counting and remain non-overriding
+  ---
+  duration_ms: 1.7294
+  type: 'test'
+  ...
+# Subtest: 6. Runner enforces preflight rejection before attempt consumption, cleanup, timing, bytes, receipts & no-retry
+ok 6 - 6. Runner enforces preflight rejection before attempt consumption, cleanup, timing, bytes, receipts & no-retry
+  ---
+  duration_ms: 277.8944
+  type: 'test'
+  ...
+# Subtest: 7. Offline slot skips persisted records on resume, stops on time/byte reserve, and cleans temp files
+not ok 7 - 7. Offline slot skips persisted records on resume, stops on time/byte reserve, and cleans temp files
+  ---
+  duration_ms: 126.4475
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\pilots\\service-variability-confirmatory-r1-p13-r1.2\\confirmatory.test.mjs:367:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'FAILED'
+    - 'VERIFIED_COMPLETED'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'VERIFIED_COMPLETED'
+  actual: 'FAILED'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.2/confirmatory.test.mjs:399:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 8. Standalone workflow estimate distinguishes 26 captures, 6 logical batches & 6-7 invocations
+ok 8 - 8. Standalone workflow estimate distinguishes 26 captures, 6 logical batches & 6-7 invocations
+  ---
+  duration_ms: 0.3388
+  type: 'test'
+  ...
+# Subtest: 9. Primary evaluator rejects repeated seed, unregistered seed, missing 1 of 36 primary records, and identity mismatch
+ok 9 - 9. Primary evaluator rejects repeated seed, unregistered seed, missing 1 of 36 primary records, and identity mismatch
+  ---
+  duration_ms: 9.0137
+  type: 'test'
+  ...
+# Subtest: 10. Offline runner rejects forged/duplicate/tampered offline plans BEFORE attempt consumption
+ok 10 - 10. Offline runner rejects forged/duplicate/tampered offline plans BEFORE attempt consumption
+  ---
+  duration_ms: 110.0734
+  type: 'test'
+  ...
+# Subtest: 11. Offline runner enforces heldout-3 -> offline-1 and offline-1 -> offline-2 continuation receipts before attempt consumption
+not ok 11 - 11. Offline runner enforces heldout-3 -> offline-1 and offline-1 -> offline-2 continuation receipts before attempt consumption
+  ---
+  duration_ms: 85.9325
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\pilots\\service-variability-confirmatory-r1-p13-r1.2\\confirmatory.test.mjs:608:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /SYNTHETIC_CONTINUATION_FORBIDDEN_IN_LIVE_MODE/. Input:
+    
+    'R12_LIVE_OFFLINE_DISABLED'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'R12_LIVE_OFFLINE_DISABLED'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.2/confirmatory.test.mjs:676:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 12. Option C schema bounds hold and admit all 26 physical captures (22ms floor) + 252 offline records inside 64 MiB
+ok 12 - 12. Option C schema bounds hold and admit all 26 physical captures (22ms floor) + 252 offline records inside 64 MiB
+  ---
+  duration_ms: 1972.1363
+  type: 'test'
+  ...
+# Subtest: 13. Empty-store 252-claimed-keys rejected with zero dispatch and fresh offline-1 rejects pre-existing records
+ok 13 - 13. Empty-store 252-claimed-keys rejected with zero dispatch and fresh offline-1 rejects pre-existing records
+  ---
+  duration_ms: 120.3085
+  type: 'test'
+  ...
+# Subtest: 14. Partial valid retention (SUCCESS + ERROR), exact resume with zero redispatch, and unresolved interrupted role
+not ok 14 - 14. Partial valid retention (SUCCESS + ERROR), exact resume with zero redispatch, and unresolved interrupted role
+  ---
+  duration_ms: 103.8451
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\pilots\\service-variability-confirmatory-r1-p13-r1.2\\confirmatory.test.mjs:1003:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'FAILED'
+    - 'VERIFIED_COMPLETED'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'VERIFIED_COMPLETED'
+  actual: 'FAILED'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.2/confirmatory.test.mjs:1024:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 15. Corrupted, stray, mismatched, stale, altered, and bad-predecessor records rejected before attempt consumption
+not ok 15 - 15. Corrupted, stray, mismatched, stale, altered, and bad-predecessor records rejected before attempt consumption
+  ---
+  duration_ms: 114.671
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\pilots\\service-variability-confirmatory-r1-p13-r1.2\\confirmatory.test.mjs:1062:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    setupSlot1 (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.2/confirmatory.test.mjs:1080:12)
+    TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.2/confirmatory.test.mjs:1122:36)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 16. Partial 251/252 cannot claim completion; valid 252/252 reconciles SUCCESS vs ERROR cleanly
+not ok 16 - 16. Partial 251/252 cannot claim completion; valid 252/252 reconciles SUCCESS vs ERROR cleanly
+  ---
+  duration_ms: 204.7081
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\pilots\\service-variability-confirmatory-r1-p13-r1.2\\confirmatory.test.mjs:1142:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 251
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 251
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.2/confirmatory.test.mjs:1165:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 17. Separate C/V locked-fit storage admission across 25/25, 22/22, 20/20, 20/25, 25/20, and infeasible 15/15 ms
+ok 17 - 17. Separate C/V locked-fit storage admission across 25/25, 22/22, 20/20, 20/25, 25/20, and infeasible 15/15 ms
+  ---
+  duration_ms: 9542.39
+  type: 'test'
+  ...
+# Subtest: 18. Exact-cap, 1-byte-over-cap, write-boundary schema enforcement, and stdout verified disposal
+ok 18 - 18. Exact-cap, 1-byte-over-cap, write-boundary schema enforcement, and stdout verified disposal
+  ---
+  duration_ms: 3661.3262
+  type: 'test'
+  ...
+# Subtest: 19. Stale fit/plan after reservation and multi-unit cumulative batch overflow rejected before attempt consumption
+ok 19 - 19. Stale fit/plan after reservation and multi-unit cumulative batch overflow rejected before attempt consumption
+  ---
+  duration_ms: 3881.9521
+  type: 'test'
+  ...
+# Subtest: 20. Fit evidence preserved and heldout-1 attempt remains unconsumed after storage rejection
+ok 20 - 20. Fit evidence preserved and heldout-1 attempt remains unconsumed after storage rejection
+  ---
+  duration_ms: 3092.5305
+  type: 'test'
+  ...
+# Subtest: 21. Blocker 1 fix: forged 15->25 ms means with unchanged hashes, stale stats, and replacement fits rejected before attempt
+ok 21 - 21. Blocker 1 fix: forged 15->25 ms means with unchanged hashes, stale stats, and replacement fits rejected before attempt
+  ---
+  duration_ms: 1442.0354
+  type: 'test'
+  ...
+# Subtest: 22. Absent/missing/tampered fit evidence, batch unit tampering, and heldout-1->2 immutable planIdentityHash
+ok 22 - 22. Absent/missing/tampered fit evidence, batch unit tampering, and heldout-1->2 immutable planIdentityHash
+  ---
+  duration_ms: 7669.6189
+  type: 'test'
+  ...
+# Subtest: 23. Blocker 2 fix: altered metric/error with recomputed recordHash, missing storeRecordsHash, and bad predecessor rejected
+not ok 23 - 23. Blocker 2 fix: altered metric/error with recomputed recordHash, missing storeRecordsHash, and bad predecessor rejected
+  ---
+  duration_ms: 88.6584
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\pilots\\service-variability-confirmatory-r1-p13-r1.2\\confirmatory.test.mjs:1697:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    setupSlot1 (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.2/confirmatory.test.mjs:1720:12)
+    TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.2/confirmatory.test.mjs:1726:36)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 24. Exclusive study lock contention and mid-invocation retained-subset tampering fail closed
+not ok 24 - 24. Exclusive study lock contention and mid-invocation retained-subset tampering fail closed
+  ---
+  duration_ms: 100.7799
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\pilots\\service-variability-confirmatory-r1-p13-r1.2\\confirmatory.test.mjs:1838:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.2/confirmatory.test.mjs:1870:12)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 25. Blocker A physical (fit-1->fit-2) & fit reconstruction finalization guard + exact boundary timing (4999/5000/5001 ms)
+ok 25 - 25. Blocker A physical (fit-1->fit-2) & fit reconstruction finalization guard + exact boundary timing (4999/5000/5001 ms)
+  ---
+  duration_ms: 1049.414
+  type: 'test'
+  ...
+# Subtest: 26. Blocker A offline (offline-1->offline-2), combined BYTE_CAP fault, live continuation binding & positive control
+not ok 26 - 26. Blocker A offline (offline-1->offline-2), combined BYTE_CAP fault, live continuation binding & positive control
+  ---
+  duration_ms: 108.3125
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\pilots\\service-variability-confirmatory-r1-p13-r1.2\\confirmatory.test.mjs:2144:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /POST_ACK_WALL_ALLOWANCE_EXCEEDED:5001/. Input:
+    
+    'observed is not defined'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'observed is not defined'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.2/confirmatory.test.mjs:2169:14)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 27. Blocker B single-copy stdout disposal blocks empty/missing/extra/altered/reordered/duplicate/wrong-unit/symlink/short-write faults
+ok 27 - 27. Blocker B single-copy stdout disposal blocks empty/missing/extra/altered/reordered/duplicate/wrong-unit/symlink/short-write faults
+  ---
+  duration_ms: 533.5163
+  type: 'test'
+  ...
+# Subtest: 28. P5 metadata cap sums attempt+transcript+finalization+conflict and preserves exact P4 storage peaks
+ok 28 - 28. P5 metadata cap sums attempt+transcript+finalization+conflict and preserves exact P4 storage peaks
+  ---
+  duration_ms: 13443.5079
+  type: 'test'
+  ...
+# Subtest: 29. Blocker A exact combined fault (renameSync +5001 ms + ENOSPC conflict write) fails closed after reopen across physical, fit reconstruction & offline
+not ok 29 - 29. Blocker A exact combined fault (renameSync +5001 ms + ENOSPC conflict write) fails closed after reopen across physical, fit reconstruction & offline
+  ---
+  duration_ms: 293.2199
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\pilots\\service-variability-confirmatory-r1-p13-r1.2\\confirmatory.test.mjs:2533:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /PREDECESSOR_OBSERVER_ACK_MISSING_ON_DISK:offline-1/. Input:
+    
+    'PREDECESSOR_TRANSCRIPT_NOT_VERIFIED_COMPLETED:offline-1:FAILED'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'PREDECESSOR_TRANSCRIPT_NOT_VERIFIED_COMPLETED:offline-1:FAILED'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.2/confirmatory.test.mjs:2649:14)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 30. Blocker A observer boundaries (4999/5000/5001 ms), missing/failed/stale/mismatched/self-certified acks & live-mode gate
+ok 30 - 30. Blocker A observer boundaries (4999/5000/5001 ms), missing/failed/stale/mismatched/self-certified acks & live-mode gate
+  ---
+  duration_ms: 677.5924
+  type: 'test'
+  ...
+# Subtest: 31. Blocker B fd-pinned immutable disposal blocks post-read replacement, pre-unlink same-size swap, missing live pin & spoofed writers
+ok 31 - 31. Blocker B fd-pinned immutable disposal blocks post-read replacement, pre-unlink same-size swap, missing live pin & spoofed writers
+  ---
+  duration_ms: 237.1762
+  type: 'test'
+  ...
+# Subtest: 32. P6 metadata cap includes observer-ack.json, exact-cap/+1B admission & 0-byte storage delta vs P5
+ok 32 - 32. P6 metadata cap includes observer-ack.json, exact-cap/+1B admission & 0-byte storage delta vs P5
+  ---
+  duration_ms: 12688.074
+  type: 'test'
+  ...
+# Subtest: 33. P7 Fix A reconciles post-rename observer ack IO error identically across fit-1->fit-2, fit reconstruction & offline-1->offline-2
+not ok 33 - 33. P7 Fix A reconciles post-rename observer ack IO error identically across fit-1->fit-2, fit reconstruction & offline-1->offline-2
+  ---
+  duration_ms: 407.0535
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\pilots\\service-variability-confirmatory-r1-p13-r1.2\\confirmatory.test.mjs:3028:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'FAILED'
+    - 'VERIFIED_COMPLETED'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'VERIFIED_COMPLETED'
+  actual: 'FAILED'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.2/confirmatory.test.mjs:3124:14)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 34. P7 Fix A pre-rename/callback/readback/triple-fault reconciliation, 4999/5000/5001 ms pre-commit deadline, digest & monotonic timing checks
+ok 34 - 34. P7 Fix A pre-rename/callback/readback/triple-fault reconciliation, 4999/5000/5001 ms pre-commit deadline, digest & monotonic timing checks
+  ---
+  duration_ms: 768.8248
+  type: 'test'
+  ...
+# Subtest: 35. P7 Fix B mandates trusted non-deletable/non-writable pin through unlink, blocks default/false/untrusted/failed/premature-release & unlink swaps
+ok 35 - 35. P7 Fix B mandates trusted non-deletable/non-writable pin through unlink, blocks default/false/untrusted/failed/premature-release & unlink swaps
+  ---
+  duration_ms: 269.2044
+  type: 'test'
+  ...
+# Subtest: 36. P7 runner disposal failure propagation, unlink EIO raw preservation, pre-unlink non-delete guard, metadata/+1B & storage parity
+ok 36 - 36. P7 runner disposal failure propagation, unlink EIO raw preservation, pre-unlink non-delete guard, metadata/+1B & storage parity
+  ---
+  duration_ms: 12809.6868
+  type: 'test'
+  ...
+# Subtest: 37. P8 Fix 1 reconciles wrong callback digest, mismatched elapsed time, transient existsSync false, lstat ENOENT & uncertain lookup conflict
+ok 37 - 37. P8 Fix 1 reconciles wrong callback digest, mismatched elapsed time, transient existsSync false, lstat ENOENT & uncertain lookup conflict
+  ---
+  duration_ms: 997.109
+  type: 'test'
+  ...
+# Subtest: 38. P8 Fix 2 recovers cleanly from post-unlink read EIO while preserving raw-bypass failure & runner diagnostics
+ok 38 - 38. P8 Fix 2 recovers cleanly from post-unlink read EIO while preserving raw-bypass failure & runner diagnostics
+  ---
+  duration_ms: 286.0034
+  type: 'test'
+  ...
+# Subtest: 39. P9 Fix 1 prevents failed batch from authorizing successor on transient missing transcript, finalization, or attempt lookup
+not ok 39 - 39. P9 Fix 1 prevents failed batch from authorizing successor on transient missing transcript, finalization, or attempt lookup
+  ---
+  duration_ms: 379.5421
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\pilots\\service-variability-confirmatory-r1-p13-r1.2\\confirmatory.test.mjs:4016:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'outcome')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.2/confirmatory.test.mjs:4117:48)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 40. P9 Fix 2 reconciles post-unlink throw while collection pinned, preserves genuine unlink failure & records uncertain probe state
+ok 40 - 40. P9 Fix 2 reconciles post-unlink throw while collection pinned, preserves genuine unlink failure & records uncertain probe state
+  ---
+  duration_ms: 256.554
+  type: 'test'
+  ...
+# Subtest: 41. P10 Failure A fix: durable conflict or retained study.lock.json blocks restart, fit reconstruction & successors on post-rename ENOENT
+not ok 41 - 41. P10 Failure A fix: durable conflict or retained study.lock.json blocks restart, fit reconstruction & successors on post-rename ENOENT
+  ---
+  duration_ms: 333.8216
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\pilots\\service-variability-confirmatory-r1-p13-r1.2\\confirmatory.test.mjs:4420:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'conflictRecorded')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.2/confirmatory.test.mjs:4550:48)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 42. P10 Failure B fix: 4-probe corroborated deletion rejects misleading ENOENT, silent no-op unlink, reserves uncertain raw bytes & logs failedUnitCleanup
+ok 42 - 42. P10 Failure B fix: 4-probe corroborated deletion rejects misleading ENOENT, silent no-op unlink, reserves uncertain raw bytes & logs failedUnitCleanup
+  ---
+  duration_ms: 232.6369
+  type: 'test'
+  ...
+# Subtest: 43. P10 failure-path storage peaks fit inside 64 MiB for all 5 admitted scenarios & exact cap/+1B enforced with lock retained
+ok 43 - 43. P10 failure-path storage peaks fit inside 64 MiB for all 5 admitted scenarios & exact cap/+1B enforced with lock retained
+  ---
+  duration_ms: 12059.8046
+  type: 'test'
+  ...
+# Subtest: 44. P11 parameterized offline fault matrix passes with zero state disagreements across all operation families, restart faults & combined faults
+ok 44 - 44. P11 parameterized offline fault matrix passes with zero state disagreements across all operation families, restart faults & combined faults
+  ---
+  duration_ms: 9366.1913
+  type: 'test'
+  ...
+# Subtest: 45. P11 positive-only continuation grant blocks conflict-ENOENT/deleted-conflict, enforces grant deadlines, digest binding & ambiguous-grant lock retention
+not ok 45 - 45. P11 positive-only continuation grant blocks conflict-ENOENT/deleted-conflict, enforces grant deadlines, digest binding & ambiguous-grant lock retention
+  ---
+  duration_ms: 306.7463
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\pilots\\service-variability-confirmatory-r1-p13-r1.2\\confirmatory.test.mjs:4876:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open 'C:\\Users\\mubas\\AppData\\Local\\Temp\\sf-conf-p11-t45-off-0HIuen\\process-evidence\\offline-1.observer-ack.json'"
+  code: 'ENOENT'
+  stack: |-
+    Object.openSync (node:fs:560:18)
+    sha256File (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-followup-r1/contract.mjs:19:17)
+    TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.2/confirmatory.test.mjs:5016:28)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+    Test.postRun (node:internal/test_runner/test:1247:19)
+    Test.run (node:internal/test_runner/test:1175:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: 46. P11 durable write-ahead raw reservations survive restart, directory omission & ENOSPC, fail closed on corrupt/EIO & clear cleanly on dispose
+ok 46 - 46. P11 durable write-ahead raw reservations survive restart, directory omission & ENOSPC, fail closed on corrupt/EIO & clear cleanly on dispose
+  ---
+  duration_ms: 179.9186
+  type: 'test'
+  ...
+# Subtest: 47. Restart charges raw and reservation bytes exactly once at both cap boundaries
+ok 47 - 47. Restart charges raw and reservation bytes exactly once at both cap boundaries
+  ---
+  duration_ms: 125.1303
+  type: 'test'
+  ...
+1..47
+# tests 47
+# suites 0
+# pass 34
+# fail 13
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 115389.2778

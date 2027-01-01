@@ -1,0 +1,183 @@
+{
+  "format": "RL_SV_CONFIRMATORY_WINDOWS_INTEGRATION_DESIGN_MUTATIONS_R6",
+  "executedAt": "2026-12-28T17:07:31.475Z",
+  "modelSha256": "b390da7c75506262a029464b9acd7eafc80ce715e7dd3a3943ca5617f96a44a1",
+  "testSha256": "aeff4b8e50d7d6ceac69a8077a7decc2083260e91ddd18aad558bf5f288852f0",
+  "limits": {
+    "baselineTimeoutMs": 180000,
+    "syntaxTimeoutMs": 30000,
+    "mutantTimeoutMs": 120000,
+    "nodeOldSpaceMiB": 256,
+    "testConcurrency": 1
+  },
+  "baselineDurationMs": 140.66,
+  "totalMutations": 27,
+  "behavioralDetected": 27,
+  "survivors": 0,
+  "syntaxErrors": 0,
+  "timeouts": 0,
+  "results": [
+    {
+      "id": "wd-finish-on-resume",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 153.49,
+      "detail": "not ok 2 - W-Q11a: resumed job that never exits stays pending until workEnd and fails"
+    },
+    {
+      "id": "wd-sync-only-verify",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 150.98,
+      "detail": "not ok 1 - W-Q9: pre-armed workEnd timer kills broker that never sends suspended_ready"
+    },
+    {
+      "id": "wd-drop-post-verify-deadline",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 151.75,
+      "detail": "not ok 3 - W-Q11b: async verify() timely passes full lifecycle; late verify/open skip next step; F1 fails closed"
+    },
+    {
+      "id": "wd-drop-post-open-deadline",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 142.85,
+      "detail": "not ok 3 - W-Q11b: async verify() timely passes full lifecycle; late verify/open skip next step; F1 fails closed"
+    },
+    {
+      "id": "wd-late-arm-timer",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 140.55,
+      "detail": "not ok 1 - W-Q9: pre-armed workEnd timer kills broker that never sends suspended_ready"
+    },
+    {
+      "id": "wd-reset-work-end-on-resume",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 141.25,
+      "detail": "not ok 2 - W-Q11a: resumed job that never exits stays pending until workEnd and fails"
+    },
+    {
+      "id": "wd-allow-c4-before-c3",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 152.31,
+      "detail": "not ok 4 - W-Q10: unified cleanup rejects C4-before-C3, bad release contract, and all disconnects"
+    },
+    {
+      "id": "wd-allow-release-closing-handles",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 190.31,
+      "detail": "not ok 4 - W-Q10: unified cleanup rejects C4-before-C3, bad release contract, and all disconnects"
+    },
+    {
+      "id": "wd-skip-final-verify",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 143.65,
+      "detail": "not ok 3 - W-Q11b: async verify() timely passes full lifecycle; late verify/open skip next step; F1 fails closed"
+    },
+    {
+      "id": "pin-disable-duplicate-handle",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 140.3,
+      "detail": "not ok 13 - P-Q10: helper death before vs after unlinkSync emits identical conservative outcome; hParentPin keeps EBUSY lock"
+    },
+    {
+      "id": "pin-skip-final-pre-unlink-check",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 137.35,
+      "detail": "not ok 12 - P-Q7: Phase 1A crash (incl. during re-hash) and DuplicateHandle failure preserve raw stdout"
+    },
+    {
+      "id": "pin-claim-raw-preserved-after-phase1b",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 143.06,
+      "detail": "not ok 13 - P-Q10: helper death before vs after unlinkSync emits identical conservative outcome; hParentPin keeps EBUSY lock"
+    },
+    {
+      "id": "pin-drop-reservation-on-phase1b",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 139.04,
+      "detail": "not ok 13 - P-Q10: helper death before vs after unlinkSync emits identical conservative outcome; hParentPin keeps EBUSY lock"
+    },
+    {
+      "id": "pin-swallow-release-error",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 152.94,
+      "detail": "not ok 15 - P-Q9: pin.release() throw/timeout force-kills helper and fails; clean release drops all locks"
+    },
+    {
+      "id": "wd-disarm-before-final-verify",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 151.07,
+      "detail": "not ok 5 - W-Q12: final verify keeps independent deadline active; stalled and late verify fail closed"
+    },
+    {
+      "id": "wd-drop-final-verify-deadline-check",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 139.02,
+      "detail": "not ok 5 - W-Q12: final verify keeps independent deadline active; stalled and late verify fail closed"
+    },
+    {
+      "id": "wd-accept-exit-before-resume-ack",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 141.91,
+      "detail": "not ok 6 - W-Q13: early valid exit requires timely true resume() ack and kills broker on failure"
+    },
+    {
+      "id": "wd-drop-late-resume-ack-check",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 155.35,
+      "detail": "not ok 6 - W-Q13: early valid exit requires timely true resume() ack and kills broker on failure"
+    },
+    {
+      "id": "wd-skip-dll-hash-check",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 149.88,
+      "detail": "not ok 7 - W-Q14: missing or incorrect dllSha256 or V6 limits reject before resume()"
+    },
+    {
+      "id": "wd-skip-v6-limits-check",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 153,
+      "detail": "not ok 7 - W-Q14: missing or incorrect dllSha256 or V6 limits reject before resume()"
+    },
+    {
+      "id": "wd-allow-duplicate-exit",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 152.38,
+      "detail": "not ok 8 - W-Q15: duplicate matching exits (identical, conflicting, or during cleanup) fail closed"
+    },
+    {
+      "id": "wd-skip-failure-broker-kill",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 147.17,
+      "detail": "not ok 2 - W-Q11a: resumed job that never exits stays pending until workEnd and fails"
+    },
+    {
+      "id": "wd-allow-live-broker-after-release",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 142.09,
+      "detail": "not ok 9 - W-Q16: explicit broker liveness enforces termination or confirmed exit on every path"
+    },
+    {
+      "id": "wd-treat-non-true-liveness-as-exited",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 170.13,
+      "detail": "not ok 10 - W-Q17: unknown/invalid/missing/throwing broker liveness never counts as confirmed exit"
+    },
+    {
+      "id": "wd-fallback-missing-liveness-to-kill-flag",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 156.79,
+      "detail": "not ok 10 - W-Q17: unknown/invalid/missing/throwing broker liveness never counts as confirmed exit"
+    },
+    {
+      "id": "wd-skip-token-validation",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 149.49,
+      "detail": "not ok 11 - W-Q18: missing/empty/non-string tokens fail upfront with 0 launches; request mutation ignored"
+    },
+    {
+      "id": "wd-read-mutable-request-token",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 159.08,
+      "detail": "not ok 11 - W-Q18: missing/empty/non-string tokens fail upfront with 0 launches; request mutation ignored"
+    }
+  ]
+}

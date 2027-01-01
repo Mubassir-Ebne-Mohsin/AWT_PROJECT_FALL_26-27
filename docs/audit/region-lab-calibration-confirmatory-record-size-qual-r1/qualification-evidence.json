@@ -1,0 +1,294 @@
+{
+  "format": "RL_SV_CONFIRMATORY_RECORD_SIZE_QUAL_EVIDENCE_R1",
+  "runAt": "2026-12-27T08:17:47.002Z",
+  "ownerDecision": {
+    "optionCStoragePolicyApproved": true,
+    "scope": "Single persistent capture copy and schema-based storage reservations under unchanged 64 MiB (67,108,864 B) cap.",
+    "recordedSeparatelyFromFrozenP12": true,
+    "executionAuthorized": false,
+    "p12KeptInactive": true
+  },
+  "verdicts": {
+    "overall": "BLOCKED — RECORD-SIZE OR STORAGE CONTRACT GAP",
+    "producerFit": "BLOCKED",
+    "writerEnforcement": "PASS",
+    "restartAndAdmission": "PASS"
+  },
+  "artifacts": {
+    "byteModelJson": {
+      "path": "docs/audit/region-lab-calibration-confirmatory-record-size-qual-r1/byte-model.json",
+      "sha256": "f140905986d8e6aad3b613522b1ff2967b06491ec6dc69fa26654da01bbea7e3"
+    },
+    "qualTestsRun1Tap": {
+      "path": "docs/audit/region-lab-calibration-confirmatory-record-size-qual-r1/qual-tests-run1.tap",
+      "sha256": "3a865c6c6a41838a37b5dd2142202d6ba48aedf29f429f86fa8dde25afd42be6"
+    },
+    "qualTestsTap": {
+      "path": "docs/audit/region-lab-calibration-confirmatory-record-size-qual-r1/qual-tests.tap",
+      "sha256": "850da47ddb950f37c3abcd4f69d5b9bd448272292a81bf2d0e5bcd2fed39374e",
+      "utf8LfNoBom": true
+    },
+    "mutationsJson": {
+      "path": "docs/audit/region-lab-calibration-confirmatory-record-size-qual-r1/mutations.json",
+      "sha256": "8b96af4958a719d6f3458fe196978c2425d494c4ffc1dd7719a137adfc2c9f79"
+    },
+    "byteModelMjs": {
+      "path": "docs/audit/region-lab-calibration-confirmatory-record-size-qual-r1/byte-model.mjs",
+      "sha256": "c826bdf447d57a9c4784f9f27895cad6209a306fc0f6f975b16bc50f436413cd"
+    },
+    "testMjs": {
+      "path": "docs/audit/region-lab-calibration-confirmatory-record-size-qual-r1/record-size-qual.test.mjs",
+      "sha256": "03872948e44e856b392728f224687164c1856668c596a4c644418f5128c2ca3d"
+    },
+    "mutationScriptMjs": {
+      "path": "docs/audit/region-lab-calibration-confirmatory-record-size-qual-r1/mutation-check.mjs",
+      "sha256": "d84619e8c78bd8f629ec8c91553fd0b1d95c9adc6d8ca6824fff5c54f5520e51"
+    },
+    "runnerScriptMjs": {
+      "path": "docs/audit/region-lab-calibration-confirmatory-record-size-qual-r1/run-qual.mjs",
+      "sha256": "f79ac4fc9e6d83a1115fc2e5e1b3ca4780519a55c30ca20c2f429289b5fd2018"
+    }
+  },
+  "tests": {
+    "total": 6,
+    "pass": 6,
+    "fail": 0,
+    "skipped": 0,
+    "durationMs": 191134.7039
+  },
+  "mutations": {
+    "total": 7,
+    "detectedBehavioral": 7,
+    "survivors": 0,
+    "syntaxErrors": 0,
+    "timeouts": 0,
+    "infraErrors": 0,
+    "minTestsExecuted": 1,
+    "maxTestsExecuted": 1,
+    "totalTestsExecuted": 7,
+    "allDetectedBehavioral": true
+  },
+  "historicalSupportingEvidence": {
+    "available": true,
+    "note": "Supporting evidence only (read-only historical followup-r1 records; embeds scenario & rawResult, whereas confirmatory records omit them).",
+    "recordCount": 912,
+    "fullRecordMinBytes": 8083,
+    "fullRecordMaxBytes": 8183,
+    "metricsOnlyMinBytes": 144,
+    "metricsOnlyMaxBytes": 164,
+    "metricKeySets": [
+      "errorRate,failures,offered,p50Ms,p95Ms,successes,throughputRps,unresolved"
+    ]
+  },
+  "storageReconciliation": {
+    "persistent252AllowanceBytes": 4128768,
+    "matches252Times16384": true,
+    "executionOrderReconciliation": [
+      {
+        "scenario": "25/25",
+        "peakBytes": 47983679,
+        "p12PeakBytes": 47983679,
+        "deltaBytes": 0,
+        "finalPersistentBytes": 47852095,
+        "admitted": true,
+        "p12Admitted": true,
+        "peakStep": "offline-slot-2:meta"
+      },
+      {
+        "scenario": "22/22",
+        "peakBytes": 52968419,
+        "p12PeakBytes": 52968419,
+        "deltaBytes": 0,
+        "finalPersistentBytes": 52836835,
+        "admitted": true,
+        "p12Admitted": true,
+        "peakStep": "offline-slot-2:meta"
+      },
+      {
+        "scenario": "20/20",
+        "peakBytes": 57139295,
+        "p12PeakBytes": 57139295,
+        "deltaBytes": 0,
+        "finalPersistentBytes": 57007711,
+        "admitted": true,
+        "p12Admitted": true,
+        "peakStep": "offline-slot-2:meta"
+      },
+      {
+        "scenario": "20/25",
+        "peakBytes": 52475424,
+        "p12PeakBytes": 52475424,
+        "deltaBytes": 0,
+        "finalPersistentBytes": 52343840,
+        "admitted": true,
+        "p12Admitted": true,
+        "peakStep": "offline-slot-2:meta"
+      },
+      {
+        "scenario": "25/20",
+        "peakBytes": 52647550,
+        "p12PeakBytes": 52647550,
+        "deltaBytes": 0,
+        "finalPersistentBytes": 52515966,
+        "admitted": true,
+        "p12Admitted": true,
+        "peakStep": "offline-slot-2:meta"
+      },
+      {
+        "scenario": "15/15",
+        "peakBytes": 72551561,
+        "p12PeakBytes": 72551561,
+        "deltaBytes": 0,
+        "finalPersistentBytes": 72270029,
+        "admitted": false,
+        "p12Admitted": false,
+        "peakStep": "heldout/V/0.80/3:capture"
+      }
+    ],
+    "failurePathReconciliation": [
+      {
+        "scenario": "25/25",
+        "worstFailurePeakBytes": 47983679,
+        "p12WorstFailurePeakBytes": 47983679,
+        "deltaBytes": 0,
+        "admitted": true,
+        "p12Admitted": true,
+        "worstFailureStep": "offline-slot-2:fail-plus-meta"
+      },
+      {
+        "scenario": "22/22",
+        "worstFailurePeakBytes": 52968419,
+        "p12WorstFailurePeakBytes": 52968419,
+        "deltaBytes": 0,
+        "admitted": true,
+        "p12Admitted": true,
+        "worstFailureStep": "offline-slot-2:fail-plus-meta"
+      },
+      {
+        "scenario": "20/20",
+        "worstFailurePeakBytes": 57139295,
+        "p12WorstFailurePeakBytes": 57139295,
+        "deltaBytes": 0,
+        "admitted": true,
+        "p12Admitted": true,
+        "worstFailureStep": "offline-slot-2:fail-plus-meta"
+      },
+      {
+        "scenario": "20/25",
+        "worstFailurePeakBytes": 52475424,
+        "p12WorstFailurePeakBytes": 52475424,
+        "deltaBytes": 0,
+        "admitted": true,
+        "p12Admitted": true,
+        "worstFailureStep": "offline-slot-2:fail-plus-meta"
+      },
+      {
+        "scenario": "25/20",
+        "worstFailurePeakBytes": 52647550,
+        "p12WorstFailurePeakBytes": 52647550,
+        "deltaBytes": 0,
+        "admitted": true,
+        "p12Admitted": true,
+        "worstFailureStep": "offline-slot-2:fail-plus-meta"
+      },
+      {
+        "scenario": "15/15",
+        "worstFailurePeakBytes": 72682633,
+        "p12WorstFailurePeakBytes": 72682633,
+        "deltaBytes": 0,
+        "admitted": false,
+        "p12Admitted": false,
+        "worstFailureStep": "heldout/V/0.80/3:retained-raw-plus-meta"
+      }
+    ],
+    "allMatchP12ZeroByteDelta": true,
+    "scenario1515Rejected": true,
+    "nuances": [
+      "If clearAdmittedRoleMarker() fails after committing record 252 in offline-2, one 512-byte admitted marker can remain above runner.mjs:1500 remainingSlots=1 metadata peak formula.",
+      "If enginePredict throws an error message causing the serialized ERROR record to exceed 16,384 bytes, writeOfflineRecord throws OFFLINE_RECORD_SCHEMA_CAP_EXCEEDED outside the enginePredict catch (runner.mjs:1554-1558 vs :1612), skipping clearAdmittedRoleMarker and leaving INCOMPLETE_WITH_UNRESOLVED_INTERRUPTED.",
+      "scanAndVerifyPersistedOfflineStore does not forbid extra top-level keys on a record <= 16,384 bytes with valid recordHash."
+    ]
+  },
+  "afterP12": {
+    "ok": true,
+    "packetId": "rl-sv-confirmatory-r1-p12",
+    "packetSha256": "a72af3d553243c064b41dea7a8466b3b65fdf798730f6a064f635497d3c53f0c",
+    "approvalSha256": "b243cdf479b38ed8dd6e64612e6f41d4511424105d60c375937a1847468e090b",
+    "verificationSha256": "6534b2d89a63f2e64091fdc3cc56d46894841fca78b0b0d8884c88c58f03f598",
+    "pinsTotal": 37,
+    "pinsDistinct": 37,
+    "badPinsCount": 0,
+    "templatesCount": 6,
+    "badTemplatesCount": 0,
+    "templates": [
+      {
+        "filename": "continuation.fit-1-to-fit-2.json",
+        "sha256": "8b95753dddfe3fc76bfa37da327f1be66fd3efb8a14cdb958494cd5afc8c2024",
+        "inactiveAndBound": true
+      },
+      {
+        "filename": "continuation.fit-2-to-heldout-1.json",
+        "sha256": "0977e6cb7e91ef158b059af332fbe08cf4e6ca06434e92c9e78b0238201dc6f2",
+        "inactiveAndBound": true
+      },
+      {
+        "filename": "continuation.heldout-1-to-heldout-2.json",
+        "sha256": "f050d3ffe0614ebef46b2621d8676ae11783c41722721dc42af4675b82168f3f",
+        "inactiveAndBound": true
+      },
+      {
+        "filename": "continuation.heldout-2-to-heldout-3.json",
+        "sha256": "fd569659bfb2b431645aa539d872746e24b4b42c8704c33ee2db48207545ec1e",
+        "inactiveAndBound": true
+      },
+      {
+        "filename": "continuation.heldout-3-to-offline.json",
+        "sha256": "300825a7ebdb1d20e5c171b1bf60708fb3951ee0420a3cfd3e90c29af4de9b43",
+        "inactiveAndBound": true
+      },
+      {
+        "filename": "continuation.offline-1-to-offline-2.json",
+        "sha256": "2925ce088bafe6dd18ab432867f5896e70ad0d0ce56a81c70b591a2b1ba42864",
+        "inactiveAndBound": true
+      }
+    ],
+    "authorization": {
+      "attemptsAuthorized": 0,
+      "authorized": false,
+      "authorizedOfflinePredictions": 0,
+      "authorizedPhysicalCaptures": 0,
+      "authorizedProbes": 0,
+      "automaticRetry": false,
+      "gateChangesAuthorized": false,
+      "nativeCompilationAuthorized": false,
+      "nativeLoadingAuthorized": false,
+      "optionCStoragePolicyApproved": false,
+      "productionPromotionAuthorized": false,
+      "releasePromotionAuthorized": false
+    },
+    "approvalAuthorized": false,
+    "approvalAttemptsAuthorized": 0,
+    "runsDirExists": false,
+    "attemptsDirExists": false
+  },
+  "preservation": {
+    "archivesTotal": 13,
+    "archivesFilesTotal": 358,
+    "archivesBad": 0,
+    "protectedTotal": 599,
+    "protectedBad": 0,
+    "v6Sha256": "dc936f9380819f0596fdeda6b623e98dce80e39054e4d141599f21b0a5e3a77a",
+    "v6Matches": true,
+    "v9PinsTotal": 21,
+    "v9PinsBad": 0,
+    "followupRecordsCount": 912,
+    "empiricalAnalysisSha256": "267a4f2749d024c2d34befaf07608c289e10577a0fb0fd2bc7c4a6bd0d09bf1d",
+    "empiricalAnalysisMatches": true,
+    "attemptSlot3Absent": true,
+    "designVerifier": {
+      "designSha256": "a242cc97077bb4840dc33ecf03dbab3df6cfa9e94d6d3b1eb6a2da915b573bac",
+      "checksPassed": 27,
+      "invalidDesignsRejected": 45
+    }
+  }
+}

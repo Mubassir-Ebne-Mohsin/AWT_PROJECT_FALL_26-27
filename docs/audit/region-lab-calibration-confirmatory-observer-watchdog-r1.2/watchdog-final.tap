@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: W01. Silent worker, early wake, progress and stale results cannot extend the parent deadline
+ok 1 - W01. Silent worker, early wake, progress and stale results cannot extend the parent deadline
+  ---
+  duration_ms: 7.6576
+  type: 'test'
+  ...
+# Subtest: W02. Trusted receipt order decides equality, delayed timers and late/duplicate success
+ok 2 - W02. Trusted receipt order decides equality, delayed timers and late/duplicate success
+  ---
+  duration_ms: 0.7995
+  type: 'test'
+  ...
+# Subtest: W03. Surviving descendants, exact cleanup boundary and unverified handle ownership
+ok 3 - W03. Surviving descendants, exact cleanup boundary and unverified handle ownership
+  ---
+  duration_ms: 1.3376
+  type: 'test'
+  ...
+# Subtest: W04. Invalid time, observer failure, oversize, crash and final integrity veto
+ok 4 - W04. Invalid time, observer failure, oversize, crash and final integrity veto
+  ---
+  duration_ms: 4.3464
+  type: 'test'
+  ...
+# Subtest: W05. Physical outcome and qualified host require explicit finite exit and cleanup proof
+ok 5 - W05. Physical outcome and qualified host require explicit finite exit and cleanup proof
+  ---
+  duration_ms: 7.9641
+  type: 'test'
+  ...
+# Subtest: W06. Supervised slot retains marker on worker deadline and prevents duplicate dispatch
+ok 6 - W06. Supervised slot retains marker on worker deadline and prevents duplicate dispatch
+  ---
+  duration_ms: 52766.0604
+  type: 'test'
+  ...
+# Subtest: W07. Unknown descendant cleanup retains lock, no grant, no retry
+ok 7 - W07. Unknown descendant cleanup retains lock, no grant, no retry
+  ---
+  duration_ms: 222.4534
+  type: 'test'
+  ...
+# Subtest: W08. Successful supervised synthetic dispatch, post-cleanup late result ignored, clean partial continuation
+ok 8 - W08. Successful supervised synthetic dispatch, post-cleanup late result ignored, clean partial continuation
+  ---
+  duration_ms: 334.0535
+  type: 'test'
+  ...
+# Subtest: W09. Slot 304999 ms, slow final scan, clock regression, invalid time and exact deadline
+ok 9 - W09. Slot 304999 ms, slow final scan, clock regression, invalid time and exact deadline
+  ---
+  duration_ms: 2426.0661
+  type: 'test'
+  ...
+# Subtest: W10. A worker failure never becomes a clean partial batch or dispatches another role
+ok 10 - W10. A worker failure never becomes a clean partial batch or dispatches another role
+  ---
+  duration_ms: 305.3305
+  type: 'test'
+  ...
+# Subtest: W11. Invalid setup cannot resume; timer cancellation, final pin and transport faults fail closed
+ok 11 - W11. Invalid setup cannot resume; timer cancellation, final pin and transport faults fail closed
+  ---
+  duration_ms: 1.6315
+  type: 'test'
+  ...
+# Subtest: W12. Stale token, stale alarm, timed-out receipt, observer veto and cleanup races
+ok 12 - W12. Stale token, stale alarm, timed-out receipt, observer veto and cleanup races
+  ---
+  duration_ms: 2.8866
+  type: 'test'
+  ...
+# Subtest: W13. Invalid baseline and later regressions stay invalid; 300 s guard at pre-rename and ambiguous publication
+ok 13 - W13. Invalid baseline and later regressions stay invalid; 300 s guard at pre-rename and ambiguous publication
+  ---
+  duration_ms: 761.3573
+  type: 'test'
+  ...
+# Subtest: W14. Preflight fit mismatch and invalid initial clock spend no attempt and start no worker
+ok 14 - W14. Preflight fit mismatch and invalid initial clock spend no attempt and start no worker
+  ---
+  duration_ms: 229.3804
+  type: 'test'
+  ...
+# Subtest: W15. The supervised route never dispatches in a depleted slot and rejects non-synthetic ports
+ok 15 - W15. The supervised route never dispatches in a depleted slot and rejects non-synthetic ports
+  ---
+  duration_ms: 183.6642
+  type: 'test'
+  ...
+# Subtest: W16. Readiness, transport and long persistence count against the original dispatch budget
+ok 16 - W16. Readiness, transport and long persistence count against the original dispatch budget
+  ---
+  duration_ms: 309.4736
+  type: 'test'
+  ...
+# Subtest: W17. Last known good evidence survives a failed store write and no retry can redispatch
+ok 17 - W17. Last known good evidence survives a failed store write and no retry can redispatch
+  ---
+  duration_ms: 411.5569
+  type: 'test'
+  ...
+# Subtest: W18. A delayed event loop cannot create a new cleanup window, accept stale tokens or skip the exact timeout
+ok 18 - W18. A delayed event loop cannot create a new cleanup window, accept stale tokens or skip the exact timeout
+  ---
+  duration_ms: 0.4714
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 58937.3345

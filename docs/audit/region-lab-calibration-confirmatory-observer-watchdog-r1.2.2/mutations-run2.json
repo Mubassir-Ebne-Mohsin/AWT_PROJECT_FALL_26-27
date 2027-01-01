@@ -1,0 +1,617 @@
+{
+  "rules": {
+    "heapMiB": 256,
+    "concurrency": 1,
+    "baselineTimeoutMs": 180000,
+    "syntaxTimeoutMs": 30000,
+    "targetedTimeoutMs": 120000
+  },
+  "before": {
+    "watchdog.test.mjs": "97056b8630b224b8f8d4439206bcd9e943ccc3c2e136979dc7fa3449e3555546",
+    "parent-watchdog.mjs": "39003f0505f64115c258c7408468d5602b0ce62df799061ebfd52b563db5ce75",
+    "runner.mjs": "601a72c2ece1c0e9a92dfc0fbffa9d5cde017845e86029c15d3325d2aac851ad",
+    "v6-host-adapter.mjs": "485952977ea98022cd45d9a101dd867269b2cc85ac2431d92c5c524e21e0dfda",
+    "storage-store.mjs": "7196c994be63f60bf5cdec8cfefd47e9e43482d78854867287fae8b233ccba10",
+    "verifier-gate.mjs": "4b0f2c8d30e60f6ad5db0e57fef23f215b284022df0eec2166ecb0cb18dafdbf"
+  },
+  "results": [
+    {
+      "name": "deadline-arm",
+      "target": "parent-watchdog.mjs",
+      "label": "W01",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 496,
+      "failure": "not ok 1 - W01. Silent worker, early wake, progress and stale results cannot extend the parent deadline",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "expected: 45000",
+        "actual: 45001",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "progress-extension",
+      "target": "parent-watchdog.mjs",
+      "label": "W01",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 384,
+      "failure": "not ok 1 - W01. Silent worker, early wake, progress and stale results cannot extend the parent deadline",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "expected: 'ENGINE_WALL_EXCEEDED'",
+        "actual: ~",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "early-wakeup",
+      "target": "parent-watchdog.mjs",
+      "label": "W01",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 340,
+      "failure": "not ok 1 - W01. Silent worker, early wake, progress and stale results cannot extend the parent deadline",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "work-strict",
+      "target": "parent-watchdog.mjs",
+      "label": "W02",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 358,
+      "failure": "not ok 1 - W02. Trusted receipt order decides equality, delayed timers and late/duplicate success",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "expected: true",
+        "actual: false",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "late-receipt",
+      "target": "parent-watchdog.mjs",
+      "label": "W02",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 369,
+      "failure": "not ok 1 - W02. Trusted receipt order decides equality, delayed timers and late/duplicate success",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "expected: false",
+        "actual: true",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "late-cleanup",
+      "target": "parent-watchdog.mjs",
+      "label": "W03",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 349,
+      "failure": "not ok 1 - W03. Surviving descendants, exact cleanup boundary and unverified handle ownership",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "expected: false",
+        "actual: true",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "drop-tree-check",
+      "target": "parent-watchdog.mjs",
+      "label": "W03",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 376,
+      "failure": "not ok 1 - W03. Surviving descendants, exact cleanup boundary and unverified handle ownership",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "expected: false",
+        "actual: true",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "skip-termination",
+      "target": "parent-watchdog.mjs",
+      "label": "W01",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 362,
+      "failure": "not ok 1 - W01. Silent worker, early wake, progress and stale results cannot extend the parent deadline",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "accept-stale",
+      "target": "parent-watchdog.mjs",
+      "label": "W12",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 350,
+      "failure": "not ok 1 - W12. Stale token, stale alarm, timed-out receipt, observer veto and cleanup races",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "expected: 0",
+        "actual: 1",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "ignore-final-drift",
+      "target": "parent-watchdog.mjs",
+      "label": "W04",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 390,
+      "failure": "not ok 1 - W04. Invalid time, observer failure, oversize, crash and final integrity veto",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "late-grace-restart",
+      "target": "parent-watchdog.mjs",
+      "label": "W02",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 366,
+      "failure": "not ok 1 - W02. Trusted receipt order decides equality, delayed timers and late/duplicate success",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "expected: 75000",
+        "actual: 76200",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "unassign",
+      "target": "parent-watchdog.mjs",
+      "label": "W03",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 346,
+      "failure": "not ok 1 - W03. Surviving descendants, exact cleanup boundary and unverified handle ownership",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "accept-crash",
+      "target": "parent-watchdog.mjs",
+      "label": "W04",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 372,
+      "failure": "not ok 1 - W04. Invalid time, observer failure, oversize, crash and final integrity veto",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "expected: 'WORKER_EXIT_UNVERIFIED'",
+        "actual: ~",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "v6-skip-duration",
+      "target": "runner.mjs",
+      "label": "W05",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 379,
+      "failure": "not ok 1 - W05. Physical outcome and qualified host require explicit finite exit and cleanup proof",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: 'Missing expected exception.'",
+        "code: 'ERR_ASSERTION'",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "v6-skip-timeout",
+      "target": "runner.mjs",
+      "label": "W05",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 376,
+      "failure": "not ok 1 - W05. Physical outcome and qualified host require explicit finite exit and cleanup proof",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: 'Missing expected exception.'",
+        "code: 'ERR_ASSERTION'",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "v6-skip-termination",
+      "target": "runner.mjs",
+      "label": "W05",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 381,
+      "failure": "not ok 1 - W05. Physical outcome and qualified host require explicit finite exit and cleanup proof",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: 'Missing expected exception.'",
+        "code: 'ERR_ASSERTION'",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "v6-host-90s",
+      "target": "v6-host-adapter.mjs",
+      "label": "W05",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 356,
+      "failure": "not ok 1 - W05. Physical outcome and qualified host require explicit finite exit and cleanup proof",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: 'Missing expected rejection.'",
+        "code: 'ERR_ASSERTION'",
+        "async TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-"
+      ]
+    },
+    {
+      "name": "drop-clock-order",
+      "target": "parent-watchdog.mjs",
+      "label": "W13",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 350,
+      "failure": "not ok 1 - W13. Invalid baseline and later regressions stay invalid; 300 s guard at pre-rename and ambiguous publication",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: 'Missing expected exception.'",
+        "code: 'ERR_ASSERTION'",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "allow-slot-overrun",
+      "target": "parent-watchdog.mjs",
+      "label": "W09",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 44107,
+      "failure": "not ok 1 - W09. Slot 304999 ms, slow final scan, clock regression, invalid time and exact deadline",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "expected: false",
+        "actual: true",
+        "blocked (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observer-watchdog-r1.2"
+      ]
+    },
+    {
+      "name": "discard-safety-lock",
+      "target": "runner.mjs",
+      "label": "W07",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 43140,
+      "failure": "not ok 1 - W07. Unknown descendant cleanup retains lock, no grant, no retry",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "expected: true",
+        "actual: false",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "grant-without-slot",
+      "target": "runner.mjs",
+      "label": "W13",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 44389,
+      "failure": "not ok 1 - W13. Invalid baseline and later regressions stay invalid; 300 s guard at pre-rename and ambiguous publication",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "expected: false",
+        "actual: true",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "dispatch-without-reserve",
+      "target": "runner.mjs",
+      "label": "W16",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 44647,
+      "failure": "not ok 1 - W16. Readiness, transport and long persistence count against the original dispatch budget",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "actual: 'OBSERVER_UNAVAILABLE'",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "uncertain-empty-proof",
+      "target": "parent-watchdog.mjs",
+      "label": "W11",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 375,
+      "failure": "not ok 1 - W11. Invalid setup cannot resume; timer cancellation, final pin and transport faults fail closed",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "expected: false",
+        "actual: true",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "failure-as-success",
+      "target": "runner.mjs",
+      "label": "W10",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 43950,
+      "failure": "not ok 1 - W10. A worker failure never becomes a clean partial batch or dispatches another role",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "expected: false",
+        "actual: true",
+        "blocked (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observer-watchdog-r1.2"
+      ]
+    },
+    {
+      "name": "skip-result-size",
+      "target": "parent-watchdog.mjs",
+      "label": "W04",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 374,
+      "failure": "not ok 1 - W04. Invalid time, observer failure, oversize, crash and final integrity veto",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "expected: 'WORKER_FRAME_INVALID'",
+        "actual: 'OBSERVER_FAILURE'",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "drop-active-parent-timeout",
+      "target": "parent-watchdog.mjs",
+      "label": "W01",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 335,
+      "failure": "not ok 1 - W01. Silent worker, early wake, progress and stale results cannot extend the parent deadline",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "expected: 'ENGINE_WALL_EXCEEDED'",
+        "actual: ~",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "grant-restart-after-ambiguity",
+      "target": "runner.mjs",
+      "label": "W13",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 42981,
+      "failure": "not ok 1 - W13. Invalid baseline and later regressions stay invalid; 300 s guard at pre-rename and ambiguous publication",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "expected: true",
+        "actual: false",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "phys-drop-clock-order",
+      "target": "runner.mjs",
+      "label": "W19",
+      "kind": "INFRA_OR_WRONG_FAILURE",
+      "elapsedMs": 161,
+      "failure": "not ok 1 - C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\watchdog.test.mjs",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "actual: 1",
+        "expected: 2",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "expected: 2"
+      ]
+    },
+    {
+      "name": "phys-drop-clock-lock-retain",
+      "target": "runner.mjs",
+      "label": "W19",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 576,
+      "failure": "not ok 1 - W19. Physical monotonic clock guard, finite RAM/CPU checks, and preflight reserve rejected transcript",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "expected: true",
+        "actual: false",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "v6-accept-inf-ram",
+      "target": "runner.mjs",
+      "label": "W19",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 1111,
+      "failure": "not ok 1 - W19. Physical monotonic clock guard, finite RAM/CPU checks, and preflight reserve rejected transcript",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: 'Missing expected exception.'",
+        "code: 'ERR_ASSERTION'",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "preflight-reserve-drop-transcript",
+      "target": "runner.mjs",
+      "label": "W19",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 43119,
+      "failure": "not ok 1 - W19. Physical monotonic clock guard, finite RAM/CPU checks, and preflight reserve rejected transcript",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "actual: ''",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "phys-drop-pre-attempt-clock",
+      "target": "runner.mjs",
+      "label": "W20",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 523,
+      "failure": "not ok 1 - W20. Pre-consumption clock faults reject preflight with zero attempt consumption and zero worker calls",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "expected: 0",
+        "actual: 1",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "phys-drop-precommit-attempt-clock",
+      "target": "storage-store.mjs",
+      "label": "W20",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 3773,
+      "failure": "not ok 1 - W20. Pre-consumption clock faults reject preflight with zero attempt consumption and zero worker calls",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "expected: 'REJECTED_PREFLIGHT'",
+        "actual: 'FAILED'",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "phys-drop-pre-dispatch-clock",
+      "target": "runner.mjs",
+      "label": "W21",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 499,
+      "failure": "not ok 1 - W21. Post-consumption clock faults block further dispatch, retain lock, latch fault, and block restart/retry",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "expected: 0",
+        "actual: 1",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "phys-drop-post-dispatch-clock",
+      "target": "runner.mjs",
+      "label": "W21",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 830,
+      "failure": "not ok 1 - W21. Post-consumption clock faults block further dispatch, retain lock, latch fault, and block restart/retry",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "expected: 0",
+        "actual: 1",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "phys-accept-invalid-clock-nonfinite",
+      "target": "runner.mjs",
+      "label": "W20",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 777,
+      "failure": "not ok 1 - W20. Pre-consumption clock faults reject preflight with zero attempt consumption and zero worker calls",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "expected: 'REJECTED_PREFLIGHT'",
+        "actual: 'VERIFIED_COMPLETED'",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "phys-clear-clock-fault-latch",
+      "target": "runner.mjs",
+      "label": "W21",
+      "kind": "SURVIVED",
+      "elapsedMs": 2446,
+      "proof": []
+    },
+    {
+      "name": "verifier-bypass-180s-gate",
+      "target": "verifier-gate.mjs",
+      "label": "W23",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 383,
+      "failure": "not ok 1 - W23. Strict 180 s verifier gate rejects R1.2.1 209311 ms, 180001 ms, 360 s policy, parent timeouts, malformed TAP, and contradictions",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "expected: false",
+        "actual: true",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    },
+    {
+      "name": "verifier-restore-360s-timeout",
+      "target": "verifier-gate.mjs",
+      "label": "W23",
+      "kind": "BEHAVIORAL",
+      "elapsedMs": 358,
+      "failure": "not ok 1 - W23. Strict 180 s verifier gate rejects R1.2.1 209311 ms, 180001 ms, 360 s policy, parent timeouts, malformed TAP, and contradictions",
+      "proof": [
+        "location: 'C:\\\\ADVANCED WEB TECH\\\\AWT_PROJECT_FALL_26-27\\\\STRESSFORGE\\\\docs\\\\audit\\\\region-lab-calibration-confirmatory-observer-watchdog-r1.2.2\\\\",
+        "error: |-",
+        "code: 'ERR_ASSERTION'",
+        "expected: false",
+        "actual: true",
+        "TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observ"
+      ]
+    }
+  ],
+  "baseline": true,
+  "durationMs": 52845,
+  "detected": 37,
+  "error": "Expected values to be strictly equal:\n\n37 !== 39\n"
+}

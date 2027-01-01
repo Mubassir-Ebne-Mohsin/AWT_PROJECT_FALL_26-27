@@ -1,8 +1,8 @@
 {
   "format": "RL_SV_CONFIRMATORY_OFFLINE_FAULT_MATRIX_R1",
-  "runAt": "2026-12-26T20:15:27.641Z",
-  "totalCases": 60,
-  "agreedCases": 60,
+  "runAt": "2026-12-27T07:06:10.927Z",
+  "totalCases": 71,
+  "agreedCases": 71,
   "disagreements": 0,
   "byOperation": {
     "attempt_create": 6,
@@ -10,20 +10,21 @@
     "provisional_finalization": 7,
     "observer_ack": 10,
     "conflict_publication": 3,
+    "continuation_grant": 8,
     "study_lock_release": 3,
-    "raw_deletion_cleanup": 11,
+    "raw_deletion_cleanup": 14,
     "transitions_and_controls": 10,
     "collection_commit": 4
   },
   "byPhase": {
-    "before_effect": 26,
-    "after_effect": 28,
-    "interruption_restart": 6
+    "before_effect": 31,
+    "after_effect": 30,
+    "interruption_restart": 10
   },
   "byKind": {
-    "single": 38,
+    "single": 45,
     "positive_control": 8,
-    "combined": 14
+    "combined": 18
   },
   "excludedCases": [
     {
@@ -177,7 +178,7 @@
         "successorAttemptConsumed": true,
         "successorSentinelCalls": 1,
         "successorErr": "SENTINEL_STOP",
-        "chargedStudyBytes": 5716
+        "chargedStudyBytes": 6596
       },
       "mismatches": [],
       "agreed": true
@@ -407,7 +408,7 @@
         "successorAttemptConsumed": true,
         "successorSentinelCalls": 1,
         "successorErr": "SENTINEL_STOP",
-        "chargedStudyBytes": 5722
+        "chargedStudyBytes": 6605
       },
       "mismatches": [],
       "agreed": true
@@ -430,7 +431,7 @@
         "successorAttemptConsumed": true,
         "successorSentinelCalls": 1,
         "successorErr": "SENTINEL_STOP",
-        "chargedStudyBytes": 5722
+        "chargedStudyBytes": 6605
       },
       "mismatches": [],
       "agreed": true
@@ -568,7 +569,7 @@
         "successorAttemptConsumed": true,
         "successorSentinelCalls": 1,
         "successorErr": "SENTINEL_STOP",
-        "chargedStudyBytes": 5716
+        "chargedStudyBytes": 6596
       },
       "mismatches": [],
       "agreed": true
@@ -591,7 +592,7 @@
         "successorAttemptConsumed": true,
         "successorSentinelCalls": 1,
         "successorErr": "SENTINEL_STOP",
-        "chargedStudyBytes": 5716
+        "chargedStudyBytes": 6596
       },
       "mismatches": [],
       "agreed": true
@@ -614,7 +615,7 @@
         "successorAttemptConsumed": true,
         "successorSentinelCalls": 1,
         "successorErr": "SENTINEL_STOP",
-        "chargedStudyBytes": 5716
+        "chargedStudyBytes": 6596
       },
       "mismatches": [],
       "agreed": true
@@ -637,7 +638,7 @@
         "successorAttemptConsumed": true,
         "successorSentinelCalls": 1,
         "successorErr": "SENTINEL_STOP",
-        "chargedStudyBytes": 5716
+        "chargedStudyBytes": 6596
       },
       "mismatches": [],
       "agreed": true
@@ -660,7 +661,7 @@
         "successorAttemptConsumed": true,
         "successorSentinelCalls": 1,
         "successorErr": "SENTINEL_STOP",
-        "chargedStudyBytes": 5716
+        "chargedStudyBytes": 6596
       },
       "mismatches": [],
       "agreed": true
@@ -706,7 +707,7 @@
         "successorAttemptConsumed": false,
         "successorSentinelCalls": 0,
         "successorErr": "PREDECESSOR_FINALIZATION_CONFLICT:fit-1",
-        "chargedStudyBytes": 4782
+        "chargedStudyBytes": 4789
       },
       "mismatches": [],
       "agreed": true
@@ -729,7 +730,7 @@
         "successorAttemptConsumed": false,
         "successorSentinelCalls": 0,
         "successorErr": "STUDY_LOCK_HELD:fit-2",
-        "chargedStudyBytes": 4547
+        "chargedStudyBytes": 4553
       },
       "mismatches": [],
       "agreed": true
@@ -752,7 +753,7 @@
         "successorAttemptConsumed": false,
         "successorSentinelCalls": 0,
         "successorErr": "STUDY_LOCK_HELD:fit-2",
-        "chargedStudyBytes": 4953
+        "chargedStudyBytes": 4959
       },
       "mismatches": [],
       "agreed": true
@@ -775,7 +776,187 @@
         "successorAttemptConsumed": false,
         "successorSentinelCalls": 0,
         "successorErr": "PREDECESSOR_FINALIZATION_CONFLICT:fit-1",
-        "chargedStudyBytes": 4743
+        "chargedStudyBytes": 4750
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "grant-before-rename-enospc",
+      "operation": "continuation_grant",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "runnerStatus": "FAILED",
+        "runnerError": "OBSERVER_ACK_RECONCILIATION_FAILED:CONTINUATION_GRANT_PUBLISH_FAILED:GRANT_PRE_RENAME_ENOSPC",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_OBSERVER_ACK_MISSING_ON_DISK:fit-1",
+        "attemptExists": true,
+        "conflictExists": true,
+        "lockExists": false,
+        "observerAckExists": false,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "PREDECESSOR_OBSERVER_ACK_MISSING_ON_DISK:fit-1",
+        "chargedStudyBytes": 3776
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "grant-before-rename-eio",
+      "operation": "continuation_grant",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "runnerStatus": "FAILED",
+        "runnerError": "OBSERVER_ACK_RECONCILIATION_FAILED:CONTINUATION_GRANT_PUBLISH_FAILED:GRANT_PRE_RENAME_EIO",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_OBSERVER_ACK_MISSING_ON_DISK:fit-1",
+        "attemptExists": true,
+        "conflictExists": true,
+        "lockExists": false,
+        "observerAckExists": false,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "PREDECESSOR_OBSERVER_ACK_MISSING_ON_DISK:fit-1",
+        "chargedStudyBytes": 3773
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "grant-boundary-4999ms",
+      "operation": "continuation_grant",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "ACCEPT",
+      "observed": {
+        "runnerStatus": "VERIFIED_COMPLETED",
+        "runnerError": null,
+        "reopenedAccepted": true,
+        "reopenedErr": null,
+        "attemptExists": true,
+        "conflictExists": false,
+        "lockExists": false,
+        "observerAckExists": true,
+        "successorAttemptConsumed": true,
+        "successorSentinelCalls": 1,
+        "successorErr": "SENTINEL_STOP",
+        "chargedStudyBytes": 6596
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "grant-boundary-5000ms",
+      "operation": "continuation_grant",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "ACCEPT",
+      "observed": {
+        "runnerStatus": "VERIFIED_COMPLETED",
+        "runnerError": null,
+        "reopenedAccepted": true,
+        "reopenedErr": null,
+        "attemptExists": true,
+        "conflictExists": false,
+        "lockExists": false,
+        "observerAckExists": true,
+        "successorAttemptConsumed": true,
+        "successorSentinelCalls": 1,
+        "successorErr": "SENTINEL_STOP",
+        "chargedStudyBytes": 6596
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "grant-boundary-5001ms",
+      "operation": "continuation_grant",
+      "phase": "before_effect",
+      "kind": "single",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "runnerStatus": "FAILED",
+        "runnerError": "OBSERVER_ACK_RECONCILIATION_FAILED:CONTINUATION_GRANT_PUBLISH_FAILED:CONTINUATION_GRANT_POST_ACK_WALL_ALLOWANCE_EXCEEDED:5001",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_OBSERVER_ACK_MISSING_ON_DISK:fit-1",
+        "attemptExists": true,
+        "conflictExists": true,
+        "lockExists": false,
+        "observerAckExists": false,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "PREDECESSOR_OBSERVER_ACK_MISSING_ON_DISK:fit-1",
+        "chargedStudyBytes": 3809
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "grant-after-rename-throw-clean-reconcile",
+      "operation": "continuation_grant",
+      "phase": "after_effect",
+      "kind": "single",
+      "expectedOutcome": "ACCEPT",
+      "observed": {
+        "runnerStatus": "VERIFIED_COMPLETED",
+        "runnerError": null,
+        "reopenedAccepted": true,
+        "reopenedErr": null,
+        "attemptExists": true,
+        "conflictExists": false,
+        "lockExists": false,
+        "observerAckExists": true,
+        "successorAttemptConsumed": true,
+        "successorSentinelCalls": 1,
+        "successorErr": "SENTINEL_STOP",
+        "chargedStudyBytes": 6596
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "grant-after-rename-throw-plus-enoent-retains-lock",
+      "operation": "continuation_grant",
+      "phase": "interruption_restart",
+      "kind": "combined",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "runnerStatus": "THREW",
+        "runnerError": "UNRECONCILABLE_CONTINUATION_GRANT_STORAGE_FAILURE:fit-1:grantErr=SIMULATED_IO_AFTER_GRANT_RENAME:verifyErr=PREDECESSOR_CONTINUATION_GRANT_MISSING_ON_DISK:fit-1:probe=CONTRADICTORY_PRESENT:p1=false:dir=true:open=OPENED:p2=false",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_STUDY_LOCK_UNRESOLVED:fit-1",
+        "attemptExists": true,
+        "conflictExists": false,
+        "lockExists": true,
+        "observerAckExists": true,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "successorErr": "STUDY_LOCK_HELD:fit-2",
+        "chargedStudyBytes": 5426
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "grant-p10-b1-conflict-enoent-during-fit2-preflight",
+      "operation": "continuation_grant",
+      "phase": "interruption_restart",
+      "kind": "combined",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "runnerStatus": "FAILED",
+        "reopenedAccepted": false,
+        "reopenedErr": "PREDECESSOR_CONTINUATION_GRANT_MISSING_ON_DISK:fit-1",
+        "conflictHiddenOnce": true,
+        "successorAttemptConsumed": false,
+        "successorSentinelCalls": 0,
+        "continuationGrantExists": false,
+        "conflictExists": true
       },
       "mismatches": [],
       "agreed": true
@@ -798,7 +979,7 @@
         "successorAttemptConsumed": false,
         "successorSentinelCalls": 0,
         "successorErr": "STUDY_LOCK_HELD:fit-2",
-        "chargedStudyBytes": 4547
+        "chargedStudyBytes": 5426
       },
       "mismatches": [],
       "agreed": true
@@ -821,7 +1002,9 @@
         "rows": 1,
         "pinStillHeld": false,
         "chargedStudyBytes": 224,
-        "uncertainRawReservedBytes": 0
+        "uncertainRawReservedBytes": 0,
+        "reopenedUncertainRawReservedBytes": 0,
+        "omitRawBlocksOverCap": true
       },
       "mismatches": [],
       "agreed": true
@@ -844,7 +1027,9 @@
         "rows": 1,
         "pinStillHeld": false,
         "chargedStudyBytes": 224,
-        "uncertainRawReservedBytes": 0
+        "uncertainRawReservedBytes": 0,
+        "reopenedUncertainRawReservedBytes": 0,
+        "omitRawBlocksOverCap": true
       },
       "mismatches": [],
       "agreed": true
@@ -866,8 +1051,10 @@
         "rawBytesOnDisk": 194,
         "rows": 1,
         "pinStillHeld": false,
-        "chargedStudyBytes": 418,
-        "uncertainRawReservedBytes": 0
+        "chargedStudyBytes": 2576,
+        "uncertainRawReservedBytes": 2025,
+        "reopenedUncertainRawReservedBytes": 2025,
+        "omitRawBlocksOverCap": true
       },
       "mismatches": [],
       "agreed": true
@@ -889,8 +1076,10 @@
         "rawBytesOnDisk": 194,
         "rows": 1,
         "pinStillHeld": false,
-        "chargedStudyBytes": 418,
-        "uncertainRawReservedBytes": 0
+        "chargedStudyBytes": 2576,
+        "uncertainRawReservedBytes": 2025,
+        "reopenedUncertainRawReservedBytes": 2025,
+        "omitRawBlocksOverCap": true
       },
       "mismatches": [],
       "agreed": true
@@ -912,8 +1101,10 @@
         "rawBytesOnDisk": 194,
         "rows": 1,
         "pinStillHeld": false,
-        "chargedStudyBytes": 418,
-        "uncertainRawReservedBytes": 2025
+        "chargedStudyBytes": 2602,
+        "uncertainRawReservedBytes": 2025,
+        "reopenedUncertainRawReservedBytes": 2025,
+        "omitRawBlocksOverCap": true
       },
       "mismatches": [],
       "agreed": true
@@ -935,8 +1126,10 @@
         "rawBytesOnDisk": 194,
         "rows": 1,
         "pinStillHeld": false,
-        "chargedStudyBytes": 418,
-        "uncertainRawReservedBytes": 2025
+        "chargedStudyBytes": 2581,
+        "uncertainRawReservedBytes": 2025,
+        "reopenedUncertainRawReservedBytes": 2025,
+        "omitRawBlocksOverCap": true
       },
       "mismatches": [],
       "agreed": true
@@ -959,7 +1152,9 @@
         "rows": 1,
         "pinStillHeld": false,
         "chargedStudyBytes": 224,
-        "uncertainRawReservedBytes": 0
+        "uncertainRawReservedBytes": 0,
+        "reopenedUncertainRawReservedBytes": 0,
+        "omitRawBlocksOverCap": true
       },
       "mismatches": [],
       "agreed": true
@@ -982,7 +1177,9 @@
         "rows": 1,
         "pinStillHeld": false,
         "chargedStudyBytes": 224,
-        "uncertainRawReservedBytes": 0
+        "uncertainRawReservedBytes": 0,
+        "reopenedUncertainRawReservedBytes": 0,
+        "omitRawBlocksOverCap": true
       },
       "mismatches": [],
       "agreed": true
@@ -1004,8 +1201,10 @@
         "rawBytesOnDisk": 0,
         "rows": 0,
         "pinStillHeld": false,
-        "chargedStudyBytes": 31,
-        "uncertainRawReservedBytes": 0
+        "chargedStudyBytes": 2392,
+        "uncertainRawReservedBytes": 2025,
+        "reopenedUncertainRawReservedBytes": 2025,
+        "omitRawBlocksOverCap": true
       },
       "mismatches": [],
       "agreed": true
@@ -1106,7 +1305,7 @@
         "fit2AttemptConsumed": false,
         "sentinelCalls": 0,
         "rawExists": false,
-        "chargedStudyBytes": 848
+        "chargedStudyBytes": 847
       },
       "mismatches": [],
       "agreed": true
@@ -1123,7 +1322,7 @@
         "fit2AttemptConsumed": false,
         "sentinelCalls": 0,
         "rawExists": false,
-        "chargedStudyBytes": 2979
+        "chargedStudyBytes": 3858
       },
       "mismatches": [],
       "agreed": true
@@ -1140,7 +1339,21 @@
         "fit2AttemptConsumed": false,
         "sentinelCalls": 0,
         "rawExists": true,
-        "chargedStudyBytes": 3397
+        "chargedStudyBytes": 6443
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "cleanup-storage-pressure-4k",
+      "operation": "raw_deletion_cleanup",
+      "phase": "after_effect",
+      "kind": "combined",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "dispErr": "STDOUT_UNLINK_UNCERTAIN:fit/C/1:pinIntact=true:unlinkErr=UNLINK_EIO:probeErr=PROBE_EIO",
+        "capErr": "STORAGE_CAP_EXCEEDED:OVER_CAP_WITH_UNCERTAIN_RAW:current=3390:reserve=4096:cap=4096",
+        "uncertainRawReservedBytes": 2835
       },
       "mismatches": [],
       "agreed": true
@@ -1153,8 +1366,34 @@
       "expectedOutcome": "REJECT",
       "observed": {
         "dispErr": "STDOUT_UNLINK_UNCERTAIN:fit/C/1:pinIntact=true:unlinkErr=UNLINK_EIO:probeErr=PROBE_EIO",
-        "capErr": "STORAGE_CAP_EXCEEDED:OVER_CAP_WITH_UNCERTAIN_RAW:current=418:reserve=4096:cap=4096",
+        "capErr": "STORAGE_CAP_EXCEEDED:OVER_CAP_WITH_UNCERTAIN_RAW:current=3795:reserve=4608:cap=4608",
         "uncertainRawReservedBytes": 3240
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "cleanup-p11-reopen-omit-raw-and-res-dir-blocks-cap-plus-1b",
+      "operation": "raw_deletion_cleanup",
+      "phase": "interruption_restart",
+      "kind": "combined",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "resOmit": 2025,
+        "actualDisk": 775,
+        "capErr": "STORAGE_CAP_EXCEEDED:OVER_CAP_1B:current=2606:reserve=67108090:cap=67108864"
+      },
+      "mismatches": [],
+      "agreed": true
+    },
+    {
+      "id": "cleanup-p11-reopen-res-dir-eio-fails-closed",
+      "operation": "raw_deletion_cleanup",
+      "phase": "interruption_restart",
+      "kind": "single",
+      "expectedOutcome": "REJECT",
+      "observed": {
+        "eioErr": "RES_DIR_EIO"
       },
       "mismatches": [],
       "agreed": true

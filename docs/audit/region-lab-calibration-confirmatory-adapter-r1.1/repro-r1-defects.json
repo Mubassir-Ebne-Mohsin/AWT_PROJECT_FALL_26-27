@@ -1,0 +1,43 @@
+{
+  "format": "RL_SV_CONFIRMATORY_ADAPTER_R1_DEFECT_REPRO_R1_1",
+  "generatedAt": "2026-12-27T14:49:20.733Z",
+  "defect1a_pooledKeyOverride": {
+    "attemptConsumed": true,
+    "status": "VERIFIED_COMPLETED",
+    "recordedFitHash": "d57b6b2528493a925782c618707d03f651845fb0673f1610e17a53003caf3627",
+    "overriddenToAltHash": true
+  },
+  "defect1b_adapterRunnerFitMismatch": {
+    "attemptConsumed": true,
+    "status": "VERIFIED_COMPLETED",
+    "engineCalls": 1,
+    "recordedFitHash": "98284344d0040ebcb749d95511696b161542df92d40a1d1bef1012a3b418978b",
+    "adapterUsedAltFitHash": "d57b6b2528493a925782c618707d03f651845fb0673f1610e17a53003caf3627",
+    "stampedRunnerFitHashDespiteMismatch": true
+  },
+  "defect2a_finalVerifySkipped": [
+    {
+      "label": "engine_throw",
+      "verifyCalls": 1
+    },
+    {
+      "label": "deadline_overrun",
+      "verifyCalls": 1
+    },
+    {
+      "label": "oversized_result",
+      "verifyCalls": 1
+    },
+    {
+      "label": "serialization_throw_bigint",
+      "verifyCalls": 1
+    }
+  ],
+  "defect2b_invalidLimitsAccepted": {
+    "maxInputBytes_aboveCeiling": true,
+    "maxEngineEvents_NaN": true,
+    "maxEngineWallMs_negative": true,
+    "maxResultBytes_Infinity": true
+  },
+  "allReproduced": true
+}

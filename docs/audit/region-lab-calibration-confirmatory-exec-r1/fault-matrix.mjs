@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   CONFIRMATORY_LIMITS,
+  RAW_RESERVATION_MAX_BYTES,
   EXPECTED_V6_JOB_LIMITS,
   FINALIZATION_RECORD_FORMAT,
   OPTION_C_SCHEMA_BOUNDS,
@@ -118,6 +119,7 @@ function makeFixtures(pktSha) {
     priorTranscriptSha256: prior.transcriptSha256,
     priorFinalizationSha256: prior.finalizationSha256,
     priorObserverAckSha256: prior.observerAckSha256,
+    priorContinuationGrantSha256: prior.continuationGrantSha256,
     priorObservedPostAckMs: prior.observedPostAckMs,
     syntheticTestOnly: true,
   });
@@ -141,12 +143,16 @@ function seedObservedPredecessor(store, batchId, { packetSha256, receipt, invoca
   const obs = store.writeObserverAck(batchId, invocationId, {
     authority: 'INDEPENDENT_POST_RENAME_OBSERVER', observerMode: 'SYNTHETIC_TEST_OBSERVER',
     observerId: 'seed-obs', observerClockDomain: 'FAKE_MONOTONIC', status: 'OBSERVER_VERIFIED_COMPLETED',
-    eligibleForContinuation: true, packetSha256, attemptSha256: att.sha256,
+    eligibleForContinuation: false, packetSha256, attemptSha256: att.sha256,
     transcriptSha256: tx.sha256, finalizationSha256: fin.sha256,
     workerStatus: 'PROVISIONAL_COMPLETED', workerOutcome: 'WORKER_CLEAN_PENDING_FINALIZATION',
     workerPostAckElapsedMs: 10, observedPostAckElapsedMs: 10, maxAckAllowanceMs: 5000, syntheticTestOnly: true,
   });
-  return { batchId, attemptSha256: att.sha256, transcriptSha256: tx.sha256, finalizationSha256: fin.sha256, observerAckSha256: obs.sha256, observedPostAckMs: 10 };
+  const grant = store.writeContinuationGrant(batchId, invocationId, {
+    packetSha256, attemptSha256: att.sha256, transcriptSha256: tx.sha256,
+    finalizationSha256: fin.sha256, observerAckSha256: obs.sha256, observedPostAckElapsedMs: 10,
+  }, { isDryRunForTestOnly: true });
+  return { batchId, attemptSha256: att.sha256, transcriptSha256: tx.sha256, finalizationSha256: fin.sha256, observerAckSha256: obs.sha256, continuationGrantSha256: grant.sha256, observedPostAckMs: 10 };
 }
 
 function inspectDisk(dir, batchId) {
@@ -154,6 +160,7 @@ function inspectDisk(dir, batchId) {
   const txPath = path.join(dir, 'process-evidence', `${batchId}.process-transcript.json`);
   const finPath = path.join(dir, 'process-evidence', `${batchId}.finalization.json`);
   const obsPath = path.join(dir, 'process-evidence', `${batchId}.observer-ack.json`);
+  const grantPath = path.join(dir, 'process-evidence', `${batchId}.continuation-grant.json`);
   const conPath = path.join(dir, 'process-evidence', `${batchId}.finalization-conflict.json`);
   const lockPath = path.join(dir, 'study.lock.json');
   return {
@@ -161,12 +168,14 @@ function inspectDisk(dir, batchId) {
     transcriptExists: fs.existsSync(txPath),
     finalizationExists: fs.existsSync(finPath),
     observerAckExists: fs.existsSync(obsPath),
+    continuationGrantExists: fs.existsSync(grantPath),
     conflictExists: fs.existsSync(conPath),
     lockExists: fs.existsSync(lockPath),
     attemptSha256: fs.existsSync(attPath) ? sha256File(attPath) : null,
     transcriptSha256: fs.existsSync(txPath) ? sha256File(txPath) : null,
     finalizationSha256: fs.existsSync(finPath) ? sha256File(finPath) : null,
     observerAckSha256: fs.existsSync(obsPath) ? sha256File(obsPath) : null,
+    continuationGrantSha256: fs.existsSync(grantPath) ? sha256File(grantPath) : null,
     conflictSha256: fs.existsSync(conPath) ? sha256File(conPath) : null,
   };
 }
@@ -178,6 +187,7 @@ function makePriorFromDiskOrResult(batchId, disk, fitRes) {
     transcriptSha256: disk.transcriptSha256 ?? fitRes?.transcriptSha256 ?? '0'.repeat(64),
     finalizationSha256: disk.finalizationSha256 ?? fitRes?.finalizationSha256 ?? '0'.repeat(64),
     observerAckSha256: disk.observerAckSha256 ?? fitRes?.observerAckSha256 ?? '0'.repeat(64),
+    continuationGrantSha256: disk.continuationGrantSha256 ?? fitRes?.continuationGrantSha256 ?? '0'.repeat(64),
     observedPostAckMs: fitRes?.observedPostAckElapsedMs ?? 0,
   };
 }
@@ -643,6 +653,119 @@ export function runOfflineFaultMatrix({ rootDir = ROOT } = {}) {
     }),
   });
 
+  // --- 4b. Continuation grant (P11 positive-only authority) & restart conflict-ENOENT matrix ---
+  for (const [code, label] of [['ENOSPC', 'enospc'], ['EIO', 'eio']]) {
+    runPhysCase({
+      id: `grant-before-rename-${label}`, operation: 'continuation_grant', phase: 'before_effect', kind: 'single',
+      expectedOutcome: 'REJECT',
+      makeFs: (base) => ({
+        ...base,
+        renameSync: (from, to) => {
+          if (String(to).endsWith('fit-1.continuation-grant.json')) throw makeFsErr(code, `GRANT_PRE_RENAME_${code}`);
+          return base.renameSync(from, to);
+        },
+      }),
+    });
+  }
+  runPhysCase({
+    id: 'grant-boundary-4999ms', operation: 'continuation_grant', phase: 'before_effect', kind: 'single',
+    expectedOutcome: 'ACCEPT',
+    clockHook: (absPath, clock) => { if (absPath.endsWith('fit-1.continuation-grant.json')) clock.advance(4999); },
+  });
+  runPhysCase({
+    id: 'grant-boundary-5000ms', operation: 'continuation_grant', phase: 'before_effect', kind: 'single',
+    expectedOutcome: 'ACCEPT',
+    clockHook: (absPath, clock) => { if (absPath.endsWith('fit-1.continuation-grant.json')) clock.advance(5000); },
+  });
+  runPhysCase({
+    id: 'grant-boundary-5001ms', operation: 'continuation_grant', phase: 'before_effect', kind: 'single',
+    expectedOutcome: 'REJECT',
+    clockHook: (absPath, clock) => { if (absPath.endsWith('fit-1.continuation-grant.json')) clock.advance(5001); },
+  });
+  runPhysCase({
+    id: 'grant-after-rename-throw-clean-reconcile', operation: 'continuation_grant', phase: 'after_effect', kind: 'single',
+    expectedOutcome: 'ACCEPT',
+    makeFs: (base) => ({
+      ...base,
+      renameSync: (from, to) => {
+        base.renameSync(from, to);
+        if (String(to).endsWith('fit-1.continuation-grant.json')) throw makeFsErr('EIO', 'SIMULATED_IO_AFTER_GRANT_RENAME');
+      },
+    }),
+  });
+  runPhysCase({
+    id: 'grant-after-rename-throw-plus-enoent-retains-lock', operation: 'continuation_grant', phase: 'interruption_restart', kind: 'combined',
+    expectedOutcome: 'REJECT',
+    makeFs: (base, ctx) => ({
+      ...base,
+      renameSync: (from, to) => {
+        base.renameSync(from, to);
+        if (String(to).endsWith('fit-1.continuation-grant.json')) {
+          ctx.grantRenamed = true;
+          throw makeFsErr('EIO', 'SIMULATED_IO_AFTER_GRANT_RENAME');
+        }
+      },
+      lstatSync: (p, opts) => {
+        if (ctx.grantRenamed && String(p).endsWith('fit-1.continuation-grant.json')) throw makeFsErr('ENOENT', 'GRANT_AMBIGUOUS_ENOENT');
+        return opts !== undefined ? base.lstatSync(p, opts) : base.lstatSync(p);
+      },
+    }),
+  });
+  // Exact P10 Blocker 1: fit-1 fails w/ conflict + ack on disk, then fit-2 preflight sees transient ENOENT on conflict!
+  {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-fm-p10-b1-'));
+    try {
+      let ackRenamed = false;
+      const fsOps = {
+        ...fs,
+        renameSync: (from, to) => {
+          fs.renameSync(from, to);
+          if (String(to).endsWith('fit-1.observer-ack.json')) { ackRenamed = true; throw makeFsErr('EIO', 'SIMULATED_IO_AFTER_ACK_RENAME'); }
+        },
+        lstatSync: (p, opts) => {
+          if (ackRenamed && String(p).endsWith('fit-1.observer-ack.json')) throw makeFsErr('ENOENT', 'ENOENT_OBS');
+          return opts !== undefined ? fs.lstatSync(p, opts) : fs.lstatSync(p);
+        },
+        unlinkSync: (p) => {
+          if (ackRenamed && String(p).endsWith('fit-1.observer-ack.json')) throw makeFsErr('ENOENT', 'ENOENT_UNLINK');
+          return fs.unlinkSync(p);
+        },
+      };
+      const store = createConfirmatoryStore({ studyDir: dir, allowCreate: true, fsOps });
+      const fit1 = runConfirmatoryPhysicalBatch({
+        batchId: 'fit-1', units: fit1Units, packetSha256: pktSha, receipt,
+        store, hostProbe: makeGoodHost, workerLauncher: makeGoodOutcome,
+        clock: makeFakeClock(), invocationId: 'inv-fm-p10b1-01', isDryRunForTestOnly: true,
+      });
+      const disk = inspectDisk(dir, 'fit-1');
+      let hiddenOnce = false;
+      const hideConflictFs = {
+        ...fs,
+        lstatSync: (p, opts) => {
+          if (!hiddenOnce && String(p).endsWith('fit-1.finalization-conflict.json')) { hiddenOnce = true; throw makeFsErr('ENOENT', 'TRANSIENT_CONFLICT_ENOENT'); }
+          return opts !== undefined ? fs.lstatSync(p, opts) : fs.lstatSync(p);
+        },
+      };
+      const reopened = createConfirmatoryStore({ studyDir: dir, allowCreate: false, fsOps: hideConflictFs });
+      let reopenedAccepted = false;
+      let reopenedErr = null;
+      try { reopened.verifyAuthoritativeUnitCompletion('fit-1', { expectedPacketSha256: pktSha, isDryRunForTestOnly: true, requiredOnDisk: true }); reopenedAccepted = true; } catch (e) { reopenedErr = String(e?.message ?? e); }
+      const prior1 = makePriorFromDiskOrResult('fit-1', disk, fit1);
+      let sentinelCalls = 0;
+      const fit2 = runConfirmatoryPhysicalBatch({
+        batchId: 'fit-2', units: fit2Units, packetSha256: pktSha, receipt,
+        continuationReceipt: makeCont('fit-1', 'fit-2', prior1), priorBatchEvidence: prior1,
+        store: reopened, hostProbe: makeGoodHost,
+        workerLauncher: () => { sentinelCalls++; throw new Error('SENTINEL_STOP'); },
+        clock: makeFakeClock(), invocationId: 'inv-fm-p10b1-02', isDryRunForTestOnly: true,
+      });
+      const obs = { runnerStatus: fit1.status, reopenedAccepted, reopenedErr, conflictHiddenOnce: hiddenOnce, successorAttemptConsumed: fit2.attemptConsumed === true, successorSentinelCalls: sentinelCalls, continuationGrantExists: disk.continuationGrantExists, conflictExists: disk.conflictExists };
+      const mismatches = checkAgreement('REJECT', obs);
+      if (disk.continuationGrantExists) mismatches.push('grantShouldNotExist');
+      cases.push({ id: 'grant-p10-b1-conflict-enoent-during-fit2-preflight', operation: 'continuation_grant', phase: 'interruption_restart', kind: 'combined', expectedOutcome: 'REJECT', observed: obs, mismatches, agreed: mismatches.length === 0 });
+    } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  }
+
   // --- 5. Study lock release failure ---
   runPhysCase({
     id: 'study-lock-release-eio-blocks-restart', operation: 'study_lock_release', phase: 'after_effect', kind: 'single',
@@ -689,8 +812,31 @@ export function runOfflineFaultMatrix({ rootDir = ROOT } = {}) {
       const reopenedClean = createConfirmatoryStore({ studyDir: dir, allowCreate: false });
       const charged = reopenedClean.getEffectiveChargedBytes();
       const uncertainReserved = store.getUncertainRawReservedBytes();
+      const reopenedUncertainReserved = reopenedClean.getUncertainRawReservedBytes();
       const rawBytesOnDisk = rawExists ? fs.statSync(w.absPath).size : 0;
       const rawBytesMatch = !expectedRawExists || (rawExists && Buffer.compare(fs.readFileSync(w.absPath), origRaw) === 0);
+
+      let omitRawBlocksOverCap = true;
+      if (expectedUncertain && rawExists) {
+        const omitRawFs = {
+          ...fs,
+          readdirSync: (p, opts) => {
+            const list = opts !== undefined ? fs.readdirSync(p, opts) : fs.readdirSync(p);
+            if (path.resolve(String(p)) === path.dirname(w.absPath)) {
+              return list.filter(ent => (typeof ent === 'string' ? ent : ent.name) !== path.basename(w.absPath));
+            }
+            return list;
+          },
+        };
+        const reopenedOmit = createConfirmatoryStore({ studyDir: dir, allowCreate: false, fsOps: omitRawFs });
+        const actualDisk = reopenedClean.getTotalBytesUsed();
+        try {
+          reopenedOmit.reserveBytes(CONFIRMATORY_LIMITS.maxCumulativeStudyBytes - actualDisk + 1, 'FM_OMIT_OVER_CAP');
+          omitRawBlocksOverCap = false;
+        } catch (capErr) {
+          omitRawBlocksOverCap = /STORAGE_CAP_EXCEEDED:FM_OMIT_OVER_CAP/.test(String(capErr?.message ?? capErr));
+        }
+      }
 
       const mismatches = [];
       if (st.disposed !== expectedDisposed) mismatches.push(`disposed=${st.disposed}`);
@@ -703,6 +849,8 @@ export function runOfflineFaultMatrix({ rootDir = ROOT } = {}) {
       if (!expectThrowRe && threw != null) mismatches.push(`unexpectedThrow=${threw}`);
       if (expectedRawExists && charged < rawBytesOnDisk + fs.statSync(col.absPath).size) mismatches.push(`chargedTooLow=${charged}`);
       if (expectedUncertain && uncertainReserved < Math.max(st.bytesWritten, st.maxTotalBytes)) mismatches.push(`uncertainBytesNotReserved:${uncertainReserved}`);
+      if (expectedUncertain && reopenedUncertainReserved < Math.max(st.bytesWritten, st.maxTotalBytes)) mismatches.push(`reopenedUncertainBytesLost:${reopenedUncertainReserved}`);
+      if (expectedUncertain && rawExists && !omitRawBlocksOverCap) mismatches.push('omitRawDidNotBlockOverCap');
       if (id !== 'cleanup-raw-fs-bypass-tamper' && rows !== 1) mismatches.push(`rows=${rows}`);
 
       cases.push({
@@ -712,7 +860,8 @@ export function runOfflineFaultMatrix({ rootDir = ROOT } = {}) {
           threw, disposed: st.disposed, rawDeleted: st.rawDeleted, rawState: st.rawState,
           rawDeletionUncertain: st.rawDeletionUncertain, cleanupOutcome: st.cleanupOutcome,
           rawExists, rawBytesOnDisk, rows, pinStillHeld, chargedStudyBytes: charged,
-          uncertainRawReservedBytes: uncertainReserved,
+          uncertainRawReservedBytes: uncertainReserved, reopenedUncertainRawReservedBytes: reopenedUncertainReserved,
+          omitRawBlocksOverCap,
         },
         mismatches,
         agreed: mismatches.length === 0,
@@ -912,7 +1061,7 @@ export function runOfflineFaultMatrix({ rootDir = ROOT } = {}) {
       });
       const reopened = createConfirmatoryStore({ studyDir: dir, allowCreate: false });
       const v1 = reopened.verifyAuthoritativeUnitCompletion('fit-1', { expectedPacketSha256: pktSha, isDryRunForTestOnly: true, requiredOnDisk: true });
-      const prior1 = { batchId: 'fit-1', attemptSha256: v1.attemptSha256, transcriptSha256: v1.transcriptSha256, finalizationSha256: v1.finalizationSha256, observerAckSha256: v1.observerAckSha256, observedPostAckMs: v1.observedPostAckElapsedMs };
+      const prior1 = { batchId: 'fit-1', attemptSha256: v1.attemptSha256, transcriptSha256: v1.transcriptSha256, finalizationSha256: v1.finalizationSha256, observerAckSha256: v1.observerAckSha256, continuationGrantSha256: v1.continuationGrantSha256, observedPostAckMs: v1.observedPostAckElapsedMs };
       let calls = 0;
       const fit2 = runConfirmatoryPhysicalBatch({
         batchId: 'fit-2', units: fit2Units, packetSha256: pktSha, receipt,
@@ -1033,7 +1182,12 @@ export function runOfflineFaultMatrix({ rootDir = ROOT } = {}) {
       });
     } finally { fs.rmSync(dir, { recursive: true, force: true }); }
   }
-  {
+  // Preserve the 4 KiB pressure case and exercise the original eight-root
+  // workload with explicit space for the path-dependent reservation record.
+  for (const [roots, fixtureCap, id] of [
+    [7, 4096, 'cleanup-storage-pressure-4k'],
+    [8, 4096 + RAW_RESERVATION_MAX_BYTES, 'cleanup-storage-pressure-with-uncertain-raw'],
+  ]) {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-fm-sp-'));
     try {
       const pinFx = createSyntheticProtectedPinFixture({ studyDir: dir });
@@ -1050,8 +1204,8 @@ export function runOfflineFaultMatrix({ rootDir = ROOT } = {}) {
           return opts !== undefined ? pinFx.fsOps.lstatSync(p, opts) : pinFx.fsOps.lstatSync(p);
         },
       };
-      const store = createConfirmatoryStore({ studyDir: dir, allowCreate: true, maxNewStudyBytes: 4096, fsOps: faultFs, collectionPinProvider: pinFx.collectionPinProvider });
-      const w = store.createBoundedStdoutWriter('fit/C/1', { expectedRootCount: 8 });
+      const store = createConfirmatoryStore({ studyDir: dir, allowCreate: true, maxNewStudyBytes: fixtureCap, fsOps: faultFs, collectionPinProvider: pinFx.collectionPinProvider });
+      const w = store.createBoundedStdoutWriter('fit/C/1', { expectedRootCount: roots });
       rawTarget = w.absPath;
       w.writeRow(R0);
       w.close();
@@ -1059,13 +1213,73 @@ export function runOfflineFaultMatrix({ rootDir = ROOT } = {}) {
       let dispErr = null;
       try { w.disposeAfterVerifiedCommit({ collectionPath: col.absPath, expectedCollectionSha256: col.sha256, allowSyntheticPinForTestOnly: true }); } catch (e) { dispErr = String(e?.message ?? e); }
       let capErr = null;
-      try { store.reserveBytes(4096, 'OVER_CAP_WITH_UNCERTAIN_RAW'); } catch (e) { capErr = String(e?.message ?? e); }
+      try { store.reserveBytes(fixtureCap, 'OVER_CAP_WITH_UNCERTAIN_RAW'); } catch (e) { capErr = String(e?.message ?? e); }
       const mismatches = [];
+      if (!errored || store.getUncertainRawReservedBytes() !== roots * 405) mismatches.push('missing unlink fault or lost raw floor');
       if (!/STDOUT_UNLINK_UNCERTAIN/.test(dispErr ?? '')) mismatches.push(`dispErr=${dispErr}`);
       if (!/STORAGE_CAP_EXCEEDED:OVER_CAP_WITH_UNCERTAIN_RAW/.test(capErr ?? '')) mismatches.push(`capErr=${capErr}`);
       cases.push({
-        id: 'cleanup-storage-pressure-with-uncertain-raw', operation: 'raw_deletion_cleanup', phase: 'after_effect', kind: 'combined',
+        id, operation: 'raw_deletion_cleanup', phase: 'after_effect', kind: 'combined',
         expectedOutcome: 'REJECT', observed: { dispErr, capErr, uncertainRawReservedBytes: store.getUncertainRawReservedBytes() }, mismatches, agreed: mismatches.length === 0,
+      });
+    } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  }
+
+  // --- 9b. P11 durable reservation omission & EIO checks across restart ---
+  {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-fm-p11-res-'));
+    try {
+      const pinFx = createSyntheticProtectedPinFixture({ studyDir: dir });
+      let rawTarget = null;
+      let errored = false;
+      const faultFs = {
+        ...pinFx.fsOps,
+        unlinkSync: (p) => { if (rawTarget && path.resolve(String(p)) === path.resolve(rawTarget)) { errored = true; throw makeFsErr('EIO', 'PRE_UNLINK_EIO'); } return pinFx.fsOps.unlinkSync(p); },
+        lstatSync: (p, opts) => { if (errored && rawTarget && path.resolve(String(p)) === path.resolve(rawTarget)) throw makeFsErr('ENOENT', 'MISLEADING_ENOENT'); return opts !== undefined ? pinFx.fsOps.lstatSync(p, opts) : pinFx.fsOps.lstatSync(p); },
+      };
+      const store = createConfirmatoryStore({ studyDir: dir, allowCreate: true, fsOps: faultFs, collectionPinProvider: pinFx.collectionPinProvider });
+      const w = store.createBoundedStdoutWriter('fit/C/1', { expectedRootCount: 5 });
+      rawTarget = w.absPath;
+      w.writeRow(R0);
+      w.close();
+      const col = store.writePhysicalCollection('fit/C/1', { unitId: 'fit/C/1', rows: [R0] });
+      try { w.disposeAfterVerifiedCommit({ collectionPath: col.absPath, expectedCollectionSha256: col.sha256, allowSyntheticPinForTestOnly: true }); } catch { /* expected */ }
+
+      const reopenedClean = createConfirmatoryStore({ studyDir: dir, allowCreate: false });
+      const actualDisk = reopenedClean.getTotalBytesUsed();
+      const omitBothFs = {
+        ...fs,
+        readdirSync: (p, opts) => {
+          const rp = path.resolve(String(p));
+          if (rp === path.join(dir, 'storage-reservations')) return [];
+          const list = opts !== undefined ? fs.readdirSync(p, opts) : fs.readdirSync(p);
+          if (rp === path.dirname(w.absPath)) return list.filter(ent => (typeof ent === 'string' ? ent : ent.name) !== path.basename(w.absPath));
+          return list;
+        },
+      };
+      const reopenedOmit = createConfirmatoryStore({ studyDir: dir, allowCreate: false, fsOps: omitBothFs });
+      const resOmit = reopenedOmit.getUncertainRawReservedBytes();
+      let capErr = null;
+      try { reopenedOmit.reserveBytes(CONFIRMATORY_LIMITS.maxCumulativeStudyBytes - actualDisk + 1, 'OVER_CAP_1B'); } catch (e) { capErr = String(e?.message ?? e); }
+      const ok = resOmit === 2025 && /STORAGE_CAP_EXCEEDED:OVER_CAP_1B/.test(capErr ?? '');
+      cases.push({
+        id: 'cleanup-p11-reopen-omit-raw-and-res-dir-blocks-cap-plus-1b', operation: 'raw_deletion_cleanup', phase: 'interruption_restart', kind: 'combined',
+        expectedOutcome: 'REJECT', observed: { resOmit, actualDisk, capErr }, mismatches: ok ? [] : [`resOmit=${resOmit}:capErr=${capErr}`], agreed: ok,
+      });
+
+      const eioResFs = {
+        ...fs,
+        readdirSync: (p, opts) => {
+          if (path.resolve(String(p)) === path.join(dir, 'storage-reservations')) throw makeFsErr('EIO', 'RES_DIR_EIO');
+          return opts !== undefined ? fs.readdirSync(p, opts) : fs.readdirSync(p);
+        },
+      };
+      let eioErr = null;
+      try { createConfirmatoryStore({ studyDir: dir, allowCreate: false, fsOps: eioResFs }).getUncertainRawReservedBytes(); } catch (e) { eioErr = String(e?.message ?? e); }
+      const eioOk = /RES_DIR_EIO/.test(eioErr ?? '');
+      cases.push({
+        id: 'cleanup-p11-reopen-res-dir-eio-fails-closed', operation: 'raw_deletion_cleanup', phase: 'interruption_restart', kind: 'single',
+        expectedOutcome: 'REJECT', observed: { eioErr }, mismatches: eioOk ? [] : [`eioErr=${eioErr}`], agreed: eioOk,
       });
     } finally { fs.rmSync(dir, { recursive: true, force: true }); }
   }
@@ -1192,7 +1406,7 @@ export function runOfflineFaultMatrix({ rootDir = ROOT } = {}) {
       const reopened = createConfirmatoryStore({ studyDir: dir, allowCreate: false });
       let err = null;
       try { reopened.loadAndVerifyPersistedFitSegments({ expectedPacketSha256: pktSha, isDryRunForTestOnly: true }); } catch (e) { err = String(e?.message ?? e); }
-      const ok = /PREDECESSOR_FINALIZATION_CONFLICT:fit-1/.test(err ?? '');
+      const ok = /PREDECESSOR_CONTINUATION_GRANT_MISSING_ON_DISK:fit-1|PREDECESSOR_FINALIZATION_CONFLICT:fit-1/.test(err ?? '');
       cases.push({ id: 'fit-reconstruction-negative-p9-failure-a', operation: 'transitions_and_controls', phase: 'after_effect', kind: 'combined', expectedOutcome: 'REJECT', observed: { err }, mismatches: ok ? [] : [`err=${err}`], agreed: ok });
     } finally { fs.rmSync(dir, { recursive: true, force: true }); }
   }
@@ -1226,6 +1440,7 @@ export function runOfflineFaultMatrix({ rootDir = ROOT } = {}) {
       transcriptSha256: res.transcriptSha256,
       finalizationSha256: res.finalizationSha256,
       observerAckSha256: res.observerAckSha256,
+      continuationGrantSha256: res.continuationGrantSha256,
       observedPostAckMs: res.observedPostAckElapsedMs,
     };
   }

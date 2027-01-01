@@ -1,0 +1,27 @@
+{
+  "format": "RL_SV_CONFIRMATORY_R1_2_FINDINGS_REPRO",
+  "runAt": "2026-12-28T12:35:52.601Z",
+  "allReproduced": true,
+  "findings": {
+    "F1_physicalBackwardClock": {
+      "reproduced": true,
+      "status": "VERIFIED_COMPLETED",
+      "eligibleForContinuation": true,
+      "grantExists": true,
+      "persistedWorkWallMs": -4000,
+      "totalWallMs": -4000
+    },
+    "F2_infiniteMinDuringRam": {
+      "reproduced": true,
+      "acceptedInfinity": true
+    },
+    "N1_missingPreflightReserveTranscript": {
+      "reproduced": true,
+      "status": "REJECTED_PREFLIGHT",
+      "error": "SLOT_PREFLIGHT_RESERVE_EXHAUSTED",
+      "attemptConsumed": false,
+      "rejectedTranscriptSha256": null,
+      "rejectedDirFileCount": 0
+    }
+  }
+}

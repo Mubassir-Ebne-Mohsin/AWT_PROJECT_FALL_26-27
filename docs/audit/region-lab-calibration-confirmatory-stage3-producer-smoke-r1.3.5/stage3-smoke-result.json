@@ -1,0 +1,233 @@
+{
+  "format": "RL_SV_STAGE3_PRODUCER_SMOKE_R1_3_5",
+  "completedAt": "2026-12-29T12:49:08.245Z",
+  "overallVerdict": "PASS_STAGE3_PRODUCER_SMOKE_VERIFIED",
+  "bindingIdentity": {
+    "head": "ba246e651c7b4adc1f2ebe364bd28dfeb5819f20",
+    "baselineHash": "aee8700807db15dd172c10ec3eeccd02932ec5fad88c7c581b42f90b8fd8af29",
+    "node": "v24.14.1",
+    "typescript": "5.9.3",
+    "zod": "4.6.7"
+  },
+  "stage2bBrokerResultSha256": "1f623a32c5e1e7a060bc4823f46be8cfb37844c613e8b2d804e1b4ab4bcfa1f2",
+  "r135VerificationSha256": "1eb746bf46bad3924a5181aa7f19db9074bf19daa9b446e49884f1c10295b681",
+  "p12RemainsInactive": true,
+  "totalElapsedMs": 3803.1,
+  "cases": {
+    "E-Q1": {
+      "ok": true,
+      "maxCompactBytes": 895,
+      "successByteBound": 1074,
+      "runs": [
+        {
+          "ok": true,
+          "roleKey": "fit-4x-pooled|C|0.20|M|2382576471",
+          "status": "SUCCESS",
+          "errorCode": null,
+          "compactBytes": 879,
+          "successByteBound": 1074,
+          "inputHash": "49c623c68c0c34f2d85a5f976c3303bb49fbca3a214ef376c5af90c19a3c2bae",
+          "inputHashKeyOrderInvariant": true,
+          "exact8MetricKeys": true,
+          "metrics": {
+            "errorRate": 0,
+            "failures": 0,
+            "offered": 1466,
+            "p50Ms": 25,
+            "p95Ms": 46.93597244107514,
+            "successes": 1466,
+            "throughputRps": 7.756613756613756,
+            "unresolved": 0
+          },
+          "elapsedMs": 273.6
+        },
+        {
+          "ok": true,
+          "roleKey": "fit-4x-pooled|C|0.20|D|2382576471",
+          "status": "SUCCESS",
+          "errorCode": null,
+          "compactBytes": 879,
+          "successByteBound": 1074,
+          "inputHash": "49c623c68c0c34f2d85a5f976c3303bb49fbca3a214ef376c5af90c19a3c2bae",
+          "inputHashKeyOrderInvariant": true,
+          "exact8MetricKeys": true,
+          "metrics": {
+            "errorRate": 0,
+            "failures": 0,
+            "offered": 1466,
+            "p50Ms": 25,
+            "p95Ms": 46.93597244107514,
+            "successes": 1466,
+            "throughputRps": 7.756613756613756,
+            "unresolved": 0
+          },
+          "elapsedMs": 212.6
+        },
+        {
+          "ok": true,
+          "roleKey": "fit-4x-pooled|V|0.20|M|2382576471",
+          "status": "SUCCESS",
+          "errorCode": null,
+          "compactBytes": 895,
+          "successByteBound": 1074,
+          "inputHash": "111c373310b7c7c7abf6e7def37ce7b302991869ad3becbfb8d43745dc783a2d",
+          "inputHashKeyOrderInvariant": true,
+          "exact8MetricKeys": true,
+          "metrics": {
+            "errorRate": 0,
+            "failures": 0,
+            "offered": 1335,
+            "p50Ms": 27.157189576828387,
+            "p95Ms": 51.38544570064914,
+            "successes": 1335,
+            "throughputRps": 7.026315789473684,
+            "unresolved": 0
+          },
+          "elapsedMs": 224.6
+        },
+        {
+          "ok": true,
+          "roleKey": "fit-4x-pooled|V|0.20|D|2382576471",
+          "status": "SUCCESS",
+          "errorCode": null,
+          "compactBytes": 894,
+          "successByteBound": 1074,
+          "inputHash": "b8cc50996a2e02332047fd6307701ad50768400d19607457e8a6a3ca7ceccd47",
+          "inputHashKeyOrderInvariant": true,
+          "exact8MetricKeys": true,
+          "metrics": {
+            "errorRate": 0,
+            "failures": 0,
+            "offered": 1335,
+            "p50Ms": 27.61822444247082,
+            "p95Ms": 51.05090039212155,
+            "successes": 1335,
+            "throughputRps": 7.026315789473684,
+            "unresolved": 0
+          },
+          "elapsedMs": 204.7
+        }
+      ]
+    },
+    "E-Q2": {
+      "ok": true,
+      "rawSuccesses": 67,
+      "rawP95IsNull": true,
+      "directExtractErrCode": "PRODUCER_METRICS_INVALID",
+      "adapterOutcome": {
+        "status": "ERROR",
+        "errorCode": "PRODUCER_METRICS_INVALID"
+      },
+      "compactBytes": 702,
+      "errorByteBound": 748,
+      "elapsedMs": 175.9
+    },
+    "E-Q3": {
+      "ok": true,
+      "elapsedMs": 1770.8,
+      "brokerExePath": "C:\\Users\\mubas\\AppData\\Local\\Temp\\sf-s2b-a3-broker-build-38334c91991b683d\\V6WatchdogBroker.exe",
+      "brokerExeSha256": "97336b22d7e5fd7942c72acd51b5e9640daf7c627e8f7781e55fce818b3bfa0c",
+      "peakJobCommitBytes": 172593152,
+      "peakJobCommitMiB": 164.6,
+      "ceilingBytes": 201326592,
+      "peakCommitOk": true,
+      "workerResult": {
+        "status": "SUCCESS",
+        "roleKey": "fit-4x-pooled|V|0.20|D|2382576471",
+        "errorCode": null,
+        "inputHash": "b8cc50996a2e02332047fd6307701ad50768400d19607457e8a6a3ca7ceccd47",
+        "metrics": {
+          "errorRate": 0,
+          "failures": 0,
+          "offered": 1335,
+          "p50Ms": 27.61822444247082,
+          "p95Ms": 51.05090039212155,
+          "successes": 1335,
+          "throughputRps": 7.026315789473684,
+          "unresolved": 0
+        },
+        "compactBytes": 896,
+        "withinSuccessCap": true,
+        "elapsedMs": 952.2,
+        "memoryUsage": {
+          "rss": 173850624,
+          "heapTotal": 129441792,
+          "heapUsed": 60981944,
+          "external": 12727234
+        }
+      },
+      "obs": {
+        "ok": true,
+        "clean": true,
+        "reason": null,
+        "result": {
+          "status": "SUCCESS",
+          "roleKey": "fit-4x-pooled|V|0.20|D|2382576471",
+          "errorCode": null,
+          "inputHash": "b8cc50996a2e02332047fd6307701ad50768400d19607457e8a6a3ca7ceccd47",
+          "metrics": {
+            "errorRate": 0,
+            "failures": 0,
+            "offered": 1335,
+            "p50Ms": 27.61822444247082,
+            "p95Ms": 51.05090039212155,
+            "successes": 1335,
+            "throughputRps": 7.026315789473684,
+            "unresolved": 0
+          },
+          "compactBytes": 896,
+          "withinSuccessCap": true,
+          "elapsedMs": 952.2,
+          "memoryUsage": {
+            "rss": 173850624,
+            "heapTotal": 129441792,
+            "heapUsed": 60981944,
+            "external": 12727234
+          }
+        },
+        "resumeStatus": "CONFIRMED",
+        "validExitReceived": true,
+        "exitCount": 1,
+        "clockInvalid": false,
+        "workEnd": 47204.9376,
+        "cleanupEnd": 33767.1298,
+        "finalVerifyEnd": 33767.1298,
+        "trace": [
+          "S1_BUDGET_OK",
+          "S2_TIMER_ARMED",
+          "S3_VERIFY_START",
+          "S3_VERIFY_OK",
+          "S4_OPEN_SUSPENDED_START",
+          "S5_JOB_VERIFIED",
+          "S6_WORK_RESUMED",
+          "S6_RESUME_CONFIRMED",
+          "W3_VALID_EXIT",
+          "C1_EXITED",
+          "C2_STDIO_CLOSED",
+          "C3_CLOSE_VERIFIED",
+          "C4_TEMP_REMOVED",
+          "C5_SESSION_RELEASED",
+          "F1_TIMER_ARMED",
+          "F1_FINAL_VERIFY",
+          "F1_BROKER_SHUTDOWN"
+        ],
+        "brokerKilled": false,
+        "brokerKillRequested": false,
+        "brokerKillFailed": false,
+        "brokerStatusAtSettle": "EXITED",
+        "brokerAliveAtSettle": false,
+        "brokerTerminationVerified": true,
+        "terminationRequested": false,
+        "nativeHandlesClosed": true,
+        "tempRemoved": true,
+        "sessionReleased": true,
+        "studyLockRetained": false,
+        "eligibleForContinuation": true,
+        "retryAllowed": false
+      },
+      "ownedDirExistsAfter": false,
+      "brokerExitCode": 0,
+      "brokerStderr": ""
+    }
+  }
+}
