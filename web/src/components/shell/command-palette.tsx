@@ -41,8 +41,8 @@ export function CommandPalette() {
     for (const theme of THEME_OPTIONS) {
       add("Appearance", `Use ${theme} theme`, () => setTheme(theme), { icon: theme === "dark" ? "moon" : "sun" });
     }
-    if (authed) add("Actions", "Ask the AI assistant", () => setUI({ ai: true, help: false }), { icon: "sparkle", hint: "." });
-    add("Actions", "Help for this screen", () => setUI({ help: true, ai: false }), { icon: "help" });
+    add("Actions", "Ask StressForge Assistant", () => setUI({ ai: "chat", help: false }), { icon: "sparkle", hint: "." });
+    add("Actions", "Help for this screen", () => setUI({ help: true, ai: null }), { icon: "help" });
     add("Actions", "Keyboard shortcuts", () => setUI({ shortcuts: true }), { icon: "keyboard", hint: "?" });
     add("Actions", "Report a problem", () => setUI({ feedback: true, reportRef: null }), { icon: "msg" });
     if (authed) add("Actions", "Log out", () => void signOut(), { icon: "logout" });

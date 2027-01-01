@@ -12,7 +12,10 @@ export type { Category, Entry, Link, Reply } from "./types";
 
 export const ENTRIES: readonly Entry[] = [...BASICS_RESULTS, ...COMPONENTS_TRAFFIC, ...PATTERNS_APP, ...ACCOUNT_TROUBLE_AI_GLOSSARY].map(e => {
   const lesson = HELP_LESSONS[e.id];
-  return lesson && (e.links?.length ?? 0) < 4 ? { ...e, links: [...(e.links ?? []), { label: "Read the full lesson", href: "/learn/" + lesson }] } : e;
+  if (!lesson || (e.links?.length ?? 0) >= 4) return e;
+  const href = "/learn/" + lesson;
+  if (e.links?.some(link => link.href === href)) return e;
+  return { ...e, links: [...(e.links ?? []), { label: "Read the full lesson", href }] };
 });
 
 const BY_ID = new Map(ENTRIES.map((e) => [e.id, e]));

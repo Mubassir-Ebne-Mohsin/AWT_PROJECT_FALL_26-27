@@ -1,5 +1,14 @@
 // Icon paths ported from the prototype (SECTION 2). Static, trusted SVG markup.
 export const ICONS: Record<string, string> = {
+  "navChat": "<path fill=\"currentColor\" fill-opacity=\".15\" d=\"M12 3.5c-4.97 0-9 3.65-9 8.15 0 2.02.82 3.87 2.18 5.29L3.9 20.4l4.15-1.35c1.22.48 2.56.75 3.95.75 4.97 0 9-3.65 9-8.15S16.97 3.5 12 3.5Z\"/><path d=\"M12 7.4Q12.75 10.9 16.25 11.65 12.75 12.4 12 15.9 11.25 12.4 7.75 11.65 11.25 10.9 12 7.4Z\"/>",
+  "navConcept": "<path fill=\"currentColor\" fill-opacity=\".15\" d=\"M8.6 16c0-2.1-3.1-3.4-3.1-6.7a6.5 6.5 0 1 1 13 0c0 3.3-3.1 4.6-3.1 6.7H8.6Z\"/><path d=\"M12 16v-4.2M12 11.8l-2-2.1M12 11.8l2-2.1M9.2 18.7h5.6M10.3 21.2h3.4\"/>",
+  "navHelp": "<circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"currentColor\" fill-opacity=\".15\"/><path d=\"M9.4 9.2a2.7 2.7 0 0 1 5.2.9c0 1.8-2.6 2.3-2.6 3.9\"/><circle cx=\"12\" cy=\"17.1\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/>",
+  "navFeedback": "<path fill=\"currentColor\" fill-opacity=\".15\" d=\"M6.5 4h11A2.5 2.5 0 0 1 20 6.5v8.8a2.5 2.5 0 0 1-2.5 2.5H8.6L4 21V6.5A2.5 2.5 0 0 1 6.5 4Z\"/><path d=\"M12 7.8v4.6\"/><circle cx=\"12\" cy=\"15.2\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/>",
+  "navBell": "<path d=\"M10.4 4.8a1.6 1.6 0 0 1 3.2 0\"/><path fill=\"currentColor\" fill-opacity=\".15\" d=\"M6.2 10.6a5.8 5.8 0 0 1 11.6 0c0 3.1.9 4.5 2 5.9a1 1 0 0 1-.8 1.6H5a1 1 0 0 1-.8-1.6c1.1-1.4 2-2.8 2-5.9Z\"/><path d=\"M9.7 18.1a2.3 2.3 0 0 0 4.6 0\"/>",
+  "themeLight": "<circle cx=\"12\" cy=\"12\" r=\"4.6\" fill=\"currentColor\" fill-opacity=\".18\"/><path d=\"M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8\"/>",
+  "themeDark": "<path fill=\"currentColor\" fill-opacity=\".18\" d=\"M20.9 14.4A9.3 9.3 0 0 1 9.6 3.1a9.3 9.3 0 1 0 11.3 11.3Z\"/><path d=\"M17 2.5v6m-3-3h6\"/>",
+  "themeSystem": "<rect x=\"2\" y=\"3.5\" width=\"20\" height=\"14\" rx=\"3\"/><path d=\"M12 17.5V21m-4 0h8M9.5 14h5\"/>",
+  "themeCaret": "<path d=\"m6 9 6 6 6-6\" stroke-width=\"2.3\"/>",
   "dashboard": "<rect x=\"3.5\" y=\"3.5\" width=\"7\" height=\"8\" rx=\"1.5\"/><rect x=\"13.5\" y=\"3.5\" width=\"7\" height=\"5\" rx=\"1.5\"/><rect x=\"13.5\" y=\"11.5\" width=\"7\" height=\"9\" rx=\"1.5\"/><rect x=\"3.5\" y=\"14.5\" width=\"7\" height=\"6\" rx=\"1.5\"/>",
   "layers": "<path d=\"M12 3 3 8l9 5 9-5-9-5z\"/><path d=\"m3 13 9 5 9-5\"/>",
   "plus": "<path d=\"M12 5v14M5 12h14\"/>",

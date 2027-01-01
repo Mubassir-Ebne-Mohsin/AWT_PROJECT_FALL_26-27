@@ -91,7 +91,7 @@ export function HelpDrawer({ resolved }: { resolved: ResolvedRoute }) {
             <span>
               <kbd>?</kbd>
             </span>
-            <span>AI assistant</span>
+            <span>StressForge Assistant</span>
             <span>
               <kbd>.</kbd>
             </span>

@@ -6,15 +6,14 @@ import type { SystemKind } from "@/lib/system-states";
 export type ResultConcept = "verdict" | "bottleneck-rule";
 
 interface ConceptRequest {
-  topic: ResultConcept;
+  topic: string;
   opener: HTMLElement;
   sequence: number;
 }
 
 export interface UiState {
-  conceptRequest: ConceptRequest | null;
   palette: boolean;
-  ai: boolean;
+  ai: "chat" | "explain" | ConceptRequest | null;
   help: boolean;
   shortcuts: boolean;
   feedback: boolean;
@@ -30,9 +29,8 @@ export interface UiState {
 }
 
 const INITIAL: UiState = {
-  conceptRequest: null,
   palette: false,
-  ai: false,
+  ai: null,
   help: false,
   shortcuts: false,
   feedback: false,
@@ -47,7 +45,7 @@ const INITIAL: UiState = {
 interface UiContextValue {
   ui: UiState;
   setUI: (patch: Partial<UiState>) => void;
-  openConceptHelp: (topic: ResultConcept, opener: HTMLElement) => void;
+  openConceptHelp: (topic: ConceptRequest["topic"], opener: HTMLElement) => void;
   openSystem: (kind: SystemKind, fromDev?: boolean) => void;
   closeSystem: () => void;
 }
@@ -57,18 +55,13 @@ const UiContext = createContext<UiContextValue | null>(null);
 export function UiProvider({ children }: { children: ReactNode }) {
   const [ui, setUi] = useState<UiState>(INITIAL);
   const setUI = useCallback((patch: Partial<UiState>) => {
-    setUi((s) => ({
-      ...s,
-      ...(patch.ai !== undefined ? { conceptRequest: null } : {}),
-      ...patch,
-    }));
+    setUi((s) => ({ ...s, ...patch }));
   }, []);
-  const openConceptHelp = useCallback((topic: ResultConcept, opener: HTMLElement) => {
+  const openConceptHelp = useCallback((topic: ConceptRequest["topic"], opener: HTMLElement) => {
     setUi((s) => ({
       ...s,
-      ai: true,
       help: false,
-      conceptRequest: { topic, opener, sequence: (s.conceptRequest?.sequence ?? 0) + 1 },
+      ai: { topic, opener, sequence: typeof s.ai === "object" && s.ai ? s.ai.sequence + 1 : 1 },
     }));
   }, []);
   const openSystem = useCallback(

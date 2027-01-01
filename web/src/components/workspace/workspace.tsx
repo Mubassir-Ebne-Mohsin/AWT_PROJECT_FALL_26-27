@@ -164,7 +164,7 @@ function LoadedWorkspace({ initial, tab }: { initial: Design; tab: string }) {
   // Reload recovery: a retained explanation id in the URL reopens the drawer for the same result.
   const reopened = explainContext !== null && !!explainId;
   useEffect(() => {
-    if (reopened && !ui.ai) setUI({ ai: true, help: false });
+    if (reopened && !ui.ai) setUI({ ai: "explain", help: false });
     // Only on first availability: the user may close the drawer afterwards.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reopened]);

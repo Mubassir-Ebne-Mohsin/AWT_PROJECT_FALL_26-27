@@ -1,3 +1,4 @@
+import { ChatModule } from "./chat/chat.module";
 import { InvestigationModelController } from "./investigation/investigation-model.controller";
 import { InvestigationModelService, INVESTIGATION_MODEL_SETTINGS, INVESTIGATION_MODEL_TRANSPORT, INVESTIGATION_MODEL_CURRENT, INVESTIGATION_MODEL_CLOCK } from "./investigation/investigation-model.service";
 import { PostgresModelRequestStore, INVESTIGATION_MODEL_STORE } from "./investigation/investigation-model.store";
@@ -26,7 +27,7 @@ import { EXPLANATION_PROVIDER } from "@/modules/ai/provider";
 import { selectProvider } from "@/modules/ai/provider.factory";
 import { AI_FETCH, AI_SETTINGS, GROQ_CREDENTIALS, AiSettings, aiSettings, groqCredentials } from "@/modules/ai/ai.settings";
 @Module({
-  imports: [DesignsModule, SimulationModule],
+  imports: [DesignsModule, SimulationModule, ChatModule],
   controllers: [AiController, AiTasksController, InvestigationController, InvestigationModelController],
   providers: [
     InvestigationService,

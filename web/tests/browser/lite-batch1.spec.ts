@@ -52,7 +52,7 @@ test("Results opens the exact written verdict and bottleneck topics", async ({ p
   await saved(page);
   await run(page, path);
   if (explainAvailable) await expect(page.getByRole("button", { name: "Explain this result", exact: true })).toBeVisible();
-  const drawer = page.getByRole("complementary", { name: "Concept help" });
+  const drawer = page.getByRole("complementary", { name: "StressForge Assistant" });
   for (const [label, title] of [
     ["Ask about this verdict", "Verdicts: pass, strained, fail"],
     ["Ask about this bottleneck", "How the bottleneck is chosen"],
@@ -61,9 +61,9 @@ test("Results opens the exact written verdict and bottleneck topics", async ({ p
     const trigger = page.getByRole("button", { name: label, exact: true });
     await trigger.focus();
     await trigger.press("Enter");
-    await expect(drawer.getByText("Scripted mock", { exact: true })).toBeVisible();
+    await expect(drawer.getByText("Concept Help · Instant", { exact: true })).toBeVisible();
     await expect(drawer.getByRole("heading", { name: title, exact: true })).toBeVisible();
-    await expect(drawer.getByRole("textbox", { name: "Ask a concept question" })).toBeFocused();
+    await expect(drawer.getByRole("heading", { name: title, exact: true })).toBeFocused();
     if (label.includes("verdict")) await page.screenshot({ animations: "disabled", path: info.outputPath("concept-help.png") });
     await page.keyboard.press("Escape");
     await expect(drawer).toHaveCount(0);

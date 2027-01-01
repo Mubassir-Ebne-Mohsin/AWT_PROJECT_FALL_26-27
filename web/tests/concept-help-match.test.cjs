@@ -16,6 +16,13 @@ test("ids are unique and every entry has the parts the drawer needs", () => {
   }
 });
 
+test("each Concept Help reply links to each destination only once", () => {
+  for (const entry of E) {
+    const destinations = (entry.links ?? []).map(link => link.href);
+    assert.equal(new Set(destinations).size, destinations.length, entry.id);
+  }
+});
+
 test("every related id exists, and every link goes to a real route", () => {
   const patterns = ROUTES.map((r) => new RegExp("^" + r.path.replace(/:[^/]+/g, "[^/]+") + "$"));
   for (const e of E) {

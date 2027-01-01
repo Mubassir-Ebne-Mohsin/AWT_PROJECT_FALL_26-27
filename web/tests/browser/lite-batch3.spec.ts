@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 const api = process.env.SF_API_URL ?? "http://localhost:5001/v1";
 
-test("the full stop key toggles Concept help, and unanswered questions stay local and clearable", async ({ page }) => {
+test("the full stop key opens chat, and unanswered questions stay local and clearable", async ({ page }) => {
   const posts: string[] = [];
   page.on("request", (r) => {
     if (r.method() === "POST" && r.url().startsWith(api) && !r.url().includes("/auth/")) posts.push(r.url());
@@ -21,15 +21,17 @@ test("the full stop key toggles Concept help, and unanswered questions stay loca
   await page.waitForLoadState("networkidle");
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
 
-  const drawer = page.getByRole("complementary", { name: "Concept help" });
+  const chat = page.getByRole("complementary", { name: "StressForge Assistant" });
   await page.keyboard.press(".");
-  await expect(drawer).toBeVisible();
+  await expect(chat).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(drawer).toHaveCount(0);
-  await page.keyboard.press(".");
+  await expect(chat).toHaveCount(0);
+  await page.getByRole("button", { name: "StressForge Assistant", exact: true }).click();
+  const drawer = page.getByRole("complementary", { name: "StressForge Assistant" });
   await expect(drawer).toBeVisible();
 
-  const box = drawer.getByRole("textbox", { name: "Ask a concept question" });
+  await drawer.getByRole("button", { name: "Browse topics" }).click();
+  const box = drawer.getByRole("searchbox", { name: "Search topics" });
   await box.fill("zxqv blorp wibble");
   await box.press("Enter");
   const list = drawer.getByTestId("unanswered-list");

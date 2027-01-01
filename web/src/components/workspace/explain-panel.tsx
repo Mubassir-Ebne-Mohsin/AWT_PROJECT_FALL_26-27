@@ -33,7 +33,7 @@ export function ExplainTrigger({ view }: { view: ExplainView }) {
   const hosted = useAiHosted();
   return (
     <div className="row m12-trigger">
-      <button className="btn" onClick={() => setUI({ ai: true, help: false })}>
+      <button className="btn" onClick={() => setUI({ ai: "explain", help: false })}>
         <Icon n="sparkle" /> Explain this result
       </button>
       <span className="small muted">
@@ -280,7 +280,7 @@ export function ExplainDrawer({ view }: { view: ExplainView }) {
         >
           Experimental
         </span>
-        <button className="btn btn-ghost icon btn-sm" aria-label="Close assistant" onClick={() => setUI({ ai: false })}>
+        <button className="btn btn-ghost icon btn-sm" aria-label="Close assistant" onClick={() => setUI({ ai: null })}>
           <Icon n="x" />
         </button>
       </div>
