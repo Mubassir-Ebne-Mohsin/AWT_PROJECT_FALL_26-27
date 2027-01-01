@@ -1,22 +1,86 @@
+"use client";
+
+import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
+import { useState } from "react";
 import { Icon } from "@/components/ui/icon";
 
-// Static stand-in for the prototype's engine-drawn example diagram (the engine arrives in phase 2).
-const NODES = [
-  { x: 6, y: 78, label: "CDN", s: "ok" },
-  { x: 118, y: 78, label: "Load balancer", s: "ok" },
-  { x: 230, y: 30, label: "App ×3", s: "warn" },
-  { x: 230, y: 126, label: "Cache", s: "ok" },
-  { x: 342, y: 78, label: "Postgres", s: "fail" },
-] as const;
-const EDGES: Array<[number, number]> = [
-  [0, 1],
-  [1, 2],
-  [1, 3],
-  [2, 4],
-  [3, 4],
+type PreviewScenario = {
+  id: "baseline" | "burst" | "spike";
+  label: string;
+  rps: string;
+  peak: string;
+  p95: string;
+  status: string;
+  tone: "ok" | "warn" | "fail";
+  caption: string;
+};
+
+const PREVIEW_SCENARIOS: ReadonlyArray<PreviewScenario> = [
+  {
+    id: "baseline",
+    label: "Baseline",
+    rps: "6,000 rps",
+    peak: "Workers 68%",
+    p95: "42 ms",
+    status: "Healthy",
+    tone: "ok",
+    caption: "Live 3D topology · balanced flow across API, Kafka & Time-series DB",
+  },
+  {
+    id: "burst",
+    label: "×2 Burst",
+    rps: "12,000 rps",
+    peak: "App 88%",
+    p95: "118 ms",
+    status: "Strained",
+    tone: "warn",
+    caption: "Queue depth rising on Kafka · workers approaching saturation",
+  },
+  {
+    id: "spike",
+    label: "×3 Spike",
+    rps: "18,000 rps",
+    peak: "Workers 99%",
+    p95: "410 ms",
+    status: "Breaks",
+    tone: "fail",
+    caption: "Bottleneck isolated: background workers & Time-series DB saturated",
+  },
 ];
 
 export function AuthSide() {
+  const [scenarioIdx, setScenarioIdx] = useState(0);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 42, hovering: false });
+
+  const active = PREVIEW_SCENARIOS[scenarioIdx];
+
+  const handlePointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    const ry = (px - 0.5) * 14;
+    const rx = (0.5 - py) * 11;
+    setTilt({
+      rx,
+      ry,
+      gx: Math.round(px * 100),
+      gy: Math.round(py * 100),
+      hovering: true,
+    });
+  };
+
+  const handlePointerLeave = () => {
+    setTilt({ rx: 0, ry: 0, gx: 50, gy: 42, hovering: false });
+  };
+
+  const stageStyle = {
+    "--auth-rx": `${tilt.rx.toFixed(2)}deg`,
+    "--auth-ry": `${tilt.ry.toFixed(2)}deg`,
+    "--auth-gx": `${tilt.gx}%`,
+    "--auth-gy": `${tilt.gy}%`,
+  } as CSSProperties;
+
   return (
     <div className="auth-side paper">
       <div className="stack" style={{ gap: 8 }}>
@@ -25,36 +89,71 @@ export function AuthSide() {
           Find where your design breaks before your users do.
         </h2>
       </div>
-      <div className="panel" style={{ padding: 14, background: "var(--surface)" }}>
-        <svg viewBox="0 0 440 200" width="100%" height="200" role="img" aria-label="Example architecture: the database is the first component to fail">
-          {EDGES.map(([a, b]) => {
-            const p = NODES[a];
-            const q = NODES[b];
-            const x1 = p.x + 92;
-            const y1 = p.y + 22;
-            const x2 = q.x;
-            const y2 = q.y + 22;
-            const dx = Math.max(24, (x2 - x1) / 2);
-            return <path key={`${a}-${b}`} d={`M${x1} ${y1} C${x1 + dx} ${y1} ${x2 - dx} ${y2} ${x2} ${y2}`} fill="none" stroke="var(--edge)" strokeWidth="1.5" />;
-          })}
-          {NODES.map((n) => (
-            <g key={n.label} transform={`translate(${n.x} ${n.y})`}>
-              <rect width="92" height="44" rx="8" fill="var(--surface)" stroke={`var(--${n.s})`} strokeWidth="1.6" />
-              <rect width="92" height="44" rx="8" fill={`var(--${n.s}-soft)`} opacity="0.7" />
-              <text x="46" y="26" textAnchor="middle" fontSize="11.5" fontWeight="600" fill="var(--ink)" fontFamily="var(--font-body)">
-                {n.label}
-              </text>
-            </g>
-          ))}
-        </svg>
-        <div className="row between small" style={{ marginTop: 8 }}>
-          <span className="muted">Illustration: an example at 2.6k rps, ×2 bursts</span>
-          <span className="pill fail">
-            <span className="dot" />
-            Breaks
-          </span>
+
+      <div
+        className={`auth-3d-showcase auth-3d-tone-${active.tone}${tilt.hovering ? " is-hovering" : ""}`}
+        style={stageStyle}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+      >
+        <div className="auth-3d-ambient" aria-hidden="true" />
+        <div className="auth-3d-card">
+          <div className="auth-3d-media">
+            <img
+              src="/images/signup-console-3d.jpg"
+              alt="3D interactive StressForge system architecture showing Users, API gateway, Load balancer, App servers, Kafka, Workers, and Time-series DB under live load"
+              className="auth-3d-img"
+              draggable={false}
+            />
+            <div className="auth-3d-sheen" aria-hidden="true" />
+            <div className="auth-3d-scan" aria-hidden="true" />
+            <div className="auth-3d-badge-row">
+              <span className={`auth-3d-live-pill auth-3d-pill-${active.tone}`}>
+                <span className="auth-3d-pulse-dot" aria-hidden="true" />
+                Live load preview
+              </span>
+              <div className="auth-3d-modes" role="group" aria-label="Preview traffic intensity">
+                {PREVIEW_SCENARIOS.map((sc, idx) => (
+                  <button
+                    key={sc.id}
+                    type="button"
+                    className={`auth-3d-mode-btn${idx === scenarioIdx ? " is-active" : ""}`}
+                    aria-pressed={idx === scenarioIdx}
+                    onClick={() => setScenarioIdx(idx)}
+                  >
+                    {sc.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="auth-3d-hud">
+            <div className="auth-3d-metrics">
+              <div className="auth-3d-metric">
+                <span>THROUGHPUT</span>
+                <strong>{active.rps}</strong>
+              </div>
+              <div className="auth-3d-metric">
+                <span>PEAK NODE</span>
+                <strong>{active.peak}</strong>
+              </div>
+              <div className="auth-3d-metric">
+                <span>LATENCY P95</span>
+                <strong>{active.p95}</strong>
+              </div>
+            </div>
+            <div className="auth-3d-foot">
+              <span className="muted">{active.caption}</span>
+              <span className={`pill ${active.tone}`}>
+                <span className="dot" />
+                {active.status}
+              </span>
+            </div>
+          </div>
         </div>
       </div>
+
       <ul className="ph-list">
         <li>
           <Icon n="pencil" s={14} />
