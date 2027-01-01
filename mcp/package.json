@@ -1,0 +1,20 @@
+{
+  "name": "stressforge-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency local-first MCP server for StressForge closed-loop architecture simulation and optimization.",
+  "bin": {
+    "stressforge-mcp": "./src/stdio.mjs"
+  },
+  "scripts": {
+    "start": "node src/stdio.mjs",
+    "start:http": "node src/http.mjs",
+    "print-config": "node scripts/print-config.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

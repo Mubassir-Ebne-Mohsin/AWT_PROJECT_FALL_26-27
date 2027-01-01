@@ -7,6 +7,7 @@ import { initialsOf, useAuth } from "@/components/auth/auth-provider";
 import { useMyRoles } from "@/components/auth/use-my-roles";
 import { extraRoleText } from "@/lib/roles-presentation";
 import { useUi } from "@/components/shell/ui-provider";
+import { AiOrb } from "@/components/ui/ai-orb";
 import { Icon, cx } from "@/components/ui/icon";
 import { sectionOf } from "@/lib/routes";
 
@@ -96,6 +97,7 @@ function InstructorLink({ onNavigate }: { onNavigate: () => void }) {
 
 export function TopBar({ pathname }: { pathname: string }) {
   const { ui, setUI } = useUi();
+  const chatOpen = ui.ai === "chat" || (ui.ai !== null && typeof ui.ai === "object");
   const { user, status, signOut } = useAuth();
   const authed = status === "authed" && user;
   const nav = authed ? USER_NAV : PUBLIC_NAV;
@@ -162,30 +164,27 @@ export function TopBar({ pathname }: { pathname: string }) {
             <Icon n="plus" s={14} /> New design
           </Link>
         )}
-        {authed && (
-          <button
-            className={cx("btn btn-ghost icon", ui.ai && "is-on")}
-            aria-label="AI assistant"
-            aria-pressed={ui.ai}
-            title="AI assistant (.)"
-            onClick={() => setUI({ ai: !ui.ai, help: false })}
-            style={ui.ai ? { color: "var(--accent)", background: "var(--accent-soft)" } : undefined}
-          >
-            <Icon n="sparkle" />
-          </button>
-        )}
+        <button
+          className={cx("btn btn-ghost icon sf-ai-nav-btn", chatOpen && "is-on")}
+          aria-label="StressForge Assistant"
+          aria-pressed={chatOpen}
+          title="StressForge Assistant (.)"
+          onClick={() => setUI({ ai: chatOpen ? null : "chat", help: false })}
+        >
+          <AiOrb size={24} />
+        </button>
         <button
           className="btn btn-ghost icon"
           aria-label="Help for this screen"
           aria-pressed={ui.help}
           title="Help"
-          onClick={() => setUI({ help: !ui.help, ai: false })}
+          onClick={() => setUI({ help: !ui.help, ai: null })}
           style={ui.help ? { color: "var(--accent)", background: "var(--accent-soft)" } : undefined}
         >
-          <Icon n="help" />
+          <Icon n="navHelp" s={21} />
         </button>
         <button className="btn btn-ghost icon hide-sm" aria-label="Report a problem" title="Report a problem or send feedback" onClick={() => setUI({ feedback: true, reportRef: null })}>
-          <Icon n="msg" />
+          <Icon n="navFeedback" s={21} />
         </button>
         {authed && <NotificationBell pathname={pathname} />}
         <ThemeSelect />

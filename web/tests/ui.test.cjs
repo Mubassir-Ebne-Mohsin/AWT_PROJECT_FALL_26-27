@@ -24,7 +24,7 @@ require.cache[require.resolve("../src/components/auth/auth-provider.tsx")] = { e
 } };
 const { ThemeProvider } = require("next-themes");
 const { ThemeSelect } = require("../src/components/shell/theme-select.tsx");
-const { UiProvider } = require("../src/components/shell/ui-provider.tsx");
+const { UiProvider, useUi } = require("../src/components/shell/ui-provider.tsx");
 // Avoid loading the development-only switcher; React itself stays in development for act().
 const originalEnv = process.env.NODE_ENV;
 process.env.NODE_ENV = "production";
@@ -45,29 +45,110 @@ const click = async target => { target.focus(); await act(async () => target.cli
 const byLabel = (el, label) => el.querySelector(`[aria-label="${label}"]`);
 const themeTree = child => h(ThemeProvider, { attribute: "data-theme", storageKey: "sf-theme", defaultTheme: "system", enableSystem: true }, child);
 
-test("Light/Dark/System select persists, follows OS changes and reloads System", async () => {
+test("Liquid dark/light switch toggles theme, persists, and follows OS changes before manual toggle", async () => {
   const container = await render(themeTree(h(ThemeSelect)));
-  let select = byLabel(container, "Color theme");
-  assert.deepEqual([...select.options].map(o => o.value), ["light", "dark", "system"]);
-  const choose = async value => act(async () => { select.value = value; select.dispatchEvent(new Event("change", { bubbles: true })); });
-  await choose("dark");
-  assert.equal(document.documentElement.dataset.theme, "dark");
-  assert.equal(localStorage.getItem("sf-theme"), "dark");
-  await choose("light");
+  let toggle = byLabel(container, "Color theme");
+  assert.equal(toggle.tagName, "INPUT");
+  assert.equal(toggle.type, "checkbox");
+  assert.equal(toggle.getAttribute("role"), "switch");
+  assert.equal(toggle.checked, false);
   assert.equal(document.documentElement.dataset.theme, "light");
-  await choose("system");
-  assert.equal(localStorage.getItem("sf-theme"), "system");
+  // Before manual toggle, system default tracks OS preference
   await act(async () => { osDark = true; for (const fn of mediaListeners) fn({ matches: true }); });
   assert.equal(document.documentElement.dataset.theme, "dark");
+  assert.equal(toggle.checked, true);
   await act(async () => { osDark = false; for (const fn of mediaListeners) fn({ matches: false }); });
   assert.equal(document.documentElement.dataset.theme, "light");
+  assert.equal(toggle.checked, false);
+  // Toggling switch sets dark and persists
+  await click(toggle);
+  assert.equal(toggle.checked, true);
+  assert.equal(document.documentElement.dataset.theme, "dark");
+  assert.equal(localStorage.getItem("sf-theme"), "dark");
+  assert.equal(container.querySelector(".sf-theme-switch").classList.contains("is-dark"), true);
+  // Reload restores persisted dark theme
   await act(async () => roots.pop().unmount());
   const reloaded = await render(themeTree(h(ThemeSelect)));
-  select = byLabel(reloaded, "Color theme");
-  assert.equal(select.value, "system");
+  toggle = byLabel(reloaded, "Color theme");
+  assert.equal(toggle.checked, true);
+  assert.equal(document.documentElement.dataset.theme, "dark");
+  // Toggling back sets light and persists
+  await click(toggle);
+  assert.equal(toggle.checked, false);
   assert.equal(document.documentElement.dataset.theme, "light");
+  assert.equal(localStorage.getItem("sf-theme"), "light");
 });
-for (const [opener, closer, initial] of [["Help for this screen", "Close help", "Close help"], ["AI assistant", "Close concept help", "Ask a concept question"]]) {
+test("one assistant trigger switches between Ask and Browse topics", async () => {
+  const container = await render(themeTree(h(UiProvider, null, h(AppShell, null, "Content"))));
+  const trigger = byLabel(container, "StressForge Assistant");
+  assert.equal(byLabel(container, "Concept help"), null);
+  await click(trigger);
+  const tab = label => [...container.querySelectorAll("aside button")].find(b => b.textContent.trim() === label);
+  assert.equal(tab("Ask").getAttribute("aria-pressed"), "true");
+  assert.equal(document.activeElement, byLabel(container, "Draft a chat question"));
+  await click(tab("Browse topics"));
+  assert.equal(tab("Browse topics").getAttribute("aria-pressed"), "true");
+  assert.equal(trigger.getAttribute("aria-pressed"), "true");
+  assert.equal(document.activeElement, byLabel(container, "Search topics"));
+  await click(byLabel(container, "Close chat"));
+  assert.equal(document.activeElement, trigger);
+});
+test("workspace help opens the requested lesson in the unified drawer and restores focus", async () => {
+  function Trigger() {
+    const { openConceptHelp } = useUi();
+    return h("button", { id: "inline-help", onClick: event => openConceptHelp("p95", event.currentTarget) }, "Explain p95");
+  }
+  const container = await render(themeTree(h(UiProvider, null, h(AppShell, null, h(Trigger)))));
+  const trigger = container.querySelector("#inline-help");
+  await click(trigger);
+  assert.equal(container.querySelectorAll("aside.ai-chat-drawer").length, 1);
+  assert.equal(container.querySelector(".assistant-browser a").getAttribute("href"), "/learn/p95");
+  assert.equal(document.activeElement, container.querySelector(".assistant-browser h3"));
+  await act(async () => window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })));
+  assert.equal(document.activeElement, trigger);
+});
+test("chat keeps a local draft across Results and Concept Help, then clears it on account change", async (t) => {
+  const { explainView, getExplainSession, resetExplainForTests } = require("../src/lib/explain-store.ts");
+  const { ExplainTrigger } = require("../src/components/workspace/explain-panel.tsx");
+  const view = { userId: "owner", designId: "design", runId: "run", runRevision: 2, savedRevision: 2, designName: "Fixture", facts: null, unsavedChanges: false };
+  t.mock.method(getExplainSession(), "attach", () => {});
+  t.after(resetExplainForTests);
+  explainView.publish(view);
+  const container = await render(themeTree(h(UiProvider, null, h(AppShell, null, h(ExplainTrigger, { view })))));
+  const chat = byLabel(container, "StressForge Assistant");
+  const draft = () => byLabel(container, "Draft a chat question");
+  const trigger = [...container.querySelectorAll("main button")].find(b => b.textContent.includes("Explain this result"));
+  await click(chat);
+  assert.ok(draft(), "saved results must not redirect chat to explanation");
+  assert.equal(document.activeElement, draft());
+  assert.ok(byLabel(container, "Send").disabled);
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set.call(draft(), "Explain p95");
+    draft().dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  await click(trigger);
+  assert.ok(byLabel(container, "Result explanation"));
+  assert.equal(chat.getAttribute("aria-pressed"), "false");
+  assert.equal(draft(), null);
+  await click(chat);
+  assert.equal(byLabel(container, "Result explanation"), null);
+  assert.equal(draft().value, "Explain p95");
+  await click([...container.querySelectorAll("aside button")].find(b => b.textContent.trim() === "Browse topics"));
+  assert.ok(byLabel(container, "Search topics"));
+  assert.equal(draft(), null);
+  byLabel(container, "Search topics").blur(); // Do not intercept periods typed into search.
+  await act(async () => window.dispatchEvent(new KeyboardEvent("keydown", { key: ".", bubbles: true })));
+  assert.equal(draft().value, "Explain p95");
+  await click(byLabel(container, "Close chat"));
+  await click(chat);
+  assert.equal(draft().value, "Explain p95");
+  const auth = require("../src/components/auth/auth-provider.tsx");
+  const current = auth.useAuth();
+  t.mock.method(auth, "useAuth", () => ({ ...current, user: { ...current.user, id: "another-owner" } }));
+  await act(async () => roots.at(-1).render(themeTree(h(UiProvider, null, h(AppShell, null, "Content")))));
+  assert.equal(draft().value, "");
+});
+for (const [opener, closer, initial] of [["Help for this screen", "Close help", "Close help"], ["StressForge Assistant", "Close chat", "Draft a chat question"]]) {
   for (const closeWith of ["button", "Escape"]) {
     test(`${opener} returns focus on ${closeWith} through the actual shell`, async () => {
       const container = await render(themeTree(h(UiProvider, null, h(AppShell, null, h("button", { id: "content" }, "Content")))));
