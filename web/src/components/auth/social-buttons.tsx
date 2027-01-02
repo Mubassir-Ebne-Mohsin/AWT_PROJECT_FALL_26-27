@@ -2,6 +2,10 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { API_URL } from "@/lib/api/client";
+import {
+  socialProviders,
+  type ProviderAvailability,
+} from "@/lib/api/social";
 import { safeNext } from "@/lib/safe-next";
 export function ProviderIcon({ provider }: { provider: "google" | "github" }) {
   return provider === "google" ? (
@@ -50,30 +54,21 @@ const messages: Record<string, string> = {
 };
 export function SocialButtons() {
   const params = useSearchParams(),
-    [enabled, setEnabled] = useState<{
-      google: boolean;
-      github: boolean;
-    } | null>(null),
+    [enabled, setEnabled] = useState<ProviderAvailability | null>(null),
     [busy, setBusy] = useState(false);
   const reason = params.get("social_error") ?? "",
     error = Object.hasOwn(messages, reason) ? messages[reason] : undefined;
   useEffect(() => {
-    const controller = new AbortController();
-    fetch(API_URL + "/auth/providers", {
-      signal: controller.signal,
-      credentials: "include",
-    })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((r) => {
-        if (
-          r?.data &&
-          typeof r.data.google === "boolean" &&
-          typeof r.data.github === "boolean"
-        )
-          setEnabled(r.data);
-      })
-      .catch(() => {});
-    return () => controller.abort();
+    let alive = true;
+    const onPageShow = () => setBusy(false);
+    window.addEventListener("pageshow", onPageShow);
+    void socialProviders().then((data) => {
+      if (alive && data) setEnabled(data);
+    });
+    return () => {
+      alive = false;
+      window.removeEventListener("pageshow", onPageShow);
+    };
   }, []);
   return (
     <>

@@ -1,4 +1,4 @@
-import { Injectable } from "@nestjs/common";
+import { Injectable, Logger } from "@nestjs/common";
 import { appConfig } from "@/config";
 import { AppException } from "@/common/errors";
 import { Provider, VerifiedIdentity } from "@/modules/social/social.types";
@@ -12,9 +12,15 @@ export type ProviderTransaction = {
 };
 @Injectable()
 export class ProviderClient {
+  private readonly logger = new Logger(ProviderClient.name);
   private googleKeys?: ReturnType<
     (typeof import("jose"))["createRemoteJWKSet"]
   >;
+  private safeOAuthCode(raw: unknown): string | undefined {
+    return typeof raw === "string" && /^[a-z0-9_]{1,64}$/i.test(raw)
+      ? raw
+      : undefined;
+  }
   enabled(p: Provider) {
     return p === "google" ? e.GOOGLE_AUTH_ENABLED : e.GITHUB_AUTH_ENABLED;
   }
@@ -81,6 +87,7 @@ export class ProviderClient {
         "UNAVAILABLE",
         "This sign-in provider is not configured",
       );
+    let stage = "validate_response";
     try {
       const oauth = await import("oauth4webapi"),
         as = this.metadata(t.provider),
@@ -95,6 +102,7 @@ export class ProviderClient {
         }
       }
       const checked = oauth.validateAuthResponse(as, client, params, t.state);
+      stage = "token_exchange";
       const response = await oauth.authorizationCodeGrantRequest(
         as,
         client,
@@ -113,6 +121,7 @@ export class ProviderClient {
           : {},
       );
       if (t.provider === "google") {
+        stage = "google_id_token";
         const jose = await import("jose");
         this.googleKeys ??= jose.createRemoteJWKSet(
           new URL("https://www.googleapis.com/oauth2/v3/certs"),
@@ -150,7 +159,9 @@ export class ProviderClient {
         Authorization: `Bearer ${tokens.access_token}`,
         Accept: "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "StressForge",
       };
+      stage = "github_api";
       const [profileResponse, emailResponse] = await Promise.all([
         fetch("https://api.github.com/user", {
           headers,
@@ -163,37 +174,66 @@ export class ProviderClient {
           redirect: "error",
         }),
       ]);
-      if (!profileResponse.ok || !emailResponse.ok) throw Error();
+      if (!profileResponse.ok || !emailResponse.ok) {
+        const failed = !profileResponse.ok ? profileResponse : emailResponse;
+        throw Object.assign(new Error("GitHub API request failed"), {
+          response: failed,
+          code: !profileResponse.ok ? "GITHUB_USER_HTTP" : "GITHUB_EMAILS_HTTP",
+        });
+      }
+      stage = "github_profile";
       const p = z
         .object({
           id: z.number().int().positive(),
-          name: z.string().nullable(),
+          name: z.string().nullable().optional(),
           login: z.string(),
         })
         .parse(await profileResponse.json());
+      stage = "github_emails";
       const emails = z
-          .array(
-            z.object({
-              email: z.email().max(254),
-              verified: z.boolean(),
-              primary: z.boolean(),
-            }),
-          )
-          .parse(await emailResponse.json()),
-        email = emails.find((m) => m.primary && m.verified);
+        .array(
+          z.object({
+            email: z.string(),
+            verified: z.boolean(),
+            primary: z.boolean(),
+          }),
+        )
+        .parse(await emailResponse.json());
+      const primary = emails.find((m) => m.primary && m.verified);
+      const parsedEmail = primary
+        ? z.email().max(254).safeParse(primary.email)
+        : null;
       return {
         provider: t.provider,
         subject: String(p.id),
-        email: email?.email.toLowerCase() ?? null,
-        verified: !!email,
-        name: p.name ?? p.login,
+        email: parsedEmail?.success ? parsedEmail.data.toLowerCase() : null,
+        verified: !!parsedEmail?.success,
+        name: p.name?.trim() || p.login,
       };
     } catch (error) {
       const e = error as {
         name?: string;
         code?: string;
         response?: { status?: number };
+        cause?: { body?: { error?: unknown }; error?: unknown };
       };
+      const status =
+        typeof e.response?.status === "number" &&
+        Number.isFinite(e.response.status)
+          ? Math.trunc(e.response.status)
+          : undefined;
+      const errorName = this.safeOAuthCode(e.name);
+      const errorCode = this.safeOAuthCode(e.code);
+      const oauthError = this.safeOAuthCode(
+        e.cause?.body?.error ?? e.cause?.error,
+      );
+      this.logger.warn(
+        `OAuth exchange failed provider=${t.provider} stage=${stage}` +
+          (status ? ` status=${status}` : "") +
+          (oauthError ? ` oauth_error=${oauthError}` : "") +
+          (errorCode ? ` code=${errorCode}` : "") +
+          (errorName ? ` type=${errorName}` : ""),
+      );
       if (
         error instanceof TypeError ||
         ["AbortError", "TimeoutError"].includes(e.name ?? "") ||

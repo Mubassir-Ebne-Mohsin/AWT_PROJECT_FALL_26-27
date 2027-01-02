@@ -1,8 +1,45 @@
-import { api, adoptSession, type AuthSession } from "@/lib/api/client";
+import { API_URL, api, adoptSession, type AuthSession } from "@/lib/api/client";
 import type { components } from "@/lib/api/phase3-schema";
 type S = components["schemas"];
 export type Provider = "google" | "github";
+export type ProviderAvailability = { google: boolean; github: boolean };
 export type SocialMethods = S["SocialIdentities"];
+const PROVIDERS_TTL_MS = 60_000;
+let cachedProviders: { value: ProviderAvailability; at: number } | null = null;
+let inflightProviders: Promise<ProviderAvailability | null> | null = null;
+export function resetSocialProvidersCache() {
+  cachedProviders = null;
+  inflightProviders = null;
+}
+export function socialProviders(): Promise<ProviderAvailability | null> {
+  if (cachedProviders && Date.now() - cachedProviders.at < PROVIDERS_TTL_MS) {
+    return Promise.resolve(cachedProviders.value);
+  }
+  inflightProviders ??= fetch(API_URL + "/auth/providers", {
+    credentials: "include",
+  })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((r) => {
+      if (
+        r?.data &&
+        typeof r.data.google === "boolean" &&
+        typeof r.data.github === "boolean"
+      ) {
+        const value: ProviderAvailability = {
+          google: r.data.google,
+          github: r.data.github,
+        };
+        cachedProviders = { value, at: Date.now() };
+        return value;
+      }
+      return cachedProviders?.value ?? null;
+    })
+    .catch(() => cachedProviders?.value ?? null)
+    .finally(() => {
+      inflightProviders = null;
+    });
+  return inflightProviders;
+}
 export type Proof = {
   proof: string;
   owner: string;
