@@ -27,6 +27,8 @@ let notFoundCalled = false;
 let exported = null;
 let download = null;
 let roles = ["user"];
+let tokens = [];
+const PAT_SCOPES = ["designs:read", "designs:write", "simulation:run", "region-lab:read", "region-lab:write"];
 const fail = () => {
   const e = failNext;
   failNext = null;
@@ -51,6 +53,14 @@ require.cache[require.resolve("../src/lib/notify.ts")] = { exports: { notify: (m
 require.cache[require.resolve("../src/lib/navigation.ts")] = { exports: { hardNavigate: (url) => navigated.push(url) } };
 require.cache[require.resolve("../src/lib/api/account.ts")] = {
   exports: {
+    PAT_SCOPES,
+    changeUsername: async (username) => {
+      calls.push(["username", username]);
+      const e = fail();
+      if (e) throw e;
+      ME.username = username;
+      return { ...ME };
+    },
     changeDisplayName: async (name) => {
       calls.push(["name", name]);
       const e = fail();
@@ -73,6 +83,33 @@ require.cache[require.resolve("../src/lib/api/account.ts")] = {
       calls.push(["delete", pw, phrase]);
       const e = fail();
       if (e) throw e;
+    },
+    listPersonalAccessTokens: async () => {
+      return tokens.map((t) => ({ ...t }));
+    },
+    createPersonalAccessToken: async (input) => {
+      calls.push(["pat:create", input.name, input.scopes, input.expiresInDays]);
+      const e = fail();
+      if (e) throw e;
+      const item = {
+        id: `tok-${tokens.length + 1}`,
+        name: input.name,
+        prefix: `abc1234${tokens.length + 1}`,
+        scopes: [...input.scopes],
+        expiresAt: input.expiresInDays ? "2027-04-02T00:00:00.000Z" : null,
+        lastUsedAt: null,
+        revokedAt: null,
+        createdAt: "2027-01-02T00:00:00.000Z",
+      };
+      tokens = [item, ...tokens];
+      return { ...item, token: `sf_pat_${item.prefix}_secretvalue` };
+    },
+    revokePersonalAccessToken: async (id) => {
+      calls.push(["pat:revoke", id]);
+      const e = fail();
+      if (e) throw e;
+      tokens = tokens.map((t) => (t.id === id ? { ...t, revokedAt: "2027-01-02T01:00:00.000Z" } : t));
+      return { revoked: true, id };
     },
   },
 };
@@ -112,6 +149,7 @@ afterEach(async () => {
   roles = ["user"];
   exported = null;
   download = null;
+  tokens = [];
 });
 const click = async (el) => { await act(async () => el.dispatchEvent(new window.MouseEvent("click", { bubbles: true }))); await settle(); };
 const typeInto = async (el, value) => {
@@ -326,4 +364,23 @@ test("P4 appearance, AI usage and preferences say only what is true", async () =
   assert.equal(controls[0].checked,true);
   assert.equal(notificationPrefs[0].muted,true);
   assert.match(view.textContent,/preference saved/);
+});
+
+test("P4 security: API & MCP access tokens render all scopes, mint once, and revoke cleanly", async () => {
+  const view = await render("/settings/security");
+  const section = testid(view, "api-tokens-section");
+  assert.ok(section, "API tokens section renders on /settings/security");
+  const scopeBoxes = [...section.querySelectorAll("fieldset input[type=checkbox]")];
+  assert.equal(scopeBoxes.length, PAT_SCOPES.length);
+  assert.ok(scopeBoxes.every((b) => b.checked));
+  await typeInto(testid(view, "pat-name-input"), "Codex Local");
+  await submit(view, "Create personal access token");
+  assert.equal(calls[0][0], "pat:create");
+  assert.equal(calls[0][1], "Codex Local");
+  assert.deepEqual(calls[0][2], PAT_SCOPES);
+  assert.match(testid(view, "pat-secret-value").textContent, /^sf_pat_abc12341_/);
+  await click(testid(view, "pat-revoke-abc12341"));
+  assert.deepEqual(calls[1], ["pat:revoke", "tok-1"]);
+  assert.match(testid(view, "pat-notice").textContent, /Token revoked immediately/);
+  assert.equal(testid(view, "pat-created-banner"), null);
 });
