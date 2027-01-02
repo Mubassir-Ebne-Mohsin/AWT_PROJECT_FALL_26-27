@@ -13,8 +13,8 @@ import {
   frozenSnapshot,
   resolveScenario,
   profiles,
-  parseCursor,
-  cursor,
+  experimentCursor,
+  parseExperimentCursor,
   REGION_POLICY,
   type FrozenRegionSnapshot,
 } from "@/modules/region-lab/region-policy";
@@ -193,34 +193,139 @@ export class RegionStore {
     const q = this.query(
       z.strictObject({
         limit: z.coerce.number().int().min(1).max(20).default(20),
-        cursor: z.string().max(512).optional(),
+        cursor: z.string().max(1536).optional(),
+        q: z.string().max(100).optional(),
+        sort: z.enum(["created", "updated", "name", "revision"]).default("created"),
+        schemaVersion: z.enum(["all", "1", "2"]).default("all"),
       }),
       raw,
     );
-    const after = parseCursor(q.cursor, owner, "experiments");
+    const search = (q.q ?? "").trim();
+    const filters = {
+      sort: q.sort,
+      q: search,
+      schemaVersion: q.schemaVersion,
+    };
+    const after = parseExperimentCursor(q.cursor, owner, filters);
+
+    const filterWhere: string[] = ["e.owner_id=$1"];
+    const filterValues: unknown[] = [owner];
+    if (search.length > 0) {
+      const escaped = search.replace(/[\\%_]/g, "\\$&");
+      filterValues.push(`%${escaped}%`);
+      const idx = filterValues.length;
+      filterWhere.push(
+        `(e.name ILIKE $${idx} ESCAPE '\\' OR e.description ILIKE $${idx} ESCAPE '\\')`,
+      );
+    }
+    if (q.schemaVersion !== "all") {
+      filterValues.push(Number(q.schemaVersion));
+      filterWhere.push(
+        `COALESCE((v.snapshot->'scenario'->>'schemaVersion')::int,1)=$${filterValues.length}::int`,
+      );
+    }
+
+    const pageWhere = [...filterWhere];
+    const pageValues: unknown[] = [...filterValues];
+    let orderBy: string;
+    let cursorAtExpr: string;
+    if (q.sort === "updated") {
+      cursorAtExpr = `to_char(e.updated_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`;
+      orderBy = "ORDER BY e.updated_at DESC,e.id DESC";
+      if (after && after.sort === "updated") {
+        pageValues.push(after.at, after.id);
+        pageWhere.push(
+          `(e.updated_at,e.id)<($${pageValues.length - 1}::timestamptz,$${pageValues.length}::uuid)`,
+        );
+      }
+    } else if (q.sort === "name") {
+      cursorAtExpr = `to_char(e.updated_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`;
+      orderBy = "ORDER BY LOWER(e.name) ASC,e.name ASC,e.id ASC";
+      if (after && after.sort === "name") {
+        pageValues.push(after.nameLower, after.name, after.id);
+        pageWhere.push(
+          `(LOWER(e.name),e.name,e.id)>($${pageValues.length - 2}::text,$${pageValues.length - 1}::text,$${pageValues.length}::uuid)`,
+        );
+      }
+    } else if (q.sort === "revision") {
+      cursorAtExpr = `to_char(e.updated_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`;
+      orderBy = "ORDER BY e.revision DESC,e.updated_at DESC,e.id DESC";
+      if (after && after.sort === "revision") {
+        pageValues.push(after.revision, after.at, after.id);
+        pageWhere.push(
+          `(e.revision,e.updated_at,e.id)<($${pageValues.length - 2}::int,$${pageValues.length - 1}::timestamptz,$${pageValues.length}::uuid)`,
+        );
+      }
+    } else {
+      cursorAtExpr = `to_char(e.created_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`;
+      orderBy = "ORDER BY e.created_at DESC,e.id DESC";
+      if (after && after.sort === "created") {
+        pageValues.push(after.at, after.id);
+        pageWhere.push(
+          `(e.created_at,e.id)<($${pageValues.length - 1}::timestamptz,$${pageValues.length}::uuid)`,
+        );
+      }
+    }
+    pageValues.push(q.limit + 1);
+    const limitParam = `$${pageValues.length}`;
+
     const rows = await sql(
       this.db,
-      `SELECT e.*,to_char(e.created_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS cursor_at,v.snapshot->>'engineVersion' AS engine_version FROM region_lab_experiments e JOIN region_lab_versions v ON v.experiment_id=e.id AND v.revision=e.revision WHERE owner_id=$1 ${after ? "AND (e.created_at,e.id)<($3::timestamptz,$4::uuid)" : ""} ORDER BY e.created_at DESC,e.id DESC LIMIT $2`,
-      after ? [owner, q.limit + 1, after.at, after.id] : [owner, q.limit + 1],
+      `SELECT e.*,${cursorAtExpr} AS cursor_at,LOWER(e.name) AS name_lower,v.snapshot->>'engineVersion' AS engine_version,COALESCE((v.snapshot->'scenario'->>'schemaVersion')::int,1) AS schema_version,CASE WHEN jsonb_typeof(v.snapshot->'scenario'->'graph'->'nodes')='array' THEN jsonb_array_length(v.snapshot->'scenario'->'graph'->'nodes') ELSE 0 END AS node_count,CASE WHEN jsonb_typeof(v.snapshot->'scenario'->'graph'->'edges')='array' THEN jsonb_array_length(v.snapshot->'scenario'->'graph'->'edges') ELSE 0 END AS edge_count,CASE WHEN jsonb_typeof(v.snapshot->'scenario'->'regions')='array' THEN ARRAY(SELECT jsonb_array_elements_text(v.snapshot->'scenario'->'regions')) ELSE ARRAY[]::text[] END AS regions,CASE WHEN jsonb_typeof(v.snapshot->'scenario'->'workload'->'baselineRps')='number' THEN (v.snapshot->'scenario'->'workload'->>'baselineRps')::double precision ELSE NULL END AS baseline_rps FROM region_lab_experiments e JOIN region_lab_versions v ON v.experiment_id=e.id AND v.revision=e.revision WHERE ${pageWhere.join(" AND ")} ${orderBy} LIMIT ${limitParam}`,
+      pageValues,
     );
-    const items = rows
-      .slice(0, q.limit)
-      .map((e: any) => ({
-        id: e.id,
-        name: e.name,
-        description: e.description,
-        revision: e.revision,
-        createdAt: e.created_at.toISOString(),
-        updatedAt: e.updated_at.toISOString(),
-        engineVersion: e.engine_version,
-        calibration: "uncalibrated",
-      }));
+
+    const [summaryRow] = await sql(
+      this.db,
+      `SELECT COUNT(*)::int AS total_experiments,COALESCE(SUM(e.revision),0)::int AS total_revisions,COUNT(*) FILTER (WHERE COALESCE((v.snapshot->'scenario'->>'schemaVersion')::int,1)=1)::int AS v1_count,COUNT(*) FILTER (WHERE COALESCE((v.snapshot->'scenario'->>'schemaVersion')::int,1)=2)::int AS v2_count,COALESCE(SUM(CASE WHEN jsonb_typeof(v.snapshot->'scenario'->'graph'->'nodes')='array' THEN jsonb_array_length(v.snapshot->'scenario'->'graph'->'nodes') ELSE 0 END),0)::int AS total_nodes,COALESCE(SUM(CASE WHEN jsonb_typeof(v.snapshot->'scenario'->'graph'->'edges')='array' THEN jsonb_array_length(v.snapshot->'scenario'->'graph'->'edges') ELSE 0 END),0)::int AS total_edges FROM region_lab_experiments e JOIN region_lab_versions v ON v.experiment_id=e.id AND v.revision=e.revision WHERE e.owner_id=$1`,
+      [owner],
+    );
+    const summary = {
+      totalExperiments: Number(summaryRow?.total_experiments ?? 0),
+      totalRevisions: Number(summaryRow?.total_revisions ?? 0),
+      v1Count: Number(summaryRow?.v1_count ?? 0),
+      v2Count: Number(summaryRow?.v2_count ?? 0),
+      totalNodes: Number(summaryRow?.total_nodes ?? 0),
+      totalEdges: Number(summaryRow?.total_edges ?? 0),
+    };
+
+    let filteredCount = summary.totalExperiments;
+    if (search.length > 0 || q.schemaVersion !== "all") {
+      const [countRow] = await sql(
+        this.db,
+        `SELECT COUNT(*)::int AS filtered_count FROM region_lab_experiments e JOIN region_lab_versions v ON v.experiment_id=e.id AND v.revision=e.revision WHERE ${filterWhere.join(" AND ")}`,
+        filterValues,
+      );
+      filteredCount = Number(countRow?.filtered_count ?? 0);
+    }
+
+    const items = rows.slice(0, q.limit).map((e: any) => ({
+      id: e.id,
+      name: e.name,
+      description: e.description,
+      revision: Number(e.revision),
+      createdAt: e.created_at.toISOString(),
+      updatedAt: e.updated_at.toISOString(),
+      engineVersion: e.engine_version,
+      calibration: "uncalibrated",
+      schemaVersion: Number(e.schema_version) === 2 ? 2 : 1,
+      nodeCount: Number(e.node_count ?? 0),
+      edgeCount: Number(e.edge_count ?? 0),
+      regions: Array.isArray(e.regions) ? e.regions : [],
+      baselineRps:
+        e.baseline_rps === null || e.baseline_rps === undefined
+          ? null
+          : Number(e.baseline_rps),
+    }));
     return {
       items,
       nextCursor:
         rows.length > q.limit
-          ? cursor(owner, "experiments", rows[q.limit - 1])
+          ? experimentCursor(owner, filters, rows[q.limit - 1])
           : null,
+      totalCount: summary.totalExperiments,
+      filteredCount,
+      summary,
     };
   }
   async patch(owner: string, id: string, dto: PatchRegionDto) {

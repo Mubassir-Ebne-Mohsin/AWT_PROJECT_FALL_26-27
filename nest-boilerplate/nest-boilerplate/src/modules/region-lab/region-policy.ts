@@ -330,3 +330,140 @@ export function parseCursor(value: unknown, owner: string, scope: string) {
     throw new AppException("VALIDATION_FAILED", "Invalid owner-scoped cursor");
   }
 }
+
+export type ExperimentSort = "created" | "updated" | "name" | "revision";
+export type ExperimentSchemaFilter = "all" | "1" | "2";
+
+export interface ExperimentListFilters {
+  sort: ExperimentSort;
+  q: string;
+  schemaVersion: ExperimentSchemaFilter;
+}
+
+export type ParsedExperimentCursor =
+  | {
+      sort: "created" | "updated";
+      at: string;
+      id: string;
+    }
+  | {
+      sort: "name";
+      nameLower: string;
+      name: string;
+      id: string;
+    }
+  | {
+      sort: "revision";
+      revision: number;
+      at: string;
+      id: string;
+    };
+
+function queryDigest(q: string): string {
+  return createHash("sha256").update(q).digest("hex").slice(0, 32);
+}
+
+export function experimentCursor(
+  owner: string,
+  filters: ExperimentListFilters,
+  row: {
+    id: string;
+    cursor_at?: string;
+    created_at: Date;
+    updated_at?: Date;
+    name?: string;
+    name_lower?: string;
+    revision?: number;
+  },
+): string {
+  const base = {
+    o: owner,
+    sc: "experiments" as const,
+    s: filters.sort,
+    v: filters.schemaVersion,
+    q: queryDigest(filters.q),
+    id: row.id,
+  };
+  let payload: Record<string, unknown>;
+  if (filters.sort === "name") {
+    const name = String(row.name ?? "");
+    payload = {
+      ...base,
+      nl: String(row.name_lower ?? name.toLowerCase()),
+      n: name,
+    };
+  } else if (filters.sort === "revision") {
+    payload = {
+      ...base,
+      r: Number(row.revision ?? 1),
+      at: row.cursor_at ?? (row.updated_at ?? row.created_at).toISOString(),
+    };
+  } else if (filters.sort === "updated") {
+    payload = {
+      ...base,
+      at: row.cursor_at ?? (row.updated_at ?? row.created_at).toISOString(),
+    };
+  } else {
+    payload = {
+      ...base,
+      at: row.cursor_at ?? row.created_at.toISOString(),
+    };
+  }
+  return Buffer.from(JSON.stringify(payload)).toString("base64url");
+}
+
+export function parseExperimentCursor(
+  value: unknown,
+  owner: string,
+  expected: ExperimentListFilters,
+): ParsedExperimentCursor | null {
+  if (value === undefined) return null;
+  try {
+    if (typeof value !== "string" || value.length > 1536) throw Error();
+    const raw = JSON.parse(Buffer.from(value, "base64url").toString());
+    const expectedQ = queryDigest(expected.q);
+    const common = {
+      o: z.uuid(),
+      sc: z.literal("experiments"),
+      v: z.enum(["all", "1", "2"]),
+      q: z.string().regex(/^[0-9a-f]{32}$/),
+      id: z.uuid(),
+    };
+    const p = z
+      .discriminatedUnion("s", [
+        z.strictObject({ ...common, s: z.literal("created"), at: z.iso.datetime() }),
+        z.strictObject({ ...common, s: z.literal("updated"), at: z.iso.datetime() }),
+        z.strictObject({
+          ...common,
+          s: z.literal("name"),
+          nl: z.string().max(100),
+          n: z.string().max(100),
+        }),
+        z.strictObject({
+          ...common,
+          s: z.literal("revision"),
+          r: z.number().int().min(1),
+          at: z.iso.datetime(),
+        }),
+      ])
+      .parse(raw);
+    if (
+      p.o !== owner ||
+      p.sc !== "experiments" ||
+      p.s !== expected.sort ||
+      p.v !== expected.schemaVersion ||
+      p.q !== expectedQ
+    ) {
+      throw Error();
+    }
+    if (p.s === "name") {
+      return { sort: "name", nameLower: p.nl, name: p.n, id: p.id };
+    }
+    if (p.s === "revision") {
+      return { sort: "revision", revision: p.r, at: p.at, id: p.id };
+    }
+    return { sort: p.s, at: p.at, id: p.id };
+  } catch {
+    throw new AppException("VALIDATION_FAILED", "Invalid owner-scoped cursor");
+  }
+}
