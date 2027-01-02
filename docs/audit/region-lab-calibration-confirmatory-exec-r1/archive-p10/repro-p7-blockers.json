@@ -1,0 +1,69 @@
+{
+  "format": "RL_SV_CONFIRMATORY_P7_BLOCKER_REPRO_R1",
+  "reproducedAgainstPacketId": "rl-sv-confirmatory-r1-p7",
+  "reproducedAgainstPacketSha256": "f9c9eea12cf5ee3759eb1693a4ac616f0d7f5a59df852fcc9d44bd5110aa0b32",
+  "archiveP7ManifestSha256": "377114bd17023b643e3e38a9cb997e5df9136ebcf32ef1a8c37faaada7b3dbd7",
+  "archiveP7FileCount": 39,
+  "reproducedAt": "2026-12-26T18:53:01.362Z",
+  "blocker1WrongDigest": {
+    "kind": "wrong-digest",
+    "fit1ReturnedStatus": "FAILED",
+    "fit1EligibleForContinuation": false,
+    "fit1Error": "OBSERVER_ACK_FAILED:PREDECESSOR_OBSERVER_ACK_DISK_HASH_MISMATCH:fit-1",
+    "fit1Outcome": "PUBLICATION_INVALID_ON_DISK",
+    "reopenedAccepted": true,
+    "reopenedError": null,
+    "reopenedObserverAckEligible": true,
+    "fit2AttemptConsumed": true,
+    "fit2SentinelCalls": 1
+  },
+  "blocker1MismatchedTiming": {
+    "kind": "mismatched-timing",
+    "fit1ReturnedStatus": "FAILED",
+    "fit1EligibleForContinuation": false,
+    "fit1Error": "OBSERVER_ACK_FAILED:PREDECESSOR_OBSERVER_ACK_TIMING_MISMATCH:fit-1:expected=123:actual=0",
+    "fit1Outcome": "PUBLICATION_INVALID_ON_DISK",
+    "reopenedAccepted": true,
+    "reopenedError": null,
+    "reopenedObserverAckEligible": true,
+    "fit2AttemptConsumed": true,
+    "fit2SentinelCalls": 1
+  },
+  "blocker1ExistsFalseOnce": {
+    "kind": "exists-false-once",
+    "fit1ReturnedStatus": "FAILED",
+    "fit1EligibleForContinuation": false,
+    "fit1Error": "OBSERVER_ACK_FAILED:PREDECESSOR_OBSERVER_ACK_MISSING_ON_DISK:fit-1",
+    "fit1Outcome": "PUBLICATION_FAILED_NO_ACK",
+    "reopenedAccepted": true,
+    "reopenedError": null,
+    "reopenedObserverAckEligible": true,
+    "fit2AttemptConsumed": true,
+    "fit2SentinelCalls": 1
+  },
+  "blocker1LstatEnoentOnce": {
+    "kind": "lstat-enoent-once",
+    "fit1ReturnedStatus": "FAILED",
+    "fit1EligibleForContinuation": false,
+    "fit1Error": "OBSERVER_ACK_RECONCILIATION_FAILED:ENOENT: transient lookup",
+    "fit1Outcome": "RECONCILIATION_FAILED_ACK_REMOVED",
+    "reopenedAccepted": false,
+    "reopenedError": "PREDECESSOR_OBSERVER_ACK_MISSING_ON_DISK:fit-1",
+    "reopenedObserverAckEligible": false,
+    "fit2AttemptConsumed": false,
+    "fit2SentinelCalls": 0
+  },
+  "blocker2aPostUnlinkReadEio": {
+    "threw": "EIO_AFTER_UNLINK",
+    "disposed": false,
+    "rawExistsAfter": false,
+    "persistedRowsAfter": 1
+  },
+  "blocker2bRawFsBypassLimit": {
+    "threw": "COLLECTION_PIN_INTACT_CHECK_FAILED:fit/C/1:AFTER_UNLINK",
+    "disposed": false,
+    "rawExistsAfter": false,
+    "persistedRowsAfter": 0
+  },
+  "allReproduced": true
+}

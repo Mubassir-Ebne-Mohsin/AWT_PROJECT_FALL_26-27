@@ -1,0 +1,112 @@
+{
+  "format": "RL_SV_CONFIRMATORY_ALLOWLIST_MUTABILITY_REPRO_R2_1",
+  "generatedAt": "2026-12-27T12:29:52.805Z",
+  "baselineReproduced": true,
+  "candidateFixed": true,
+  "baseline": {
+    "beforeSize": 13,
+    "beforeHasLong": false,
+    "beforeNormLong": "ENGINE_ERROR",
+    "afterAddSize": 14,
+    "afterAddHasLong": true,
+    "afterAddNormLong": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "persistedBytesWith120": 841,
+    "deltaOver748": 93,
+    "engineErrorStillPresentAfterDelete": false,
+    "deleteEngineErrorRejected": "RECORD_ERROR_CODE_INVALID:RECORD"
+  },
+  "candidate": {
+    "isFrozen": true,
+    "regexIsFrozen": true,
+    "hasOwnPrototypeNull": true,
+    "toStringTag": "[object ReadonlyErrorCodeSet]",
+    "attempts": {
+      "directAdd": {
+        "threw": true,
+        "name": "TypeError",
+        "message": "CONFIRMATORY_ALLOWED_ERROR_CODES.add is not a function"
+      },
+      "directDelete": {
+        "threw": true,
+        "name": "TypeError",
+        "message": "CONFIRMATORY_ALLOWED_ERROR_CODES.delete is not a function"
+      },
+      "directClear": {
+        "threw": true,
+        "name": "TypeError",
+        "message": "CONFIRMATORY_ALLOWED_ERROR_CODES.clear is not a function"
+      },
+      "setProtoAddCall": {
+        "threw": true,
+        "name": "TypeError",
+        "message": "Method Set.prototype.add called on incompatible receiver [object ReadonlyErrorCodeSet]"
+      },
+      "setProtoDeleteCall": {
+        "threw": true,
+        "name": "TypeError",
+        "message": "Method Set.prototype.delete called on incompatible receiver [object ReadonlyErrorCodeSet]"
+      },
+      "setProtoClearCall": {
+        "threw": true,
+        "name": "TypeError",
+        "message": "Method Set.prototype.clear called on incompatible receiver [object ReadonlyErrorCodeSet]"
+      },
+      "replaceHas": {
+        "threw": true,
+        "name": "TypeError",
+        "message": "Cannot assign to read only property 'has' of object '[object ReadonlyErrorCodeSet]'"
+      },
+      "replaceSize": {
+        "threw": true,
+        "name": "TypeError",
+        "message": "Cannot set property size of [object ReadonlyErrorCodeSet] which has only a getter"
+      },
+      "definePropertyAdd": {
+        "threw": true,
+        "name": "TypeError",
+        "message": "Cannot define property add, object is not extensible"
+      },
+      "setPrototypeOf": {
+        "threw": true,
+        "name": "TypeError",
+        "message": "[object ReadonlyErrorCodeSet] is not extensible"
+      },
+      "regexLastIndex": {
+        "threw": true,
+        "name": "TypeError",
+        "message": "Cannot assign to read only property 'lastIndex' of object '[object RegExp]'"
+      }
+    },
+    "allAttemptsThrewTypeError": true,
+    "forEachCount": 13,
+    "forEachReceivedSelf": true,
+    "forEachAllSetProtoThrewTypeError": true,
+    "identicalMembers": true,
+    "sizeAfterAttempts": 13,
+    "engineErrorStillHas": true,
+    "normLong": "ENGINE_ERROR",
+    "adaptedLongErrorCode": "ENGINE_ERROR",
+    "adaptedLongBytes": 733,
+    "envelopeLongErr": {
+      "threw": true,
+      "name": "Error",
+      "message": "RECORD_ERROR_CODE_INVALID:RECORD"
+    },
+    "envelopeValidEngineErr": {
+      "threw": false,
+      "name": null,
+      "message": null
+    },
+    "writerLongErr": {
+      "threw": true,
+      "name": "Error",
+      "message": "RECORD_ERROR_CODE_INVALID:fit-4x-pooled|C|0.20|M|2382576471"
+    },
+    "writerValidOk": true,
+    "restartLongErr": {
+      "threw": true,
+      "name": "Error",
+      "message": "RECORD_ERROR_CODE_INVALID:fit-4x-pooled|C|0.20|M|2382576471"
+    }
+  }
+}

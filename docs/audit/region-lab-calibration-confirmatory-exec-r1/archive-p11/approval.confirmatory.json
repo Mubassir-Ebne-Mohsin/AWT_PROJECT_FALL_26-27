@@ -1,0 +1,20 @@
+{
+  "attemptsAuthorized": 0,
+  "authorized": false,
+  "authorizedAt": null,
+  "authorizedBatches": [],
+  "authorizedBy": null,
+  "authorizedOfflinePredictions": 0,
+  "authorizedPhysicalCaptures": 0,
+  "authorizedProbes": 0,
+  "automaticRetry": false,
+  "format": "RL_SV_CONFIRMATORY_APPROVAL_R1",
+  "gateChangesAuthorized": false,
+  "optionCStoragePolicyApproved": false,
+  "packetId": "rl-sv-confirmatory-r1-p11",
+  "packetSha256": "d7c793d125daf73f2fd9b4e6f2c6955c6b0fdac73d1ee41d663f8705f8625ccd",
+  "packetStatus": "BLOCKED_PENDING_OPTION_C_STORAGE_POLICY_SIGNOFF_AND_LIVE_WIRING",
+  "productionPromotionAuthorized": false,
+  "releasePromotionAuthorized": false,
+  "statement": "INACTIVE & BLOCKED — P11 fixes both P10 independent-review blockers architecturally: (1) positive-only continuation proof at CONTINUATION_GRANT_ATOMIC_RENAME (observer-ack.json sets eligibleForContinuation: false; only an atomically renamed continuation-grant.json published AFTER disk verification & study integrity checks authorizes continuation, bound via priorContinuationGrantSha256; transient ENOENT on finalization-conflict.json or complete conflict deletion still fails closed with PREDECESSOR_CONTINUATION_GRANT_MISSING_ON_DISK; ambiguous post-grant-rename errors retain study.lock.json and throw UNRECONCILABLE_CONTINUATION_GRANT_STORAGE_FAILURE; getInvocationMetadataBytes uses statIfPresent) and (2) durable write-ahead raw storage reservations (storage-reservations/<safe>.raw-reservation.json written RAW_ACTIVE before opening raw stdout, retained across close/faults/ENOSPC, direct-probe fallback from captures/ & tmp-stdout/, Map-based sumDirBytesTracked, getUncertainRawReservedBytes returning persisted+in-memory floor, getEffectiveChargedBytes wired into admitFittingPhaseStorage, verifyAndAdmitRemainingStudyStorage & runner admission, and unlinked only after clean verified disposal) under unchanged 64 MiB cap (45.76 MiB peak at 25/25 ms, 50.51 MiB at 22/22 ms, 54.49 MiB at 20/20 ms, 69.19 MiB infeasible at 15/15 ms; 0 B steady-state delta vs P10; all 5 admitted worst-case failure-path peaks <= 64 MiB), pending Option C owner sign-off, offline-record size qualification, live V6 launcher + qualified native Win32 FILE_SHARE_READ pin + live parent observer wiring, independent review, and separate execution authorization."
+}

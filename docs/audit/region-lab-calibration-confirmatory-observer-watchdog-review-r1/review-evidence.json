@@ -1,0 +1,134 @@
+{
+  "format": "RL_SV_CONFIRMATORY_OBSERVER_WATCHDOG_REVIEW_EVIDENCE_R1",
+  "runAt": "2026-12-28T09:59:27.949Z",
+  "overallVerdict": "BLOCKED — REPRODUCIBLE DEADLINE OR CLEANUP DEFECT",
+  "subVerdicts": {
+    "clockIndependence": "BLOCKED",
+    "deadlineBoundaries": "BLOCKED",
+    "terminationDispatch": "BLOCKED",
+    "descendantCleanup": "BLOCKED",
+    "restartAndContinuationSafety": "PARTIAL / BLOCKED",
+    "liveOsEnforcement": "UNVERIFIED"
+  },
+  "realEngineInvoked": false,
+  "realProcessesSpawned": false,
+  "jobObjectsCreated": false,
+  "reproAllReproduced": true,
+  "reproDefectIds": [
+    "D1_uninterruptibleSyncEngineCall",
+    "D2a_offlineSlotExceeds300sPublishesGrant",
+    "D2b_backwardAndNaNClockBypassLoopReserve",
+    "D3_followupParentSpawnSyncNoTimeout",
+    "D4_negativeDurationsAndMissingTimedOutCheck"
+  ],
+  "tests": {
+    "total": 10,
+    "pass": 10,
+    "fail": 0,
+    "skipped": 0,
+    "durationMs": 131579.9618
+  },
+  "mutations": {
+    "baselineTimeoutMs": 180000,
+    "syntaxTimeoutMs": 30000,
+    "targetedTimeoutMs": 120000,
+    "baselineDurationMs": 133096,
+    "total": 18,
+    "detectedBehavioral": 18,
+    "survivors": 0,
+    "syntaxErrors": 0,
+    "timeouts": 0,
+    "infraErrors": 0,
+    "minTestsExecuted": 1,
+    "maxTestsExecuted": 1,
+    "totalTestsExecuted": 18,
+    "unsupportedCount": 4,
+    "allDetectedBehavioral": true
+  },
+  "artifacts": {
+    "baseline-manifest.json": "46f170f2e1bbd851d55c7b45df4eb01df7d15660bbd315b4b73559690060c091",
+    "repro-defects.mjs": "79f9d8490bf04cb934e138a26817c15befa78a0fa4d623cc4874a85ad50e31df",
+    "repro-defects.json": "887fe857b627e7361ff7d99d3542964e49b9f52bf3523495efbc82048063d575",
+    "review-harness.mjs": "6799c5c713403aec3b82af411658bef3791ae649a2aefb830f0313158015c52a",
+    "observer-watchdog-review.test.mjs": "187fd0b21ddb3f344c3a830dae62ebca2fb24ade48413af701a6eee92571f99b",
+    "review-tests-run1.tap": "cf2a0b46fd8442b40cc6015be50f490704ab56ce56c3331237e5850eff7b8e77",
+    "review-tests-run2.tap": "e930da613ecdcc873332a5f8b8d6d16af47014639a55dcb4ef66a414705c03e4",
+    "review-tests-run3.tap": "a4776e3912b8aedbc483ddb5be79fbcc30b7938c0e739786400654b736df9b9a",
+    "review-tests.tap": "35ce865f2602ca41dcc8434292d48d5f1febc7f011ba0f5c3cc01358789fd2e0",
+    "lifecycle-traces.json": "ae68f13149062ed5504b6e3d8debb35afbdd29a666f1b5713918c110eb3702cb",
+    "mutation-check.mjs": "00e3df23269bbc718a69a2a6fab712abe538082a2dd1a4620c99159a06b21c2c",
+    "mutations-run1.json": "9d36bcd1373e2eb109a1a53077ad666fb9b4d05863b08df341d972e72c24085f",
+    "mutations.json": "e27ea41c9f14c0a606533f0026743475396309e2f38fe9cf65d3a0dd8799866a",
+    "run-observer-watchdog-review.mjs": "33cb95adfbeedb3f2decf489bc817330ad9a1d6cbc413b64877ff5d5f8c0967c"
+  },
+  "beforeBaseline": {
+    "ok": true,
+    "candidateTotal": 8,
+    "candidateBad": 0,
+    "auditTotal": 10,
+    "auditBad": 0,
+    "reviewedTotal": 17,
+    "reviewedBad": 0,
+    "p12Bad": 0,
+    "pinsTotal": 37,
+    "badPins": 0,
+    "templatesCount": 6,
+    "badTemplates": 0,
+    "authorized": false,
+    "attemptsAuthorized": 0,
+    "runsAbsent": true,
+    "attemptsAbsent": true
+  },
+  "afterBaseline": {
+    "ok": true,
+    "candidateTotal": 8,
+    "candidateBad": 0,
+    "auditTotal": 10,
+    "auditBad": 0,
+    "reviewedTotal": 17,
+    "reviewedBad": 0,
+    "p12Bad": 0,
+    "pinsTotal": 37,
+    "badPins": 0,
+    "templatesCount": 6,
+    "badTemplates": 0,
+    "authorized": false,
+    "attemptsAuthorized": 0,
+    "runsAbsent": true,
+    "attemptsAbsent": true
+  },
+  "preservation": {
+    "archivesTotal": 14,
+    "archivesFilesTotal": 365,
+    "badArchives": 0,
+    "protectedTotal": 599,
+    "protectedBad": 0,
+    "v6Sha256": "dc936f9380819f0596fdeda6b623e98dce80e39054e4d141599f21b0a5e3a77a",
+    "v6Matches": true,
+    "v9PinsTotal": 21,
+    "v9Bad": 0,
+    "followupRecordsCount": 912,
+    "empiricalAnalysisSha256": "267a4f2749d024c2d34befaf07608c289e10577a0fb0fd2bc7c4a6bd0d09bf1d",
+    "empiricalAnalysisMatches": true,
+    "attemptSlot3Absent": true,
+    "designVerifier": {
+      "designSha256": "a242cc97077bb4840dc33ecf03dbab3df6cfa9e94d6d3b1eb6a2da915b573bac",
+      "checksPassed": 27,
+      "invalidDesignsRejected": 45
+    }
+  },
+  "evidenceProvenance": {
+    "independentlyVerifiedInThisRun": [
+      "baseline-manifest.json (8 R1.1 candidate + 10 R1.1 audit + 17 reviewed watchdog sources + 3 frozen P12 files)",
+      "37 P12 pins + 6 inactive continuation templates + authorized=false + attemptsAuthorized=0 + runs/attempts absent",
+      "repro-defects.json (D1, D2a, D2b, D3, D4)",
+      "review-tests.tap & lifecycle-traces.json (10/10 tests)",
+      "mutations.json (18/18 BEHAVIORAL, 4 unsupported mutations disclosed)",
+      "14 archives / 365 files, 599 protected files, external V6 DLL SHA-256, 21 V9 pins, 912 followup records, empirical-analysis.json, slot-3 absent, verify-design.mjs 27/27 & 45/45"
+    ],
+    "inheritedNotRerun": [
+      "Prior Adapter R1.1 47/47 confirmatory + 7/7 adapter + 20/20 mutations (verified via SHA-256 only)",
+      "Prior V6 native qualification packet 78821455... covering physical screen5/campaign-r2 only (NOT P13 R1.1)"
+    ]
+  }
+}

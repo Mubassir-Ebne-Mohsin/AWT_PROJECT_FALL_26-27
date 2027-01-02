@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: 1. Independent P13 byte model matches serializer, .tmp & disk across all 16 strata / 252 roles with enforced upper bounds
+ok 1 - 1. Independent P13 byte model matches serializer, .tmp & disk across all 16 strata / 252 roles with enforced upper bounds
+  ---
+  duration_ms: 459.9922
+  type: 'test'
+  ...
+# Subtest: 2. Strict 8-key metrics & exact 21-key envelope enforced in producer, writer, restart scanner & evaluator
+ok 2 - 2. Strict 8-key metrics & exact 21-key envelope enforced in producer, writer, restart scanner & evaluator
+  ---
+  duration_ms: 10.5458
+  type: 'test'
+  ...
+# Subtest: 3. Exact byte-guard boundaries (16383/16384/16385, recordHash +80 B, UTF-8 multibyte, escapes, 2 MiB) & write safety
+ok 3 - 3. Exact byte-guard boundaries (16383/16384/16385, recordHash +80 B, UTF-8 multibyte, escapes, 2 MiB) & write safety
+  ---
+  duration_ms: 28.5322
+  type: 'test'
+  ...
+# Subtest: 4. Bounded error normalization (17k exception, throwing toString, invalid producer output) & verified marker clearing
+ok 4 - 4. Bounded error normalization (17k exception, throwing toString, invalid producer output) & verified marker clearing
+  ---
+  duration_ms: 351.0209
+  type: 'test'
+  ...
+# Subtest: 5. Final-write +512 B marker peak, offline-2 record-252 EIO exact cap/+1 B, zero double-charge at 0 remaining, and 6 P12 deltas
+ok 5 - 5. Final-write +512 B marker peak, offline-2 record-252 EIO exact cap/+1 B, zero double-charge at 0 remaining, and 6 P12 deltas
+  ---
+  duration_ms: 28214.5828
+  type: 'test'
+  ...
+# Subtest: 6. P11 restart accounting, path-length pressure (52/121 chars), continuation grant protection & 2-slot 252/252 lifecycle
+ok 6 - 6. P11 restart accounting, path-length pressure (52/121 chars), continuation grant protection & 2-slot 252/252 lifecycle
+  ---
+  duration_ms: 17946.6625
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 89644.4306

@@ -1,0 +1,154 @@
+TAP version 13
+# Subtest: S2A-01: broker launch spec enforces 128 MiB heap, 4-var env, argv cap, and bounded NDJSON framing
+ok 1 - S2A-01: broker launch spec enforces 128 MiB heap, 4-var env, argv cap, and bounded NDJSON framing
+  ---
+  duration_ms: 7.2296
+  type: 'test'
+  ...
+# Subtest: S2A-02: Stage 2A locks live promotion, enforces 5-target verify, 192 MiB peak commit, and 5s observer allowance
+ok 2 - S2A-02: Stage 2A locks live promotion, enforces 5-target verify, 192 MiB peak commit, and 5s observer allowance
+  ---
+  duration_ms: 5.6105
+  type: 'test'
+  ...
+# Subtest: S2A-03: pre-armed workEnd, early exit awaiting resume ack, and bounded FINAL_VERIFY deadline
+ok 3 - S2A-03: pre-armed workEnd, early exit awaiting resume ack, and bounded FINAL_VERIFY deadline
+  ---
+  duration_ms: 5.4895
+  type: 'test'
+  ...
+# Subtest: S2A-04: rejects C4-before-C3, bad release contract, bad DLL/limits before resume, and duplicate exits
+ok 4 - S2A-04: rejects C4-before-C3, bad release contract, bad DLL/limits before resume, and duplicate exits
+  ---
+  duration_ms: 1.2234
+  type: 'test'
+  ...
+# Subtest: S2A-05: strict 3-valued broker liveness and upfront immutable session token
+ok 5 - S2A-05: strict 3-valued broker liveness and upfront immutable session token
+  ---
+  duration_ms: 0.9733
+  type: 'test'
+  ...
+# Subtest: S2A-06: monotonic finite clock, immutable slotEnd, non-deadlocking FINAL_VERIFY, and S5 terminateTree
+ok 6 - S2A-06: monotonic finite clock, immutable slotEnd, non-deadlocking FINAL_VERIFY, and S5 terminateTree
+  ---
+  duration_ms: 1.348
+  type: 'test'
+  ...
+# Subtest: S2A-07: wrapped enterCleanup, cancel validation, protected lookup, hostile errors, and conditional kill on EXITED
+ok 7 - S2A-07: wrapped enterCleanup, cancel validation, protected lookup, hostile errors, and conditional kill on EXITED
+  ---
+  duration_ms: 1.9226
+  type: 'test'
+  ...
+# Subtest: S2A-08: Win32 pin bridge enforces DuplicateHandle survival, rehash-before-final-check, observable convergence, and non-swallowed release
+ok 8 - S2A-08: Win32 pin bridge enforces DuplicateHandle survival, rehash-before-final-check, observable convergence, and non-swallowed release
+  ---
+  duration_ms: 517.1449
+  type: 'test'
+  ...
+# Subtest: S2A-09: C\# V6WatchdogBroker and Win32CollectionPinHelper satisfy Design R10 constants and C\# 5 dialect rules
+ok 9 - S2A-09: C\# V6WatchdogBroker and Win32CollectionPinHelper satisfy Design R10 constants and C\# 5 dialect rules
+  ---
+  duration_ms: 1.2518
+  type: 'test'
+  ...
+# Subtest: S2A-10: runWindowsSupervisedOfflineSlot blocks live mode and enforces R10 watchdog over offline steps
+ok 10 - S2A-10: runWindowsSupervisedOfflineSlot blocks live mode and enforces R10 watchdog over offline steps
+  ---
+  duration_ms: 42572.8356
+  type: 'test'
+  ...
+# Subtest: S2A-11: rejects omitted/partial limits before resume and rejects missing/nonnumeric/false peak commit
+ok 11 - S2A-11: rejects omitted/partial limits before resume and rejects missing/nonnumeric/false peak commit
+  ---
+  duration_ms: 3.0509
+  type: 'test'
+  ...
+# Subtest: S2A-12: rejects absent, undefined, bare boolean, verified:false, wrong token, or hash mismatch at PRE_LAUNCH and POST_CLEANUP
+ok 12 - S2A-12: rejects absent, undefined, bare boolean, verified:false, wrong token, or hash mismatch at PRE_LAUNCH and POST_CLEANUP
+  ---
+  duration_ms: 1.6199
+  type: 'test'
+  ...
+# Subtest: S2A-13: pin bridge matches check/release to acquired pin and fails closed retaining study lock on unverified dual-handle close
+ok 13 - S2A-13: pin bridge matches check/release to acquired pin and fails closed retaining study lock on unverified dual-handle close
+  ---
+  duration_ms: 132.3097
+  type: 'test'
+  ...
+# Subtest: S2A-14: translates C\# event:"exit" NDJSON frames and verifies clean broker exit via shutdown after release
+ok 14 - S2A-14: translates C\# event:"exit" NDJSON frames and verifies clean broker exit via shutdown after release
+  ---
+  duration_ms: 1.7424
+  type: 'test'
+  ...
+# Subtest: S2A-15: waits for delayed broker exit within F1 deadline and cancels cleanly if broker never exits
+ok 15 - S2A-15: waits for delayed broker exit within F1 deadline and cancels cleanly if broker never exits
+  ---
+  duration_ms: 2.1535
+  type: 'test'
+  ...
+# Subtest: S2A-16: recovers duplicated handle on failed acquire and retains study lock for review when handle closure is uncertain
+ok 16 - S2A-16: recovers duplicated handle on failed acquire and retains study lock for review when handle closure is uncertain
+  ---
+  duration_ms: 299.5048
+  type: 'test'
+  ...
+# Subtest: S2A-17: retains study lock and requires manual review on generic/ambiguous/contradictory acquire failures
+ok 17 - S2A-17: retains study lock and requires manual review on generic/ambiguous/contradictory acquire failures
+  ---
+  duration_ms: 1042.9828
+  type: 'test'
+  ...
+# Subtest: S2A-18: enforces centralized acquire consistency, rejects contradictory NEVER_DUPLICATED, and validates typed proof fields
+ok 18 - S2A-18: enforces centralized acquire consistency, rejects contradictory NEVER_DUPLICATED, and validates typed proof fields
+  ---
+  duration_ms: 2011.3663
+  type: 'test'
+  ...
+# Subtest: S2A-19: rejects uncertain and contradictory integrity checks before unlink preserving raw stdout and retaining lock
+ok 19 - S2A-19: rejects uncertain and contradictory integrity checks before unlink preserving raw stdout and retaining lock
+  ---
+  duration_ms: 1083.6935
+  type: 'test'
+  ...
+# Subtest: S2A-20: rejects uncertain normal/recovery release, latches failed release, handles IPC faults and hostile errors without masking
+ok 20 - S2A-20: rejects uncertain normal/recovery release, latches failed release, handles IPC faults and hostile errors without masking
+  ---
+  duration_ms: 1098.1336
+  type: 'test'
+  ...
+# Subtest: S2A-21: validates exact C\# Win32CollectionPinHelper.cs NDJSON shapes across acquire, check, and release
+ok 21 - S2A-21: validates exact C\# Win32CollectionPinHelper.cs NDJSON shapes across acquire, check, and release
+  ---
+  duration_ms: 386.449
+  type: 'test'
+  ...
+# Subtest: S2A-22: handles async rejecting/resolving terminateTree without unhandled rejections and polls cleanup snapshot on forced termination
+ok 22 - S2A-22: handles async rejecting/resolving terminateTree without unhandled rejections and polls cleanup snapshot on forced termination
+  ---
+  duration_ms: 2.566
+  type: 'test'
+  ...
+# Subtest: S2A-23: post-unlink PIN_LOST/PIN_IDENTITY_CHANGED and tamper set manualAuditRequired and retain study.lock.json
+ok 23 - S2A-23: post-unlink PIN_LOST/PIN_IDENTITY_CHANGED and tamper set manualAuditRequired and retain study.lock.json
+  ---
+  duration_ms: 427.3055
+  type: 'test'
+  ...
+# Subtest: S2A-24: rejects non-empty error alongside ok/intact/released true and fails closed on PIN_ALREADY_ACTIVE
+ok 24 - S2A-24: rejects non-empty error alongside ok/intact/released true and fails closed on PIN_ALREADY_ACTIVE
+  ---
+  duration_ms: 541.3267
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 50456.6627

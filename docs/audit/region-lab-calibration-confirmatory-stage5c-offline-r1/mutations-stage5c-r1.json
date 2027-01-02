@@ -1,0 +1,210 @@
+{
+  "format": "RL_SV_STAGE5C_OFFLINE_R1_MUTATION_REPORT",
+  "baselineElapsedMs": 145148.7,
+  "rules": {
+    "heapMiB": 256,
+    "concurrency": 1,
+    "baselineTimeoutMs": 180000,
+    "syntaxTimeoutMs": 30000,
+    "targetedTimeoutMs": 120000
+  },
+  "total": 24,
+  "killedBehavioral": 24,
+  "allDetectedBehavioral": true,
+  "survivors": [],
+  "nonBehavioral": [],
+  "results": [
+    {
+      "id": "s5c-run-enable-live-flag",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5c-offline-r1/stage5c-offline-runner.mjs",
+      "testPattern": "^S5C-01:",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 501
+    },
+    {
+      "id": "s5c-run-skip-forbidden-keys",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5c-offline-r1/stage5c-offline-runner.mjs",
+      "testPattern": "^S5C-01:",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 384.9
+    },
+    {
+      "id": "s5c-run-allow-non-offline-batch",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5c-offline-r1/stage5c-offline-runner.mjs",
+      "testPattern": "^S5C-01:",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 455.1
+    },
+    {
+      "id": "s5c-run-skip-receipt-check",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5c-offline-r1/stage5c-offline-runner.mjs",
+      "testPattern": "^S5C-02:",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 3757.6
+    },
+    {
+      "id": "s5c-run-skip-continuation-check",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5c-offline-r1/stage5c-offline-runner.mjs",
+      "testPattern": "^S5C-02:",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 3797.4
+    },
+    {
+      "id": "s5c-run-mark-proposal-authorized",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5c-offline-r1/stage5c-offline-runner.mjs",
+      "testPattern": "^S5C-05:",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 24991.2
+    },
+    {
+      "id": "s5c-core-skip-predecessor-disk-verify",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5c-offline-r1/stage5c-offline-slot-core.mjs",
+      "testPattern": "^S5C-03:",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 3912.6
+    },
+    {
+      "id": "s5c-core-skip-runner-fit-mismatch",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5c-offline-r1/stage5c-offline-slot-core.mjs",
+      "testPattern": "^S5C-04:",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 4380.9
+    },
+    {
+      "id": "s5c-core-allow-pooled-ablation-override",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5c-offline-r1/stage5c-offline-slot-core.mjs",
+      "testPattern": "^S5C-04:",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 3702.7
+    },
+    {
+      "id": "s5c-core-skip-adapter-fit-mismatch",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5c-offline-r1/stage5c-offline-slot-core.mjs",
+      "testPattern": "^S5C-04:",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 4300.5
+    },
+    {
+      "id": "s5c-core-skip-offline-plan-validation",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5c-offline-r1/stage5c-offline-slot-core.mjs",
+      "testPattern": "^S5C-04:",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 4707.9
+    },
+    {
+      "id": "s5c-core-skip-plan-identity-check",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5c-offline-r1/stage5c-offline-slot-core.mjs",
+      "testPattern": "^S5C-04:",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 4912.9
+    },
+    {
+      "id": "s5c-core-skip-prior-role-set-check",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5c-offline-r1/stage5c-offline-slot-core.mjs",
+      "testPattern": "^S5C-07:",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 13030.1
+    },
+    {
+      "id": "s5c-core-skip-retained-tamper-check",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5c-offline-r1/stage5c-offline-slot-core.mjs",
+      "testPattern": "^S5C-07:",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 26854.3
+    },
+    {
+      "id": "s5c-core-retry-unresolved-interrupted",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5c-offline-r1/stage5c-offline-slot-core.mjs",
+      "testPattern": "^S5C-08:",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 12870.4
+    },
+    {
+      "id": "s5c-core-skip-time-reserve-break",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5c-offline-r1/stage5c-offline-slot-core.mjs",
+      "testPattern": "^S5C-06:",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 12734
+    },
+    {
+      "id": "s5c-core-skip-lock-retain-on-unclean",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5c-offline-r1/stage5c-offline-slot-core.mjs",
+      "testPattern": "^S5C-10:",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 4510.3
+    },
+    {
+      "id": "s5c-core-skip-prelaunch-ram-check",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5c-offline-r1/stage5c-offline-slot-core.mjs",
+      "testPattern": "^S5C-11:",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 4574.3
+    },
+    {
+      "id": "s5c-core-skip-during-ram-check",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5c-offline-r1/stage5c-offline-slot-core.mjs",
+      "testPattern": "^S5C-11:",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 26432.6
+    },
+    {
+      "id": "s5c-core-skip-frame-role-check",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5c-offline-r1/stage5c-offline-slot-core.mjs",
+      "testPattern": "^S5C-12:",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 448.4
+    },
+    {
+      "id": "s5c-core-skip-frame-cap-flag",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5c-offline-r1/stage5c-offline-slot-core.mjs",
+      "testPattern": "^S5C-12:",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 355.7
+    },
+    {
+      "id": "s5c-core-skip-frame-profile-fit",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5c-offline-r1/stage5c-offline-slot-core.mjs",
+      "testPattern": "^S5C-12:",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 379.2
+    },
+    {
+      "id": "s5c-core-skip-frame-anchor-fit",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5c-offline-r1/stage5c-offline-slot-core.mjs",
+      "testPattern": "^S5C-12:",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 409.2
+    },
+    {
+      "id": "s5c-core-set-numerical-accepted-true",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5c-offline-r1/stage5c-offline-slot-core.mjs",
+      "testPattern": "^S5C-05:",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 22958.9
+    }
+  ]
+}

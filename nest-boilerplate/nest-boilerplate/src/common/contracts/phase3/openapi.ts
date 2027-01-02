@@ -1,3 +1,4 @@
+import { chatRequestSchema, chatReplySchema, chatStatusSchema } from "./ai-chat.schema";
 import { investigationCreateSchema, investigationPlanRequestSchema, investigationExecuteSchema, investigationRecordSchema, investigationListSchema } from "./investigation-lifecycle.schema";
 import { socialRegistrationSchema,socialPasswordProofSchema,socialProofRequestSchema,socialReauthRequestSchema,socialPasswordRequestSchema,socialDeleteRequestSchema } from "@/common/contracts/phase3/social.schema";
 import { providerAvailabilitySchema,identitiesSchema,pendingSocialSchema,completionSchema,proofSchema,socialSessionSchema } from "@/common/contracts/phase3/social.schema";
@@ -112,6 +113,9 @@ export function phase3OpenApi() {
     DesignLadder: ladderSchema,
     WhatIfRequest: whatIfRequestSchema,
     DesignWhatIf: whatIfSchema,
+    ChatRequest: chatRequestSchema,
+    ChatReply: chatReplySchema,
+    ChatStatus: chatStatusSchema,
     AiTasksReadiness: aiTasksReadinessSchema,
     AiDescribeRequest: aiDescribeRequestSchema,
     AiDescribePrepared: aiDescribePreparedSchema,
@@ -310,6 +314,8 @@ export function phase3OpenApi() {
       "/v1/ai/investigations/{id}/plan": { parameters: [parameter], post: operation("saveInvestigationPlan", "InvestigationRecord", "InvestigationPlanRequest") },
       "/v1/ai/investigations/{id}/execute": { parameters: [parameter], post: operation("executeInvestigation", "InvestigationRecord", "InvestigationExecute") },
       "/v1/ai/investigations/{id}/cancel": { parameters: [parameter], post: operation("cancelInvestigation", "InvestigationRecord") },
+      "/v1/ai/chat": { post: operation("askStressForgeAssistant", "ChatReply", "ChatRequest") },
+      "/v1/ai/chat/status": { get: operation("stressForgeAssistantStatus", "ChatStatus") },
       "/v1/ai/tasks/readiness": { get: operation("getAiTasksReadiness", "AiTasksReadiness") },
       "/v1/ai/tasks/describe": { post: operation("describeDesignWithAi", "AiDescribePrepared", "AiDescribeRequest") },
       "/v1/ai/tasks/fix-intent": { post: operation("interpretFixGoalWithAi", "AiFixIntent", "AiFixIntentRequest") },

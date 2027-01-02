@@ -1,0 +1,140 @@
+{
+  "format": "RL_SV_CONFIRMATORY_ADAPTER_VERIFICATION_R1_1",
+  "runAt": "2026-12-27T15:07:11.472Z",
+  "overallVerdict": "PASS — SOURCE-ONLY ADAPTER R1.1 VERIFIED WITH SYNTHETIC TEST DOUBLES",
+  "liveProducerCompatibility": "UNVERIFIED",
+  "realEngineInvoked": false,
+  "candidateHashes": {
+    "contract.mjs": "ab9ba06b7a6499d57d41f9ae7ed91508c6c72717b0af4425ce864c86b6be2d01",
+    "planner.mjs": "15c6cfe0facc5ac5246cfd72b6503a54cfb248dd84a666f4607c341216d82652",
+    "pooled-fit.mjs": "ee72f3f28c277876ef4d2903b5df9f562647482fae7efca4ee66cd32f5f0571d",
+    "evaluator.mjs": "8d139610dfc083f3df5a03b9231394f3aa7e69ca8acce12ff23b9d666f97b32d",
+    "storage-store.mjs": "eb88f0b8653d2426c815b7990e004e2a905fdb95f56eac868b9675abd0361430",
+    "runner.mjs": "1235be8f48caedd38c4a8dbe08ca50ffe3f35d36a2262b54271c3a0b024c6f6f",
+    "engine-adapter.mjs": "5d0b79981620f52662e7055e4ed906dd9db2b74cc8cbe384ad2ebba6199c3449",
+    "confirmatory.test.mjs": "116d697af461bb3c136de742cc335e108593f6be8a27a9f3097e95560e77778a"
+  },
+  "reproSummary": {
+    "format": "RL_SV_CONFIRMATORY_ADAPTER_R1_DEFECT_REPRO_R1_1",
+    "generatedAt": "2026-12-27T14:49:20.733Z",
+    "defect1a_pooledKeyOverride": {
+      "attemptConsumed": true,
+      "status": "VERIFIED_COMPLETED",
+      "recordedFitHash": "d57b6b2528493a925782c618707d03f651845fb0673f1610e17a53003caf3627",
+      "overriddenToAltHash": true
+    },
+    "defect1b_adapterRunnerFitMismatch": {
+      "attemptConsumed": true,
+      "status": "VERIFIED_COMPLETED",
+      "engineCalls": 1,
+      "recordedFitHash": "98284344d0040ebcb749d95511696b161542df92d40a1d1bef1012a3b418978b",
+      "adapterUsedAltFitHash": "d57b6b2528493a925782c618707d03f651845fb0673f1610e17a53003caf3627",
+      "stampedRunnerFitHashDespiteMismatch": true
+    },
+    "defect2a_finalVerifySkipped": [
+      {
+        "label": "engine_throw",
+        "verifyCalls": 1
+      },
+      {
+        "label": "deadline_overrun",
+        "verifyCalls": 1
+      },
+      {
+        "label": "oversized_result",
+        "verifyCalls": 1
+      },
+      {
+        "label": "serialization_throw_bigint",
+        "verifyCalls": 1
+      }
+    ],
+    "defect2b_invalidLimitsAccepted": {
+      "maxInputBytes_aboveCeiling": true,
+      "maxEngineEvents_NaN": true,
+      "maxEngineWallMs_negative": true,
+      "maxResultBytes_Infinity": true
+    },
+    "allReproduced": true
+  },
+  "tests": {
+    "total": 7,
+    "pass": 7,
+    "fail": 0,
+    "skipped": 0,
+    "durationMs": 65158.1034
+  },
+  "mutations": {
+    "baselineTimeoutMs": 180000,
+    "syntaxTimeoutMs": 30000,
+    "targetedTimeoutMs": 120000,
+    "baselineDurationMs": 64507,
+    "total": 20,
+    "detectedBehavioral": 20,
+    "survivors": 0,
+    "syntaxErrors": 0,
+    "timeouts": 0,
+    "infraErrors": 0,
+    "minTestsExecuted": 1,
+    "maxTestsExecuted": 1,
+    "totalTestsExecuted": 20,
+    "allDetectedBehavioral": true
+  },
+  "artifacts": {
+    "baseline-manifest.json": "e4ed44b48183e95ae24bcd76a68a3ee4db07feddfc942ea00d905f7466d1f3d4",
+    "repro-r1-defects.json": "ca2d6dc512c950c6fcc2a70d538f3aff421b48ca0a309042e34ac2b490058ce7",
+    "p13-r1.1-confirmatory.tap": "622f8bdf97693cca0906b6b9ba665d1648ff4c07c9033cb965a4265a5134ef16",
+    "adapter-r1.1-tests.tap": "e6e697f9adce3dedc2765f70cf05c18030235a6be5190428e39d1f2b4e6e5647",
+    "mutations.json": "8e8a0edc07d485eecfe5be1bbb0dccd6fe3609d6b1c3edc084b506975785fcf6",
+    "repro-r1-defects.mjs": "917936fba5f34f3d3b92d31f669b79754ab7781f3b2fe88d329fad1e8a9b2604",
+    "adapter-r1.1.test.mjs": "bd4cd5dee40653e34e693dcc92ba4e7efc53a4dc88e537d427edf124872cd8c3",
+    "mutation-check.mjs": "7a212e4d6df3602d6636004edf744eb32924e7b1171d5ca093b657b1bc0a281c",
+    "run-adapter-r1.1-verify.mjs": "77d652efbb405a0b034f09f9a6096de98032695e163d0389162ba56f4635f5aa"
+  },
+  "beforeFrozen": {
+    "ok": true,
+    "frozenDocsTotal": 11,
+    "docBad": 0,
+    "frozenR1P13FilesTotal": 8,
+    "srcBad": 0,
+    "pinsTotal": 37,
+    "badPins": 0,
+    "templatesCount": 6,
+    "badTemplates": 0,
+    "authorized": false,
+    "attemptsAuthorized": 0
+  },
+  "afterFrozen": {
+    "ok": true,
+    "frozenDocsTotal": 11,
+    "docBad": 0,
+    "frozenR1P13FilesTotal": 8,
+    "srcBad": 0,
+    "pinsTotal": 37,
+    "badPins": 0,
+    "templatesCount": 6,
+    "badTemplates": 0,
+    "authorized": false,
+    "attemptsAuthorized": 0
+  },
+  "preservation": {
+    "archivesTotal": 14,
+    "archivesFilesTotal": 365,
+    "badArchives": 0,
+    "protectedTotal": 599,
+    "protectedBad": 0,
+    "v6Sha256": "dc936f9380819f0596fdeda6b623e98dce80e39054e4d141599f21b0a5e3a77a",
+    "v6Matches": true,
+    "v9PinsTotal": 21,
+    "v9Bad": 0,
+    "followupRecordsCount": 912,
+    "empiricalAnalysisSha256": "267a4f2749d024c2d34befaf07608c289e10577a0fb0fd2bc7c4a6bd0d09bf1d",
+    "empiricalAnalysisMatches": true,
+    "attemptSlot3Absent": true,
+    "designVerifier": {
+      "designSha256": "a242cc97077bb4840dc33ecf03dbab3df6cfa9e94d6d3b1eb6a2da915b573bac",
+      "checksPassed": 27,
+      "invalidDesignsRejected": 45
+    }
+  }
+}

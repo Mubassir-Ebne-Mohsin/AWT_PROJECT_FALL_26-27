@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: S5A-01: stage5a-physical-worker validates fit/C/1 & heldout/V/0.80/1 plans and rejects legacy/bad plans
+ok 1 - S5A-01: stage5a-physical-worker validates fit/C/1 & heldout/V/0.80/1 plans and rejects legacy/bad plans
+  ---
+  duration_ms: 169.3657
+  type: 'test'
+  ...
+# Subtest: S5A-02: runConfirmatoryPhysicalWorkerInProcess emits handshake_ack + capture NDJSON matching exact arrivals
+ok 2 - S5A-02: runConfirmatoryPhysicalWorkerInProcess emits handshake_ack + capture NDJSON matching exact arrivals
+  ---
+  duration_ms: 35.326
+  type: 'test'
+  ...
+# Subtest: S5A-03: collector outputs compact collection accepted by writePhysicalCollection and buildLockedPooledFit (4x C)
+ok 3 - S5A-03: collector outputs compact collection accepted by writePhysicalCollection and buildLockedPooledFit (4x C)
+  ---
+  duration_ms: 380.2394
+  type: 'test'
+  ...
+# Subtest: S5A-04: collector rejects every invalid V6 host provenance field
+ok 4 - S5A-04: collector rejects every invalid V6 host provenance field
+  ---
+  duration_ms: 11.8743
+  type: 'test'
+  ...
+# Subtest: S5A-05: collector rejects causality/closure/monitor/lag faults and writeRowsToBoundedStdoutWriter enforces compact bound & closes
+ok 5 - S5A-05: collector rejects causality/closure/monitor/lag faults and writeRowsToBoundedStdoutWriter enforces compact bound & closes
+  ---
+  duration_ms: 203.376
+  type: 'test'
+  ...
+# Subtest: S5A-06: Invoke-V6PhysicalUnit.ps1 passes PowerShell AST parse with 0 errors and enforces safety invariants
+ok 6 - S5A-06: Invoke-V6PhysicalUnit.ps1 passes PowerShell AST parse with 0 errors and enforces safety invariants
+  ---
+  duration_ms: 625.0847
+  type: 'test'
+  ...
+# Subtest: S5A-07: stage5a-physical-runner --verify-only passes with P14 inactive and runs/ absent
+ok 7 - S5A-07: stage5a-physical-runner --verify-only passes with P14 inactive and runs/ absent
+  ---
+  duration_ms: 695.1133
+  type: 'test'
+  ...
+# Subtest: S5A-08: stage5a-physical-runner --batch fit-1 fails closed against inactive P14
+ok 8 - S5A-08: stage5a-physical-runner --batch fit-1 fails closed against inactive P14
+  ---
+  duration_ms: 381.7225
+  type: 'test'
+  ...
+# Subtest: S5A-09: runStage5aPhysicalBatch rejects all FORBIDDEN_LIVE_KEYS, offline/unknown batches, and missing continuation before host/pin init
+ok 9 - S5A-09: runStage5aPhysicalBatch rejects all FORBIDDEN_LIVE_KEYS, offline/unknown batches, and missing continuation before host/pin init
+  ---
+  duration_ms: 643.9522
+  type: 'test'
+  ...
+# Subtest: S5A-10: runStage5aPhysicalBatchForTestOnly enforces exact pre-init check order and refuses missing flag
+ok 10 - S5A-10: runStage5aPhysicalBatchForTestOnly enforces exact pre-init check order and refuses missing flag
+  ---
+  duration_ms: 19.284
+  type: 'test'
+  ...
+# Subtest: S5A-11: end-to-end synthetic fit-1 writes 4 collections, monitors, disposes stdout under pin, records observer ack, and writes inactive proposal
+ok 11 - S5A-11: end-to-end synthetic fit-1 writes 4 collections, monitors, disposes stdout under pin, records observer ack, and writes inactive proposal
+  ---
+  duration_ms: 26623.0863
+  type: 'test'
+  ...
+# Subtest: S5A-12: continuation from fit-1 into fit-2 reconstructs both 4x locked pooled fits (C & V) from disk and admits remaining study storage
+ok 12 - S5A-12: continuation from fit-1 into fit-2 reconstructs both 4x locked pooled fits (C & V) from disk and admits remaining study storage
+  ---
+  duration_ms: 73507.358
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 103685.7596

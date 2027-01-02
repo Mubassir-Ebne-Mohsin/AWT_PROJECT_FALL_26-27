@@ -1,0 +1,57 @@
+{
+  "format": "stressforge-ai-investigation-v5-owner-authorization-r8-v1",
+  "scope": "V5_SYNTHETIC_INVESTIGATION_EVALUATION_ONLY",
+  "ownerAuthorizationTimestampUtc": "2027-01-01T07:23:47Z",
+  "packetId": "eval-gemini-35-flash-lite-20270101-v5",
+  "packetSha256": "408eb420dfcd3862bab197af6d1da5fb43d7183e1e5f695558803b58609fe2b6",
+  "corpusSha256": "5b970ad43fd06309f95622c4f4465632c703ced96a269097d75ca99646e7a140",
+  "launcherR1ManifestSha256": "74fba75d86b60516d27251f8d332f03d7c9821fc830099b30c8772c41a84b3e5",
+  "preservedR2ManifestSha256": "1c7d29df493e4348cf4e777e5c70a3e426c9e5794faef01233143726f781d4e1",
+  "preservedR3ManifestSha256": "9a0f3e36c1bf4bdba49c00874d42d4fb8f59b05d67ac68a2bd3e2216adfff0b8",
+  "preservedR4ManifestSha256": "1e037fb2c43c6f96b20b07f6e88659c4237dd63374e31eebc72b2b2d64a7196b",
+  "preservedR5ManifestSha256": "f597ffe817ce212c9baa7a412bc66242d06c2aec1ce879aee9543210b8c61deb",
+  "preservedR6ManifestSha256": "fb5a5cd236a347a31d0d269a557d42e3f0306a00676102c5866dd352aa791d3f",
+  "preservedR7ManifestSha256": "0dbb71e3af9d5986271683a5d653c5bf4c54b35afdb5ba27b2c34ea656c3d5fb",
+  "model": "gemini-3.5-flash-lite",
+  "project": "stressforge-local",
+  "scheduledUtcDates": [
+    "2027-01-03",
+    "2027-01-04",
+    "2027-01-05"
+  ],
+  "caseSchedule": {
+    "G1": "2027-01-03",
+    "G2": "2027-01-03",
+    "G3": "2027-01-04",
+    "G4": "2027-01-04",
+    "G5": "2027-01-05",
+    "G6": "2027-01-05"
+  },
+  "limits": {
+    "maxAttempts": 6,
+    "maxAttemptsPerUtcDay": 2,
+    "maxInFlight": 1,
+    "retriesAllowed": 0,
+    "fallbacksAllowed": 0,
+    "catchUpAllowed": 0,
+    "paidUsageAllowed": false,
+    "quotaRotationAllowed": false,
+    "automatedDispatchAllowed": false,
+    "applicationActivationAllowed": false,
+    "experimentExecutionAllowed": false,
+    "deploymentAllowed": false
+  },
+  "r8FixesAddressed": [
+    "recheck_utc_day_transport_window_lifecycle_deadline_and_abort_signal_at_final_fetch_boundary",
+    "use_fixed_non_throwing_cleanup_codes_run_cleanup_steps_independently_and_await_post_acquire_setup",
+    "durably_record_dispatch_entry_before_probe_halt_on_probe_or_acquire_error_and_block_interrupted_resume",
+    "bind_persistent_redis_run_anchor_and_require_independent_durable_consumption_log_before_transport",
+    "validate_every_supplied_redis_url_against_app_target_and_reject_malformed_lua_daily_counters",
+    "require_normal_exit_exact_unique_test_name_set_and_zero_skip_todo_cancelled_or_infra_in_mutation_checker"
+  ],
+  "boundRunId": null,
+  "boundInitHead": null,
+  "r8ReviewApproved": false,
+  "r8ManifestSha256Approved": null,
+  "r8OwnerSignOffTimestampUtc": null
+}

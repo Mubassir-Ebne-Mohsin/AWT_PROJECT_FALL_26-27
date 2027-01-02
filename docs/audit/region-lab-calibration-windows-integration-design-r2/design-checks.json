@@ -1,0 +1,119 @@
+{
+  "format": "RL_SV_CONFIRMATORY_WINDOWS_INTEGRATION_DESIGN_CHECKS_R2",
+  "verifiedAt": "2026-12-28T15:29:24.325Z",
+  "designSha256": "7f7f62a8ed9ef0535457abc54bd61b998e035a29d0c7036f86fa7e9b37f539ce",
+  "protocolTestSha256": "5a3ebba3b44ec7bca8a3db213d4c8ee7e37adc0bb04a3726ac5b61a60835eb35",
+  "verifierSha256": "de9948e5267912e626332e573e8bb52ce1beb13a87d55ea51437922c0be3d921",
+  "status": "PASS_DESIGN_ONLY_INACTIVE",
+  "liveOsEnforcement": "UNVERIFIED",
+  "liveProducerCompatibility": "UNVERIFIED",
+  "checksPassed": 7,
+  "positiveChecks": [
+    {
+      "name": "design_schema_and_invariants",
+      "pass": true
+    },
+    {
+      "name": "baseline_repo_pins_match_disk",
+      "pass": true
+    },
+    {
+      "name": "gap_source_refs_exist_on_disk",
+      "pass": true
+    },
+    {
+      "name": "owned_host_v6_cs_constants_match_design",
+      "pass": true
+    },
+    {
+      "name": "p12_inactive_and_37_pins_intact",
+      "pass": true
+    },
+    {
+      "name": "preservation_archives_protected_v9_empirical_design",
+      "pass": true
+    },
+    {
+      "name": "synthetic_protocol_tests_r2",
+      "pass": true,
+      "testsPassed": 3,
+      "parentElapsedMs": 154.62,
+      "timeoutMs": 30000,
+      "nodeOldSpaceMiB": 256,
+      "testConcurrency": 1
+    }
+  ],
+  "invalidDesignsRejected": 14,
+  "negativeResults": [
+    {
+      "name": "enable_native_compilation",
+      "rejected": true,
+      "reason": "AUTH_FLAG_MUST_BE_FALSE:nativeCompilationAuthorized"
+    },
+    {
+      "name": "nonzero_attempts_authorized",
+      "rejected": true,
+      "reason": "AUTH_ATTEMPTS_MUST_BE_ZERO"
+    },
+    {
+      "name": "weaken_engine_wall_timeout",
+      "rejected": true,
+      "reason": "LIMIT_ENGINE_WALL_INVALID"
+    },
+    {
+      "name": "add_file_share_delete",
+      "rejected": true,
+      "reason": "PIN_SHARE_MODE_INVALID"
+    },
+    {
+      "name": "allow_file_share_write",
+      "rejected": true,
+      "reason": "PIN_SHARE_WRITE_FORBIDDEN"
+    },
+    {
+      "name": "drop_kill_on_job_close",
+      "rejected": true,
+      "reason": "V6_KILL_ON_CLOSE_REQUIRED"
+    },
+    {
+      "name": "raise_active_process_limit",
+      "rejected": true,
+      "reason": "V6_ACTIVE_LIMIT_INVALID"
+    },
+    {
+      "name": "lower_ram_gate",
+      "rejected": true,
+      "reason": "LIMIT_RAM_BEFORE_INVALID"
+    },
+    {
+      "name": "mismatch_v6_dll_hash",
+      "rejected": true,
+      "reason": "V6_DLL_PIN_MISMATCH"
+    },
+    {
+      "name": "drop_gap_entry",
+      "rejected": true,
+      "reason": "GAP_COUNT_INVALID:11"
+    },
+    {
+      "name": "arm_timer_after_open_suspended",
+      "rejected": true,
+      "reason": "STARTUP_TIMER_MUST_BE_PREARMED"
+    },
+    {
+      "name": "temp_removed_before_close_verified",
+      "rejected": true,
+      "reason": "TEMP_REMOVE_AFTER_CLOSE_VERIFIED_REQUIRED"
+    },
+    {
+      "name": "swallow_pin_release_error",
+      "rejected": true,
+      "reason": "PIN_PHASE3_INVALID"
+    },
+    {
+      "name": "claim_raw_preserved_after_unlink",
+      "rejected": true,
+      "reason": "PIN_PHASE2_INVALID"
+    }
+  ]
+}

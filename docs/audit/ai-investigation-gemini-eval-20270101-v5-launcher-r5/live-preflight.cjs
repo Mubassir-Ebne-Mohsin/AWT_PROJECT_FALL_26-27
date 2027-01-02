@@ -1,0 +1,148 @@
+'use strict';
+// Preflight gate enforcement for V5 Launcher R5.
+// Preserves V5 packet, R1, R2, R3, and R4 untouched; checks actual app feature flags
+// (AI_INVESTIGATION_ENABLED, AI_INVESTIGATION_LIVE_ENABLED, AI_CHAT_LIVE_ENABLED),
+// rejects secrets/credentials in CLI args, and requires r5ReviewApproved=true.
+const crypto = require('node:crypto');
+
+const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
+const check = (ok, code) => { if (!ok) throw new Error(code); };
+const day = time => new Date(time).toISOString().slice(0, 10);
+
+const EXPECTED_PACKET_SHA256 = '408eb420dfcd3862bab197af6d1da5fb43d7183e1e5f695558803b58609fe2b6';
+const EXPECTED_CORPUS_SHA256 = '5b970ad43fd06309f95622c4f4465632c703ced96a269097d75ca99646e7a140';
+const EXPECTED_R1_MANIFEST_SHA256 = '74fba75d86b60516d27251f8d332f03d7c9821fc830099b30c8772c41a84b3e5';
+const EXPECTED_R2_MANIFEST_SHA256 = '1c7d29df493e4348cf4e777e5c70a3e426c9e5794faef01233143726f781d4e1';
+const EXPECTED_R3_MANIFEST_SHA256 = '9a0f3e36c1bf4bdba49c00874d42d4fb8f59b05d67ac68a2bd3e2216adfff0b8';
+const EXPECTED_R4_MANIFEST_SHA256 = '1e037fb2c43c6f96b20b07f6e88659c4237dd63374e31eebc72b2b2d64a7196b';
+const EXPECTED_MODEL = 'gemini-3.5-flash-lite';
+const EXPECTED_PROJECT = 'stressforge-local';
+const MAX_ATTESTATION_AGE_MS = 24 * 60 * 60 * 1000;
+const MAX_MODEL_RESPONSE_BYTES = 65536;
+
+function verifyAuthorizationRecord(auth, options = {}) {
+  const { requireApproved = true, expectedR5ManifestSha256 = null, caseId = null, utcNowMs = null } = options;
+  check(auth && typeof auth === 'object', 'AUTHORIZATION_MISSING');
+  check(auth.format === 'stressforge-ai-investigation-v5-owner-authorization-r5-v1', 'AUTHORIZATION_FORMAT_MISMATCH');
+  check(auth.scope === 'V5_SYNTHETIC_INVESTIGATION_EVALUATION_ONLY', 'AUTHORIZATION_SCOPE_MISMATCH');
+  check(auth.packetSha256 === EXPECTED_PACKET_SHA256, 'AUTHORIZATION_PACKET_MISMATCH');
+  check(auth.corpusSha256 === EXPECTED_CORPUS_SHA256, 'AUTHORIZATION_CORPUS_MISMATCH');
+  check(auth.launcherR1ManifestSha256 === EXPECTED_R1_MANIFEST_SHA256, 'AUTHORIZATION_R1_MISMATCH');
+  check(auth.preservedR2ManifestSha256 === EXPECTED_R2_MANIFEST_SHA256, 'AUTHORIZATION_R2_MISMATCH');
+  check(auth.preservedR3ManifestSha256 === EXPECTED_R3_MANIFEST_SHA256, 'AUTHORIZATION_R3_MISMATCH');
+  check(auth.preservedR4ManifestSha256 === EXPECTED_R4_MANIFEST_SHA256, 'AUTHORIZATION_R4_MISMATCH');
+  check(auth.model === EXPECTED_MODEL, 'AUTHORIZATION_MODEL_MISMATCH');
+  check(auth.project === EXPECTED_PROJECT, 'AUTHORIZATION_PROJECT_MISMATCH');
+  check(auth.limits && auth.limits.maxAttempts === 6 && auth.limits.maxAttemptsPerUtcDay === 2, 'AUTHORIZATION_LIMITS_MISMATCH');
+  check(auth.limits.maxInFlight === 1 && auth.limits.retriesAllowed === 0 && auth.limits.fallbacksAllowed === 0, 'AUTHORIZATION_LIMITS_MISMATCH');
+  check(auth.limits.paidUsageAllowed === false && auth.limits.applicationActivationAllowed === false && auth.limits.experimentExecutionAllowed === false, 'AUTHORIZATION_SAFETY_MISMATCH');
+
+  if (requireApproved) {
+    check(auth.r5ReviewApproved === true, 'R5_OWNER_REVIEW_NOT_APPROVED');
+    check(typeof auth.r5ManifestSha256Approved === 'string' && /^[a-f0-9]{64}$/.test(auth.r5ManifestSha256Approved), 'R5_MANIFEST_NOT_APPROVED');
+    if (expectedR5ManifestSha256) {
+      check(auth.r5ManifestSha256Approved === expectedR5ManifestSha256, 'R5_MANIFEST_APPROVAL_MISMATCH');
+    }
+  }
+
+  if (caseId !== null) {
+    const scheduledDate = auth.caseSchedule && auth.caseSchedule[caseId];
+    check(typeof scheduledDate === 'string' && auth.scheduledUtcDates.includes(scheduledDate), 'UNKNOWN_OR_UNSCHEDULED_CASE');
+    if (utcNowMs !== null) {
+      check(day(utcNowMs) === scheduledDate, 'OUTSIDE_AUTHORIZED_UTC_DATE');
+    }
+  }
+  return true;
+}
+
+function verifyAttestation(attestation, utcNowMs) {
+  check(attestation && typeof attestation === 'object', 'ATTESTATION_MISSING');
+  check(attestation.project === EXPECTED_PROJECT, 'ATTESTATION_PROJECT_MISMATCH');
+  check(attestation.model === EXPECTED_MODEL, 'ATTESTATION_MODEL_MISMATCH');
+  check(attestation.billingLinked === false, 'BILLING_LINKED_REFUSED');
+  check(attestation.freeTierOnly === true, 'FREE_TIER_REQUIRED');
+  check(attestation.privacyConsentAccepted === true, 'PRIVACY_CONSENT_REQUIRED');
+  check(attestation.redisResetPerformed === false, 'REDIS_RESET_FORBIDDEN');
+  const attestedMs = Date.parse(attestation.attestedAtUtc);
+  check(Number.isFinite(attestedMs), 'ATTESTATION_TIMESTAMP_INVALID');
+  check(attestedMs <= utcNowMs && utcNowMs - attestedMs <= MAX_ATTESTATION_AGE_MS, 'ATTESTATION_STALE');
+  return true;
+}
+
+async function verifyModelAvailability({ apiKey, fetchImpl, timeoutMs = 8000 }) {
+  check(typeof apiKey === 'string' && apiKey.trim().length >= 16, 'SERVER_API_KEY_MISSING');
+  check(typeof fetchImpl === 'function', 'FETCH_IMPLEMENTATION_REQUIRED');
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${EXPECTED_MODEL}`;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetchImpl(url, {
+      method: 'GET',
+      headers: {
+        'x-goog-api-key': apiKey,
+        'accept': 'application/json',
+      },
+      signal: controller.signal,
+    });
+    check(res && res.status === 200, 'MODEL_UNAVAILABLE_HTTP');
+    const text = await res.text();
+    check(Buffer.byteLength(text, 'utf8') <= MAX_MODEL_RESPONSE_BYTES, 'MODEL_METADATA_OVERSIZED');
+    let body;
+    try {
+      body = JSON.parse(text);
+    } catch {
+      throw new Error('MODEL_METADATA_INVALID_JSON');
+    }
+    check(body && body.name === `models/${EXPECTED_MODEL}`, 'MODEL_IDENTITY_MISMATCH');
+    check(
+      Array.isArray(body.supportedGenerationMethods) && body.supportedGenerationMethods.includes('generateContent'),
+      'MODEL_GENERATE_CONTENT_UNSUPPORTED',
+    );
+    return { verified: true, model: EXPECTED_MODEL };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function rejectApiKeyInArgs(argv) {
+  for (const arg of argv || []) {
+    const s = String(arg);
+    if (/api[-_]?key/i.test(s) || /^AIza[0-9A-Za-z_-]{20,}$/.test(s) || /key=/i.test(s)) {
+      throw new Error('API_KEY_IN_CLI_ARGS_FORBIDDEN');
+    }
+    if (/^rediss?:\/\/[^/]*@/i.test(s)) {
+      throw new Error('REDIS_CREDENTIALS_IN_CLI_ARGS_FORBIDDEN');
+    }
+  }
+  return true;
+}
+
+function verifyServerOnlyEnv(env) {
+  check(env && typeof env === 'object', 'ENV_MISSING');
+  const key = env.GEMINI_API_KEY;
+  check(typeof key === 'string' && key.trim().length >= 16, 'SERVER_API_KEY_MISSING');
+  check(env.AI_INVESTIGATION_ENABLED !== 'true', 'APP_INVESTIGATION_FLAG_MUST_STAY_OFF');
+  check(env.AI_INVESTIGATION_LIVE_ENABLED !== 'true', 'APP_INVESTIGATION_LIVE_FLAG_MUST_STAY_OFF');
+  check(env.AI_CHAT_LIVE_ENABLED !== 'true', 'ASSISTANT_LIVE_FLAG_MUST_STAY_OFF');
+  check(env.AI_INVESTIGATION_GEMINI_ENABLED !== 'true', 'LEGACY_INVESTIGATION_FLAG_MUST_STAY_OFF');
+  return key.trim();
+}
+
+module.exports = {
+  EXPECTED_PACKET_SHA256,
+  EXPECTED_CORPUS_SHA256,
+  EXPECTED_R1_MANIFEST_SHA256,
+  EXPECTED_R2_MANIFEST_SHA256,
+  EXPECTED_R3_MANIFEST_SHA256,
+  EXPECTED_R4_MANIFEST_SHA256,
+  EXPECTED_MODEL,
+  EXPECTED_PROJECT,
+  sha,
+  check,
+  day,
+  verifyAuthorizationRecord,
+  verifyAttestation,
+  verifyModelAvailability,
+  rejectApiKeyInArgs,
+  verifyServerOnlyEnv,
+};

@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: S5-01: stage-native-artifacts verify-only passes on real disk and never mutates
+ok 1 - S5-01: stage-native-artifacts verify-only passes on real disk and never mutates
+  ---
+  duration_ms: 259.003
+  type: 'test'
+  ...
+# Subtest: S5-02: stage-native-artifacts apply copies atomically into disposable temp dir with verified manifest and CLI flag checks
+ok 2 - S5-02: stage-native-artifacts apply copies atomically into disposable temp dir with verified manifest and CLI flag checks
+  ---
+  duration_ms: 1048.2067
+  type: 'test'
+  ...
+# Subtest: S5-03: stage-native-artifacts hard-rejects calibration/region-lab/native/ variants and manifest tampering
+ok 3 - S5-03: stage-native-artifacts hard-rejects calibration/region-lab/native/ variants and manifest tampering
+  ---
+  duration_ms: 457.812
+  type: 'test'
+  ...
+# Subtest: S5-04: stage-native-artifacts rejects symlink/directory sources and tampered binaries with zero files written to destDir
+ok 4 - S5-04: stage-native-artifacts rejects symlink/directory sources and tampered binaries with zero files written to destDir
+  ---
+  duration_ms: 378.7829
+  type: 'test'
+  ...
+# Subtest: S5-05: stage5-host-gate enforces platform, arch, CPU, RAM-before, AC-power, and power helper hash fail-closed checks
+ok 5 - S5-05: stage5-host-gate enforces platform, arch, CPU, RAM-before, AC-power, and power helper hash fail-closed checks
+  ---
+  duration_ms: 1.362
+  type: 'test'
+  ...
+# Subtest: S5-06: stage5-host-gate enforces RAM-during, monitor-gap, AC-during, and V2 source hash verification
+ok 6 - S5-06: stage5-host-gate enforces RAM-during, monitor-gap, AC-during, and V2 source hash verification
+  ---
+  duration_ms: 4.6082
+  type: 'test'
+  ...
+# Subtest: S5-07: stage5-host-gate verifies real inactive P14 and rejects tampered pins, qualificationPins, paths, and templates
+ok 7 - S5-07: stage5-host-gate verifies real inactive P14 and rejects tampered pins, qualificationPins, paths, and templates
+  ---
+  duration_ms: 755.8686
+  type: 'test'
+  ...
+# Subtest: S5-08: stage5-batch-harness verify-only passes and inactive --batch fit-1 fails closed with no runs/ dir
+ok 8 - S5-08: stage5-batch-harness verify-only passes and inactive --batch fit-1 fails closed with no runs/ dir
+  ---
+  duration_ms: 1854.9535
+  type: 'test'
+  ...
+# Subtest: S5-09: runStage5Batch rejects live synthetic injection, invalid batches, wrong-batch receipts, and missing/forged continuations before host/port init
+ok 9 - S5-09: runStage5Batch rejects live synthetic injection, invalid batches, wrong-batch receipts, and missing/forged continuations before host/port init
+  ---
+  duration_ms: 240.6552
+  type: 'test'
+  ...
+# Subtest: S5-10: runStage5BatchForTestOnly enforces flag, exact 1->6 check order, continuation gating, and synthetic-only handles
+ok 10 - S5-10: runStage5BatchForTestOnly enforces flag, exact 1->6 check order, continuation gating, and synthetic-only handles
+  ---
+  duration_ms: 11.5398
+  type: 'test'
+  ...
+# Subtest: S5-11: stage5-offline-worker passes syntax and static ESM import resolution and validates roleSpec without spawning
+ok 11 - S5-11: stage5-offline-worker passes syntax and static ESM import resolution and validates roleSpec without spawning
+  ---
+  duration_ms: 73.2931
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5390.9751

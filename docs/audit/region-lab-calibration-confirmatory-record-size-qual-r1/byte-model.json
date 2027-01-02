@@ -1,0 +1,759 @@
+{
+  "format": "RL_SV_CONFIRMATORY_RECORD_SIZE_BYTE_MODEL_R1",
+  "generatedAt": "2026-12-27T08:06:33.845Z",
+  "designSha256": "a242cc97077bb4840dc33ecf03dbab3df6cfa9e94d6d3b1eb6a2da915b573bac",
+  "offlinePlanHash": "0ee18105527c34726e8eab1ced6f348d3bf39c129cb61ab651a430047afeca41",
+  "limits": {
+    "maxConfirmatoryOfflineRecordBytes": 16384,
+    "persistent252AllowanceBytes": 4128768,
+    "maxResultBytesEngineCeiling": 2097152,
+    "maxCumulativeStudyBytes": 67108864,
+    "maxMetadataBytesPerInvocation": 65536,
+    "admittedMarkerMaxBytes": 512,
+    "studyLockMaxBytes": 512,
+    "failureEvidenceReserveBytes": 65536,
+    "rawReservationMaxBytes": 512
+  },
+  "envelopeFieldBounds": [
+    {
+      "field": "format",
+      "bound": "exact string \"RL_SV_CONFIRMATORY_OFFLINE_RECORD_R1\"",
+      "bytes": 38,
+      "ref": "contract.mjs:19; runner.mjs:1566"
+    },
+    {
+      "field": "version",
+      "bound": "exact string \"RL-SV-CONFIRMATORY-R1\"",
+      "bytes": 23,
+      "ref": "contract.mjs:16; runner.mjs:1567"
+    },
+    {
+      "field": "packetSha256",
+      "bound": "64-char hex string",
+      "bytes": 66,
+      "ref": "runner.mjs:1568; storage-store.mjs:1888"
+    },
+    {
+      "field": "slotId",
+      "bound": "\"offline-1\" or \"offline-2\"",
+      "bytes": 11,
+      "ref": "runner.mjs:1429,1569"
+    },
+    {
+      "field": "invocationId",
+      "bound": "regex /^[a-zA-Z0-9_-]{8,64}$/",
+      "bytes": 66,
+      "ref": "storage-store.mjs:2734 (acquireStudyLock)"
+    },
+    {
+      "field": "roleKey",
+      "bound": "derived from fixed plan (max \"fit-2x-seg1-2|V|0.80|M|4294967295\" <= 33 chars)",
+      "bytes": 35,
+      "ref": "planner.mjs:166; storage-store.mjs:1889"
+    },
+    {
+      "field": "fitTier",
+      "bound": "enum {\"fit-4x-pooled\",\"fit-1x-seg1\",\"fit-2x-seg1-2\"}",
+      "bytes": 15,
+      "ref": "planner.mjs:176,195"
+    },
+    {
+      "field": "family",
+      "bound": "enum {\"C\",\"V\"}",
+      "bytes": 3,
+      "ref": "planner.mjs:160"
+    },
+    {
+      "field": "rho",
+      "bound": "enum {\"0.20\",\"0.50\",\"0.80\"}",
+      "bytes": 6,
+      "ref": "planner.mjs:161"
+    },
+    {
+      "field": "candidate",
+      "bound": "enum {\"M\",\"D\"}",
+      "bytes": 3,
+      "ref": "planner.mjs:162"
+    },
+    {
+      "field": "seed",
+      "bound": "uint32 integer (max 10 digits)",
+      "bytes": 10,
+      "ref": "contract.mjs:34-48; planner.mjs:152-155"
+    },
+    {
+      "field": "isPrimaryConfirmatory",
+      "bound": "boolean (false = 5 B)",
+      "bytes": 5,
+      "ref": "planner.mjs:185,204"
+    },
+    {
+      "field": "isIn15SeedPanel",
+      "bound": "boolean (false = 5 B)",
+      "bytes": 5,
+      "ref": "planner.mjs:186,205"
+    },
+    {
+      "field": "isAblationExtra",
+      "bound": "boolean (false = 5 B)",
+      "bytes": 5,
+      "ref": "planner.mjs:187,206"
+    },
+    {
+      "field": "diagnosticOnly",
+      "bound": "boolean (false = 5 B)",
+      "bytes": 5,
+      "ref": "planner.mjs:188,207"
+    },
+    {
+      "field": "fitHash",
+      "bound": "64-hex string or null",
+      "bytes": 66,
+      "ref": "runner.mjs:1551,1579; storage-store.mjs:1901-1904"
+    },
+    {
+      "field": "status",
+      "bound": "\"SUCCESS\" (9 B) or \"ERROR\" (7 B)",
+      "bytes": 9,
+      "ref": "runner.mjs:1580,1605; storage-store.mjs:1908"
+    },
+    {
+      "field": "inputHash",
+      "bound": "64-hex string (SUCCESS) or null (ERROR)",
+      "bytes": 66,
+      "ref": "runner.mjs:1588-1589; storage-store.mjs:1910"
+    },
+    {
+      "field": "recordHash",
+      "bound": "64-hex string added by writeOfflineRecord",
+      "bytes": 80,
+      "ref": "storage-store.mjs:1236-1241 (incl. comma)"
+    },
+    {
+      "field": "metrics",
+      "bound": "UNBOUNDED (typeof === \"object\" && != null only)",
+      "bytes": null,
+      "ref": "runner.mjs:1590-1591; storage-store.mjs:1911; analysis.mjs:22-24"
+    },
+    {
+      "field": "errorCode",
+      "bound": "UNBOUNDED (non-empty string only)",
+      "bytes": null,
+      "ref": "runner.mjs:1562,1583; storage-store.mjs:1915"
+    }
+  ],
+  "shapeAnalysis": {
+    "totalUniquePlannedRecords": 252,
+    "distinctShapeStrata": 16,
+    "roleTierTotals": {
+      "primaryFit4x": 36,
+      "panel15DiagOnlyFit4x": 144,
+      "panel15TotalIncludingPrimary": 180,
+      "ablation1x": 36,
+      "ablation2x": 36,
+      "ablationExtraTotal": 72
+    },
+    "maxRoleKeyBytes": 33,
+    "maxConditionalSuccessBytes8Key": 1074,
+    "maxConditionalErrorBytes120Ascii": 841,
+    "maxRealisticExtremeSuccessBytes8Key": 1018,
+    "shapes": [
+      {
+        "shapeId": "fit-1x-seg1/ABLATION/C/D",
+        "fitTier": "fit-1x-seg1",
+        "family": "C",
+        "candidate": "D",
+        "isPrimaryConfirmatory": false,
+        "isIn15SeedPanel": false,
+        "isAblationExtra": true,
+        "diagnosticOnly": true,
+        "plannedCount": 9,
+        "minRoleKeyBytes": 30,
+        "maxRoleKeyBytes": 31,
+        "longestRoleKey": "fit-1x-seg1|C|0.20|D|2382576471",
+        "typicalSuccessBytes": 890,
+        "realisticExtremeSuccessBytes": 1014,
+        "conditionalMaxSuccessBytes8Key": 1070,
+        "conditionalMaxErrorBytes120Ascii": 837,
+        "actualProducerUpperBoundSuccess": "UNBOUNDED (runner.mjs:1590-1591; storage-store.mjs:1911; analysis.mjs:22-24)",
+        "actualProducerUpperBoundError": "UNBOUNDED (runner.mjs:1562,1583; storage-store.mjs:1915)",
+        "conditionalMaxBytes": 1070,
+        "conditionalMarginUnder16384": 15314,
+        "sourceRefs": [
+          "planner.mjs:165-227",
+          "runner.mjs:1562-1607",
+          "storage-store.mjs:1232-1250",
+          "storage-store.mjs:1875-1922"
+        ]
+      },
+      {
+        "shapeId": "fit-1x-seg1/ABLATION/C/M",
+        "fitTier": "fit-1x-seg1",
+        "family": "C",
+        "candidate": "M",
+        "isPrimaryConfirmatory": false,
+        "isIn15SeedPanel": false,
+        "isAblationExtra": true,
+        "diagnosticOnly": true,
+        "plannedCount": 9,
+        "minRoleKeyBytes": 30,
+        "maxRoleKeyBytes": 31,
+        "longestRoleKey": "fit-1x-seg1|C|0.20|M|2382576471",
+        "typicalSuccessBytes": 890,
+        "realisticExtremeSuccessBytes": 1014,
+        "conditionalMaxSuccessBytes8Key": 1070,
+        "conditionalMaxErrorBytes120Ascii": 837,
+        "actualProducerUpperBoundSuccess": "UNBOUNDED (runner.mjs:1590-1591; storage-store.mjs:1911; analysis.mjs:22-24)",
+        "actualProducerUpperBoundError": "UNBOUNDED (runner.mjs:1562,1583; storage-store.mjs:1915)",
+        "conditionalMaxBytes": 1070,
+        "conditionalMarginUnder16384": 15314,
+        "sourceRefs": [
+          "planner.mjs:165-227",
+          "runner.mjs:1562-1607",
+          "storage-store.mjs:1232-1250",
+          "storage-store.mjs:1875-1922"
+        ]
+      },
+      {
+        "shapeId": "fit-1x-seg1/ABLATION/V/D",
+        "fitTier": "fit-1x-seg1",
+        "family": "V",
+        "candidate": "D",
+        "isPrimaryConfirmatory": false,
+        "isIn15SeedPanel": false,
+        "isAblationExtra": true,
+        "diagnosticOnly": true,
+        "plannedCount": 9,
+        "minRoleKeyBytes": 30,
+        "maxRoleKeyBytes": 31,
+        "longestRoleKey": "fit-1x-seg1|V|0.20|D|2382576471",
+        "typicalSuccessBytes": 890,
+        "realisticExtremeSuccessBytes": 1014,
+        "conditionalMaxSuccessBytes8Key": 1070,
+        "conditionalMaxErrorBytes120Ascii": 837,
+        "actualProducerUpperBoundSuccess": "UNBOUNDED (runner.mjs:1590-1591; storage-store.mjs:1911; analysis.mjs:22-24)",
+        "actualProducerUpperBoundError": "UNBOUNDED (runner.mjs:1562,1583; storage-store.mjs:1915)",
+        "conditionalMaxBytes": 1070,
+        "conditionalMarginUnder16384": 15314,
+        "sourceRefs": [
+          "planner.mjs:165-227",
+          "runner.mjs:1562-1607",
+          "storage-store.mjs:1232-1250",
+          "storage-store.mjs:1875-1922"
+        ]
+      },
+      {
+        "shapeId": "fit-1x-seg1/ABLATION/V/M",
+        "fitTier": "fit-1x-seg1",
+        "family": "V",
+        "candidate": "M",
+        "isPrimaryConfirmatory": false,
+        "isIn15SeedPanel": false,
+        "isAblationExtra": true,
+        "diagnosticOnly": true,
+        "plannedCount": 9,
+        "minRoleKeyBytes": 30,
+        "maxRoleKeyBytes": 31,
+        "longestRoleKey": "fit-1x-seg1|V|0.20|M|2382576471",
+        "typicalSuccessBytes": 890,
+        "realisticExtremeSuccessBytes": 1014,
+        "conditionalMaxSuccessBytes8Key": 1070,
+        "conditionalMaxErrorBytes120Ascii": 837,
+        "actualProducerUpperBoundSuccess": "UNBOUNDED (runner.mjs:1590-1591; storage-store.mjs:1911; analysis.mjs:22-24)",
+        "actualProducerUpperBoundError": "UNBOUNDED (runner.mjs:1562,1583; storage-store.mjs:1915)",
+        "conditionalMaxBytes": 1070,
+        "conditionalMarginUnder16384": 15314,
+        "sourceRefs": [
+          "planner.mjs:165-227",
+          "runner.mjs:1562-1607",
+          "storage-store.mjs:1232-1250",
+          "storage-store.mjs:1875-1922"
+        ]
+      },
+      {
+        "shapeId": "fit-2x-seg1-2/ABLATION/C/D",
+        "fitTier": "fit-2x-seg1-2",
+        "family": "C",
+        "candidate": "D",
+        "isPrimaryConfirmatory": false,
+        "isIn15SeedPanel": false,
+        "isAblationExtra": true,
+        "diagnosticOnly": true,
+        "plannedCount": 9,
+        "minRoleKeyBytes": 32,
+        "maxRoleKeyBytes": 33,
+        "longestRoleKey": "fit-2x-seg1-2|C|0.20|D|2382576471",
+        "typicalSuccessBytes": 894,
+        "realisticExtremeSuccessBytes": 1018,
+        "conditionalMaxSuccessBytes8Key": 1074,
+        "conditionalMaxErrorBytes120Ascii": 841,
+        "actualProducerUpperBoundSuccess": "UNBOUNDED (runner.mjs:1590-1591; storage-store.mjs:1911; analysis.mjs:22-24)",
+        "actualProducerUpperBoundError": "UNBOUNDED (runner.mjs:1562,1583; storage-store.mjs:1915)",
+        "conditionalMaxBytes": 1074,
+        "conditionalMarginUnder16384": 15310,
+        "sourceRefs": [
+          "planner.mjs:165-227",
+          "runner.mjs:1562-1607",
+          "storage-store.mjs:1232-1250",
+          "storage-store.mjs:1875-1922"
+        ]
+      },
+      {
+        "shapeId": "fit-2x-seg1-2/ABLATION/C/M",
+        "fitTier": "fit-2x-seg1-2",
+        "family": "C",
+        "candidate": "M",
+        "isPrimaryConfirmatory": false,
+        "isIn15SeedPanel": false,
+        "isAblationExtra": true,
+        "diagnosticOnly": true,
+        "plannedCount": 9,
+        "minRoleKeyBytes": 32,
+        "maxRoleKeyBytes": 33,
+        "longestRoleKey": "fit-2x-seg1-2|C|0.20|M|2382576471",
+        "typicalSuccessBytes": 894,
+        "realisticExtremeSuccessBytes": 1018,
+        "conditionalMaxSuccessBytes8Key": 1074,
+        "conditionalMaxErrorBytes120Ascii": 841,
+        "actualProducerUpperBoundSuccess": "UNBOUNDED (runner.mjs:1590-1591; storage-store.mjs:1911; analysis.mjs:22-24)",
+        "actualProducerUpperBoundError": "UNBOUNDED (runner.mjs:1562,1583; storage-store.mjs:1915)",
+        "conditionalMaxBytes": 1074,
+        "conditionalMarginUnder16384": 15310,
+        "sourceRefs": [
+          "planner.mjs:165-227",
+          "runner.mjs:1562-1607",
+          "storage-store.mjs:1232-1250",
+          "storage-store.mjs:1875-1922"
+        ]
+      },
+      {
+        "shapeId": "fit-2x-seg1-2/ABLATION/V/D",
+        "fitTier": "fit-2x-seg1-2",
+        "family": "V",
+        "candidate": "D",
+        "isPrimaryConfirmatory": false,
+        "isIn15SeedPanel": false,
+        "isAblationExtra": true,
+        "diagnosticOnly": true,
+        "plannedCount": 9,
+        "minRoleKeyBytes": 32,
+        "maxRoleKeyBytes": 33,
+        "longestRoleKey": "fit-2x-seg1-2|V|0.20|D|2382576471",
+        "typicalSuccessBytes": 894,
+        "realisticExtremeSuccessBytes": 1018,
+        "conditionalMaxSuccessBytes8Key": 1074,
+        "conditionalMaxErrorBytes120Ascii": 841,
+        "actualProducerUpperBoundSuccess": "UNBOUNDED (runner.mjs:1590-1591; storage-store.mjs:1911; analysis.mjs:22-24)",
+        "actualProducerUpperBoundError": "UNBOUNDED (runner.mjs:1562,1583; storage-store.mjs:1915)",
+        "conditionalMaxBytes": 1074,
+        "conditionalMarginUnder16384": 15310,
+        "sourceRefs": [
+          "planner.mjs:165-227",
+          "runner.mjs:1562-1607",
+          "storage-store.mjs:1232-1250",
+          "storage-store.mjs:1875-1922"
+        ]
+      },
+      {
+        "shapeId": "fit-2x-seg1-2/ABLATION/V/M",
+        "fitTier": "fit-2x-seg1-2",
+        "family": "V",
+        "candidate": "M",
+        "isPrimaryConfirmatory": false,
+        "isIn15SeedPanel": false,
+        "isAblationExtra": true,
+        "diagnosticOnly": true,
+        "plannedCount": 9,
+        "minRoleKeyBytes": 32,
+        "maxRoleKeyBytes": 33,
+        "longestRoleKey": "fit-2x-seg1-2|V|0.20|M|2382576471",
+        "typicalSuccessBytes": 894,
+        "realisticExtremeSuccessBytes": 1018,
+        "conditionalMaxSuccessBytes8Key": 1074,
+        "conditionalMaxErrorBytes120Ascii": 841,
+        "actualProducerUpperBoundSuccess": "UNBOUNDED (runner.mjs:1590-1591; storage-store.mjs:1911; analysis.mjs:22-24)",
+        "actualProducerUpperBoundError": "UNBOUNDED (runner.mjs:1562,1583; storage-store.mjs:1915)",
+        "conditionalMaxBytes": 1074,
+        "conditionalMarginUnder16384": 15310,
+        "sourceRefs": [
+          "planner.mjs:165-227",
+          "runner.mjs:1562-1607",
+          "storage-store.mjs:1232-1250",
+          "storage-store.mjs:1875-1922"
+        ]
+      },
+      {
+        "shapeId": "fit-4x-pooled/PANEL_DIAG/C/D",
+        "fitTier": "fit-4x-pooled",
+        "family": "C",
+        "candidate": "D",
+        "isPrimaryConfirmatory": false,
+        "isIn15SeedPanel": true,
+        "isAblationExtra": false,
+        "diagnosticOnly": true,
+        "plannedCount": 36,
+        "minRoleKeyBytes": 32,
+        "maxRoleKeyBytes": 33,
+        "longestRoleKey": "fit-4x-pooled|C|0.20|D|1760362066",
+        "typicalSuccessBytes": 894,
+        "realisticExtremeSuccessBytes": 1018,
+        "conditionalMaxSuccessBytes8Key": 1074,
+        "conditionalMaxErrorBytes120Ascii": 841,
+        "actualProducerUpperBoundSuccess": "UNBOUNDED (runner.mjs:1590-1591; storage-store.mjs:1911; analysis.mjs:22-24)",
+        "actualProducerUpperBoundError": "UNBOUNDED (runner.mjs:1562,1583; storage-store.mjs:1915)",
+        "conditionalMaxBytes": 1074,
+        "conditionalMarginUnder16384": 15310,
+        "sourceRefs": [
+          "planner.mjs:165-227",
+          "runner.mjs:1562-1607",
+          "storage-store.mjs:1232-1250",
+          "storage-store.mjs:1875-1922"
+        ]
+      },
+      {
+        "shapeId": "fit-4x-pooled/PANEL_DIAG/C/M",
+        "fitTier": "fit-4x-pooled",
+        "family": "C",
+        "candidate": "M",
+        "isPrimaryConfirmatory": false,
+        "isIn15SeedPanel": true,
+        "isAblationExtra": false,
+        "diagnosticOnly": true,
+        "plannedCount": 36,
+        "minRoleKeyBytes": 32,
+        "maxRoleKeyBytes": 33,
+        "longestRoleKey": "fit-4x-pooled|C|0.20|M|1760362066",
+        "typicalSuccessBytes": 894,
+        "realisticExtremeSuccessBytes": 1018,
+        "conditionalMaxSuccessBytes8Key": 1074,
+        "conditionalMaxErrorBytes120Ascii": 841,
+        "actualProducerUpperBoundSuccess": "UNBOUNDED (runner.mjs:1590-1591; storage-store.mjs:1911; analysis.mjs:22-24)",
+        "actualProducerUpperBoundError": "UNBOUNDED (runner.mjs:1562,1583; storage-store.mjs:1915)",
+        "conditionalMaxBytes": 1074,
+        "conditionalMarginUnder16384": 15310,
+        "sourceRefs": [
+          "planner.mjs:165-227",
+          "runner.mjs:1562-1607",
+          "storage-store.mjs:1232-1250",
+          "storage-store.mjs:1875-1922"
+        ]
+      },
+      {
+        "shapeId": "fit-4x-pooled/PANEL_DIAG/V/D",
+        "fitTier": "fit-4x-pooled",
+        "family": "V",
+        "candidate": "D",
+        "isPrimaryConfirmatory": false,
+        "isIn15SeedPanel": true,
+        "isAblationExtra": false,
+        "diagnosticOnly": true,
+        "plannedCount": 36,
+        "minRoleKeyBytes": 32,
+        "maxRoleKeyBytes": 33,
+        "longestRoleKey": "fit-4x-pooled|V|0.20|D|1760362066",
+        "typicalSuccessBytes": 894,
+        "realisticExtremeSuccessBytes": 1018,
+        "conditionalMaxSuccessBytes8Key": 1074,
+        "conditionalMaxErrorBytes120Ascii": 841,
+        "actualProducerUpperBoundSuccess": "UNBOUNDED (runner.mjs:1590-1591; storage-store.mjs:1911; analysis.mjs:22-24)",
+        "actualProducerUpperBoundError": "UNBOUNDED (runner.mjs:1562,1583; storage-store.mjs:1915)",
+        "conditionalMaxBytes": 1074,
+        "conditionalMarginUnder16384": 15310,
+        "sourceRefs": [
+          "planner.mjs:165-227",
+          "runner.mjs:1562-1607",
+          "storage-store.mjs:1232-1250",
+          "storage-store.mjs:1875-1922"
+        ]
+      },
+      {
+        "shapeId": "fit-4x-pooled/PANEL_DIAG/V/M",
+        "fitTier": "fit-4x-pooled",
+        "family": "V",
+        "candidate": "M",
+        "isPrimaryConfirmatory": false,
+        "isIn15SeedPanel": true,
+        "isAblationExtra": false,
+        "diagnosticOnly": true,
+        "plannedCount": 36,
+        "minRoleKeyBytes": 32,
+        "maxRoleKeyBytes": 33,
+        "longestRoleKey": "fit-4x-pooled|V|0.20|M|1760362066",
+        "typicalSuccessBytes": 894,
+        "realisticExtremeSuccessBytes": 1018,
+        "conditionalMaxSuccessBytes8Key": 1074,
+        "conditionalMaxErrorBytes120Ascii": 841,
+        "actualProducerUpperBoundSuccess": "UNBOUNDED (runner.mjs:1590-1591; storage-store.mjs:1911; analysis.mjs:22-24)",
+        "actualProducerUpperBoundError": "UNBOUNDED (runner.mjs:1562,1583; storage-store.mjs:1915)",
+        "conditionalMaxBytes": 1074,
+        "conditionalMarginUnder16384": 15310,
+        "sourceRefs": [
+          "planner.mjs:165-227",
+          "runner.mjs:1562-1607",
+          "storage-store.mjs:1232-1250",
+          "storage-store.mjs:1875-1922"
+        ]
+      },
+      {
+        "shapeId": "fit-4x-pooled/PRIMARY/C/D",
+        "fitTier": "fit-4x-pooled",
+        "family": "C",
+        "candidate": "D",
+        "isPrimaryConfirmatory": true,
+        "isIn15SeedPanel": true,
+        "isAblationExtra": false,
+        "diagnosticOnly": false,
+        "plannedCount": 9,
+        "minRoleKeyBytes": 32,
+        "maxRoleKeyBytes": 33,
+        "longestRoleKey": "fit-4x-pooled|C|0.20|D|2382576471",
+        "typicalSuccessBytes": 894,
+        "realisticExtremeSuccessBytes": 1018,
+        "conditionalMaxSuccessBytes8Key": 1074,
+        "conditionalMaxErrorBytes120Ascii": 841,
+        "actualProducerUpperBoundSuccess": "UNBOUNDED (runner.mjs:1590-1591; storage-store.mjs:1911; analysis.mjs:22-24)",
+        "actualProducerUpperBoundError": "UNBOUNDED (runner.mjs:1562,1583; storage-store.mjs:1915)",
+        "conditionalMaxBytes": 1074,
+        "conditionalMarginUnder16384": 15310,
+        "sourceRefs": [
+          "planner.mjs:165-227",
+          "runner.mjs:1562-1607",
+          "storage-store.mjs:1232-1250",
+          "storage-store.mjs:1875-1922"
+        ]
+      },
+      {
+        "shapeId": "fit-4x-pooled/PRIMARY/C/M",
+        "fitTier": "fit-4x-pooled",
+        "family": "C",
+        "candidate": "M",
+        "isPrimaryConfirmatory": true,
+        "isIn15SeedPanel": true,
+        "isAblationExtra": false,
+        "diagnosticOnly": false,
+        "plannedCount": 9,
+        "minRoleKeyBytes": 32,
+        "maxRoleKeyBytes": 33,
+        "longestRoleKey": "fit-4x-pooled|C|0.20|M|2382576471",
+        "typicalSuccessBytes": 894,
+        "realisticExtremeSuccessBytes": 1018,
+        "conditionalMaxSuccessBytes8Key": 1074,
+        "conditionalMaxErrorBytes120Ascii": 841,
+        "actualProducerUpperBoundSuccess": "UNBOUNDED (runner.mjs:1590-1591; storage-store.mjs:1911; analysis.mjs:22-24)",
+        "actualProducerUpperBoundError": "UNBOUNDED (runner.mjs:1562,1583; storage-store.mjs:1915)",
+        "conditionalMaxBytes": 1074,
+        "conditionalMarginUnder16384": 15310,
+        "sourceRefs": [
+          "planner.mjs:165-227",
+          "runner.mjs:1562-1607",
+          "storage-store.mjs:1232-1250",
+          "storage-store.mjs:1875-1922"
+        ]
+      },
+      {
+        "shapeId": "fit-4x-pooled/PRIMARY/V/D",
+        "fitTier": "fit-4x-pooled",
+        "family": "V",
+        "candidate": "D",
+        "isPrimaryConfirmatory": true,
+        "isIn15SeedPanel": true,
+        "isAblationExtra": false,
+        "diagnosticOnly": false,
+        "plannedCount": 9,
+        "minRoleKeyBytes": 32,
+        "maxRoleKeyBytes": 33,
+        "longestRoleKey": "fit-4x-pooled|V|0.20|D|2382576471",
+        "typicalSuccessBytes": 894,
+        "realisticExtremeSuccessBytes": 1018,
+        "conditionalMaxSuccessBytes8Key": 1074,
+        "conditionalMaxErrorBytes120Ascii": 841,
+        "actualProducerUpperBoundSuccess": "UNBOUNDED (runner.mjs:1590-1591; storage-store.mjs:1911; analysis.mjs:22-24)",
+        "actualProducerUpperBoundError": "UNBOUNDED (runner.mjs:1562,1583; storage-store.mjs:1915)",
+        "conditionalMaxBytes": 1074,
+        "conditionalMarginUnder16384": 15310,
+        "sourceRefs": [
+          "planner.mjs:165-227",
+          "runner.mjs:1562-1607",
+          "storage-store.mjs:1232-1250",
+          "storage-store.mjs:1875-1922"
+        ]
+      },
+      {
+        "shapeId": "fit-4x-pooled/PRIMARY/V/M",
+        "fitTier": "fit-4x-pooled",
+        "family": "V",
+        "candidate": "M",
+        "isPrimaryConfirmatory": true,
+        "isIn15SeedPanel": true,
+        "isAblationExtra": false,
+        "diagnosticOnly": false,
+        "plannedCount": 9,
+        "minRoleKeyBytes": 32,
+        "maxRoleKeyBytes": 33,
+        "longestRoleKey": "fit-4x-pooled|V|0.20|M|2382576471",
+        "typicalSuccessBytes": 894,
+        "realisticExtremeSuccessBytes": 1018,
+        "conditionalMaxSuccessBytes8Key": 1074,
+        "conditionalMaxErrorBytes120Ascii": 841,
+        "actualProducerUpperBoundSuccess": "UNBOUNDED (runner.mjs:1590-1591; storage-store.mjs:1911; analysis.mjs:22-24)",
+        "actualProducerUpperBoundError": "UNBOUNDED (runner.mjs:1562,1583; storage-store.mjs:1915)",
+        "conditionalMaxBytes": 1074,
+        "conditionalMarginUnder16384": 15310,
+        "sourceRefs": [
+          "planner.mjs:165-227",
+          "runner.mjs:1562-1607",
+          "storage-store.mjs:1232-1250",
+          "storage-store.mjs:1875-1922"
+        ]
+      }
+    ]
+  },
+  "historicalSupportingEvidence": {
+    "available": true,
+    "note": "Supporting evidence only (read-only historical followup-r1 records; embeds scenario & rawResult, whereas confirmatory records omit them).",
+    "recordCount": 912,
+    "fullRecordMinBytes": 8083,
+    "fullRecordMaxBytes": 8183,
+    "metricsOnlyMinBytes": 144,
+    "metricsOnlyMaxBytes": 164,
+    "metricKeySets": [
+      "errorRate,failures,offered,p50Ms,p95Ms,successes,throughputRps,unresolved"
+    ]
+  },
+  "storageReconciliation": {
+    "persistent252AllowanceBytes": 4128768,
+    "matches252Times16384": true,
+    "executionOrderReconciliation": [
+      {
+        "scenario": "25/25",
+        "peakBytes": 47983679,
+        "p12PeakBytes": 47983679,
+        "deltaBytes": 0,
+        "finalPersistentBytes": 47852095,
+        "admitted": true,
+        "p12Admitted": true,
+        "peakStep": "offline-slot-2:meta"
+      },
+      {
+        "scenario": "22/22",
+        "peakBytes": 52968419,
+        "p12PeakBytes": 52968419,
+        "deltaBytes": 0,
+        "finalPersistentBytes": 52836835,
+        "admitted": true,
+        "p12Admitted": true,
+        "peakStep": "offline-slot-2:meta"
+      },
+      {
+        "scenario": "20/20",
+        "peakBytes": 57139295,
+        "p12PeakBytes": 57139295,
+        "deltaBytes": 0,
+        "finalPersistentBytes": 57007711,
+        "admitted": true,
+        "p12Admitted": true,
+        "peakStep": "offline-slot-2:meta"
+      },
+      {
+        "scenario": "20/25",
+        "peakBytes": 52475424,
+        "p12PeakBytes": 52475424,
+        "deltaBytes": 0,
+        "finalPersistentBytes": 52343840,
+        "admitted": true,
+        "p12Admitted": true,
+        "peakStep": "offline-slot-2:meta"
+      },
+      {
+        "scenario": "25/20",
+        "peakBytes": 52647550,
+        "p12PeakBytes": 52647550,
+        "deltaBytes": 0,
+        "finalPersistentBytes": 52515966,
+        "admitted": true,
+        "p12Admitted": true,
+        "peakStep": "offline-slot-2:meta"
+      },
+      {
+        "scenario": "15/15",
+        "peakBytes": 72551561,
+        "p12PeakBytes": 72551561,
+        "deltaBytes": 0,
+        "finalPersistentBytes": 72270029,
+        "admitted": false,
+        "p12Admitted": false,
+        "peakStep": "heldout/V/0.80/3:capture"
+      }
+    ],
+    "failurePathReconciliation": [
+      {
+        "scenario": "25/25",
+        "worstFailurePeakBytes": 47983679,
+        "p12WorstFailurePeakBytes": 47983679,
+        "deltaBytes": 0,
+        "admitted": true,
+        "p12Admitted": true,
+        "worstFailureStep": "offline-slot-2:fail-plus-meta"
+      },
+      {
+        "scenario": "22/22",
+        "worstFailurePeakBytes": 52968419,
+        "p12WorstFailurePeakBytes": 52968419,
+        "deltaBytes": 0,
+        "admitted": true,
+        "p12Admitted": true,
+        "worstFailureStep": "offline-slot-2:fail-plus-meta"
+      },
+      {
+        "scenario": "20/20",
+        "worstFailurePeakBytes": 57139295,
+        "p12WorstFailurePeakBytes": 57139295,
+        "deltaBytes": 0,
+        "admitted": true,
+        "p12Admitted": true,
+        "worstFailureStep": "offline-slot-2:fail-plus-meta"
+      },
+      {
+        "scenario": "20/25",
+        "worstFailurePeakBytes": 52475424,
+        "p12WorstFailurePeakBytes": 52475424,
+        "deltaBytes": 0,
+        "admitted": true,
+        "p12Admitted": true,
+        "worstFailureStep": "offline-slot-2:fail-plus-meta"
+      },
+      {
+        "scenario": "25/20",
+        "worstFailurePeakBytes": 52647550,
+        "p12WorstFailurePeakBytes": 52647550,
+        "deltaBytes": 0,
+        "admitted": true,
+        "p12Admitted": true,
+        "worstFailureStep": "offline-slot-2:fail-plus-meta"
+      },
+      {
+        "scenario": "15/15",
+        "worstFailurePeakBytes": 72682633,
+        "p12WorstFailurePeakBytes": 72682633,
+        "deltaBytes": 0,
+        "admitted": false,
+        "p12Admitted": false,
+        "worstFailureStep": "heldout/V/0.80/3:retained-raw-plus-meta"
+      }
+    ],
+    "allMatchP12ZeroByteDelta": true,
+    "scenario1515Rejected": true,
+    "nuances": [
+      "If clearAdmittedRoleMarker() fails after committing record 252 in offline-2, one 512-byte admitted marker can remain above runner.mjs:1500 remainingSlots=1 metadata peak formula.",
+      "If enginePredict throws an error message causing the serialized ERROR record to exceed 16,384 bytes, writeOfflineRecord throws OFFLINE_RECORD_SCHEMA_CAP_EXCEEDED outside the enginePredict catch (runner.mjs:1554-1558 vs :1612), skipping clearAdmittedRoleMarker and leaving INCOMPLETE_WITH_UNRESOLVED_INTERRUPTED.",
+      "scanAndVerifyPersistedOfflineStore does not forbid extra top-level keys on a record <= 16,384 bytes with valid recordHash."
+    ]
+  },
+  "subVerdicts": {
+    "producerFit": "BLOCKED",
+    "writerEnforcement": "PASS",
+    "restartAndAdmission": "PASS"
+  },
+  "overallVerdict": "BLOCKED — RECORD-SIZE OR STORAGE CONTRACT GAP",
+  "sha256SelfExcluded": "2b32c50d9ab66ddc605ce50877bb98c031aeb31d4ab3bd3341399dd5dbb3b0c1"
+}

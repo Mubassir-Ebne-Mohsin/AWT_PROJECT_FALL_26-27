@@ -124,4 +124,13 @@ describe("P1-003 OAuth completion POST and CSRF/binding enforcement", () => {
       .send({})
       .expect(401);
   });
+
+  it("gives GET /v1/auth/providers a higher throttle budget than AUTH_THROTTLE_LIMIT", () => {
+    const limit = Reflect.getMetadata(
+      "THROTTLER:LIMITdefault",
+      SocialController.prototype.providers,
+    );
+    expect(limit).toBe(Math.max(appConfig.env.AUTH_THROTTLE_LIMIT, 30));
+    expect(limit).toBeGreaterThanOrEqual(30);
+  });
 });

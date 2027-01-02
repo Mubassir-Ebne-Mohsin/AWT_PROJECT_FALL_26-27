@@ -1,0 +1,78 @@
+{
+  "format": "RL_SV_CONFIRMATORY_R1_2_1_FINDINGS_REPRO",
+  "runAt": "2026-12-28T13:42:50.692Z",
+  "baseline": "calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.2.1",
+  "allReproduced": true,
+  "findings": {
+    "findingA_timeoutGate": {
+      "reproduced": true,
+      "runnerTimeoutMs": 360000,
+      "candidateDurationMs": 209311.0691,
+      "within180s": false,
+      "overallVerdict": "PASS — SOURCE-ONLY R1.2.1 WATCHDOG & PHYSICAL CLOCK HARDENING VERIFIED WITH SYNTHETIC DOUBLES",
+      "verifyScriptContainsTimeout360000": true
+    },
+    "findingB_postHostProbeClockFaults": {
+      "backward_1000": {
+        "reproduced": true,
+        "status": "FAILED",
+        "eligibleForContinuation": false,
+        "error": "PHYSICAL_CLOCK_INVALID",
+        "attemptConsumed": true,
+        "attemptFileExists": true,
+        "lockFileExists": true,
+        "workerCalls": 1
+      },
+      "negative_-1": {
+        "reproduced": true,
+        "status": "FAILED",
+        "eligibleForContinuation": false,
+        "error": "PHYSICAL_CLOCK_INVALID",
+        "attemptConsumed": true,
+        "attemptFileExists": true,
+        "lockFileExists": true,
+        "workerCalls": 1
+      },
+      "NaN": {
+        "reproduced": true,
+        "status": "FAILED",
+        "eligibleForContinuation": false,
+        "error": "PHYSICAL_CLOCK_INVALID",
+        "attemptConsumed": true,
+        "attemptFileExists": true,
+        "lockFileExists": true,
+        "workerCalls": 1
+      },
+      "pos_Infinity": {
+        "reproduced": true,
+        "status": "FAILED",
+        "eligibleForContinuation": false,
+        "error": "PHYSICAL_CLOCK_INVALID",
+        "attemptConsumed": true,
+        "attemptFileExists": true,
+        "lockFileExists": true,
+        "workerCalls": 1
+      },
+      "neg_Infinity": {
+        "reproduced": true,
+        "status": "FAILED",
+        "eligibleForContinuation": false,
+        "error": "PHYSICAL_CLOCK_INVALID",
+        "attemptConsumed": true,
+        "attemptFileExists": true,
+        "lockFileExists": true,
+        "workerCalls": 1
+      },
+      "thrown_nowMs": {
+        "reproduced": true,
+        "status": "FAILED",
+        "eligibleForContinuation": false,
+        "error": "PHYSICAL_CLOCK_INVALID",
+        "attemptConsumed": true,
+        "attemptFileExists": true,
+        "lockFileExists": true,
+        "workerCalls": 1
+      }
+    }
+  }
+}

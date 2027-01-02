@@ -1,0 +1,171 @@
+{
+  "format": "RL_SV_CONFIRMATORY_WINDOWS_INTEGRATION_DESIGN_CHECKS_R4",
+  "verifiedAt": "2026-12-28T16:44:11.137Z",
+  "designSha256": "25aa742d65bf7fca4906330a9318ff054293af242a5f3f6bf94837d371820487",
+  "protocolModelSha256": "c8c3583cfc1b5a0391c32047da49bc654d71bb965ca41417b42f98502ece28ea",
+  "protocolTestSha256": "a7b30e21d0e5bd5f041d5949d94f9a089bd5067aef3b95e45f6bc35d2bf58f19",
+  "mutationCheckSha256": "cf23e0e5f17101d6f44cf6c8f6bd2aa3466d0fc4ee644e0c346446a19e5232a5",
+  "mutationsSha256": "4b3aab921170e444c3f0cac16de956a3e8de112d33085a75f77930b9be16b365",
+  "verifierSha256": "1688c814f65594b5513edc5864d9af56e6ef3ebc882aadab9be2dcea4b4a95a8",
+  "status": "PASS_DESIGN_ONLY_INACTIVE",
+  "liveOsEnforcement": "UNVERIFIED",
+  "liveProducerCompatibility": "UNVERIFIED",
+  "checksPassed": 8,
+  "positiveChecks": [
+    {
+      "name": "design_schema_and_invariants",
+      "pass": true
+    },
+    {
+      "name": "baseline_repo_pins_match_disk",
+      "pass": true
+    },
+    {
+      "name": "gap_source_refs_exist_on_disk",
+      "pass": true
+    },
+    {
+      "name": "owned_host_v6_cs_constants_match_design",
+      "pass": true
+    },
+    {
+      "name": "p12_inactive_and_37_pins_intact",
+      "pass": true
+    },
+    {
+      "name": "preservation_archives_protected_v9_empirical_design",
+      "pass": true
+    },
+    {
+      "name": "synthetic_protocol_tests_r4",
+      "pass": true,
+      "testsPassed": 10,
+      "parentElapsedMs": 256.54,
+      "timeoutMs": 180000,
+      "syntaxTimeoutMs": 30000,
+      "nodeOldSpaceMiB": 256,
+      "testConcurrency": 1
+    },
+    {
+      "name": "behavioral_mutations_r4",
+      "pass": true,
+      "totalMutations": 18,
+      "behavioralDetected": 18,
+      "baselineDurationMs": 250.71,
+      "mutationsSha256": "4b3aab921170e444c3f0cac16de956a3e8de112d33085a75f77930b9be16b365"
+    }
+  ],
+  "invalidDesignsRejected": 22,
+  "negativeResults": [
+    {
+      "name": "enable_native_compilation",
+      "rejected": true,
+      "reason": "AUTH_FLAG_MUST_BE_FALSE:nativeCompilationAuthorized"
+    },
+    {
+      "name": "nonzero_attempts_authorized",
+      "rejected": true,
+      "reason": "AUTH_ATTEMPTS_MUST_BE_ZERO"
+    },
+    {
+      "name": "weaken_engine_wall_timeout",
+      "rejected": true,
+      "reason": "LIMIT_ENGINE_WALL_INVALID"
+    },
+    {
+      "name": "add_file_share_delete",
+      "rejected": true,
+      "reason": "PIN_SHARE_MODE_INVALID"
+    },
+    {
+      "name": "allow_file_share_write",
+      "rejected": true,
+      "reason": "PIN_SHARE_WRITE_FORBIDDEN"
+    },
+    {
+      "name": "drop_kill_on_job_close",
+      "rejected": true,
+      "reason": "V6_KILL_ON_CLOSE_REQUIRED"
+    },
+    {
+      "name": "raise_active_process_limit",
+      "rejected": true,
+      "reason": "V6_ACTIVE_LIMIT_INVALID"
+    },
+    {
+      "name": "lower_ram_gate",
+      "rejected": true,
+      "reason": "LIMIT_RAM_BEFORE_INVALID"
+    },
+    {
+      "name": "mismatch_v6_dll_hash",
+      "rejected": true,
+      "reason": "V6_DLL_PIN_MISMATCH"
+    },
+    {
+      "name": "drop_gap_entry",
+      "rejected": true,
+      "reason": "GAP_COUNT_INVALID:16"
+    },
+    {
+      "name": "arm_timer_after_open_suspended",
+      "rejected": true,
+      "reason": "STARTUP_TIMER_MUST_BE_PREARMED"
+    },
+    {
+      "name": "temp_removed_before_close_verified",
+      "rejected": true,
+      "reason": "TEMP_REMOVE_AFTER_CLOSE_VERIFIED_REQUIRED"
+    },
+    {
+      "name": "swallow_pin_release_error",
+      "rejected": true,
+      "reason": "PIN_PHASE3_INVALID"
+    },
+    {
+      "name": "claim_raw_preserved_after_unlink",
+      "rejected": true,
+      "reason": "PIN_PHASE2_INVALID"
+    },
+    {
+      "name": "finish_on_resume_without_exit",
+      "rejected": true,
+      "reason": "FINISH_ON_RESUME_FORBIDDEN"
+    },
+    {
+      "name": "allow_open_suspended_after_late_verify",
+      "rejected": true,
+      "reason": "RECHECK_AFTER_VERIFY_REQUIRED"
+    },
+    {
+      "name": "disable_parent_handle_duplication",
+      "rejected": true,
+      "reason": "DUPLICATE_HANDLE_REQUIRED"
+    },
+    {
+      "name": "hash_after_final_pre_unlink_check",
+      "rejected": true,
+      "reason": "REHASH_BEFORE_FINAL_CHECK_REQUIRED"
+    },
+    {
+      "name": "disarm_timer_before_final_verify",
+      "rejected": true,
+      "reason": "FINALIZATION_GATE_INVALID"
+    },
+    {
+      "name": "accept_late_final_verify_result",
+      "rejected": true,
+      "reason": "F1_REJECT_LATE_REQUIRED"
+    },
+    {
+      "name": "allow_exit_without_resume_ack",
+      "rejected": true,
+      "reason": "RESUME_ACK_AND_EXIT_REQUIRED"
+    },
+    {
+      "name": "distinguish_phase1b_by_unobservable_label",
+      "rejected": true,
+      "reason": "NO_UNOBSERVABLE_TIMING_BRANCH"
+    }
+  ]
+}

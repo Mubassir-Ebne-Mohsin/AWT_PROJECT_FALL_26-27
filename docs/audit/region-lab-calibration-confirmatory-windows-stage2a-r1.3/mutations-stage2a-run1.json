@@ -1,0 +1,163 @@
+{
+  "format": "RL_SV_CONFIRMATORY_WINDOWS_STAGE2A_MUTATIONS_R1_3",
+  "executedAt": "2026-12-28T20:35:31.182Z",
+  "limits": {
+    "baselineTimeoutMs": 180000,
+    "syntaxTimeoutMs": 30000,
+    "mutantTimeoutMs": 120000,
+    "nodeOldSpaceMiB": 256,
+    "testConcurrency": 1
+  },
+  "baselineDurationMs": 42381.02,
+  "totalMutations": 24,
+  "behavioralDetected": 22,
+  "survivors": 1,
+  "syntaxErrors": 0,
+  "timeouts": 1,
+  "results": [
+    {
+      "id": "pw-allow-unqualified-live-port",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 803.32,
+      "detail": "not ok 2 - S2A-02: Stage 2A locks live promotion, enforces 5-target verify, 192 MiB peak commit, and 5s observer allowance"
+    },
+    {
+      "id": "pw-skip-token-validation",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 837.2,
+      "detail": "not ok 5 - S2A-05: strict 3-valued broker liveness and upfront immutable session token"
+    },
+    {
+      "id": "pw-skip-clock-finiteness",
+      "classification": "SURVIVOR",
+      "elapsedMs": 43063.13,
+      "detail": "ALL_TESTS_PASSED"
+    },
+    {
+      "id": "pw-skip-clock-monotonic",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 722.27,
+      "detail": "not ok 6 - S2A-06: monotonic finite clock, immutable slotEnd, non-deadlocking FINAL_VERIFY, and S5 terminateTree"
+    },
+    {
+      "id": "pw-skip-s5-dll-hash",
+      "classification": "TIMEOUT",
+      "elapsedMs": 120014.34,
+      "detail": "MUTANT_TIMEOUT"
+    },
+    {
+      "id": "pw-skip-s5-terminate-tree",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 836.54,
+      "detail": "not ok 4 - S2A-04: rejects C4-before-C3, bad release contract, bad DLL/limits before resume, and duplicate exits"
+    },
+    {
+      "id": "pw-allow-c4-before-c3",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 810.97,
+      "detail": "not ok 4 - S2A-04: rejects C4-before-C3, bad release contract, bad DLL/limits before resume, and duplicate exits"
+    },
+    {
+      "id": "pw-unwrapped-cleanup-arm",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 723.48,
+      "detail": "not ok 7 - S2A-07: wrapped enterCleanup, cancel validation, protected lookup, hostile errors, and conditional kill on EXITED"
+    },
+    {
+      "id": "pw-skip-cancel-handle-check",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 657.51,
+      "detail": "not ok 7 - S2A-07: wrapped enterCleanup, cancel validation, protected lookup, hostile errors, and conditional kill on EXITED"
+    },
+    {
+      "id": "pw-unconditional-kill-on-exited",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 669.03,
+      "detail": "not ok 7 - S2A-07: wrapped enterCleanup, cancel validation, protected lookup, hostile errors, and conditional kill on EXITED"
+    },
+    {
+      "id": "pw-raw-err-msg-f1",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 715.53,
+      "detail": "not ok 7 - S2A-07: wrapped enterCleanup, cancel validation, protected lookup, hostile errors, and conditional kill on EXITED"
+    },
+    {
+      "id": "pw-lookup-is-broker-alive-outside-try",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 725.37,
+      "detail": "not ok 7 - S2A-07: wrapped enterCleanup, cancel validation, protected lookup, hostile errors, and conditional kill on EXITED"
+    },
+    {
+      "id": "bp-allow-real-process-launch",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 757.98,
+      "detail": "not ok 2 - S2A-02: Stage 2A locks live promotion, enforces 5-target verify, 192 MiB peak commit, and 5s observer allowance"
+    },
+    {
+      "id": "bp-allow-256mib-child-heap",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 756.24,
+      "detail": "not ok 1 - S2A-01: broker launch spec enforces 128 MiB heap, 4-var env, argv cap, and bounded NDJSON framing"
+    },
+    {
+      "id": "bp-skip-peak-commit-cap",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 730.6,
+      "detail": "not ok 2 - S2A-02: Stage 2A locks live promotion, enforces 5-target verify, 192 MiB peak commit, and 5s observer allowance"
+    },
+    {
+      "id": "bp-allow-exit-leaking-path",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 767.22,
+      "detail": "not ok 1 - S2A-01: broker launch spec enforces 128 MiB heap, 4-var env, argv cap, and bounded NDJSON framing"
+    },
+    {
+      "id": "pp-allow-real-pin-helper",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 785.1,
+      "detail": "not ok 2 - S2A-02: Stage 2A locks live promotion, enforces 5-target verify, 192 MiB peak commit, and 5s observer allowance"
+    },
+    {
+      "id": "pp-skip-duplicate-handle-check",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 430.86,
+      "detail": "not ok 8 - S2A-08: Win32 pin bridge enforces DuplicateHandle survival, rehash-before-final-check, observable convergence, and non-swallowed release"
+    },
+    {
+      "id": "ss-swallow-pin-release-error",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 477.51,
+      "detail": "not ok 8 - S2A-08: Win32 pin bridge enforces DuplicateHandle survival, rehash-before-final-check, observable convergence, and non-swallowed release"
+    },
+    {
+      "id": "ss-drop-helper-unavailable-convergence",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 553.5,
+      "detail": "not ok 8 - S2A-08: Win32 pin bridge enforces DuplicateHandle survival, rehash-before-final-check, observable convergence, and non-swallowed release"
+    },
+    {
+      "id": "rn-allow-live-win-supervised-slot",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 45165.04,
+      "detail": "not ok 10 - S2A-10: runWindowsSupervisedOfflineSlot blocks live mode and enforces R10 watchdog over offline steps"
+    },
+    {
+      "id": "cs-broker-weaken-flags",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 685.64,
+      "detail": "not ok 9 - S2A-09: C\\# V6WatchdogBroker and Win32CollectionPinHelper satisfy Design R10 constants and C\\# 5 dialect rules"
+    },
+    {
+      "id": "cs-pin-add-share-write",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 694.36,
+      "detail": "not ok 9 - S2A-09: C\\# V6WatchdogBroker and Win32CollectionPinHelper satisfy Design R10 constants and C\\# 5 dialect rules"
+    },
+    {
+      "id": "cs-pin-drop-duplicate-same-access",
+      "classification": "BEHAVIORAL",
+      "elapsedMs": 652.94,
+      "detail": "not ok 9 - S2A-09: C\\# V6WatchdogBroker and Win32CollectionPinHelper satisfy Design R10 constants and C\\# 5 dialect rules"
+    }
+  ]
+}

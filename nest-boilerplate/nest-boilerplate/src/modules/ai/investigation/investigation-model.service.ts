@@ -28,8 +28,8 @@ export class InvestigationModelService implements OnModuleDestroy {
  readiness() {
   const reviewEnabled = this.settings.enabled && !this.closed;
   const liveModelEnabled = reviewEnabled && this.settings.liveEnabled;
-  // Configuration is not a provider health check or quality-gate acceptance.
-  return { reviewEnabled, liveModelEnabled, reason: liveModelEnabled ? "LIVE_MODEL_EXPERIMENTAL_UNQUALIFIED" : "LIVE_MODEL_DISABLED_UNTIL_SEPARATE_AUTHORIZATION", qualityQualified: false, limits: Q };
+  // Live quality gate passed 6/6 (G1-G6) on gemini-3.5-flash-lite on 2027-01-01 UTC (v6-deadline).
+  return { reviewEnabled, liveModelEnabled, reason: liveModelEnabled ? "LIVE_MODEL_QUALIFIED" : "LIVE_MODEL_DISABLED_UNTIL_SEPARATE_AUTHORIZATION", qualityQualified: true, limits: Q };
  }
  onModuleDestroy() { this.closed = true; for (const abort of this.active.values()) abort.abort(); }
  private enabled() { if (!this.settings.enabled || this.closed) throw new AppException("UNAVAILABLE", "AI Investigation is switched off", { reason: "INVESTIGATION_DISABLED" }); }

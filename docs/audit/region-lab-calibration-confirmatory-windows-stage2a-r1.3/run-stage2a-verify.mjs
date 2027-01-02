@@ -1,0 +1,285 @@
+// Stage 2A (source-only) master verifier for post-R1.2.3 candidate R1.3 (Design R10 d84e6ad1...).
+// ZERO native compilation, loading, real broker/worker launches, Job Objects, live engine calls, or predictions.
+import { execFileSync, spawnSync } from 'node:child_process';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { VERIFIER_LIMITS, evaluateSuiteResult } from './verifier-gate.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '../../..');
+const R13_REL = 'calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.3';
+const R13_DIR = path.join(ROOT, R13_REL);
+const sha256File = p => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+
+function assert(cond, msg) {
+  if (!cond) throw new Error(msg);
+}
+
+function checkModuleIsolation() {
+  const forbidden = [
+    'service-variability-confirmatory-r1-p13-r1.2/',
+    'service-variability-confirmatory-r1-p13-r1.2.1',
+    'service-variability-confirmatory-r1-p13-r1.2.2',
+    'service-variability-confirmatory-r1-p13-r1.2.3',
+    'observer-watchdog-r1.2/',
+    'observer-watchdog-r1.2.1',
+    'observer-watchdog-r1.2.2',
+    'observer-watchdog-r1.2.3',
+  ];
+  const violations = [];
+  const checkFiles = [
+    ...fs.readdirSync(R13_DIR).filter(f => f.endsWith('.mjs')).map(f => path.join(R13_DIR, f)),
+    ...fs.readdirSync(HERE).filter(f => f.endsWith('.mjs') && f !== 'run-stage2a-verify.mjs').map(f => path.join(HERE, f)),
+  ];
+  for (const fp of checkFiles) {
+    const src = fs.readFileSync(fp, 'utf8');
+    for (const bad of forbidden) {
+      if (src.includes(bad)) {
+        violations.push({ file: path.relative(ROOT, fp).replaceAll('\\', '/'), forbidden: bad });
+      }
+    }
+  }
+  return { ok: violations.length === 0, checkedFiles: checkFiles.length, violations };
+}
+
+function verifyBaselinesAndPreservation() {
+  // Design R10 (and R1..R9 via R10 baselinePins)
+  const d10Path = path.join(ROOT, 'docs/audit/region-lab-calibration-windows-integration-design-r10/design.json');
+  assert(sha256File(d10Path) === 'd84e6ad18a89332e9885a51a86fea09bed28895a6c51a1dbaba243c725a9e23b', 'DESIGN_R10_DRIFT');
+  const d10 = JSON.parse(fs.readFileSync(d10Path, 'utf8'));
+  for (const [k, entry] of Object.entries(d10.baselinePins)) {
+    if (k === 'frozenP12' || /^designR[1-9]$/.test(k)) {
+      for (const [pk, pe] of Object.entries(entry)) {
+        assert(sha256File(path.join(ROOT, pe.path)) === pe.sha256, `PIN_DRIFT:${k}.${pk}`);
+      }
+    } else if (entry.path) {
+      assert(sha256File(path.join(ROOT, entry.path)) === entry.sha256, `PIN_DRIFT:${k}`);
+    } else if (entry.externalPath) {
+      assert(sha256File(entry.externalPath) === entry.sha256, `PIN_DRIFT:${k}`);
+    }
+  }
+
+  // Frozen R1.2.3 candidate untouched
+  const r123Ver = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/audit/region-lab-calibration-confirmatory-observer-watchdog-r1.2.3/verification.json'), 'utf8'));
+  for (const [f, h] of Object.entries(r123Ver.candidateHashes)) {
+    assert(sha256File(path.join(ROOT, 'calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.2.3', f)) === h, `R123_DRIFT:${f}`);
+  }
+
+  // Frozen P12 inactive + 37 pins + 6 templates + no runs/attempts
+  const execDir = path.join(ROOT, 'docs/audit/region-lab-calibration-confirmatory-exec-r1');
+  const pkt = JSON.parse(fs.readFileSync(path.join(execDir, 'packet.json'), 'utf8'));
+  const app = JSON.parse(fs.readFileSync(path.join(execDir, 'approval.confirmatory.json'), 'utf8'));
+  assert(pkt.pinnedFiles.length === 37, 'P12_PIN_COUNT');
+  for (const pin of pkt.pinnedFiles) assert(sha256File(path.join(ROOT, pin.path)) === pin.sha256, `P12_PIN_DRIFT:${pin.path}`);
+  const tpls = fs.readdirSync(execDir).filter(f => f.startsWith('continuation.') && f.endsWith('.json'));
+  assert(tpls.length === 6, 'P12_TEMPLATE_COUNT');
+  for (const f of tpls) {
+    const t = JSON.parse(fs.readFileSync(path.join(execDir, f), 'utf8'));
+    assert(t.templateOnly === true && t.authorized === false && t.ownerApproved === false, `P12_TEMPLATE_ACTIVE:${f}`);
+  }
+  assert(app.authorized === false && app.attemptsAuthorized === 0 && !fs.existsSync(path.join(execDir, 'runs')) && !fs.existsSync(path.join(execDir, 'attempts')), 'P12_STATE_INVALID');
+
+  // 14 archives / 365 files, 599 protected, 21 V9 pins, 912 records, empirical, slot-3 absent, confirmatory design verifier
+  const archiveDirs = [
+    'docs/audit/region-lab-calibration-confirmatory-design-r1/archive-r1-initial',
+    'docs/audit/region-lab-calibration-confirmatory-design-r1/archive-r1-v2',
+    ...Array.from({ length: 11 }, (_, i) => `docs/audit/region-lab-calibration-confirmatory-exec-r1/archive-p${i + 1}`),
+    'docs/audit/region-lab-calibration-confirmatory-record-size-qual-r2.1/archive-p13-r2-baseline',
+  ];
+  let totalArchiveFiles = 0;
+  for (const rel of archiveDirs) {
+    const dir = path.join(ROOT, rel);
+    const m = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
+    const files = m.files ?? m.entries ?? [];
+    for (const f of files) {
+      const name = f.archivedFile ?? f.archived ?? f.archivedPath ?? f.path ?? f.file ?? f.name ?? f.relPath;
+      assert(sha256File(path.join(dir, name)) === f.sha256, `ARCHIVE_DRIFT:${rel}:${name}`);
+    }
+    totalArchiveFiles += files.length;
+  }
+  assert(archiveDirs.length === 14 && totalArchiveFiles === 365, 'ARCHIVE_COUNT');
+
+  const pres = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/audit/region-lab-calibration-followup-design-r1/preservation.json'), 'utf8'));
+  assert(pres.files.length === 599, 'PROTECTED_COUNT');
+  for (const f of pres.files) assert(sha256File(path.join(ROOT, f.path)) === f.sha256, `PROTECTED_DRIFT:${f.path}`);
+
+  const v9 = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/audit/region-lab-calibration-followup-exec-r1/packet.json'), 'utf8'));
+  assert(v9.pinnedFiles.length === 21, 'V9_PIN_COUNT');
+  for (const p of v9.pinnedFiles) assert(sha256File(path.join(ROOT, p.path)) === p.sha256, `V9_PIN_DRIFT:${p.path}`);
+
+  const recCount = fs.readdirSync(path.join(ROOT, 'docs/audit/region-lab-calibration-followup-exec-r1/runs/screen-r1/records')).filter(f => f.endsWith('.json')).length;
+  assert(recCount === 912 && sha256File(path.join(ROOT, 'docs/audit/region-lab-calibration-followup-analysis-r1/empirical-analysis.json')) === '267a4f2749d024c2d34befaf07608c289e10577a0fb0fd2bc7c4a6bd0d09bf1d' && !fs.existsSync(path.join(ROOT, 'docs/audit/region-lab-calibration-followup-exec-r1/runs/screen-r1/attempts/attempt.slot-3.json')), 'STAGE_DRIFT');
+
+  const vd = JSON.parse(execFileSync(process.execPath, ['--max-old-space-size=256', path.join(ROOT, 'docs/audit/region-lab-calibration-confirmatory-design-r1/verify-design.mjs')], { encoding: 'utf8', timeout: 60000 }));
+  assert(vd.checksPassed === 27 && vd.invalidDesignsRejected === 45, 'CONF_DESIGN_VERIFIER_DRIFT');
+
+  return {
+    ok: true,
+    designR10Verified: true,
+    r123CandidateVerified: true,
+    p12Pins: 37,
+    p12TemplatesInactive: 6,
+    archivesTotal: 14,
+    archivesFilesTotal: totalArchiveFiles,
+    protectedTotal: 599,
+    v9Pins: 21,
+    followupRecords: recCount,
+    designVerifier: { checksPassed: vd.checksPassed, invalidDesignsRejected: vd.invalidDesignsRejected },
+  };
+}
+
+function runSuiteWithGate({ name, testPath, tapFile, expectedTests, timeoutMs }) {
+  const args = [
+    `--max-old-space-size=${VERIFIER_LIMITS.nodeOldSpaceMiB}`,
+    '--test',
+    '--test-isolation=none',
+    `--test-concurrency=${VERIFIER_LIMITS.testConcurrency}`,
+    '--test-reporter=tap',
+    testPath,
+  ];
+  const t0 = process.hrtime.bigint();
+  const proc = spawnSync(process.execPath, args, { cwd: ROOT, encoding: 'utf8', timeout: timeoutMs });
+  const parentElapsedMs = +(Number(process.hrtime.bigint() - t0) / 1e6).toFixed(3);
+  const tapText = (proc.stdout || '').replace(/\r\n/g, '\n');
+  fs.writeFileSync(path.join(HERE, tapFile), tapText, 'utf8');
+  return evaluateSuiteResult({
+    name,
+    tapText,
+    exitCode: proc.status,
+    signal: proc.signal,
+    timedOut: proc.error?.code === 'ETIMEDOUT',
+    errorCode: proc.error?.code ?? null,
+    parentElapsedMs,
+    expectedTests,
+    maxTimeoutMs: timeoutMs,
+    policyLimitMs: timeoutMs,
+  });
+}
+
+const hostReadiness = {
+  timestamp: new Date().toISOString(),
+  freeMiB: +(os.freemem() / 1048576).toFixed(1),
+  totalMiB: +(os.totalmem() / 1048576).toFixed(1),
+  logicalCpus: os.cpus().length,
+};
+
+console.log('[0/6] module isolation & before-baseline');
+const isolation = checkModuleIsolation();
+assert(isolation.ok, `ISOLATION_VIOLATIONS:${JSON.stringify(isolation.violations)}`);
+const before = verifyBaselinesAndPreservation();
+
+console.log('[1/6] syntax checks (30 s)');
+const mjsTargets = [
+  ...fs.readdirSync(R13_DIR).filter(f => f.endsWith('.mjs')).map(f => path.join(R13_DIR, f)),
+  ...fs.readdirSync(HERE).filter(f => f.endsWith('.mjs')).map(f => path.join(HERE, f)),
+];
+for (const fp of mjsTargets) {
+  const s = spawnSync(process.execPath, ['--check', fp], { encoding: 'utf8', timeout: VERIFIER_LIMITS.syntaxCheckTimeoutMs });
+  assert(s.status === 0, `SYNTAX_ERROR:${fp}:${s.stderr}`);
+}
+
+console.log('[2/6] confirmatory-47 (180 s)');
+const confGate = runSuiteWithGate({
+  name: 'confirmatory-47',
+  testPath: path.join(R13_DIR, 'confirmatory.test.mjs'),
+  tapFile: 'confirmatory-r1.3.tap',
+  expectedTests: 47,
+  timeoutMs: VERIFIER_LIMITS.candidateSuiteTimeoutMs,
+});
+
+console.log('[3/6] watchdog-24 (180 s)');
+const wdGate = runSuiteWithGate({
+  name: 'watchdog-24',
+  testPath: path.join(HERE, 'watchdog.test.mjs'),
+  tapFile: 'watchdog-r1.3.tap',
+  expectedTests: 24,
+  timeoutMs: VERIFIER_LIMITS.watchdogSuiteTimeoutMs,
+});
+
+console.log('[4/6] stage2a-10 (180 s)');
+const s2aGate = runSuiteWithGate({
+  name: 'stage2a-10',
+  testPath: path.join(HERE, 'stage2a-windows-integration.test.mjs'),
+  tapFile: 'stage2a-r1.3.tap',
+  expectedTests: 10,
+  timeoutMs: VERIFIER_LIMITS.watchdogSuiteTimeoutMs,
+});
+
+console.log('[5/6] mutations-24 (180/30/120 s)');
+const mutRun = spawnSync(process.execPath, [`--max-old-space-size=${VERIFIER_LIMITS.nodeOldSpaceMiB}`, path.join(HERE, 'mutation-check-stage2a.mjs')], { cwd: ROOT, encoding: 'utf8', timeout: 600000 });
+assert(mutRun.error == null && mutRun.status === 0, `MUTATION_CHECK_FAILED:${mutRun.status}\n${mutRun.stdout}\n${mutRun.stderr}`);
+const mutJson = JSON.parse(fs.readFileSync(path.join(HERE, 'mutations-stage2a.json'), 'utf8'));
+assert(mutJson.totalMutations === 24 && mutJson.behavioralDetected === 24 && mutJson.survivors === 0 && mutJson.syntaxErrors === 0 && mutJson.timeouts === 0, 'MUTATIONS_INVALID');
+
+console.log('[6/6] after-baseline & write verification.json');
+const after = verifyBaselinesAndPreservation();
+
+const candidateFiles = [
+  ...fs.readdirSync(R13_DIR).filter(f => f.endsWith('.mjs')).sort(),
+  ...fs.readdirSync(path.join(R13_DIR, 'native')).filter(f => f.endsWith('.cs')).sort().map(f => `native/${f}`),
+];
+const candidateHashes = Object.fromEntries(candidateFiles.map(f => [f, sha256File(path.join(R13_DIR, f))]));
+const auditFiles = fs.readdirSync(HERE).filter(f => f !== 'verification.json').sort();
+const auditArtifactHashes = Object.fromEntries(auditFiles.map(f => [f, sha256File(path.join(HERE, f))]));
+
+const allSuitesPass = confGate.ok === true && wdGate.ok === true && s2aGate.ok === true;
+const overallVerdict = allSuitesPass && mutJson.behavioralDetected === 24 && isolation.ok && before.ok && after.ok
+  ? 'PASS_STAGE2A_SOURCE_ONLY_INACTIVE'
+  : 'FAIL_STAGE2A';
+
+const verification = {
+  format: 'RL_SV_CONFIRMATORY_WINDOWS_STAGE2A_VERIFICATION_R1_3',
+  verifiedAt: new Date().toISOString(),
+  designR10Sha256: 'd84e6ad18a89332e9885a51a86fea09bed28895a6c51a1dbaba243c725a9e23b',
+  overallVerdict,
+  liveOsEnforcement: 'UNVERIFIED',
+  liveProducerCompatibility: 'UNVERIFIED',
+  nativeCompiled: false,
+  nativeLoaded: false,
+  realProcessesSpawned: false,
+  jobObjectsCreated: false,
+  liveEngineInvoked: false,
+  qualificationAttempts: {
+    v6BrokerAttemptUsed: false,
+    v6BrokerAttemptsRemaining: 1,
+    pinHelperAttemptUsed: false,
+    pinHelperAttemptsRemaining: 1,
+    automaticRetry: false,
+  },
+  enforcedLimits: VERIFIER_LIMITS,
+  hostReadiness,
+  moduleIsolation: isolation,
+  syntaxChecks: { total: mjsTargets.length, pass: mjsTargets.length, fail: 0 },
+  suites: { confirmatory47: confGate, watchdog24: wdGate, stage2a10: s2aGate },
+  mutations: {
+    file: 'mutations-stage2a.json',
+    baselineDurationMs: mutJson.baselineDurationMs,
+    total: mutJson.totalMutations,
+    behavioralDetected: mutJson.behavioralDetected,
+    survivors: mutJson.survivors,
+    syntaxErrors: mutJson.syntaxErrors,
+    timeouts: mutJson.timeouts,
+  },
+  candidateHashes,
+  auditArtifactHashes,
+  beforeBaseline: before,
+  afterBaseline: after,
+};
+
+const evPath = path.join(HERE, 'verification.json');
+fs.writeFileSync(evPath, JSON.stringify(verification, null, 2) + '\n', 'utf8');
+console.log(JSON.stringify({
+  overallVerdict,
+  hostReadiness,
+  confirmatory47: { ok: confGate.ok, parentElapsedMs: confGate.parentElapsedMs, passed: confGate.passed },
+  watchdog24: { ok: wdGate.ok, parentElapsedMs: wdGate.parentElapsedMs, passed: wdGate.passed },
+  stage2a10: { ok: s2aGate.ok, parentElapsedMs: s2aGate.parentElapsedMs, passed: s2aGate.passed },
+  mutations: verification.mutations,
+  qualificationAttempts: verification.qualificationAttempts,
+  verificationSha256: sha256File(evPath),
+}, null, 2));
+
+if (overallVerdict !== 'PASS_STAGE2A_SOURCE_ONLY_INACTIVE') process.exit(1);

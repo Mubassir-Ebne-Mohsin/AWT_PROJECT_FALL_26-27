@@ -1,0 +1,154 @@
+TAP version 13
+# Subtest: W01. Silent worker, early wake, progress and stale results cannot extend the parent deadline
+ok 1 - W01. Silent worker, early wake, progress and stale results cannot extend the parent deadline
+  ---
+  duration_ms: 2.6554
+  type: 'test'
+  ...
+# Subtest: W02. Trusted receipt order decides equality, delayed timers and late/duplicate success
+ok 2 - W02. Trusted receipt order decides equality, delayed timers and late/duplicate success
+  ---
+  duration_ms: 0.3673
+  type: 'test'
+  ...
+# Subtest: W03. Surviving descendants, exact cleanup boundary and unverified handle ownership
+ok 3 - W03. Surviving descendants, exact cleanup boundary and unverified handle ownership
+  ---
+  duration_ms: 0.5646
+  type: 'test'
+  ...
+# Subtest: W04. Invalid time, observer failure, oversize, crash and final integrity veto
+ok 4 - W04. Invalid time, observer failure, oversize, crash and final integrity veto
+  ---
+  duration_ms: 3.1364
+  type: 'test'
+  ...
+# Subtest: W05. Physical outcome and qualified host require explicit finite exit and cleanup proof
+ok 5 - W05. Physical outcome and qualified host require explicit finite exit and cleanup proof
+  ---
+  duration_ms: 3.4067
+  type: 'test'
+  ...
+# Subtest: W06. Supervised slot retains marker on worker deadline and prevents duplicate dispatch
+ok 6 - W06. Supervised slot retains marker on worker deadline and prevents duplicate dispatch
+  ---
+  duration_ms: 42432.4418
+  type: 'test'
+  ...
+# Subtest: W07. Unknown descendant cleanup retains lock, no grant, no retry
+ok 7 - W07. Unknown descendant cleanup retains lock, no grant, no retry
+  ---
+  duration_ms: 176.3959
+  type: 'test'
+  ...
+# Subtest: W08. Successful supervised synthetic dispatch, post-cleanup late result ignored, clean partial continuation
+ok 8 - W08. Successful supervised synthetic dispatch, post-cleanup late result ignored, clean partial continuation
+  ---
+  duration_ms: 263.2326
+  type: 'test'
+  ...
+# Subtest: W09. Slot 304999 ms, slow final scan, clock regression, invalid time and exact deadline
+ok 9 - W09. Slot 304999 ms, slow final scan, clock regression, invalid time and exact deadline
+  ---
+  duration_ms: 1657.0385
+  type: 'test'
+  ...
+# Subtest: W10. A worker failure never becomes a clean partial batch or dispatches another role
+ok 10 - W10. A worker failure never becomes a clean partial batch or dispatches another role
+  ---
+  duration_ms: 200.7585
+  type: 'test'
+  ...
+# Subtest: W11. Invalid setup cannot resume; timer cancellation, final pin and transport faults fail closed
+ok 11 - W11. Invalid setup cannot resume; timer cancellation, final pin and transport faults fail closed
+  ---
+  duration_ms: 0.7009
+  type: 'test'
+  ...
+# Subtest: W12. Stale token, stale alarm, timed-out receipt, observer veto and cleanup races
+ok 12 - W12. Stale token, stale alarm, timed-out receipt, observer veto and cleanup races
+  ---
+  duration_ms: 1.464
+  type: 'test'
+  ...
+# Subtest: W13. Invalid baseline and later regressions stay invalid; 300 s guard at pre-rename and ambiguous publication
+ok 13 - W13. Invalid baseline and later regressions stay invalid; 300 s guard at pre-rename and ambiguous publication
+  ---
+  duration_ms: 568.5007
+  type: 'test'
+  ...
+# Subtest: W14. Preflight fit mismatch and invalid initial clock spend no attempt and start no worker
+ok 14 - W14. Preflight fit mismatch and invalid initial clock spend no attempt and start no worker
+  ---
+  duration_ms: 114.2253
+  type: 'test'
+  ...
+# Subtest: W15. The supervised route never dispatches in a depleted slot and rejects non-synthetic ports
+ok 15 - W15. The supervised route never dispatches in a depleted slot and rejects non-synthetic ports
+  ---
+  duration_ms: 126.1887
+  type: 'test'
+  ...
+# Subtest: W16. Readiness, transport and long persistence count against the original dispatch budget
+ok 16 - W16. Readiness, transport and long persistence count against the original dispatch budget
+  ---
+  duration_ms: 181.8116
+  type: 'test'
+  ...
+# Subtest: W17. Last known good evidence survives a failed store write and no retry can redispatch
+ok 17 - W17. Last known good evidence survives a failed store write and no retry can redispatch
+  ---
+  duration_ms: 295.9585
+  type: 'test'
+  ...
+# Subtest: W18. A delayed event loop cannot create a new cleanup window, accept stale tokens or skip the exact timeout
+ok 18 - W18. A delayed event loop cannot create a new cleanup window, accept stale tokens or skip the exact timeout
+  ---
+  duration_ms: 0.3614
+  type: 'test'
+  ...
+# Subtest: W19. Physical monotonic clock guard, finite RAM/CPU checks, and preflight reserve rejected transcript
+ok 19 - W19. Physical monotonic clock guard, finite RAM/CPU checks, and preflight reserve rejected transcript
+  ---
+  duration_ms: 786.4864
+  type: 'test'
+  ...
+# Subtest: W20. Pre-consumption clock faults reject preflight with zero attempt consumption and zero worker calls
+ok 20 - W20. Pre-consumption clock faults reject preflight with zero attempt consumption and zero worker calls
+  ---
+  duration_ms: 3350.8931
+  type: 'test'
+  ...
+# Subtest: W21. Post-consumption clock faults block further dispatch, retain lock, latch fault, and block restart/retry
+ok 21 - W21. Post-consumption clock faults block further dispatch, retain lock, latch fault, and block restart/retry
+  ---
+  duration_ms: 1952.8217
+  type: 'test'
+  ...
+# Subtest: W22. Equal timestamps, physical batch beyond 300 s, and finite RAM/safe-integer CPU checks
+ok 22 - W22. Equal timestamps, physical batch beyond 300 s, and finite RAM/safe-integer CPU checks
+  ---
+  duration_ms: 923.7139
+  type: 'test'
+  ...
+# Subtest: W23. Strict 180 s verifier gate rejects R1.2.1 209311 ms, 180001 ms, 360 s policy, parent timeouts, malformed TAP, and contradictions
+ok 23 - W23. Strict 180 s verifier gate rejects R1.2.1 209311 ms, 180001 ms, 360 s policy, parent timeouts, malformed TAP, and contradictions
+  ---
+  duration_ms: 3.8736
+  type: 'test'
+  ...
+# Subtest: W24. Strict TAP verifier requires every planned test number once sequentially and rejects any bailout or directive
+ok 24 - W24. Strict TAP verifier requires every planned test number once sequentially and rejects any bailout or directive
+  ---
+  duration_ms: 2.3642
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 53563.2639

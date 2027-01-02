@@ -28,21 +28,168 @@ import {
 } from "@/lib/region-lab/layout";
 import type { RegionLabCommand, RegionLabEditorState } from "@/lib/region-lab/editor-model";
 
-const PALETTE_ICONS: Record<RegionLabNodeType, string> = {
-  client: "◎",
-  cdn: "◈",
-  lb: "⇄",
-  gateway: "⛨",
-  app: "◇",
-  worker: "⚙",
-  cache: "⚡",
-  queue: "☰",
-  db: "▤",
-  replica: "▥",
-  storage: "⬡",
-  external: "↗",
-  connection_pool: "⊞",
-};
+function NodeTypeIcon({ type }: { type: RegionLabNodeType }) {
+  switch (type) {
+    case "client":
+      return (
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="8" cy="7" r="2.6" />
+          <path d="M3.5 15.5c0-2.5 2-4.2 4.5-4.2s4.5 1.7 4.5 4.2" />
+          <circle cx="14" cy="7.5" r="1.9" />
+          <path d="M13.5 11.5c1.8.2 3 1.5 3 3.5" />
+        </svg>
+      );
+    case "cdn":
+      return (
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M5.5 14.5h9a3 3 0 0 0 .5-5.95A4.5 4.5 0 0 0 6.3 7.3 3.3 3.3 0 0 0 5.5 14.5Z" />
+          <path d="M10 10.5v3.5m0 0-1.5-1.5m1.5 1.5 1.5-1.5" />
+        </svg>
+      );
+    case "lb":
+      return (
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="4.5" cy="10" r="1.8" />
+          <circle cx="15.5" cy="5.5" r="1.8" />
+          <circle cx="15.5" cy="14.5" r="1.8" />
+          <path d="M6.3 9.3 13.7 6.2M6.3 10.7l7.4 3.1" />
+        </svg>
+      );
+    case "gateway":
+      return (
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M7 4.5 4 7.5v5l3 3M13 4.5l3 3v5l-3 3M10 6v8" />
+        </svg>
+      );
+    case "app":
+      return (
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3.5" y="4" width="13" height="12" rx="2.2" />
+          <path d="M3.5 8h13M6.8 6h.01M9.5 6h.01" />
+        </svg>
+      );
+    case "worker":
+      return (
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="10" cy="10" r="2.6" />
+          <path d="M10 3.5v2M10 14.5v2M3.5 10h2M14.5 10h2M5.4 5.4l1.4 1.4M13.2 13.2l1.4 1.4M14.6 5.4l-1.4 1.4M6.8 13.2l-1.4 1.4" />
+        </svg>
+      );
+    case "cache":
+      return (
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M11 3.2 5.5 11h4.3l-.8 5.8L14.5 9h-4.3l.8-5.8Z" />
+        </svg>
+      );
+    case "queue":
+      return (
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4.5 6h11M4.5 10h11M4.5 14h11" />
+        </svg>
+      );
+    case "db":
+      return (
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <ellipse cx="10" cy="5.5" rx="5.5" ry="2.2" />
+          <path d="M4.5 5.5v9c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2v-9" />
+          <path d="M4.5 10c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2" />
+        </svg>
+      );
+    case "replica":
+      return (
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <ellipse cx="8.5" cy="5.5" rx="4.5" ry="1.9" />
+          <path d="M4 5.5v7.5c0 1 2 1.9 4.5 1.9s4.5-.9 4.5-1.9V5.5" />
+          <path d="M13 8.5h1.5c1.1 0 2 .6 2 1.4v4.6c0 .8-.9 1.4-2 1.4H11" />
+        </svg>
+      );
+    case "storage":
+      return (
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M10 3.5 16 6.8v6.4L10 16.5 4 13.2V6.8L10 3.5Z" />
+          <path d="M10 10v6.5M10 10l6-3.2M10 10 4 6.8" />
+        </svg>
+      );
+    case "external":
+      return (
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M11 4.5h4.5V9M15.5 4.5 9 11M8.5 5.5H5.5a1.5 1.5 0 0 0-1.5 1.5v7.5A1.5 1.5 0 0 0 5.5 16H13a1.5 1.5 0 0 0 1.5-1.5v-3" />
+        </svg>
+      );
+    case "connection_pool":
+      return (
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3.5" y="4" width="13" height="12" rx="2" />
+          <path d="M3.5 8.2h13M3.5 12h13M8 4v12M12 4v12" />
+        </svg>
+      );
+  }
+}
+
+function ToolbarIcon({
+  name,
+}: {
+  name: "select" | "connect" | "undo" | "redo" | "duplicate" | "delete" | "routing" | "replicas";
+}) {
+  switch (name) {
+    case "select":
+      return (
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M3.5 2.5 12.5 7.2 8.2 8.4 6.8 12.8 3.5 2.5Z" />
+        </svg>
+      );
+    case "connect":
+      return (
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M3.5 12.5 12.5 3.5M9 3.5h3.5V7" />
+          <circle cx="3.5" cy="12.5" r="1.4" />
+        </svg>
+      );
+    case "undo":
+      return (
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M5.5 4.5 2.5 7.2l3 2.8" />
+          <path d="M3 7.2h6.8a3.2 3.2 0 1 1 0 6.4H7.5" />
+        </svg>
+      );
+    case "redo":
+      return (
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M10.5 4.5 13.5 7.2l-3 2.8" />
+          <path d="M13 7.2H6.2a3.2 3.2 0 1 0 0 6.4h2.3" />
+        </svg>
+      );
+    case "duplicate":
+      return (
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.4" />
+          <path d="M10.5 5.5V4a1.2 1.2 0 0 0-1.2-1.2H4A1.2 1.2 0 0 0 2.8 4v5.3A1.2 1.2 0 0 0 4 10.5h1.5" />
+        </svg>
+      );
+    case "delete":
+      return (
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M3 4.5h10M6 4.5V3.3c0-.4.3-.8.8-.8h2.4c.5 0 .8.4.8.8v1.2M4.5 4.5l.7 8.2c.1.5.5.8 1 .8h3.6c.5 0 .9-.3 1-.8l.7-8.2" />
+        </svg>
+      );
+    case "routing":
+      return (
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="3.5" cy="8" r="1.4" />
+          <circle cx="12.5" cy="4.2" r="1.4" />
+          <circle cx="12.5" cy="11.8" r="1.4" />
+          <path d="M4.9 7.4 11.1 4.8M4.9 8.6l6.2 2.6" />
+        </svg>
+      );
+    case "replicas":
+      return (
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="3.2" width="10" height="3.2" rx="1" />
+          <rect x="3" y="9.6" width="10" height="3.2" rx="1" />
+        </svg>
+      );
+  }
+}
 
 const PALETTE_LABELS: Record<RegionLabNodeType, string> = {
   client: "Client origin",
@@ -611,150 +758,24 @@ function RegionalCanvasInner({
     return { routeRps, edgeRps };
   }, [activeLoadFlow, baselineRps, clientByRegion, doc.graph.edges, doc.regions.length, doc.routing, doc.workload]);
 
+  const diagnosticNodeIds = useMemo(() => {
+    const ids = new Set<string>();
+    if (!state.diagnostics?.length) return ids;
+    for (const d of state.diagnostics) {
+      for (const n of doc.graph.nodes) {
+        if (d.path.includes(n.id) || d.message.includes(n.id)) {
+          ids.add(n.id);
+        }
+      }
+    }
+    return ids;
+  }, [doc.graph.nodes, state.diagnostics]);
+
   const connectFromNode = connectFromNodeId ? nodeMap.get(connectFromNodeId) : null;
   const atNodeLimit = doc.graph.nodes.length >= REGION_LAB_LIMITS.maxNodes;
 
   return (
     <section className="rl-canvas-shell" aria-label="Interactive regional architecture canvas">
-      <div className="rl-canvas-toolbar" role="toolbar" aria-label="Canvas controls">
-        <div className="rl-canvas-toolbar-group">
-          <button
-            type="button"
-            className={mode === "select" ? "rl-tool-active" : ""}
-            aria-pressed={mode === "select"}
-            onClick={() => dispatch({ type: "SET_MODE", mode: "select" })}
-          >
-            Select
-          </button>
-          <button
-            type="button"
-            className={mode === "connect_request" ? "rl-tool-active" : ""}
-            aria-pressed={mode === "connect_request"}
-            onClick={() => dispatch({ type: "SET_MODE", mode: "connect_request" })}
-          >
-            Connect request
-          </button>
-        </div>
-
-        <div className="rl-canvas-toolbar-group">
-          <button
-            type="button"
-            disabled={history.undoStack.length === 0}
-            onClick={() => dispatch({ type: "UNDO" })}
-            title="Undo (Ctrl+Z)"
-          >
-            Undo{history.undoStack.length > 0 ? ` (${history.undoStack.length})` : ""}
-          </button>
-          <button
-            type="button"
-            disabled={history.redoStack.length === 0}
-            onClick={() => dispatch({ type: "REDO" })}
-            title="Redo (Ctrl+Shift+Z)"
-          >
-            Redo
-          </button>
-        </div>
-
-        <div className="rl-canvas-toolbar-group">
-          <button
-            type="button"
-            disabled={!selection || selection.kind !== "node" || atNodeLimit || nodeMap.get(selection.id)?.type === "client" || nodeMap.get(selection.id)?.type === "db"}
-            onClick={() => {
-              if (selection?.kind === "node") dispatch({ type: "DUPLICATE_NODE", id: selection.id });
-            }}
-            title="Duplicate selected component"
-          >
-            Duplicate
-          </button>
-          <button
-            type="button"
-            disabled={
-              !selection ||
-              (selection.kind !== "node" && selection.kind !== "edge") ||
-              (selection.kind === "node" && nodeMap.get(selection.id)?.type === "client")
-            }
-            onClick={() => {
-              if (!selection) return;
-              if (selection.kind === "node") onRequestDeleteNode(selection.id);
-              else if (selection.kind === "edge") dispatch({ type: "DISCONNECT_EDGE", id: selection.id });
-            }}
-            title="Delete selected item (Del)"
-          >
-            Delete
-          </button>
-        </div>
-
-        <div className="rl-canvas-toolbar-group">
-          <button
-            type="button"
-            className={overlays.routingArrows ? "rl-tool-active" : ""}
-            aria-pressed={overlays.routingArrows}
-            onClick={() => dispatch({ type: "TOGGLE_OVERLAY", overlay: "routingArrows" })}
-          >
-            Routing arrows
-          </button>
-          <button
-            type="button"
-            className={overlays.replicaLinks ? "rl-tool-active" : ""}
-            aria-pressed={overlays.replicaLinks}
-            onClick={() => dispatch({ type: "TOGGLE_OVERLAY", overlay: "replicaLinks" })}
-          >
-            Replica links
-          </button>
-          <button
-            type="button"
-            className={loadFlowPressed ? "rl-tool-active" : ""}
-            aria-pressed={loadFlowPressed}
-            onClick={() => setLoadFlowEnabled((v) => !v)}
-            title="Toggle illustrative load-flow arrows and labels (L)"
-          >
-            Load flow (L)
-          </button>
-        </div>
-
-        <div className="rl-canvas-toolbar-group">
-          <button type="button" onClick={() => zoomBy(1 / 1.2)} aria-label="Zoom out">
-            −
-          </button>
-          <button
-            type="button"
-            onClick={() => dispatch({ type: "SET_VIEWPORT", viewport: { x: 40, y: 60, k: 1 } })}
-            title="Reset zoom to 100%"
-          >
-            {Math.round(viewport.k * 100)}%
-          </button>
-          <button type="button" onClick={() => zoomBy(1.2)} aria-label="Zoom in">
-            +
-          </button>
-          <button type="button" onClick={handleFit}>
-            Fit
-          </button>
-          <button
-            type="button"
-            disabled={!selection}
-            onClick={handleFocusSelected}
-            title="Focus selected component (F)"
-          >
-            Focus selected
-          </button>
-        </div>
-
-        <div className="rl-canvas-toolbar-group rl-canvas-panel-inline">
-          <button type="button" aria-expanded={paletteVisible} aria-controls="region-lab-palette" onClick={()=>setPaletteVisible(v=>!v)}>
-            {paletteVisible ? "Hide components" : "Show components"}
-          </button>
-          <label className="rl-palette-width">
-            Palette width
-            <input aria-label="Palette width" type="range" min={180} max={360} step={4} value={paletteWidth} disabled={!paletteVisible} onChange={e=>setPaletteWidth(Number(e.currentTarget.value))}/>
-          </label>
-        </div>
-
-        <span className="rl-canvas-quota" aria-live="polite">
-          {doc.graph.nodes.length}/{REGION_LAB_LIMITS.maxNodes} nodes · {doc.graph.edges.length}/
-          {REGION_LAB_LIMITS.maxEdges} edges
-        </span>
-      </div>
-
       {mode === "connect_request" && (
         <div className="rl-connect-banner" role="status">
           {connectFromNode ? (
@@ -818,7 +839,7 @@ function RegionalCanvasInner({
                       onClick={() => handlePaletteClick(type)}
                     >
                       <span className="rl-palette-icon" aria-hidden="true">
-                        {PALETTE_ICONS[type]}
+                        <NodeTypeIcon type={type} />
                       </span>
                       <span>
                         <b>{PALETTE_LABELS[type]}</b>
@@ -878,7 +899,7 @@ function RegionalCanvasInner({
                       onClick={() => handlePaletteClick("connection_pool")}
                     >
                       <span className="rl-palette-icon" aria-hidden="true">
-                        {PALETTE_ICONS.connection_pool}
+                        <NodeTypeIcon type="connection_pool" />
                       </span>
                       <span>
                         <b>{PALETTE_LABELS.connection_pool}</b>
@@ -900,9 +921,132 @@ function RegionalCanvasInner({
           </div>
         </aside>
 
-        <div
-          ref={stageRef}
-          className={`rl-stage${mode === "connect_request" ? " rl-stage-connect" : ""}`}
+        <div className="rl-stage-wrap">
+          <div className="rl-canvas-toolbar" role="toolbar" aria-label="Canvas controls">
+            <div className="rl-toolbar-pill rl-toolbar-pill-main">
+              <div className="rl-canvas-toolbar-group">
+                <button
+                  type="button"
+                  className={mode === "select" ? "rl-tool-active" : ""}
+                  aria-pressed={mode === "select"}
+                  onClick={() => dispatch({ type: "SET_MODE", mode: "select" })}
+                >
+                  <ToolbarIcon name="select" />
+                  <span>Select</span>
+                </button>
+                <button
+                  type="button"
+                  aria-label="Connect request"
+                  className={mode === "connect_request" ? "rl-tool-active" : ""}
+                  aria-pressed={mode === "connect_request"}
+                  onClick={() => dispatch({ type: "SET_MODE", mode: "connect_request" })}
+                >
+                  <ToolbarIcon name="connect" />
+                  <span aria-hidden="true">Connect</span>
+                </button>
+              </div>
+
+              <span className="rl-toolbar-sep" aria-hidden="true" />
+
+              <div className="rl-canvas-toolbar-group">
+                <button
+                  type="button"
+                  disabled={history.undoStack.length === 0}
+                  onClick={() => dispatch({ type: "UNDO" })}
+                  title="Undo (Ctrl+Z)"
+                >
+                  <ToolbarIcon name="undo" />
+                  <span>Undo{history.undoStack.length > 0 ? ` (${history.undoStack.length})` : ""}</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={history.redoStack.length === 0}
+                  onClick={() => dispatch({ type: "REDO" })}
+                  title="Redo (Ctrl+Shift+Z)"
+                >
+                  <ToolbarIcon name="redo" />
+                  <span>Redo</span>
+                </button>
+              </div>
+
+              <span className="rl-toolbar-sep" aria-hidden="true" />
+
+              <div className="rl-canvas-toolbar-group">
+                <button
+                  type="button"
+                  disabled={!selection || selection.kind !== "node" || atNodeLimit || nodeMap.get(selection.id)?.type === "client" || nodeMap.get(selection.id)?.type === "db"}
+                  onClick={() => {
+                    if (selection?.kind === "node") dispatch({ type: "DUPLICATE_NODE", id: selection.id });
+                  }}
+                  title="Duplicate selected component"
+                >
+                  <ToolbarIcon name="duplicate" />
+                  <span>Duplicate</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={
+                    !selection ||
+                    (selection.kind !== "node" && selection.kind !== "edge") ||
+                    (selection.kind === "node" && nodeMap.get(selection.id)?.type === "client")
+                  }
+                  onClick={() => {
+                    if (!selection) return;
+                    if (selection.kind === "node") onRequestDeleteNode(selection.id);
+                    else if (selection.kind === "edge") dispatch({ type: "DISCONNECT_EDGE", id: selection.id });
+                  }}
+                  title="Delete selected item (Del)"
+                >
+                  <ToolbarIcon name="delete" />
+                  <span>Delete</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="rl-toolbar-pill rl-toolbar-pill-overlays">
+              <div className="rl-canvas-toolbar-group">
+                <button
+                  type="button"
+                  aria-label="Routing arrows"
+                  className={overlays.routingArrows ? "rl-tool-active" : ""}
+                  aria-pressed={overlays.routingArrows}
+                  onClick={() => dispatch({ type: "TOGGLE_OVERLAY", overlay: "routingArrows" })}
+                >
+                  <ToolbarIcon name="routing" />
+                  <span aria-hidden="true">Routing</span>
+                </button>
+                <button
+                  type="button"
+                  aria-label="Replica links"
+                  className={overlays.replicaLinks ? "rl-tool-active" : ""}
+                  aria-pressed={overlays.replicaLinks}
+                  onClick={() => dispatch({ type: "TOGGLE_OVERLAY", overlay: "replicaLinks" })}
+                >
+                  <ToolbarIcon name="replicas" />
+                  <span aria-hidden="true">Replicas</span>
+                </button>
+                <button
+                  type="button"
+                  aria-label="Load flow (L)"
+                  className={loadFlowPressed ? "rl-tool-active rl-tool-loadflow" : "rl-tool-loadflow"}
+                  aria-pressed={loadFlowPressed}
+                  onClick={() => setLoadFlowEnabled((v) => !v)}
+                  title="Toggle illustrative load-flow arrows and labels (L)"
+                >
+                  <span className="rl-loadflow-dot" aria-hidden="true" />
+                  <span aria-hidden="true">Load Flow</span>
+                </button>
+              </div>
+              <span className="rl-toolbar-sep" aria-hidden="true" />
+              <span className="rl-canvas-quota" aria-live="polite">
+                {doc.graph.nodes.length}/{REGION_LAB_LIMITS.maxNodes} nodes
+              </span>
+            </div>
+          </div>
+
+          <div
+            ref={stageRef}
+            className={`rl-stage${mode === "connect_request" ? " rl-stage-connect" : ""}`}
           data-rl-dragging={effectiveGesture ? "true" : undefined}
           role="application"
           aria-label="Regional topology stage. Drag background to pan, wheel to zoom, drag components to reposition or move between regions."
@@ -1103,14 +1247,24 @@ function RegionalCanvasInner({
                       markerEnd={isAsync ? "url(#rl-arrow-async)" : "url(#rl-arrow-sync)"}
                     />
                     {animateEdge && edgeBreakers.length === 0 && (
-                      <text
-                        x={midX}
-                        y={midY - 8}
-                        textAnchor="middle"
-                        className="rl-edge-flow-label"
-                      >
-                        {formatFlowRate(flowRps)}
-                      </text>
+                      <g className="rl-edge-flow-pill" transform={`translate(${midX}, ${midY})`}>
+                        <rect
+                          x={-22}
+                          y={-10}
+                          width={44}
+                          height={20}
+                          rx={10}
+                          className="rl-edge-flow-pill-bg"
+                        />
+                        <text
+                          x={0}
+                          y={3.5}
+                          textAnchor="middle"
+                          className="rl-edge-flow-label"
+                        >
+                          {formatFlowRate(flowRps)}
+                        </text>
+                      </g>
                     )}
                     {edgeBreakers.length > 0 && (
                       <g transform={`translate(${midX}, ${midY})`}>
@@ -1174,6 +1328,7 @@ function RegionalCanvasInner({
                     isSelected ? "rl-canvas-node-selected" : "",
                     isConnectSource ? "rl-canvas-node-connect-src" : "",
                     isOutage ? "rl-canvas-node-outage" : "",
+                    diagnosticNodeIds.has(node.id) ? "rl-canvas-node-warn" : "",
                     canBeConnectSource ? "rl-canvas-node-connectable" : "",
                   ]
                     .filter(Boolean)
@@ -1198,10 +1353,20 @@ function RegionalCanvasInner({
                   }}
                 >
                   <span className="rl-canvas-node-icon" aria-hidden="true">
-                    {PALETTE_ICONS[node.type]}
+                    <NodeTypeIcon type={node.type} />
                   </span>
                   <div className="rl-canvas-node-body">
-                    <b title={node.label}>{node.label}</b>
+                    <div className="rl-canvas-node-head">
+                      <b title={node.label}>{node.label}</b>
+                      {diagnosticNodeIds.has(node.id) && (
+                        <span className="rl-canvas-node-warn-icon" aria-hidden="true" title="Component has a validation warning">
+                          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M8 2.2 14.2 13H1.8L8 2.2Z" />
+                            <path d="M8 6.3v3.2M8 11.4h.01" />
+                          </svg>
+                        </span>
+                      )}
+                    </div>
                     <small>
                       {node.type === "connection_pool"
                         ? `pool → ${node.targetDbNodeId}`
@@ -1246,6 +1411,48 @@ function RegionalCanvasInner({
                 </div>
               );
             })}
+            </div>
+          </div>
+
+          <div className="rl-stage-bottom-bar">
+            <div className="rl-toolbar-pill rl-canvas-zoom-pill">
+              <button type="button" onClick={() => zoomBy(1 / 1.2)} aria-label="Zoom out">
+                −
+              </button>
+              <button
+                type="button"
+                onClick={() => dispatch({ type: "SET_VIEWPORT", viewport: { x: 40, y: 60, k: 1 } })}
+                title="Reset zoom to 100%"
+              >
+                {Math.round(viewport.k * 100)}%
+              </button>
+              <button type="button" onClick={() => zoomBy(1.2)} aria-label="Zoom in">
+                +
+              </button>
+              <span className="rl-toolbar-sep" aria-hidden="true" />
+              <button type="button" onClick={handleFit}>
+                Fit
+              </button>
+              <button
+                type="button"
+                className="rl-focus-btn"
+                disabled={!selection}
+                onClick={handleFocusSelected}
+                title="Focus selected component (F)"
+              >
+                Focus selected
+              </button>
+            </div>
+
+            <div className="rl-toolbar-pill rl-canvas-panel-pill">
+              <button type="button" aria-expanded={paletteVisible} aria-controls="region-lab-palette" onClick={() => setPaletteVisible((v) => !v)}>
+                {paletteVisible ? "Hide components" : "Show components"}
+              </button>
+              <label className="rl-palette-width">
+                Palette width
+                <input aria-label="Palette width" type="range" min={180} max={360} step={4} value={paletteWidth} disabled={!paletteVisible} onChange={(e) => setPaletteWidth(Number(e.currentTarget.value))} />
+              </label>
+            </div>
           </div>
         </div>
         {inspector && <div className="rl-inspector-dock">{inspector}</div>}
@@ -1254,7 +1461,7 @@ function RegionalCanvasInner({
       {onBaselineRpsChange && (
         <div className="rl-load-bar" role="region" aria-label="Illustrative baseline traffic load preview">
           <label className="rl-load-slider-label">
-            <span>TOTAL BASELINE TRAFFIC</span>
+            <span>Total baseline traffic</span>
             <input
               type="range"
               aria-label="Total baseline traffic (requests per second)"
@@ -1267,7 +1474,7 @@ function RegionalCanvasInner({
             <strong>{Math.round(doc.workload.baselineRps).toLocaleString("en-US")} rps</strong>
           </label>
           <span className={`rl-load-pill${activeLoadFlow ? " rl-load-pill-on" : ""}`}>
-            {isLoadActive ? "SIMULATION ACTIVE" : activeLoadFlow ? "LOAD FLOW ON" : "LOAD FLOW OFF"}
+            {isLoadActive ? "Simulation active" : activeLoadFlow ? "Load Flow" : "Load Flow off"}
           </span>
           <span className="rl-load-honesty">
             Illustrative flow from configured baseline load — not measured traffic.

@@ -114,16 +114,24 @@ test("53 registry routes, auth forms, palette, drawers, themes, tab restores and
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/new$/);
     await page.goto("/dashboard");
-    for (const [opener, closer, initial] of [["Help for this screen", "Close help", "Close help"], ["AI assistant", "Close concept help", "Ask a concept question"]]) {
+    await page.keyboard.press("Control+k");
+    const palette = page.getByRole("combobox", { name: "Command palette", exact: true });
+    await palette.fill("Ask StressForge Assistant");
+    await palette.press("Enter");
+    await expect(page.getByLabel("Draft a chat question", { exact: true })).toBeFocused();
+    await page.keyboard.press("Escape");
+    for (const [opener, closer, initial] of [["Help for this screen", "Close help", "Close help"], ["StressForge Assistant", "Close chat", "Draft a chat question"]]) {
       for (const closeWith of ["Escape", "button"]) {
         const trigger = page.getByRole("button", { name: opener, exact: true });
         await trigger.click();
         await expect(page.getByLabel(initial, { exact: true })).toBeFocused();
-        if (opener === "AI assistant") {
-          await expect(page.getByRole("complementary", { name: "Concept help" }).getByText("Scripted mock", { exact: true })).toBeVisible();
-          await page.getByLabel("Ask a concept question", { exact: true }).fill("Explain p95");
-          await page.getByRole("button", { name: "Send", exact: true }).click();
-          await expect(page.locator(".ai-msg.assistant")).toBeVisible();
+        if (opener === "StressForge Assistant") {
+          const chat = page.getByRole("complementary", { name: "StressForge Assistant" });
+          await expect(chat).toContainText("Live chat is off");
+          await chat.getByRole("textbox").fill("Explain p95");
+          await expect(chat.getByRole("button", { name: "Send" })).toBeEnabled();
+          await chat.getByRole("button", { name: "Send" }).click();
+          await expect(chat.getByText("Concept Help · Instant")).toBeVisible();
         }
         if (closeWith === "Escape") await page.keyboard.press("Escape");
         else await page.getByRole("button", { name: closer, exact: true }).click();

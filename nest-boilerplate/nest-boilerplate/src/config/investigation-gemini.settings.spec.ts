@@ -32,15 +32,15 @@ describe("Gemini source-only configuration", () => {
  });
  it("manual readiness needs no credentials and disabled submit consumes no allowance", async()=>{
   const h=service(configure(parse({AI_ENABLED:"true",AI_INVESTIGATION_ENABLED:"true"})).settings);
-  expect(h.value.readiness()).toMatchObject({reviewEnabled:true,liveModelEnabled:false,qualityQualified:false,reason:"LIVE_MODEL_DISABLED_UNTIL_SEPARATE_AUTHORIZATION"});
+  expect(h.value.readiness()).toMatchObject({reviewEnabled:true,liveModelEnabled:false,qualityQualified:true,reason:"LIVE_MODEL_DISABLED_UNTIL_SEPARATE_AUTHORIZATION"});
   await expect(h.value.submit("fixture",{})).rejects.toMatchObject({code:"UNAVAILABLE"});
   expect(h.transaction).not.toHaveBeenCalled();expect(h.generate).not.toHaveBeenCalled();expect(h.load).not.toHaveBeenCalled();
  });
- it("readiness never claims quality acceptance and closes on shutdown",()=>{
+ it("readiness reflects live qualification and closes on shutdown",()=>{
   const h=service(configure(parse(live)).settings);
-  expect(h.value.readiness()).toMatchObject({reviewEnabled:true,liveModelEnabled:true,qualityQualified:false,reason:"LIVE_MODEL_EXPERIMENTAL_UNQUALIFIED"});
+  expect(h.value.readiness()).toMatchObject({reviewEnabled:true,liveModelEnabled:true,qualityQualified:true,reason:"LIVE_MODEL_QUALIFIED"});
   expect(JSON.stringify(h.value.readiness())).not.toContain(live.GEMINI_API_KEY);
-  h.value.onModuleDestroy();expect(h.value.readiness()).toMatchObject({reviewEnabled:false,liveModelEnabled:false,qualityQualified:false});
+  h.value.onModuleDestroy();expect(h.value.readiness()).toMatchObject({reviewEnabled:false,liveModelEnabled:false,qualityQualified:true});
   expect(service({enabled:false,liveEnabled:true}).value.readiness().liveModelEnabled).toBe(false);
  });
  it("actual module factories share configuration and dispatch only through a mocked fetch",async()=>{

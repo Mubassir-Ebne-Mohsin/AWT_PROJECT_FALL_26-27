@@ -1,0 +1,63 @@
+{
+  "format": "RL_SV_CONFIRMATORY_STAGE3_PRODUCER_SMOKE_VERIFICATION_R1_3_5",
+  "verifiedAt": "2026-12-29T12:51:31.049Z",
+  "overallVerdict": "PASS_STAGE3_PRODUCER_SMOKE_VERIFIED",
+  "liveProducerCompatibility": "VERIFIED_IN_DISPOSABLE_SMOKE",
+  "stage2bV6BrokerResultSha256": "1f623a32c5e1e7a060bc4823f46be8cfb37844c613e8b2d804e1b4ab4bcfa1f2",
+  "stage3ResultSha256": "1dd22c67b789639bf8adf60b409b5bcb59c50c9932a1e68bdd37119ddbae983a",
+  "bindingIdentity": {
+    "head": "ba246e651c7b4adc1f2ebe364bd28dfeb5819f20",
+    "baselineHash": "aee8700807db15dd172c10ec3eeccd02932ec5fad88c7c581b42f90b8fd8af29",
+    "node": "v24.14.1",
+    "typescript": "5.9.3",
+    "zod": "4.6.7"
+  },
+  "p12RemainsInactive": true,
+  "physicalExecutionAuthorized": false,
+  "attemptsAuthorizedOnP12": 0,
+  "cases": {
+    "eq1Ok": true,
+    "eq1MaxCompactBytes": 895,
+    "eq1SuccessByteBound": 1074,
+    "eq2Ok": true,
+    "eq2RawSuccesses": 67,
+    "eq2RawP95IsNull": true,
+    "eq2CompactBytes": 702,
+    "eq2ErrorByteBound": 748,
+    "eq3Ok": true,
+    "eq3CompactBytes": 896,
+    "eq3PeakJobCommitBytes": 172593152,
+    "eq3PeakJobCommitMiB": 164.6,
+    "eq3CeilingBytes": 201326592,
+    "eq3BrokerKillRequested": false,
+    "eq3BrokerTerminationVerified": true,
+    "eq3OwnedDirExistsAfter": false
+  },
+  "artifactSha256": {
+    "run-stage3-producer-smoke.mjs": "20d607dda8c759fc1fd1cbb371e46470a4a10070cda2ba44e3fab39d74b648a0",
+    "stage3-eq3-worker.mjs": "a5aea9dd0dab09d7cee7edf19a6fa1c40de8ae0d7397ae3cf0464b19e2d97f5a",
+    "stage3-lib.mjs": "40c90f33318851f8c97ee752ff8032aa23253ea1b2e0c261e67627a9866f7727",
+    "stage3-smoke-result.json": "1dd22c67b789639bf8adf60b409b5bcb59c50c9932a1e68bdd37119ddbae983a"
+  },
+  "preservation": {
+    "ok": true,
+    "failures": [],
+    "frozenP12": {
+      "packetSha256": "a72af3d553243c064b41dea7a8466b3b65fdf798730f6a064f635497d3c53f0c",
+      "approvalSha256": "b243cdf479b38ed8dd6e64612e6f41d4511424105d60c375937a1847468e090b",
+      "verificationSha256": "6534b2d89a63f2e64091fdc3cc56d46894841fca78b0b0d8884c88c58f03f598",
+      "pinsPassed": 37,
+      "pinsTotal": 37,
+      "inactiveTemplatesOk": 6,
+      "attemptsAuthorized": 0,
+      "runsAbsent": true
+    },
+    "externalV6DllSha256": "dc936f9380819f0596fdeda6b623e98dce80e39054e4d141599f21b0a5e3a77a",
+    "nativeDirClean": true,
+    "r2BindingBaseline": {
+      "verified": true,
+      "files": 155,
+      "baselineHash": "aee8700807db15dd172c10ec3eeccd02932ec5fad88c7c581b42f90b8fd8af29"
+    }
+  }
+}

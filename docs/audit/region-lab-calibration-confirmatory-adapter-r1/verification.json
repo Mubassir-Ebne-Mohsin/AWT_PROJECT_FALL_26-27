@@ -1,0 +1,156 @@
+{
+  "format": "RL_SV_CONFIRMATORY_ADAPTER_VERIFICATION_R1",
+  "runAt": "2026-12-27T13:34:07.803Z",
+  "overallVerdict": "PASS — SOURCE-ONLY CONFIRMATORY ENGINE ADAPTER VERIFIED WITH SYNTHETIC TEST DOUBLES",
+  "liveProducerCompatibility": "UNVERIFIED",
+  "realEngineInvoked": false,
+  "adapterSha256": "735d83ec106eebdcc226e4a2f2d7402933c6b050e99728c9586ca2b143585e4d",
+  "tests": {
+    "total": 5,
+    "pass": 5,
+    "fail": 0,
+    "skipped": 0,
+    "durationMs": 65016.638
+  },
+  "mutations": {
+    "baselineTimeoutMs": 180000,
+    "syntaxTimeoutMs": 30000,
+    "targetedTimeoutMs": 120000,
+    "baselineDurationMs": 64987,
+    "total": 12,
+    "detectedBehavioral": 12,
+    "survivors": 0,
+    "syntaxErrors": 0,
+    "timeouts": 0,
+    "infraErrors": 0,
+    "minTestsExecuted": 1,
+    "maxTestsExecuted": 1,
+    "totalTestsExecuted": 12,
+    "allDetectedBehavioral": true
+  },
+  "artifacts": {
+    "adapter-tests.tap": "7e2aad2f7e231e3cef92a9936f050fcd3c00e4b759f8d7f7d47e09cdb475934b",
+    "mutations.json": "56e55050a227179ad81ce58a5b314a474d617406bbdb90093248e5dc298fab7e",
+    "adapter.test.mjs": "8cd5f9d79e9797ae4465c033e9e86e56cb9f9dcc14534ffa41119f1f8833df63",
+    "mutation-check.mjs": "f0da07c78b594de741820b15e251f1e1bfe86aee5781a8dafbfe4b8925c1df2a",
+    "run-adapter-verify.mjs": "b348fbb29d6e81a8717a7a3ffcb8d60a92f433c5c946c1ef32437c2f23df74b0"
+  },
+  "beforeFrozen": {
+    "ok": true,
+    "checks": {
+      "p12Packet": {
+        "actual": "a72af3d553243c064b41dea7a8466b3b65fdf798730f6a064f635497d3c53f0c",
+        "match": true
+      },
+      "p12Approval": {
+        "actual": "b243cdf479b38ed8dd6e64612e6f41d4511424105d60c375937a1847468e090b",
+        "match": true
+      },
+      "p12Verification": {
+        "actual": "6534b2d89a63f2e64091fdc3cc56d46894841fca78b0b0d8884c88c58f03f598",
+        "match": true
+      },
+      "r1Report": {
+        "actual": "160d7de757520a1f092de431f92846e9f9698465d3c0ecbf40925f3dfcb80c39",
+        "match": true
+      },
+      "r1Evidence": {
+        "actual": "fee157c1e092576c87bd512ae5d7a451c826f31bb8a525e8705901f1a7970f6b",
+        "match": true
+      },
+      "r2Report": {
+        "actual": "7c38d8ed67e116b8e28b5c605be31a163685350632ea62e06ad0b7f8327772e8",
+        "match": true
+      },
+      "r2Evidence": {
+        "actual": "8d2472d59f1eeb980bed4cf7c7a0a8630e73cf527023f397f4711a577bdcbbd5",
+        "match": true
+      },
+      "r21Report": {
+        "actual": "b567bbb46c52da40d68d4f5138b33430ce5895371536b958aebee757bf58b9b5",
+        "match": true
+      },
+      "r21Evidence": {
+        "actual": "6673b865b983276fa55498e7c6d3640605351c3136144dff5665384635d361a1",
+        "match": true
+      }
+    },
+    "existingP13FilesTotal": 7,
+    "existingP13Bad": 0,
+    "pinsTotal": 37,
+    "badPins": 0,
+    "templatesCount": 6,
+    "badTemplates": 0,
+    "authorized": false,
+    "attemptsAuthorized": 0
+  },
+  "afterFrozen": {
+    "ok": true,
+    "checks": {
+      "p12Packet": {
+        "actual": "a72af3d553243c064b41dea7a8466b3b65fdf798730f6a064f635497d3c53f0c",
+        "match": true
+      },
+      "p12Approval": {
+        "actual": "b243cdf479b38ed8dd6e64612e6f41d4511424105d60c375937a1847468e090b",
+        "match": true
+      },
+      "p12Verification": {
+        "actual": "6534b2d89a63f2e64091fdc3cc56d46894841fca78b0b0d8884c88c58f03f598",
+        "match": true
+      },
+      "r1Report": {
+        "actual": "160d7de757520a1f092de431f92846e9f9698465d3c0ecbf40925f3dfcb80c39",
+        "match": true
+      },
+      "r1Evidence": {
+        "actual": "fee157c1e092576c87bd512ae5d7a451c826f31bb8a525e8705901f1a7970f6b",
+        "match": true
+      },
+      "r2Report": {
+        "actual": "7c38d8ed67e116b8e28b5c605be31a163685350632ea62e06ad0b7f8327772e8",
+        "match": true
+      },
+      "r2Evidence": {
+        "actual": "8d2472d59f1eeb980bed4cf7c7a0a8630e73cf527023f397f4711a577bdcbbd5",
+        "match": true
+      },
+      "r21Report": {
+        "actual": "b567bbb46c52da40d68d4f5138b33430ce5895371536b958aebee757bf58b9b5",
+        "match": true
+      },
+      "r21Evidence": {
+        "actual": "6673b865b983276fa55498e7c6d3640605351c3136144dff5665384635d361a1",
+        "match": true
+      }
+    },
+    "existingP13FilesTotal": 7,
+    "existingP13Bad": 0,
+    "pinsTotal": 37,
+    "badPins": 0,
+    "templatesCount": 6,
+    "badTemplates": 0,
+    "authorized": false,
+    "attemptsAuthorized": 0
+  },
+  "preservation": {
+    "archivesTotal": 14,
+    "archivesFilesTotal": 365,
+    "badArchives": 0,
+    "protectedTotal": 599,
+    "protectedBad": 0,
+    "v6Sha256": "dc936f9380819f0596fdeda6b623e98dce80e39054e4d141599f21b0a5e3a77a",
+    "v6Matches": true,
+    "v9PinsTotal": 21,
+    "v9Bad": 0,
+    "followupRecordsCount": 912,
+    "empiricalAnalysisSha256": "267a4f2749d024c2d34befaf07608c289e10577a0fb0fd2bc7c4a6bd0d09bf1d",
+    "empiricalAnalysisMatches": true,
+    "attemptSlot3Absent": true,
+    "designVerifier": {
+      "designSha256": "a242cc97077bb4840dc33ecf03dbab3df6cfa9e94d6d3b1eb6a2da915b573bac",
+      "checksPassed": 27,
+      "invalidDesignsRejected": 45
+    }
+  }
+}

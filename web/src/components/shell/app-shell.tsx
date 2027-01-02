@@ -59,7 +59,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const { ui, setUI, closeSystem } = useUi();
-  const { status } = useAuth();
+  const { status, user } = useAuth();
   const resolved = useMemo(() => resolveRoute(pathname), [pathname]);
   const mainRef = useRef<HTMLElement | null>(null);
   const stateRef = useRef({ ui, status, pathname });
@@ -156,7 +156,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         // Modals handle their own Escape; this closes the non-modal layers.
         if (u.palette || u.shortcuts || u.feedback) return;
         if (u.userMenu || u.navMenu || u.dev) setUI({ userMenu: false, navMenu: false, dev: false });
-        else if (u.ai || u.help) setUI({ ai: false, help: false });
+        else if (u.ai || u.help) setUI({ ai: null, help: false });
         return;
       }
       if (isTyping(document.activeElement) || mod || e.altKey) return;
@@ -166,7 +166,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         return;
       }
       if (k === ".") {
-        if (st === "authed") setUI({ ai: !u.ai, help: false });
+        if (st !== "loading") setUI({ ai: u.ai === "chat" ? null : "chat", help: false });
         return;
       }
       if (gAt && Date.now() - gAt < 1200) {
@@ -208,7 +208,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </Suspense>
         )}
       </main>
-      {ui.ai && status === "authed" && <AiPanel />}
+      {status !== "loading" && <AiPanel key={user?.id ?? "offline-guest"} signedIn={status === "authed" && !!user} />}
       {ui.help && !ui.ai && <HelpDrawer resolved={resolved} />}
       {ui.palette && <CommandPalette />}
       {ui.shortcuts && <ShortcutsSheet />}

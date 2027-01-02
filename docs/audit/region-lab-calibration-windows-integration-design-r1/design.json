@@ -1,0 +1,331 @@
+{
+  "format": "RL_SV_CONFIRMATORY_WINDOWS_INTEGRATION_DESIGN_R1",
+  "version": "RL-SV-WIN-INT-DESIGN-R1",
+  "createdAt": "2026-12-28",
+  "status": "DESIGN_ONLY_INACTIVE",
+  "liveOsEnforcement": "UNVERIFIED",
+  "liveProducerCompatibility": "UNVERIFIED",
+  "authorization": {
+    "nativeCompilationAuthorized": false,
+    "nativeLoadingAuthorized": false,
+    "processLaunchAuthorized": false,
+    "jobObjectCreationAuthorized": false,
+    "liveEngineAuthorized": false,
+    "physicalExecutionAuthorized": false,
+    "packetActivationAuthorized": false,
+    "attemptsAuthorized": 0,
+    "automaticRetry": false
+  },
+  "baselinePins": {
+    "r123VerificationJson": {
+      "path": "docs/audit/region-lab-calibration-confirmatory-observer-watchdog-r1.2.3/verification.json",
+      "sha256": "d0af8d863f6ed8a5e68eb76cfcf395c19e727d8d0918ae06dbfc6aca9165d188"
+    },
+    "r123Report": {
+      "path": "docs/REGION-LAB-CALIBRATION-CONFIRMATORY-OBSERVER-WATCHDOG-R1.2.3.md",
+      "sha256": "fdf0327a193af4c188b0430510b0877cbbeb01fbcbfedf12430b83d5f981f2dd"
+    },
+    "ownedHostTreeV6Cs": {
+      "path": "calibration/region-lab/pilots/owned-host-v6-source/OwnedHostTreeV6.cs",
+      "sha256": "18a5d4374f0e985149c532f774787b307c65792bd4cb849acda2236ebc3789db"
+    },
+    "v6QualResult": {
+      "path": "docs/audit/region-lab-owned-host-v6-qual/qual-result.json",
+      "sha256": "c50286fddae5f7470c821431e1bfa15dd1d152791f33143bcf0ee3cf3ce59311"
+    },
+    "qualifiedV6Dll": {
+      "externalPath": "C:\\Users\\mubas\\AppData\\Local\\Temp\\stressforge-rl-v6-build-v2-b1ba893f9bd095d43b6228838d7f3e0f\\stressforge-owned-host-v6.dll",
+      "sha256": "dc936f9380819f0596fdeda6b623e98dce80e39054e4d141599f21b0a5e3a77a"
+    },
+    "pinnedCscExe": {
+      "externalPath": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe",
+      "sha256": "eca02e6b15cde93009a59a3d129d5a77fb5008f2e1cf62cf573b6737c747ecc3"
+    },
+    "pinnedNodeExe": {
+      "sha256": "58e74bf02fc5bbacc41dcb8bef089961cd5bddd37830b87784e4fc624d145d1f"
+    },
+    "pinnedPowerHelper": {
+      "path": "calibration/region-lab/native/timing-r2-win32-power-status-v2.exe",
+      "sha256": "78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a91"
+    },
+    "frozenP12": {
+      "packetJson": {
+        "path": "docs/audit/region-lab-calibration-confirmatory-exec-r1/packet.json",
+        "sha256": "a72af3d553243c064b41dea7a8466b3b65fdf798730f6a064f635497d3c53f0c"
+      },
+      "approvalJson": {
+        "path": "docs/audit/region-lab-calibration-confirmatory-exec-r1/approval.confirmatory.json",
+        "sha256": "b243cdf479b38ed8dd6e64612e6f41d4511424105d60c375937a1847468e090b"
+      },
+      "verificationJson": {
+        "path": "docs/audit/region-lab-calibration-confirmatory-exec-r1/verification.json",
+        "sha256": "6534b2d89a63f2e64091fdc3cc56d46894841fca78b0b0d8884c88c58f03f598"
+      }
+    }
+  },
+  "unchangedLimits": {
+    "maxEngineWallMs": 45000,
+    "cleanupMaxMs": 30000,
+    "maxOfflineInvocationWallMs": 300000,
+    "reserveOfflineWallMs": 75000,
+    "supervisorAckAllowanceMs": 5000,
+    "maxSingleWorkMs": 300000,
+    "maxResultBytes": 2097152,
+    "maxCumulativeStudyBytes": 67108864,
+    "maxMetadataBytesPerInvocation": 65536,
+    "maxOfflineRecordBytes": 16384,
+    "minAvailableBeforeMiB": 2048,
+    "minAvailableDuringMiB": 1536,
+    "minLogicalCpus": 4,
+    "acRequired": true,
+    "monitorIntervalMs": 500,
+    "monitorMaxGapMs": 1000,
+    "candidateSuiteTimeoutMs": 180000,
+    "watchdogSuiteTimeoutMs": 180000,
+    "mutationBaselineTimeoutMs": 180000,
+    "syntaxCheckTimeoutMs": 30000,
+    "targetedMutationTimeoutMs": 120000,
+    "nodeOldSpaceMiB": 256,
+    "testConcurrency": 1
+  },
+  "contracts": {
+    "windowsParentWatchdogAndV6Containment": {
+      "id": "CONTRACT-1",
+      "brokerArchitecture": "Pinned 64-bit .NET Framework 4.0 CLR broker executable compiled later under separate authorization using pinned csc.exe (eca02e6b...), loading the unchanged qualified V6 DLL (dc936f93...) after SHA-256 verification and exposing an NDJSON stdin/stdout control channel to the Node.js parent (parent-watchdog.mjs / runSupervisedOfflineSlot).",
+      "expectedV6JobLimits": {
+        "flagsHex": "0x2308",
+        "flags": 8968,
+        "killOnJobClose": true,
+        "jobCommitBytes": 268435456,
+        "processCommitBytes": 268435456,
+        "activeProcessLimit": 2
+      },
+      "childNodeRuntime": {
+        "expectedNodeExeSha256": "58e74bf02fc5bbacc41dcb8bef089961cd5bddd37830b87784e4fc624d145d1f",
+        "maxOldSpaceSizeMiB": 128,
+        "maxObservedPeakJobCommitBytes": 201326592,
+        "allowedEnvVars": ["SystemRoot", "WINDIR", "TEMP", "TMP"],
+        "tempMustResideInsideOwnedDirectory": true,
+        "maxCommandLineChars": 32766
+      },
+      "stdioFraming": {
+        "stdin": "NUL",
+        "stdoutFileMode": "CREATE_NEW_FILE_SHARE_READ",
+        "stderrFileMode": "CREATE_NEW_FILE_SHARE_READ",
+        "maxResultFrameBytes": 2097152,
+        "noPathsOrCommandsOnTransport": true,
+        "singleResultFrameOnExit": true
+      },
+      "dualTimerPolicy": {
+        "workTimeoutMs": 45000,
+        "cleanupTimeoutMs": 30000,
+        "parentAuthoritativeClock": "process.hrtime.bigint() monotonic latched",
+        "brokerTimerRole": "secondary safety net matching workTimeoutMs and cleanupTimeoutMs",
+        "progressExtendsDeadline": false,
+        "delayedWakeupExtendsCleanup": false
+      },
+      "ndjsonProtocol": {
+        "commands": [
+          "open_suspended",
+          "resume",
+          "snapshot",
+          "terminate_tree",
+          "release",
+          "verify_bindings"
+        ],
+        "events": [
+          "suspended_ready",
+          "tree_change",
+          "exit",
+          "broker_error"
+        ],
+        "requiredCorrelationField": "token"
+      },
+      "livePortRegistration": {
+        "registryMechanism": "module-private WeakMap requiring liveWin32Qualified === true and syntheticTestOnly !== true",
+        "keepR123SyntheticGuardsLocked": true,
+        "preAndPostVerifyTargets": [
+          "qualifiedV6Dll",
+          "pinnedNodeExe",
+          "brokerExecutable",
+          "pinnedPowerHelper",
+          "protectedV2EngineSources"
+        ]
+      },
+      "failurePolicy": {
+        "brokerCrashOrDisconnect": "Retain study.lock.json, mark CLEANUP_UNCERTAIN, kernel KILL_ON_JOB_CLOSE tears down child tree, reject continuation and retry",
+        "exitCodeBeforeHasExited": "Never call OwnedTree.ExitCode until HasExited === true",
+        "tempRemovalProof": "Broker removes exclusive per-role ownedDirectory only after CloseVerified() and corroborates absence via stat + readdir before setting tempRemoved: true"
+      }
+    },
+    "windowsProtectedFilePinProvider": {
+      "id": "CONTRACT-2",
+      "contractVersion": "RL_SV_CONFIRMATORY_COLLECTION_PIN_V1",
+      "okToken": "PIN_INTACT_CONFIRMED",
+      "helperArchitecture": "Pinned 64-bit .NET Framework 4.0 CLR helper compiled later under separate authorization using pinned csc.exe (zero C++/N-API toolchain).",
+      "win32CreateFileW": {
+        "dwDesiredAccessHex": "0x80000000",
+        "dwDesiredAccessName": "GENERIC_READ",
+        "dwShareModeHex": "0x00000001",
+        "dwShareModeName": "FILE_SHARE_READ",
+        "allowFileShareWrite": false,
+        "allowFileShareDelete": false,
+        "dwCreationDisposition": 3,
+        "dwCreationDispositionName": "OPEN_EXISTING",
+        "dwFlagsAndAttributesHex": "0x00200080",
+        "dwFlagsAndAttributesNames": ["FILE_FLAG_OPEN_REPARSE_POINT", "FILE_ATTRIBUTE_NORMAL"]
+      },
+      "identityVerification": {
+        "win32Apis": ["GetFileInformationByHandle", "GetFinalPathNameByHandleW"],
+        "rejectReparsePoints": true,
+        "verifyFinalPathEqualsCanonical": true,
+        "pairWithReadOnlyNodeFd": true,
+        "pairedFdIdentityFields": ["dev", "ino", "size"],
+        "checkStages": ["AFTER_OPEN", "BEFORE_UNLINK", "AFTER_UNLINK"],
+        "fileWriteAttributesDisclosure": "FILE_SHARE_READ blocks DELETE/unlink/rename and FILE_WRITE_DATA/FILE_APPEND_DATA; attribute/metadata changes are detected independently via GetFileInformationByHandle, lstatSync, and full collection SHA-256 re-hash."
+      },
+      "syncBridge": {
+        "mechanism": "worker_threads + SharedArrayBuffer + Atomics.wait",
+        "maxWaitMs": 5000,
+        "helperSelfDestructWatchdogMs": 30000,
+        "onTimeoutOrHelperCrash": "Fail closed, do not unlink raw stdout, retain durable write-ahead raw reservation and study.lock.json"
+      },
+      "trustRegistry": {
+        "registry": "module-private TRUSTED_PIN_PROVIDERS WeakMap in storage-store.mjs",
+        "requiredFlags": {
+          "liveWin32Qualified": true,
+          "syntheticTestOnly": false,
+          "guaranteesNonDeletableReadLock": true,
+          "guaranteesNonWritableReadLock": true
+        }
+      }
+    },
+    "boundedQualificationAndPromotionGates": {
+      "id": "CONTRACT-3",
+      "hostPreconditions": {
+        "minAvailableBeforeMiB": 2048,
+        "minAvailableDuringMiB": 1536,
+        "minLogicalCpus": 4,
+        "acStatus": "Online",
+        "monitorIntervalMs": 500,
+        "monitorMaxGapMs": 1000,
+        "maxArtifactBytes": 67108864,
+        "architecture": "x64",
+        "automaticRetry": false
+      },
+      "watchdogAndV6Cases": [
+        { "id": "W-Q1", "title": "Clean bounded role exits 0, reads valid <= 2 MiB frame, zero surviving PIDs, temp removed, PeakJobCommitBytes <= 192 MiB" },
+        { "id": "W-Q2", "title": "Hung role terminated at 45,000 ms work budget, job verified empty within 30,000 ms cleanup, no continuation grant" },
+        { "id": "W-Q3", "title": "Surviving grandchild/descendant inside Job terminated before CloseVerified(), active == 0, pids == []" },
+        { "id": "W-Q4", "title": "Third concurrent process blocked by ActiveProcessLimit = 2" },
+        { "id": "W-Q5", "title": "Stdout frame > 2,097,152 bytes rejected fail-closed without buffering unbounded memory" },
+        { "id": "W-Q6", "title": "Simulated broker crash triggers kernel KILL_ON_JOB_CLOSE tear-down and retains study.lock.json" },
+        { "id": "W-Q7", "title": "PeakJobCommitBytes stays <= 201,326,592 bytes (192 MiB) under --max-old-space-size=128 without loosening 256 MiB Job cap" },
+        { "id": "W-Q8", "title": "Pre- and post-role port.verify() hash tamper on V6 DLL/node.exe/engine file rejects with BINDING_UNVERIFIED / FINAL_BINDING_FAILED" }
+      ],
+      "win32PinCases": [
+        { "id": "P-Q1", "title": "CreateFileW(GENERIC_READ, FILE_SHARE_READ) pin allows concurrent read-only Node fd matching (dev, ino, size)" },
+        { "id": "P-Q2", "title": "Concurrent unlinkSync while pinned fails with EBUSY/sharing violation and file remains intact" },
+        { "id": "P-Q3", "title": "Concurrent renameSync while pinned fails with EBUSY/sharing violation and file remains at canonical path" },
+        { "id": "P-Q4", "title": "Concurrent write/truncate while pinned fails with EBUSY/sharing violation and SHA-256 unchanged" },
+        { "id": "P-Q5", "title": "Junction/symlink/reparse collection path or ancestor rejected fail-closed" },
+        { "id": "P-Q6", "title": "Helper crash/timeout fails closed without deleting raw stdout; clean release() drops lock and permits safe post-commit ops" }
+      ],
+      "liveProducerSmokeCases": [
+        { "id": "E-Q1", "title": "Single-record simulateRegionalV2 C/M and C/D parity satisfies P13 8-key metrics and <= 1,074 B SUCCESS bound" },
+        { "id": "E-Q2", "title": "Low-sample (< 1,000 successes) p95Ms: null maps to PRODUCER_METRICS_INVALID (never 0) and <= 748 B ERROR bound" },
+        { "id": "E-Q3", "title": "Live smoke runs inside qualified V6 Job and logs PeakJobCommitBytes <= 192 MiB" }
+      ],
+      "stagedAuthorizationOrder": [
+        "1. Independent read-only review of this Windows integration design (R1)",
+        "2. Separate owner authorization to compile & qualify the .NET CLR V6 broker and Win32 pin helper (disposable temp dirs only, 1 attempt each, no auto-retry)",
+        "3. Separate owner authorization for live producer smoke check (E-Q1..E-Q3) under V6 containment",
+        "4. Freeze & independently review a fresh INACTIVE confirmatory packet replacing BLOCKED P12",
+        "5. Per-batch owner authorization for physical fit-1/fit-2/heldout-1..3 and offline-1..2 slots"
+      ]
+    }
+  },
+  "gaps": [
+    {
+      "id": "GAP-1",
+      "severity": "HIGH",
+      "area": "Runtime ABI boundary",
+      "sourceRef": "calibration/region-lab/pilots/owned-host-v6-source/OwnedHostTreeV6.cs:245",
+      "description": "Qualified V6 host is a 64-bit .NET Framework 4.0 managed DLL (StressForge.RegionPilot.HostV6.OwnedTree), whereas R1.2.3 parent-watchdog.mjs is Node.js ESM with no CLR binding.",
+      "resolution": "Introduce a thin pinned 64-bit CLR broker executable (compiled later via pinned csc.exe) loading unchanged qualified V6 DLL after SHA-256 check over NDJSON stdin/stdout.",
+      "linkedQualificationCases": ["W-Q1", "W-Q8"]
+    },
+    {
+      "id": "GAP-2",
+      "severity": "HIGH",
+      "area": "Stdio transport vs bounded frame",
+      "sourceRef": "calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.2.3/parent-watchdog.mjs:136",
+      "description": "OwnedTree uses exclusive CREATE_NEW file-based stdout/stderr (FILE_SHARE_READ) and NUL stdin, while observeOwnedRole expects a single bounded UTF-8 event.frame (<= 2 MiB) on exit with no file paths on transport.",
+      "resolution": "Broker reads child stdout file bounded to 2,097,152 bytes + 1 sentinel byte after exit, validates UTF-8, and emits event.frame over NDJSON without sending filesystem paths or commands.",
+      "linkedQualificationCases": ["W-Q1", "W-Q5"]
+    },
+    {
+      "id": "GAP-3",
+      "severity": "HIGH",
+      "area": "Sync/polling API vs async event protocol",
+      "sourceRef": "calibration/region-lab/pilots/owned-host-v6-source/OwnedHostTreeV6.cs:492",
+      "description": "OwnedTree exposes synchronous polling properties (ActiveProcesses, ProcessIds, RootExited, HasExited, ExitCode which throws before HasExited) and an internal System.Threading.Timer, while observeOwnedRole uses async callbacks and dual deadlines.",
+      "resolution": "Broker runs bounded poll loop (10 ms idle), emits tree_change/exit events, never reads ExitCode before HasExited, coordinates dual timers (45 s work / 30 s cleanup), and verifies temp directory deletion after CloseVerified().",
+      "linkedQualificationCases": ["W-Q2", "W-Q3", "W-Q6"]
+    },
+    {
+      "id": "GAP-4",
+      "severity": "MEDIUM",
+      "area": "Environment allowlist & argv ceiling",
+      "sourceRef": "calibration/region-lab/pilots/owned-host-v6-source/OwnedHostTreeV6.cs:316",
+      "description": "OwnedTree.EnvironmentBlock permits only 4 exact env vars (SystemRoot, WINDIR, TEMP, TMP inside ownedDirectory) and limits argv to 32,766 chars.",
+      "resolution": "Pass offline role descriptor via read-only JSON file inside ownedDirectory, set only the 4 allowed env vars, and verify pinned Node v24 starts cleanly under that minimal environment.",
+      "linkedQualificationCases": ["W-Q1"]
+    },
+    {
+      "id": "GAP-5",
+      "severity": "HIGH",
+      "area": "Synthetic-only guard lock",
+      "sourceRef": "calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.2.3/parent-watchdog.mjs:44",
+      "description": "observeOwnedRole and runSupervisedOfflineSlot (runner.mjs:2092) reject any non-synthetic port/scheduler. R1.2.3 must remain locked.",
+      "resolution": "In a future post-R1.2.3 live-qualified candidate, add a module-private WeakMap registry requiring liveWin32Qualified === true plus pre/post port.verify() re-hashing DLL, node.exe, broker, power helper, and v2/ engine files.",
+      "linkedQualificationCases": ["W-Q8"]
+    },
+    {
+      "id": "GAP-6",
+      "severity": "HIGH",
+      "area": "256 MiB committed memory ceiling",
+      "sourceRef": "calibration/region-lab/pilots/owned-host-v6-source/OwnedHostTreeV6.cs:248",
+      "description": "OwnedTree enforces 256 MiB committed virtual memory (JobMemoryLimit & ProcessMemoryLimit = 268,435,456 B, flags 0x2308), whereas Node.js --max-old-space-size=256 plus V8/runtime commit overhead exceeds 256 MiB.",
+      "resolution": "Launch offline child with --max-old-space-size=128 (without weakening the 256 MiB Job cap) and require PeakJobCommitBytes <= 201,326,592 B (192 MiB) from OwnedTree.GetLimits().",
+      "linkedQualificationCases": ["W-Q1", "W-Q7", "E-Q3"]
+    },
+    {
+      "id": "GAP-7",
+      "severity": "CRITICAL",
+      "area": "Windows protected-file pin provider missing",
+      "sourceRef": "calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.2.3/storage-store.mjs:739",
+      "description": "TRUSTED_PIN_PROVIDERS has no live Win32 provider, and Node fs.openSync(p, 'r') opens with FILE_SHARE_READ|WRITE|DELETE via libuv so it cannot block unlink/rename/write on Windows.",
+      "resolution": "Implement a pinned 64-bit .NET helper using CreateFileW(GENERIC_READ, FILE_SHARE_READ, OPEN_EXISTING, FILE_FLAG_OPEN_REPARSE_POINT) paired with same-identity (dev, ino, size) Node fd, verified with GetFileInformationByHandle + GetFinalPathNameByHandleW across AFTER_OPEN/BEFORE_UNLINK/AFTER_UNLINK.",
+      "linkedQualificationCases": ["P-Q1", "P-Q2", "P-Q3", "P-Q4", "P-Q5", "P-Q6"]
+    },
+    {
+      "id": "GAP-8",
+      "severity": "HIGH",
+      "area": "Live independent completionObserver unimplemented",
+      "sourceRef": "calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.2.3/runner.mjs:1126",
+      "description": "Live runs require a non-synthetic completionObserver function measuring post-ack elapsed time <= 5,000 ms; only createSyntheticTestObserver exists today.",
+      "resolution": "Outer standalone supervisor owns monotonic clock origin, independently verifies persisted artifacts after child exit, checks observedPostAckElapsedMs <= 5,000 ms, writes observer-ack.json + continuation-grant.json, and emits inactive continuation proposals.",
+      "linkedQualificationCases": ["W-Q1", "W-Q2"]
+    },
+    {
+      "id": "GAP-9",
+      "severity": "MEDIUM",
+      "area": "Synchronous storage-store pin API vs out-of-process helper",
+      "sourceRef": "calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.2.3/storage-store.mjs:1423",
+      "description": "disposeAfterVerifiedCommit invokes acquireReadPin, assertPinIntact, and release synchronously, whereas an out-of-process Win32 pin helper uses async IPC.",
+      "resolution": "Bridge helper IPC via worker_threads + SharedArrayBuffer + Atomics.wait capped at 5,000 ms per op, plus a 30,000 ms helper self-destruct watchdog so hangs or crashes fail closed without deleting raw stdout.",
+      "linkedQualificationCases": ["P-Q6"]
+    }
+  ]
+}

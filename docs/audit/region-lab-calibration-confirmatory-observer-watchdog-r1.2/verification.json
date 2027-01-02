@@ -1,0 +1,150 @@
+{
+  "format": "RL_SV_CONFIRMATORY_OBSERVER_WATCHDOG_VERIFICATION_R1_2",
+  "verifiedAt": "2026-12-28T12:10:08.467Z",
+  "overallVerdict": "PASS — SOURCE-ONLY R1.2 PARENT WATCHDOG & RUNNER VERIFIED WITH SYNTHETIC DOUBLES",
+  "liveOsEnforcement": "UNVERIFIED",
+  "liveProducerCompatibility": "UNVERIFIED",
+  "realEngineInvoked": false,
+  "realProcessesSpawned": false,
+  "jobObjectsCreated": false,
+  "syntaxChecks": {
+    "total": 10,
+    "pass": 10,
+    "fail": 0
+  },
+  "candidateTests": {
+    "file": "candidate-final.tap",
+    "provenance": "CODEX_POST_EDIT_RUN",
+    "newerThanAllCandidateSources": true,
+    "total": 47,
+    "pass": 47,
+    "fail": 0,
+    "skipped": 0,
+    "durationMs": 122720.9414
+  },
+  "watchdogTests": {
+    "file": "watchdog-final.tap",
+    "provenance": "ANTIGRAVITY_FINAL_VERIFICATION_RUN",
+    "total": 18,
+    "pass": 18,
+    "fail": 0,
+    "skipped": 0,
+    "durationMs": 58937.3345
+  },
+  "mutations": {
+    "file": "mutations-run3.json",
+    "provenance": "CODEX_RUN_HASH_MATCHED_TO_DISK",
+    "rules": {
+      "heapMiB": 256,
+      "concurrency": 1,
+      "baselineTimeoutMs": 180000,
+      "syntaxTimeoutMs": 30000,
+      "targetedTimeoutMs": 120000
+    },
+    "baselinePassed": true,
+    "baselineDurationMs": 34230,
+    "total": 27,
+    "detectedBehavioral": 27,
+    "kinds": {
+      "BEHAVIORAL": 27
+    },
+    "sourceHashMatchesDisk": {
+      "watchdog.test.mjs": true,
+      "parent-watchdog.mjs": true,
+      "runner.mjs": true,
+      "v6-host-adapter.mjs": true
+    },
+    "allSourceHashesMatchDisk": true,
+    "allDetectedBehavioral": true
+  },
+  "retainedEarlierRuns": [
+    "candidate-initial.tap",
+    "candidate-run2.tap",
+    "watchdog-initial.tap",
+    "watchdog-integration1.tap",
+    "watchdog-integration2.tap",
+    "watchdog-expand1.tap",
+    "watchdog-rescue.tap",
+    "mutations-run1.json",
+    "mutations.json"
+  ],
+  "candidateHashes": {
+    "confirmatory.test.mjs": "34928d0cff688fc8379e803dc90d843149b4a2d34822d468dbcf1e78a1169724",
+    "contract.mjs": "61be234cff77fa7f7c21d33a6dcd89ed18e10e4db04766502ea77a6770b0e56e",
+    "engine-adapter.mjs": "5d0b79981620f52662e7055e4ed906dd9db2b74cc8cbe384ad2ebba6199c3449",
+    "evaluator.mjs": "8d139610dfc083f3df5a03b9231394f3aa7e69ca8acce12ff23b9d666f97b32d",
+    "parent-watchdog.mjs": "39003f0505f64115c258c7408468d5602b0ce62df799061ebfd52b563db5ce75",
+    "planner.mjs": "15c6cfe0facc5ac5246cfd72b6503a54cfb248dd84a666f4607c341216d82652",
+    "pooled-fit.mjs": "ee72f3f28c277876ef4d2903b5df9f562647482fae7efca4ee66cd32f5f0571d",
+    "runner.mjs": "96d9f347ca9480e7aa90acee779fb8a05c01c8392d9ab234c3c809e918de61b5",
+    "storage-store.mjs": "eb88f0b8653d2426c815b7990e004e2a905fdb95f56eac868b9675abd0361430",
+    "v6-host-adapter.mjs": "485952977ea98022cd45d9a101dd867269b2cc85ac2431d92c5c524e21e0dfda"
+  },
+  "auditArtifactHashes": {
+    "baseline.json": "415944ed36ec447fe9532d79c6ddda9f92b319a47404bc71eb7ea8955b57f32a",
+    "candidate-final.tap": "493d22eb9a80c30b06f5d94d2f3d8dad6b293b0dcc830b52733ae32c1f546445",
+    "candidate-initial.tap": "5cb31f569db8993554cb9734debe9886a385d881fdd480e9710e2e920785e600",
+    "candidate-run2.tap": "a4726d32a429ae61061211ad6b6b086db5dd9033608a44360ed4cf234b58daab",
+    "fault-matrix.mjs": "f67ac2d04dca44cfa7bc5f0060b5e4b0c4ca9d5e000bd24605a3d65f78979cca",
+    "fixtures.mjs": "9cb20248494ea5bca9a17881b7d7b92eb1e80578465c2735958a660c7363b879",
+    "mutation-check-initial.txt": "d3d7d7f8a37e732010a032b5e8b44d4d0692d65ca0b209ff97e920e222241e5a",
+    "mutation-check.mjs": "f0586d25ea2a7745fa46c066447f75cf72197820975d5465680ee5490ada6b0a",
+    "mutations-run1.json": "a45120e5e77d43d7d5c0383803ff3547e12f51a9005be6aacf92927dd2ff0be7",
+    "mutations-run3.json": "77e07d10f6ff8159a76233f6b7f184bb736f24d5e8d42a971422383733b4bad3",
+    "mutations.json": "ccd342ca28bfd42952c77c93bf3ac119c511c463a98c455341729018e7daa4d6",
+    "verify-preservation.mjs": "350831ff7a9ef4afac6a37b099d471e389da88e5ac7d10cdd9c0b6bca44c83ad",
+    "watchdog-expand1.tap": "a06e767c3c328f77db9da68bf34977e5e47a86b7bdb927fb24816d505d834490",
+    "watchdog-final.tap": "08782a4f7917e0a32de41b241c9b5a002ab0620f30f79d0660ef009ab5b4a882",
+    "watchdog-initial.tap": "8ad9f118561df022aaf68e629f5ea55cf817836f6ddfde4132af1ec56903b0f6",
+    "watchdog-integration1.tap": "cb49d4cad10dd0e845f1f053689ad0be688b840574ae3a1b57f5856ce5d48af3",
+    "watchdog-integration2.tap": "4062df9d1d22b6c3b768c5baf76fdd490610939cb7d6464c961e209908718d76",
+    "watchdog-rescue.tap": "df64a30b9e7568367f53c7b2e24e13602156d73d1ebd0da2519c3a166ae970d4",
+    "watchdog.test.mjs": "7ce354dd50f172022da5f82ea74efb430af94bad445fc558db825ce342c5b97f"
+  },
+  "preservationVerification": {
+    "packetSha256": "a72af3d553243c064b41dea7a8466b3b65fdf798730f6a064f635497d3c53f0c",
+    "baseline": {
+      "ok": true,
+      "candidateTotal": 8,
+      "candidateBad": 0,
+      "auditTotal": 10,
+      "auditBad": 0,
+      "reviewedTotal": 17,
+      "reviewedBad": 0,
+      "p12Bad": 0,
+      "pinsTotal": 37,
+      "badPins": 0,
+      "templatesCount": 6,
+      "badTemplates": 0,
+      "authorized": false,
+      "attemptsAuthorized": 0,
+      "runsAbsent": true,
+      "attemptsAbsent": true
+    },
+    "preservation": {
+      "archivesTotal": 14,
+      "archivesFilesTotal": 365,
+      "badArchives": 0,
+      "protectedTotal": 599,
+      "protectedBad": 0,
+      "v6Sha256": "dc936f9380819f0596fdeda6b623e98dce80e39054e4d141599f21b0a5e3a77a",
+      "v6Matches": true,
+      "v9PinsTotal": 21,
+      "v9Bad": 0,
+      "followupRecordsCount": 912,
+      "empiricalAnalysisSha256": "267a4f2749d024c2d34befaf07608c289e10577a0fb0fd2bc7c4a6bd0d09bf1d",
+      "empiricalAnalysisMatches": true,
+      "attemptSlot3Absent": true,
+      "designVerifier": {
+        "designSha256": "a242cc97077bb4840dc33ecf03dbab3df6cfa9e94d6d3b1eb6a2da915b573bac",
+        "checksPassed": 27,
+        "invalidDesignsRejected": 45
+      }
+    },
+    "changed": []
+  },
+  "takeoverProvenance": {
+    "author": "Codex (stopped after mutations-run3.json 27/27 BEHAVIORAL before finalization)",
+    "finalizer": "Antigravity (owner-authorized Option 1 takeover; zero edits to Codex R1.2 candidate source files)"
+  }
+}

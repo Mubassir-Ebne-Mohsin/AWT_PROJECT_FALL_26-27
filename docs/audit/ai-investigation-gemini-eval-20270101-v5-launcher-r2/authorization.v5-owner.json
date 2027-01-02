@@ -1,0 +1,49 @@
+{
+  "format": "stressforge-ai-investigation-v5-owner-authorization-v1",
+  "scope": "V5_SYNTHETIC_INVESTIGATION_EVALUATION_ONLY",
+  "ownerAuthorizationTimestampUtc": "2027-01-01T07:23:47Z",
+  "packetId": "eval-gemini-35-flash-lite-20270101-v5",
+  "packetSha256": "408eb420dfcd3862bab197af6d1da5fb43d7183e1e5f695558803b58609fe2b6",
+  "corpusSha256": "5b970ad43fd06309f95622c4f4465632c703ced96a269097d75ca99646e7a140",
+  "launcherR1ManifestSha256": "74fba75d86b60516d27251f8d332f03d7c9821fc830099b30c8772c41a84b3e5",
+  "model": "gemini-3.5-flash-lite",
+  "project": "stressforge-local",
+  "scheduledUtcDates": [
+    "2027-01-03",
+    "2027-01-04",
+    "2027-01-05"
+  ],
+  "caseSchedule": {
+    "G1": "2027-01-03",
+    "G2": "2027-01-03",
+    "G3": "2027-01-04",
+    "G4": "2027-01-04",
+    "G5": "2027-01-05",
+    "G6": "2027-01-05"
+  },
+  "limits": {
+    "maxAttempts": 6,
+    "maxAttemptsPerUtcDay": 2,
+    "maxInFlight": 1,
+    "retriesAllowed": 0,
+    "fallbacksAllowed": 0,
+    "catchUpAllowed": 0,
+    "paidUsageAllowed": false,
+    "quotaRotationAllowed": false,
+    "automatedDispatchAllowed": false,
+    "applicationActivationAllowed": false,
+    "experimentExecutionAllowed": false,
+    "deploymentAllowed": false
+  },
+  "preconditionsRequiredBeforeDispatch": [
+    "no_billing_free_tier_verified",
+    "model_availability_verified",
+    "shared_capacity_verified",
+    "external_checkpoint_verified",
+    "separately_reviewed_r2_live_adapter_approved"
+  ],
+  "r2ReviewApproved": true,
+  "r2ManifestSha256Approved": "1c7d29df493e4348cf4e777e5c70a3e426c9e5794faef01233143726f781d4e1",
+  "ownerAuthorizationVerbatim": "I authorize only the reviewed synthetic V5 Investigation evaluation for packet SHA-256 408eb420dfcd3862bab197af6d1da5fb43d7183e1e5f695558803b58609fe2b6, corpus 5b970ad43fd06309f95622c4f4465632c703ced96a269097d75ca99646e7a140, launcher manifest 74fba75d86b60516d27251f8d332f03d7c9821fc830099b30c8772c41a84b3e5, model gemini-3.5-flash-lite on stressforge-local after the no-billing free-tier, model-availability, shared-capacity, external-checkpoint, and separately reviewed live-adapter checks pass. I consent to sending the six registered synthetic inputs and understand provider data-use terms. Maximum six single manual attempts, two per UTC day, 2027-01-03 (G1, G2), 2027-01-04 (G3, G4), 2027-01-05 (G5, G6). No retry, fallback, paid usage, quota rotation, catch-up, or automated dispatch. Enforce every frozen quota, receipt, privacy, reviewer, cleanup, and halt rule. Server-side key only during authorized use. Return live access to disabled on every exit. No application activation, experiment execution, deployment, or additional cases.",
+  "r2OwnerSignOffTimestampUtc": "2027-01-01T07:47:33Z"
+}

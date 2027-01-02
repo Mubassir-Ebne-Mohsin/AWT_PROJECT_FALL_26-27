@@ -1,0 +1,297 @@
+{
+  "format": "RL_SV_CONFIRMATORY_VERIFICATION_R1",
+  "packetId": "rl-sv-confirmatory-r1-p10",
+  "packetSha256": "b090a86bd8fcfa9d9332ac606319f41c3878cda99aa33547c3a11751bdc8185d",
+  "supersedesPacketId": "rl-sv-confirmatory-r1-p9",
+  "supersedesPacketSha256": "a24b8b8bea7b94f64a9b30be8004004f2629acb212031241ab12cf432abb8ac9",
+  "packetStatus": "BLOCKED_PENDING_OPTION_C_STORAGE_POLICY_SIGNOFF_AND_LIVE_WIRING",
+  "authoritativeCommitPoint": "OBSERVER_ACK_ATOMIC_RENAME",
+  "collectionPinContractRequired": "RL_SV_CONFIRMATORY_COLLECTION_PIN_V1",
+  "verifiedAt": "2026-12-26T21:07:49.288Z",
+  "packetPins": {
+    "total": 35,
+    "distinct": 35,
+    "verified": 35,
+    "failures": []
+  },
+  "approvalReceipt": {
+    "sha256": "130ea3220892a19d99c50602052b1f69f52b964c68e79f60607688012dda4546",
+    "inactiveVerified": true
+  },
+  "continuationTemplates": {
+    "count": 6,
+    "allInactiveVerified": true,
+    "templates": [
+      {
+        "filename": "continuation.fit-1-to-fit-2.json",
+        "sha256": "63349720707a3402f179ee207f3e7e18f749f82cb7fccf6a46321a5ceb13e18a",
+        "ok": true
+      },
+      {
+        "filename": "continuation.fit-2-to-heldout-1.json",
+        "sha256": "59466a966438c0c265b1028503ce5d7cc4558b9002b257a36725e73d985165f1",
+        "ok": true
+      },
+      {
+        "filename": "continuation.heldout-1-to-heldout-2.json",
+        "sha256": "410d73d2b2b98e5f41627c5da412a5f14f88b4fb9906a3c92be123b68a06c5c9",
+        "ok": true
+      },
+      {
+        "filename": "continuation.heldout-2-to-heldout-3.json",
+        "sha256": "05ea115ad8f4abfe8094bcf599bfc3bc829bc741fabe111676059ad407660bdd",
+        "ok": true
+      },
+      {
+        "filename": "continuation.heldout-3-to-offline.json",
+        "sha256": "b8f3d2968e094b3a00f2674f1cb6d881c96a9d8c54e74a740bc408144ec88a11",
+        "ok": true
+      },
+      {
+        "filename": "continuation.offline-1-to-offline-2.json",
+        "sha256": "fb3397c6e6dcb422715623feadd263aed03c329f923fc83724119ff790cd2166",
+        "ok": true
+      }
+    ]
+  },
+  "runsDirExists": false,
+  "faultMatrix": {
+    "sha256": "273e884b6271c543493e53072286da196cbd948679715dba069adf7becc6f07b",
+    "totalCases": 60,
+    "agreedCases": 60,
+    "disagreements": 0,
+    "byOperation": {
+      "attempt_create": 6,
+      "provisional_transcript": 6,
+      "provisional_finalization": 7,
+      "observer_ack": 10,
+      "conflict_publication": 3,
+      "study_lock_release": 3,
+      "raw_deletion_cleanup": 11,
+      "transitions_and_controls": 10,
+      "collection_commit": 4
+    },
+    "byPhase": {
+      "before_effect": 26,
+      "after_effect": 28,
+      "interruption_restart": 6
+    },
+    "byKind": {
+      "single": 38,
+      "positive_control": 8,
+      "combined": 14
+    },
+    "excludedCount": 4
+  },
+  "reviewTap": {
+    "sha256": "c80a254f0e66bc654d4af51f23785ce370a5fae9072c4c9f3e9d41a9608b1696",
+    "encoding": "UTF-8 LF (BOM-free)",
+    "passed": 44,
+    "total": 44,
+    "failed": 0,
+    "skipped": 0
+  },
+  "mutations": {
+    "sha256": "7b5f7d4ae607fd365e1beeeaa147ef17e0c1cd598e7e272b9750e2aca4d5107f",
+    "executionMode": "SEQUENTIAL_TARGETED_WITH_FULL_FALLBACK",
+    "concurrency": 1,
+    "total": 82,
+    "detectedBehavioral": 82,
+    "survivorsCount": 0,
+    "equivalentCount": 0,
+    "syntaxErrorCount": 0,
+    "timeoutCount": 0,
+    "infrastructureErrorCount": 0,
+    "minTestsExecuted": 1,
+    "maxTestsExecuted": 1,
+    "totalTestsExecuted": 82,
+    "multiTestMutants": [],
+    "allDetectedBehavioral": true
+  },
+  "reproP9BlockersSha256": "e0ad4bb6303f1a66eefd1fb00e334329dbe0bc9a5625d25ac84e4e6abb205fdc",
+  "reproP6BlockersUntouchedSha256": "d2db6e08d04da185f245e09f7560e767eaeac2eb750eea505cfde637fefffd52",
+  "storageComparisonVsP9": {
+    "25/25": {
+      "peakBytes": 47983679,
+      "peakMiB": 45.76,
+      "headroomBytes": 19125185,
+      "shortfallBytes": 0,
+      "admitted": true,
+      "deltaBytesVsP9": 0,
+      "worstFailurePeakBytes": 47983679,
+      "worstFailurePeakMiB": 45.76,
+      "failurePathAdmitted": true,
+      "worstFailureStep": "offline-slot-2:fail-plus-meta"
+    },
+    "22/22": {
+      "peakBytes": 52968419,
+      "peakMiB": 50.51,
+      "headroomBytes": 14140445,
+      "shortfallBytes": 0,
+      "admitted": true,
+      "deltaBytesVsP9": 0,
+      "worstFailurePeakBytes": 52968419,
+      "worstFailurePeakMiB": 50.51,
+      "failurePathAdmitted": true,
+      "worstFailureStep": "offline-slot-2:fail-plus-meta"
+    },
+    "20/20": {
+      "peakBytes": 57139295,
+      "peakMiB": 54.49,
+      "headroomBytes": 9969569,
+      "shortfallBytes": 0,
+      "admitted": true,
+      "deltaBytesVsP9": 0,
+      "worstFailurePeakBytes": 57139295,
+      "worstFailurePeakMiB": 54.49,
+      "failurePathAdmitted": true,
+      "worstFailureStep": "offline-slot-2:fail-plus-meta"
+    },
+    "20/25": {
+      "peakBytes": 52475424,
+      "peakMiB": 50.04,
+      "headroomBytes": 14633440,
+      "shortfallBytes": 0,
+      "admitted": true,
+      "deltaBytesVsP9": 0,
+      "worstFailurePeakBytes": 52475424,
+      "worstFailurePeakMiB": 50.04,
+      "failurePathAdmitted": true,
+      "worstFailureStep": "offline-slot-2:fail-plus-meta"
+    },
+    "25/20": {
+      "peakBytes": 52647550,
+      "peakMiB": 50.21,
+      "headroomBytes": 14461314,
+      "shortfallBytes": 0,
+      "admitted": true,
+      "deltaBytesVsP9": 0,
+      "worstFailurePeakBytes": 52647550,
+      "worstFailurePeakMiB": 50.21,
+      "failurePathAdmitted": true,
+      "worstFailureStep": "offline-slot-2:fail-plus-meta"
+    },
+    "15/15": {
+      "peakBytes": 72551561,
+      "peakMiB": 69.19,
+      "headroomBytes": 0,
+      "shortfallBytes": 5442697,
+      "admitted": false,
+      "deltaBytesVsP9": 0,
+      "worstFailurePeakBytes": 72682633,
+      "worstFailurePeakMiB": 69.32,
+      "failurePathAdmitted": false,
+      "worstFailureStep": "heldout/V/0.80/3:retained-raw-plus-meta"
+    }
+  },
+  "dualCopyAt22MsFeasible": false,
+  "designVerifier": {
+    "designSha256": "a242cc97077bb4840dc33ecf03dbab3df6cfa9e94d6d3b1eb6a2da915b573bac",
+    "checksPassed": 27,
+    "verifierSha256": "75a6d815d027f9abe1e443e7ed74d5597285f2b102e10797a63ec03ff3aeb566",
+    "designMutationsCount": 14,
+    "designMutationsSha256": "e8d2c3ce5260c0cf078aa22bccfdff3e2df37c7e5e26eee74e158d9d854274f4"
+  },
+  "preservation": {
+    "protectedFiles": {
+      "total": 599,
+      "verified": 599,
+      "failures": []
+    },
+    "externalV6Dll": {
+      "sha256": "dc936f9380819f0596fdeda6b623e98dce80e39054e4d141599f21b0a5e3a77a",
+      "verified": true
+    },
+    "v9Packet": {
+      "sha256": "353f304e07410e852582e25cc829b40572d976933c665efc6f0419f1ca1c13c2",
+      "totalPins": 21,
+      "verifiedPins": 21,
+      "failures": []
+    },
+    "pass3HelpersCount": 5,
+    "followupRecordsCount": 912,
+    "empiricalAnalysisPath": "docs/audit/region-lab-calibration-followup-analysis-r1/empirical-analysis.json",
+    "empiricalAnalysisSha256": "267a4f2749d024c2d34befaf07608c289e10577a0fb0fd2bc7c4a6bd0d09bf1d",
+    "empiricalAnalysisVerified": true,
+    "attemptSlot3Exists": false,
+    "archives": [
+      {
+        "name": "archive-r1-initial",
+        "manifestSha256": "7f1058087efef1b49324684ba5f18f9ed3e4982d1230f8d01733c96156904bb7",
+        "fileCount": 4,
+        "badCount": 0,
+        "ok": true
+      },
+      {
+        "name": "archive-r1-v2",
+        "manifestSha256": "7c1d9df629175ed7df3cf5185bf05fae2b78384059c785dee121f110cb9e0858",
+        "fileCount": 7,
+        "badCount": 0,
+        "ok": true
+      },
+      {
+        "name": "archive-p1",
+        "manifestSha256": "c3cd0e83da01c32e3f92713b30eba0a51f3d6ff7a3334fa513d35f0ca16974b3",
+        "fileCount": 6,
+        "badCount": 0,
+        "ok": true
+      },
+      {
+        "name": "archive-p2",
+        "manifestSha256": "2cd3744914e033bf86e8964cd90f20e6c819257c3105abc4800eae963cbc6321",
+        "fileCount": 23,
+        "badCount": 0,
+        "ok": true
+      },
+      {
+        "name": "archive-p3",
+        "manifestSha256": "e67f5680b9283cd7b481a421994ef113a783353bd6999f376da79560934a06b0",
+        "fileCount": 23,
+        "badCount": 0,
+        "ok": true
+      },
+      {
+        "name": "archive-p4",
+        "manifestSha256": "a7ae5544ce0c6d5c6c82d364ebbd266e7f1c0ef0cb8008650ccdcde6d721e2db",
+        "fileCount": 23,
+        "badCount": 0,
+        "ok": true
+      },
+      {
+        "name": "archive-p5",
+        "manifestSha256": "c888bbdd3195ed7e47397f9a1d0809cf04ee1604f661e58e47aa51f2977d8e16",
+        "fileCount": 23,
+        "badCount": 0,
+        "ok": true
+      },
+      {
+        "name": "archive-p6",
+        "manifestSha256": "ff8d9ee4b0193d98b8ea9b86f22830e924e8b3f4f762aea22746a81d0c3eca53",
+        "fileCount": 36,
+        "badCount": 0,
+        "ok": true
+      },
+      {
+        "name": "archive-p7",
+        "manifestSha256": "377114bd17023b643e3e38a9cb997e5df9136ebcf32ef1a8c37faaada7b3dbd7",
+        "fileCount": 39,
+        "badCount": 0,
+        "ok": true
+      },
+      {
+        "name": "archive-p8",
+        "manifestSha256": "61f6acf61fa958069cb24a426fd701b2d3cb7bf43de15b3ae0fd9ff193e73dc3",
+        "fileCount": 40,
+        "badCount": 0,
+        "ok": true
+      },
+      {
+        "name": "archive-p9",
+        "manifestSha256": "2e42408db1190ebc3b7d2adbca297bad04106f16ff5edf6e3d36dd36ac7b2537",
+        "fileCount": 41,
+        "badCount": 0,
+        "ok": true
+      }
+    ]
+  }
+}

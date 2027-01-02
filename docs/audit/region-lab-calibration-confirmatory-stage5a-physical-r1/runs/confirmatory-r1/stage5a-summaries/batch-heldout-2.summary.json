@@ -1,0 +1,24 @@
+{
+  "format": "RL_SV_STAGE5A_BATCH_SUMMARY_R1",
+  "batchId": "heldout-2",
+  "packetSha256": "8e755d51f9c9f36f131c894cb2350ba30cfd77c84722d30549406dec7ee42db0",
+  "manifestPathUsed": "C:\\Users\\mubas\\stressforge-stage5-bin\\staged-manifest.json",
+  "stage5aFileHashes": {
+    "stage5a-physical-runner.mjs": "54af8eb2d641d01aafb027885d61dd38b687d031df81706afbd49e1133946530",
+    "stage5a-physical-worker.mjs": "4adc9d8ae06679d7e38d81ddc8f1c0c10717ebee262df5462cf8f7667da28038",
+    "stage5a-physical-collector.mjs": "73eef232d477aaf5de9d09cc6503b9fcbc0f56cf9e1f56aa63e1e7dd961da44f",
+    "Invoke-V6PhysicalUnit.ps1": "8038bc647d4c5941b5fc95549617e4297d08d6f165c245a0923659ef68c2a4ed"
+  },
+  "status": "FAILED",
+  "eligibleForContinuation": false,
+  "invocationId": "s5a_heldout-2_my8yiijy_35847a3e",
+  "attemptSha256": "dd0b46224189bd3512c296cb535f079ba17548f26386c5958261cf17b12f4c5f",
+  "transcriptSha256": "629599318fadc7a0cbb86e68f014192b4ec9fe02ae05097c43d1ab2a2889d5fc",
+  "finalizationSha256": null,
+  "observerAckSha256": null,
+  "continuationGrantSha256": null,
+  "observedPostAckElapsedMs": null,
+  "chargedStudyBytes": 10481914,
+  "completedUnits": [],
+  "error": "Command failed: powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-calibration-confirmatory-stage5a-physical-r1\\Invoke-V6PhysicalUnit.ps1 -PayloadPath C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-calibration-confirmatory-stage5a-physical-r1\\runs\\confirmatory-r1\\stage5a-scratch\\heldout_V_0.50_2\\payload.json -WorkerScript C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-calibration-confirmatory-stage5a-physical-r1\\stage5a-physical-worker.mjs -NodeExePath C:\\Program Files\\nodejs\\node.exe -V6DllPath C:\\Users\\mubas\\stressforge-stage5-bin\\stressforge-owned-host-v6.dll -PowerHelperPath C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\calibration\\region-lab\\native\\timing-r2-win32-power-status-v2.exe -OwnedDir C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-calibration-confirmatory-stage5a-physical-r1\\runs\\confirmatory-r1\\stage5a-scratch\\heldout_V_0.50_2\\owned -StdoutPath C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-calibration-confirmatory-stage5a-physical-r1\\runs\\confirmatory-r1\\stage5a-scratch\\heldout_V_0.50_2\\owned\\stdout.ndjson -StderrPath C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-calibration-confirmatory-stage5a-physical-r1\\runs\\confirmatory-r1\\stage5a-scratch\\heldout_V_0.50_2\\owned\\stderr.txt -ResultPath C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-calibration-confirmatory-stage5a-physical-r1\\runs\\confirmatory-r1\\stage5a-scratch\\heldout_V_0.50_2\\v6-unit-result.json -ExpectedNodeSha 58e74bf02fc5bbacc41dcb8bef089961cd5bddd37830b87784e4fc624d145d1f -ExpectedDllSha dc936f9380819f0596fdeda6b623e98dce80e39054e4d141599f21b0a5e3a77a -ExpectedPowerSha 78a85817432785bdae54f6277623d4af5a306d271ce5d04c59c23832997b3a91 -ExpectedWorkerSha 4adc9d8ae06679d7e38d81ddc8f1c0c10717ebee262df5462cf8f7667da28038 -WorkTimeoutMs 300000 -CleanupTimeoutMs 30000 -MinDuringMiB 1536 -MaxPeakJobCommitBytes 201326592 -MonitorIntervalMs 400 -AcRequired"
+}

@@ -1,5 +1,6 @@
 "use client";
 import "@/styles/dashboard-preview.css";
+import { BudgetDonut, type DonutCategory } from "@/components/dashboard/budget-donut";
 import { GalleryPreview } from "@/components/gallery/gallery-preview";
 import Link from "next/link";
 import { kindLabel, runHref, workspaceHref } from "@/lib/run-links";
@@ -46,6 +47,31 @@ export function Dashboard() {
         d.latestRun.designRevision === d.revision &&
         ["fail", "strained"].includes(d.latestRun.verdict ?? ""),
     ) ?? [];
+  const healthItems: DonutCategory[] = (() => {
+    const list = data?.designs ?? [];
+    let passing = 0;
+    let strained = 0;
+    let failing = 0;
+    let stale = 0;
+    let untested = 0;
+    for (const d of list) {
+      const r = d.latestRun;
+      if (!r) untested++;
+      else if (r.status === "completed" && r.designRevision === d.revision) {
+        if (r.verdict === "pass") passing++;
+        else if (r.verdict === "strained") strained++;
+        else if (r.verdict === "fail") failing++;
+        else untested++;
+      } else stale++;
+    }
+    return [
+      { name: "Passing", amount: passing, hue: "#34c759" },
+      { name: "Strained", amount: strained, hue: "#ffb224" },
+      { name: "Failing", amount: failing, hue: "#ff6450" },
+      { name: "Outdated", amount: stale, hue: "#38bdf8" },
+      { name: "Untested", amount: untested, hue: "#7d95ff" },
+    ];
+  })();
   async function remove() {
     if (!removing || deleting.current || !user) return;
     deleting.current = true;
@@ -96,62 +122,62 @@ export function Dashboard() {
           Signed in as {me.data.displayName} ({me.data.email}).
         </p>
       )}
-      <div className="readouts">
-        <div className="readout">
-          <span className="eyebrow">Designs</span>
-          <div className="v num">{data?.counts.designs ?? "—"}</div>
-          <span className="hint">Owned by your account</span>
-        </div>
-        <div className="readout">
-          <span className="eyebrow">Stored test runs</span>
-          <div className="v num">{data?.counts.retainedRuns ?? "—"}</div>
-          <span className="hint">
-            {data?.countsLabel ?? "Runs in the retained window"}
-          </span>
-        </div>
-        <div className="readout">
-          <span className="eyebrow">Needs attention</span>
-          <div className="v num">{data ? attention.length : "—"}</div>
-          <span className="hint">Current results in the 10 recent designs</span>
-        </div>
-        <div className="readout">
-          <span className="eyebrow">Draft assistant</span>
-          <div className="v m4-small-value">Scripted mock</div>
-          <span className="hint">Local rules · no AI calls</span>
-        </div>
-      </div>
-      {dashboard.isPending && <p role="status">Loading saved designs…</p>}
-      {dashboard.isError && (
-        <div className="note warn" role="alert">
-          <p>Could not load saved designs.</p>
-          <button className="btn" onClick={() => dashboard.refetch()}>
-            Retry
-          </button>
-        </div>
-      )}
-      {attention.length > 0 && (
-        <section className="stack">
-          <div className="row between">
-            <h2 className="h2">Needs attention</h2>
-            <span className="hint">Saved results, not live recalculations</span>
+      <div className="dash-overview">
+        <div className="dash-overview-main">
+          <div className="readouts">
+            <div className="readout">
+              <span className="eyebrow">Designs</span>
+              <div className="v num">{data?.counts.designs ?? "—"}</div>
+              <span className="hint">Owned by your account</span>
+            </div>
+            <div className="readout">
+              <span className="eyebrow">Stored test runs</span>
+              <div className="v num">{data?.counts.retainedRuns ?? "—"}</div>
+              <span className="hint">
+                {data?.countsLabel ?? "Runs in the retained window"}
+              </span>
+            </div>
+            <div className="readout">
+              <span className="eyebrow">Needs attention</span>
+              <div className="v num">{data ? attention.length : "—"}</div>
+              <span className="hint">Current results in the 10 recent designs</span>
+            </div>
           </div>
-          <div className="panel">
-            {attention.map((d) => (
-              <div key={d.id} className="m4-attention row between">
-                <span>
-                  <b>{d.name}</b> · {designStatus(d).label}
-                </span>
-                <Link
-                  className="btn btn-sm"
-                  href={runHref(d.id, d.latestRun!)}
-                >
-                  {d.latestRun!.kind === "limits" ? "Open Limits" : "Open results"}
-                </Link>
+          {dashboard.isPending && <p role="status">Loading saved designs…</p>}
+          {dashboard.isError && (
+            <div className="note warn" role="alert">
+              <p>Could not load saved designs.</p>
+              <button className="btn" onClick={() => dashboard.refetch()}>
+                Retry
+              </button>
+            </div>
+          )}
+          {attention.length > 0 && (
+            <section className="stack">
+              <div className="row between">
+                <h2 className="h2">Needs attention</h2>
+                <span className="hint">Saved results, not live recalculations</span>
               </div>
-            ))}
-          </div>
-        </section>
-      )}
+              <div className="panel">
+                {attention.map((d) => (
+                  <div key={d.id} className="m4-attention row between">
+                    <span>
+                      <b>{d.name}</b> · {designStatus(d).label}
+                    </span>
+                    <Link
+                      className="btn btn-sm"
+                      href={runHref(d.id, d.latestRun!)}
+                    >
+                      {d.latestRun!.kind === "limits" ? "Open Limits" : "Open results"}
+                    </Link>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+        <BudgetDonut title="Design health" items={healthItems} />
+      </div>
       <section className="stack">
         <div className="row between">
           <h2 className="h2">Your designs</h2>

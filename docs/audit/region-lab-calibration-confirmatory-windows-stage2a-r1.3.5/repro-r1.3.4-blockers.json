@@ -1,0 +1,55 @@
+{
+  "format": "RL_SV_CONFIRMATORY_WINDOWS_STAGE2A_REPRO_R1_3_4",
+  "executedAt": "2026-12-29T10:56:36.428Z",
+  "targetCandidate": "calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.3.4",
+  "allReproduced": true,
+  "findings": {
+    "B1_broker_read_bounded_stdout_oob": {
+      "reproduced": true,
+      "mechanism": "Allocates buffer sized to fs.Length (< sentinelSize) then calls fs.Read(buffer, offset, sentinelSize - offset), throwing ArgumentException on every stdout file of 1..2,097,152 bytes."
+    },
+    "B2_broker_hashset_system_core": {
+      "reproduced": true,
+      "mechanism": "HashSet<T> resides in System.Core.dll, incompatible with /noconfig /nostdlib+ /reference:mscorlib.dll /reference:System.dll build flags."
+    },
+    "B3a_async_terminate_tree_unhandled_and_false_reason": {
+      "reproduced": true,
+      "syncReturnCheck": true,
+      "resolvingAsyncReason": "ENGINE_WALL_EXCEEDED",
+      "unhandledRejectionCount": 1,
+      "unhandledMessages": [
+        "TERMINATE_PIPE_BROKEN"
+      ]
+    },
+    "B3b_forced_kill_single_snapshot_race": {
+      "reproduced": true,
+      "snapCount": 1,
+      "trace": [
+        "S1_BUDGET_OK",
+        "S2_TIMER_ARMED",
+        "S3_VERIFY_START",
+        "S3_VERIFY_OK",
+        "S4_OPEN_SUSPENDED_START",
+        "S5_JOB_VERIFIED",
+        "S6_WORK_RESUMED",
+        "S6_RESUME_CONFIRMED",
+        "W2_WORK_DEADLINE_EXPIRED",
+        "F1_TIMER_ARMED",
+        "F1_FINAL_VERIFY"
+      ],
+      "nativeHandlesClosed": false,
+      "tempRemoved": false
+    },
+    "B4_post_unlink_pin_breach_releases_lock": {
+      "reproduced": true,
+      "cleanupOutcome": "POST_UNLINK_PIN_BREACHED_RAW_DELETED",
+      "manualAuditRequired": false,
+      "studyLockRetained": false,
+      "lockExists": false
+    },
+    "H5_pin_already_active_inside_try": {
+      "reproduced": true,
+      "mechanism": "PIN_ALREADY_ACTIVE throws inside try, entering the rollback catch which zeroes active handles without closing them and reports clean closure."
+    }
+  }
+}

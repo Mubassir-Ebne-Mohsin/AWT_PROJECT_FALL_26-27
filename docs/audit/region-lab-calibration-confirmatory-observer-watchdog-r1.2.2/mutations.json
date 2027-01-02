@@ -1,0 +1,20 @@
+{
+  "rules": {
+    "heapMiB": 256,
+    "concurrency": 1,
+    "baselineTimeoutMs": 180000,
+    "syntaxTimeoutMs": 30000,
+    "targetedTimeoutMs": 120000
+  },
+  "before": {
+    "watchdog.test.mjs": "3f662f334e0f05648e6beb9c292d14605321c4d13006870d5bce086fa802d5ab",
+    "parent-watchdog.mjs": "39003f0505f64115c258c7408468d5602b0ce62df799061ebfd52b563db5ce75",
+    "runner.mjs": "601a72c2ece1c0e9a92dfc0fbffa9d5cde017845e86029c15d3325d2aac851ad",
+    "v6-host-adapter.mjs": "485952977ea98022cd45d9a101dd867269b2cc85ac2431d92c5c524e21e0dfda",
+    "storage-store.mjs": "7196c994be63f60bf5cdec8cfefd47e9e43482d78854867287fae8b233ccba10",
+    "verifier-gate.mjs": "4b0f2c8d30e60f6ad5db0e57fef23f215b284022df0eec2166ecb0cb18dafdbf"
+  },
+  "results": [],
+  "baseline": false,
+  "error": "Command failed: C:\\Program Files\\nodejs\\node.exe --max-old-space-size=256 --test --test-isolation=none --test-concurrency=1 --test-reporter=tap C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit"
+}

@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: W06. Supervised slot retains marker on worker deadline and prevents duplicate dispatch
+ok 1 - W06. Supervised slot retains marker on worker deadline and prevents duplicate dispatch
+  ---
+  duration_ms: 25560.1973
+  type: 'test'
+  ...
+# Subtest: W07. Unknown descendant cleanup retains lock, no grant, no retry
+ok 2 - W07. Unknown descendant cleanup retains lock, no grant, no retry
+  ---
+  duration_ms: 139.1131
+  type: 'test'
+  ...
+# Subtest: W08. Successful supervised synthetic dispatch, post-cleanup late result ignored, clean partial continuation
+ok 3 - W08. Successful supervised synthetic dispatch, post-cleanup late result ignored, clean partial continuation
+  ---
+  duration_ms: 211.1734
+  type: 'test'
+  ...
+# Subtest: W09. Slot 304999 ms, slow final scan, clock regression, invalid time and exact deadline
+ok 4 - W09. Slot 304999 ms, slow final scan, clock regression, invalid time and exact deadline
+  ---
+  duration_ms: 1068.56
+  type: 'test'
+  ...
+# Subtest: W10. A worker failure never becomes a clean partial batch or dispatches another role
+ok 5 - W10. A worker failure never becomes a clean partial batch or dispatches another role
+  ---
+  duration_ms: 194.7889
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 27805.8574

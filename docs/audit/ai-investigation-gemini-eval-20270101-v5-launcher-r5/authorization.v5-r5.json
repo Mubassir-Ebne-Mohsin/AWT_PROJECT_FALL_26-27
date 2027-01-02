@@ -1,0 +1,48 @@
+{
+  "format": "stressforge-ai-investigation-v5-owner-authorization-r5-v1",
+  "scope": "V5_SYNTHETIC_INVESTIGATION_EVALUATION_ONLY",
+  "ownerAuthorizationTimestampUtc": "2027-01-01T07:23:47Z",
+  "packetId": "eval-gemini-35-flash-lite-20270101-v5",
+  "packetSha256": "408eb420dfcd3862bab197af6d1da5fb43d7183e1e5f695558803b58609fe2b6",
+  "corpusSha256": "5b970ad43fd06309f95622c4f4465632c703ced96a269097d75ca99646e7a140",
+  "launcherR1ManifestSha256": "74fba75d86b60516d27251f8d332f03d7c9821fc830099b30c8772c41a84b3e5",
+  "preservedR2ManifestSha256": "1c7d29df493e4348cf4e777e5c70a3e426c9e5794faef01233143726f781d4e1",
+  "preservedR3ManifestSha256": "9a0f3e36c1bf4bdba49c00874d42d4fb8f59b05d67ac68a2bd3e2216adfff0b8",
+  "preservedR4ManifestSha256": "1e037fb2c43c6f96b20b07f6e88659c4237dd63374e31eebc72b2b2d64a7196b",
+  "model": "gemini-3.5-flash-lite",
+  "project": "stressforge-local",
+  "scheduledUtcDates": [
+    "2027-01-03",
+    "2027-01-04",
+    "2027-01-05"
+  ],
+  "caseSchedule": {
+    "G1": "2027-01-03",
+    "G2": "2027-01-03",
+    "G3": "2027-01-04",
+    "G4": "2027-01-04",
+    "G5": "2027-01-05",
+    "G6": "2027-01-05"
+  },
+  "limits": {
+    "maxAttempts": 6,
+    "maxAttemptsPerUtcDay": 2,
+    "maxInFlight": 1,
+    "retriesAllowed": 0,
+    "fallbacksAllowed": 0,
+    "catchUpAllowed": 0,
+    "paidUsageAllowed": false,
+    "quotaRotationAllowed": false,
+    "automatedDispatchAllowed": false,
+    "applicationActivationAllowed": false,
+    "experimentExecutionAllowed": false,
+    "deploymentAllowed": false
+  },
+  "r5FixesAddressed": [
+    "enforce_app_AI_CHAT_PROJECT_DAILY_LIMIT_cap_and_reject_higher_shared_daily_limit",
+    "bidirectional_redis_inflight_lock_blocks_assistant_while_eval_runs_with_remaining_capacity"
+  ],
+  "r5ReviewApproved": false,
+  "r5ManifestSha256Approved": null,
+  "r5OwnerSignOffTimestampUtc": null
+}

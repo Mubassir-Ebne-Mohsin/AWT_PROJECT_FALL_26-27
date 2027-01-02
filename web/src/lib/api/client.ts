@@ -65,6 +65,8 @@ interface RequestOptions {
   signal?: AbortSignal;
   /** Bounded override for explicitly approved long-running operations. Default remains 15 seconds. */
   timeoutMs?: number;
+  /** Prevent automatic 401 replay for chargeable mutations such as POST /v1/ai/chat. */
+  noReplay?: boolean;
 }
 
 const FALLBACK_CODE: Record<number, ApiErrorCode> = {
@@ -196,7 +198,14 @@ export async function api<T>(path: string, opts: RequestOptions = {}): Promise<T
   let res = await send(path, opts, accessToken);
 
   if (res.status === 401 && opts.auth !== false && hadSession) {
+    const originalError = await toError(res);
     const refreshed = await refreshSession();
+    if (opts.noReplay) {
+      if (!refreshed.ok && refreshed.reason === "signed-out") {
+        apiEvents.emit("session-expired");
+      }
+      throw originalError;
+    }
     if (refreshed.ok) {
       res = await send(path, opts, accessToken);
       if (res.status === 401) {
@@ -207,7 +216,7 @@ export async function api<T>(path: string, opts: RequestOptions = {}): Promise<T
     } else if (refreshed.reason === "signed-out") {
       // One retry is all we do: the session is really gone.
       apiEvents.emit("session-expired");
-      throw await toError(res);
+      throw originalError;
     } else {
       // A temporary refresh failure must not masquerade as an invalid session.
       throw refreshed.error ?? new ApiError("NETWORK", "Could not restore the session", 0);

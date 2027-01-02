@@ -1,0 +1,233 @@
+{
+  "format": "RL_SV_CONFIRMATORY_PACKET_VERIFICATION_R1",
+  "verifiedAt": "2026-12-27T06:38:13.004Z",
+  "packetId": "rl-sv-confirmatory-r1-p11",
+  "packetStatus": "BLOCKED_PENDING_OPTION_C_STORAGE_POLICY_SIGNOFF_AND_LIVE_WIRING",
+  "authoritativeCommitPoint": "CONTINUATION_GRANT_ATOMIC_RENAME",
+  "packetSha256": "d7c793d125daf73f2fd9b4e6f2c6955c6b0fdac73d1ee41d663f8705f8625ccd",
+  "approvalSha256": "1e6d430c863b64db9da70e6cc1db6f185219012510d4e19db583d0a465059212",
+  "runsDirExists": false,
+  "authorizationInactive": true,
+  "pins": {
+    "total": 36,
+    "distinct": 36,
+    "badCount": 0,
+    "badPins": []
+  },
+  "continuationTemplates": {
+    "count": 6,
+    "allValidAndInactive": true,
+    "templates": [
+      {
+        "filename": "continuation.fit-1-to-fit-2.json",
+        "sha256": "31ca98604141798016ac1e79a48383440bb9421c1c309e64493f3f12ef72aa9e",
+        "packetShaMatches": true,
+        "inactive": true,
+        "priorContinuationGrantSha256Null": true
+      },
+      {
+        "filename": "continuation.fit-2-to-heldout-1.json",
+        "sha256": "fb58357dd2e94220f5ee939a7dcb19c0fff722babb09bf03df0f5e8e92fdb3ff",
+        "packetShaMatches": true,
+        "inactive": true,
+        "priorContinuationGrantSha256Null": true
+      },
+      {
+        "filename": "continuation.heldout-1-to-heldout-2.json",
+        "sha256": "ce7076f5049da77a60fb1fb4cf4a6d9c21f7a2cf1d33843128c956f3981dda9f",
+        "packetShaMatches": true,
+        "inactive": true,
+        "priorContinuationGrantSha256Null": true
+      },
+      {
+        "filename": "continuation.heldout-2-to-heldout-3.json",
+        "sha256": "9e23515d7a43a2fd8e3fae32d9e331d21e1b8348c7b5a5fc421e6fbb5f407955",
+        "packetShaMatches": true,
+        "inactive": true,
+        "priorContinuationGrantSha256Null": true
+      },
+      {
+        "filename": "continuation.heldout-3-to-offline.json",
+        "sha256": "1f9222c700c1d7c7668c8ee679556608e7606fb4bbd654cd40f977ae25deea1d",
+        "packetShaMatches": true,
+        "inactive": true,
+        "priorContinuationGrantSha256Null": true
+      },
+      {
+        "filename": "continuation.offline-1-to-offline-2.json",
+        "sha256": "0f9297fce66d214e53ac97f074acecd518a52496eb1bef57e4ddb6e61e183768",
+        "packetShaMatches": true,
+        "inactive": true,
+        "priorContinuationGrantSha256Null": true
+      }
+    ]
+  },
+  "storagePeaks": {
+    "exactExecutionOrderChecks": {
+      "25/25": {
+        "actual": 47983679,
+        "expected": 47983679,
+        "match": true
+      },
+      "22/22": {
+        "actual": 52968419,
+        "expected": 52968419,
+        "match": true
+      },
+      "20/20": {
+        "actual": 57139295,
+        "expected": 57139295,
+        "match": true
+      },
+      "20/25": {
+        "actual": 52475424,
+        "expected": 52475424,
+        "match": true
+      },
+      "25/20": {
+        "actual": 52647550,
+        "expected": 52647550,
+        "match": true
+      },
+      "15/15": {
+        "actual": 72551561,
+        "expected": 72551561,
+        "match": true
+      }
+    },
+    "allMatchP10ZeroByteDelta": true,
+    "admittedFailurePeaksOk": true
+  },
+  "evidence": {
+    "reproP10BlockersSha256": "8988e7cbc13694b413411327ef97944ad374f6f85a006c02fe939c2cb900f4b1",
+    "faultMatrixSha256": "2f03af5ed01b5a825d45bfbf535e1f7781ce4c90401cb7c3f6de2c4fbddcf67e",
+    "faultMatrix": {
+      "totalCases": 70,
+      "agreedCases": 70,
+      "disagreements": 0,
+      "excludedCount": 4
+    },
+    "reviewTapSha256": "90cbf708d4de9add6bab811ab9f46a14a0acea9ec7087d6fdc09ba0518d01403",
+    "reviewTapUtf8LfNoBom": true,
+    "reviewTapRun1Sha256": "9b73e1feaff160cfece1fac80d773cec3da6a5d064d98fc373127a0100067fa4",
+    "tests": {
+      "total": 46,
+      "pass": 46,
+      "fail": 0,
+      "skipped": 0
+    },
+    "mutationsSha256": "96a15ca52072d72f0f618bf9d65cb1688403ccb043156578aa28da1a4289ab8d",
+    "mutationsRun1Sha256": "817f7676870a22d9fa64ebb269ad2071243ea0aa527266a08d1ab971e8f812d3",
+    "mutations": {
+      "total": 92,
+      "detectedBehavioral": 92,
+      "survivors": 0,
+      "equivalent": 0,
+      "syntaxErrors": 0,
+      "timeouts": 0,
+      "infraErrors": 0,
+      "minTestsExecuted": 1,
+      "maxTestsExecuted": 1,
+      "totalTestsExecuted": 92,
+      "allDetectedBehavioral": true
+    }
+  },
+  "archives": {
+    "total": 12,
+    "totalBadCount": 0,
+    "results": [
+      {
+        "archive": "docs/audit/region-lab-calibration-confirmatory-design-r1/archive-r1-initial",
+        "fileCount": 4,
+        "badCount": 0,
+        "manifestSha256": "7f1058087efef1b49324684ba5f18f9ed3e4982d1230f8d01733c96156904bb7"
+      },
+      {
+        "archive": "docs/audit/region-lab-calibration-confirmatory-design-r1/archive-r1-v2",
+        "fileCount": 7,
+        "badCount": 0,
+        "manifestSha256": "7c1d9df629175ed7df3cf5185bf05fae2b78384059c785dee121f110cb9e0858"
+      },
+      {
+        "archive": "docs/audit/region-lab-calibration-confirmatory-exec-r1/archive-p1",
+        "fileCount": 6,
+        "badCount": 0,
+        "manifestSha256": "c3cd0e83da01c32e3f92713b30eba0a51f3d6ff7a3334fa513d35f0ca16974b3"
+      },
+      {
+        "archive": "docs/audit/region-lab-calibration-confirmatory-exec-r1/archive-p2",
+        "fileCount": 23,
+        "badCount": 0,
+        "manifestSha256": "2cd3744914e033bf86e8964cd90f20e6c819257c3105abc4800eae963cbc6321"
+      },
+      {
+        "archive": "docs/audit/region-lab-calibration-confirmatory-exec-r1/archive-p3",
+        "fileCount": 23,
+        "badCount": 0,
+        "manifestSha256": "e67f5680b9283cd7b481a421994ef113a783353bd6999f376da79560934a06b0"
+      },
+      {
+        "archive": "docs/audit/region-lab-calibration-confirmatory-exec-r1/archive-p4",
+        "fileCount": 23,
+        "badCount": 0,
+        "manifestSha256": "a7ae5544ce0c6d5c6c82d364ebbd266e7f1c0ef0cb8008650ccdcde6d721e2db"
+      },
+      {
+        "archive": "docs/audit/region-lab-calibration-confirmatory-exec-r1/archive-p5",
+        "fileCount": 23,
+        "badCount": 0,
+        "manifestSha256": "c888bbdd3195ed7e47397f9a1d0809cf04ee1604f661e58e47aa51f2977d8e16"
+      },
+      {
+        "archive": "docs/audit/region-lab-calibration-confirmatory-exec-r1/archive-p6",
+        "fileCount": 36,
+        "badCount": 0,
+        "manifestSha256": "ff8d9ee4b0193d98b8ea9b86f22830e924e8b3f4f762aea22746a81d0c3eca53"
+      },
+      {
+        "archive": "docs/audit/region-lab-calibration-confirmatory-exec-r1/archive-p7",
+        "fileCount": 39,
+        "badCount": 0,
+        "manifestSha256": "377114bd17023b643e3e38a9cb997e5df9136ebcf32ef1a8c37faaada7b3dbd7"
+      },
+      {
+        "archive": "docs/audit/region-lab-calibration-confirmatory-exec-r1/archive-p8",
+        "fileCount": 40,
+        "badCount": 0,
+        "manifestSha256": "61f6acf61fa958069cb24a426fd701b2d3cb7bf43de15b3ae0fd9ff193e73dc3"
+      },
+      {
+        "archive": "docs/audit/region-lab-calibration-confirmatory-exec-r1/archive-p9",
+        "fileCount": 41,
+        "badCount": 0,
+        "manifestSha256": "2e42408db1190ebc3b7d2adbca297bad04106f16ff5edf6e3d36dd36ac7b2537"
+      },
+      {
+        "archive": "docs/audit/region-lab-calibration-confirmatory-exec-r1/archive-p10",
+        "fileCount": 45,
+        "badCount": 0,
+        "manifestSha256": "5a25857a61e071405ff00b4a5ab0bcf3c44718b193127379261337830cedcda7"
+      }
+    ]
+  },
+  "preservation": {
+    "protectedFilesVerified": 599,
+    "protectedBadCount": 0,
+    "v6DllMatches": true,
+    "v6DllSha256": "dc936f9380819f0596fdeda6b623e98dce80e39054e4d141599f21b0a5e3a77a",
+    "v9PinsTotal": 21,
+    "v9PinsBadCount": 0,
+    "pass3HelpersCount": 6,
+    "followupRecordsCount": 912,
+    "empiricalAnalysisSha256": "267a4f2749d024c2d34befaf07608c289e10577a0fb0fd2bc7c4a6bd0d09bf1d",
+    "empiricalAnalysisMatches": true,
+    "attemptSlot3Absent": true,
+    "reproP6BlockersSha256": "d2db6e08d04da185f245e09f7560e767eaeac2eb750eea505cfde637fefffd52",
+    "reproP6BlockersUntouched": true,
+    "designSha256": "a242cc97077bb4840dc33ecf03dbab3df6cfa9e94d6d3b1eb6a2da915b573bac",
+    "designChecksPassed": 27,
+    "designChecksTotal": 27,
+    "designInvalidRejected": 45,
+    "designAllPassed": true
+  }
+}

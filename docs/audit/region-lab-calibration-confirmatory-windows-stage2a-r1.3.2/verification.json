@@ -1,0 +1,194 @@
+{
+  "format": "RL_SV_CONFIRMATORY_WINDOWS_STAGE2A_VERIFICATION_R1_3_2",
+  "verifiedAt": "2026-12-29T08:24:19.437Z",
+  "designR10Sha256": "d84e6ad18a89332e9885a51a86fea09bed28895a6c51a1dbaba243c725a9e23b",
+  "frozenR13VerificationSha256": "56823bf2406a01a6e157c38b96816485e7d7775999e1884b9aa628e03c4d71d0",
+  "frozenR131VerificationSha256": "e1f543673f0803008e2af3342f31b4ddb85dce7fb2186a6e46c98846d7ec33ca",
+  "overallVerdict": "PASS_STAGE2A_R1_3_2_SOURCE_ONLY_INACTIVE",
+  "liveOsEnforcement": "UNVERIFIED",
+  "liveProducerCompatibility": "UNVERIFIED",
+  "nativeCompiled": false,
+  "nativeLoaded": false,
+  "realProcessesSpawned": false,
+  "jobObjectsCreated": false,
+  "liveEngineInvoked": false,
+  "qualificationAttempts": {
+    "v6BrokerAttemptUsed": false,
+    "v6BrokerAttemptsRemaining": 1,
+    "pinHelperAttemptUsed": false,
+    "pinHelperAttemptsRemaining": 1,
+    "automaticRetry": false
+  },
+  "reproSummary": {
+    "file": "repro-r1.3.1-findings.json",
+    "allReproduced": true,
+    "findingKeys": [
+      "F1_delayed_broker_shutdown_exit_failed",
+      "F2_failed_pin_acquire_leaks_parent_handle"
+    ]
+  },
+  "enforcedLimits": {
+    "candidateSuiteTimeoutMs": 180000,
+    "watchdogSuiteTimeoutMs": 180000,
+    "mutationBaselineTimeoutMs": 180000,
+    "syntaxCheckTimeoutMs": 30000,
+    "targetedMutationTimeoutMs": 120000,
+    "nodeOldSpaceMiB": 256,
+    "testConcurrency": 1
+  },
+  "hostReadiness": {
+    "timestamp": "2026-12-29T08:17:13.876Z",
+    "freeMiB": 1245.1,
+    "totalMiB": 7916.1,
+    "logicalCpus": 12
+  },
+  "moduleIsolation": {
+    "ok": true,
+    "checkedFiles": 18,
+    "violations": []
+  },
+  "syntaxChecks": {
+    "total": 20,
+    "pass": 20,
+    "fail": 0
+  },
+  "suites": {
+    "confirmatory47": {
+      "name": "confirmatory-47",
+      "ok": true,
+      "failures": [],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "errorCode": null,
+      "parentElapsedMs": 161529.467,
+      "tapDurationMs": 161419.9783,
+      "maxTimeoutMs": 180000,
+      "policyLimitMs": 180000,
+      "withinTimeout": true,
+      "total": 47,
+      "pass": 47,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "watchdog24": {
+      "name": "watchdog-24",
+      "ok": true,
+      "failures": [],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "errorCode": null,
+      "parentElapsedMs": 60875.063,
+      "tapDurationMs": 60760.4692,
+      "maxTimeoutMs": 180000,
+      "policyLimitMs": 180000,
+      "withinTimeout": true,
+      "total": 24,
+      "pass": 24,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "stage2a16": {
+      "name": "stage2a-16",
+      "ok": true,
+      "failures": [],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "errorCode": null,
+      "parentElapsedMs": 46965.952,
+      "tapDurationMs": 46877.1206,
+      "maxTimeoutMs": 180000,
+      "policyLimitMs": 180000,
+      "withinTimeout": true,
+      "total": 16,
+      "pass": 16,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "mutations": {
+    "file": "mutations-stage2a.json",
+    "baselineDurationMs": 44899.5,
+    "total": 40,
+    "behavioralDetected": 40,
+    "survivors": 0,
+    "syntaxErrors": 0,
+    "timeouts": 0
+  },
+  "candidateHashes": {
+    "confirmatory.test.mjs": "e9a54ac8484436653e2528bc0f552c94ab2fb8b32f788eb609a35a5b96e19ee3",
+    "contract.mjs": "61be234cff77fa7f7c21d33a6dcd89ed18e10e4db04766502ea77a6770b0e56e",
+    "engine-adapter.mjs": "5d0b79981620f52662e7055e4ed906dd9db2b74cc8cbe384ad2ebba6199c3449",
+    "evaluator.mjs": "8d139610dfc083f3df5a03b9231394f3aa7e69ca8acce12ff23b9d666f97b32d",
+    "parent-watchdog.mjs": "1cb5b4fd873b9774a2491c15eb219dce1d8741b36d181be69bff59eb04608d7f",
+    "planner.mjs": "15c6cfe0facc5ac5246cfd72b6503a54cfb248dd84a666f4607c341216d82652",
+    "pooled-fit.mjs": "ee72f3f28c277876ef4d2903b5df9f562647482fae7efca4ee66cd32f5f0571d",
+    "runner.mjs": "4ea9cf82c55ebaf14c27503a328d900d426bdf5f3fb67408b958c326dc69f4a3",
+    "storage-store.mjs": "ee4f13e7fd30e0e47e9b7df64920042d29479ea7439e817a265043b151f71d57",
+    "v6-host-adapter.mjs": "485952977ea98022cd45d9a101dd867269b2cc85ac2431d92c5c524e21e0dfda",
+    "windows-pin-provider.mjs": "0317e11e3c41e9c1d38ad55ba612f11aa85ca33ce6d840e68915165186c32ef0",
+    "windows-v6-broker-port.mjs": "60fa88a662b99f695833e71d8a6d4f5672e90aa60dc783b8a900bccd1b44540e",
+    "native/V6WatchdogBroker.cs": "73b26b52cf545762d2794d5f8eeacbb8fa056ec43f3b0faf26329874b6d105aa",
+    "native/Win32CollectionPinHelper.cs": "5d622589b433272c128b5c6a28ce162454ea457833e96ed2bed68ba55d57bc8e"
+  },
+  "auditArtifactHashes": {
+    "confirmatory-r1.3.2.tap": "4ba184a93024b36f714e864005a266fc1347c92b500bc76693a253bb8751411b",
+    "fault-matrix.mjs": "af1f709ecde816c3c53464fe34dace79a4b9decaca3ada59fc369a9e8e61e255",
+    "fixtures.mjs": "d4e92073d222bda9f067004230cc901acc2bcb4ecc33d2f3b0aba34eb657af1d",
+    "mutation-check-stage2a.mjs": "73b30ed0ac8bb4aed7b3c5e430647adbcf2a3e2078a0338192b821ae77b03dd7",
+    "mutations-stage2a-run1.json": "ada31ffdd77ce2f74cc02b83d80db70714d8981795d86b9fd28c0993847772a1",
+    "mutations-stage2a.json": "0cec85a6b0f11fc3b2948d4084a3b058bc22331d1d1fa69297d6537ae32ad823",
+    "repro-r1.3.1-findings.json": "08837d789eaa44acf6771240c841ced5b52039593d87fe1ce80f5e551939244c",
+    "repro-r1.3.1-findings.mjs": "cec94d2e73369f7388715ddfeb267e7c5f8cfe99334bfeea0cbdd57200b6b502",
+    "run-stage2a-verify.mjs": "3e2bd86bfbe07de1529471b22685077695154f414aef8b741d7ebc5d5669808b",
+    "stage2a-r1.3.2.tap": "83565f0a65b4e1f712e143fa012d2fc47e8691ea4d5e1cfca6b3e0674abce1e5",
+    "stage2a-windows-integration.test.mjs": "827c14d45a991c953d6f5180534e0b03fe00faeb0d2b80cf3c159b083ae25c3b",
+    "verifier-gate.mjs": "e06244c49b71d021626431344f4eb982c2664e731eed60b7293a5077106591a5",
+    "watchdog-r1.3.2.tap": "9345d77453cdb058c3f806193a3340b177217defe6d86f0445aeee74c4f78b4c",
+    "watchdog.test.mjs": "a7cb75a208b0d11d5a04fbe8d477628a15bf2282a542aa3c1db7a419766ed3b4"
+  },
+  "beforeBaseline": {
+    "ok": true,
+    "designR10Verified": true,
+    "r123CandidateVerified": true,
+    "r13CandidateVerified": true,
+    "r131CandidateVerified": true,
+    "p12Pins": 37,
+    "p12TemplatesInactive": 6,
+    "archivesTotal": 14,
+    "archivesFilesTotal": 365,
+    "protectedTotal": 599,
+    "v9Pins": 21,
+    "followupRecords": 912,
+    "designVerifier": {
+      "checksPassed": 27,
+      "invalidDesignsRejected": 45
+    }
+  },
+  "afterBaseline": {
+    "ok": true,
+    "designR10Verified": true,
+    "r123CandidateVerified": true,
+    "r13CandidateVerified": true,
+    "r131CandidateVerified": true,
+    "p12Pins": 37,
+    "p12TemplatesInactive": 6,
+    "archivesTotal": 14,
+    "archivesFilesTotal": 365,
+    "protectedTotal": 599,
+    "v9Pins": 21,
+    "followupRecords": 912,
+    "designVerifier": {
+      "checksPassed": 27,
+      "invalidDesignsRejected": 45
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "format": "RL_SV_CONFIRMATORY_P5_BLOCKER_REPRO_R1",
+  "reproducedAgainstPacketId": "rl-sv-confirmatory-r1-p5",
+  "reproducedAgainstPacketSha256": "3919b55766504ee1c643d150081a8743234c088761c8ce4ed8595b4258c2d73a",
+  "reproducedAt": "2026-12-26T15:44:17.486Z",
+  "allReproduced": true,
+  "blockerAPhysical": {
+    "fit1ReturnedStatus": "FAILED",
+    "fit1ReturnedError": "FINALIZATION_RENAME_WALL_ALLOWANCE_EXCEEDED:5001",
+    "fit1FinalizationSha256": null,
+    "fit1EligibleForContinuation": false,
+    "fit1PostAckElapsedMs": 5001,
+    "finalizationStatusOnDisk": "FINALIZED_VERIFIED",
+    "finalizationEligibleOnDisk": true,
+    "conflictFileExists": false,
+    "reopenedDiskVerifierStatus": "FINALIZED_VERIFIED",
+    "reopenedDiskVerifierEligible": true,
+    "fit2ReturnedStatus": "FAILED",
+    "fit2ReturnedError": "SENTINEL_WORKER_REACHED",
+    "fit2AttemptConsumed": true,
+    "fit2SentinelDispatchCount": 1,
+    "reproduced": true
+  },
+  "blockerAFitReconstruction": {
+    "fit1ReturnedStatus": "FAILED",
+    "fit2ReturnedStatus": "VERIFIED_COMPLETED",
+    "reconstructedCSampleCount": 4020,
+    "reconstructedVSampleCount": 4020,
+    "fitEvidenceHash": "b72228c03c91eeb28bd4f23458d75055732016e06015712c55682c64d4275587",
+    "reproduced": true
+  },
+  "blockerAOffline": {
+    "off1ReturnedStatus": "FAILED",
+    "off1ReturnedError": "FINALIZATION_RENAME_WALL_ALLOWANCE_EXCEEDED:5001",
+    "off1FinalizationSha256": null,
+    "off2ReturnedStatus": "VERIFIED_COMPLETED",
+    "off2ReturnedError": null,
+    "off2AttemptConsumed": true,
+    "off2SentinelEngineCalls": 250,
+    "reproduced": true,
+    "note": "runConfirmatoryOfflineSlot catches per-record enginePredict throws and retains them as durable ERROR records (zero real predictions executed), so the sentinel fired on all 250 remaining roles after offline-2 consumed its attempt."
+  },
+  "blockerBStdout": {
+    "mainRepro": {
+      "faultFired": true,
+      "disposeResult": {
+        "disposed": true,
+        "verifiedCollectionSha256": "b34d8e2edcf16cb54e6afb40ee6cc98078b167f5958dfef30d3b1511e2c80e36",
+        "verifiedRowCount": 1,
+        "maxExpectedRootCount": 5,
+        "verifiedOrderedRowsHash": "fe67cc5077a261ea37f024cafc7502c528e4cf10ec0bc0ffe8c73897b17aaabe"
+      },
+      "rawExistsAfterDispose": false,
+      "persistedRowCountAfterDispose": 0,
+      "reproduced": true
+    },
+    "controlAlreadyEmpty": {
+      "threw": "COLLECTION_ROW_COUNT_MISMATCH_FOR_STDOUT_DISPOSE:fit/C/1:expected=1:actual=0",
+      "rawExistsAfter": true
+    },
+    "controlUntouched": {
+      "disposed": true,
+      "rawExistsAfter": false,
+      "persistedRowCountAfter": 1
+    },
+    "reproduced": true
+  }
+}

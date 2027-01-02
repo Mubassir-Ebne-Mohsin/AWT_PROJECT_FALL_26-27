@@ -1,0 +1,34 @@
+{
+  "format": "RL_SV_CONFIRMATORY_P11_OFFLINE_REPRO_R1",
+  "baseline": "d7c793d125daf73f2fd9b4e6f2c6955c6b0fdac73d1ee41d663f8705f8625ccd",
+  "manifest": "421d09bec5d581f1104a0a7aab6de2f59745d60a62f19a6885798ac961b2294c",
+  "scope": "Disposable synthetic files, fake clock, no predictions or live workloads",
+  "restart": {
+    "unit": "fit/C/1",
+    "roots": 1,
+    "rawBytes": 194,
+    "rawFloor": 405,
+    "metadataBytes": 453,
+    "disk": 871,
+    "charged": 629,
+    "expectedCharge": 1082,
+    "staleReservationListingOnly": true,
+    "overDiskCapByOneAdmitted": true,
+    "controlRejected": true,
+    "regression": 47,
+    "preFixRegression": {
+      "expected": 1070,
+      "observed": 629,
+      "reason": "Separate temporary path (441 bytes of metadata)"
+    }
+  },
+  "fixture": {
+    "tempRootChars": 121,
+    "originalMatrix": "STORAGE_CAP_EXCEEDED:COLLECTION:fit/C/1:current=3664:reserve=448:cap=4096",
+    "originalShortRootChars": 52,
+    "originalShortAgreed": 70,
+    "fixedLongAgreed": 71,
+    "fixedShortAgreed": 71,
+    "regression": 44
+  }
+}

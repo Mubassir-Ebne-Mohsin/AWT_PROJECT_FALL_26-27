@@ -1,5 +1,5 @@
 {
-  "authoritativeCommitPoint": "OBSERVER_ACK_ATOMIC_RENAME",
+  "authoritativeCommitPoint": "CONTINUATION_GRANT_ATOMIC_RENAME",
   "authorization": {
     "attemptsAuthorized": 0,
     "authorized": false,
@@ -16,7 +16,7 @@
   },
   "blockerReason": "OPTION_C_BOUND_PROVEN_PENDING_OWNER_SIGNOFF_AND_LIVE_WIRING",
   "collectionPinContractRequired": "RL_SV_CONFIRMATORY_COLLECTION_PIN_V1",
-  "createdAt": "2026-12-26T21:07:20.542Z",
+  "createdAt": "2026-12-27T07:09:19.584Z",
   "designSha256": "a242cc97077bb4840dc33ecf03dbab3df6cfa9e94d6d3b1eb6a2da915b573bac",
   "format": "RL_SV_CONFIRMATORY_EXEC_PACKET_R1",
   "limits": {
@@ -75,7 +75,7 @@
     "tempOverheadBufferBytes": 65536,
     "transientSingleCaptureOverheadMultiplier": 2
   },
-  "packetId": "rl-sv-confirmatory-r1-p10",
+  "packetId": "rl-sv-confirmatory-r1-p12",
   "packetStatus": "BLOCKED_PENDING_OPTION_C_STORAGE_POLICY_SIGNOFF_AND_LIVE_WIRING",
   "physicalPlanSummary": {
     "fitUnits": 8,
@@ -146,16 +146,24 @@
       "sha256": "e0ad4bb6303f1a66eefd1fb00e334329dbe0bc9a5625d25ac84e4e6abb205fdc"
     },
     {
+      "path": "docs/audit/region-lab-calibration-confirmatory-exec-r1/repro-p10-blockers.json",
+      "sha256": "8988e7cbc13694b413411327ef97944ad374f6f85a006c02fe939c2cb900f4b1"
+    },
+    {
+      "path": "docs/audit/region-lab-calibration-confirmatory-exec-r1/repro-p11-blockers.json",
+      "sha256": "d609f68d820de63b20290da33d9167987b5211695ad727f577c1b39d9d840a79"
+    },
+    {
       "path": "docs/audit/region-lab-calibration-confirmatory-exec-r1/fault-matrix.mjs",
-      "sha256": "0a618e0b29d890fe6a51108c311667b716b7609af37621eaf73a51b74f072746"
+      "sha256": "b28fb46fea677e1c80127903ddd89af833131c1007602a8bc8c96e100bb014bd"
     },
     {
       "path": "docs/audit/region-lab-calibration-confirmatory-exec-r1/fault-matrix.json",
-      "sha256": "273e884b6271c543493e53072286da196cbd948679715dba069adf7becc6f07b"
+      "sha256": "b5ba90c4ee60647820be13890120c28e0980d850f8274146d2f39547c2d4b178"
     },
     {
       "path": "calibration/region-lab/pilots/service-variability-confirmatory-r1/contract.mjs",
-      "sha256": "fcb21bcb39f18fdc9aac86fa773b8c96eb2d40ccc484ccaa6e9d8324feab7e6b"
+      "sha256": "f3744b6203da1825bb36c6eb54382220f8bc09a23e4ebfb777161e0694c66873"
     },
     {
       "path": "calibration/region-lab/pilots/service-variability-confirmatory-r1/planner.mjs",
@@ -163,7 +171,7 @@
     },
     {
       "path": "calibration/region-lab/pilots/service-variability-confirmatory-r1/storage-store.mjs",
-      "sha256": "fa5e57992810deb74349429c0e2aff45a6d6c1de249c148fb7aba7b6bac5823e"
+      "sha256": "95a176bb1f25c318f88a19745195d160f3d5e2168afed93fe9643a980b62e453"
     },
     {
       "path": "calibration/region-lab/pilots/service-variability-confirmatory-r1/pooled-fit.mjs",
@@ -175,11 +183,11 @@
     },
     {
       "path": "calibration/region-lab/pilots/service-variability-confirmatory-r1/runner.mjs",
-      "sha256": "5bf9a199e4539c7cc79d54bc6a3b23153380f70080c18590284a1affb7de889b"
+      "sha256": "5fc440543442ceb21bfa26c34de97c0b88035b843c64d66e1ffcb7cfdc647c8f"
     },
     {
       "path": "calibration/region-lab/pilots/service-variability-confirmatory-r1/confirmatory.test.mjs",
-      "sha256": "89edc7fea430db8ab66f2e0a3d679f5d67a910687f9bdb3789542ba4e9a8b7f5"
+      "sha256": "1b1e1b600b7708bfbb3d054f8aeb50831f69ff100b13e0daa15f3525d0ad2419"
     },
     {
       "path": "docs/audit/region-lab-calibration-confirmatory-exec-r1/run-confirmatory-offline.mjs",

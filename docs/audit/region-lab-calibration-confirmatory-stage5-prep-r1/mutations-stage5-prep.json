@@ -1,0 +1,172 @@
+{
+  "format": "RL_SV_STAGE5_PREP_MUTATION_REPORT_R1",
+  "baselineElapsedMs": 6392.2,
+  "rules": {
+    "heapMiB": 256,
+    "concurrency": 1,
+    "baselineTimeoutMs": 180000,
+    "syntaxTimeoutMs": 30000,
+    "targetedTimeoutMs": 120000
+  },
+  "total": 22,
+  "killedBehavioral": 22,
+  "allDetectedBehavioral": true,
+  "survivors": [],
+  "nonBehavioral": [],
+  "results": [
+    {
+      "id": "s5-art-allow-native-dest",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5-prep-r1/stage-native-artifacts.mjs",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 5750.4
+    },
+    {
+      "id": "s5-art-skip-lstat-unsafe",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5-prep-r1/stage-native-artifacts.mjs",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 5980.9
+    },
+    {
+      "id": "s5-art-skip-hash-match",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5-prep-r1/stage-native-artifacts.mjs",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 5782.6
+    },
+    {
+      "id": "s5-art-skip-preverify-throw",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5-prep-r1/stage-native-artifacts.mjs",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 5745.9
+    },
+    {
+      "id": "s5-art-default-apply-true",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5-prep-r1/stage-native-artifacts.mjs",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 6095.7
+    },
+    {
+      "id": "s5-art-manifest-deployed-true",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5-prep-r1/stage-native-artifacts.mjs",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 5307
+    },
+    {
+      "id": "s5-art-verify-manifest-skip-deployed",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5-prep-r1/stage-native-artifacts.mjs",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 6008.2
+    },
+    {
+      "id": "s5-gate-allow-wrong-platform",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5-prep-r1/stage5-host-gate.mjs",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 6238.8
+    },
+    {
+      "id": "s5-gate-allow-low-cpus",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5-prep-r1/stage5-host-gate.mjs",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 6242
+    },
+    {
+      "id": "s5-gate-allow-low-ram-before",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5-prep-r1/stage5-host-gate.mjs",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 6183.2
+    },
+    {
+      "id": "s5-gate-allow-low-ram-during",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5-prep-r1/stage5-host-gate.mjs",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 6164.8
+    },
+    {
+      "id": "s5-gate-allow-monitor-gap",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5-prep-r1/stage5-host-gate.mjs",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 6130.3
+    },
+    {
+      "id": "s5-gate-allow-ac-offline",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5-prep-r1/stage5-host-gate.mjs",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 6182.5
+    },
+    {
+      "id": "s5-gate-skip-v2-hash-check",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5-prep-r1/stage5-host-gate.mjs",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 6265.2
+    },
+    {
+      "id": "s5-gate-skip-qual-pins-exact",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5-prep-r1/stage5-host-gate.mjs",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 5380
+    },
+    {
+      "id": "s5-gate-allow-dup-pin-path",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5-prep-r1/stage5-host-gate.mjs",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 5651.6
+    },
+    {
+      "id": "s5-harness-allow-live-synthetic-key",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5-prep-r1/stage5-batch-harness.mjs",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 5813.1
+    },
+    {
+      "id": "s5-harness-skip-p14-check",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5-prep-r1/stage5-batch-harness.mjs",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 5819.3
+    },
+    {
+      "id": "s5-harness-skip-batch-allowlist",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5-prep-r1/stage5-batch-harness.mjs",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 5894.4
+    },
+    {
+      "id": "s5-harness-skip-receipt-verify",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5-prep-r1/stage5-batch-harness.mjs",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 4851.9
+    },
+    {
+      "id": "s5-harness-skip-continuation-check",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5-prep-r1/stage5-batch-harness.mjs",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 5936.4
+    },
+    {
+      "id": "s5-harness-allow-test-only-without-flag",
+      "file": "docs/audit/region-lab-calibration-confirmatory-stage5-prep-r1/stage5-batch-harness.mjs",
+      "status": "BEHAVIORAL",
+      "killed": true,
+      "elapsedMs": 6431.8
+    }
+  ]
+}

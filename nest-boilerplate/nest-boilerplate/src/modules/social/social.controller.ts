@@ -16,6 +16,7 @@ import {
   Res,
   Header,
   HttpCode,
+  Logger,
 } from "@nestjs/common";
 import { Throttle } from "@nestjs/throttler";
 import type { Request, Response } from "express";
@@ -46,6 +47,7 @@ const options = () => ({
 @Controller("auth")
 @Throttle({ default: { limit: appConfig.env.AUTH_THROTTLE_LIMIT, ttl: 60000 } })
 export class SocialController {
+  private readonly logger = new Logger(SocialController.name);
   constructor(
     private readonly flow: SocialFlowService,
     private readonly accounts: SocialAccountService,
@@ -98,7 +100,16 @@ export class SocialController {
       user: this.users.toDto(session.user),
     };
   }
-  @Public() @Header("Cache-Control", "no-store") @Get("providers") providers() {
+  @Public()
+  @Throttle({
+    default: {
+      limit: Math.max(appConfig.env.AUTH_THROTTLE_LIMIT, 30),
+      ttl: 60_000,
+    },
+  })
+  @Header("Cache-Control", "no-store")
+  @Get("providers")
+  providers() {
     return {
       google: this.flow.provider.enabled("google"),
       github: this.flow.provider.enabled("github"),
@@ -161,6 +172,16 @@ export class SocialController {
                 : query.error === "access_denied"
                   ? "authorization-canceled"
                   : "sign-in-failed";
+      const provider = raw === "google" || raw === "github" ? raw : "unknown";
+      const providerError =
+        typeof query.error === "string" &&
+        /^[a-z0-9_]{1,64}$/i.test(query.error)
+          ? query.error
+          : undefined;
+      this.logger.warn(
+        `OAuth callback failed provider=${provider} code=${code} reason=${reason}` +
+          (providerError ? ` provider_error=${providerError}` : ""),
+      );
       res.redirect(303, front + "/login?social_error=" + reason);
     }
   }
@@ -216,7 +237,7 @@ export class SocialController {
       this.browser(req),
       raw,
     );
-    res.clearCookie(PENDING, options());
+    res.clearCookie(PENDING, cookieOptions());
     return { ...this.session(res, result.session), next: result.next };
   }
   @Header("Cache-Control", "no-store") @Get("oauth/identities") identities(

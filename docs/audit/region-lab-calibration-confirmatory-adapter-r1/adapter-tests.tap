@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: 1. Exact 252-role seed coverage, fit-4x rate anchor, M/D & paired stub parity, and invalid-role rejection
+ok 1 - 1. Exact 252-role seed coverage, fit-4x rate anchor, M/D & paired stub parity, and invalid-role rejection
+  ---
+  duration_ms: 16.3391
+  type: 'test'
+  ...
+# Subtest: 2. Canonical inputHash is key-order invariant, value-sensitive, and overrides non-canonical raw.inputHash
+ok 2 - 2. Canonical inputHash is key-order invariant, value-sensitive, and overrides non-canonical raw.inputHash
+  ---
+  duration_ms: 1.1073
+  type: 'test'
+  ...
+# Subtest: 3. Missing latency values (p95Ms: null / 0 offered) keep PRODUCER_METRICS_INVALID and retain bounded failed records
+ok 3 - 3. Missing latency values (p95Ms: null / 0 offered) keep PRODUCER_METRICS_INVALID and retain bounded failed records
+  ---
+  duration_ms: 318.8507
+  type: 'test'
+  ...
+# Subtest: 4. Engine limits, pre/post binding.verify(), root conservation, and bounded FoundationError mapping
+ok 4 - 4. Engine limits, pre/post binding.verify(), root conservation, and bounded FoundationError mapping
+  ---
+  duration_ms: 4.5645
+  type: 'test'
+  ...
+# Subtest: 5. End-to-end 2-slot synthetic P13 offline lifecycle with adapter double reaches 252/252 within schema bounds
+ok 5 - 5. End-to-end 2-slot synthetic P13 offline lifecycle with adapter double reaches 252/252 within schema bounds
+  ---
+  duration_ms: 19965.4728
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 65016.638

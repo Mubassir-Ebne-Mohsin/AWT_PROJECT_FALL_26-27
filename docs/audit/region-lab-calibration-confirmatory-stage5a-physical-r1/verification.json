@@ -1,0 +1,117 @@
+{
+  "format": "RL_SV_CONFIRMATORY_STAGE5A_PHYSICAL_VERIFICATION_R1",
+  "verifiedAt": "2026-12-29T14:48:55.718Z",
+  "overallVerdict": "PASS_STAGE5A_PHYSICAL_OFFLINE_VERIFIED",
+  "hostFreeMiBAtStart": 2203.9,
+  "enforcedLimits": {
+    "candidateSuiteTimeoutMs": 180000,
+    "watchdogSuiteTimeoutMs": 180000,
+    "mutationBaselineTimeoutMs": 180000,
+    "syntaxCheckTimeoutMs": 30000,
+    "targetedMutationTimeoutMs": 120000,
+    "nodeOldSpaceMiB": 256,
+    "testConcurrency": 1
+  },
+  "syntaxChecks": {
+    "totalMjs": 6,
+    "passMjs": 6,
+    "failMjs": 0,
+    "ps1AstErrors": 0,
+    "ps1AstOk": true
+  },
+  "suites": {
+    "stage5aPhysical": {
+      "name": "stage5a-physical",
+      "ok": true,
+      "failures": [],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "errorCode": null,
+      "parentElapsedMs": 103799.656,
+      "tapDurationMs": 103685.7596,
+      "maxTimeoutMs": 180000,
+      "policyLimitMs": 180000,
+      "withinTimeout": true,
+      "total": 12,
+      "pass": 12,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "mutations": {
+    "total": 22,
+    "killedBehavioral": 22,
+    "survivors": [],
+    "nonBehavioral": [],
+    "baselineElapsedMs": 100963.6,
+    "totalWallMs": 113651.8
+  },
+  "cliChecks": {
+    "stage5aVerifyOnly": {
+      "ok": true,
+      "packetSha256": "8e755d51f9c9f36f131c894cb2350ba30cfd77c84722d30549406dec7ee42db0",
+      "pinnedFilesVerified": 43,
+      "qualificationPinsExact": true,
+      "receiptAuthorized": false,
+      "attemptsAuthorized": 0,
+      "runsDirExists": false,
+      "livePathExecutes": false,
+      "v2SourcesVerified": 2,
+      "nativeArtifactsVerified": 5,
+      "manifestVerified": false
+    },
+    "stagedManifestCheck": {
+      "manifestAccessible": false,
+      "ok": null
+    },
+    "inactiveBatchFit1": {
+      "failClosed": true,
+      "exitCode": 1,
+      "stderr": "{\"ok\":false,\"error\":\"RECEIPT_NOT_AUTHORIZED\"}"
+    }
+  },
+  "preservation": {
+    "ok": true,
+    "failures": [],
+    "p12": {
+      "packetSha256": "a72af3d553243c064b41dea7a8466b3b65fdf798730f6a064f635497d3c53f0c",
+      "pinsPassed": 37,
+      "pinsTotal": 37,
+      "inactive": true,
+      "runsDirExists": false
+    },
+    "p14": {
+      "packetSha256": "8e755d51f9c9f36f131c894cb2350ba30cfd77c84722d30549406dec7ee42db0",
+      "approvalSha256": "efa894d81ef75099c73aad7edcbc8e2655af958ef736a6c243187bb318949c81",
+      "verificationSha256": "652ea80f1a1e6b1a5b3613541c866676ef6d4bf0da08adfca3e232c3d8cede06",
+      "pinsPassed": 43,
+      "pinsTotal": 43,
+      "inactiveTemplates": 6,
+      "templatesTotal": 6,
+      "runsDirExists": false
+    },
+    "r14": {
+      "matched": 18,
+      "total": 18
+    },
+    "stage5Prep": {
+      "matched": 9,
+      "total": 9
+    },
+    "nativeDirClean": true
+  },
+  "fileHashes": {
+    "Invoke-V6PhysicalUnit.ps1": "8038bc647d4c5941b5fc95549617e4297d08d6f165c245a0923659ef68c2a4ed",
+    "mutation-check-stage5a.mjs": "4c5adcb50ee61ceef9f39c299d1ca738bba7c5abbe3191d205c5e803a2e55e5e",
+    "mutations-stage5a.json": "3daef00dd5863ae62f87c040497313a4f7a605c1f12128feed71b8b9b8865f1a",
+    "run-stage5a-verify.mjs": "bdf5e876c9737132f1662aadaf9cb16c2a1e9a73eda36ed66c48d889a26afbd1",
+    "stage5a-physical-collector.mjs": "73eef232d477aaf5de9d09cc6503b9fcbc0f56cf9e1f56aa63e1e7dd961da44f",
+    "stage5a-physical-runner.mjs": "547853a4f41b50f2a3caf4027dd5c9faf81c30b7c4ffa209b8a4ab780b38d437",
+    "stage5a-physical-worker.mjs": "4adc9d8ae06679d7e38d81ddc8f1c0c10717ebee262df5462cf8f7667da28038",
+    "stage5a-physical.tap": "62c4ba7a1df87b2387e6fc13a3cb2c72d3dfcb59134a9ffc3c4f85c7a3de25f8",
+    "stage5a-physical.test.mjs": "bc104fee0a2d8c04b8fc72572568ea1909274049da224f665251e079744c9171"
+  }
+}

@@ -36,3 +36,48 @@ export async function deleteAccount(password: string, confirmation: string): Pro
   await api<void>("/account/delete", { ...local, method: "POST", body: { password, confirmation } });
   clearSessionHint();
 }
+
+export const PAT_SCOPES = [
+  "designs:read",
+  "designs:write",
+  "simulation:run",
+  "region-lab:read",
+  "region-lab:write",
+] as const;
+
+export type PatScope = (typeof PAT_SCOPES)[number];
+
+export interface PersonalAccessTokenItem {
+  id: string;
+  name: string;
+  prefix: string;
+  scopes: PatScope[];
+  expiresAt: string | null;
+  lastUsedAt: string | null;
+  revokedAt: string | null;
+  createdAt: string;
+}
+
+export interface CreatedPersonalAccessToken extends PersonalAccessTokenItem {
+  token: string;
+}
+
+export const listPersonalAccessTokens = () =>
+  api<PersonalAccessTokenItem[]>("/auth/tokens", local);
+
+export const createPersonalAccessToken = (input: {
+  name: string;
+  scopes: PatScope[];
+  expiresInDays?: number | null;
+}) =>
+  api<CreatedPersonalAccessToken>("/auth/tokens", {
+    ...local,
+    method: "POST",
+    body: input,
+  });
+
+export const revokePersonalAccessToken = (id: string) =>
+  api<{ revoked: true; id: string }>(`/auth/tokens/${id}`, {
+    ...local,
+    method: "DELETE",
+  });

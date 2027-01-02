@@ -12,6 +12,12 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/components/auth/auth-provider";
 import { RegionPropertiesPanel } from "@/components/region-lab/properties-panel";
 import { RegionalCanvas } from "@/components/region-lab/regional-canvas";
+import {
+  RegionLabHeroIsometric,
+  RegionLabLifecycleStage,
+  RegionLabScrollFx,
+  RegionLabUiverseCard,
+} from "@/components/region-lab/region-lab-intro";
 import { RegionTopologyPreview } from "@/components/region-lab/region-topology-preview";
 import { ThemeSelect } from "@/components/shell/theme-select";
 import { api } from "@/lib/api/client";
@@ -745,6 +751,14 @@ function RegionLabWorkspace({
           <Link href={base + "#guide"} className="rl-nav-link">
             Guide
           </Link>
+          <a
+            href="/guides/region-lab-user-manual.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rl-nav-link rl-nav-manual"
+          >
+            Manual (PDF)
+          </a>
           <ThemeSelect />
           {!authed && (
             <Link
@@ -784,8 +798,9 @@ function RegionLabWorkspace({
         )}
         {view === "intro" ? (
           <>
-            <section className="rl-hero">
-              <div>
+            <RegionLabScrollFx />
+            <section className="rl-hero rl-intro-hero">
+              <RegionLabUiverseCard>
                 <p className="rl-eyebrow">CAPACITY / GEOGRAPHY / RESILIENCE</p>
                 <h1>
                   Distance changes
@@ -798,18 +813,34 @@ function RegionLabWorkspace({
                 </p>
                 <div className="rl-actions">
                   <Link className="rl-primary" href={base + "/experiments"}>
-                    Open the lab ↗
+                    Open the lab
                   </Link>
                   <a href="#guide">Understand the model ↓</a>
+                  <a
+                    href="/guides/region-lab-user-manual.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rl-hero-manual"
+                  >
+                    User manual (PDF)
+                  </a>
                 </div>
                 <p className="rl-caption">
                   Seeded event simulation · private experiments · explicit
                   assumptions
                 </p>
-              </div>
-              <Diagram scenario={seed} />
+                <a href="#live-model" className="rl-fx rl-scroll-cue">
+                  <span className="rl-fx rl-scroll-cue-dot" aria-hidden="true" />
+                  <span>Scroll to explore the live model</span>
+                  <span className="rl-fx rl-scroll-cue-arrow" aria-hidden="true">↓</span>
+                </a>
+              </RegionLabUiverseCard>
+              <RegionLabHeroIsometric />
             </section>
-            <div className="rl-cards">
+
+            <RegionLabLifecycleStage />
+
+            <div className="rl-cards rl-fx rl-reveal">
               {[
                 [
                   "01",
@@ -827,14 +858,15 @@ function RegionLabWorkspace({
                   "Read each recorded repetition, regional outcomes, component queues and arrival-cohort timelines.",
                 ],
               ].map(([n, title, text]) => (
-                <article key={n}>
+                <article key={n} className="rl-fx rl-step-card">
                   <span className="rl-eyebrow">{n}</span>
                   <h2>{title}</h2>
                   <p>{text}</p>
                 </article>
               ))}
             </div>
-            <section className="rl-panel" id="guide">
+
+            <section className="rl-panel rl-fx rl-reveal" id="guide">
               <p className="rl-eyebrow">KNOW THE BOUNDARY</p>
               <h2>A model you can inspect.</h2>
               <p>
@@ -856,9 +888,26 @@ function RegionLabWorkspace({
                 mismatched foundations instead of subtracting incompatible
                 numbers.
               </p>
-              <Link href="/evaluation/simulator">
-                Read existing simulator evidence ↗
-              </Link>
+              <div className="rl-manual-actions">
+                <a
+                  href="/guides/region-lab-user-manual.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rl-primary rl-manual-link"
+                >
+                  Open User Manual (PDF)
+                </a>
+                <a
+                  href="/guides/region-lab-user-manual.pdf"
+                  download="StressForge-Region-Lab-User-Manual.pdf"
+                  className="rl-manual-btn"
+                >
+                  Download PDF guide
+                </a>
+                <Link href="/evaluation/simulator">
+                  Read existing simulator evidence ↗
+                </Link>
+              </div>
             </section>
           </>
         ) : view === "experiments" ? (() => {
@@ -877,7 +926,7 @@ function RegionLabWorkspace({
           const totalEdges = enriched.reduce((sum, e) => sum + (e.scenario?.graph?.edges?.length ?? 0), 0);
           const v2Count = enriched.filter((e) => e.scenario?.schemaVersion === 2).length;
           const loadedPreviews = enriched.filter((e) => e.scenario).length;
-          const firstName = (user?.displayName ?? "").trim().split(/\s+/)[0];
+          const v2Pct = enriched.length > 0 ? Math.round((v2Count / enriched.length) * 100) : 0;
           const needle = expSearch.trim().toLowerCase();
           const filtered = enriched
             .filter((e) => {
@@ -897,54 +946,117 @@ function RegionLabWorkspace({
 
           return (
             <div className="rl-dash-shell">
-              <div className="rl-dash-head">
-                <div className="rl-dash-title">
-                  <p className="rl-eyebrow">REGION LAB DASHBOARD · PRIVATE WORKSPACE</p>
-                  <h1>Your experiments</h1>
-                  <p className="rl-dash-lede">
-                    {firstName ? `Welcome, ${firstName}. ` : ""}
-                    Saved regional architectures, revision history, and simulation structures belonging to your account.
+              <div className="rl-dash-header-group">
+                <nav className="rl-dash-crumbs" aria-label="Breadcrumb">
+                  <Link href={base}>Region Lab</Link>
+                  <span aria-hidden="true">/</span>
+                  <span className="rl-dash-crumb-cur" aria-current="page">
+                    Experiments
+                  </span>
+                </nav>
+                <div className="rl-dash-head">
+                  <div className="rl-dash-title">
+                    <p className="rl-eyebrow">REGION LAB DASHBOARD</p>
+                    <h1>Your experiments</h1>
+                    <p className="rl-dash-lede">
+                      Saved regional architectures, revision history, and simulation structures belonging to your account.
+                    </p>
+                  </div>
+                  <div className="rl-actions rl-dash-actions">
+                    <a
+                      href="/guides/region-lab-user-manual.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rl-dash-action-link"
+                    >
+                      User manual (PDF)
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setShowProfiles(!showProfiles)}
+                      aria-expanded={showProfiles}
+                    >
+                      Profile catalog
+                    </button>
+                    <button
+                      type="button"
+                      className="rl-primary"
+                      onClick={() => {
+                        createNameInputRef.current?.scrollIntoView({ block: "center" });
+                        createNameInputRef.current?.focus();
+                      }}
+                    >
+                      + New experiment
+                    </button>
+                  </div>
+                </div>
+                {user && (
+                  <p className="rl-dash-identity">
+                    Signed in as {user.displayName}
+                    {user.email ? ` (${user.email})` : ""}.
                   </p>
-                </div>
-                <div className="rl-actions rl-dash-actions">
-                  <button
-                    type="button"
-                    onClick={() => setShowProfiles(!showProfiles)}
-                    aria-expanded={showProfiles}
-                  >
-                    Profile catalog
-                  </button>
-                  <button
-                    type="button"
-                    className="rl-primary"
-                    onClick={() => createNameInputRef.current?.focus()}
-                  >
-                    + New experiment
-                  </button>
-                </div>
+                )}
               </div>
 
               <div className="rl-dash-readouts" aria-label="Region Lab workspace summary">
                 <section className="rl-dash-readout">
-                  <span>EXPERIMENTS</span>
+                  <div className="rl-dash-readout-top">
+                    <span>EXPERIMENTS</span>
+                    <em className="rl-dash-readout-tag">TOTAL</em>
+                  </div>
                   <strong>{list.isPending ? "—" : enriched.length}</strong>
                   <small>Owned by your account</small>
                 </section>
                 <section className="rl-dash-readout">
-                  <span>SAVED REVISIONS</span>
+                  <div className="rl-dash-readout-top">
+                    <span>SAVED REVISIONS</span>
+                    <em className="rl-dash-readout-tag">IMMUTABLE</em>
+                  </div>
                   <strong>{list.isPending ? "—" : totalRevisions}</strong>
-                  <small>Immutable version snapshots</small>
+                  <small>Version snapshots retained</small>
                 </section>
                 <section className="rl-dash-readout">
-                  <span>TOPOLOGY SCALE</span>
+                  <div className="rl-dash-readout-top">
+                    <span>TOPOLOGY SCALE</span>
+                    <em className="rl-dash-readout-tag">NODES / EDGES</em>
+                  </div>
                   <strong>
-                    {loadedPreviews > 0 ? `${totalNodes} · ${totalEdges}` : "—"}
+                    {loadedPreviews > 0 ? (
+                      <>
+                        {totalNodes}
+                        <small className="rl-dash-unit">nodes</small>
+                        <span className="rl-dash-sep" aria-hidden="true">
+                          /
+                        </span>
+                        {totalEdges}
+                        <small className="rl-dash-unit">edges</small>
+                      </>
+                    ) : (
+                      "—"
+                    )}
                   </strong>
-                  <small>Components · edges across previews</small>
+                  <small>
+                    Across {loadedPreviews} loaded {loadedPreviews === 1 ? "preview" : "previews"}
+                  </small>
                 </section>
                 <section className="rl-dash-readout">
-                  <span>V2 POLICY SCENARIOS</span>
-                  <strong>{loadedPreviews > 0 ? v2Count : "—"}</strong>
+                  <div className="rl-dash-readout-top">
+                    <span>V2 POLICY SCENARIOS</span>
+                    <em className="rl-dash-readout-tag">SCHEMA V2</em>
+                  </div>
+                  <strong>
+                    {loadedPreviews > 0 ? (
+                      <>
+                        {v2Count}
+                        <small className="rl-dash-unit">/ {enriched.length}</small>
+                      </>
+                    ) : (
+                      "—"
+                    )}
+                  </strong>
+                  <div className="rl-dash-meter" aria-hidden="true">
+                    <div className="rl-dash-meter-fill" style={{ width: `${v2Pct}%` }} />
+                  </div>
                   <small>Pools, breakers, retries &amp; scaling</small>
                 </section>
               </div>
@@ -966,204 +1078,224 @@ function RegionLabWorkspace({
                 </section>
               )}
 
-              <div className="rl-dash-layout">
-                <section className="rl-panel rl-dash-card rl-dash-create">
-                  <div className="rl-dash-create-head">
-                    <h2>Create an experiment</h2>
-                    <span className="rl-exp-tag">Starter blueprint</span>
-                  </div>
-                  <div className="rl-dash-starter-preview">
-                    <RegionTopologyPreview
-                      scenario={starterPreview}
-                      title="Starter two-region blueprint"
-                    />
-                  </div>
-                  <label>
-                    Name
-                    <input
-                      ref={createNameInputRef}
-                      maxLength={100}
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                    />
-                  </label>
-                  <label>
-                    Description
-                    <textarea
-                      maxLength={2000}
-                      placeholder="Optional goals, outage assumptions, or traffic notes"
-                      value={description}
-                      onChange={(e) => setDescription(e.target.value)}
-                    />
-                  </label>
-                  <p className="rl-dash-sub">
-                    Starts with two regions (<code>us-east</code>, <code>eu-west</code>) and a shared primary DB. Everything can be edited before the first run.
-                  </p>
-                  <button
-                    className="rl-primary rl-dash-create-btn"
-                    disabled={busy || !name.trim()}
-                    onClick={create}
-                  >
-                    Create private experiment
-                  </button>
-                </section>
-
-                <section className="rl-dash-gallery" aria-label="Recent experiments">
-                  <div className="rl-dash-toolbar">
-                    <div className="rl-dash-toolbar-title">
-                      <h2>Recent experiments</h2>
-                      {!list.isPending && (
-                        <span className="rl-dash-count">
-                          {filtered.length}
-                          {filtered.length !== enriched.length ? ` of ${enriched.length}` : ""}{" "}
-                          {filtered.length === 1 ? "experiment" : "experiments"}
-                        </span>
-                      )}
-                    </div>
-                    <div className="rl-dash-filters">
-                      <input
-                        type="search"
-                        aria-label="Search experiments"
-                        className="rl-dash-search"
-                        placeholder="Filter by name or description…"
-                        value={expSearch}
-                        onChange={(e) => setExpSearch(e.target.value)}
+              <section className="rl-dash-section" aria-label="Create an experiment">
+                <div className="rl-dash-band-head">
+                  <h2>Create an experiment</h2>
+                  <span className="rl-dash-band-hint">
+                    Starter two-region blueprint · us-east, eu-west · editable before first run
+                  </span>
+                </div>
+                <div className="rl-dash-composer">
+                  <div className="rl-dash-composer-preview">
+                    <div className="rl-dash-composer-stage">
+                      <RegionTopologyPreview
+                        scenario={starterPreview}
+                        title="Starter two-region blueprint"
                       />
-                      <select
-                        aria-label="Sort experiments"
-                        className="rl-dash-sort"
-                        value={expSort}
-                        onChange={(e) => setExpSort(e.target.value as "updated" | "name" | "revision")}
-                      >
-                        <option value="updated">Recently updated</option>
-                        <option value="name">Name (A–Z)</option>
-                        <option value="revision">Highest revision</option>
-                      </select>
-                      <div className="rl-dash-schema-pills" role="group" aria-label="Filter by schema version">
-                        {(["all", "v2", "v1"] as const).map((mode) => (
-                          <button
-                            key={mode}
-                            type="button"
-                            className={`rl-run-view-pill${expSchema === mode ? " rl-run-view-pill-active" : ""}`}
-                            aria-pressed={expSchema === mode}
-                            onClick={() => setExpSchema(mode)}
-                          >
-                            {mode === "all" ? "All" : mode.toUpperCase()}
-                          </button>
-                        ))}
-                      </div>
                     </div>
+                    <span className="rl-dash-composer-caption">
+                      STARTER BLUEPRINT · 2 REGIONS · SHARED PRIMARY DB
+                    </span>
                   </div>
-
-                  {list.isPending ? (
-                    <div className="rl-panel rl-dash-card">
-                      <p role="status">Loading experiments…</p>
+                  <div className="rl-dash-composer-form">
+                    <div className="rl-dash-composer-fields">
+                      <label>
+                        Name
+                        <input
+                          ref={createNameInputRef}
+                          maxLength={100}
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                        />
+                      </label>
+                      <label>
+                        Description
+                        <textarea
+                          rows={2}
+                          maxLength={2000}
+                          placeholder="Optional goals, outage assumptions, or traffic notes"
+                          value={description}
+                          onChange={(e) => setDescription(e.target.value)}
+                        />
+                      </label>
                     </div>
-                  ) : !enriched.length ? (
-                    <div className="rl-panel rl-dash-card rl-dash-empty">
-                      <h3>Your first regional experiment starts here</h3>
-                      <p>
-                        No experiments yet. Start with the starter blueprint on the left to launch a two-region architecture.
+                    <div className="rl-dash-composer-actions">
+                      <p className="rl-dash-composer-note">
+                        Starts with two regions (<code>us-east</code>, <code>eu-west</code>) and a shared primary DB.
                       </p>
-                    </div>
-                  ) : !filtered.length ? (
-                    <div className="rl-panel rl-dash-card rl-dash-empty">
-                      <h3>No matching experiments</h3>
-                      <p>Try clearing your search or schema filter.</p>
                       <button
-                        type="button"
-                        onClick={() => {
-                          setExpSearch("");
-                          setExpSchema("all");
-                        }}
+                        className="rl-primary rl-dash-create-btn"
+                        disabled={busy || !name.trim()}
+                        onClick={create}
                       >
-                        Clear filters
+                        Create private experiment
                       </button>
                     </div>
-                  ) : (
-                    <div className="rl-exp-grid">
-                      {filtered.map((e: any) => {
-                        const sc = e.scenario as RegionLabScenario | null;
-                        const nodeCount = sc?.graph?.nodes?.length ?? null;
-                        const edgeCount = sc?.graph?.edges?.length ?? null;
-                        const regions = sc?.regions ?? [];
-                        const isV2 = sc?.schemaVersion === 2;
-                        const rps = sc?.workload?.baselineRps;
-                        return (
-                          <article className="rl-exp-card" key={e.id}>
-                            <Link
-                              className="rl-exp-card-link"
-                              href={base + "/experiments/" + e.id}
-                            >
-                              <div className="rl-exp-preview-wrap">
-                                <RegionTopologyPreview
-                                  scenario={sc}
-                                  title={e.name}
-                                  loading={e.previewLoading}
-                                />
-                              </div>
-                              <div className="rl-exp-card-body">
-                                <div className="rl-exp-card-tags">
-                                  {regions.map((r) => (
-                                    <span key={r} className="rl-exp-region-pill">
-                                      <i className="rl-exp-region-dot" />
-                                      {r}
-                                    </span>
-                                  ))}
-                                  {sc && (
-                                    <span className={`rl-exp-tag${isV2 ? " rl-exp-tag-v2" : ""}`}>
-                                      {isV2 ? "V2 Policies" : "V1"}
-                                    </span>
-                                  )}
-                                  {typeof rps === "number" && (
-                                    <span className="rl-exp-tag">
-                                      {Math.round(rps).toLocaleString("en-US")} rps
-                                    </span>
-                                  )}
-                                </div>
-                                <h3 className="rl-exp-card-title">{e.name}</h3>
-                                {e.description && (
-                                  <p className="rl-exp-card-desc" title={e.description}>
-                                    {e.description}
-                                  </p>
-                                )}
-                                <p className="rl-exp-card-meta">
-                                  {nodeCount !== null && edgeCount !== null
-                                    ? `${nodeCount} components · ${edgeCount} edges · `
-                                    : ""}
-                                  Revision {e.revision} ·{" "}
-                                  {new Date(e.updatedAt).toLocaleDateString()}
-                                </p>
-                              </div>
-                              <div className="rl-exp-card-footer">
-                                <span className="rl-exp-card-engine">
-                                  {e.calibration ?? "uncalibrated"}
-                                </span>
-                                <span className="rl-exp-card-open">
-                                  Open studio <span aria-hidden="true">↗</span>
-                                </span>
-                              </div>
-                            </Link>
-                          </article>
-                        );
-                      })}
-                    </div>
-                  )}
+                  </div>
+                </div>
+              </section>
 
-                  {(cursor || list.data?.nextCursor) && (
-                    <div className="rl-actions rl-dash-pager">
-                      {cursor && (
-                        <button onClick={() => setCursor(null)}>Newest</button>
-                      )}
-                      {list.data?.nextCursor && (
-                        <button onClick={() => setCursor(list.data.nextCursor)}>
-                          Older experiments
+              <section className="rl-dash-gallery" aria-label="Recent experiments">
+                <div className="rl-dash-band-head rl-dash-gallery-head">
+                  <div className="rl-dash-toolbar-title">
+                    <h2>Recent experiments</h2>
+                    {!list.isPending && (
+                      <span className="rl-dash-count">
+                        {filtered.length}
+                        {filtered.length !== enriched.length ? ` of ${enriched.length}` : ""}{" "}
+                        {filtered.length === 1 ? "experiment" : "experiments"}
+                      </span>
+                    )}
+                  </div>
+                  <div className="rl-dash-filters">
+                    <input
+                      type="search"
+                      aria-label="Search experiments"
+                      className="rl-dash-search"
+                      placeholder="Filter by name or description…"
+                      value={expSearch}
+                      onChange={(e) => setExpSearch(e.target.value)}
+                    />
+                    <select
+                      aria-label="Sort experiments"
+                      className="rl-dash-sort"
+                      value={expSort}
+                      onChange={(e) => setExpSort(e.target.value as "updated" | "name" | "revision")}
+                    >
+                      <option value="updated">Recently updated</option>
+                      <option value="name">Name (A–Z)</option>
+                      <option value="revision">Highest revision</option>
+                    </select>
+                    <div className="rl-dash-segmented" role="group" aria-label="Filter by schema version">
+                      {(["all", "v2", "v1"] as const).map((mode) => (
+                        <button
+                          key={mode}
+                          type="button"
+                          className={`rl-dash-seg-btn${expSchema === mode ? " rl-dash-seg-btn-active" : ""}`}
+                          aria-pressed={expSchema === mode}
+                          onClick={() => setExpSchema(mode)}
+                        >
+                          {mode === "all" ? "All" : mode.toUpperCase()}
                         </button>
-                      )}
+                      ))}
                     </div>
-                  )}
-                </section>
-              </div>
+                  </div>
+                </div>
+
+                {list.isPending ? (
+                  <div className="rl-panel rl-dash-card">
+                    <p role="status">Loading experiments…</p>
+                  </div>
+                ) : !enriched.length ? (
+                  <div className="rl-panel rl-dash-card rl-dash-empty">
+                    <h3>Your first regional experiment starts here</h3>
+                    <p>
+                      No experiments yet. Use the starter blueprint above to launch a two-region architecture.
+                    </p>
+                  </div>
+                ) : !filtered.length ? (
+                  <div className="rl-panel rl-dash-card rl-dash-empty">
+                    <h3>No matching experiments</h3>
+                    <p>Try clearing your search or schema filter.</p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setExpSearch("");
+                        setExpSchema("all");
+                      }}
+                    >
+                      Clear filters
+                    </button>
+                  </div>
+                ) : (
+                  <div className="rl-exp-grid">
+                    {filtered.map((e: any) => {
+                      const sc = e.scenario as RegionLabScenario | null;
+                      const nodeCount = sc?.graph?.nodes?.length ?? null;
+                      const edgeCount = sc?.graph?.edges?.length ?? null;
+                      const regions = sc?.regions ?? [];
+                      const isV2 = sc?.schemaVersion === 2;
+                      const rps = sc?.workload?.baselineRps;
+                      return (
+                        <article className="rl-exp-card" key={e.id}>
+                          <Link
+                            className="rl-exp-card-link"
+                            href={base + "/experiments/" + e.id}
+                          >
+                            <div className="rl-exp-preview-wrap">
+                              <RegionTopologyPreview
+                                scenario={sc}
+                                title={e.name}
+                                loading={e.previewLoading}
+                              />
+                            </div>
+                            <div className="rl-exp-card-body">
+                              <div className="rl-exp-card-head">
+                                <span className="rl-exp-regions">
+                                  {regions.length ? regions.join(" / ") : "Pending preview"}
+                                </span>
+                                {sc && (
+                                  <span className={`rl-exp-badge${isV2 ? " rl-exp-badge-v2" : ""}`}>
+                                    {isV2 ? "V2 POLICIES" : "V1"}
+                                  </span>
+                                )}
+                              </div>
+                              <h3 className="rl-exp-card-title">{e.name}</h3>
+                              {e.description && (
+                                <p className="rl-exp-card-desc" title={e.description}>
+                                  {e.description}
+                                </p>
+                              )}
+                              <div className="rl-exp-specs">
+                                <div className="rl-exp-spec">
+                                  <span>TOPOLOGY</span>
+                                  <strong>
+                                    {nodeCount !== null && edgeCount !== null
+                                      ? `${nodeCount}n / ${edgeCount}e`
+                                      : "—"}
+                                  </strong>
+                                </div>
+                                <div className="rl-exp-spec">
+                                  <span>BASELINE</span>
+                                  <strong>
+                                    {typeof rps === "number"
+                                      ? `${Math.round(rps).toLocaleString("en-US")} rps`
+                                      : "—"}
+                                  </strong>
+                                </div>
+                                <div className="rl-exp-spec">
+                                  <span>REVISION</span>
+                                  <strong>Rev {e.revision}</strong>
+                                </div>
+                              </div>
+                            </div>
+                            <div className="rl-exp-card-footer">
+                              <span className="rl-exp-card-engine">
+                                {e.calibration ?? "uncalibrated"} ·{" "}
+                                {new Date(e.updatedAt).toLocaleDateString()}
+                              </span>
+                              <span className="rl-exp-card-open">Open studio</span>
+                            </div>
+                          </Link>
+                        </article>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {(cursor || list.data?.nextCursor) && (
+                  <div className="rl-actions rl-dash-pager">
+                    {cursor && (
+                      <button onClick={() => setCursor(null)}>Newest</button>
+                    )}
+                    {list.data?.nextCursor && (
+                      <button onClick={() => setCursor(list.data.nextCursor)}>
+                        Older experiments
+                      </button>
+                    )}
+                  </div>
+                )}
+              </section>
             </div>
           );
         })() : view === "experiment" ? (
@@ -1171,13 +1303,16 @@ function RegionLabWorkspace({
             <div className="rl-studio-header">
               <div className="rl-studio-title">
                 <h1>{experiment.data?.name ?? "Experiment"}</h1>
-                <p className="rl-studio-meta">
-                  Revision {experiment.data?.revision ?? "…"} · schemaVersion{" "}
-                  {draft.schemaVersion} · uncalibrated assumptions
-                  {dirty ? " · unsaved changes" : " · saved"}
+                <div className="rl-studio-meta">
+                  <span
+                    className={`rl-studio-rev-pill${dirty ? " rl-studio-rev-pill-dirty" : ""}`}
+                    title={`schemaVersion ${draft.schemaVersion} · uncalibrated assumptions`}
+                  >
+                    <span className="rl-studio-rev-dot" aria-hidden="true" />
+                    Rev {experiment.data?.revision ?? "…"} · {dirty ? "Unsaved" : "Saved"}
+                  </span>
                   {dirty && (
                     <span role="status" className="rl-studio-dirty">
-                      {" "}
                       {pendingDnsEdits ? "Apply or discard DNS edits first. " : ""}
                       <button
                         type="button"
@@ -1189,7 +1324,7 @@ function RegionLabWorkspace({
                       </button>
                     </span>
                   )}
-                </p>
+                </div>
               </div>
               <div className="rl-actions">
                 <button

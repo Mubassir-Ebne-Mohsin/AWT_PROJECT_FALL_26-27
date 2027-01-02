@@ -1,0 +1,224 @@
+{
+  "format": "RL_SV_CONFIRMATORY_OBSERVER_WATCHDOG_VERIFICATION_R1_2_3",
+  "verifiedAt": "2026-12-28T14:42:41.786Z",
+  "overallVerdict": "PASS — R1.2.3 SOURCE-ONLY VERIFIER & WATCHDOG VERIFIED UNDER ORIGINAL TIMEOUTS",
+  "liveOsEnforcement": "UNVERIFIED",
+  "liveProducerCompatibility": "UNVERIFIED",
+  "realEngineInvoked": false,
+  "realProcessesSpawned": false,
+  "jobObjectsCreated": false,
+  "enforcedLimits": {
+    "candidateSuiteTimeoutMs": 180000,
+    "watchdogSuiteTimeoutMs": 180000,
+    "mutationBaselineTimeoutMs": 180000,
+    "syntaxCheckTimeoutMs": 30000,
+    "targetedMutationTimeoutMs": 120000,
+    "nodeOldSpaceMiB": 256,
+    "testConcurrency": 1
+  },
+  "hostReadiness": {
+    "timestamp": "2026-12-28T14:31:17.159Z",
+    "freeMiB": 1419.9,
+    "totalMiB": 7916.1,
+    "logicalCpus": 12
+  },
+  "moduleIsolation": {
+    "ok": true,
+    "checkedFiles": 15,
+    "violations": []
+  },
+  "changedFilesVsR122": [
+    "confirmatory.test.mjs"
+  ],
+  "syntaxChecks": {
+    "total": 12,
+    "pass": 12,
+    "fail": 0,
+    "failures": []
+  },
+  "reproSummary": {
+    "format": "RL_SV_CONFIRMATORY_R1_2_2_VERIFIER_DEFECTS_REPRO",
+    "runAt": "2026-12-28T14:31:08.623Z",
+    "baseline": "docs/audit/region-lab-calibration-confirmatory-observer-watchdog-r1.2.2/verifier-gate.mjs",
+    "cases": {
+      "duplicate_candidate_test2_as_test1": {
+        "candidateOk": true,
+        "watchdogOk": true,
+        "verdict": "PASS — R1.2.2 SOURCE-ONLY CORRECTIONS VERIFIED UNDER ORIGINAL TIMEOUTS",
+        "reproduced": true
+      },
+      "duplicate_watchdog_test2_as_test1": {
+        "candidateOk": true,
+        "watchdogOk": true,
+        "verdict": "PASS — R1.2.2 SOURCE-ONLY CORRECTIONS VERIFIED UNDER ORIGINAL TIMEOUTS",
+        "reproduced": true
+      },
+      "bailout_candidate_appended": {
+        "candidateOk": true,
+        "watchdogOk": true,
+        "verdict": "PASS — R1.2.2 SOURCE-ONLY CORRECTIONS VERIFIED UNDER ORIGINAL TIMEOUTS",
+        "reproduced": true
+      },
+      "bailout_watchdog_appended": {
+        "candidateOk": true,
+        "watchdogOk": true,
+        "verdict": "PASS — R1.2.2 SOURCE-ONLY CORRECTIONS VERIFIED UNDER ORIGINAL TIMEOUTS",
+        "reproduced": true
+      },
+      "bare_bailout_candidate_appended": {
+        "candidateOk": true,
+        "watchdogOk": true,
+        "verdict": "PASS — R1.2.2 SOURCE-ONLY CORRECTIONS VERIFIED UNDER ORIGINAL TIMEOUTS",
+        "reproduced": true
+      },
+      "bare_bailout_watchdog_appended": {
+        "candidateOk": true,
+        "watchdogOk": true,
+        "verdict": "PASS — R1.2.2 SOURCE-ONLY CORRECTIONS VERIFIED UNDER ORIGINAL TIMEOUTS",
+        "reproduced": true
+      }
+    },
+    "allReproduced": true
+  },
+  "candidateTests": {
+    "name": "candidate-47",
+    "ok": true,
+    "failures": [],
+    "exitCode": 0,
+    "signal": null,
+    "timedOut": false,
+    "errorCode": null,
+    "parentElapsedMs": 142315.322,
+    "tapDurationMs": 142195.2763,
+    "maxTimeoutMs": 180000,
+    "policyLimitMs": 180000,
+    "withinTimeout": true,
+    "total": 47,
+    "pass": 47,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "watchdogTests": {
+    "name": "watchdog-24",
+    "ok": true,
+    "failures": [],
+    "exitCode": 0,
+    "signal": null,
+    "timedOut": false,
+    "errorCode": null,
+    "parentElapsedMs": 51792.46,
+    "tapDurationMs": 51697.4471,
+    "maxTimeoutMs": 180000,
+    "policyLimitMs": 180000,
+    "withinTimeout": true,
+    "total": 24,
+    "pass": 24,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "mutations": {
+    "file": "mutations.json",
+    "exitCode": 0,
+    "rules": {
+      "heapMiB": 256,
+      "concurrency": 1,
+      "baselineTimeoutMs": 180000,
+      "syntaxTimeoutMs": 30000,
+      "targetedTimeoutMs": 120000
+    },
+    "baselinePassed": true,
+    "baselineDurationMs": 59540,
+    "total": 42,
+    "detectedBehavioral": 42,
+    "kinds": {
+      "BEHAVIORAL": 42
+    },
+    "allDetectedBehavioral": true
+  },
+  "candidateHashes": {
+    "confirmatory.test.mjs": "722375a5d69856935256c9f3607f56806666945cc6e9d34444eecd9b9863ed9f",
+    "contract.mjs": "61be234cff77fa7f7c21d33a6dcd89ed18e10e4db04766502ea77a6770b0e56e",
+    "engine-adapter.mjs": "5d0b79981620f52662e7055e4ed906dd9db2b74cc8cbe384ad2ebba6199c3449",
+    "evaluator.mjs": "8d139610dfc083f3df5a03b9231394f3aa7e69ca8acce12ff23b9d666f97b32d",
+    "parent-watchdog.mjs": "39003f0505f64115c258c7408468d5602b0ce62df799061ebfd52b563db5ce75",
+    "planner.mjs": "15c6cfe0facc5ac5246cfd72b6503a54cfb248dd84a666f4607c341216d82652",
+    "pooled-fit.mjs": "ee72f3f28c277876ef4d2903b5df9f562647482fae7efca4ee66cd32f5f0571d",
+    "runner.mjs": "601a72c2ece1c0e9a92dfc0fbffa9d5cde017845e86029c15d3325d2aac851ad",
+    "storage-store.mjs": "7196c994be63f60bf5cdec8cfefd47e9e43482d78854867287fae8b233ccba10",
+    "v6-host-adapter.mjs": "485952977ea98022cd45d9a101dd867269b2cc85ac2431d92c5c524e21e0dfda"
+  },
+  "auditArtifactHashes": {
+    "baseline-manifest.json": "09e1a7085458811d1690dbb8016ffaebebd00f75a3354d7841f86ccf1099ef09",
+    "candidate-r1.2.3.tap": "a577753b210b783a40a9b47ddc9be2ecedd8f0558ce5799ec445809fccfbaad9",
+    "fault-matrix.mjs": "b2720a7ac2d19ebf20ecb38b9458d00b48fea4a353fdd1d9f5b4b4f5840bcc40",
+    "fixtures.mjs": "ec86d49e2a61ad905847fd1c73db2288ea5befca9b95b0c5472bc9b3af861601",
+    "mutation-check.mjs": "aae1dffce240bb04da1634f5c2690e65a4abc9f1a6a3e0c1831af5e9113b9d3b",
+    "mutations.json": "9f0d859aca5842ddff308f91edb344f1af5c4e3546f6b262a28f6dbaf5b9c0e9",
+    "repro-r1.2.2-verifier-defects.json": "ccaf587719d5b392f2a045111f996aec70117f0fd719e1898e2536711267d259",
+    "repro-r1.2.2-verifier-defects.mjs": "8b20525efbd11134415cb534e21e9af6a8d4dbb8d34079794c4a0284efe5c3d6",
+    "run-r1.2.3-verify.mjs": "2f8851583a29d3e4107d010a29b7caf013f61963d659af715f73433c4c4c507d",
+    "verifier-gate.mjs": "e06244c49b71d021626431344f4eb982c2664e731eed60b7293a5077106591a5",
+    "watchdog-r1.2.3.tap": "4e480126f37c48e0910da9b86df42e84dfa1d59c0bb693638f816345d95326fc",
+    "watchdog.test.mjs": "d376c1904c67d12d065f61a7f1c73a8fc4ce26eeff3468eb518417cad1d619e5"
+  },
+  "beforeBaseline": {
+    "ok": true,
+    "r122CandBad": 0,
+    "r122AudBad": 0,
+    "r121CandBad": 0,
+    "r121VerBad": 0,
+    "r12Bad": 0,
+    "r11Bad": 0,
+    "p12Bad": 0,
+    "pinsTotal": 37,
+    "badPins": 0,
+    "templatesCount": 6,
+    "badTemplates": 0,
+    "authorized": false,
+    "attemptsAuthorized": 0,
+    "runsAbsent": true,
+    "attemptsAbsent": true
+  },
+  "afterBaseline": {
+    "ok": true,
+    "r122CandBad": 0,
+    "r122AudBad": 0,
+    "r121CandBad": 0,
+    "r121VerBad": 0,
+    "r12Bad": 0,
+    "r11Bad": 0,
+    "p12Bad": 0,
+    "pinsTotal": 37,
+    "badPins": 0,
+    "templatesCount": 6,
+    "badTemplates": 0,
+    "authorized": false,
+    "attemptsAuthorized": 0,
+    "runsAbsent": true,
+    "attemptsAbsent": true
+  },
+  "preservation": {
+    "archivesTotal": 14,
+    "archivesFilesTotal": 365,
+    "badArchives": 0,
+    "protectedTotal": 599,
+    "protectedBad": 0,
+    "v6Sha256": "dc936f9380819f0596fdeda6b623e98dce80e39054e4d141599f21b0a5e3a77a",
+    "v6Matches": true,
+    "v9PinsTotal": 21,
+    "v9Bad": 0,
+    "followupRecordsCount": 912,
+    "empiricalAnalysisSha256": "267a4f2749d024c2d34befaf07608c289e10577a0fb0fd2bc7c4a6bd0d09bf1d",
+    "empiricalAnalysisMatches": true,
+    "attemptSlot3Absent": true,
+    "designVerifier": {
+      "designSha256": "a242cc97077bb4840dc33ecf03dbab3df6cfa9e94d6d3b1eb6a2da915b573bac",
+      "checksPassed": 27,
+      "invalidDesignsRejected": 45
+    }
+  }
+}

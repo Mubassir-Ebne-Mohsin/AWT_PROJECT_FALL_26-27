@@ -59,7 +59,7 @@ export function ReviewShares({ id }: { id: string }) {
       </div>
 
       <form
-        className="panel stack r2-pad"
+        className="panel stack m16-card"
         aria-label="Share with a Reviewer"
         onSubmit={(e) => {
           e.preventDefault();
@@ -68,7 +68,7 @@ export function ReviewShares({ id }: { id: string }) {
       >
         <div className="m15-field">
           <label htmlFor={uid + "e"}>Reviewer&apos;s email</label>
-          <input id={uid + "e"} className="r2-input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="off" />
+          <input id={uid + "e"} className="r2-input" type="email" placeholder="reviewer@example.com" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="off" />
           <span className="hint">They need an account that an Admin has given the Reviewer role.</span>
         </div>
         <div className="m15-pickers">
@@ -95,7 +95,7 @@ export function ReviewShares({ id }: { id: string }) {
             </select>
           </div>
         </div>
-        <div className="row">
+        <div className="m16-card-foot">
           <button className="btn btn-primary" type="submit" disabled={!looksLikeEmail(email) || create.isPending}>
             {create.isPending ? "Sharing…" : "Share with Reviewer"}
           </button>
@@ -103,13 +103,15 @@ export function ReviewShares({ id }: { id: string }) {
       </form>
 
       {notice && (
-        <p className={notice.ok ? "hint" : "m16-warn"} role={notice.ok ? "status" : "alert"} data-testid="review-notice">
+        <p className={notice.ok ? "m16-notice-ok" : "m16-notice-err"} role={notice.ok ? "status" : "alert"} data-testid="review-notice">
           {notice.text}
         </p>
       )}
 
-      <div className="panel stack r2-pad" aria-label="Who can open a copy">
-        <h3 className="h3">Who has a copy</h3>
+      <div className="panel stack m16-card" aria-label="Who can open a copy">
+        <div className="m16-card-head">
+          <h3 className="h3">Who has a copy</h3>
+        </div>
         <p className="hint">{REVIEW_BOUNDARY_TEXT}</p>
         {grants.isPending && <p className="hint">Loading…</p>}
         {grants.isError && (

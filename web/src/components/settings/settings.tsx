@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ApiTokensSettings } from "@/components/settings/api-tokens";
 import { SocialSettings } from "@/components/settings/social-settings";
 import { ProfileUsername } from "@/components/settings/profile-username";
 import { NotificationPreferences } from "@/components/notifications/notification-preferences";
@@ -170,8 +171,14 @@ function Profile() {
 }
 
 function Security() {
-  const {user}=useAuth();
-  return <>{(user?.socialAuthEnabled || user?.hasPassword === false) && <SocialSettings key={user?.id}/>}{user?.hasPassword !== false && <PasswordSecurity/>}</>;
+  const { user } = useAuth();
+  return (
+    <>
+      {(user?.socialAuthEnabled || user?.hasPassword === false) && <SocialSettings key={user?.id} />}
+      {user?.hasPassword !== false && <PasswordSecurity />}
+      <ApiTokensSettings />
+    </>
+  );
 }
 
 function PasswordSecurity() {

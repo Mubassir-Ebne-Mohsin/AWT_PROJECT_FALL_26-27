@@ -1,0 +1,238 @@
+Duration: 2m0s
+Command exited with code 1.
+
+Command output:
+TAP version 13
+# Subtest: T01. Exact deadline boundary precision: 44,999 / 45,000 / 45,000.001 / 45,001 ms, 5,000 / 5,001 ms post-ack, and host cutoff
+ok 1 - T01. Exact deadline boundary precision: 44,999 / 45,000 / 45,000.001 / 45,001 ms, 5,000 / 5,001 ms post-ack, and host cutoff
+  ---
+  duration_ms: 36787.382
+  type: 'test'
+  ...
+# Subtest: T02. Uninterruptible synchronous engine call (D1) vs reference out-of-process watchdog interruption model
+not ok 2 - T02. Uninterruptible synchronous engine call (D1) vs reference out-of-process watchdog interruption model
+  ---
+  duration_ms: 3.0032
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-calibration-confirmatory-observer-watchdog-review-r1\\observer-watchdog-review.test.mjs:211:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'FAILED_DESCENDANT_OR_CLEANUP_LEAK'
+    - 'FAILED_CONTAINED'
+              ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'FAILED_CONTAINED'
+  actual: 'FAILED_DESCENDANT_OR_CLEANUP_LEAK'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observer-watchdog-review-r1/observer-watchdog-review.test.mjs:258:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: T03. Stalled worker, progress-forever heartbeat, early wakeup, delayed callback, invalid/backward clock, and completion/timeout races
+not ok 3 - T03. Stalled worker, progress-forever heartbeat, early wakeup, delayed callback, invalid/backward clock, and completion/timeout races
+  ---
+  duration_ms: 0.4317
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-calibration-confirmatory-observer-watchdog-review-r1\\observer-watchdog-review.test.mjs:279:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'CLEANUP_INCOMPLETE'
+    - 'ENGINE_WALL_EXCEEDED'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'ENGINE_WALL_EXCEEDED'
+  actual: 'CLEANUP_INCOMPLETE'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observer-watchdog-review-r1/observer-watchdog-review.test.mjs:294:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: T04. Late success after timeout, duplicate completion, stale invocation event, and result during cleanup
+not ok 4 - T04. Late success after timeout, duplicate completion, stale invocation event, and result during cleanup
+  ---
+  duration_ms: 2.2776
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-calibration-confirmatory-observer-watchdog-review-r1\\observer-watchdog-review.test.mjs:359:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /DUPLICATE_CAPTURE/. Input:
+    
+    '[\n' +
+      '  {\n' +
+      '    "expected": "number",\n' +
+      '    "code": "invalid_type",\n' +
+      '    "path": [\n' +
+      '      "exitCode"\n' +
+      '    ],\n' +
+      '    "message": "Invalid input: expected number, received undefined"\n' +
+      '  },\n' +
+      '  {\n' +
+      '    "expected": "string",\n' +
+      '    "code": "invalid_type",\n' +
+      '    "path": [\n' +
+      '      "signal"\n' +
+      '    ],\n' +
+      '    "message": "Invalid input: expected string, received undefined"\n' +
+      '  },\n' +
+      '  {\n' +
+      '    "code": "unrecognized_keys",\n' +
+      '    "keys": [\n' +
+      '      "terminationMethod"\n' +
+      '    ],\n' +
+      '    "path": [],\n' +
+      '    "message": "Unrecognized key: \\"terminationMethod\\""\n' +
+      '  }\n' +
+      ']'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: ''
+  stack: |-
+    runV6ContainedCase (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-r3-eng-v3/v6-host-adapter.mjs:91:43)
+    async waitForActual (node:assert:646:5)
+    async strict.rejects (node:assert:769:25)
+    async TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observer-watchdog-review-r1/observer-watchdog-review.test.mjs:376:3)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observer-watchdog-review-r1/observer-watchdog-review.test.mjs:376:3)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: T05. Crash before readiness, crash during work, parent observer failure, and surviving descendants
+not ok 5 - T05. Crash before readiness, crash during work, parent observer failure, and surviving descendants
+  ---
+  duration_ms: 0.7857
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-calibration-confirmatory-observer-watchdog-review-r1\\observer-watchdog-review.test.mjs:448:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /HANDSHAKE_MISSING/. Input:
+    
+    '[\n' +
+      '  {\n' +
+      '    "expected": "number",\n' +
+      '    "code": "invalid_type",\n' +
+      '    "path": [\n' +
+      '      "exitCode"\n' +
+      '    ],\n' +
+      '    "message": "Invalid input: expected number, received undefined"\n' +
+      '  },\n' +
+      '  {\n' +
+      '    "expected": "string",\n' +
+      '    "code": "invalid_type",\n' +
+      '    "path": [\n' +
+      '      "signal"\n' +
+      '    ],\n' +
+      '    "message": "Invalid input: expected string, received undefined"\n' +
+      '  },\n' +
+      '  {\n' +
+      '    "code": "unrecognized_keys",\n' +
+      '    "keys": [\n' +
+      '      "terminationMethod"\n' +
+      '    ],\n' +
+      '    "path": [],\n' +
+      '    "message": "Unrecognized key: \\"terminationMethod\\""\n' +
+      '  }\n' +
+      ']'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: ''
+  stack: |-
+    runV6ContainedCase (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-r3-eng-v3/v6-host-adapter.mjs:91:43)
+    async waitForActual (node:assert:646:5)
+    async strict.rejects (node:assert:769:25)
+    async TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observer-watchdog-review-r1/observer-watchdog-review.test.mjs:457:3)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observer-watchdog-review-r1/observer-watchdog-review.test.mjs:457:3)
+    async Test.run (node:internal/test_runner/test:1125:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: T06. Termination failure, missing/contradictory cleanup evidence, and separate 30,000 ms cleanup deadline
+ok 6 - T06. Termination failure, missing/contradictory cleanup evidence, and separate 30,000 ms cleanup deadline
+  ---
+  duration_ms: 7757.7883
+  type: 'test'
+  ...
+# Subtest: T07. Final binding.verify() failure overrides success, throw, wall overrun, oversized output, and serialization failure
+ok 7 - T07. Final binding.verify() failure overrides success, throw, wall overrun, oversized output, and serialization failure
+  ---
+  duration_ms: 6.0607
+  type: 'test'
+  ...
+# Subtest: T08. Persistence failure, interrupted finalization, restart blocking, ambiguous grant, and D2 over-300s note
+not ok 8 - T08. Persistence failure, interrupted finalization, restart blocking, ambiguous grant, and D2 over-300s note
+  ---
+  duration_ms: 19410.0579
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-calibration-confirmatory-observer-watchdog-review-r1\\observer-watchdog-review.test.mjs:691:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    undefined !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observer-watchdog-review-r1/observer-watchdog-review.test.mjs:772:10)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: T09. Preflight rejections consume zero attempts and make zero engine calls; admitted failure preserves consumed attempt
+not ok 9 - T09. Preflight rejections consume zero attempts and make zero engine calls; admitted failure preserves consumed attempt
+  ---
+  duration_ms: 327.3221
+  type: 'test'
+  location: 'C:\\ADVANCED WEB TECH\\AWT_PROJECT_FALL_26-27\\STRESSFORGE\\docs\\audit\\region-lab-calibration-confirmatory-observer-watchdog-review-r1\\observer-watchdog-review.test.mjs:786:1'
+  failureType: 'testCodeFailure'
+  error: 'UNIT_ATTEMPT_ALREADY_CONSUMED:fit-1'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Object.consumeUnitAttemptAtomic (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.1/storage-store.mjs:2061:47)
+    runConfirmatoryPhysicalBatch (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/calibration/region-lab/pilots/service-variability-confirmatory-r1-p13-r1.1/runner.mjs:1241:27)
+    TestContext.<anonymous> (file:///C:/ADVANCED%20WEB%20TECH/AWT_PROJECT_FALL_26-27/STRESSFORGE/docs/audit/region-lab-calibration-confirmatory-observer-watchdog-review-r1/observer-watchdog-review.test.mjs:837:17)
+    Test.runInAsyncScope (node:async_hooks:228:14)
+    Test.run (node:internal/test_runner/test:1118:25)
+    async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+  ...
+# Subtest: T10. Fit binding, pooled-key override refusal, R1.1 limit ceilings, and D3 spawnSync timeout audit
+ok 10 - T10. Fit binding, pooled-key override refusal, R1.1 limit ceilings, and D3 spawnSync timeout audit
+  ---
+  duration_ms: 97.6179
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 4
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 117537.0099
