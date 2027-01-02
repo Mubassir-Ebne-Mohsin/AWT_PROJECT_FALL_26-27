@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/components/auth/auth-provider";
 import { ReviewShares } from "@/components/review/review-shares";
+import { GalleryShareSection } from "@/components/share/gallery-share-section";
 import { Crumbs } from "@/components/shell/crumbs";
 import { fetchRunSummaries, fetchVersions } from "@/lib/api/history";
 import { createShare, fetchShares, revokeShare, type ShareLink } from "@/lib/api/shares";
@@ -83,7 +84,7 @@ export function ShareSettings({ id }: { id: string }) {
   }
 
   return (
-    <div className="page stack lg">
+    <div className="page stack lg m16-share-page">
       <Crumbs resolved={resolveRoute(`/designs/${id}/share`)} />
       <div className="page-head">
         <div className="stack">
@@ -96,11 +97,20 @@ export function ShareSettings({ id }: { id: string }) {
         </Link>
       </div>
 
-      <p className="hint">{SNAPSHOT_TEXT}</p>
+      <div className="m16-callout">
+        <svg className="m16-callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="4" y="11" width="16" height="10" rx="2" />
+          <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+        </svg>
+        <p>{SNAPSHOT_TEXT}</p>
+      </div>
 
       {fresh && (
         <section className="panel stack m16-fresh" aria-label="Your new link" data-testid="share-fresh">
-          <h2 className="h3">Your new link</h2>
+          <div className="m16-card-head">
+            <h2 className="h3">Your new link</h2>
+            <span className="tag ok">{scopeLabel(fresh.scope)}</span>
+          </div>
           <p className="m16-warn">{ONCE_TEXT}</p>
           <div className="m15-field">
             <label htmlFor={uid + "u"}>Share link</label>
@@ -121,33 +131,44 @@ export function ShareSettings({ id }: { id: string }) {
               I have copied it
             </button>
           </div>
-          <p className="hint" role="status" aria-live="polite">
-            {copyText}
-          </p>
+          {copyText && (
+            <p className="hint" role="status" aria-live="polite">
+              {copyText}
+            </p>
+          )}
         </section>
       )}
 
       <form
-        className="panel stack"
+        className="panel stack m16-card"
         aria-label="Create a link"
         onSubmit={(e) => {
           e.preventDefault();
           if (!full) create.mutate();
         }}
       >
-        <h2 className="h3">Create a link</h2>
-        <fieldset className="m15-field m16-fieldset">
+        <div className="m16-card-head">
+          <h2 className="h3">Create a link</h2>
+          <span className={"m16-quota-pill" + (full ? " is-full" : "")}>
+            {active} of {MAX_ACTIVE} active links
+          </span>
+        </div>
+
+        <fieldset className="m16-fieldset">
           <legend>What the link shows</legend>
-          {(["design_report", "design"] as const).map((s) => (
-            <label key={s} className="m15-pick">
-              <input type="radio" name={uid + "scope"} checked={scope === s} onChange={() => setScope(s)} />
-              <span>
-                <strong>{scopeLabel(s)}</strong>
-                <span className="hint"> {scopeHelp(s)}</span>
-              </span>
-            </label>
-          ))}
+          <div className="m16-scope-grid">
+            {(["design_report", "design"] as const).map((s) => (
+              <label key={s} className={"m16-scope-option" + (scope === s ? " is-selected" : "")}>
+                <input type="radio" name={uid + "scope"} checked={scope === s} onChange={() => setScope(s)} />
+                <span className="m16-scope-body">
+                  <strong className="m16-scope-title">{scopeLabel(s)}</strong>
+                  <span className="m16-scope-desc">{scopeHelp(s)}</span>
+                </span>
+              </label>
+            ))}
+          </div>
         </fieldset>
+
         <div className="m15-pickers">
           <div className="m15-field">
             <label htmlFor={uid + "r"}>Revision</label>
@@ -184,89 +205,110 @@ export function ShareSettings({ id }: { id: string }) {
             </select>
           </div>
         </div>
+
         {scope === "design_report" && (
-          <label className="m15-pick">
+          <label className={"m16-check-card" + (decisions ? " is-checked" : "")}>
             <input type="checkbox" checked={decisions} onChange={(e) => setDecisions(e.target.checked)} />
             <span>Include my Decision notes (your assumptions stay private)</span>
           </label>
         )}
-        <div className="row">
-          <button className="btn btn-primary" type="submit" disabled={full || create.isPending}>
-            {create.isPending ? "Creating…" : "Create link"}
-          </button>
-          <span className="hint">
-            {active} of {MAX_ACTIVE} active links
-            {full ? ". Revoke one to create another." : ""}
-          </span>
+
+        <div className="m16-card-foot">
+          <div className="m16-card-foot-left">
+            <button className="btn btn-primary" type="submit" disabled={full || create.isPending}>
+              {create.isPending ? "Creating…" : "Create link"}
+            </button>
+            {full && <span className="hint">Revoke one to create another.</span>}
+          </div>
         </div>
       </form>
 
       <div aria-live="polite">
         {notice && (
-          <p className={notice.ok ? "hint" : "m15-error"} role={notice.ok ? "status" : "alert"} data-testid="share-notice">
+          <p className={notice.ok ? "m16-notice-ok" : "m16-notice-err"} role={notice.ok ? "status" : "alert"} data-testid="share-notice">
             {notice.text}
           </p>
         )}
       </div>
 
-      <section className="stack" aria-labelledby={uid + "l"}>
-        <h2 className="h3" id={uid + "l"}>
-          Links for this design
-        </h2>
-        <p className="hint">{BOUNDARY_TEXT}</p>
+      <section className="stack m16-section" aria-labelledby={uid + "l"}>
+        <div className="m16-section-head">
+          <h2 className="h3" id={uid + "l"}>
+            Links for this design
+          </h2>
+          <p className="hint">{BOUNDARY_TEXT}</p>
+        </div>
+
         {shares.isError ? (
-          <div className="panel stack" role="alert">
+          <div className="panel stack m16-card" role="alert">
             <p>{shareErrorText(shares.error)}</p>
-            <button className="btn" type="button" onClick={() => void shares.refetch()}>
-              Try again
-            </button>
+            <div className="row">
+              <button className="btn" type="button" onClick={() => void shares.refetch()}>
+                Try again
+              </button>
+            </div>
           </div>
         ) : !shares.data ? (
           <p className="hint" role="status">
             Loading links…
           </p>
         ) : shares.data.length === 0 ? (
-          <p data-testid="share-empty">No links yet. Create one above.</p>
+          <p className="m16-empty" data-testid="share-empty">
+            No links yet. Create one above.
+          </p>
         ) : (
           <ul className="m16-links" aria-label="Links">
             {shares.data.map((s) => (
               <li key={s.id} className="panel stack m16-link" data-testid="share-link">
-                <div className="row m15-vh">
-                  <strong>{scopeLabel(s.scope)}</strong>
-                  <span className={"tag " + (s.status === "active" ? "ok" : "")}>{s.status === "active" ? "Active" : s.status === "expired" ? "Expired" : "Revoked"}</span>
-                  <span className="tag">Revision {s.revision}</span>
-                  {s.includeDecisions && <span className="tag">With Decision notes</span>}
-                </div>
-                <p className="hint">
-                  Created {dateText(s.createdAt)} · {expiryText(s)} · {openedText(s)}
-                </p>
-                {s.status === "active" &&
-                  (confirming === s.id ? (
-                    <div className="m15-confirm stack" role="group" aria-label="Confirm revoking this link">
-                      <p>Stop this link? People who already opened it keep what they saw.</p>
-                      <div className="row">
-                        <button className="btn btn-primary" type="button" disabled={revoke.isPending} onClick={() => revoke.mutate(s.id)}>
-                          Revoke link
-                        </button>
-                        <button className="btn" type="button" onClick={() => setConfirming(null)}>
-                          Keep link
-                        </button>
-                      </div>
+                <div className="m16-link-top">
+                  <div className="m16-link-info">
+                    <div className="row m15-vh">
+                      <strong className="m16-link-title">{scopeLabel(s.scope)}</strong>
+                      <span className={"tag " + (s.status === "active" ? "ok" : "")}>
+                        {s.status === "active" ? "Active" : s.status === "expired" ? "Expired" : "Revoked"}
+                      </span>
+                      <span className="tag">Revision {s.revision}</span>
+                      {s.includeDecisions && <span className="tag">With Decision notes</span>}
                     </div>
-                  ) : (
-                    <div className="row">
-                      <button className="btn" type="button" onClick={() => setConfirming(s.id)}>
+                    <p className="m16-link-meta">
+                      Created {dateText(s.createdAt)} · {expiryText(s)} · {openedText(s)}
+                    </p>
+                  </div>
+                  {s.status === "active" && confirming !== s.id && (
+                    <div className="m16-link-actions">
+                      <button className="btn m16-btn-revoke" type="button" onClick={() => setConfirming(s.id)}>
                         Revoke
                       </button>
                     </div>
-                  ))}
+                  )}
+                </div>
+
+                {s.status === "active" && confirming === s.id && (
+                  <div className="m16-confirm-box stack" role="group" aria-label="Confirm revoking this link">
+                    <p>Stop this link? People who already opened it keep what they saw.</p>
+                    <div className="row">
+                      <button className="btn m16-btn-danger-solid" type="button" disabled={revoke.isPending} onClick={() => revoke.mutate(s.id)}>
+                        Revoke link
+                      </button>
+                      <button className="btn" type="button" onClick={() => setConfirming(null)}>
+                        Keep link
+                      </button>
+                    </div>
+                  </div>
+                )}
               </li>
             ))}
           </ul>
         )}
       </section>
 
-      <ReviewShares id={id} />
+      <div className="m16-section-divider">
+        <GalleryShareSection id={id} versions={versions.data} completedRuns={completed} />
+      </div>
+
+      <div className="m16-section-divider">
+        <ReviewShares id={id} />
+      </div>
     </div>
   );
 }

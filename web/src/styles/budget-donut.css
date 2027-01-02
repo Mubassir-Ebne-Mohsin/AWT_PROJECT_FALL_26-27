@@ -1,0 +1,319 @@
+/* ══ Budget donut (MIT — bencho.dev/licence) ═════════════════════
+   A solid ring seen at an angle: tops in the category's colour, walls
+   the same colour walked toward black, so the light reads as from
+   above. A lifted slice keeps its colour; the rest step back to a
+   soft tint of theirs. Mapped directly to StressForge tokens. */
+
+.dash-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 368px);
+  gap: 18px;
+  align-items: start;
+}
+.dash-overview-main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.bdg {
+  --on: var(--ink);
+  --sl: var(--surface);
+  --mute: color-mix(in srgb, var(--on) 55%, var(--sl));
+  --signal: var(--accent);
+  box-sizing: border-box;
+  width: 100%;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--sl);
+  color: var(--on);
+  font-family: var(--font-body);
+  letter-spacing: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  isolation: isolate;
+}
+
+.bdg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+}
+
+.bdg-title {
+  margin: 0;
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.bdg-seg {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(2, 1fr);
+  flex: none;
+  height: 30px;
+  padding: 2px;
+  gap: 2px;
+  box-sizing: border-box;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--on) 5%, var(--sl));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on) 10%, var(--sl));
+}
+
+.bdg-seg-thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  width: calc(50% - 3px);
+  border-radius: 7px;
+  background: var(--sl);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on) 10%, var(--sl)), 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: transform 280ms cubic-bezier(0.34, 1.25, 0.64, 1);
+  pointer-events: none;
+}
+.bdg-seg-thumb[data-index="1"] {
+  transform: translateX(calc(100% + 2px));
+}
+
+.bdg-seg-opt {
+  position: relative;
+  z-index: 1;
+  min-width: 46px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--mute);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 160ms ease, scale 160ms ease;
+}
+.bdg-seg-opt[aria-checked="true"] {
+  color: var(--on);
+}
+.bdg-seg-opt:active {
+  scale: 0.96;
+}
+.bdg-seg-opt:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+.bdg-seg-text {
+  position: relative;
+}
+
+.bdg-plot {
+  position: relative;
+  height: 204px;
+  margin-top: 12px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.bdg-plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* a wall is a deeper step of the slice's own colour */
+.bdg-top,
+.bdg-wall {
+  transition: fill 260ms ease;
+}
+.bdg-top {
+  fill: var(--c);
+}
+.bdg-wall {
+  fill: color-mix(in oklab, var(--c) 76%, #000);
+}
+
+/* with one picked, the rest go to a single grey, none of their own colour */
+.bdg-top[data-dim] {
+  fill: color-mix(in srgb, var(--on) 12%, var(--sl));
+}
+.bdg-wall[data-dim] {
+  fill: color-mix(in srgb, var(--on) 20%, var(--sl));
+}
+
+.bdg-mid {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.bdg-fig {
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.bdg-sub {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--mute);
+  font-weight: 500;
+}
+
+.bdg-roll {
+  display: inline-flex;
+}
+.bdg-wheel {
+  position: relative;
+  display: inline-block;
+  height: 1.15em;
+  overflow: hidden;
+}
+.bdg-digit {
+  display: block;
+  line-height: 1.15em;
+}
+.bdg-digit.is-up {
+  animation: bdg-roll-up 380ms cubic-bezier(0.34, 1.35, 0.64, 1) backwards;
+}
+.bdg-digit.is-down {
+  animation: bdg-roll-down 380ms cubic-bezier(0.34, 1.35, 0.64, 1) backwards;
+}
+
+@keyframes bdg-roll-up {
+  from { transform: translateY(0.35em); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes bdg-roll-down {
+  from { transform: translateY(-0.35em); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.bdg-keys {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 2px;
+  margin-top: 12px;
+}
+
+.bdg-empty {
+  font-size: 12px;
+  color: var(--mute);
+}
+
+.bdg-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--on);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 150ms ease, background 150ms ease, scale 160ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .bdg-key:hover {
+    background: color-mix(in srgb, var(--on) 6%, var(--sl));
+  }
+}
+.bdg-key:active {
+  scale: 0.96;
+}
+.bdg-key:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--on) 72%, var(--sl));
+  outline-offset: 2px;
+}
+.bdg-key[aria-checked="true"] {
+  background: color-mix(in srgb, var(--on) 8%, var(--sl));
+}
+
+.bdg-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c);
+  transition: background 260ms ease;
+}
+.bdg-key-pct {
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+.bdg-key[data-dim] {
+  color: var(--mute);
+}
+.bdg-key[data-dim] .bdg-dot {
+  background: color-mix(in srgb, var(--on) 22%, var(--sl));
+}
+
+/* Dark theme adjustments matching StressForge's dark surface */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .bdg {
+    --mute: color-mix(in srgb, var(--on) 68%, var(--sl));
+  }
+  :root:not([data-theme="light"]) .bdg-top[data-dim] {
+    fill: color-mix(in srgb, var(--on) 22%, var(--sl));
+  }
+  :root:not([data-theme="light"]) .bdg-wall[data-dim] {
+    fill: color-mix(in srgb, var(--on) 13%, var(--sl));
+  }
+  :root:not([data-theme="light"]) .bdg-seg {
+    background: color-mix(in srgb, var(--on) 9%, var(--sl));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on) 16%, var(--sl));
+  }
+  :root:not([data-theme="light"]) .bdg-seg-thumb {
+    background: color-mix(in srgb, var(--on) 22%, var(--sl));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on) 32%, var(--sl));
+  }
+}
+:root[data-theme="dark"] .bdg {
+  --mute: color-mix(in srgb, var(--on) 68%, var(--sl));
+}
+:root[data-theme="dark"] .bdg-top[data-dim] {
+  fill: color-mix(in srgb, var(--on) 22%, var(--sl));
+}
+:root[data-theme="dark"] .bdg-wall[data-dim] {
+  fill: color-mix(in srgb, var(--on) 13%, var(--sl));
+}
+:root[data-theme="dark"] .bdg-seg {
+  background: color-mix(in srgb, var(--on) 9%, var(--sl));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on) 16%, var(--sl));
+}
+:root[data-theme="dark"] .bdg-seg-thumb {
+  background: color-mix(in srgb, var(--on) 22%, var(--sl));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on) 32%, var(--sl));
+}
+
+@media (max-width: 960px) {
+  .dash-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bdg-plot path,
+  .bdg-dot,
+  .bdg-key,
+  .bdg-seg-thumb {
+    transition-duration: 1ms;
+  }
+  .bdg-digit.is-up,
+  .bdg-digit.is-down {
+    animation: none;
+  }
+}
