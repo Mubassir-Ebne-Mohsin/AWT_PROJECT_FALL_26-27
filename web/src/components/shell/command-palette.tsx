@@ -10,7 +10,7 @@ import { useAuth } from "@/components/auth/auth-provider";
 import { useUi } from "@/components/shell/ui-provider";
 import { Icon } from "@/components/ui/icon";
 import { Modal } from "@/components/ui/modal";
-import { CHALLENGES, EVAL_TABS, LEARN_TOPICS, SETTINGS_SECTIONS } from "@/lib/catalog";
+import { EVAL_TABS, LEARN_TOPICS, SETTINGS_SECTIONS } from "@/lib/catalog";
 import { STATIC_ROUTES } from "@/lib/routes";
 import { SYSTEM_STATES } from "@/lib/system-states";
 
@@ -49,15 +49,13 @@ export function CommandPalette() {
     else add("Actions", "Log in", go("/login"), { icon: "user" });
 
     for (const r of STATIC_ROUTES) {
-      const group = r.area === "public" ? "Public pages" : r.area === "dev" ? "Developer" : "App";
-      add(group, r.title as string, go(r.path), { icon: "arrowR", hint: r.phase > 2 ? `Phase ${r.phase}` : r.path });
+      if (r.area === "dev" || r.path === "/compare") continue;
+      const group = r.area === "public" ? "Public pages" : "App";
+      add(group, r.title as string, go(r.path), { icon: "arrowR", hint: r.path });
     }
-    add("App", "Region Lab", go("/region-lab"), { icon: "arrowR", hint: "Phase 5" });
-    add("App", "Settings", go("/settings/profile"), { icon: "arrowR", hint: "Phase 5" });
-    for (const [k, v] of Object.entries(LEARN_TOPICS)) add("Learn", v, go(`/learn/${k}`), { icon: "book", hint: "Phase 4", keywords: "concept" });
-    for (const [k, v] of Object.entries(CHALLENGES)) add("Challenges", v, go(`/challenges/${k}`), { icon: "flag", hint: "Phase 4" });
-    for (const [k, v] of Object.entries(EVAL_TABS)) add("Evaluation", `Evaluation: ${v}`, go(`/evaluation/${k}`), { icon: "beaker", hint: "Phase 5" });
-    for (const [k, v] of Object.entries(SETTINGS_SECTIONS)) add("Settings", `Settings: ${v}`, go(`/settings/${k}`), { icon: "settings", hint: "Phase 5" });
+    for (const [k, v] of Object.entries(LEARN_TOPICS)) add("Learn", v, go(`/learn/${k}`), { icon: "book", hint: `/learn/${k}`, keywords: "concept" });
+    for (const [k, v] of Object.entries(EVAL_TABS)) add("Evaluation", `Evaluation: ${v}`, go(`/evaluation/${k}`), { icon: "beaker", hint: `/evaluation/${k}` });
+    for (const [k, v] of Object.entries(SETTINGS_SECTIONS)) add("Settings", `Settings: ${v}`, go(`/settings/${k}`), { icon: "settings", hint: `/settings/${k}` });
     if (process.env.NODE_ENV !== "production") {
       for (const st of SYSTEM_STATES) add("System states", st.label, () => openSystem(st.id, true), { icon: st.icon, hint: st.code, keywords: "error state dev" });
     }

@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -11,13 +11,22 @@ import { NOTIFICATION_LABELS, unreadLabel } from "@/lib/notifications";
 import { confirmDraftNavigation } from "@/lib/draft-navigation";
 export function NotificationBell({ pathname }: { pathname: string }) {
   const { user } = useAuth();
-  return user ? <Bell key={user.id + pathname} /> : null;
+  return user ? <Bell key={user.id} pathname={pathname} /> : null;
 }
-function Bell() {
+function Bell({ pathname }: { pathname: string }) {
   const n = useNotifications(),
     router = useRouter();
   const [expanded, setExpanded] = useState(false),
     [notice, setNotice] = useState("");
+  const cancelRef = useRef(n.cancel);
+  cancelRef.current = n.cancel;
+  const lastPath = useRef(pathname);
+  useEffect(() => {
+    if (lastPath.current === pathname) return;
+    lastPath.current = pathname;
+    cancelRef.current();
+    setExpanded(false);
+  }, [pathname]);
   const count = n.data?.unreadCount ?? 0;
   const closeRef = useRef<HTMLButtonElement>(null);
   const run = (action: () => void) => {

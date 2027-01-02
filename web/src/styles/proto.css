@@ -98,6 +98,7 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 .small { font-size: 12.5px; }
 .nowrap { white-space: nowrap; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sr:focus, .sr:focus-visible { position: fixed; top: 10px; left: 10px; z-index: 200; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; padding: 8px 14px; border-radius: var(--r); background: var(--accent); color: var(--accent-ink); font: 600 13px/1.2 var(--font-body); box-shadow: var(--shadow-lg); text-decoration: none; }
 .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .row.tight { gap: 6px; }
 .row.between { justify-content: space-between; }

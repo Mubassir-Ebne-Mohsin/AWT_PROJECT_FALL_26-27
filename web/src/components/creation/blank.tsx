@@ -30,7 +30,7 @@ export function BlankDesign() {
     <CreationPage
       path="/new/blank"
       title="Blank canvas"
-      intro="Start with a traffic entry or an empty graph. Save the starting design now; canvas drawing arrives in M5–M6."
+      intro="Start with a traffic entry or an empty graph, then add and connect components in the canvas editor."
     >
       <CreationFeedback flow={flow} />
       <div className="grid-2">
@@ -135,8 +135,8 @@ export function BlankDesign() {
             <li>Set traffic and run a test.</li>
           </ol>
           <p className="note">
-            This checklist becomes actionable with the M5–M6 canvas tools. An
-            incomplete draft can be saved; Run requires a valid request path.
+            An incomplete draft can be saved at any time; Run requires a valid
+            request path.
           </p>
         </aside>
       </div>

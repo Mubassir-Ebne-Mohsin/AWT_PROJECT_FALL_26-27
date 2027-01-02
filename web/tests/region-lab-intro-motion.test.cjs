@@ -39,7 +39,7 @@ test("Region Lab intro preserves Uiverse.io MIT attribution and terracotta hero 
   assert.match(cardBlock, /#2a1d18/);
   assert.match(css, /backdrop-filter:\s*blur\(5px\);/);
   assert.match(css, /\.rl-uv-logo\s+\.rl-uv-circle5\s*\{[^}]*#d97757/s);
-  assert.match(css, /\.rl-uv-parent:hover\s+\.rl-uv-card\s*\{[^}]*rotate3d\(1,\s*1,\s*0,\s*30deg\)/s);
+  assert.match(css, /\.rl-uv-parent:hover\s+\.rl-uv-card\s*\{[^}]*rotate3d\(1,\s*1,\s*0,\s*10deg\)/s);
   assert.match(css, /\.rl-uv-parent:hover\s+\.rl-uv-card\s*\{[^}]*0 0 68px -6px rgba\(217, 119, 87, 0\.54\)/s);
   assert.match(css, /\.rl a\.rl-primary:hover,\s*\.rl \.rl-uv-content \.rl-primary:hover\s*\{[^}]*color:\s*var\(--rl-on-accent\)\s*!important;/);
   assert.match(css, /translate3d\(0,\s*0,\s*50px\)/);
@@ -93,4 +93,5 @@ test("Region Lab CSS opts in .rl-fx animations while keeping prefers-reduced-mot
   assert.equal(killSwitchMatches.length, 3, "Expected element, ::before, and ::after kill-switch selectors to opt in .rl-fx");
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.rl \.rl-fx[\s\S]*animation-name:\s*none\s*!important;/);
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.rl \.rl-reveal\s*\{[\s\S]*opacity:\s*1\s*!important;/);
+  assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*\.rl \.rl-uv-parent:hover \.rl-uv-card[\s\S]*\.rl \.rl-uv-parent:hover \.rl-uv-content \.rl-actions > \*[\s\S]*transform:\s*none\s*!important;/);
 });

@@ -80,17 +80,6 @@ export function DescribeDesign() {
             </div>
             <div className="row">
               <button
-                className="btn btn-ghost"
-                onClick={() =>
-                  void session.prepare({
-                    source: "import",
-                    text: '{"nodes":[{"id":"n1","type":"redis-cluster"}]}',
-                  })
-                }
-              >
-                Show invalid scripted output
-              </button>
-              <button
                 className={aiOn ? "btn" : "btn btn-primary"}
                 onClick={() =>
                   void session.prepare({ source: "scripted", text: state.text })
@@ -154,8 +143,8 @@ export function DescribeDesign() {
               <h2 className="h2">Your draft appears here</h2>
               <p className="muted">
                 Review components, traffic and assumptions before saving.
-                Unsupported details need manual correction when the canvas tools
-                arrive.
+                Unsupported details can be adjusted manually in the canvas
+                editor.
               </p>
             </>
           )}

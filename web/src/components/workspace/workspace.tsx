@@ -85,6 +85,7 @@ function LoadedWorkspace({ initial, tab }: { initial: Design; tab: string }) {
 
   const [current, setCurrent] = useState<Design | null>(null);
   const [actionError, setActionError] = useState("");
+  const [fixDraftPending, setFixDraftPending] = useState(false);
 
   // ?run= selects a recorded simulation and ?limits= a saved Limits search; each is routed by its stored kind.
   const runId = search.get("run") ?? state.run?.id;
@@ -251,8 +252,14 @@ function LoadedWorkspace({ initial, tab }: { initial: Design; tab: string }) {
       session.setRun(limitsQuery.data);
   }, [limitsQuery.data, limitsId, session]);
   useEffect(() => {
+    if (!session.dirty && fixDraftPending) setFixDraftPending(false);
+  }, [session.dirty, fixDraftPending]);
+  useEffect(() => {
     if (
       !session.dirty ||
+      tab === "results" ||
+      tab === "improve" ||
+      fixDraftPending ||
       state.conflict ||
       state.saving ||
       state.error ||
@@ -269,6 +276,8 @@ function LoadedWorkspace({ initial, tab }: { initial: Design; tab: string }) {
     return () => clearTimeout(timer);
   }, [
     session,
+    tab,
+    fixDraftPending,
     state.design,
     state.conflict,
     state.saving,
@@ -277,6 +286,10 @@ function LoadedWorkspace({ initial, tab }: { initial: Design; tab: string }) {
     state.inputErrors,
     queries,
   ]);
+  function applyFix(graph: Graph, id: string) {
+    setFixDraftPending(true);
+    session.edit(graph, id);
+  }
   async function run() {
     setActionError("");
     try {
@@ -647,7 +660,7 @@ function LoadedWorkspace({ initial, tab }: { initial: Design; tab: string }) {
             stale={displayedRun ? session.isRunStale(displayedRun) : false}
             dirty={session.dirty}
             componentTypes={state.saved.graph.nodes.map((n) => n.type)}
-            onApplyFix={(graph, id) => session.edit(graph, id)}
+            onApplyFix={applyFix}
           />
         ) : tab === "traffic" ? (
           <>
@@ -697,7 +710,7 @@ function LoadedWorkspace({ initial, tab }: { initial: Design; tab: string }) {
                 verdict={displayedRun.result.summary.verdict}
                 stale={session.isRunStale(displayedRun)}
                 dirty={session.dirty}
-                onApply={(fix) => session.edit(fix.graph as unknown as Graph, "fix:" + fix.id)}
+                onApply={(fix) => applyFix(fix.graph as unknown as Graph, "fix:" + fix.id)}
               />
             )}
             {tab === "results" && displayedRun?.status === "completed" && displayedRun.result.kind === "simulation" && (

@@ -27,6 +27,7 @@ interface Props {
 /**
  * One place for the fix loop: what is limiting the design, engine-checked fixes, how far it can go, what if the traffic changes,
  * and how others solved the same limit. Every figure comes from the saved run; nothing here is recalculated in the browser.
+ * Fixes stay in the draft as unsaved changes until the user explicitly saves.
  */
 export function ImproveTab({ designId, savedRevision, run, stale, dirty, componentTypes, onApplyFix }: Props) {
   if (!run || run.status !== "completed" || run.result.kind !== "simulation") {

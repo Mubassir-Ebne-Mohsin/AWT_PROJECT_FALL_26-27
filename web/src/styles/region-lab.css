@@ -3523,7 +3523,7 @@
   fill: #ffffff;
 }
 .rl-uv-parent:hover .rl-uv-card {
-  transform: rotate3d(1, 1, 0, 30deg);
+  transform: rotate3d(1, 1, 0, 10deg);
   border-color: rgba(240, 152, 118, 0.85);
   box-shadow:
     0 0 68px -6px rgba(217, 119, 87, 0.54),
@@ -4272,6 +4272,14 @@
   }
   .rl .rl-reveal {
     opacity: 1 !important;
+    transform: none !important;
+  }
+  .rl .rl-uv-parent:hover .rl-uv-card,
+  .rl .rl-uv-parent:hover .rl-uv-content .rl-actions > *,
+  .rl .rl-uv-parent:hover .rl-uv-card .rl-uv-logo .rl-uv-circle2,
+  .rl .rl-uv-parent:hover .rl-uv-card .rl-uv-logo .rl-uv-circle3,
+  .rl .rl-uv-parent:hover .rl-uv-card .rl-uv-logo .rl-uv-circle4,
+  .rl .rl-uv-parent:hover .rl-uv-card .rl-uv-logo .rl-uv-circle5 {
     transform: none !important;
   }
 }

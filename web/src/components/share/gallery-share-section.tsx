@@ -88,7 +88,8 @@ export function GalleryShareSection({ id, versions, completedRuns }: Props) {
   });
 
   const hasCompletedRun = completedRuns.length > 0;
-  const valid = hasCompletedRun && title.trim().length > 0 && owns && !/[<>]/.test(title + description);
+  const hasAngleBrackets = /[<>]/.test(title + description);
+  const valid = hasCompletedRun && title.trim().length > 0 && owns && !hasAngleBrackets;
   const sharedByLabel = user?.displayName ? `Shared by ${user.displayName}` : "Public to signed-in users";
 
   return (
@@ -177,6 +178,12 @@ export function GalleryShareSection({ id, versions, completedRuns }: Props) {
               onChange={(e) => setDescription(e.target.value)}
             />
           </div>
+
+          {hasAngleBrackets && (
+            <p className="m16-warn" role="alert" data-testid="gallery-share-angle-error">
+              Title and description cannot contain &lt; or &gt; characters. Use words such as &ldquo;under&rdquo; or &ldquo;to&rdquo; instead.
+            </p>
+          )}
 
           <div className="m15-pickers">
             <div className="m15-field">

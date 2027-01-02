@@ -17,14 +17,14 @@ const SHORTCUTS: Array<[string, Array<[string, string]>]> = [
     ],
   ],
   [
-    "Design workspace (phase 2)",
+    "Design workspace",
     [
       ["R", "Run the stress test"],
       ["1 – 4", "Edit, Traffic, Results, Limits tabs"],
     ],
   ],
   [
-    "Canvas editor (phase 2)",
+    "Canvas editor",
     [
       ["Delete", "Delete the selected component or edge"],
       ["Ctrl Z", "Undo"],

@@ -245,3 +245,41 @@ test("pagination appends without duplicates; a refresh returns to the latest pag
   assert.equal(handle.data.items.length, 1);
   assert.equal(handle.data.unreadCount, 3);
 });
+test("NotificationBell keeps polling state across pathname changes and closes an open popover", async () => {
+  const Module = require("node:module");
+  const originalLoad = Module._load;
+  const authUser = { id: "user-bell-1", displayName: "Bell User", email: "bell@example.test", role: "user" };
+  Module._load = function (name, ...args) {
+    if (name === "next/navigation") return { useRouter: () => ({ push() {}, replace() {}, refresh() {} }), usePathname: () => "/designs/d1/edit" };
+    if (name === "next/link") return { __esModule: true, default: ({ children, prefetch, ...props }) => React.createElement("a", props, children) };
+    if (name === "@/components/auth/auth-provider") return { useAuth: () => ({ user: authUser, status: "authed" }) };
+    return originalLoad.call(this, name, ...args);
+  };
+  let NotificationBell;
+  try {
+    ({ NotificationBell } = require("../src/components/notifications/notification-bell.tsx"));
+  } finally {
+    Module._load = originalLoad;
+  }
+  const host = document.createElement("div");
+  document.body.append(host);
+  root = createRoot(host);
+  await act(async () => {
+    root.render(React.createElement(NotificationBell, { pathname: "/designs/d1/edit" }));
+    await flush();
+  });
+  assert.equal(requests.length, 1);
+  const trigger = host.querySelector(".notification-trigger");
+  assert.ok(trigger);
+  await act(async () => {
+    trigger.click();
+    await flush();
+  });
+  assert.ok(document.body.querySelector("#notifications-panel"), "popover should open");
+  await act(async () => {
+    root.render(React.createElement(NotificationBell, { pathname: "/designs/d1/results" }));
+    await flush();
+  });
+  assert.equal(document.body.querySelector("#notifications-panel"), null, "popover should close on pathname change");
+  assert.equal(requests.length, 1, "pathname change must not unmount Bell or trigger refetch");
+});

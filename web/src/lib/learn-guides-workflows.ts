@@ -318,8 +318,8 @@ export const WORKFLOW_GUIDES: Topic[] = [
     ],
     "links": [
       {
-        "label": "Open the relevant screen",
-        "href": "/compare"
+        "label": "Open your designs",
+        "href": "/designs"
       }
     ]
   },

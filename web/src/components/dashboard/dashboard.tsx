@@ -176,7 +176,17 @@ export function Dashboard() {
             </section>
           )}
         </div>
-        <BudgetDonut title="Design health" items={healthItems} />
+        <BudgetDonut
+          title="Design health"
+          items={healthItems}
+          subtitle={
+            data && data.counts.designs > data.designs.length
+              ? `recent (of ${data.counts.designs} total)`
+              : data?.designs.length === 1
+                ? "recent design"
+                : "recent designs"
+          }
+        />
       </div>
       <section className="stack">
         <div className="row between">
