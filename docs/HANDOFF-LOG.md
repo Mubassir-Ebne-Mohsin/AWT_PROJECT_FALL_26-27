@@ -1,5 +1,24 @@
 # STRESSFORGE handoff log
 
+**2027-01-02 Antigravity — Redesigned StressForge Design/Experiment Download PDF dossier (local/uncommitted; visually verified).**
+- **Modified & added files (existing CRLF/LF preserved):**
+  - Modified: `web/src/lib/dossier/ops.ts` (LF), `web/src/lib/dossier/render.ts` (LF), `web/src/lib/dossier/diagram.ts` (CRLF), `web/src/lib/dossier/model.ts` (CRLF), `web/tests/dossier.test.cjs` (CRLF), `docs/PROJECT-STATE.md`, `docs/HANDOFF-LOG.md`.
+  - Added: `web/src/lib/dossier/theme.ts` (LF), `web/src/lib/dossier/analytics.ts` (LF), `web/src/lib/dossier/charts.ts` (LF).
+  - Untouched: backend, engine, API contracts, `pdf-brand.ts`, `admin-summary.ts`, `report-document.tsx`, `use-report-pdf.ts`, and all pre-existing uncommitted web/landing-page edits.
+- **Visual defects caught during high-res PDF page inspection & fixed before final tests:**
+  1. `diagram.ts`: fixed `metaY` off-by-one (`+size` after label loop) that pushed settings onto the bottom status line inside 2-line-label boxes (`Orders Primary Database` and landscape 18-node boxes).
+  2. `model.ts`: kept the 5-row `Recorded results summary` table and `Methodology & limitations` section together so single rows/bullets never orphan onto a nearly blank final page.
+  3. `model.ts`: placed `Workload configuration` and `Limits` on Page 1 before jumping to a landscape Architecture page when no matching simulation is present (eliminated 75% blank Page 1 on Sample 3).
+  4. `model.ts`: removed contradictory `"The numbers below describe revision X"` phrasing on `mismatched` runs where stale metrics are withheld.
+  5. `charts.ts` & `analytics.ts`: widened utilization chart label column so `"Orders Primary Database"` renders in full; fixed singular/plural grammar (`"1 other component sits"`).
+- **Verification (offline, sequential, Windows PowerShell 5.1, 8 GB RAM caps):**
+  - `node --max-old-space-size=512 --require ./tests/register.cjs --test tests/dossier.test.cjs`: **34/34 PASS** (`exit 0`).
+  - Shared renderer / PDF caller tests (`pdf-brand`, `admin-extras`, `use-report-pdf`, `m16-report`, `pdf-download-navigation`): **23/23 PASS** (`exit 0`).
+  - `node --max-old-space-size=768 ./node_modules/typescript/bin/tsc --noEmit --incremental false`: **PASS** (`exit 0`).
+  - Behavioral mutations (`3/3` caught `exit 1`, exact SHA-256 restored): `M1_70pct_boundary` (`analytics.ts` `5dc4beac4b0a`), `M2_stale_revision_leak` (`analytics.ts` `5dc4beac4b0a`), `M3_drop_rounded_bezier` (`render.ts` `8607aba8588f`); clean rerun **34/34 PASS** (`exit 0`).
+  - Three synthetic sample PDFs generated outside the repo in `C:\Users\mubas\AppData\Local\Temp\sf-pdf-redesign-samples-20270102\` (`sample1-failing-5node.pdf` 3 pp, `sample2-passing-limits-notes.pdf` 3 pp, `sample3-wide-mismatched-notes.pdf` 4 pp; all `replaced: 0`) and visually inspected page-by-page at high resolution.
+- **Next:** Owner visual review of the 3 sample PDFs; commit selectively by path once approved. Claim released.
+
 **2027-01-02 Gemini — Pre-presentation frontend fixes (`c486395`; `F-08`, `F-13`, `F-16`, `F-11`).**
 - **Modified files (pure CRLF/LF preserved):** `web/src/components/workspace/{workspace,improve-tab}.tsx`, `web/src/components/share/gallery-share-section.tsx`, `web/src/components/shell/{command-palette,shortcuts-sheet}.tsx`, `web/src/lib/learn-guides-workflows.ts`, `web/src/components/creation/{describe,blank}.tsx`, `web/src/components/dashboard/dashboard.tsx`, `web/src/components/notifications/notification-bell.tsx`, `web/src/styles/{proto,m4,m7,region-lab}.css`, `web/tests/{fixes,notifications,region-lab-intro-motion}.test.cjs`, new `web/tests/presentation-polish.test.cjs` (LF), and shared logs (`docs/PROJECT-STATE.md`, `docs/HANDOFF-LOG.md`).
 - **Changes:**
