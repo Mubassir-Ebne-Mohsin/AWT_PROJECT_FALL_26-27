@@ -1,5 +1,30 @@
 # STRESSFORGE handoff log
 
+**2027-01-02 Antigravity (Neon + Helium) — Region Lab regression fixes & presentation readiness verification (`READY WITH LIMITATIONS`; committed `0ebb438`, `dbee2cb` and pushed to `origin/main`).**
+- **Commits:**
+  - `0ebb438` — `feat(region-lab): add server-side search, sort, schema filter, and keyset pagination` (3 files)
+  - `dbee2cb` — `fix(web): fix Region Lab preview flows, paginated dashboard, and delayed-save test` (11 files, incl. `region-lab.tsx` dependencies `action-node.tsx`, `action-node.css`, `top-bar.tsx`, `web/package.json`, `web/pnpm-lock.yaml`)
+  - Next commit — shared tracking docs (`docs/PROJECT-STATE.md`, `docs/HANDOFF-LOG.md`).
+- **Uncommitted files intentionally preserved unstaged per `AGENTS.md`:** `web/src/components/landing/landing-page.tsx`, `web/src/styles/landing.css`, plus 7 unrelated pre-existing web typography/icon/CSS edits (`web/src/app/layout.tsx`, `web/src/components/learn/lesson-icon.tsx`, `web/src/components/learn/lesson-icon-data.tsx`, `web/src/components/ui/icon-data.ts`, `web/src/styles/learn-library.css`, `web/src/styles/notifications.css`, `web/src/styles/proto.css`).
+- **Baseline & dependency note:** Started on `main` (`55d6d53`) with 16 pre-existing uncommitted files (including `"lucide-react": "^1.98.0"` added to `web/package.json` without `web/node_modules` installed). With explicit owner approval, ran `pnpm install` in `web/` (restored 448 packages, updated `web/pnpm-lock.yaml`). Pre-fix baseline reproduced all 3 findings: `64/65` frontend Region Lab tests (`region-lab-m2-editor.test.cjs:782` failed with `usePathname is not a function`), starter preview showed `["50/s","50/s"]` for `0×`/`1×`/`2×`, and `RegionStore.list` only paged by `created_at DESC, id DESC`.
+- **Files created/modified by Helium (existing CRLF/LF preserved):**
+  - Created: `web/src/lib/region-lab/preview-flow.ts` (LF), `nest-boilerplate/nest-boilerplate/src/modules/region-lab/region-list.spec.ts` (LF), `web/tests/region-lab-preview-and-dashboard.test.cjs` (LF).
+  - Modified: `web/src/components/region-lab/region-topology-preview.tsx` (LF), `web/src/styles/region-lab.css` (CRLF), `nest-boilerplate/nest-boilerplate/src/modules/region-lab/region-policy.ts` (LF), `nest-boilerplate/nest-boilerplate/src/modules/region-lab/region-store.service.ts` (LF), `web/src/components/region-lab/region-lab.tsx` (CRLF), `web/tests/region-lab-m2-editor.test.cjs` (LF), plus shared logs (`docs/PROJECT-STATE.md`, `docs/HANDOFF-LOG.md`).
+  - Preserved untouched: all pre-existing uncommitted UI/landing/icon/shell/package files, all frozen Stage 8/9 artifacts, waivers, calibration artifacts (`51/54`, `productionCalibrated: false`), and AI Investigation Launcher R9 (`PAUSED`).
+- **Neon independent audit findings fixed before final verification:**
+  1. `parseExperimentCursor` / `RegionStore.list` 512-char cursor cap overflowed under `sort=name` for 100-char UTF-8/quoted names -> raised bounded cap to `1536` and added test #9 in `region-list.spec.ts`.
+  2. `jsonb_array_length` / `jsonb_array_elements_text` lacked `jsonb_typeof(...)='array'` scalar guards in `RegionStore.list` -> added guards in both page and summary queries.
+  3. Dashboard pager labels said `"Newest"`/`"Older experiments"` even under `Name (A–Z)` / `Highest revision` and `ActionNode` spotlight ignored server `regions` -> switched pager to `"First page"`/`"Next page"` for non-`updated` sorts and preferred `selectedExp.regions`.
+- **Intermediate failures recorded (and resolved):** Helium's initial dashboard error-state test timed out before React Query `retry: 1` backoff (`67/68` -> fixed wait -> `68/68`); initial `region-list.spec.ts` had fixture path / mock `ESCAPE '\\'` regex / decoy description collisions (`17/18`, `6/8`, `7/8` -> `9/9`); backend `tsc` OOMed at `768 MiB` (`exit 134`) and passed cleanly at `1024 MiB` (`exit 0`).
+- **Independent Neon verification (sequential, 8 GB RAM caps):**
+  - Frontend `region-lab-*.test.cjs` (`512 MiB`): **68/68 PASS** (15 files, `exit 0`).
+  - Frontend `tsc --noEmit --incremental false` (`768 MiB`): **`exit 0`**.
+  - Frontend shared shell/route/public (`ui`, `routes`, `p1-public`, `512 MiB`): **25/25 PASS** (`exit 0`).
+  - Backend `modules/region-lab` Jest (`1024 MiB`, `--runInBand --no-cache`): **18/18 suites, 267/267 PASS** (`exit 0`; `region-list.spec.ts` 9/9 mocked DataSource).
+  - Backend `tsc --project tsconfig.test.json --noEmit` (`1024 MiB`): **`exit 0`**.
+  - In-memory/disposable mutation checks: **3/3 caught (`exit 1`)** — `mut1` (ignore schedule multiplier -> `['50/s','50/s']` vs `[]`), `mut2` (bypass cursor owner check + 512 cap -> tests #6 & #9 fail), `mut3` (remove delayed-save overwrite guard -> `F1 regression` fails `'Edit before save'` vs `'Later edit during save'`).
+- **Untested boundaries & next step:** No isolated local stack/Docker/Postgres was running (none started per safety rules). Before the live faculty demo, owner should run one short live smoke check on the current working tree (real PostgreSQL `RegionStore.list` query + signed-in browser walk of `/region-lab` -> `/region-lab/experiments` -> studio -> save/run -> inspect/compare -> PDF/JSON export -> light/dark & 200% zoom) and refresh `docs/contracts/region-lab-implemented.openapi.json` if publishing the extended `GET /region-lab/experiments` query/response contract. Claim released.
+
 **2027-01-02 Antigravity — Redesigned StressForge Design/Experiment Download PDF dossier (local/uncommitted; visually verified).**
 - **Modified & added files (existing CRLF/LF preserved):**
   - Modified: `web/src/lib/dossier/ops.ts` (LF), `web/src/lib/dossier/render.ts` (LF), `web/src/lib/dossier/diagram.ts` (CRLF), `web/src/lib/dossier/model.ts` (CRLF), `web/tests/dossier.test.cjs` (CRLF), `docs/PROJECT-STATE.md`, `docs/HANDOFF-LOG.md`.
