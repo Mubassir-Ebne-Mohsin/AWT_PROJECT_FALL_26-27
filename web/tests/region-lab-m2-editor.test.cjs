@@ -818,6 +818,7 @@ test("F1 regression: delayed PATCH save preserves concurrent doc, JSON, and name
     require.resolve("@tanstack/react-query"),
     require.resolve(path.join(webSrc, "components/auth/auth-provider.tsx")),
     require.resolve(path.join(webSrc, "components/shell/theme-select.tsx")),
+    require.resolve(path.join(webSrc, "components/shell/top-bar.tsx")),
     require.resolve(path.join(webSrc, "components/region-lab/regional-canvas.tsx")),
     require.resolve(path.join(webSrc, "components/region-lab/properties-panel.tsx")),
     require.resolve(path.join(webSrc, "lib/api/client.ts")),
@@ -859,7 +860,12 @@ test("F1 regression: delayed PATCH save preserves concurrent doc, JSON, and name
     let pendingResolvers = [];
     let lastSubmitted = null;
 
-    require.cache[require.resolve("next/navigation")] = { exports: { useRouter: () => ({ push() {} }) } };
+    require.cache[require.resolve("next/navigation")] = {
+      exports: {
+        usePathname: () => "/region-lab/experiments/" + currentId,
+        useRouter: () => ({ push() {}, replace() {}, back() {}, forward() {} }),
+      },
+    };
     require.cache[require.resolve("next/link")] = {
       exports: { __esModule: true, default: ({ children, ...props }) => h("a", props, children) },
     };
@@ -868,6 +874,9 @@ test("F1 regression: delayed PATCH save preserves concurrent doc, JSON, and name
     };
     require.cache[require.resolve(path.join(webSrc, "components/shell/theme-select.tsx"))] = {
       exports: { ThemeSelect: () => null },
+    };
+    require.cache[require.resolve(path.join(webSrc, "components/shell/top-bar.tsx"))] = {
+      exports: { TopBarUtilities: () => null },
     };
     require.cache[require.resolve(path.join(webSrc, "components/region-lab/regional-canvas.tsx"))] = {
       exports: {
@@ -931,11 +940,18 @@ test("F1 regression: delayed PATCH save preserves concurrent doc, JSON, and name
       null,
       2,
     );
+    const workloadTab = () =>
+      [...document.querySelectorAll("[role='tab']")].find((b) =>
+        b.textContent.includes("Workload & Outage"),
+      );
     const nameInput = () =>
       [...document.querySelectorAll("label")]
         .find((l) => l.textContent.trim().startsWith("Name"))
         ?.querySelector("input");
     const nativeInputSetter = Object.getOwnPropertyDescriptor(dom.window.HTMLInputElement.prototype, "value").set;
+    await act(async () => {
+      workloadTab()?.click();
+    });
     await act(async () => {
       latestDispatch({ type: "UPDATE_NODE_META", id: "us_app", patch: { label: "Later edit during save" } });
       latestDispatch({ type: "SET_JSON_BUFFER_TEXT", text: pendingJson });

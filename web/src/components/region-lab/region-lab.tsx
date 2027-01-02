@@ -7,7 +7,7 @@ import { DnsControls } from "@/components/region-lab/dns-controls";
 import Link from "next/link";
 import { AutoscalingControls } from "@/components/region-lab/autoscaling-controls";
 import { useEffect, useMemo, useReducer, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/components/auth/auth-provider";
 import { RegionPropertiesPanel } from "@/components/region-lab/properties-panel";
@@ -19,7 +19,8 @@ import {
   RegionLabUiverseCard,
 } from "@/components/region-lab/region-lab-intro";
 import { RegionTopologyPreview } from "@/components/region-lab/region-topology-preview";
-import { ThemeSelect } from "@/components/shell/theme-select";
+import { TopBarUtilities } from "@/components/shell/top-bar";
+import { ActionNode, type ActionNodeActionId } from "@/components/ui/action-node";
 import { api } from "@/lib/api/client";
 import {
   canonicalJsonStringify,
@@ -50,6 +51,7 @@ import {
 } from "@/lib/region-lab/editor-model";
 import seed from "@/lib/region-lab-starter.json";
 import "@/styles/region-lab.css";
+import "@/styles/action-node.css";
 const base = "/region-lab";
 const terminal = (s?: string) =>
   ["completed", "failed", "cancelled"].includes(s ?? "");
@@ -64,6 +66,28 @@ function saveFile(blob: Blob, name: string) {
   a.download = name;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+async function mapWithConcurrency<T, R>(
+  items: T[],
+  concurrency: number,
+  fn: (item: T) => Promise<R>,
+): Promise<PromiseSettledResult<R>[]> {
+  const results = new Array<PromiseSettledResult<R>>(items.length);
+  let nextIndex = 0;
+  const worker = async () => {
+    while (nextIndex < items.length) {
+      const current = nextIndex++;
+      try {
+        results[current] = { status: "fulfilled", value: await fn(items[current]) };
+      } catch (reason) {
+        results[current] = { status: "rejected", reason };
+      }
+    }
+  };
+  await Promise.all(
+    Array.from({ length: Math.min(Math.max(1, concurrency), items.length) }, () => worker()),
+  );
+  return results;
 }
 function Diagram({ scenario }: { scenario: any }) {
   return (
@@ -251,6 +275,7 @@ function RegionLabWorkspace({
 }) {
   const { status, user } = useAuth(),
     router = useRouter(),
+    pathname = usePathname(),
     cache = useQueryClient();
   const [historyCursor, setHistoryCursor] = useState<string | null>(null);
   const [error, setError] = useState(""),
@@ -275,7 +300,20 @@ function RegionLabWorkspace({
   const [expSearch, setExpSearch] = useState("");
   const [expSort, setExpSort] = useState<"updated" | "name" | "revision">("updated");
   const [expSchema, setExpSchema] = useState<"all" | "v2" | "v1">("all");
+  const [selectedExp, setSelectedExp] = useState<any | null>(null);
+  const expClickTimerRef = useRef<number | null>(null);
   const createNameInputRef = useRef<HTMLInputElement | null>(null);
+  useEffect(() => {
+    if (!selectedExp) return;
+    const onKeyDown = (ev: KeyboardEvent) => {
+      if (ev.key === "Escape") setSelectedExp(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedExp]);
+  useEffect(() => () => {
+    if (expClickTimerRef.current) window.clearTimeout(expClickTimerRef.current);
+  }, []);
   const [formEpoch,setFormEpoch]=useState(0);
   const [revisionConflict,setRevisionConflict]=useState(false);
   const [isOnline, setIsOnline] = useState(() => typeof navigator === "undefined" || navigator.onLine !== false);
@@ -348,6 +386,7 @@ function RegionLabWorkspace({
       skipLoadKeyRef.current = null;
       setComparison(null);
       setName("Regional capacity experiment");setDescription("");setPendingDnsEdits("");setRevisionConflict(false);setFormEpoch(v=>v+1);
+      setExpSearch("");setExpSort("updated");setExpSchema("all");setCursor(null);setSelectedExp(null);
       dispatch({ type: "LOAD_SCENARIO", scenario: seed as unknown as RegionLabScenario });
       setLoaded("");
       setPendingDeleteNodeId(null);
@@ -356,16 +395,30 @@ function RegionLabWorkspace({
     }
   }, [user?.id]);
   const go=(path:string,confirmedSavedAction=false)=>{if(alive.current&&(confirmedSavedAction||confirmDraftNavigation(path)))router.push(path);};
+  const trimmedExpSearch = expSearch.trim();
+  const listQueryString = useMemo(() => {
+    const params = new URLSearchParams();
+    params.set("limit", "20");
+    params.set("sort", expSort);
+    if (trimmedExpSearch) params.set("q", trimmedExpSearch);
+    if (expSchema === "v1") params.set("schemaVersion", "1");
+    if (expSchema === "v2") params.set("schemaVersion", "2");
+    if (cursor) params.set("cursor", cursor);
+    return params.toString();
+  }, [expSort, trimmedExpSearch, expSchema, cursor]);
   const list = useQuery({
-    queryKey: ["region", owner, "experiments", cursor],
+    queryKey: [
+      "region",
+      owner,
+      "experiments",
+      { q: trimmedExpSearch, sort: expSort, schema: expSchema, cursor },
+    ],
     enabled: authed && view === "experiments",
     queryFn: ({ signal }) =>
-      api<any>(
-        base +
-          "/experiments" +
-          (cursor ? "?cursor=" + encodeURIComponent(cursor) : ""),
-        { signal, scope: "local" },
-      ),
+      api<any>(base + "/experiments?" + listQueryString, {
+        signal,
+        scope: "local",
+      }),
     retry: 1,
   });
   const experimentItems: any[] = list.data?.items ?? [];
@@ -377,24 +430,28 @@ function RegionLabWorkspace({
     queryKey: ["region", owner, "experiment-previews", previewKey],
     enabled: authed && view === "experiments" && previewTargets.length > 0,
     queryFn: async ({ signal }) => {
-      const settled = await Promise.allSettled(
-        experimentItems
-          .filter((e: any) => !e.scenario)
-          .map(async (e: any) => {
-            const detail = await api<any>(base + "/experiments/" + e.id, {
-              signal,
-              scope: "local",
-            });
-            return [`${e.id}:${e.revision}`, detail?.scenario as RegionLabScenario] as const;
-          }),
-      );
-      const map: Record<string, RegionLabScenario> = {};
-      for (const item of settled) {
-        if (item.status === "fulfilled" && item.value[1]) {
-          map[item.value[0]] = item.value[1];
+      const targets = experimentItems.filter((e: any) => !e.scenario);
+      const settled = await mapWithConcurrency(targets, 4, async (e: any) => {
+        const detail = await api<any>(base + "/experiments/" + e.id, {
+          signal,
+          scope: "local",
+        });
+        if (!detail?.scenario) {
+          throw new Error("Missing scenario preview");
         }
-      }
-      return map;
+        return [`${e.id}:${e.revision}`, detail.scenario as RegionLabScenario] as const;
+      });
+      const scenarios: Record<string, RegionLabScenario> = {};
+      const failed: Record<string, true> = {};
+      settled.forEach((item, index) => {
+        const targetKey = `${targets[index].id}:${targets[index].revision}`;
+        if (item.status === "fulfilled" && item.value[1]) {
+          scenarios[item.value[0]] = item.value[1];
+        } else {
+          failed[targetKey] = true;
+        }
+      });
+      return { scenarios, failed };
     },
     staleTime: 60_000,
     refetchOnWindowFocus: false,
@@ -759,16 +816,12 @@ function RegionLabWorkspace({
           >
             Manual (PDF)
           </a>
-          <ThemeSelect />
-          {!authed && (
-            <Link
-              className="rl-primary"
-              href="/login?next=%2Fregion-lab%2Fexperiments"
-            >
-              Log in
-            </Link>
-          )}
         </nav>
+        <TopBarUtilities
+          pathname={pathname || base}
+          showNewDesign={false}
+          loginHref="/login?next=%2Fregion-lab%2Fexperiments"
+        />
       </header>
       <div className={`rl-body${view === "experiment" ? " rl-body-studio" : view === "run" ? " rl-body-run" : view === "experiments" ? " rl-body-dash" : ""}`}>
         {!isOnline && (
@@ -911,38 +964,109 @@ function RegionLabWorkspace({
             </section>
           </>
         ) : view === "experiments" ? (() => {
+          const previewScenarios = previews.data?.scenarios ?? {};
+          const previewFailures = previews.data?.failed ?? {};
           const enriched = experimentItems.map((e: any) => {
-            const previewScenario = previews.data?.[`${e.id}:${e.revision}`] ?? null;
+            const key = `${e.id}:${e.revision}`;
+            const previewScenario = previewScenarios[key] ?? null;
             const rawScenario = (e.scenario ?? previewScenario ?? null) as RegionLabScenario | null;
             const scenario = rawScenario ? normalizeRegionalLayout(rawScenario).document : null;
+            const schemaVersion: 1 | 2 | null =
+              e.schemaVersion === 1 || e.schemaVersion === 2
+                ? e.schemaVersion
+                : scenario?.schemaVersion === 1 || scenario?.schemaVersion === 2
+                  ? scenario.schemaVersion
+                  : null;
+            const nodeCount: number | null =
+              typeof e.nodeCount === "number"
+                ? e.nodeCount
+                : scenario?.graph?.nodes?.length ?? null;
+            const edgeCount: number | null =
+              typeof e.edgeCount === "number"
+                ? e.edgeCount
+                : scenario?.graph?.edges?.length ?? null;
+            const regions: string[] =
+              Array.isArray(e.regions) && e.regions.length > 0
+                ? e.regions
+                : scenario?.regions ?? [];
+            const baselineRps: number | null =
+              typeof e.baselineRps === "number"
+                ? e.baselineRps
+                : typeof scenario?.workload?.baselineRps === "number"
+                  ? scenario.workload.baselineRps
+                  : null;
+            const previewFailed = !rawScenario && Boolean(previewFailures[key]);
             return {
               ...e,
               scenario,
-              previewLoading: !rawScenario && Boolean(previews.isPending),
+              schemaVersion,
+              nodeCount,
+              edgeCount,
+              regions,
+              baselineRps,
+              previewFailed,
+              previewLoading: !rawScenario && !previewFailed && Boolean(previews.isPending),
             };
           });
-          const totalRevisions = enriched.reduce((sum, e) => sum + (Number(e.revision) || 0), 0);
-          const totalNodes = enriched.reduce((sum, e) => sum + (e.scenario?.graph?.nodes?.length ?? 0), 0);
-          const totalEdges = enriched.reduce((sum, e) => sum + (e.scenario?.graph?.edges?.length ?? 0), 0);
-          const v2Count = enriched.filter((e) => e.scenario?.schemaVersion === 2).length;
-          const loadedPreviews = enriched.filter((e) => e.scenario).length;
-          const v2Pct = enriched.length > 0 ? Math.round((v2Count / enriched.length) * 100) : 0;
-          const needle = expSearch.trim().toLowerCase();
-          const filtered = enriched
-            .filter((e) => {
-              if (expSchema === "v2" && e.scenario?.schemaVersion !== 2) return false;
-              if (expSchema === "v1" && e.scenario && e.scenario.schemaVersion !== 1) return false;
-              if (!needle) return true;
-              return (
-                String(e.name ?? "").toLowerCase().includes(needle) ||
-                String(e.description ?? "").toLowerCase().includes(needle)
-              );
-            })
-            .sort((a, b) => {
-              if (expSort === "name") return String(a.name).localeCompare(String(b.name));
-              if (expSort === "revision") return (Number(b.revision) || 0) - (Number(a.revision) || 0);
-              return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
-            });
+
+          const serverSummary = list.data?.summary ?? null;
+          const hasServerTotals =
+            typeof list.data?.totalCount === "number" &&
+            typeof list.data?.filteredCount === "number";
+          const isFiltered = Boolean(trimmedExpSearch) || expSchema !== "all";
+
+          // Trust server-side filtering and ordering when the server provides authoritative totals.
+          // Fall back to loaded-page filtering only for legacy responses omitting summary/totals,
+          // and never count missing/failed previews as V1.
+          const visibleItems = hasServerTotals
+            ? enriched
+            : (() => {
+                const needle = trimmedExpSearch.toLowerCase();
+                return enriched
+                  .filter((e) => {
+                    if (expSchema === "v2" && e.schemaVersion !== 2) return false;
+                    if (expSchema === "v1" && e.schemaVersion !== 1) return false;
+                    if (!needle) return true;
+                    return (
+                      String(e.name ?? "").toLowerCase().includes(needle) ||
+                      String(e.description ?? "").toLowerCase().includes(needle)
+                    );
+                  })
+                  .sort((a, b) => {
+                    if (expSort === "name") {
+                      const cmp = String(a.name).toLowerCase().localeCompare(String(b.name).toLowerCase());
+                      return cmp !== 0 ? cmp : String(a.name).localeCompare(String(b.name));
+                    }
+                    if (expSort === "revision") return (Number(b.revision) || 0) - (Number(a.revision) || 0);
+                    return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
+                  });
+              })();
+
+          const totalExperiments = serverSummary ? Number(serverSummary.totalExperiments) : enriched.length;
+          const totalRevisions = serverSummary
+            ? Number(serverSummary.totalRevisions)
+            : enriched.reduce((sum, e) => sum + (Number(e.revision) || 0), 0);
+          const knownTopologyItems = enriched.filter((e) => e.nodeCount !== null && e.edgeCount !== null);
+          const totalNodes = serverSummary
+            ? Number(serverSummary.totalNodes)
+            : knownTopologyItems.reduce((sum, e) => sum + (e.nodeCount ?? 0), 0);
+          const totalEdges = serverSummary
+            ? Number(serverSummary.totalEdges)
+            : knownTopologyItems.reduce((sum, e) => sum + (e.edgeCount ?? 0), 0);
+          const knownSchemaCount = serverSummary
+            ? Number(serverSummary.totalExperiments)
+            : enriched.filter((e) => e.schemaVersion === 1 || e.schemaVersion === 2).length;
+          const v2Count = serverSummary
+            ? Number(serverSummary.v2Count)
+            : enriched.filter((e) => e.schemaVersion === 2).length;
+          const v2Pct = knownSchemaCount > 0 ? Math.round((v2Count / knownSchemaCount) * 100) : 0;
+          const accountTotal = hasServerTotals ? Number(list.data.totalCount) : enriched.length;
+          const matchingTotal = hasServerTotals ? Number(list.data.filteredCount) : visibleItems.length;
+          const countLabel = hasServerTotals
+            ? isFiltered || list.data?.nextCursor || cursor
+              ? `Showing ${visibleItems.length} of ${matchingTotal} matching${matchingTotal !== accountTotal ? ` (${accountTotal} total)` : ""}`
+              : `${accountTotal} ${accountTotal === 1 ? "experiment" : "experiments"}`
+            : `${visibleItems.length}${visibleItems.length !== enriched.length ? ` of ${enriched.length}` : ""} ${visibleItems.length === 1 ? "experiment" : "experiments"} on page`;
 
           return (
             <div className="rl-dash-shell">
@@ -1002,18 +1126,18 @@ function RegionLabWorkspace({
                 <section className="rl-dash-readout">
                   <div className="rl-dash-readout-top">
                     <span>EXPERIMENTS</span>
-                    <em className="rl-dash-readout-tag">TOTAL</em>
+                    <em className="rl-dash-readout-tag">{serverSummary ? "ACCOUNT" : "PAGE"}</em>
                   </div>
-                  <strong>{list.isPending ? "—" : enriched.length}</strong>
-                  <small>Owned by your account</small>
+                  <strong>{list.isPending || list.error ? "—" : totalExperiments}</strong>
+                  <small>{serverSummary ? "Across your account" : "On loaded page"}</small>
                 </section>
                 <section className="rl-dash-readout">
                   <div className="rl-dash-readout-top">
                     <span>SAVED REVISIONS</span>
                     <em className="rl-dash-readout-tag">IMMUTABLE</em>
                   </div>
-                  <strong>{list.isPending ? "—" : totalRevisions}</strong>
-                  <small>Version snapshots retained</small>
+                  <strong>{list.isPending || list.error ? "—" : totalRevisions}</strong>
+                  <small>{serverSummary ? "Version snapshots retained" : "On loaded page"}</small>
                 </section>
                 <section className="rl-dash-readout">
                   <div className="rl-dash-readout-top">
@@ -1021,7 +1145,7 @@ function RegionLabWorkspace({
                     <em className="rl-dash-readout-tag">NODES / EDGES</em>
                   </div>
                   <strong>
-                    {loadedPreviews > 0 ? (
+                    {!list.isPending && !list.error && (serverSummary || knownTopologyItems.length > 0) ? (
                       <>
                         {totalNodes}
                         <small className="rl-dash-unit">nodes</small>
@@ -1036,7 +1160,9 @@ function RegionLabWorkspace({
                     )}
                   </strong>
                   <small>
-                    Across {loadedPreviews} loaded {loadedPreviews === 1 ? "preview" : "previews"}
+                    {serverSummary
+                      ? "Across all saved experiments"
+                      : `Across ${knownTopologyItems.length} loaded ${knownTopologyItems.length === 1 ? "preview" : "previews"}`}
                   </small>
                 </section>
                 <section className="rl-dash-readout">
@@ -1045,10 +1171,10 @@ function RegionLabWorkspace({
                     <em className="rl-dash-readout-tag">SCHEMA V2</em>
                   </div>
                   <strong>
-                    {loadedPreviews > 0 ? (
+                    {!list.isPending && !list.error && (serverSummary || knownSchemaCount > 0) ? (
                       <>
                         {v2Count}
-                        <small className="rl-dash-unit">/ {enriched.length}</small>
+                        <small className="rl-dash-unit">/ {knownSchemaCount}</small>
                       </>
                     ) : (
                       "—"
@@ -1057,7 +1183,11 @@ function RegionLabWorkspace({
                   <div className="rl-dash-meter" aria-hidden="true">
                     <div className="rl-dash-meter-fill" style={{ width: `${v2Pct}%` }} />
                   </div>
-                  <small>Pools, breakers, retries &amp; scaling</small>
+                  <small>
+                    {serverSummary
+                      ? "Pools, breakers, retries & scaling"
+                      : "Among loaded items with known schema"}
+                  </small>
                 </section>
               </div>
 
@@ -1139,12 +1269,8 @@ function RegionLabWorkspace({
                 <div className="rl-dash-band-head rl-dash-gallery-head">
                   <div className="rl-dash-toolbar-title">
                     <h2>Recent experiments</h2>
-                    {!list.isPending && (
-                      <span className="rl-dash-count">
-                        {filtered.length}
-                        {filtered.length !== enriched.length ? ` of ${enriched.length}` : ""}{" "}
-                        {filtered.length === 1 ? "experiment" : "experiments"}
-                      </span>
+                    {!list.isPending && !list.error && (
+                      <span className="rl-dash-count">{countLabel}</span>
                     )}
                   </div>
                   <div className="rl-dash-filters">
@@ -1154,13 +1280,19 @@ function RegionLabWorkspace({
                       className="rl-dash-search"
                       placeholder="Filter by name or description…"
                       value={expSearch}
-                      onChange={(e) => setExpSearch(e.target.value)}
+                      onChange={(e) => {
+                        setCursor(null);
+                        setExpSearch(e.target.value);
+                      }}
                     />
                     <select
                       aria-label="Sort experiments"
                       className="rl-dash-sort"
                       value={expSort}
-                      onChange={(e) => setExpSort(e.target.value as "updated" | "name" | "revision")}
+                      onChange={(e) => {
+                        setCursor(null);
+                        setExpSort(e.target.value as "updated" | "name" | "revision");
+                      }}
                     >
                       <option value="updated">Recently updated</option>
                       <option value="name">Name (A–Z)</option>
@@ -1173,7 +1305,10 @@ function RegionLabWorkspace({
                           type="button"
                           className={`rl-dash-seg-btn${expSchema === mode ? " rl-dash-seg-btn-active" : ""}`}
                           aria-pressed={expSchema === mode}
-                          onClick={() => setExpSchema(mode)}
+                          onClick={() => {
+                            setCursor(null);
+                            setExpSchema(mode);
+                          }}
                         >
                           {mode === "all" ? "All" : mode.toUpperCase()}
                         </button>
@@ -1186,20 +1321,34 @@ function RegionLabWorkspace({
                   <div className="rl-panel rl-dash-card">
                     <p role="status">Loading experiments…</p>
                   </div>
-                ) : !enriched.length ? (
+                ) : list.error ? (
+                  <div className="rl-panel rl-dash-card rl-dash-empty" role="alert">
+                    <h3>Could not load experiments</h3>
+                    <p>{formatRegionLabError(list.error)}</p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        void list.refetch();
+                      }}
+                    >
+                      Retry
+                    </button>
+                  </div>
+                ) : accountTotal === 0 && !isFiltered ? (
                   <div className="rl-panel rl-dash-card rl-dash-empty">
                     <h3>Your first regional experiment starts here</h3>
                     <p>
                       No experiments yet. Use the starter blueprint above to launch a two-region architecture.
                     </p>
                   </div>
-                ) : !filtered.length ? (
+                ) : !visibleItems.length ? (
                   <div className="rl-panel rl-dash-card rl-dash-empty">
                     <h3>No matching experiments</h3>
                     <p>Try clearing your search or schema filter.</p>
                     <button
                       type="button"
                       onClick={() => {
+                        setCursor(null);
                         setExpSearch("");
                         setExpSchema("all");
                       }}
@@ -1209,32 +1358,66 @@ function RegionLabWorkspace({
                   </div>
                 ) : (
                   <div className="rl-exp-grid">
-                    {filtered.map((e: any) => {
+                    {visibleItems.map((e: any) => {
                       const sc = e.scenario as RegionLabScenario | null;
-                      const nodeCount = sc?.graph?.nodes?.length ?? null;
-                      const edgeCount = sc?.graph?.edges?.length ?? null;
-                      const regions = sc?.regions ?? [];
-                      const isV2 = sc?.schemaVersion === 2;
-                      const rps = sc?.workload?.baselineRps;
+                      const nodeCount = e.nodeCount as number | null;
+                      const edgeCount = e.edgeCount as number | null;
+                      const regions = (e.regions ?? []) as string[];
+                      const isV2 = e.schemaVersion === 2;
+                      const hasSchema = e.schemaVersion === 1 || e.schemaVersion === 2;
+                      const rps = e.baselineRps as number | null;
                       return (
-                        <article className="rl-exp-card" key={e.id}>
-                          <Link
+                        <article
+                          className="rl-exp-card"
+                          key={e.id}
+                          onClick={() => {
+                            if (expClickTimerRef.current) window.clearTimeout(expClickTimerRef.current);
+                            expClickTimerRef.current = window.setTimeout(() => {
+                              expClickTimerRef.current = null;
+                              setSelectedExp(e);
+                            }, 220);
+                          }}
+                          onDoubleClick={() => {
+                            if (expClickTimerRef.current) {
+                              window.clearTimeout(expClickTimerRef.current);
+                              expClickTimerRef.current = null;
+                            }
+                            setSelectedExp(null);
+                            go(base + "/experiments/" + e.id);
+                          }}
+                        >
+                          <div
                             className="rl-exp-card-link"
-                            href={base + "/experiments/" + e.id}
+                            role="button"
+                            tabIndex={0}
+                            onKeyDown={(ev) => {
+                              if (ev.key === "Enter") {
+                                ev.preventDefault();
+                                go(base + "/experiments/" + e.id);
+                              } else if (ev.key === " ") {
+                                ev.preventDefault();
+                                setSelectedExp(e);
+                              }
+                            }}
                           >
                             <div className="rl-exp-preview-wrap">
                               <RegionTopologyPreview
                                 scenario={sc}
                                 title={e.name}
                                 loading={e.previewLoading}
+                                failed={e.previewFailed}
                               />
                             </div>
                             <div className="rl-exp-card-body">
                               <div className="rl-exp-card-head">
                                 <span className="rl-exp-regions">
-                                  {regions.length ? regions.join(" / ") : "Pending preview"}
+                                  {regions.length
+                                    ? regions.join(" / ")
+                                    : e.previewFailed
+                                      ? "Preview unavailable"
+                                      : "Pending preview"}
                                 </span>
-                                {sc && (
+                                {hasSchema && (
                                   <span className={`rl-exp-badge${isV2 ? " rl-exp-badge-v2" : ""}`}>
                                     {isV2 ? "V2 POLICIES" : "V1"}
                                   </span>
@@ -1274,23 +1457,101 @@ function RegionLabWorkspace({
                                 {e.calibration ?? "uncalibrated"} ·{" "}
                                 {new Date(e.updatedAt).toLocaleDateString()}
                               </span>
-                              <span className="rl-exp-card-open">Open studio</span>
+                              <span className="rl-exp-card-open">Double-click for studio</span>
                             </div>
-                          </Link>
+                          </div>
                         </article>
                       );
                     })}
                   </div>
                 )}
 
+                {selectedExp && (
+                  <div
+                    className="rl-action-backdrop"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={`${selectedExp.name} quick actions`}
+                    onClick={() => setSelectedExp(null)}
+                  >
+                    <div
+                      className="rl-action-spotlight"
+                      onClick={(ev) => ev.stopPropagation()}
+                    >
+                      <ActionNode
+                        pinnedOpen
+                        title={selectedExp.name}
+                        description={
+                          selectedExp.description ||
+                          `Revision ${selectedExp.revision} · ${(selectedExp.regions?.length ? selectedExp.regions : selectedExp.scenario?.regions ?? []).join(" / ") || "Regional topology"}`
+                        }
+                        actionLabels={{
+                          link: "Copy experiment link",
+                          add: "Run new simulation",
+                          copy: "Duplicate experiment",
+                          settings: "Open experiment console",
+                        }}
+                        onCardDoubleClick={() => {
+                          const targetId = selectedExp.id;
+                          setSelectedExp(null);
+                          go(base + "/experiments/" + targetId);
+                        }}
+                        onAction={(actionId: ActionNodeActionId) => {
+                          const target = selectedExp;
+                          setSelectedExp(null);
+                          if (actionId === "link") {
+                            const url = `${window.location.origin}${base}/experiments/${target.id}`;
+                            navigator.clipboard?.writeText(url).catch(() => {});
+                            setNotice(`Copied link for "${target.name}"`);
+                          } else if (actionId === "add") {
+                            void action(async () => {
+                              const accepted = await api<any>(`${base}/experiments/${target.id}/runs`, {
+                                method: "POST",
+                                body: { expectedRevision: target.revision, requestId: crypto.randomUUID() },
+                                scope: "local",
+                              });
+                              if (accepted?.run?.id) {
+                                go(`${base}/runs/${accepted.run.id}`, true);
+                              }
+                            });
+                          } else if (actionId === "copy") {
+                            void action(async () => {
+                              let scenarioToCopy = target.scenario;
+                              if (!scenarioToCopy) {
+                                const full = await api<any>(`${base}/experiments/${target.id}`, { scope: "local" });
+                                scenarioToCopy = full?.scenario ?? seed;
+                              }
+                              const cloned = await api<any>(`${base}/experiments`, {
+                                method: "POST",
+                                body: {
+                                  name: `${target.name} (Copy)`,
+                                  description: target.description ?? "",
+                                  scenario: scenarioToCopy,
+                                },
+                                scope: "local",
+                              });
+                              await cache.invalidateQueries({ queryKey: ["region", owner] });
+                              go(`${base}/experiments/${cloned.id}`);
+                            });
+                          } else if (actionId === "settings") {
+                            go(`${base}/experiments/${target.id}`);
+                          }
+                        }}
+                      />
+                    </div>
+                  </div>
+                )}
+
                 {(cursor || list.data?.nextCursor) && (
                   <div className="rl-actions rl-dash-pager">
                     {cursor && (
-                      <button onClick={() => setCursor(null)}>Newest</button>
+                      <button onClick={() => setCursor(null)}>
+                        {expSort === "updated" ? "Newest" : "First page"}
+                      </button>
                     )}
                     {list.data?.nextCursor && (
                       <button onClick={() => setCursor(list.data.nextCursor)}>
-                        Older experiments
+                        {expSort === "updated" ? "Older experiments" : "Next page"}
                       </button>
                     )}
                   </div>

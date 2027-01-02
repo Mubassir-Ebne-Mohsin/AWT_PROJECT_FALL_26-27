@@ -95,10 +95,123 @@ function InstructorLink({ onNavigate }: { onNavigate: () => void }) {
   );
 }
 
-export function TopBar({ pathname }: { pathname: string }) {
+export function TopBarUtilities({
+  pathname,
+  showNewDesign = true,
+  loginHref = "/login",
+}: {
+  pathname: string;
+  showNewDesign?: boolean;
+  loginHref?: string;
+}) {
   const { ui, setUI } = useUi();
   const chatOpen = ui.ai === "chat" || (ui.ai !== null && typeof ui.ai === "object");
   const { user, status, signOut } = useAuth();
+  const authed = status === "authed" && user;
+  const close = { navMenu: false, userMenu: false };
+
+  return (
+    <div className="topbar-right">
+      <button className="search-btn" onClick={() => setUI({ palette: true })} aria-label="Search and jump to a screen (Ctrl+K)">
+        <Icon n="search" s={15} />
+        <span className="grow">Jump to…</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      {authed && showNewDesign && (
+        <Link href="/new" className="btn btn-primary btn-sm hide-sm">
+          <Icon n="plus" s={14} /> New design
+        </Link>
+      )}
+      <button
+        className={cx("btn btn-ghost icon sf-ai-nav-btn", chatOpen && "is-on")}
+        aria-label="StressForge Assistant"
+        aria-pressed={chatOpen}
+        title="StressForge Assistant (.)"
+        onClick={() => setUI({ ai: chatOpen ? null : "chat", help: false })}
+      >
+        <AiOrb size={24} />
+      </button>
+      <button
+        className="btn btn-ghost icon"
+        aria-label="Help for this screen"
+        aria-pressed={ui.help}
+        title="Help"
+        onClick={() => setUI({ help: !ui.help, ai: null })}
+      >
+        <Icon n="navHelp" s={21} />
+      </button>
+      <button className="btn btn-ghost icon hide-sm" aria-label="Report a problem" title="Report a problem or send feedback" onClick={() => setUI({ feedback: true, reportRef: null })}>
+        <Icon n="navFeedback" s={21} />
+      </button>
+      {authed && <NotificationBell pathname={pathname} />}
+      <ThemeSelect />
+
+      {authed ? (
+        <div className="menu-wrap">
+          <button
+            className="avatar"
+            aria-label="Account menu"
+            aria-expanded={ui.userMenu}
+            aria-haspopup="menu"
+            onClick={() => setUI({ userMenu: !ui.userMenu, navMenu: false })}
+          >
+            {initialsOf(user.displayName)}
+          </button>
+          {ui.userMenu && (
+            <div className="menu" role="menu">
+              <div className="mh">
+                <div style={{ fontWeight: 650 }}>{user.displayName}</div>
+                <div className="muted small">{user.email}</div>
+                <AccountRoleLine />
+              </div>
+              <div className="sep" />
+              <Link href="/dashboard" role="menuitem" onClick={() => setUI(close)}>
+                <Icon n="dashboard" /> Dashboard
+              </Link>
+              <Link href="/progress" role="menuitem" onClick={() => setUI(close)}>
+                <Icon n="flag" /> Progress
+              </Link>
+              <ReviewerLink onNavigate={() => setUI(close)} />
+              <InstructorLink onNavigate={() => setUI(close)} />
+              <AdminLinks onNavigate={() => setUI(close)} />
+              <ReportLinks onNavigate={() => setUI(close)} />
+              <Link href="/settings/profile" role="menuitem" onClick={() => setUI(close)}>
+                <Icon n="settings" /> Settings
+              </Link>
+              <button className="mi" role="menuitem" onClick={() => setUI({ shortcuts: true, userMenu: false })}>
+                <Icon n="keyboard" /> Keyboard shortcuts
+              </button>
+              <div className="sep" />
+              <button
+                className="mi"
+                role="menuitem"
+                onClick={() => {
+                  setUI(close);
+                  void signOut();
+                }}
+              >
+                <Icon n="logout" /> Log out
+              </button>
+            </div>
+          )}
+        </div>
+      ) : (
+        <>
+          <Link href={loginHref} className="btn btn-ghost btn-sm">
+            Log in
+          </Link>
+          <Link href="/register" className="btn btn-primary btn-sm hide-sm">
+            Sign up
+          </Link>
+        </>
+      )}
+    </div>
+  );
+}
+
+export function TopBar({ pathname }: { pathname: string }) {
+  const { ui, setUI } = useUi();
+  const { user, status } = useAuth();
   const authed = status === "authed" && user;
   const nav = authed ? USER_NAV : PUBLIC_NAV;
   const isCurrent = (to: string) => sectionOf(pathname) === sectionOf(to);
@@ -153,102 +266,7 @@ export function TopBar({ pathname }: { pathname: string }) {
         ))}
       </nav>
 
-      <div className="topbar-right">
-        <button className="search-btn" onClick={() => setUI({ palette: true })} aria-label="Search and jump to a screen (Ctrl+K)">
-          <Icon n="search" s={15} />
-          <span className="grow">Jump to…</span>
-          <kbd>Ctrl K</kbd>
-        </button>
-        {authed && (
-          <Link href="/new" className="btn btn-primary btn-sm hide-sm">
-            <Icon n="plus" s={14} /> New design
-          </Link>
-        )}
-        <button
-          className={cx("btn btn-ghost icon sf-ai-nav-btn", chatOpen && "is-on")}
-          aria-label="StressForge Assistant"
-          aria-pressed={chatOpen}
-          title="StressForge Assistant (.)"
-          onClick={() => setUI({ ai: chatOpen ? null : "chat", help: false })}
-        >
-          <AiOrb size={24} />
-        </button>
-        <button
-          className="btn btn-ghost icon"
-          aria-label="Help for this screen"
-          aria-pressed={ui.help}
-          title="Help"
-          onClick={() => setUI({ help: !ui.help, ai: null })}
-          style={ui.help ? { color: "var(--accent)", background: "var(--accent-soft)" } : undefined}
-        >
-          <Icon n="navHelp" s={21} />
-        </button>
-        <button className="btn btn-ghost icon hide-sm" aria-label="Report a problem" title="Report a problem or send feedback" onClick={() => setUI({ feedback: true, reportRef: null })}>
-          <Icon n="navFeedback" s={21} />
-        </button>
-        {authed && <NotificationBell pathname={pathname} />}
-        <ThemeSelect />
-
-        {authed ? (
-          <div className="menu-wrap">
-            <button
-              className="avatar"
-              aria-label="Account menu"
-              aria-expanded={ui.userMenu}
-              aria-haspopup="menu"
-              onClick={() => setUI({ userMenu: !ui.userMenu, navMenu: false })}
-            >
-              {initialsOf(user.displayName)}
-            </button>
-            {ui.userMenu && (
-              <div className="menu" role="menu">
-                <div className="mh">
-                  <div style={{ fontWeight: 650 }}>{user.displayName}</div>
-                  <div className="muted small">{user.email}</div>
-                  <AccountRoleLine />
-                </div>
-                <div className="sep" />
-                <Link href="/dashboard" role="menuitem" onClick={() => setUI(close)}>
-                  <Icon n="dashboard" /> Dashboard
-                </Link>
-                <Link href="/progress" role="menuitem" onClick={() => setUI(close)}>
-                  <Icon n="flag" /> Progress
-                </Link>
-                <ReviewerLink onNavigate={() => setUI(close)} />
-                <InstructorLink onNavigate={() => setUI(close)} />
-                <AdminLinks onNavigate={() => setUI(close)} />
-                <ReportLinks onNavigate={() => setUI(close)} />
-                <Link href="/settings/profile" role="menuitem" onClick={() => setUI(close)}>
-                  <Icon n="settings" /> Settings
-                </Link>
-                <button className="mi" role="menuitem" onClick={() => setUI({ shortcuts: true, userMenu: false })}>
-                  <Icon n="keyboard" /> Keyboard shortcuts
-                </button>
-                <div className="sep" />
-                <button
-                  className="mi"
-                  role="menuitem"
-                  onClick={() => {
-                    setUI(close);
-                    void signOut();
-                  }}
-                >
-                  <Icon n="logout" /> Log out
-                </button>
-              </div>
-            )}
-          </div>
-        ) : (
-          <>
-            <Link href="/login" className="btn btn-ghost btn-sm">
-              Log in
-            </Link>
-            <Link href="/register" className="btn btn-primary btn-sm hide-sm">
-              Sign up
-            </Link>
-          </>
-        )}
-      </div>
+      <TopBarUtilities pathname={pathname} />
     </header>
   );
 }
