@@ -38,12 +38,13 @@ class OfflineRedis {
   counts = new Map<string, number>();
   running = new Map<string, string>();
   eval = jest.fn(async (_script: string, options: { keys: string[]; arguments: string[] }) => {
-    const [lock, user, project] = options.keys;
+    const [lock, user, project, evalLock] = options.keys;
     const [userCap, projectCap, token] = options.arguments;
     if (options.keys.length === 1) {
       if (this.running.get(lock) === userCap) this.running.delete(lock);
       return 0;
     }
+    if (evalLock && this.running.has(evalLock)) return ["busy", 12];
     if (this.running.has(lock)) return ["busy", 12];
     const used = this.counts.get(user) ?? 0, total = this.counts.get(project) ?? 0;
     if (used >= Number(userCap)) return ["user", 90];
@@ -368,6 +369,14 @@ describe("POST /v1/ai/chat (isolated Nest HTTP, simulated Gemini)", () => {
     await post().send(question).expect(200);
     await post().send(question).expect(429);
     expect(generate).toHaveBeenCalledTimes(1);
+  });
+
+  it("blocks Assistant requests with 429 busy while a V5 evaluation lock is held and daily quota remains", async () => {
+    redis.running.set("stressforge:{ai-chat}:running:v5-eval", "G1:eval-token");
+    const response = await post().send(question).expect(429);
+    expect(response.body.error.details).toMatchObject({ reason: "CHAT_QUOTA", limit: "busy" });
+    expect(generate).not.toHaveBeenCalled();
+    expect(redis.counts.size).toBe(0);
   });
 
   it("advertises an authenticated chat operation in the API contract", () => {

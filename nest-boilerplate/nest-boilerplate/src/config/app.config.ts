@@ -56,8 +56,8 @@ export const envSchema = z
     // Server-only Gemini settings. No model/key discovery or live enablement by default.
     AI_CHAT_ENABLED: z.enum(["true", "false"]).default("false").transform(v => v === "true"),
     AI_CHAT_LIVE_ENABLED: z.enum(["true", "false"]).default("false").transform(v => v === "true"),
-    AI_CHAT_USER_DAILY_LIMIT: z.coerce.number().int().min(1).max(2).default(2),
-    AI_CHAT_PROJECT_DAILY_LIMIT: z.coerce.number().int().min(1).max(6).default(6),
+    AI_CHAT_USER_DAILY_LIMIT: z.coerce.number().int().min(1).max(8).default(8),
+    AI_CHAT_PROJECT_DAILY_LIMIT: z.coerce.number().int().min(1).max(24).default(24),
     GEMINI_CHAT_MODEL: z.string().max(87).default(""),
     AI_INVESTIGATION_LIVE_ENABLED: z.enum(["true", "false"]).default("false").transform(v => v === "true"),
     GEMINI_API_KEY: z.string().max(256).default(""),

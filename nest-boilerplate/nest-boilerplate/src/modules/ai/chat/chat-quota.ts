@@ -13,6 +13,8 @@ local function count(key)
   if redis.call('HGET', key, 'day') ~= tostring(day) then return 0 end
   return tonumber(redis.call('HGET', key, 'count'))
 end
+local evalTtl = redis.call('PTTL', KEYS[4])
+if evalTtl ~= -2 then return {'busy', math.max(1, math.ceil(evalTtl / 1000))} end
 local ttl = redis.call('PTTL', KEYS[1])
 if ttl ~= -2 then return {'busy', math.max(1, math.ceil(ttl / 1000))} end
 local user = count(KEYS[2])
@@ -39,11 +41,12 @@ export class ChatQuota {
     const token = randomUUID();
     const prefix = "stressforge:{ai-chat}:";
     const lock = prefix + "running:" + owner;
+    const evalLock = prefix + "running:v5-eval";
     const unavailable = () => new AppException("UNAVAILABLE", "Chat usage could not be checked", { reason: "CHAT_QUOTA_UNAVAILABLE" });
     let result: unknown;
     try {
       result = await this.redis.getClient().eval(RESERVE, {
-        keys: [lock, prefix + "daily:" + owner, prefix + "daily"],
+        keys: [lock, prefix + "daily:" + owner, prefix + "daily", evalLock],
         arguments: [String(userLimit), String(projectLimit), token, String(leaseMs)],
       });
     } catch {

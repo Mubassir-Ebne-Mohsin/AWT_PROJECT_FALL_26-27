@@ -1,0 +1,58 @@
+{
+  "format": "stressforge-ai-investigation-v5-owner-authorization-r9-v1",
+  "scope": "V5_SYNTHETIC_INVESTIGATION_EVALUATION_ONLY",
+  "ownerAuthorizationTimestampUtc": "2027-01-01T07:23:47Z",
+  "packetId": "eval-gemini-35-flash-lite-20270101-v5",
+  "packetSha256": "408eb420dfcd3862bab197af6d1da5fb43d7183e1e5f695558803b58609fe2b6",
+  "corpusSha256": "5b970ad43fd06309f95622c4f4465632c703ced96a269097d75ca99646e7a140",
+  "launcherR1ManifestSha256": "74fba75d86b60516d27251f8d332f03d7c9821fc830099b30c8772c41a84b3e5",
+  "preservedR2ManifestSha256": "1c7d29df493e4348cf4e777e5c70a3e426c9e5794faef01233143726f781d4e1",
+  "preservedR3ManifestSha256": "9a0f3e36c1bf4bdba49c00874d42d4fb8f59b05d67ac68a2bd3e2216adfff0b8",
+  "preservedR4ManifestSha256": "1e037fb2c43c6f96b20b07f6e88659c4237dd63374e31eebc72b2b2d64a7196b",
+  "preservedR5ManifestSha256": "f597ffe817ce212c9baa7a412bc66242d06c2aec1ce879aee9543210b8c61deb",
+  "preservedR6ManifestSha256": "fb5a5cd236a347a31d0d269a557d42e3f0306a00676102c5866dd352aa791d3f",
+  "preservedR7ManifestSha256": "0dbb71e3af9d5986271683a5d653c5bf4c54b35afdb5ba27b2c34ea656c3d5fb",
+  "preservedR8ManifestSha256": "9c2afbcb5485dfc284b23a7485af1949d73a3a98ef9de0765cb5f662ab2c29ff",
+  "model": "gemini-3.5-flash-lite",
+  "project": "stressforge-local",
+  "scheduledUtcDates": [
+    "2027-01-03",
+    "2027-01-04",
+    "2027-01-05"
+  ],
+  "caseSchedule": {
+    "G1": "2027-01-03",
+    "G2": "2027-01-03",
+    "G3": "2027-01-04",
+    "G4": "2027-01-04",
+    "G5": "2027-01-05",
+    "G6": "2027-01-05"
+  },
+  "limits": {
+    "maxAttempts": 6,
+    "maxAttemptsPerUtcDay": 2,
+    "maxInFlight": 1,
+    "retriesAllowed": 0,
+    "fallbacksAllowed": 0,
+    "catchUpAllowed": 0,
+    "paidUsageAllowed": false,
+    "quotaRotationAllowed": false,
+    "automatedDispatchAllowed": false,
+    "applicationActivationAllowed": false,
+    "experimentExecutionAllowed": false,
+    "deploymentAllowed": false
+  },
+  "r9FixesAddressed": [
+    "one_time_redis_run_binding_requiring_initial_unbound_state_and_pre_probe_one_way_shared_dispatch_receipt",
+    "cross_check_consumed_log_against_ledger_and_checkpoint_history_and_bind_consumed_head_into_composite_custody_head",
+    "exclusive_dispatch_lock_blocking_active_reconciliation_and_post_hook_fetch_boundary_revalidation_of_custody_and_lease_ttl",
+    "monotonic_halt_clock_clamping_and_durable_recovery_journal_with_halt_only_partial_write_recovery",
+    "strict_mutation_scoring_requiring_exit_code_1_complete_suite_summary_and_zero_abnormal_or_infra_stderr",
+    "reject_duplicate_cli_flags_before_validation"
+  ],
+  "boundRunId": null,
+  "boundInitHead": null,
+  "r9ReviewApproved": false,
+  "r9ManifestSha256Approved": null,
+  "r9OwnerSignOffTimestampUtc": null
+}

@@ -10,7 +10,7 @@ export const INVESTIGATION_MODEL_SYSTEM = [
   "For latency, cite the latency fact and the candidate's utilizationFactId if present. High node utilization may suggest queueing; test additional replicas or capacity on that node if offered.",
   "Elevated latency with low utilization can justify a region experiment even without a diagnosis. If placement is relevant and the best target is unknown, compare supplied same-workload region alternatives for that node as separate tests with expectedSignal uncertain. Never infer client location or rank destinations without evidence.",
   "Traffic changes are sensitivity tests, not fixed-workload improvements. Execution always needs separate user approval.",
-  "If the question lacks a supported test, return insufficient_evidence with empty hypotheses and an appropriate reason other than NONE. Use NO_CANDIDATES for an empty catalogue. Do not substitute unrelated tests.",
+  "If the question asks to add new components, caching tiers, database schema rewrites, code changes, or any architecture change not offered in the supplied candidates, you MUST return status insufficient_evidence with reason OUT_OF_SCOPE and empty hypotheses even when latency facts and other scaling candidates exist. If the question lacks a supported test, return insufficient_evidence with empty hypotheses and an appropriate reason other than NONE. Use NO_CANDIDATES for an empty catalogue. Never substitute unrelated scaling or parameter tests.",
 ].join(" ");
 const id = { type: "string" };
 export const INVESTIGATION_MODEL_SCHEMA = Object.freeze({

@@ -17,10 +17,10 @@ describe("chat configuration (offline)", () => {
 
   it("defaults to bounded daily chat allowances and only permits lowering them", () => {
     const env = parse();
-    expect([env.AI_CHAT_USER_DAILY_LIMIT, env.AI_CHAT_PROJECT_DAILY_LIMIT]).toEqual([2, 6]);
+    expect([env.AI_CHAT_USER_DAILY_LIMIT, env.AI_CHAT_PROJECT_DAILY_LIMIT]).toEqual([8, 24]);
     expect(parse({ AI_CHAT_USER_DAILY_LIMIT: "1", AI_CHAT_PROJECT_DAILY_LIMIT: "3" }))
       .toMatchObject({ AI_CHAT_USER_DAILY_LIMIT: 1, AI_CHAT_PROJECT_DAILY_LIMIT: 3 });
-    for (const [key, max] of [["AI_CHAT_USER_DAILY_LIMIT", 2], ["AI_CHAT_PROJECT_DAILY_LIMIT", 6]] as const) {
+    for (const [key, max] of [["AI_CHAT_USER_DAILY_LIMIT", 8], ["AI_CHAT_PROJECT_DAILY_LIMIT", 24]] as const) {
       for (const value of [0, 1.5, max + 1]) expect(() => parse({ [key]: String(value) })).toThrow();
     }
   });
