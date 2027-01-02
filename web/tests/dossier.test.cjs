@@ -6,6 +6,8 @@ const T = require("../src/lib/dossier/text.ts");
 const D = require("../src/lib/dossier/diagram.ts");
 const M = require("../src/lib/dossier/model.ts");
 const R = require("../src/lib/dossier/render.ts");
+const A = require("../src/lib/dossier/analytics.ts");
+const C = require("../src/lib/dossier/charts.ts");
 const F = require("./helpers/dossier-fixtures.cjs");
 
 // The PDF dossier (docs/PDF-DOSSIER-SCOPE.md). Layout is tested in plain Node with a fixed text measure; the file is tested by
@@ -16,9 +18,9 @@ const textOf = (dossier) => dossier.pages.flatMap((p) => p.ops.filter((o) => o.k
 const flat = (dossier) => textOf(dossier).split(String.fromCharCode(10)).join(" ");
 const pageText = (page) => page.ops.filter((o) => o.k === "text").map((o) => o.text).join("\n");
 
-async function pdfText(bytes) {
+async function pdfStreams(bytes) {
   const doc = await PDFDocument.load(bytes);
-  const chunks = [];
+  const streams = [];
   for (const [, obj] of doc.context.enumerateIndirectObjects()) {
     if (!obj.contents) continue;
     let data = Buffer.from(obj.contents);
@@ -28,9 +30,15 @@ async function pdfText(bytes) {
     } catch {
       continue;
     }
-    const s = data.toString("latin1");
-    for (const m of s.matchAll(/<([0-9A-Fa-f]+)>\s*Tj/g)) chunks.push(Buffer.from(m[1], "hex").toString("latin1"));
+    streams.push(data.toString("latin1"));
   }
+  return streams.join("\n");
+}
+
+async function pdfText(bytes) {
+  const s = await pdfStreams(bytes);
+  const chunks = [];
+  for (const m of s.matchAll(/<([0-9A-Fa-f]+)>\s*Tj/g)) chunks.push(Buffer.from(m[1], "hex").toString("latin1"));
   return chunks.join("\n");
 }
 
@@ -89,10 +97,10 @@ test("every component is drawn with its name and a text status, and every connec
   assert.equal(drawn.legible, true);
   const texts = drawn.ops.filter((o) => o.k === "text").map((o) => o.text);
   for (const n of r.graph.nodes) assert.ok(texts.some((t) => t.startsWith(n.label.slice(0, 5))), n.label);
-  assert.ok(texts.includes("over limit 167%"));
-  assert.ok(texts.includes("near limit 84%"));
-  assert.ok(texts.includes("ok 40%"));
-  assert.ok(texts.includes("idle 0%"));
+  assert.ok(texts.includes("over limit 167.0%"));
+  assert.ok(texts.includes("near limit 84.0%"));
+  assert.ok(texts.includes("ok 40.0%"));
+  assert.ok(texts.includes("idle 0.0%"));
   const rects = drawn.ops.filter((o) => o.k === "rect");
   // fail is a double border (two rectangles), warn is dashed, idle is dotted.
   assert.ok(rects.some((o) => o.dash && o.dash[0] === 4), "dashed");
@@ -100,7 +108,7 @@ test("every component is drawn with its name and a text status, and every connec
   const lines = drawn.ops.filter((o) => o.k === "line");
   assert.ok(lines.length >= r.graph.edges.length * 3, "each connection has a line and an arrowhead");
   const inside = (x, y) => rects.some((o) => x >= o.x - 0.6 && x <= o.x + o.w + 0.6 && y >= o.y - 0.6 && y <= o.y + o.h + 0.6);
-  for (const l of lines.filter((o) => o.width === 0.8 && o.gray === 0.25).slice(0, 5)) assert.ok(inside(l.x1, l.y1) || inside(l.x2, l.y2));
+  for (const l of lines.slice(0, 5)) assert.ok(inside(l.x1, l.y1) || inside(l.x2, l.y2));
 });
 
 test("results are never drawn for a run recorded for another revision, and a shared label is matched by id", () => {
@@ -134,14 +142,15 @@ test("every figure in the dossier is the report's own, and the honesty lines are
     "1,842.07 ms",
     "300 ms",
     "2,210.4 ms",
-    "40.918%",
-    "1%",
-    "1,182 requests per second",
-    "The most loaded component is App servers (app) at 167% utilisation.",
+    "40.9%",
+    "1.0%",
+    "1,182 rps",
+    "App servers",
+    "167.0%",
     "Model estimate, not a measurement of real infrastructure.",
     "Recorded for revision 4 on 2026-11-03 10:20 UTC.",
     "Revision 4 (current)",
-    "A Limits search was not run for this revision, so this report states no breaking point.",
+    "No Limits search was recorded.",
     "These figures come from a queueing model, not from real servers.",
     "Started from a template.",
   ]) assert.ok(text.includes(part), part);
@@ -225,7 +234,7 @@ test("the file parses, has the right pages and metadata, and its text contains t
   assert.match(doc.getSubject(), /not a measurement of real infrastructure/);
   assert.equal(dossier.fileName, "classic-three-tier-web-app-rev4-report.pdf");
   const text = await pdfText(bytes);
-  for (const part of ["Classic three-tier web app", "Misses its targets", "1,842.07 ms", "40.918%", "App servers", "Page 1 of " + dossier.pages.length, "Model estimate, not a measurement of real infrastructure."]) assert.ok(text.includes(part), part);
+  for (const part of ["Classic three-tier web app", "Misses its targets", "1,842.07 ms", "40.9%", "App servers", "Page 1 of " + dossier.pages.length, "Model estimate, not a measurement of real infrastructure."]) assert.ok(text.includes(part), part);
   assert.doesNotMatch(text, /NaN|undefined|\[object/);
   assert.ok(bytes.length > 1500);
 });
@@ -328,7 +337,7 @@ test("when the boxes above and below are too close to grow, or the page has no h
   assert.equal(D.drawDiagram(plain, { x: 0, y: 0, w: 515, h: 600 }, F.fake).settings, false, "nothing to show, nothing drawn");
   // The caption tells the truth either way, and the table is still the full list.
   const withLine = textsOfDossier(M.buildDossier(F.report({ graph: SETTINGS_GRAPH }), { includeNotes: true }, F.fake));
-  assert.match(withLine, /its main settings \(3x = three copies, cap = capacity/);
+  assert.match(withLine, /main settings \(3x = three copies, cap = capacity/);
   const without = textsOfDossier(M.buildDossier(r, { includeNotes: true }, F.fake));
   assert.doesNotMatch(without, /main settings/);
   assert.match(without, /Components table lists every setting/);
@@ -363,4 +372,294 @@ test("on a wide design the boxes grow to carry their settings, the grown height 
   assert.equal(cdn.length >= 2, true, "the CDN's four settings are on two lines");
   assert.equal(texts.join("|").includes("2x  cap 5,000  15ms  hit 90%"), false, "not squeezed onto one line");
   for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) assert.equal(overlap(rects[i], rects[j]), false);
+});
+
+// ---- Redesigned Executive Dossier Regressions ---------------------------------------------------------------------------------
+test("input report is never mutated by buildDossier or renderDossier", async () => {
+  const r = F.report();
+  const snapshot = JSON.stringify(r);
+  build(r);
+  assert.equal(JSON.stringify(r), snapshot, "buildDossier must not mutate input");
+  await R.renderDossier(r, { includeNotes: true });
+  assert.equal(JSON.stringify(r), snapshot, "renderDossier must not mutate input");
+});
+
+test("PDF stream emits RGB color, rounded Bezier corners, dashed lines, graphics-state isolation, and legacy grayscale compatibility", async () => {
+  const { bytes } = await R.renderDossier(F.report(), { includeNotes: true });
+  const stream = await pdfStreams(bytes);
+  assert.match(stream, /\brg\b|\bRG\b/, "RGB color operators present");
+  assert.match(stream, /\bc\b/, "cubic Bezier rounded-corner operators present");
+  assert.match(stream, /\[\s*\d+(?:\.\d+)?\s+\d+(?:\.\d+)?\s*\]\s*0\s*d\b/, "dashed line pattern present");
+  assert.match(stream, /\bq\b[\s\S]*\bQ\b/, "graphics state push/pop isolation present");
+
+  // Legacy grayscale-only layout via shared renderPdfDocument still parses cleanly with grayscale operators.
+  const legacy = {
+    title: "Legacy grayscale test",
+    fileName: "legacy.pdf",
+    replaced: 0,
+    pages: [
+      {
+        width: 595,
+        height: 842,
+        replaced: 0,
+        ops: [
+          { k: "rect", x: 40, y: 60, w: 200, h: 40, width: 1, fill: 0.9, gray: 0.2 },
+          { k: "line", x1: 40, y1: 120, x2: 240, y2: 120, width: 0.8, gray: 0.3, dash: [3, 2] },
+          { k: "text", x: 50, y: 85, size: 10, text: "Grayscale OK", bold: true, gray: 0 },
+        ],
+      },
+    ],
+  };
+  const { bytes: legacyBytes } = await R.renderPdfDocument(() => legacy, "2027-01-02T00:00:00.000Z", "Legacy check");
+  const legacyDoc = await PDFDocument.load(legacyBytes);
+  assert.equal(legacyDoc.getPageCount(), 1);
+  assert.match(await pdfText(legacyBytes), /Grayscale OK/);
+});
+
+test("passing, strained, failing, all-idle, missing-bottleneck, pending, failed, limits-only, and mismatched-revision states render truthfully", () => {
+  // Passing
+  const passSim = F.simulation(F.THREE_TIER, {
+    verdict: "pass",
+    p50: 15,
+    p95: 120,
+    p99: 180,
+    errorRate: 0.001,
+    throughput: 1998,
+    sloMet: true,
+    bottleneck: { label: "App servers", type: "app", rho: 0.55 },
+    components: F.THREE_TIER.nodes.map((n) => F.component(n, n.type === "client" ? { rho: 0, status: "idle" } : { rho: 0.55, status: "ok" })),
+  });
+  const passText = flat(build(F.report({ run: { ...F.report().run, simulation: passSim } })));
+  assert.match(passText, /PASS.*Meets its targets/);
+  assert.match(passText, /0\.4× the target/);
+
+  // Strained
+  const strainedSim = F.simulation(F.THREE_TIER, {
+    verdict: "strained",
+    p50: 30,
+    p95: 255,
+    p99: 295,
+    errorRate: 0.002,
+    throughput: 1996,
+    sloMet: true,
+    bottleneck: { label: "Database", type: "db", rho: 0.82 },
+    components: F.THREE_TIER.nodes.map((n) => F.component(n, n.id === "n5" ? { rho: 0.82, status: "warn" } : n.type === "client" ? { rho: 0, status: "idle" } : { rho: 0.4, status: "ok" })),
+  });
+  const strainedText = flat(build(F.report({ run: { ...F.report().run, simulation: strainedSim } })));
+  assert.match(strainedText, /STRAINED.*Strained: close to its limits/);
+
+  // All-idle + missing bottleneck
+  const idleSim = F.simulation(F.THREE_TIER, {
+    verdict: "pass",
+    p50: 0,
+    p95: 0,
+    p99: 0,
+    errorRate: 0,
+    throughput: 0,
+    sloMet: true,
+    bottleneck: null,
+    components: F.THREE_TIER.nodes.map((n) => F.component(n, { peak: 0, rho: 0, status: "idle", errors: 0 })),
+  });
+  const idleText = flat(build(F.report({ run: { ...F.report().run, simulation: idleSim } })));
+  assert.match(idleText, /None identified/);
+  assert.match(idleText, /All components are idle \(0\.0% utilization\)/);
+
+  // Pending
+  const pendingText = flat(build(F.report({ run: { ...F.report().run, status: "pending", simulation: null } })));
+  assert.match(pendingText, /PENDING.*still running/);
+  assert.doesNotMatch(pendingText, /p95 LATENCY/);
+
+  // Failed
+  const failedText = flat(build(F.report({ run: { ...F.report().run, status: "failed", simulation: null, failure: { code: "TIMEOUT", message: "engine timed out" } } })));
+  assert.match(failedText, /FAILED.*engine timed out/);
+  assert.doesNotMatch(failedText, /p95 LATENCY/);
+
+  // Mismatched revision: stale metrics must NOT appear in KPIs, charts, or diagram
+  const mismatch = F.report();
+  mismatch.run.matchesRevision = false;
+  mismatch.run.designRevision = 2;
+  const mismatchText = flat(build(mismatch));
+  assert.match(mismatchText, /STALE RUN/);
+  assert.match(mismatchText, /recorded for revision 2, not revision 4/);
+  assert.doesNotMatch(mismatchText, /1,842\.07 ms/);
+  assert.doesNotMatch(mismatchText, /over limit 167\.0%/);
+});
+
+test("threshold boundaries (70%, 75%, 100%), over-capacity values (>100%), zero targets, tiny nonzero errors, and invalid capacity", () => {
+  // Exact 70% strict boundary: peak = 420, cap = 600 => 1 replica is 70.0% (NOT < 70%), so strict <70% requires 2 replicas.
+  assert.equal(A.replicasForStrict70(420, 600), 2);
+  // Just below 70%: peak = 419.9, cap = 600 => 69.98% < 70%, so 1 replica suffices.
+  assert.equal(A.replicasForStrict70(419.9, 600), 1);
+  // Exact multiple with binary-float edge: 2.1 / (0.7 * 3) = 1.0 => strict <70% requires 2 replicas.
+  assert.equal(A.replicasForStrict70(2.1, 3), 2);
+  // Invalid / zero demand or capacity returns null.
+  assert.equal(A.replicasForStrict70(0, 600), null);
+  assert.equal(A.replicasForStrict70(100, 0), null);
+  assert.equal(A.replicasForStrict70(100, NaN), null);
+
+  // Near-threshold precision avoids misleading rounding across 70%, 75%, 100%
+  assert.equal(A.formatPercent(0.7496), "74.96%");
+  assert.equal(A.formatPercent(0.9996), "99.96%");
+  assert.equal(A.formatPercent(0.75), "75.0%");
+  assert.equal(A.formatPercent(1.0), "100.0%");
+  assert.equal(A.formatPercent(2.0), "200.0%");
+
+  // Tiny nonzero error rates never round to a misleading 0.0% or +0.0 pp
+  assert.notEqual(A.formatPercent(0.00001), "0.0%");
+  assert.equal(A.formatPercent(0.0004), "0.04%");
+  assert.notEqual(A.formatPpDelta(0.01001, 0.01), "+0.0 pp");
+  assert.equal(A.formatPpDelta(0.025, 0.01), "+1.5 pp");
+
+  // Zero p95 target omits ratio cleanly without NaN/Infinity
+  assert.equal(A.formatTargetRatio(100, 0), null);
+  const zeroTargetReport = F.report();
+  zeroTargetReport.run.simulation.p95Target = 0;
+  zeroTargetReport.run.simulation.errorBudget = 0;
+  zeroTargetReport.run.simulation.errorRate = 0.00005;
+  const ztText = flat(build(zeroTargetReport));
+  assert.doesNotMatch(ztText, /NaN|Infinity/);
+  assert.match(ztText, /Target ratio unavailable/);
+  assert.match(ztText, /0\.005%/);
+
+  // Utilization > 100% (e.g. 200.0%) preserved verbatim in utilization chart even when bar is capped
+  const chart = C.drawUtilizationChart(
+    [F.component(F.NODE("a", "Checkout App Server", "app", 0, 0), { rho: 2.0, status: "fail", peak: 3600 })],
+    { x: 40, y: 80, w: 250, h: 120 },
+    F.fake,
+  );
+  const chartTexts = chart.ops.filter((o) => o.k === "text").map((o) => o.text);
+  assert.ok(chartTexts.includes("200.0%"), "exact 200.0% value preserved");
+  assert.ok(chartTexts.includes("75%") && chartTexts.includes("100%"), "75% and 100% markers present");
+
+  // Exceeding 200-replica bound is reported explicitly without recommending >200 replicas as feasible
+  const hugeDemand = F.report({
+    graph: { nodes: [F.NODE("a", "Hot Service", "app", 0, 0, { replicas: 1, capacity: 10 })], edges: [] },
+  });
+  hugeDemand.run.simulation = F.simulation(hugeDemand.graph, {
+    bottleneck: { label: "Hot Service", type: "app", rho: 500 },
+    components: [F.component(hugeDemand.graph.nodes[0], { peak: 5000, rho: 500, status: "fail" })],
+  });
+  const hugeEst = A.buildCapacityEstimate(hugeDemand, A.matchComponentResults(hugeDemand));
+  assert.equal(hugeEst.exceedsMaxReplicas, true);
+  assert.match(flat(build(hugeDemand)), /exceeds the supported 200-replica bound/);
+
+  // Invalid capacity (<= 0) omits capacity estimate cleanly
+  const badCap = F.report({
+    graph: { nodes: [F.NODE("a", "Bad Cap", "app", 0, 0, { replicas: 1, capacity: 0 })], edges: [] },
+  });
+  badCap.run.simulation = F.simulation(badCap.graph, {
+    bottleneck: { label: "Bad Cap", type: "app", rho: 2 },
+    components: [F.component(badCap.graph.nodes[0], { peak: 100, rho: 2, status: "fail" })],
+  });
+  assert.equal(A.buildCapacityEstimate(badCap, A.matchComponentResults(badCap)), null);
+});
+
+test("all three Limits states render distinctly, and notReachedWithinRange never claims a proven breaking point", () => {
+  const baseLim = { runId: "33333333-3333-4333-8333-333333333333", createdAt: "2026-11-03T11:00:00.000Z" };
+
+  const foundText = flat(
+    build(
+      F.report({
+        limits: { ...baseLim, state: "found", passingRps: 1200, failingRps: 1350, headroom: 1.5, firstComponent: "Database", cause: "both" },
+      }),
+    ),
+  );
+  assert.match(foundText, /FOUND.*passes at 1,200 rps and fails at 1,350 rps/);
+  assert.match(foundText, /First saturating component: Database/);
+  assert.doesNotMatch(foundText, /Theoretical capacity estimate/);
+
+  const minFailText = flat(
+    build(
+      F.report({
+        limits: { ...baseLim, state: "failsAtMinimumLoad", passingRps: null, failingRps: null, headroom: null, firstComponent: "App servers", cause: "latency" },
+      }),
+    ),
+  );
+  assert.match(minFailText, /MIN LOAD FAIL.*already misses its targets at the lowest load tested/);
+
+  const openText = flat(
+    build(
+      F.report({
+        limits: { ...baseLim, state: "notReachedWithinRange", passingRps: null, failingRps: null, headroom: 3.25, firstComponent: "Cache", cause: null },
+      }),
+    ),
+  );
+  assert.match(openText, /LOWER BOUND.*did not fail within the tested search range/);
+  assert.match(openText, /lower bound, not a proven breaking point/);
+});
+
+test("full five-node long names (Flash Sale Shopping, Checkout App Server) remain legible in diagram, no invented edge flows, timeline disclaimer filtered, and footer/header clearance holds", () => {
+  const fiveNode = {
+    nodes: [
+      F.NODE("c1", "Flash Sale Shopping", "client", 40, 180, { region: "us-east" }),
+      F.NODE("lb1", "Edge Load Balancer", "lb", 240, 180, { replicas: 2, capacity: 20000, region: "us-east" }),
+      F.NODE("app1", "Checkout App Server", "app", 440, 180, { replicas: 3, capacity: 600, region: "us-east" }),
+      F.NODE("cache1", "Session & Cart Cache", "cache", 640, 70, { replicas: 2, hitRatio: 0.8 }),
+      F.NODE("db1", "Orders Primary Database", "db", 640, 290, { replicas: 1, capacity: 1800, region: "eu-west" }),
+    ],
+    edges: [
+      { id: "e1", from: "c1", to: "lb1" },
+      { id: "e2", from: "lb1", to: "app1" },
+      { id: "e3", from: "app1", to: "cache1" },
+      { id: "e4", from: "app1", to: "db1" },
+    ],
+  };
+  const r = F.report({
+    graph: fiveNode,
+    limitations: [
+      "These numbers come from a simplified queueing model of your design, not from measuring a real system.",
+      "The load-over-time chart, where shown, is an illustrative sample, not a recording.",
+    ],
+  });
+  r.run.simulation = F.simulation(fiveNode, {
+    p95: 3000,
+    p95Target: 300,
+    errorRate: 0.025,
+    errorBudget: 0.01,
+    throughput: 1755,
+    bottleneck: { label: "Checkout App Server", type: "app", rho: 2.0 },
+    components: [
+      F.component(fiveNode.nodes[0], { peak: 3600, rho: 0, status: "idle" }),
+      F.component(fiveNode.nodes[1], { peak: 3600, rho: 0.09, status: "ok" }),
+      F.component(fiveNode.nodes[2], { peak: 3600, rho: 2.0, status: "fail", errors: 0.022 }),
+      F.component(fiveNode.nodes[3], { region: "", peak: 2340, rho: 0.04, status: "ok" }),
+      F.component(fiveNode.nodes[4], { region: "eu-west", peak: 1512, rho: 0.84, status: "warn", errors: 0.003 }),
+    ],
+  });
+  // Test saved vs recorded traffic mismatch warning too
+  r.traffic = { ...F.TRAFFIC, rps: 1200 };
+  r.run.traffic = { ...F.TRAFFIC, rps: 1800, burst: 2.0 };
+
+  const d = build(r);
+  const full = flat(d);
+
+  // Full names present in Page 1 diagram (wrapped across lines, never shortened to ellipsis on standard 5-node graph)
+  const p1Text = pageText(d.pages[0]).replace(/\n/g, " ");
+  assert.match(p1Text, /Flash Sale Shopping/);
+  assert.match(p1Text, /Checkout App Server/);
+  assert.match(p1Text, /10\.0× the target/);
+  assert.match(p1Text, /\+1\.5 pp/);
+
+  // Saved vs recorded traffic warning preserved
+  assert.match(full, /traffic saved with this revision differs from the traffic the result was recorded at/);
+  // Connections show explicit Unknown region and never invent edge RPS
+  assert.match(full, /Not recorded/);
+  assert.match(full, /Unknown/);
+  // Timeline-only disclaimer omitted while keeping real queueing limitation
+  assert.doesNotMatch(full, /load-over-time chart/);
+  assert.match(full, /simplified queueing model/);
+
+  // Structural layout invariants on every page: single footer, no blank pages, top brand clearance (>=32), bottom clearance
+  assert.ok(d.pages.length >= 2 && d.pages.length <= 4, `expected 2-4 pages, got ${d.pages.length}`);
+  d.pages.forEach((p, idx) => {
+    const texts = p.ops.filter((o) => o.k === "text");
+    assert.ok(texts.length >= 6, `no blank page ${idx + 1}`);
+    const pageNums = texts.filter((o) => /^Page \d+ of \d+$/.test(o.text));
+    assert.equal(pageNums.length, 1, `exactly one page footer on page ${idx + 1}`);
+    assert.equal(pageNums[0].text, `Page ${idx + 1} of ${d.pages.length}`);
+    for (const op of texts) {
+      assert.ok(op.y - op.size >= 32, `text "${op.text}" intrudes into top brand band on page ${idx + 1}`);
+      assert.ok(op.y <= p.height - 20, `text "${op.text}" intrudes into bottom brand credit on page ${idx + 1}`);
+    }
+  });
 });

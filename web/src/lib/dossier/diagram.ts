@@ -1,12 +1,13 @@
 import type { DossierReport, Op } from "@/lib/dossier/ops";
-import { encodable, shorten, type Measure } from "@/lib/dossier/text";
+import { SHORT_STATUS_WORD, formatPercent, matchComponentResults } from "@/lib/dossier/analytics";
+import { PALETTE, toneForComponentStatus } from "@/lib/dossier/theme";
+import { encodable, shorten, wrap, type Measure } from "@/lib/dossier/text";
 import { compactTokens } from "@/lib/dossier/settings";
-import { percent } from "@/lib/result-presentation";
 
 /**
- * The architecture diagram, drawn from the graph's own positions (rules R5 and R6 in docs/PDF-DOSSIER-SCOPE.md). A component's result
- * is shown as TEXT and as a border style, never by colour alone, so it reads in grey-scale print. When the scale would make the
- * labels unreadable the caller is told, and the page says so instead of drawing something illegible.
+ * The architecture diagram, drawn from the graph's own positions (rules R5 and R6 in docs/PDF-DOSSIER-SCOPE.md).
+ * A component's result is shown with restrained status color, distinct monochrome border patterns, and explicit text
+ * status so it reads cleanly both on screen and in grayscale print.
  */
 export const NODE_W = 150;
 export const NODE_H = 60;
@@ -61,17 +62,52 @@ export function wrapTokens(tokens: string[], width: number, size: number, measur
   return lines;
 }
 
-const STATUS_WORD = { ok: "ok", warn: "near limit", fail: "over limit", idle: "idle" } as const;
-type Status = keyof typeof STATUS_WORD;
+type Status = keyof typeof SHORT_STATUS_WORD;
 
-/** Border style per status: solid, dashed, double, dotted. The legend explains them in words. */
-function borderOps(status: Status | null, x: number, y: number, w: number, h: number): Op[] {
-  const rect = (inset: number, width: number, dash?: [number, number]): Extract<Op, { k: "rect" }> => ({ k: "rect", x: x + inset, y: y + inset, w: w - 2 * inset, h: h - 2 * inset, width, ...(dash ? { dash } : {}) });
-  if (status === "fail") return [{ ...rect(0, 1.2), fill: 1 }, rect(2, 1.2)];
-  if (status === "warn") return [{ ...rect(0, 1.4, [4, 2]), fill: 1 }];
-  if (status === "idle") return [{ ...rect(0, 0.7, [1, 2]), fill: 1 }];
-  if (status === "ok") return [{ ...rect(0, 1), fill: 1 }];
-  return [{ ...rect(0, 0.5), fill: 1 }];
+/**
+ * Status-tinted rounded card + distinct monochrome border pattern:
+ * - ok: solid border
+ * - warn: dashed [4, 2]
+ * - fail: double solid border (outer + 2 pt inset)
+ * - idle: dotted [1, 2]
+ * - no result: thin neutral border
+ */
+function borderOps(status: Status | null, x: number, y: number, w: number, h: number, radius = 3.5): Op[] {
+  const tone = toneForComponentStatus(status);
+  const r = Math.min(radius, w / 4, h / 4);
+  const outer = (width: number, dash?: [number, number]): Extract<Op, { k: "rect" }> => ({
+    k: "rect",
+    x,
+    y,
+    w,
+    h,
+    width,
+    fill: 1,
+    fillColor: tone.bg,
+    color: status ? tone.fg : PALETTE.border,
+    radius: r,
+    ...(dash ? { dash } : {}),
+  });
+  if (status === "fail") {
+    const inset = Math.min(2, w / 8, h / 8);
+    return [
+      outer(1.2),
+      {
+        k: "rect",
+        x: x + inset,
+        y: y + inset,
+        w: w - 2 * inset,
+        h: h - 2 * inset,
+        width: 1.0,
+        color: tone.fg,
+        radius: Math.max(0, r - inset * 0.6),
+      },
+    ];
+  }
+  if (status === "warn") return [outer(1.3, [4, 2])];
+  if (status === "idle") return [outer(0.8, [1, 2])];
+  if (status === "ok") return [outer(1.0)];
+  return [outer(0.6)];
 }
 
 /** The point where the line from the centre of the box towards (tx, ty) leaves the box. */
@@ -97,18 +133,22 @@ export interface Drawn {
 /** What the diagram can truthfully say about each component's result. Statuses belong to the report's revision only if the run matches it. */
 export function statusesFor(report: DossierReport): Map<string, { status: Status; rho: number }> | null {
   const run = report.run;
-  if (!run || !run.matchesRevision || !run.simulation) return null;
+  if (!run || !run.matchesRevision || run.designRevision !== report.revision || !run.simulation) return null;
+  const matched = matchComponentResults(report);
   const byId = new Map<string, { status: Status; rho: number }>();
-  const labelCount = new Map<string, number>();
-  for (const n of report.graph.nodes) labelCount.set(n.label, (labelCount.get(n.label) ?? 0) + 1);
-  for (const c of run.simulation.components) {
-    if (c.id && report.graph.nodes.some((n) => n.id === c.id)) byId.set(c.id, { status: c.status, rho: c.rho });
-    else if (labelCount.get(c.label) === 1) {
-      const node = report.graph.nodes.find((n) => n.label === c.label);
-      if (node) byId.set(node.id, { status: c.status, rho: c.rho });
-    }
-  }
+  for (const [id, c] of matched.entries()) byId.set(id, { status: c.status, rho: c.rho });
   return byId;
+}
+
+/** Wraps a component label up to `maxLines` lines, shortening only the final line if it still overflows. */
+function wrapLabel(text: string, width: number, size: number, maxLines: number, measure: Measure): string[] {
+  if (maxLines <= 1 || measure(text, size, true) <= width) return [shorten(text, width, size, true, measure)];
+  const raw = wrap(text, width, size, true, measure);
+  if (raw.length <= maxLines) return raw;
+  const kept = raw.slice(0, maxLines - 1);
+  const rest = raw.slice(maxLines - 1).join(" ");
+  kept.push(shorten(rest, width, size, true, measure));
+  return kept;
 }
 
 export function drawDiagram(report: DossierReport, box: Box, measure: Measure): Drawn {
@@ -118,83 +158,171 @@ export function drawDiagram(report: DossierReport, box: Box, measure: Measure): 
   if (scale < ILLEGIBLE_SCALE) return { ops: [], scale, legible: false, height: 0, replaced: 0, settings: false };
   const statuses = statusesFor(report);
   const minX = Math.min(...nodes.map((n) => n.x)), minY = Math.min(...nodes.map((n) => n.y));
-  // Centred across the box, but top-aligned, so what follows sits right under the drawing.
   const ox = box.x + (box.w - width * scale) / 2, oy = box.y;
   const baseH = NODE_H * scale;
   const place = new Map(nodes.map((n) => [n.id, { x: ox + (n.x - minX) * scale, y: oy + (n.y - minY) * scale }]));
-  const size = Math.max(4, Math.min(8, 14 * scale));
-  const small = Math.max(3.5, size - 1.5);
-  // A box grows only as far as the settings lines need, and only where the boxes above and below leave room and the page has the
-  // height. Otherwise the box keeps its usual size and the lines are left out: the Components table still lists every setting.
+  const size = Math.max(4.5, Math.min(8.2, 13.5 * scale));
+  const small = Math.max(3.8, size - 1.4);
   const bw = NODE_W * scale;
-  const lineGap = 1.5;
-  const needFor = (lines: number) => 12.5 + size + (2 + lines) * small + (lines - 1) * lineGap;
-  const wrapped = nodes.map((n) => wrapTokens(compactTokens(n.props as Record<string, unknown>), bw - 8, small, measure));
-  const wanted = Math.min(MAX_SETTINGS_LINES, Math.max(0, ...wrapped.map((w) => w.length)));
-  const clearance = verticalClearance(nodes) * scale - 3;
+  const innerW = Math.max(12, bw - 9);
+  const lineGap = 1.6;
+  const labelGap = 1.4;
+
+  // Measure whether any node benefits from a 2-line wrapped label so full names (e.g. "Flash Sale Shopping") stay readable.
+  const encodedLabels = nodes.map((n) => encodable(n.label));
+  const twoLineLabels = encodedLabels.map((e) => wrapLabel(e.text, innerW, size, 2, measure));
+  const needsTwoLabelLines = twoLineLabels.some((ls) => ls.length > 1);
+
+  const wrappedSettings = nodes.map((n) => wrapTokens(compactTokens(n.props as Record<string, unknown>), innerW, small, measure));
+  const wantedSettings = Math.min(MAX_SETTINGS_LINES, Math.max(0, ...wrappedSettings.map((w) => w.length)));
+
+  const clearance = verticalClearance(nodes) * scale - 4;
   const pageRoom = Math.max(0, box.h - height * scale);
   const reach = Math.min(clearance, baseH + pageRoom);
-  // Prefer the full lines; if they do not fit, one line (cut short with "...") if that fits; otherwise none.
-  const lines = wanted >= 1 && reach >= needFor(wanted) ? wanted : wanted >= 1 && reach >= needFor(1) ? 1 : 0;
-  const withSettings = lines > 0;
-  const bh = withSettings ? Math.max(baseH, needFor(lines)) : baseH;
+
+  const needFor = (labelLines: number, settingLines: number) => {
+    // Exact stack height matching draw coordinates:
+    // top pad (4.5) + label block + meta gap (2.5) + meta (small) + settings rows + clearance gap (4.0) + status (small) + bottom pad (4.0)
+    const labelBlock = labelLines * size + Math.max(0, labelLines - 1) * labelGap;
+    const settingsBlock = settingLines > 0 ? settingLines * (small + lineGap) : 0;
+    return 4.5 + labelBlock + 2.5 + small + settingsBlock + 4.0 + small + 4.0;
+  };
+
+  // Choose label line count (prefer 2 lines when needed and room permits) and settings line count (prefer full, then 1, then 0).
+  const canUseTwoLabel = needsTwoLabelLines && reach >= needFor(2, 0);
+  const maxLabelLines = canUseTwoLabel ? 2 : 1;
+  let settingLines = 0;
+  if (wantedSettings >= 1) {
+    if (reach >= needFor(maxLabelLines, wantedSettings)) settingLines = wantedSettings;
+    else if (reach >= needFor(maxLabelLines, 1)) settingLines = 1;
+  }
+  const withSettings = settingLines > 0;
+  const requiredH = needFor(maxLabelLines, settingLines);
+  const bh = Math.max(baseH, Math.min(reach, requiredH));
+
   const ops: Op[] = [];
   let replaced = 0;
 
-  // Connections first, so the boxes (filled) sit over the line ends.
+  // Connections first, so the filled component boxes sit cleanly over edge endpoints.
+  // Never invent per-edge RPS labels (DesignReport does not provide per-edge flow values).
   for (const e of report.graph.edges) {
     const a = place.get(e.from), b = place.get(e.to);
     if (!a || !b) continue;
     const ac = { x: a.x + bw / 2, y: a.y + bh / 2 }, bc = { x: b.x + bw / 2, y: b.y + bh / 2 };
     const start = exitPoint(ac.x, ac.y, bw, bh, bc.x, bc.y), end = exitPoint(bc.x, bc.y, bw, bh, ac.x, ac.y);
-    ops.push({ k: "line", x1: start.x, y1: start.y, x2: end.x, y2: end.y, width: 0.8, gray: 0.25 });
-    const angle = Math.atan2(end.y - start.y, end.x - start.x), head = Math.max(3, 6 * Math.min(1, scale * 1.5));
-    for (const side of [-0.45, 0.45]) ops.push({ k: "line", x1: end.x, y1: end.y, x2: end.x - head * Math.cos(angle + side), y2: end.y - head * Math.sin(angle + side), width: 0.8, gray: 0.25 });
-  }
-
-  for (const n of nodes) {
-    const p = place.get(n.id)!;
-    const result = statuses?.get(n.id) ?? null;
-    ops.push(...borderOps(result?.status ?? null, p.x, p.y, bw, bh));
-    const label = encodable(shorten(n.label, bw - 8, size, true, measure));
-    const meta = encodable(shorten(`${n.type}${n.props && "region" in n.props && n.props.region ? " · " + n.props.region : ""}`, bw - 8, small, false, measure));
-    const status = encodable(shorten(result ? `${STATUS_WORD[result.status]} ${percent(result.rho)}` : "no result", bw - 8, small, false, measure));
-    replaced += label.replaced + meta.replaced + status.replaced;
-    ops.push({ k: "text", x: p.x + 4, y: p.y + 4 + size, size, bold: true, text: label.text });
-    ops.push({ k: "text", x: p.x + 4, y: p.y + 6 + size + small, size: small, text: meta.text, gray: 0.35 });
-    if (withSettings) {
-      const mine = wrapped[nodes.indexOf(n)];
-      // When only one line fits, the tokens are joined and cut short; otherwise each wrapped line is drawn as it is.
-      const rows = lines === 1 && mine.length > 1 ? [mine.join("  ")] : mine.slice(0, lines);
-      rows.forEach((row, k) => {
-        const line = encodable(shorten(row, bw - 8, small, false, measure));
-        replaced += line.replaced;
-        if (line.text) ops.push({ k: "text", x: p.x + 4, y: p.y + 6 + size + small + (k + 1) * (small + lineGap), size: small, text: line.text });
+    ops.push({ k: "line", x1: start.x, y1: start.y, x2: end.x, y2: end.y, width: 0.85, color: PALETTE.subtle });
+    const angle = Math.atan2(end.y - start.y, end.x - start.x);
+    const head = Math.max(3.2, 6 * Math.min(1, scale * 1.45));
+    for (const side of [-0.45, 0.45]) {
+      ops.push({
+        k: "line",
+        x1: end.x,
+        y1: end.y,
+        x2: end.x - head * Math.cos(angle + side),
+        y2: end.y - head * Math.sin(angle + side),
+        width: 0.85,
+        color: PALETTE.subtle,
       });
     }
-    ops.push({ k: "text", x: p.x + 4, y: p.y + bh - 4, size: small, text: status.text });
   }
+
+  const radius = Math.max(2, Math.min(4.5, 5.5 * scale));
+  nodes.forEach((n, idx) => {
+    const p = place.get(n.id)!;
+    const result = statuses?.get(n.id) ?? null;
+    const tone = toneForComponentStatus(result?.status ?? null);
+    ops.push(...borderOps(result?.status ?? null, p.x, p.y, bw, bh, radius));
+
+    const labelEnc = encodedLabels[idx];
+    const labelRows = maxLabelLines > 1 ? twoLineLabels[idx] : [shorten(labelEnc.text, innerW, size, true, measure)];
+    const regionPart = n.props && "region" in n.props && n.props.region ? " · " + n.props.region : "";
+    const metaEnc = encodable(shorten(`${n.type}${regionPart}`, innerW, small, false, measure));
+    const statusText = result ? `${SHORT_STATUS_WORD[result.status]} ${formatPercent(result.rho)}` : "no result";
+    const statusEnc = encodable(shorten(statusText, innerW, small, true, measure));
+    replaced += labelEnc.replaced + metaEnc.replaced + statusEnc.replaced;
+
+    const lastLabelY = p.y + 4.5 + size + (labelRows.length - 1) * (size + labelGap);
+    labelRows.forEach((row, rIdx) => {
+      ops.push({
+        k: "text",
+        x: p.x + 4.5,
+        y: p.y + 4.5 + size + rIdx * (size + labelGap),
+        size,
+        bold: true,
+        text: row,
+        color: PALETTE.ink,
+      });
+    });
+
+    const metaY = lastLabelY + 2.5 + small;
+    ops.push({ k: "text", x: p.x + 4.5, y: metaY, size: small, text: metaEnc.text, color: PALETTE.secondary });
+
+    if (withSettings) {
+      const mine = wrappedSettings[idx];
+      const rows = settingLines === 1 && mine.length > 1 ? [mine.join("  ")] : mine.slice(0, settingLines);
+      rows.forEach((row, k) => {
+        const line = encodable(shorten(row, innerW, small, false, measure));
+        replaced += line.replaced;
+        if (line.text) {
+          ops.push({
+            k: "text",
+            x: p.x + 4.5,
+            y: metaY + (k + 1) * (small + lineGap),
+            size: small,
+            text: line.text,
+            color: PALETTE.ink,
+          });
+        }
+      });
+    }
+
+    ops.push({
+      k: "text",
+      x: p.x + 4.5,
+      y: p.y + bh - 4,
+      size: small,
+      bold: result?.status === "fail" || result?.status === "warn",
+      text: statusEnc.text,
+      color: tone.fg,
+    });
+  });
+
   return { ops, scale, legible: true, height: height * scale + Math.max(0, bh - baseH), replaced, settings: withSettings };
 }
 
-/** The legend in words: how a status is shown without colour. Returned as lines so the caller lays it out. */
+/** The legend in words: how a status is shown both in color and in monochrome border style. */
 export const LEGEND: { status: Status | null; text: string }[] = [
-  { status: "ok", text: "solid border: ok" },
-  { status: "warn", text: "dashed border: near its limit" },
-  { status: "fail", text: "double border: over its limit" },
-  { status: "idle", text: "dotted border: idle" },
-  { status: null, text: "thin border: no result for this revision" },
+  { status: "ok", text: "solid: healthy (<75%)" },
+  { status: "warn", text: "dashed: near limit (75-100%)" },
+  { status: "fail", text: "double: over limit (>=100%)" },
+  { status: "idle", text: "dotted: idle" },
+  { status: null, text: "thin: no result" },
 ];
 
-/** Legend swatches as drawing operations in a row starting at (x, y). */
-export function drawLegend(x: number, y: number, measure: Measure): { ops: Op[]; width: number } {
+/** Legend swatches as drawing operations starting at (x, y), wrapping cleanly to a second row when `maxWidth` is set. */
+export function drawLegend(
+  x: number,
+  y: number,
+  measure: Measure,
+  maxWidth = Infinity,
+): { ops: Op[]; width: number; height: number } {
   const ops: Op[] = [];
   let cx = x;
+  let cy = y;
+  let maxUsedW = 0;
+  const rowHeight = 13;
+
   for (const item of LEGEND) {
-    ops.push(...borderOps(item.status, cx, y, 14, 9));
     const t = encodable(item.text).text;
-    ops.push({ k: "text", x: cx + 18, y: y + 7, size: 6.5, text: t });
-    cx += 18 + measure(t, 6.5, false) + 12;
+    const itemW = 18 + measure(t, 6.8, false) + 12;
+    if (cx > x && cx - x + itemW - 12 > maxWidth) {
+      cx = x;
+      cy += rowHeight;
+    }
+    ops.push(...borderOps(item.status, cx, cy, 13, 8.5, 2));
+    ops.push({ k: "text", x: cx + 17, y: cy + 6.8, size: 6.8, text: t, color: PALETTE.secondary });
+    cx += itemW;
+    maxUsedW = Math.max(maxUsedW, cx - x);
   }
-  return { ops, width: cx - x };
+  return { ops, width: maxUsedW, height: cy - y + 10 };
 }
